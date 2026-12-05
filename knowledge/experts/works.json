@@ -1,0 +1,483 @@
+{
+ "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data.",
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-05",
+   "topic": "01 Wind loads rooftop PV",
+   "question": "How does ASCE 7 (chapter 29, sections 29.4.3 and 29.4.4) treat wind loads on rooftop PV panels?",
+   "finding": "ASCE 7-16 added sections 29.4.3 and 29.4.4 for solar panels attached to the roof; one method is specific to buildings with roof slope of 7 degrees or less. Before 7-16, designers borrowed components-and-cladding or main-wind-force-resisting tables, which could be unconservative. Portland (Oregon, US) accepts ASCE 7 29.4.3/29.4.4 or 30.13, or wind tunnel testing per ASCE 49 and ASCE 7 Chapter 31. ICC-ES AC428 requires component and cladding pressures per ASCE 7-10 for rooftop PV elements.",
+   "status": "secondary",
+   "sources": [
+    "https://basc.pnnl.gov/library/icc-evaluation-report-ac-428-acceptance-criteria-modular-framing-systems-used-support",
+    "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+    "https://collaborate.asce.org/standards-exchange/discussion/wind-loads-on-pv-arrays-as-per-asce-7-16-and-7-22"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-05",
+   "topic": "01 Wind loads rooftop PV",
+   "question": "Does EN 1991-1-4 (with its UK National Annex) give specific pressure rules for roof-mounted PV?",
+   "finding": "EN 1991-1-4 has no PV-specific annex according to BRE, so practitioners use the general roof pressure method. The UK BRE Digest DG 489 (built on BS EN 1991-1-4 and the UK National Annex) gives wind guidance and worked examples for roof-mounted PV and solar thermal. A Chalmers thesis reports that panels parallel to the roof do not change roof wind pressure, while tilted panels need interpretation (free-standing wall, signboard or multi-span roof models).",
+   "status": "secondary",
+   "sources": [
+    "https://www.designingbuildings.co.uk/wiki/Wind_loads_on_roof-mounted_photovoltaic_and_solar_thermal_systems_DG_489",
+    "https://odr.chalmers.se/server/api/core/bitstreams/c9af8b85-9060-45d4-82a7-e6fe43ce9005/content"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-05",
+   "topic": "01 Wind loads rooftop PV",
+   "question": "What does AS/NZS 1170.2 (2021) require for wind on rooftop PV in Australia and New Zealand?",
+   "finding": "AS/NZS 1170.2:2021 supersedes the 2011 edition and defines roof zones and edge zones where modules cannot be installed or need extra fixings, using edge measure a. Appendix B covers added roof pressures from panels, and Clause B.6.1 is cited by engineers as a commonly overlooked source of roof loads. AS/NZS 5033 requires installations within scope to withstand site wind pressures; in practice the mounting manufacturer's installation guide is relied on. The Cyclone Testing Station treats panels parallel to the roof as roof cladding.",
+   "status": "secondary",
+   "sources": [
+    "https://www.jcu.edu.au/cyclone-testing-station/documents/Tech-Note-5-Wind-Load-Testing-of-Solar-Panels.pdf",
+    "https://www.eng-tips.com/threads/the-new-as-nzs1170-2-2021-solar-panel-pv-loads-on-roof-structure.517519",
+    "https://www.gses.com.au/new-version-of-the-wind-actions-standard-as-nzs-1170-2/",
+    "https://www.building.govt.nz/projects-and-consents/planning-a-successful-build/scope-and-design/check-if-you-need-consents/building-work-that-doesnt-need-a-building-consent/technical-requirements-for-exempt-building-work/14-other-structures/notes-for-ground-mounted-solar-panel-arrays-14-1-14-2"
+   ]
+  },
+  {
+   "id": "R-004",
+   "date": "2026-12-05",
+   "topic": "01 Wind loads rooftop PV",
+   "question": "What is SEAOC PV2 and which versions and jurisdictions use it for rooftop PV wind loads?",
+   "finding": "SEAOC PV2 (Wind Design for Solar Arrays) is the main industry method for wind on rooftop PV: the 2012 white paper became the reference, PV2-2017 is the update, and ASCE 7-16 incorporated the SEAOC method with modifications. Its scope is low-profile tilted arrays on flat or low-slope roofs, plus parallel-to-roof arrays on roofs of any slope. Portland (Oregon, US) directs engineers to PV2-2017; a Chicago order limited the 2012 version to flat roofs. The full pressure coefficients were not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://www.seaoc.org/products/wind-design-for-solor-arrays-pv-2",
+    "https://shop.iccsafe.org/wind-design-for-solar-photovoltaic-arrays-2.html",
+    "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+    "https://www.Chicago.gov/content/dam/city/depts/bldgs/general/Solar/Admin_Order_Comm_Merchant.pdf"
+   ]
+  },
+  {
+   "id": "R-005",
+   "date": "2026-12-05",
+   "topic": "02 Wind on ground mounts and trackers",
+   "question": "What is known about aeroelastic instability (torsional flutter, galloping, divergence) of ground-mounted solar trackers?",
+   "finding": "A JCU thesis (2025) reports that low-to-medium tracker tilt angles are more prone to torsional flutter than high tilts, and that multi-row instability can start at a shared critical wind speed. A University of Glasgow paper notes that engineering standards rely mostly on static wind prescriptions and miss flutter; its closed-form flutter-to-divergence speed ratio is about 0.707. NREL (2024) reports full-scale fluttering on tracker hardware. These are research findings, not code values.",
+   "status": "secondary",
+   "sources": [
+    "https://researchonline.jcu.edu.au/89345/1/JCU_89345_Zaracho_2025_thesis.pdf",
+    "https://userweb.eng.gla.ac.uk/sondipon.adhikari/fulltext/journal/ft428.pdf",
+    "https://nrel.gov/docs/fy24osti/89033.pdf"
+   ]
+  },
+  {
+   "id": "R-006",
+   "date": "2026-12-05",
+   "topic": "02 Wind on ground mounts and trackers",
+   "question": "What do the ASCE/SEI Solar PV Structures Manual and ASCE 7-22 require for dynamic wind effects on ground arrays and trackers?",
+   "finding": "The DNV commentary states ASCE 7-22 includes some provisions for ground-mounted arrays, largely focused on wind loading, but there is no consensus standard for PV pile foundations. The ASCE/SEI Solar PV Structures Manual of Practice notes canopy-type PV structures are often dynamically sensitive and can flutter well below the code design wind speed. Patent literature cites that tracker damping and low stow angle affect instability. The specific dynamic criteria were not found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.dnv.com/article/sinking-solar-230080/",
+    "https://structuremag.org/?p=22726"
+   ]
+  },
+  {
+   "id": "R-007",
+   "date": "2026-12-05",
+   "topic": "03 Wind on solar canopies and carports",
+   "question": "Which wind design rules apply to solar canopies and carports by jurisdiction?",
+   "finding": "In the UK, wind on a canopy follows BS EN 1991-1-4 treated as a roof without permanent walls, and several blockage cases (full and empty bays) usually need checking. In the US, ASCE 7 is the reference and California DSA interpretation IR 16-8 requires wind per CBC Section 1609A and ASCE 7 Chapter 29. Canopy patents cite ASCE 7-10 coefficients for non-parallel panel planes and argue code loads may be conservative. No dedicated canopy wind standard was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.designingbuildings.co.uk/wiki/Structural_design_of_solar_carports",
+    "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/interpretations_of_regs/IR_16-8_2025-CBC.pdf",
+    "https://structuremag.org/?p=22726"
+   ]
+  },
+  {
+   "id": "R-008",
+   "date": "2026-12-05",
+   "topic": "04 Snow and hail resistance",
+   "question": "What hail impact test sizes and speeds does IEC 61215 require for PV modules?",
+   "finding": "Sources disagree: a Swiss research group says traditional IEC 61215-2 tests use 25 mm ice balls at about 80 km/h, while a PV-Tech article on a certification describes 35 mm stones at 27.2 m/s. PVEL states 25 mm is the baseline and that a 50 mm lab ice ball at about 32 m/s can deliver more energy than natural hail of the same size. The official text was not opened, so the diameter should be checked in IEC 61215-2.",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-magazine.com/2023/10/13/new-hail-test-to-assess-impact-of-large-high-velocity-ice-balls-on-solar-panels",
+    "https://www.pv-tech.org/winaico_pv_module_passes_stringent_iec_61215_hail_impact_test/",
+    "https://www.pvel.com/wp-content/uploads/PVEL_White-Paper_Hail-Stress-Sequence-for-PV-Modules.pdf"
+   ]
+  },
+  {
+   "id": "R-009",
+   "date": "2026-12-05",
+   "topic": "04 Snow and hail resistance",
+   "question": "What snow load values apply to rooftop PV arrays in US jurisdictions?",
+   "finding": "Portland (Oregon, US) requires snow load on PV panels not less than 20 psf times the importance factor and requires snow drift created by the array to be considered. Chicago's span tables assume a 25 psf snow live load on a flat roof with a 14 psf panel dead load. Washington's state exception applies only where ground snow load does not exceed 70 psf. Panel load rating should take priority over the ability to shed snow, according to DOE guidance.",
+   "status": "secondary",
+   "sources": [
+    "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+    "https://www.Chicago.gov/content/dam/city/depts/bldgs/general/Solar/Span_Tables.pdf",
+    "https://lawfilesext.leg.wa.gov/law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2051%20%20CHAPTER/WAC%20%2051%20-%2051%20-03240.htm"
+   ]
+  },
+  {
+   "id": "R-010",
+   "date": "2026-12-05",
+   "topic": "05 Seismic requirements for PV mounting",
+   "question": "How are seismic forces on rooftop PV mounts specified in US jurisdictions (ASCE 7 Chapter 13)?",
+   "finding": "The City of Portland requires rooftop PV arrays and attachments to be designed for seismic forces and displacements per ASCE 7 Section 13.3. California DSA requires anchorage to meet ASCE 7 Chapter 13 and requires direct positive connection for non-ballasted systems per ASCE 7 Section 13.4. Portland allows ballasted arrays without positive attachment under ASCE 7 Section 13.6.12, limited to Risk Category I to III structures of six stories or less. SEAOC PV1 is cited as a compliance route.",
+   "status": "secondary",
+   "sources": [
+    "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+    "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/interpretations_of_regs/IR_16-8_2025-CBC.pdf",
+    "https://sanjoseca.gov/home/showpublisheddocument/27473/636691590172570000"
+   ]
+  },
+  {
+   "id": "R-011",
+   "date": "2026-12-05",
+   "topic": "06 Corrosion categories and coating",
+   "question": "What are the ISO 9223 corrosivity categories and zinc and carbon steel corrosion rates in the first year?",
+   "finding": "ISO 9223:2012 defines categories C1 (very low) to CX (extreme) by first-year corrosion of standard specimens. Reproduced EN ISO 9223 values give zinc first-year loss of 0.1 um or less for C1 and more than 8.4 to 25 um for CX. A galvanizing source gives zinc at 0.7 to 2.1 um per year for C3. Carbon steel values for CX (200 to 700 um per year) come from a secondary summary, and C2 and C4 values were not confirmed.",
+   "status": "secondary",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467660/table/materials-14-05219-t001",
+    "https://galvanizeit.org/knowledgebase/article/hdg-corrosion-rates-for-iso-categories-c1-c5-x",
+    "https://standards.iteh.ai/catalog/standards/iso/68645285-f78e-4245-9a7f-09bdb7c19dab/iso-9223-2012"
+   ]
+  },
+  {
+   "id": "R-012",
+   "date": "2026-12-05",
+   "topic": "06 Corrosion categories and coating",
+   "question": "What coating and material choices does guidance give for PV mounting structures in corrosive atmospheres?",
+   "finding": "The US DOE FEMP guidance says PV systems often pair stainless fasteners with aluminium frames on steel or aluminium purlins, that fasteners are especially vulnerable to crevice corrosion, and that zinc coatings protect the fastener metal as a sacrificial layer. PVDF is cited by a vendor as one of the most UV- and chemical-resistant plastics. Stainless steel is also recommended where UV exposure is high. Chlorides in marine and SO2 in industrial air raise risk.",
+   "status": "secondary",
+   "sources": [
+    "https://www.energy.gov/femp/managing-and-mitigating-solar-pv-corrosion",
+    "https://www.greentechrenewables.com/article/galvanic-corrosion-and-protection-solar-pv-installations"
+   ]
+  },
+  {
+   "id": "R-013",
+   "date": "2026-12-05",
+   "topic": "07 Galvanic corrosion aluminium and steel",
+   "question": "How serious is galvanic corrosion between aluminium frames and steel or stainless fasteners in PV mounts, and how is it mitigated?",
+   "finding": "A Stuttgart MPA paper on rooftop PV supports reports bimetallic corrosion between aluminium and stainless steel in mixed mounting structures. Greentech notes that steel is anodic next to stainless steel and aluminium, and advises keeping metals close in the galvanic series and making fasteners the more noble metal. FEMP warns that corrosion of a bonding path through anodised aluminium increases resistance and can create safety hazards. Isolating the metals with an insulator stops galvanic current.",
+   "status": "secondary",
+   "sources": [
+    "https://www.mpa.uni-stuttgart.de/institut/publikationen/otto-graf-journal/new_downloadgallery/18_Nuernberger.pdf",
+    "https://www.energy.gov/femp/managing-and-mitigating-solar-pv-corrosion",
+    "https://canalsolar.com.br/en/galvanic-corrosion-in-metallic-structures/"
+   ]
+  },
+  {
+   "id": "R-014",
+   "date": "2026-12-05",
+   "topic": "08 Module clamping zones and mechanical load tests",
+   "question": "What static mechanical load levels and mounting rules do ASTM E1830 and IEC TS 62782 set for PV modules?",
+   "finding": "ASTM E1830 (2001 edition, clauses 1.1.1 and 1.1.2, as quoted in a search snippet) gives static load levels of 2400 Pa for wind and 5400 Pa for snow; for slotted or multi-hole modules the worst-case mounting positions must be tested, and unframed modules are mounted per the manufacturer's clips and torque. IEC TS 62782 describes cyclic uniform load tests applied at the design support points. Module clamping zones are not published in the search results and must come from the module manual.",
+   "status": "secondary",
+   "sources": [
+    "https://store.astm.org/e1830-15.html",
+    "https://webstore.iec.ch/publication/24310",
+    "https://canalsolar.com.br/en/mechanical-load-tests-of-photovoltaic-modules/"
+   ]
+  },
+  {
+   "id": "R-015",
+   "date": "2026-12-05",
+   "topic": "09 Roof structural assessment and ballast limits",
+   "question": "What do US municipal rules require for roof live load, dead load and fixing of rooftop PV arrays and ballast?",
+   "finding": "Portland (Oregon, US) treats module self-weight and ballast as dead load and requires the structure to be checked with and without the array; roof live load need not be applied under panels where clearance is 24 inches or less. Panels must be bolted, welded or otherwise positively fastened, without credit for friction from gravity, so ballast friction cannot be relied on for stability.",
+   "status": "secondary",
+   "sources": [
+    "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations"
+   ]
+  },
+  {
+   "id": "R-016",
+   "date": "2026-12-05",
+   "topic": "09 Roof structural assessment and ballast limits",
+   "question": "What ballast and structural checks apply to ballasted PV on flat roofs in the UK?",
+   "finding": "A UK guide notes ballast, not the modules, usually governs the roof assessment, and that ballast sits at perimeters and corners where wind uplift is highest. It cites a 0.3 static friction coefficient where the roof surface is unknown and a 1.35 partial factor for roof-mounted solar, and states that under MCS MIS 3002 Version 6.0 ballasted flat-roof systems need structural engineer verification. BRE Digest 489 requires a structural check where added load exceeds 15 percent.",
+   "status": "secondary",
+   "sources": [
+    "https://www.designingbuildings.co.uk/wiki/Ballasted_solar_PV_on_flat_roofs",
+    "https://www.designingbuildings.co.uk/wiki/Structural_assessment_for_rooftop_solar_PV"
+   ]
+  },
+  {
+   "id": "R-017",
+   "date": "2026-12-05",
+   "topic": "10 Waterproofing of roof penetrations",
+   "question": "What guidance exists for sealing and flashing roof penetrations made by PV mounts?",
+   "finding": "A PNNL resource guide recommends that every new roof penetration for a solar bracket receives proper flashing (boot or collar type) as standard practice, and treats penetrations as weak points for water entry. Patent background sections describe sealant that can crack or deteriorate, and lag-bolt holes that must be sealed around threads. No formal code clause was found; the racking manufacturer's manual and local roofing code govern.",
+   "status": "secondary",
+   "sources": [
+    "https://basc.pnnl.gov/resource-guides/flashing-penetrations-existing-roofs",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10801209"
+   ]
+  },
+  {
+   "id": "R-018",
+   "date": "2026-12-05",
+   "topic": "11 Ground mount foundations and soil studies",
+   "question": "What foundation load tests and soil investigations are used for ground-mounted PV piles?",
+   "finding": "There is no consensus standard for PV pile foundations (DNV). Practice includes tension and lateral tests on trial piles or screws, often two per location, with torque tested for ground screws (Terrasmart). Eurocode 7 expects pile load tests where no comparable experience exists. Uplift from wind is often governing, and test results from one zone should not be assumed for another with different ground.",
+   "status": "secondary",
+   "sources": [
+    "https://www.dnv.com/article/sinking-solar-230080/",
+    "https://www.designingbuildings.co.uk/wiki/Structural design of ground-mounted solar PV arrays",
+    "https://pv-magazine-usa.com/2025/07/14/a-foundation-for-peak-production-in-utility-scale-solar/"
+   ]
+  },
+  {
+   "id": "R-019",
+   "date": "2026-12-05",
+   "topic": "12 Setbacks, walkways and fire access by country",
+   "question": "What fire access, pathway and vegetation clearance rules apply to PV arrays in the US (IFC/IRC-based codes and local amendments)?",
+   "finding": "The 2018/2020 IFC solar section (numbered 1204, later 1205 in California) requires a clear, brush-free area of 10 feet around ground-mounted arrays, with California counties adding stricter rules (Kings County: 30 feet in SRA, grass under 4 inches). Local rooftop rules often require a 36-inch pathway from eave to ridge (Bloomington, MN) and 18 to 36 inch ridge setbacks depending on array coverage (Leon County, FL). Roofs at or below 2:12 pitch are often exempt. Setback rules differ by county, and wording was taken from secondary sources.",
+   "status": "secondary",
+   "sources": [
+    "https://www.countyofkingsca.gov/home/showpublisheddocument/31623/638239953464670000",
+    "https://sbcfire.com/ground-mounted-solar-array-guidelines",
+    "https://www.bloomingtonmn.gov/sites/default/files/2023-08/Commerical%20Solar%20PV%20Rooftop%20Access%20and%20Pathway%20Requiements.pdf",
+    "https://cms.leoncountyfl.gov/Portals/0/DeptFiles/DSEM/Building/Residential Roof Access Requirements.pdf",
+    "https://www.law.cornell.edu/regulations/minnesota/Minn-R-7511-1204"
+   ]
+  },
+  {
+   "id": "R-020",
+   "date": "2026-12-05",
+   "topic": "12 Setbacks, walkways and fire access by country",
+   "question": "What setback and fire access rules apply to PV arrays outside the US (EU, UK, Australia, Latin America, Asia, Africa)?",
+   "finding": "No source giving non-US setback or fire access values was found in this search. The only non-US fire item is Brazil's ABNT NBR 17193 (2025) on fire-fighting systems for PV installations, which was seen as a listing without its clauses.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-021",
+   "date": "2026-12-05",
+   "topic": "13 Work at height and electrical safety during installation",
+   "question": "What work-at-height and electrical isolation rules apply to PV installers in Australia and Canada?",
+   "finding": "Victoria (Australia) guidance calls falls from height the most serious risk in PV installation; NSW findings rank edge protection or scaffolding above harnesses, which should be used only when a fall prevention device is not practicable. Victoria requires isolation, lock-out and tag-out before work, and PV installation counts as electrical installation work for licensed electricians. Ontario (Canada) requires guardrails or fall arrest with trained supervision and warns that electric shock can cause a fall. AS/NZS 3000 and AS/NZS 4836 are cited.",
+   "status": "secondary",
+   "sources": [
+    "https://www.safework.nsw.gov.au/__data/assets/pdf_file/0008/965861/Guide-to-solar-safe-installation.pdf",
+    "https://esv.vic.gov.au/industry-guidance/electrical/electrical-technical-information/safely-installing-photovoltaic-pv",
+    "https://www.ontario.ca/page/alert-photovoltaic-systems",
+    "https://www.solar.vic.gov.au/sites/default/files/2023-03/SOL212_Tech-Solutions_S1_Heights_Sheet1.pdf"
+   ]
+  },
+  {
+   "id": "R-022",
+   "date": "2026-12-05",
+   "topic": "14 Permitting and interconnection timelines",
+   "question": "How long do PV permitting and interconnection take in the United States?",
+   "finding": "An NREL sample of residential and small commercial systems found a median full interconnection process of 53 business days (mean 63), with application review and approval averaging 27 business days. A later NREL analysis of 24 states reports approval phases of 10 to 40 business days. A 2026 pv magazine report gives a median of 45 months for 1 to 5 MW projects from permission to operate. Berkeley Lab found local permit decision times differing by a factor of 3 among states for large projects.",
+   "status": "secondary",
+   "sources": [
+    "https://www.eurekalert.org/news-releases/530790",
+    "https://www.nrel.gov:443/docs/fy22osti/81459.pdf",
+    "https://pv-magazine-usa.com/2026/10/05/distributed-solar-interconnection-timelines-stretch-to-nearly-four-years-for-larger-projects/",
+    "https://emp.lbl.gov/news/do-local-authorities-make-faster-large-scale-wind-and-solar-permitting-decisions-state"
+   ]
+  },
+  {
+   "id": "R-023",
+   "date": "2026-12-05",
+   "topic": "14 Permitting and interconnection timelines",
+   "question": "What are the connection timelines for rooftop PV in India and Brazil?",
+   "finding": "India's 2024 national amendments cut the distribution licensee commissioning timeline for rooftop PV from 30 to 15 days; Delhi's 2026 guidelines set 25 days for systems above 10 kW and 10 days up to 10 kW. A Bridge to India survey (older) reports average connection times of 90 to 100 days in some states. In Brazil, ANEEL material says micro-generator injection starts at the later of the connection budget deadline and 120 days after budget issue (2023 presentation). Current REN ANEEL 1.000/2021 values were not confirmed.",
+   "status": "secondary",
+   "sources": [
+    "https://solarquarter.com/2024/02/23/india-enhances-consumer-power-rights-swift-electricity-connections-and-simplified-rooftop-solar-installations/",
+    "https://solarquarter.com/2026/07/20/delhi-unveils-derc-net-metering-guidelines-2026-to-fast-track-rooftop-solar-connections-in-delhi/",
+    "https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-permanentes/cdc/apresentacoes-em-eventos/apresentacoes-de-convidados-em-eventos-em-2023/descumprimento-de-prazos-na-conexao-de-micro-e-minigeracao-de-energia/apresentacao-aneel/view"
+   ]
+  },
+  {
+   "id": "R-024",
+   "date": "2026-12-05",
+   "topic": "14 Permitting and interconnection timelines",
+   "question": "What are the grid connection timelines and approval procedures for PV in Japan and the EU?",
+   "finding": "No official day-based timeline for residential rooftop PV grid connection in Japan was found; 2026 Japanese rules require site-rights documents within two months for approved projects or the reservation lapses. A 2026 vendor blog lists Quebec at 60 to 120 days, unverified. No sourced cross-country average was found for the EU.",
+   "status": "secondary",
+   "sources": [
+    "https://www.orrick.com/en/insights/2026/05/japan-renewables-alert-72",
+    "https://www.pv-magazine.com/2026/10/02/japan-tightens-grid-access-as-battery-queue-reaches-172-gw/"
+   ]
+  },
+  {
+   "id": "R-025",
+   "date": "2026-12-05",
+   "topic": "15 Cable management failures and good practice",
+   "question": "How often do cable management problems cause DC failures in PV systems and what good practice is recommended?",
+   "finding": "A DOE-hosted report cites a Heliovolta dataset of 60,000 field inspections in which 26 percent of DC distribution system failures were due to poor cable management. Standard non-UV-rated plastic ties become brittle; a Panduit lab test reported a tie failing after 3000 hours of UV exposure. Good practice is strain relief and slack for daily thermal movement, protective conduit or UV-resistant trays, and regular inspection. IEC 61914 covers cable cleats including UV resistance.",
+   "status": "secondary",
+   "sources": [
+    "https://www.energy.gov/sites/default/files/2024-07/pv-cable-management-best-practices.pdf",
+    "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/frcb38-sa-eng-build-solar-better/build-solar-better-web-frcb38-sa-eng.pdf",
+    "https://www.hellermanntyton.co.uk/competence-hubs/solar/white-paper-effect-of-uv-radiation-on-cable-ties"
+   ]
+  },
+  {
+   "id": "R-026",
+   "date": "2026-12-05",
+   "topic": "16 MC4 connector mixing and failures",
+   "question": "Are mixed-brand MC4 connectors a documented cause of failure in PV installations?",
+   "finding": "An Australian regulator bulletin reports that national investigations found many PV failures were caused by mating DC connectors of different brands. Sources describe poor mating contact, intermittent locking and higher contact resistance from dimensional mismatch, leading to hot spots and arcing. A manufacturer (Staubli) states its MC4 and MC4-EVO2 are compatible only when its mating instructions are followed, and Multi-Contact does not warrant cross connections. Evidence is mainly industry and vendor material.",
+   "status": "secondary",
+   "sources": [
+    "https://worksafe.nt.gov.au/forms-and-resources/bulletins/electrical-safety-identifying-mismatched-d.c.-connectors-in-solar-pv-installations",
+    "https://www.advancedenergy.org/news/mismatched-connectors-are-a-common-cause-of-safety-and-reliability-issues-in-solar-installations",
+    "https://staubli.com/content/dam/spot/SOL-Bankability-11014310-en.pdf",
+    "https://www.solarquotes.com.au/blog/solar-panel-mc4-plugs-failure/"
+   ]
+  },
+  {
+   "id": "R-027",
+   "date": "2026-12-05",
+   "topic": "17 Drainage, flood and vegetation",
+   "question": "What damage do floods and drainage problems cause in ground-mounted PV plants?",
+   "finding": "The IEA PVPS summary says floods can damage mounting clips, modules, lamination and uproot foundations. Sgurr Energy notes that without drainage, flooding can submerge modules, cable joints and inverter stations, and erode soil on steep slopes. A UK planning submission states that ground cover under the drip line may stay saturated and increase runoff. Vegetation is a recognized output loss factor (grass growth, rodents, waterlogged trenches), and IEA PVPS recommends combining grass cutting with module inspection. No grass height or drainage design values were found.",
+   "status": "secondary",
+   "sources": [
+    "https://iea-pvps.org/wp-content/uploads/2022/11/Final-Executive-Summary-IEA-PVPS-T13-25_2022.pdf",
+    "https://www.sgurrenergy.com/significance-of-storm-drainage-system-on-solar-pv/",
+    "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010168-001403-SLD_Appendix%20F2%20Runoff%20from%20Solar%20Panels%20at%20Lime%20Down%20COMBINED_Optimized.pdf",
+    "https://evoenergy.co.uk/news-updates/common-solar-panel-problems/"
+   ]
+  },
+  {
+   "id": "R-028",
+   "date": "2026-12-05",
+   "topic": "18 Module cleaning methods and water use",
+   "question": "How do cleaning methods compare for soiling losses and water use in PV plants?",
+   "finding": "A controlled test in Kampala (Uganda) found all cleaning methods beat no cleaning, with robotic cleaning giving the highest efficiency; economics depend on scale and local costs. A desert study by a university and an energy company found robots effective for soiling in dry dust. A Rajasthan (India) case reports water use of 600,000 m3 for module cleaning with tariffs doubling in three to four years. A Saudi carport testbed found low-pressure water jets raised output by over 27 percent. Soiling losses in deserts can reach about 1 percent per day (PI Berlin, via pv magazine).",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-magazine-australia.com/2019/02/16/long-read-sweet-sweep-module-cleaning-tech-matures/",
+    "https://www.pv-tech.org/wp-content/uploads/legacy-publication-pdfs/8d0330c11f-keeping-it-clean.pdf",
+    "https://elmi.hbku.edu.qa/en/publications/real-world-performance-and-module-degradation-impacts-of-robotic-/",
+    "https://www.slideshare.net/slideshow/energies-1202923v2/250222820"
+   ]
+  },
+  {
+   "id": "R-029",
+   "date": "2026-12-05",
+   "topic": "19 Preventive maintenance intervals IEC 62446-2",
+   "question": "What preventive maintenance intervals does IEC 62446-2 set for grid-connected PV?",
+   "finding": "IEC 62446-2:2020 covers preventive, corrective and performance-related maintenance for grid-connected PV, with visual inspection (11.2, separate rooftop and ground-mount subsections), component inspection (11.3) and preventive procedures (13.4). Annex F gives an example preventive maintenance schedule, which is the likely source of frequencies. The numeric intervals were not visible in any retrieved source; the full text is needed.",
+   "status": "secondary",
+   "sources": [
+    "https://standards.iteh.ai/catalog/standards/iec/5abb59ea-24ff-4b77-9fce-89df24cbb3d4/iec-62446-2-2020",
+    "https://webstore.iec.ch/publication/27382"
+   ]
+  },
+  {
+   "id": "R-030",
+   "date": "2026-12-05",
+   "topic": "20 Thermography inspection IEC TS 62446-3",
+   "question": "What requirements does IEC TS 62446-3 set for infrared inspection of PV modules and plants?",
+   "finding": "IEC TS 62446-3:2017 defines outdoor infrared thermography of PV modules and plants in operation, with minimum camera requirements (Table 1), required inspection conditions (Table 3) and abnormality classes (Table 4). The BSI summary says it can cover cables, contacts, fuses, switches, inverters and batteries, and that it supports fire protection and availability. Numeric camera and irradiance values were not seen; a 2017 edition was found and a newer one was not checked.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/publication/28628",
+    "https://knowledge.bsigroup.com/products/photovoltaic-pv-systems-requirements-for-testing-documentation-and-maintenance-photovoltaic-modules-and-plants-outdoor-infrared-thermography"
+   ]
+  },
+  {
+   "id": "R-031",
+   "date": "2026-12-05",
+   "topic": "21 Capital cost ranges per kWp by segment and region",
+   "question": "What are current installed cost ranges for utility-scale and commercial PV by region, with year?",
+   "finding": "IRENA's 2024 summary puts the global total installed cost of solar PV at USD 691/kW; a secondary article quotes country figures of about 525 USD/kW (India), 591 USD/kW (China) and 1,058 USD/kW (US) which were not checked against IRENA. In the US, SEIA/Wood Mackenzie reports commercial systems at 1.77 USD/Wdc in Q2 2026 and utility-scale fixed-tilt at 0.95 USD/Wdc. Vendor estimates for the US commercial segment range from 1.60 to 2.80 USD/W. No per-kWp figure for Latin America, Africa or Asia was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+    "https://pv-magazine-usa.com/2026/09/24/u-s-solar-system-pricing-rises-for-utility-and-commercial-projects-as-residential-costs-decline/",
+    "https://www.energy.gov/cmei/systems/solar-photovoltaic-system-cost-benchmarks?ref=ampmyhome.com"
+   ]
+  },
+  {
+   "id": "R-032",
+   "date": "2026-12-05",
+   "topic": "22 Operation and maintenance cost per kWp-year",
+   "question": "What is the operation and maintenance cost per kW-year for PV plants?",
+   "finding": "NREL benchmarks (2017 to 2018) gave utility-scale O&M of 14 to 20 USD/kW-year for single-axis trackers and 13 to 17 USD/kW-year for fixed tilt, including inverter replacement. NREL cites 10 USD/kW-year as an achievable target. These values are dated; the current DOE SETO benchmark workbook was not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://nrel.gov/docs/fy20osti/74840.pdf",
+    "https://www.energy.gov/eere/solar/solar-photovoltaic-system-cost-benchmarks"
+   ]
+  },
+  {
+   "id": "R-033",
+   "date": "2026-12-05",
+   "topic": "23 Warranties and insurance practice",
+   "question": "What are typical PV module product and performance warranty terms?",
+   "finding": "Module warranties usually have a product warranty covering manufacturing faults and a performance warranty guaranteeing output over time. Typical terms cited: first-year degradation of about 1 to 2.5 percent, then 0.25 to 0.5 percent per year; one manufacturer offers 25-year product and 30-year performance warranties for European rooftop modules; another guarantees 92 percent of power at year 25 (0.25 percent per year). Installation defects fall under the installer's workmanship warranty.",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-tech.org/pv-module-warranties-separating-fact-from-fiction",
+    "https://blog.heatspring.com/whats-the-difference-between-a-product-and-performance-pv-module-warranty/",
+    "https://www.suntech-power.com/wp-content/uploads/download/Product-Warranty/2026-Special-for-Global-Market-EN.pdf"
+   ]
+  },
+  {
+   "id": "R-034",
+   "date": "2026-12-05",
+   "topic": "23 Warranties and insurance practice",
+   "question": "What are the insurance practices and premium levels for utility or rooftop PV plants?",
+   "finding": "No source on PV plant insurance practice, coverage or premium levels was found in the searches performed.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-035",
+   "date": "2026-12-05",
+   "topic": "24 End of life and recycling rules",
+   "question": "What recovery and recycling targets apply to PV panels under the EU WEEE Directive?",
+   "finding": "The EEA page states that the WEEE Directive (2012/19/EU) sets targets for recovery and recycling or preparing for reuse of PV panels, recovering 85 percent of collected PV panel waste. It also states there is a lack of recycling capacity for green energy technologies. The Commission 2025 evaluation found about 40 percent of all WEEE recycled, not PV-specific, and a 2026 Lund thesis reports weak municipal collection for heavy, fragile panels.",
+   "status": "secondary",
+   "sources": [
+    "https://www.eea.europa.eu/en/european-zero-pollution-dashboards/indicators/recycling-from-green-technology",
+    "https://environment.ec.europa.eu/news/new-evaluation-looks-how-improve-weee-directive-2025-07-02_en",
+    "https://lup.lub.lu.se/student-papers/record/9247861/file/9247862.pdf"
+   ]
+  },
+  {
+   "id": "R-036",
+   "date": "2026-12-05",
+   "topic": "25 Quality assurance at factory and site, typical defects",
+   "question": "Which defects does factory electroluminescence (EL) inspection detect in PV modules?",
+   "finding": "EL inspection is the main factory check because visual inspection misses subtle defects; it detects cracks, broken pieces, false welds, short circuits, inactive areas, weak cells and grid-line interruptions. One vendor system inspects before lamination so cells can be reworked. A 2025 ISES study found defects mostly related to cell quality and construction processes. Brazil's ABNT NBR 17258 gives EL criteria for c-Si modules but is not mandatory. Site-acceptance EL defect data was not found.",
+   "status": "secondary",
+   "sources": [
+    "https://proceedings.ises.org/conference/swc2025/papers/swc2025-0213-Oliveira.pdf",
+    "https://www.pv-tech.org/electroluminescence_inspection_system_from_vitronic_provides_solar_cell_def"
+   ]
+  },
+  {
+   "id": "R-037",
+   "date": "2026-12-05",
+   "topic": "26 Transport, storage and handling damage (microcracks)",
+   "question": "What breakage or microcrack rates are reported for PV modules during transport, storage and handling?",
+   "finding": "No quantitative breakage or microcrack rate for transport, storage or handling was found in the searches performed. Handling-load studies (ISFH and Hanwha Q CELLS) and a transport study (ISFH and TUV Rheinland) exist, but their figures were not retrieved.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-038",
+   "date": "2026-12-05",
+   "topic": "26 Transport, storage and handling damage (microcracks)",
+   "question": "What causes microcracks in PV modules during handling, installation and transport?",
+   "finding": "Cell damage can occur at manufacturing, shipping and storage, installation and operation, and many cracks are invisible without electroluminescence. An ISFH and Hanwha Q CELLS study observed installations and tested handling sequences such as dropping a module from carrying height to quantify cell cracking. Some cracks begin during manufacturing and are present when modules leave the factory.",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-tech.org/wp-content/uploads/legacy-publication-pdfs/d425f064d1-impact-of-installation-handling-on-cell-cracks-and-power-loss-of-pv-modules.pdf",
+    "https://www.pv-magazine.com/2020/12/29/looking-into-the-cracks/"
+   ]
+  }
+ ]
+}

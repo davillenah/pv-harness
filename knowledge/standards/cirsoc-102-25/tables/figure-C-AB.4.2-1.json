@@ -1,0 +1,64 @@
+{
+ "id": "figure-C-AB.4.2-1",
+ "title": "Service wind speed map (annual probability 0.02) and recurrence conversion factors",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   247
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "wind speed",
+  "service",
+  "recurrence",
+  "return period",
+  "map"
+ ],
+ "grids": [
+  {
+   "name": "conversion",
+   "columns": [
+    "mean_recurrence_years",
+    "factor"
+   ],
+   "rows": [
+    [
+     500,
+     1.23
+    ],
+    [
+     200,
+     1.14
+    ],
+    [
+     100,
+     1.07
+    ],
+    [
+     50,
+     1.0
+    ],
+    [
+     25,
+     0.93
+    ],
+    [
+     10,
+     0.84
+    ],
+    [
+     5,
+     0.78
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "The map gives 3-second gust speeds in m/s at 10 m, exposure C; contours from 36 to 66 m/s are not digitised: read them on the page.",
+  "Mountain terrain, gorges, headlands and special wind regions are examined separately.",
+  "Islands and coastal areas beyond the last contour use the last coastal contour. Linear interpolation between contours.",
+  "Speeds are associated with an annual probability of 0.02."
+ ]
+}

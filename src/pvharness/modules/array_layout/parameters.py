@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.core.parameters import ParameterReader
+from pvharness.shared import implantation
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class PvModule:
 class Parameters:
     reference_module: PvModule
     text: dict
+    areas: tuple = ()  # empty: the single reference structure
 
 
 def parse(raw):
@@ -22,4 +24,5 @@ def parse(raw):
     reference = root.section("reference_module")
     module = PvModule(reference.number("length_m", 0.1, 5), reference.number("width_m", 0.1, 5),
                       reference.number("power_w", 1))
-    return Parameters(module, root.section("output_text").data)
+    areas = implantation.parse(root.section("implantation")) if root.raw("implantation", None) else ()
+    return Parameters(module, root.section("output_text").data, areas)

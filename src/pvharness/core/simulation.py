@@ -1,0 +1,187 @@
+"""Numbered simulations: each one is a folder exactly as the final user receives it.
+
+``<project>/simulations/sim-NNN/`` holds one folder per discipline and a summary; everything internal goes to a
+hidden folder inside it. Simulations are never versioned and are never overwritten.
+"""
+import datetime
+import re
+import shutil
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from pvharness.core import templating
+from pvharness.core.council import ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief
+from pvharness.core.errors import CouncilError
+from pvharness.core.hidden import INTERNAL, ensure_internal
+from pvharness.core.language import DEFAULT
+from pvharness.core.pipeline import DRAFT, EXCHANGE_FILE, ISSUABLE, REPORT_FILE, STATUS_FILE, Pipeline
+from pvharness.core.storage import read_json, read_text, write_json, write_text
+
+CONTAINER = {"es": "simulaciones", "en": "simulations"}
+SUMMARY = {"es": "LEEME.md", "en": "README.md"}
+WORDS = {"es": dict(draft="BORRADOR", issuable="EMITIBLE", none="–", nothing="No quedan asuntos abiertos.",
+                    first="Primera simulación", open="Asuntos abiertos", state="Estado"),
+         "en": dict(draft="DRAFT", issuable="ISSUABLE", none="–", nothing="No matter remains open.",
+                    first="First simulation", open="Open matters", state="State")}
+COUNCIL = {"es": {NOT_HELD: "Falta el debate del consejo de soluciones sobre este diseño.",
+                  PROPOSED: "Hay una propuesta del consejo de soluciones que espera su decisión.",
+                  REJECTED: "La última propuesta del consejo de soluciones fue rechazada: falta una alternativa."},
+           "en": {NOT_HELD: "The solution council has not debated this design.",
+                  PROPOSED: "A proposal of the solution council waits for your decision.",
+                  REJECTED: "The latest proposal of the solution council was rejected: an alternative is missing."}}
+COUNCIL_LABEL = {"es": "Consejo de soluciones", "en": "Solution council"}
+COUNCIL_KEY = "council"
+RECORD = "simulation.json"
+TEMPLATES = Path(__file__).parent / "delivery"
+NAME = re.compile(r"^sim-(\d{3,})$")
+
+
+@dataclass(frozen=True)
+class Simulation:
+    number: int
+    directory: Path
+    reports: list
+    status: dict
+
+
+def existing(container):
+    """Simulation folders in numeric order."""
+    if not container.is_dir():
+        return []
+    found = [(int(m.group(1)), p) for p in container.iterdir() if p.is_dir() and (m := NAME.match(p.name))]
+    return [path for _, path in sorted(found)]
+
+
+def latest_number(project_directory):
+    """Number of the newest simulation of a project in any language, or 0."""
+    numbers = [int(NAME.match(path.name).group(1)) for folder in set(CONTAINER.values())
+               for path in existing(Path(project_directory) / folder)]
+    return max(numbers, default=0)
+
+
+def _write_brief(project, number, internal):
+    build, council = internal / "build", Council(project.directory)
+    folder = internal / COUNCIL_KEY
+    folder.mkdir(exist_ok=True)
+    write_text(folder / "brief.md",
+               brief(project.system_type, number, read_json(build / STATUS_FILE), read_json(build / EXCHANGE_FILE),
+                     council.proposals(), council.demands(project.system_type)))
+
+
+def _hold_council(project, number, internal, language):
+    """The simulation stays a draft until the proposal of its own debate is accepted."""
+    build, council = internal / "build", Council(project.directory)
+    status = read_json(build / STATUS_FILE)
+    status["blockers"].pop(COUNCIL_KEY, None)
+    state = council.state(project.system_type, number)
+    if state != ACCEPTED:
+        status["blockers"][COUNCIL_KEY] = [COUNCIL[language][state]]
+    status["state"] = DRAFT if status["blockers"] else ISSUABLE
+    write_json(build / STATUS_FILE, status)
+    entry = council.current(project.system_type, number)
+    if entry:
+        write_text(internal / COUNCIL_KEY / "proposal.md",
+                   f"Status: {entry['status']}. {entry['reason']}".strip() + "\n\n" + entry["summary"] + "\n")
+
+
+def _delivery(manifest, language):
+    folder, name = manifest.delivery.get(language, (manifest.id, manifest.id))
+    return folder, name
+
+
+def _deliver(target, build, manifests, language):
+    for manifest in manifests:
+        folder, name = _delivery(manifest, language)
+        destination = target / folder
+        destination.mkdir(exist_ok=True)
+        shutil.copyfile(build / manifest.id / REPORT_FILE, destination / f"{name}.md")
+        assets = build / manifest.id / "assets"
+        if assets.is_dir() and any(assets.iterdir()):
+            shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)
+
+
+def _figures(exchange):
+    return {o["name"]: o["value"] for m in exchange["modules"] for o in m["outputs"]
+            if isinstance(o["value"], (int, float)) and not isinstance(o["value"], bool)}
+
+
+def _count(status):
+    return sum(len(matters) for matters in status["blockers"].values())
+
+
+def _progress(previous, exchange, status, words):
+    """What changed since the previous simulation: open matters, state and every numeric result."""
+    if previous is None:
+        return [(words["first"], words["none"], words["none"])]
+    build = previous / INTERNAL / "build"
+    before_status, before = read_json(build / STATUS_FILE), _figures(read_json(build / EXCHANGE_FILE))
+    rows = [(words["state"], words[before_status["state"]], words[status["state"]]),
+            (words["open"], _count(before_status), _count(status))]
+    now = _figures(exchange)
+    for name in sorted(set(before) | set(now)):
+        old, new = before.get(name), now.get(name)
+        if old != new:
+            rows.append((name, words["none"] if old is None else f"{old:.6g}",
+                         words["none"] if new is None else f"{new:.6g}"))
+    return rows
+
+
+def _summary(target, number, project, manifests, language, previous, build):
+    words, status = WORDS[language], read_json(build / STATUS_FILE)
+    rows = lambda items: "\n".join("| " + " | ".join(str(c) for c in row) + " |" for row in items)
+    documents = [(*_delivery(m, language), len(status["blockers"].get(m.id, ()))) for m in manifests]
+    matters = [f"- **{_delivery(self_, language)[1]}:** {text}" for self_ in manifests
+               for text in status["blockers"].get(self_.id, ())]
+    matters += [f"- **{COUNCIL_LABEL[language]}:** {text}" for text in status["blockers"].get(COUNCIL_KEY, ())]
+    template = TEMPLATES / ("template.md" if language == DEFAULT else f"template.{language}.md")
+    markers = dict(NUMBER=f"{number:03d}", PROJECT=project.id, DATE=datetime.date.today().isoformat(),
+                   SYSTEM=project.system_type, STATE=words[status["state"]], OPEN=_count(status),
+                   ROWS_DOCUMENTS=rows(documents),
+                   ROWS_PROGRESS=rows(_progress(previous, read_json(build / EXCHANGE_FILE), status, words)),
+                   LIST_BLOCKERS="\n".join(matters) or words["nothing"])
+    write_text(target / SUMMARY[language], templating.render(read_text(template), markers))
+    return status
+
+
+def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=None):
+    """Run the whole design into the next ``sim-NNN`` folder. A failed run leaves no folder behind."""
+    container = project.directory / CONTAINER[language]
+    container.mkdir(parents=True, exist_ok=True)
+    write_text(container / ".gitignore", "*\n")
+    earlier = existing(container)
+    number = int(NAME.match(earlier[-1].name).group(1)) + 1 if earlier else 1
+    target = container / f"sim-{number:03d}"
+    target.mkdir()
+    try:
+        internal = ensure_internal(target)
+        build = internal / "build"
+        isolated = replace(project, publish={})
+        reports = Pipeline(isolated, registry, build_directory=build, draw_figures=draw_figures, transport=transport,
+                           report_language=language).run()
+        shutil.copytree(project.directory / "inputs", internal / "inputs")
+        write_json(internal / "project.json", read_json(project.directory / "project.json"))
+        manifests = sorted((registry.get(r.module_id) for r in reports), key=lambda m: _delivery(m, language))
+        _deliver(target, build, manifests, language)
+        write_json(internal / RECORD, dict(language=language, modules=[m.id for m in manifests]))
+        _write_brief(project, number, internal)
+        _hold_council(project, number, internal, language)
+        status = _summary(target, number, project, manifests, language, earlier[-1] if earlier else None, build)
+    except BaseException:
+        shutil.rmtree(target, ignore_errors=True)
+        raise
+    return Simulation(number, target, reports, status)
+
+
+def refresh(project, registry, number):
+    """Bring one simulation up to date after its debate: council record, state and summary."""
+    for language, folder in CONTAINER.items():
+        earlier = existing(project.directory / folder)
+        target = project.directory / folder / f"sim-{number:03d}"
+        record = target / INTERNAL / RECORD
+        if target in earlier and record.is_file() and read_json(record)["language"] == language:
+            internal, position = target / INTERNAL, earlier.index(target)
+            manifests = [registry.get(name) for name in read_json(record)["modules"]]
+            _hold_council(project, number, internal, language)
+            return _summary(target, number, project, manifests, language,
+                            earlier[position - 1] if position else None, internal / "build")
+    raise CouncilError(f"simulation {number:03d} cannot be updated: run a new one")

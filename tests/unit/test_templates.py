@@ -13,6 +13,16 @@ SECTIONS = {
                        "Results", "Conclusions", "References", "Annexes"),
 }
 SYNTHESIS = "consolidated_report"
+# a tender specification is not a calculation report: it has its own structure
+SPECIFICATION = "technical_specification"
+SPECIFICATION_SECTIONS = {
+    "template.md": ("Objeto", "Alcance", "Normas aplicables", "Condiciones del sitio y de diseño",
+                    "Especificaciones de los equipos", "Ejecución de la obra", "Ensayos y puesta en marcha",
+                    "Documentación a entregar", "Plazos y garantías", "Recepción", "Anexos"),
+    "template.en.md": ("Purpose", "Scope", "Applicable standards", "Site and design conditions",
+                       "Equipment specifications", "Execution of the works", "Tests and commissioning",
+                       "Documents to be delivered", "Schedule and warranties", "Acceptance", "Annexes"),
+}
 
 
 def visible(path):
@@ -31,6 +41,8 @@ class TemplateFormatTest(unittest.TestCase):
             expected = SECTIONS[name]
             if module == SYNTHESIS:
                 expected = (expected[0], *expected[-3:])
+            if module == SPECIFICATION:
+                expected = SPECIFICATION_SECTIONS[name]
             found = [title for title in re.findall(r"^# (.+?)\s*$", text, re.M) if title in expected]
             with self.subTest(module=module, template=name):
                 self.assertEqual(tuple(found), expected)

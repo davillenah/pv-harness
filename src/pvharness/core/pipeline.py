@@ -4,8 +4,9 @@ import shutil
 from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
-from pvharness.core import language, templating
+from pvharness.core import clause_library, clauses, language, templating
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError
+from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
 from pvharness.core.localization import translate
 from pvharness.core.publishing import publish
@@ -16,6 +17,9 @@ REPORT_FILE = "report.md"
 RESULTS_FILE = "results.json"
 OUTPUTS_FILE = "outputs.json"
 EXCHANGE_FILE = "exchange.json"
+SYSTEM_TYPE = "system.type"  # given by the project, published by no module
+STATUS_FILE = "status.json"
+DRAFT, ISSUABLE = "draft", "issuable"
 
 
 @dataclass
@@ -26,6 +30,7 @@ class RunReport:
     warnings: list = field(default_factory=list)
     proposals: list = field(default_factory=list)
     published: list = field(default_factory=list)
+    blockers: list = field(default_factory=list)
 
 
 def execution_order(manifests, available=()):
@@ -45,7 +50,7 @@ def execution_order(manifests, available=()):
         if manifest.id in visiting:
             raise DependencyError(f"circular dependency involving {manifest.id}")
         visiting.add(manifest.id)
-        for name in manifest.requires:
+        for name in (*manifest.requires, *(n for n in manifest.optional if n in publishers)):
             if name in publishers:
                 visit(by_id[publishers[name]])
             elif name not in available:
@@ -70,10 +75,11 @@ class Pipeline:
         default = report_language == language.DEFAULT
         self.build = build_directory or (project.build_path if default else project.build_path / report_language)
         self.draw_figures = draw_figures
-        self.services = Services(project.directory / "cache", transport)
+        self.services = Services(project.cache_path, transport)
 
     def run(self):
         """Always the complete pipeline. Repeats while a module asks to change an earlier decision."""
+        ensure_internal(self.project.directory)
         with language.use(self.language):
             return self._settle()
 
@@ -89,10 +95,14 @@ class Pipeline:
         raise FeedbackError(f"design did not settle after {MAX_ITERATIONS} iterations")
 
     def _manifests(self):
-        return [self.registry.get(module_id) for module_id in self.project.modules]
+        manifests = [self.registry.get(module_id) for module_id in self.project.modules]
+        unsuited = [m.id for m in manifests if m.systems and self.project.system_type not in m.systems]
+        if unsuited:
+            raise DependencyError(f"not applicable to a {self.project.system_type} system: {', '.join(unsuited)}")
+        return manifests
 
     def _pass(self):
-        values = self._imported_values()
+        values = {SYSTEM_TYPE: self.project.system_type, **self._imported_values()}
         reports = []
         for manifest in execution_order(self._manifests(), values):
             report = self._run_module(manifest, values)
@@ -112,6 +122,7 @@ class Pipeline:
             report.published = publish(self.project, report.module_id, self.build / report.module_id,
                                        manifest.template, self.language)
         self._write_exchange(reports)
+        self._write_status(reports)
         return reports
 
     def _imported_values(self):
@@ -123,8 +134,11 @@ class Pipeline:
 
     def _run_module(self, manifest, available):
         module = manifest.create()
-        parameters = module.acquire(module.parse(self._inputs(manifest.id)), self.services)
-        results = module.compute(parameters, {name: available[name] for name in manifest.requires})
+        raw = self._inputs(manifest)
+        parameters = module.acquire(module.parse(raw), self.services)
+        requirements = {name: available[name] for name in manifest.requires}
+        requirements.update({name: available[name] for name in manifest.optional if name in available})
+        results = module.compute(parameters, requirements)
         outputs = module.outputs(parameters, results)
         published = tuple(sorted(o.name for o in outputs))
         if published != tuple(sorted(manifest.publishes)):
@@ -133,19 +147,23 @@ class Pipeline:
 
         target = self.build / manifest.id
         template = manifest.template_for(self.language)
-        report = templating.render(read_text(template), module.markers(parameters, results))
+        markers = clauses.with_clauses(raw, module.markers(parameters, results))
+        report = templating.render(read_text(template), markers)
         write_text(target / REPORT_FILE, report)
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
         return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
-                         proposals=module.proposals(parameters, results))
+                         proposals=module.proposals(parameters, results),
+                         blockers=module.blockers(parameters, results))
 
-    def _inputs(self, module_id):
-        raw = read_json(self.project.inputs_path(module_id))
-        if self.language == language.DEFAULT:
-            return raw
-        return translate(raw, read_json(self.project.translation_path(module_id, self.language)), module_id)
+    def _inputs(self, manifest):
+        """Project inputs, translated, with the clauses chosen from the library of the module."""
+        raw = read_json(self.project.inputs_path(manifest.id))
+        if self.language != language.DEFAULT:
+            overlay = self.project.translation_path(manifest.id, self.language)
+            raw = translate(raw, read_json(overlay), manifest.id)
+        return clause_library.apply(raw, manifest.directory, self.language, manifest.id)
 
     def _write_assets(self, manifest, module, parameters, results, directory):
         directory.mkdir(parents=True, exist_ok=True)
@@ -157,6 +175,11 @@ class Pipeline:
             shutil.copytree(translated, directory, dirs_exist_ok=True)
         if self.draw_figures:
             module.figures(parameters, results, directory)
+
+    def _write_status(self, reports):
+        """The set of documents is issuable only when no module reports an open matter."""
+        blockers = {r.module_id: r.blockers for r in reports if r.blockers}
+        write_json(self.build / STATUS_FILE, dict(state=DRAFT if blockers else ISSUABLE, blockers=blockers))
 
     def _write_exchange(self, reports):
         """Single exit point read by harnesses of other disciplines."""

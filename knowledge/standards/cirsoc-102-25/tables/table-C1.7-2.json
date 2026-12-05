@@ -1,0 +1,73 @@
+{
+ "id": "table-C1.7-2",
+ "title": "Davenport classification of terrain roughness",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   46,
+   47
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "roughness",
+  "terrain",
+  "davenport"
+ ],
+ "grids": [
+  {
+   "name": "classes",
+   "columns": [
+    "class",
+    "z0_m",
+    "landscape"
+   ],
+   "rows": [
+    [
+     1,
+     0.0002,
+     "sea, lake, flat featureless land with several km of free fetch"
+    ],
+    [
+     2,
+     0.005,
+     "smooth: no notable obstacles, little vegetation"
+    ],
+    [
+     3,
+     0.03,
+     "open: low vegetation, isolated obstacles at least 50 heights apart"
+    ],
+    [
+     4,
+     0.1,
+     "roughly open: low crops or occasional obstacles at least 20 heights apart"
+    ],
+    [
+     5,
+     0.25,
+     "rough: high or mixed crops; porous obstacles 12 to 15 heights apart, low solid objects 8 to 12 heights apart"
+    ],
+    [
+     6,
+     0.5,
+     "very rough: many large obstacle groups about 8 heights apart, low buildings 3 to 7 heights apart"
+    ],
+    [
+     7,
+     1.0,
+     "skimming: regular large obstacles with gaps of the order of their height"
+    ],
+    [
+     8,
+     ">= 2",
+     "chaotic: city centres, irregular large forests; wind tunnel advised"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "z0 = 0.5 * Hob * Sob / Aob"
+ ],
+ "notes": []
+}

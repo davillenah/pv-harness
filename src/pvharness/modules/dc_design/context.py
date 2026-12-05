@@ -29,6 +29,9 @@ def build(r):
                                int(unit["strings_per_mppt"]))
     conditions = r["design.conditions"]
     plan = tuple(tuple(lengths) for lengths in r["array.string_plan"])
+    frame = r["layout.frame"]
+    positions = tuple((p["area"], p["east_m"], p["north_m"]) for p in r["layout.placements"]) \
+        if frame["user_defined"] else ()
     site = domain.Site(module, inverter, plan, r["layout.pitch"], r["structure.geometry"]["length_m"],
-                       conditions["current_factor"])
+                       conditions["current_factor"], positions, frame["row_bearing_deg"])
     return Context(site, sheet, unit, conditions, electrical, r["layout.module_count"])

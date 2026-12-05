@@ -37,30 +37,45 @@ class Presenter:
             "MODULE_WEIGHT": number(a.module_weight_kg, 1), "BASIC_SPEED": number(c.speed_m_s, 1),
             "BASIC_SPEED_SHORT": compact(c.speed_m_s), "EXPOSURE": p.exposure.adopted,
             "TOPOGRAPHY_FACTOR": number(c.topography), "DIRECTIONALITY_FACTOR": number(c.directionality),
-            "IMPORTANCE_FACTOR": number(c.importance), "GUST_FACTOR": number(c.gust),
+            "RISK_CATEGORY": c.risk_category, "ALTITUDE": compact(c.ground_altitude_m),
+            "ALTITUDE_FACTOR": number(self.s.ke, 3), "GUST_FACTOR": number(c.gust),
+            "SERVICE_DIVISOR": number(c.service_divisor, 1),
         }
 
     def _pressures(self):
-        s, zones = self.s, self.s.zones
+        s, zones, v = self.s, self.s.zones, self.s.validity
+        low, high = self.p.limits.height_ratio
+        key = "inside" if v.inside else "accepted" if v.accepted else "outside"
         return {
             "KZ": number(s.kz, 3), "QH": number(s.qh_n_m2, 0), "QH_KPA": number(s.qh_n_m2 / 1000, 3),
             "QH_KPA_SHORT": number(s.qh_n_m2 / 1000), "QH_G": number(s.qh_n_m2 * self.p.climate.gust / 1000, 3),
-            "COEF_A": number(zones["A"].cmin0, 1),
-            "SUCTION_EDGE": number(-zones["C"].envelope_kpa), "SUCTION_INTERIOR": number(-zones["A"].envelope_kpa),
+            "SUCTION_EDGE": number(-zones["B"].envelope_kpa), "SUCTION_INTERIOR": number(-zones["A"].envelope_kpa),
+            "SUCTION_FASTENER": number(-zones["C"].envelope_kpa),
             "SUCTION_GLOBAL": number(-zones["G"].envelope_kpa), "PRESSURE_EDGE": number(zones["B"].down_kpa),
+            "HEIGHT_RATIO": number(v.height_ratio), "RATIO_LOW": number(low), "RATIO_HIGH": number(high, 1),
+            "ZONE_WIDTH": number(v.zone_width_m),
+            "RANGE_NOTE": self.text["range"][key].format(ratio=number(v.height_ratio),
+                                                         acceptance=self.p.limits.acceptance),
         }
 
     def _resultants(self):
         s, f = self.s, self.p.fixing
+        strength = self.p.climate.service_divisor
+        case, windward, leeward = s.moment_case
         return {
+            "DOWN_KN_W": grouped(s.downforce_kn * strength), "UPLIFT_KN_W": grouped(s.uplift_kn * strength),
+            "UPLIFT_OPEN_KN_W": grouped(s.uplift_open_kn * strength),
+            "HORIZONTAL_KN_W": grouped(s.horizontal_kn * strength), "FRICTION_KN_W": grouped(s.friction_kn * strength),
+            "OVERTURNING_W": number(s.overturning_knm_m * strength),
+            "MINIMUM_KN": grouped(s.minimum_horizontal_kn), "MINIMUM_KN_W": grouped(s.minimum_horizontal_kn * strength),
+            "MOMENT_CASE": self.text["cases"].get(case, case), "CN_WINDWARD": number(windward),
+            "CN_LEEWARD": number(leeward), "FRICTION_SURFACES": str(f.friction_surfaces),
             "DEAD_KPA": number(s.dead_load_kpa), "DEAD_KN": grouped(s.dead_load_kn),
             "DEAD_LINE": number(s.dead_load_kpa * self.array.chord_m), "DOWN_KN": grouped(s.downforce_kn),
             "DOWN_LINE": number(s.line_down), "UPLIFT_KN": grouped(s.uplift_kn),
             "UPLIFT_LINE": number(s.line_uplift), "UPLIFT_OPEN_KN": grouped(s.uplift_open_kn),
             "HORIZONTAL_KN": grouped(s.horizontal_kn), "FRICTION_KN": grouped(s.friction_kn),
-            "FRICTION_COEF": latex(number(f.friction_coefficient)),
-            "CENTER_FRACTION": latex(number(f.pressure_center_fraction, 1)),
-            "CENTER_M": number(s.pressure_center_m), "ECCENTRICITY": number(s.eccentricity_m),
+            "FRICTION_COEF": latex(number(f.friction_coefficient)), "ECCENTRICITY": number(s.eccentricity_m),
             "OVERTURNING": number(s.overturning_knm_m),
             "TRIBUTARY": number(self.array.chord_m / f.rails_per_row, 3),
             "CONTINUITY": number(f.continuity_factor, 1),
@@ -76,7 +91,7 @@ class Presenter:
         c, zones = self.s.capacity, self.s.zones
         design = lambda value: "-" if value is None else number(value)
         load = lambda value: "-" if value is None else grouped(value)
-        edge = max(c.suction_by_zone[z] for z in "BC")
+        edge = c.suction_by_zone["B"]
         key = "unknown" if c.rear_kpa is None else "ok" if c.all_ok else "fail"
         fields = dict(edge=number(edge), rear=design(c.rear_kpa), required=number(edge * self.p.fixing.safety_factor, 1))
         rows = [(self.text["check"]["down"], self.s.capacity.down_max_kpa, c.front_kpa, c.front_ok),
@@ -107,8 +122,10 @@ class Presenter:
         zone_rows = [table_row(self.text["zones"][k], number(s.zones[k].cmax, 1), number(s.zones[k].cmin0, 1),
                                number(s.zones[k].cmin1, 1), number(s.zones[k].down_kpa),
                                number(s.zones[k].envelope_kpa)) for k in ZONES]
-        reaction_rows = [table_row(number(r["s"]), number(r["interior_up"], 1), number(r["borde_up"], 1),
-                                   number(r["interior_dw"], 1), number(r["borde_dw"], 1)) for r in s.reactions]
+        strength = self.p.climate.service_divisor
+        keys = ("interior_up", "borde_up", "interior_dw", "borde_dw")
+        reaction_rows = [table_row(number(r["s"]), *(number(r[k] * strength, 1) for k in keys))
+                         for r in s.reactions]
         tilt_rows = [table_row(compact(r["theta"]), number(r["glob_up"]), number(r["glob_dw"]), number(r["loc_up"]),
                                number(r["loc_dw"])) for r in s.sensitivity]
         exposure_rows = [table_row(self.text["exposures"].get(k, k), number(v / 1000, 3))

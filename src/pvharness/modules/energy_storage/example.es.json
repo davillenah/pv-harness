@@ -1,0 +1,98 @@
+{
+  "loads": [
+    {
+      "name": "Iluminación",
+      "quantity": 10,
+      "power_w": 15,
+      "hours_per_day": 5,
+      "simultaneity": 1.0,
+      "surge_factor": 1.0,
+      "essential": true
+    },
+    {
+      "name": "Heladera",
+      "quantity": 1,
+      "power_w": 150,
+      "hours_per_day": 10,
+      "simultaneity": 1.0,
+      "surge_factor": 4.0,
+      "essential": true
+    },
+    {
+      "name": "Bomba de agua",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_per_day": 2,
+      "simultaneity": 1.0,
+      "surge_factor": 3.0,
+      "essential": false
+    }
+  ],
+  "battery": {
+    "depth_of_discharge": 0.8,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "unit_capacity_kwh": 5.0,
+    "max_discharge_c": 0.5,
+    "autonomy_days": 2,
+    "backup_hours": 4
+  },
+  "performance_ratio": 0.75,
+  "inverter": {
+    "efficiency": 0.93,
+    "power_margin": 1.25
+  },
+  "generator_kw": null,
+  "output_text": {
+    "yes": "Sí",
+    "no": "No",
+    "undefined": "No se prevé",
+    "systems": {
+      "off-grid": "aislado de la red",
+      "hybrid": "híbrido, con red y baterías"
+    },
+    "months": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ],
+    "headers": {
+      "loads": [
+        "Carga",
+        "Cantidad",
+        "Potencia [W]",
+        "Horas/día",
+        "Simultaneidad",
+        "Energía [kWh/día]",
+        "Esencial"
+      ],
+      "months": [
+        "Mes",
+        "Generación [kWh/día]",
+        "Necesidad [kWh/día]",
+        "Excedente [kWh]",
+        "Déficit [kWh]"
+      ]
+    },
+    "verdict": {
+      "grid": "La red cubre el déficit anual de {deficit} kWh.",
+      "autonomous": "El generador fotovoltaico cubre la demanda media en todos los meses.",
+      "generator": "El grupo electrógeno cubre un déficit anual de {deficit} kWh, con unas {hours} horas de marcha equivalentes a plena potencia.",
+      "unmet": "**La demanda no queda cubierta:** faltan {deficit} kWh al año y no hay una fuente de respaldo suficiente."
+    },
+    "blockers": {
+      "unmet": "La demanda no queda cubierta en todos los meses.",
+      "discharge": "El banco de baterías no puede entregar la potencia requerida.",
+      "scope": "El diseño eléctrico de las baterías, el regulador, el inversor y sus protecciones no está cubierto."
+    }
+  }
+}

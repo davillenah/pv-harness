@@ -1,0 +1,61 @@
+{
+ "id": "figure-4.5-5",
+ "title": "External pressure coefficients Cp on roofs of circular silos and tanks, main wind force resisting system",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   145
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "silo",
+  "tank",
+  "roof"
+ ],
+ "grids": [
+  {
+   "name": "roof",
+   "columns": [
+    "zone",
+    "Cp"
+   ],
+   "rows": [
+    [
+     "1",
+     -0.8
+    ],
+    [
+     "2",
+     -0.5
+    ]
+   ]
+  },
+  {
+   "name": "zone_1_length_b",
+   "columns": [
+    "H_over_D",
+    "b"
+   ],
+   "rows": [
+    [
+     "0.25",
+     "0.2D"
+    ],
+    [
+     "0.5",
+     "0.5D"
+    ],
+    [
+     ">= 1.0",
+     "0.1h + 0.6D"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "D <= 40 m and 0.25 <= H/D < 4. b applies to mean roof slopes below 10 degrees; linear interpolation. Conical roofs from 10 to 30 degrees: zone 1 is 0.6D, zone 2 is 0.4D.",
+  "Applies to h <= 40 m."
+ ]
+}

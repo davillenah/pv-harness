@@ -19,7 +19,7 @@ def select(exchange, names):
 
 
 def write_handover(project, profile_path):
-    """Writes ``build/handoff/<profile>.json`` from the last run of the project."""
+    """Writes ``.pvharness/build/handoff/<profile>.json`` from the last run of the project."""
     reader = ParameterReader(read_json(profile_path), "profile")
     exchange = read_json(project.build_path / "exchange.json")
     outputs = select(exchange, reader.raw("outputs"))

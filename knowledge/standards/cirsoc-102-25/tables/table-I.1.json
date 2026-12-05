@@ -1,0 +1,145 @@
+{
+ "id": "table-I.1",
+ "title": "Force coefficients for rounded prismatic shapes",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   266,
+   267,
+   268
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "force",
+  "prism",
+  "section",
+  "rounded",
+  "structural member"
+ ],
+ "grids": [
+  {
+   "name": "coefficients",
+   "columns": [
+    "section",
+    "condition",
+    "Cf_Vzb_below_4",
+    "Cf_Vzb_above_10"
+   ],
+   "rows": [
+    [
+     "circle",
+     "rough or with projections",
+     1.2,
+     1.2
+    ],
+    [
+     "circle",
+     "smooth",
+     1.2,
+     0.6
+    ],
+    [
+     "ellipse",
+     "b/d = 1/2",
+     0.7,
+     0.3
+    ],
+    [
+     "ellipse",
+     "b/d = 2",
+     1.7,
+     1.5
+    ],
+    [
+     "square",
+     "b/d = 1, r/b = 1/3",
+     1.2,
+     0.6
+    ],
+    [
+     "square",
+     "b/d = 1, r/b = 1/16",
+     1.3,
+     0.7
+    ],
+    [
+     "rectangle",
+     "b/d = 1/2, r/b = 1/2",
+     0.4,
+     0.3
+    ],
+    [
+     "rectangle",
+     "b/d = 1/2, r/b = 1/6",
+     0.7,
+     0.7
+    ],
+    [
+     "rectangle",
+     "b/d = 2, r/b = 1/12",
+     1.9,
+     1.9
+    ],
+    [
+     "rectangle",
+     "b/d = 2, r/b = 1/4",
+     1.6,
+     0.6
+    ],
+    [
+     "square on edge",
+     "r/a = 1/3",
+     1.2,
+     0.5
+    ],
+    [
+     "square on edge",
+     "r/a = 1/12",
+     1.6,
+     1.6
+    ],
+    [
+     "square on edge",
+     "r/a = 1/48",
+     1.6,
+     1.6
+    ],
+    [
+     "triangle, apex upwind",
+     "r/b = 1/4",
+     1.2,
+     0.5
+    ],
+    [
+     "triangle, apex upwind",
+     "r/b = 1/12",
+     1.4,
+     1.4
+    ],
+    [
+     "triangle, apex upwind",
+     "r/b = 1/48",
+     1.3,
+     1.3
+    ],
+    [
+     "triangle, face upwind",
+     "r/b = 1/4",
+     1.3,
+     0.5
+    ],
+    [
+     "triangle, face upwind",
+     "1/48 < r/b < 1/12",
+     2.1,
+     2.1
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Linear interpolation in Vz*b between the two columns."
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "figure-4.5-8",
+ "title": "Pressure equalization factor gamma_a of panels parallel to the roof",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   149
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "roof",
+  "gamma_a"
+ ],
+ "grids": [
+  {
+   "name": "gamma_a",
+   "columns": [
+    "A_m2",
+    "gamma_a"
+   ],
+   "rows": [
+    [
+     0.1,
+     0.8
+    ],
+    [
+     1,
+     0.8
+    ],
+    [
+     10,
+     0.4
+    ],
+    [
+     100,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Straight lines on a logarithmic area axis."
+ ]
+}

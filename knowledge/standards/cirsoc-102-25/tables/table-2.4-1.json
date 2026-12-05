@@ -1,0 +1,64 @@
+{
+ "id": "table-2.4-1",
+ "title": "Friction coefficients, overhangs and parapets",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   96
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "friction",
+  "parapet",
+  "overhang"
+ ],
+ "grids": [
+  {
+   "name": "friction",
+   "columns": [
+    "surface",
+    "coefficient"
+   ],
+   "rows": [
+    [
+     "smooth, without corrugations or ribs across the wind",
+     0.01
+    ],
+    [
+     "corrugations across the wind",
+     0.02
+    ],
+    [
+     "ribs across the wind",
+     0.04
+    ]
+   ]
+  },
+  {
+   "name": "parapet_GCpn",
+   "columns": [
+    "parapet",
+    "GCpn"
+   ],
+   "rows": [
+    [
+     "windward",
+     1.5
+    ],
+    [
+     "leeward",
+     -1.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "(2.4-4) pp = qp * GCpn, qp at the top of the parapet",
+  "Windward roof overhang, bottom surface: Cp = +0.8, combined with the top surface of figure 2.4-1"
+ ],
+ "notes": [
+  "Parapet values: main wind force resisting system of rigid or flexible buildings with flat, gable or hip roofs; pp = qp * GCpn, with qp at the top of the parapet.",
+  "Roof overhangs (article 2.4.4): positive pressure on the underside of windward overhangs with Cp = +0.8, combined with the top surface pressures of figure 2.4-1."
+ ]
+}

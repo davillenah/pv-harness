@@ -1,5 +1,5 @@
 """Presenter: layout study -> text of every template marker."""
-from pvharness.core.formatting import compact, grouped, number, table_row
+from pvharness.core.formatting import bold, compact, grouped, number, table_row
 from pvharness.modules.array_layout.domain import LANDSCAPE_OPTION, PORTRAIT_OPTION, REFERENCE_OPTION
 
 MINUS = "−"
@@ -10,7 +10,8 @@ def _signed_degrees(value):
 
 
 class Presenter:
-    def __init__(self, parameters, context, study):
+    def __init__(self, parameters, context, study, plan):
+        self.plan = plan
         self.text = parameters.text
         self.context = context
         self.study = study
@@ -19,7 +20,15 @@ class Presenter:
         values = self._inputs()
         values.update(self._options())
         values.update(self._adopted())
+        values.update(TABLE_AREAS=self._areas(), TOTAL_COUNT=str(self.plan.count), TOTAL_KWP=number(self.plan.kwp))
         return values
+
+    def _areas(self):
+        text = self.text["areas"]
+        headers = text["headers"]
+        rows = [table_row(z.id, z.name, text["mode"][z.mode], self.text["orientation_short"][z.orientation], z.count,
+                          number(z.kwp), z.excluded) for z in self.plan.zones]
+        return "\n".join([table_row(*[bold(h) for h in headers]), "|" + "---|" * len(headers), *rows])
 
     def _inputs(self):
         c, g = self.context, self.context.geometry

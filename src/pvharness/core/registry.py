@@ -1,7 +1,7 @@
 """Plugin discovery: any directory holding a ``manifest.json`` is a module."""
 import importlib
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from pvharness.core.errors import ManifestError
@@ -23,6 +23,9 @@ class Manifest:
     requires: tuple
     publishes: tuple
     directory: Path
+    optional: tuple = ()  # outputs used when some module of the project publishes them
+    systems: tuple = ()  # system types the module applies to; empty: all
+    delivery: dict = field(default_factory=dict)  # language -> (folder, document) in a simulation
 
     def template_for(self, language):
         """The default template, or its translated sibling ``template.<language>.md``."""
@@ -55,7 +58,9 @@ def load_manifest(path):
     if not template.is_file():
         raise ManifestError(f"{data['id']}: template not found: {template}")
     return Manifest(data["id"], data["version"], data["title"], data["entry_point"], template,
-                    tuple(data["requires"]), tuple(data["publishes"]), directory)
+                    tuple(data["requires"]), tuple(data["publishes"]), directory,
+                    tuple(data.get("optional", ())), tuple(data.get("systems", ())),
+                    {k: tuple(v) for k, v in data.get("delivery", {}).items()})
 
 
 class Registry:

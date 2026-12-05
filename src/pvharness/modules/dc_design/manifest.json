@@ -4,12 +4,17 @@
   "title": "DC electrical design (FV-MC-07)",
   "entry_point": "pvharness.modules.dc_design.module:DcDesignModule",
   "template": "template.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["07_Diseno_Electrico_DC", "FV-MC-07_Diseno_Electrico_DC"],
+               "en": ["07_DC_Design", "FV-MC-07_DC_Electrical_Design"]},
   "requires": [
     "pv_module.datasheet",
     "pv_module.electrical",
     "design.conditions",
     "structure.geometry",
     "layout.pitch",
+    "layout.frame",
+    "layout.placements",
     "layout.module_count",
     "inverter.unit",
     "array.string_plan"

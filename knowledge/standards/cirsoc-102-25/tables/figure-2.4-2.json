@@ -1,0 +1,163 @@
+{
+ "id": "figure-2.4-2",
+ "title": "External pressure coefficients Cp of circular domes",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   106
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "dome",
+  "roof",
+  "Cp",
+  "approximate"
+ ],
+ "grids": [
+  {
+   "name": "A_hD_over_D_0",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     0.15
+    ],
+    [
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "A_hD_over_D_0.25",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     -1.4
+    ],
+    [
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "A_hD_over_D_ge_1",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     -1.4
+    ],
+    [
+     0.1,
+     -1.7
+    ],
+    [
+     0.33,
+     -1.4
+    ],
+    [
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "B_hD_over_D_0",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     -0.25
+    ],
+    [
+     0.5,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "name": "B_hD_over_D_ge_0.5",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     -0.5
+    ],
+    [
+     0.1,
+     -0.8
+    ],
+    [
+     0.25,
+     -1.2
+    ],
+    [
+     0.5,
+     -1.5
+    ]
+   ]
+  },
+  {
+   "name": "C_hD_over_D_0",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "C_hD_over_D_ge_0.5",
+   "columns": [
+    "f_over_D",
+    "Cp"
+   ],
+   "rows": [
+    [
+     0.05,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Breakpoints read from the curves: approximate to about 0.05.",
+  "Use with q at height hD + f. Two cases: A, interpolate along arcs A-B-C; B, constant value of A up to 25 deg, then interpolate.",
+  "Linear interpolation between hD/D values; f/D below 0.05 uses figure 2.4-1.",
+  "Cp is constant on the dome along arcs of circles perpendicular to the wind.",
+  "theta = 0 at the springline and 90 degrees at the top centre of the dome; f is measured from the springline to the crown.",
+  "The total horizontal shear is not less than that obtained neglecting the wind forces on the roof."
+ ]
+}

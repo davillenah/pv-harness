@@ -1,0 +1,76 @@
+{
+ "id": "table-1.6-1",
+ "title": "Wind directionality factor Kd",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   45
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "directionality",
+  "Kd"
+ ],
+ "grids": [
+  {
+   "name": "kd",
+   "columns": [
+    "structure",
+    "Kd"
+   ],
+   "rows": [
+    [
+     "Buildings: main wind force resisting system",
+     0.85
+    ],
+    [
+     "Buildings: components and cladding",
+     0.85
+    ],
+    [
+     "Arched roofs",
+     0.85
+    ],
+    [
+     "Chimneys, tanks and similar: square",
+     0.9
+    ],
+    [
+     "Chimneys, tanks and similar: hexagonal",
+     0.95
+    ],
+    [
+     "Chimneys, tanks and similar: round",
+     1.0
+    ],
+    [
+     "Chimneys, tanks and similar: octagonal",
+     1.0
+    ],
+    [
+     "Solid signs",
+     0.85
+    ],
+    [
+     "Open signs and lattice frameworks",
+     0.85
+    ],
+    [
+     "Lattice towers: triangular, square, rectangular",
+     0.85
+    ],
+    [
+     "Lattice towers: any other cross section",
+     0.95
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Kd is calibrated with the load combinations of Appendix B and applies only with them (B.3) or with the applicable codes.",
+  "Footnote alpha: Kd = 0.95 is permitted for round or octagonal structures. The page then prints 'structures with non-asymmetric structural systems'; non-axisymmetric is probably meant. Confirm before relying on it.",
+  "The commentary gives 0.95 for chimneys and round tanks, while the table gives 1.00 for round ones."
+ ]
+}

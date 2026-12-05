@@ -1,0 +1,16 @@
+{
+ "id": "cirsoc-102-25",
+ "title": "Argentine regulation of wind action on structures, CIRSOC 102-25",
+ "issuer": "INTI - CIRSOC",
+ "jurisdiction": "Argentina",
+ "source_file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+ "sha256": "801edf11ed05a76006cad958a54b231de997e34dc72f665bdbe55c77102c7cd1",
+ "pages": 292,
+ "note": "Extracted data only. The document is private and not part of the repository. Legal applicability of this edition is not confirmed.",
+ "pending": [
+  {
+   "content": "wind speed maps (isolines not digitised, only the city table), zone sketches, step-by-step procedure tables and the glossary",
+   "pages": []
+  }
+ ]
+}

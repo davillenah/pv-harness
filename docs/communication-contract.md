@@ -24,7 +24,7 @@ The only agreement between harnesses. Each discipline keeps its own engine.
 | `revision` | content hash; a mismatch rejects the file |
 
 ## Exchange file
-`build/exchange.json` holds `discipline`, `project` and `modules` (a list of envelopes).
+`.pvharness/build/exchange.json` holds `discipline`, `project` and `modules` (a list of envelopes).
 
 ## Consuming another discipline
 Save one envelope as JSON, list it in `project.json` under `imports`, and require its output names.

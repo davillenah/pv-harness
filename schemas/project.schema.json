@@ -6,6 +6,7 @@
   "properties": {
     "id": {"type": "string"},
     "discipline": {"type": "string"},
+    "system_type": {"enum": ["on-grid", "off-grid", "hybrid"]},
     "modules": {"type": "array", "items": {"type": "string"}},
     "imports": {"type": "array", "items": {"type": "string"}},
     "plugin_directories": {"type": "array", "items": {"type": "string"}},

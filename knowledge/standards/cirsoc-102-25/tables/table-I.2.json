@@ -1,0 +1,58 @@
+{
+ "id": "table-I.2",
+ "title": "Force coefficients for sharp-edged prisms",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   270
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "force",
+  "prism",
+  "section",
+  "sharp"
+ ],
+ "grids": [
+  {
+   "name": "coefficients",
+   "columns": [
+    "section",
+    "Cf"
+   ],
+   "rows": [
+    [
+     "square, face upwind",
+     2.2
+    ],
+    [
+     "square, edge upwind",
+     1.5
+    ],
+    [
+     "equilateral triangle, apex upwind",
+     1.2
+    ],
+    [
+     "equilateral triangle, face upwind",
+     2.0
+    ],
+    [
+     "right triangle",
+     1.55
+    ],
+    [
+     "octagon",
+     1.4
+    ],
+    [
+     "dodecagon",
+     1.3
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

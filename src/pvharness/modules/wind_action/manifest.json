@@ -1,14 +1,16 @@
 {
   "id": "wind-action",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Wind action and fixings (FV-MC-04)",
   "entry_point": "pvharness.modules.wind_action.module:WindActionModule",
   "template": "template.md",
+  "delivery": {"es": ["04_Viento_e_Inclinacion", "FV-MC-04_Viento_e_Inclinacion"],
+               "en": ["04_Wind_and_Tilt", "FV-MC-04_Wind_and_Tilt"]},
   "requires": ["array.tilt", "array.azimuth", "array.configuration", "solar.optimum_tilt", "pv_module.model",
                "pv_module.weight", "pv_module.length", "pv_module.width", "pv_module.mechanical", "layout.module_count",
                "layout.module_area", "layout.dc_power", "layout.pitch", "layout.projected_width",
                "layout.overhang_per_side", "structure.geometry"],
   "publishes": ["wind.module_rating", "wind.design_basis", "wind.zones", "wind.velocity_pressure", "wind.global_uplift", "wind.global_downforce", "wind.horizontal_force",
                 "wind.local_suction_max", "wind.local_pressure_max", "wind.module_capacity_ok",
-                "wind.required_rear_test_load", "wind.self_weight"]
+                "wind.required_rear_test_load", "wind.self_weight", "wind.fastener_suction_max"]
 }

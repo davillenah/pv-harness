@@ -1,8 +1,8 @@
 # Introduction
 
-The purpose of this study is to define the placement of the photovoltaic array on the existing structure: the number of modules that fit, the resulting peak power and the plan geometry of the array.
+The purpose of this study is to define the placement of the photovoltaic array: the number of modules that fit, the resulting peak power and the plan geometry of the array.
 
-The array power is not determined from a demand: the array is installed on an existing steel structure @@AVAILABLE_LENGTH@@ m long and @@AVAILABLE_WIDTH@@ m wide, so the available area, not consumption, is what limits the power. For this reason the sizing is solved by available area.
+@@CLAUSE_SIZING_BASIS@@
 
 The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-02. The tilt is taken as input and validated in report FV-MC-04.
 
@@ -10,7 +10,7 @@ The final result of the report is the number of modules, the peak power of the a
 
 # Design data
 
-The input data are the dimensions of the existing structure reported by the client, the orientation of the array and the dimensions of the adopted module.
+The input data are the dimensions of the reference structure or of the areas defined for the project, the orientation of the array and the dimensions of the adopted module.
 
 ## Available structure
 
@@ -111,10 +111,10 @@ Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an a
 - **Option B (portrait):** has an overhang of @@PORTRAIT_OVERHANG@@ m per side.
 - **Option C (portrait, smaller module):** overhang of @@REFERENCE_OVERHANG@@ m per side and @@REFERENCE_KWP@@ kWp.
 
-![Plan of the photovoltaic array and detail of the module overhang relative to the existing structure](./assets/planta_campo_fv.png){ width=90% }
+![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/planta_campo_fv.png){ width=90% }
 
 ::: {custom-style="Anexo"}
-Figure 2. Plan of the photovoltaic array and detail of the module overhang relative to the existing structure.
+Figure 2. Plan of the photovoltaic array and detail of the module overhang relative to the structure.
 :::
 
 > **Note.** The side overhang corresponds to the module in @@ADOPTED_ORIENTATION@@ position on a structure @@AVAILABLE_WIDTH@@ m wide. Its fixing and the effect of wind on the edges are analysed in report FV-MC-04.
@@ -140,20 +140,23 @@ Figure 2. Plan of the photovoltaic array and detail of the module overhang relat
 
 The overhang of @@ADOPTED_OVERHANG@@ m per side of the adopted arrangement conditions the wind action on the array, which is verified in FV-MC-04 together with the tilt.
 
+## Implantation areas
+
+@@TABLE_AREAS@@
+
 # Results
 
 ## Summary
 
 | **Result** | **Value** |
 |---|---|
-| Number of modules | @@ADOPTED_COUNT@@ |
-| Peak power | @@ADOPTED_KWP@@ kWp |
-| Distribution | One row of @@ADOPTED_COUNT@@ modules in @@ADOPTED_ORIENTATION@@ arrangement over @@ADOPTED_OCCUPIED@@ m |
+| Number of modules | @@TOTAL_COUNT@@ |
+| Peak power | @@TOTAL_KWP@@ kWp |
 | Azimuth / initial tilt | @@AZIMUTH@@° / @@TILT@@° |
 
 # Conclusions
 
-The existing @@AVAILABLE_LENGTH@@ m × @@AVAILABLE_WIDTH@@ m structure holds @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, with a peak power of **@@ADOPTED_KWP@@ kWp**. This power, limited by the available area, is the input of the following reports.
+The adopted implantation holds @@TOTAL_COUNT@@ modules of @@MODULE_POWER@@ Wp, with a peak power of **@@TOTAL_KWP@@ kWp**, distributed as shown in the table of areas. This power is the input of the following reports.
 
 The verification of the tilt and of the wind resistance is pending (FV-MC-04); if it is not met, the placement must be reviewed starting from this report.
 

@@ -14,7 +14,7 @@ GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
 MODULES = ("solar-resource", "module-selection", "array-layout", "wind-action", "shading", "shading-wallace",
            "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation",
            "regulatory-compliance", "consolidated-report",
-           "equipment-lists")
+           "equipment-lists", "technical-specification")
 
 
 def require_reference_project():
@@ -33,7 +33,7 @@ def raw_inputs(module_id):
 def copy_project(destination):
     require_reference_project()
     target = Path(destination) / "project"
-    shutil.copytree(REFERENCE_PROJECT, target, ignore=shutil.ignore_patterns("build"))
+    shutil.copytree(REFERENCE_PROJECT, target, ignore=shutil.ignore_patterns("build", "simulaciones", "simulations"))
     edit_json(target / "project.json", lambda d: d.update(publish={}))
     return target
 
@@ -49,7 +49,7 @@ class ReplayTransport:
 
     def __init__(self):
         require_reference_project()
-        records = [json.loads(p.read_text(encoding="utf-8")) for p in (REFERENCE_PROJECT / "cache").glob("*.json")]
+        records = [json.loads(p.read_text(encoding="utf-8")) for p in (REFERENCE_PROJECT / ".pvharness" / "cache").glob("*.json")]
         self.horizontal = next(r["response"] for r in records if "angle=0&" in r["request"])
         self.plane = next(r["response"] for r in records if "angle=0&" not in r["request"])
         self.requests = []

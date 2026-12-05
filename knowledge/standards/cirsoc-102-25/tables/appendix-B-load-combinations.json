@@ -1,0 +1,73 @@
+{
+ "id": "appendix-B-load-combinations",
+ "title": "Load combinations with wind and minimum wind loads",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   90,
+   241,
+   242
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "load combination",
+  "minimum load",
+  "strength"
+ ],
+ "grids": [
+  {
+   "name": "strength",
+   "columns": [
+    "number",
+    "combination"
+   ],
+   "rows": [
+    [
+     1,
+     "1.2D + 1.6(Lr or S or R) + (1.0L or 0.5W)"
+    ],
+    [
+     2,
+     "1.2D + 1.0W + 1.0L + 0.5(Lr or S or R)"
+    ],
+    [
+     3,
+     "0.9D + 1.0W"
+    ]
+   ]
+  },
+  {
+   "name": "minimum_wind_load",
+   "columns": [
+    "case",
+    "value_kN_m2"
+   ],
+   "rows": [
+    [
+     "enclosed or partially enclosed building, on wall area projected on a vertical plane",
+     0.75
+    ],
+    [
+     "enclosed or partially enclosed building, on roof area projected on a vertical plane",
+     0.4
+    ],
+    [
+     "open building, on area Af",
+     0.75
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "D dead, L live, Lr roof live, S snow, R rain, W wind.",
+  "The factor of L in combinations 1 and 2 may be 0.5 where the minimum uniform live load is 5 kN/m2 or less, except garages and public assembly (1.0).",
+  "Used until the design code of the material adopts factors matching the design level of this regulation.",
+  "Wall and roof minimum loads act together (article 2.1.5).",
+  "The combinations with wind are in addition to the other combinations of the code of the material.",
+  "In combinations 1 and 2 the companion snow load S is the flat roof load pf or the sloped roof load ps.",
+  "Fluid loads F with well defined pressure and height take the factor of D in combinations 1 and 2.",
+  "Loads H: factor 1.6 where H adds to the principal load effect; where it counteracts it, 0.9 if H is permanent and 0.0 otherwise."
+ ]
+}

@@ -1,0 +1,223 @@
+{
+  "title": "Inputs of energy-storage",
+  "type": "object",
+  "properties": {
+    "battery": {
+      "type": "object",
+      "properties": {
+        "autonomy_days": {
+          "type": "number"
+        },
+        "backup_hours": {
+          "type": "number"
+        },
+        "charge_efficiency": {
+          "type": "number"
+        },
+        "depth_of_discharge": {
+          "type": "number"
+        },
+        "discharge_efficiency": {
+          "type": "number"
+        },
+        "max_discharge_c": {
+          "type": "number"
+        },
+        "unit_capacity_kwh": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "autonomy_days",
+        "backup_hours",
+        "charge_efficiency",
+        "depth_of_discharge",
+        "discharge_efficiency",
+        "max_discharge_c",
+        "unit_capacity_kwh"
+      ],
+      "additionalProperties": false
+    },
+    "generator_kw": {},
+    "inverter": {
+      "type": "object",
+      "properties": {
+        "efficiency": {
+          "type": "number"
+        },
+        "power_margin": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "efficiency",
+        "power_margin"
+      ],
+      "additionalProperties": false
+    },
+    "loads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "essential": {
+            "type": "boolean"
+          },
+          "hours_per_day": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "power_w": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "simultaneity": {
+            "type": "number"
+          },
+          "surge_factor": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "essential",
+          "hours_per_day",
+          "name",
+          "power_w",
+          "quantity",
+          "simultaneity",
+          "surge_factor"
+        ]
+      }
+    },
+    "output_text": {
+      "type": "object",
+      "properties": {
+        "blockers": {
+          "type": "object",
+          "properties": {
+            "discharge": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "unmet": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "discharge",
+            "scope",
+            "unmet"
+          ],
+          "additionalProperties": false
+        },
+        "headers": {
+          "type": "object",
+          "properties": {
+            "loads": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "months": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "loads",
+            "months"
+          ],
+          "additionalProperties": false
+        },
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "no": {
+          "type": "string"
+        },
+        "systems": {
+          "type": "object",
+          "properties": {
+            "hybrid": {
+              "type": "string"
+            },
+            "off-grid": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "hybrid",
+            "off-grid"
+          ],
+          "additionalProperties": false
+        },
+        "undefined": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "object",
+          "properties": {
+            "autonomous": {
+              "type": "string"
+            },
+            "generator": {
+              "type": "string"
+            },
+            "grid": {
+              "type": "string"
+            },
+            "unmet": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "autonomous",
+            "generator",
+            "grid",
+            "unmet"
+          ],
+          "additionalProperties": false
+        },
+        "yes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockers",
+        "headers",
+        "months",
+        "no",
+        "systems",
+        "undefined",
+        "verdict",
+        "yes"
+      ],
+      "additionalProperties": false
+    },
+    "performance_ratio": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "battery",
+    "generator_kw",
+    "inverter",
+    "loads",
+    "output_text",
+    "performance_ratio"
+  ],
+  "additionalProperties": false
+}

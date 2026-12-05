@@ -1,5 +1,6 @@
 """Figures of the wind study."""
 from pvharness.core.formatting import compact, number
+from pvharness.modules.wind_action import domain
 from pvharness.shared import charts, diagrams
 
 BLUE, AMBER, SLATE = "#1e3a8a", "#d97706", "#64748b"
@@ -34,7 +35,8 @@ def draw(parameters, inputs, study, directory):
     axis.set_xlabel(text["force_axis"])
     paths.append(_save(plt, figure, directory, "levantamiento_vs_peso"))
     figure, axis = plt.subplots(figsize=(7, 4))
-    axis.bar([parameters.text["zones"][z] for z in names], [-zones[z].envelope_kpa for z in names], color=BLUE)
+    checked = [z for z in names if z != domain.FASTENER]
+    axis.bar([parameters.text["zones"][z] for z in checked], [-zones[z].envelope_kpa for z in checked], color=BLUE)
     if study.capacity.rear_kpa is not None:
         axis.axhline(study.capacity.rear_kpa, color=AMBER, lw=2, label=text["capacity"])
         axis.legend(frameon=False)

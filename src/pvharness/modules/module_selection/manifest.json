@@ -4,6 +4,8 @@
   "title": "Photovoltaic module selection (FV-MC-02)",
   "entry_point": "pvharness.modules.module_selection.module:ModuleSelectionModule",
   "template": "template.md",
+  "delivery": {"es": ["02_Seleccion_de_Modulos", "FV-MC-02_Seleccion_de_Modulos_Fotovoltaicos"],
+               "en": ["02_Module_Selection", "FV-MC-02_PV_Module_Selection"]},
   "requires": ["array.tilt"],
   "publishes": ["pv_module.checks", "pv_module.id", "pv_module.model", "pv_module.weight", "pv_module.voc_cold",
                 "array.configuration", "array.module_count", "array.dc_power", "array.module_mass",

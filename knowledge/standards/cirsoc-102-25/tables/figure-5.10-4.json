@@ -1,0 +1,73 @@
+{
+ "id": "figure-5.10-4",
+ "title": "External pressure coefficients GCp on walls of grouped circular silos and tanks, spacing below 1.25D",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   215,
+   216
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "silo",
+  "tank",
+  "grouped",
+  "wall"
+ ],
+ "grids": [
+  {
+   "name": "curves",
+   "columns": [
+    "zone",
+    "sign",
+    "A1_m2",
+    "GCp_up_to_A1",
+    "A2_m2",
+    "GCp_from_A2"
+   ],
+   "rows": [
+    [
+     "5a",
+     "positive",
+     10,
+     1.2,
+     100,
+     1.0
+    ],
+    [
+     "5b",
+     "negative",
+     10,
+     -1.2,
+     100,
+     -1.0
+    ],
+    [
+     "8",
+     "negative",
+     10,
+     -1.6,
+     100,
+     -1.3
+    ],
+    [
+     "9",
+     "negative",
+     10,
+     -2.5,
+     100,
+     -2.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Read from the curve: values are flat outside A1 to A2 and linear in log10(A) between them.",
+  "Case A: clear gap above 0 and below 0.25D. Case B: intermediate silos with a gap of 0 or less, end silos excluded.",
+  "Use with qh.",
+  "Zone widths: case A, 5a 0.2D, 9 0.6D, 8 0.1D, 5b 0.1D; case B, 5a 0.5D, 5b 0.5D.",
+  "Zone 9 is the region of least distance between adjacent silos and the outer corners of groups."
+ ]
+}

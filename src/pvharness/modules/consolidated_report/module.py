@@ -16,7 +16,7 @@ class Results:
 
 def gather(r):
     return domain.Evidence(r["dc.checks"], r["ac.feeder"], r["wind.module_capacity_ok"], r["pv_module.checks"],
-                           r["economics.evaluated"])
+                           r.get("economics.evaluated", False))
 
 
 class ConsolidatedReportModule(Module):
@@ -39,6 +39,9 @@ class ConsolidatedReportModule(Module):
 
     def figures(self, p, results, directory):
         return figures.draw(p, results.requirements, results.facts, directory)
+
+    def blockers(self, p, results):
+        return [i.text.format(**results.facts) for i in results.study.pending]
 
     def warnings(self, p, results):
         return [f"{len(results.study.pending)} items are still open before construction."]

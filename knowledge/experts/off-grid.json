@@ -1,0 +1,408 @@
+{
+ "description": "Knowledge of the pv-offgrid-expert: generic external facts with sources. Never project data.",
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-05",
+   "topic": "1 Off-grid sizing standards",
+   "question": "Which international and regional standards cover off-grid PV sizing (IEC 62257, IEEE 1562, IEEE 1013, AS/NZS 4509)?",
+   "finding": "IEC TS 62257-100:2022 is the overview of the IEC 62257 off-grid series, and IEC TS 62257-200 (system selection and design) is the sizing document, with a 2026-03 edition listed. IEEE 1562-2021 (recommended practice for sizing stand-alone PV, array and battery together, PV-only charging) replaced the 2007 guide, and IEEE 1013-2019 covers lead-acid battery sizing. AS/NZS 4509.2:2010 (system design) is the Australian and New Zealand reference, although its status is listed as pending revision by one retailer.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/publication/64175",
+    "https://knowledge.bsigroup.com/products/renewable-energy-off-grid-systems-overview-of-the-iec-62257-series",
+    "https://standards.ieee.org/ieee/1562/10272/",
+    "https://standards.ieee.org/ieee/1013/7165/",
+    "https://store.standards.org.au/product/as-nzs-4509-2-2010",
+    "https://codehub.building.govt.nz/resources/asnzs-4509-22010"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-05",
+   "topic": "2 Days of autonomy by climate",
+   "question": "What typical days of autonomy does AS/NZS 4509.2 give for stand-alone systems with and without a generator (Australia and New Zealand)?",
+   "finding": "A secondary article summarising AS/NZS 4509.2:2010 clause 3.4.7.6 gives 2 days of autonomy for systems with an automatic-start generator, 2 to 3 days with a manual-start generator, and 4 to 5 days for systems without a generator, adjusted for local weather such as runs of low irradiance. The 2002 edition allowed 5 days without a generator, so the 2010 edition reduced the typical value.",
+   "status": "secondary",
+   "sources": [
+    "https://www.gses.com.au/oversized-pv-array-and-battery-days/",
+    "https://codehub.building.govt.nz/assets/_generated_pdfs/asnzs-4509-22010-6607.pdf"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-05",
+   "topic": "3a Battery chemistry: LiFePO4 depth of discharge, efficiency, cycle life, temperature",
+   "question": "What cycle life at 80% depth of discharge, charge temperature limits and efficiency do LiFePO4 off-grid battery datasheets state?",
+   "finding": "LiFePO4 datasheets state about 2,500 cycles at 80% DoD and 25 C (Victron) to at least 4,000 cycles at 0.5C and 80% DoD (EPEVER), with vendor claims varying by test condition. Charging is typically permitted from 0 C to 45 C (Victron) or 0 C to 55 C (EPEVER 51.2 V pack), with discharge down to -20 C; a Victron sheet cites about 92% round-trip efficiency for lithium-ion. These are manufacturer figures, not a single standard.",
+   "status": "secondary",
+   "sources": [
+    "https://www.victronenergy.com/upload/documents/Datasheet-12%2C8V-&-25%2C6-Lithium-SuperPack-EN.pdf",
+    "https://www.epever.com/wp-content/uploads/2023/09/EPEVER_DataSheet_LFP5.12KWH51.2V-P20R1-2.pdf",
+    "https://epever.com/wp-content/uploads/2024/10/LFP1.28KWH25.6V-P65L2GT40%EF%BC%88EN.pdf"
+   ]
+  },
+  {
+   "id": "R-004",
+   "date": "2026-12-05",
+   "topic": "3b Battery chemistry: NMC depth of discharge, cycle life, temperature",
+   "question": "How do NMC cycle life, temperature dependence and depth-of-discharge sensitivity compare with LFP in published cycling studies?",
+   "finding": "Cycling studies from national laboratories report that temperature is the dominant factor for LFP cycle life and that NMC cells show the largest spread in cycle life across conditions. Published results are mixed on DoD sensitivity, and one 2022 JES paper reports NMC532 cells exceeding LFP cycle life at 40 to 70 C when designed for a 3.80 V limit. Datasheet operating ranges differ, for example 0 to 45 C for one NMC cell against -30 to 60 C for one LFP cell, although that table's labels are unclear.",
+   "status": "secondary",
+   "sources": [
+    "https://www.osti.gov/servlets/purl/2003268",
+    "https://www.doi.org/10.1149/1945-7111/ac67b5",
+    "https://www.mmh.com/article/new_tests_prove_lfp_lithium_batteries_live_longer_than_nmc/Lithium-ion"
+   ]
+  },
+  {
+   "id": "R-005",
+   "date": "2026-12-05",
+   "topic": "3c Battery chemistry: lead-acid depth of discharge, float, temperature",
+   "question": "What depth of discharge, float charging and temperature derating apply to off-grid lead-acid batteries?",
+   "finding": "Sources recommend limiting average DoD to about 50% for good life, while deep-cycle batteries can be cycled to about 80% DoD. Service life is said to halve for every 10 C rise above 20 C (Victron), and the reference temperature is 25 C with charge voltage compensated for temperature. Float voltage values are not given in the sources and must come from the battery datasheet.",
+   "status": "secondary",
+   "sources": [
+    "https://www.morningstarcorp.com/tech-tip-design-factors-for-lead-acid-batteries/",
+    "https://www.victronenergy.com/knowledge-articles/2026/9/2/lead-acid-battery-lifespan"
+   ]
+  },
+  {
+   "id": "R-006",
+   "date": "2026-12-05",
+   "topic": "3d Battery chemistry: vanadium redox flow efficiency and cycle life",
+   "question": "What round-trip efficiency and cycle life do vanadium redox flow batteries achieve in practice?",
+   "finding": "Practical round-trip efficiency is reported at about 70 to 80%, with a general range of 75 to 90% in overviews. Cycle life is cited as 12,000 to 20,000 cycles in general references, and a manufacturer claim of up to 270,000 cycles for an all-vanadium system is an outlier. No source gave a cycle-life figure at a stated depth of discharge.",
+   "status": "secondary",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vanadium_redox_battery",
+    "https://par.nsf.gov/servlets/purl/10399120"
+   ]
+  },
+  {
+   "id": "R-007",
+   "date": "2026-12-05",
+   "topic": "3e Battery chemistry: sodium-ion temperature range, cycle life, efficiency",
+   "question": "What temperature range, cycle life and efficiency are reported for sodium-ion batteries in energy storage?",
+   "finding": "A 2025 review reports good capacity retention at sub-zero temperatures compared with lithium-ion, and a Stanford study of commercial layered-oxide cells reports operation over a broad temperature range without extensive thermal management. Energy density is about 75 to 200 Wh/kg and cycle durability is described only as thousands of cycles, with no measured grid cycle-life or round-trip efficiency figure found.",
+   "status": "secondary",
+   "sources": [
+    "https://pubs.rsc.org/en/content/articlepdf/2025/eb/d5eb00121h",
+    "https://pangea.stanford.edu/ERE/pdf/OnoriPDF/Journals/107.pdf",
+    "https://en.wikipedia.org/wiki/Sodium-ion_battery"
+   ]
+  },
+  {
+   "id": "R-008",
+   "date": "2026-12-05",
+   "topic": "4 Battery safety standards",
+   "question": "What do IEC 62619, IEC 63056, UL 9540, UL 9540A and AS/NZS 5139 cover for stationary lithium energy storage?",
+   "finding": "IEC 62619 (2022 edition) sets safety requirements and tests for lithium cells and batteries in industrial stationary use, with electrical safety handled through risk analysis and BMS overcharge and overheating controls. IEC 63056:2020 covers lithium storage up to 1,500 V DC including home systems and excludes batteries below 500 Wh. UL 9540 (ANSI/CAN/UL 9540:2023) is the system-level standard, and UL 9540A is the thermal runaway test method, applied to cell, module, unit and installation levels, with the installation-level test not required for residential units. AS/NZS 5139:2019 governs battery installation in Australia, and Amendment 1 was published on 19 December 2025 and is mandatory in New South Wales.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/publication/64073",
+    "https://webstore.iec.ch/publication/29224",
+    "https://webstore.ansi.org/standards/ul/ansiul95402023",
+    "https://www.ul.com/offerings/ul-9540a-test-method",
+    "https://store.standards.org.au/product/as-nzs-5139-2019",
+    "https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/electricians/electrical-standards-rules-and-notes/changes-to-battery-standard"
+   ]
+  },
+  {
+   "id": "R-009",
+   "date": "2026-12-05",
+   "topic": "5 Battery room installation, ventilation and fire spacing",
+   "question": "What ventilation flow and room rules apply to battery rooms (hydrogen limit, air flow formula, separation distances)?",
+   "finding": "A ZVEI leaflet for traction-battery charging rooms requires ventilation to keep hydrogen below the 4% lower explosion limit, using an air-flow formula from DIN EN 62485-3 based on the hydrogen-generating current at 25 C, and a natural-ventilation rule of 2.5 times the hourly air flow volume with at least 0.1 m/s. A vendor-hosted note gives IEC 62485-2 (2016) as the ventilation basis, but this edition was not confirmed against the official text. Specific separation distances for lithium installations were not confirmed; AS/NZS 5139 clauses 4.2.2 and 5.2.2 are cited for them, and manufacturer clearances also apply.",
+   "status": "secondary",
+   "sources": [
+    "https://www.zvei.org/fileadmin/user_upload/Verband/Fachverbaende/Batterien/Merkblaetter/Industriebatterien/14e-Leaflet-Ventilation_of_battery_charging_rooms_for_lead_traction_batteries_01.pdf",
+    "https://www.batterydesign.net/legislation-rules-and-regulations/iec-62485-2/",
+    "https://www.esmagazine.com/articles/98828-designing-ventilation-for-battery-rooms",
+    "https://www.erac.gov.au/wp-content/uploads/2021/03/Battery_Energy_Storage_System_02Feb2021.pdf"
+   ]
+  },
+  {
+   "id": "R-010",
+   "date": "2026-12-05",
+   "topic": "6 DC-coupled versus AC-coupled architectures",
+   "question": "How do the efficiency and off-grid suitability of DC-coupled and AC-coupled battery architectures compare?",
+   "finding": "Vendor and industry sources state that DC coupling converts PV energy once, while AC coupling converts it about three times, so DC coupling is generally more efficient for off-grid use. One energy-storage publication disputes that the gap is significant and says results depend on equipment. AC coupling is simpler for retrofits and can charge from the grid, while DC coupling gives a single point of failure.",
+   "status": "secondary",
+   "sources": [
+    "https://www.arrow.com/en/research-and-events/articles/ac-coupled-vs-dc-coupled-solar",
+    "https://www.energy-storage.news/blogs/ac-vs-dc-coupled-batteries-what-you-should-know",
+    "https://www.hoymiles.com/solar-insider/dc-coupling-vs-ac-coupling.html"
+   ]
+  },
+  {
+   "id": "R-011",
+   "date": "2026-12-05",
+   "topic": "7 MPPT charge controller sizing rules",
+   "question": "How is an MPPT controller's array voltage and current limit checked against cold-weather Voc?",
+   "finding": "The array maximum Voc must be calculated at the lowest site temperature, using either a tabulated correction factor (NEC 690.7(A) gives about 1.10 for 0 to 4 C and 1.02 for 20 to 24 C) or the module temperature coefficient applied to Voc at 25 C. The result must not exceed the controller's maximum PV voltage or maximum PV short-circuit current, and oversizing of about 130% is cited for winter performance. Sources disagree on the exact correction factor, so the module datasheet coefficient is preferred.",
+   "status": "secondary",
+   "sources": [
+    "https://www.altestore.com/blogs/articles/sizing-mppt-charge-controllers-and-temperature",
+    "https://footprinthero.com/solar-charge-controller-calculator",
+    "https://www.morningstarcorp.com/what-size-solar-charge-controller-do-you-need"
+   ]
+  },
+  {
+   "id": "R-012",
+   "date": "2026-12-05",
+   "topic": "8 Off-grid inverter surge sizing and motor starting",
+   "question": "What starting multiples and surge duration should be used to size an off-grid inverter for motor loads?",
+   "finding": "Forum and vendor sources cite direct-on-line motor starting currents of 6 to 7 times rated current, and a design approach that uses locked-rotor current with a margin of about 20%. Surge ratings have no standard duration, ranging from a fraction of a second to 30 minutes by manufacturer, and one 48 V inverter's peak rating is stated for 1 minute. These are not standard values; soft starters or VFDs are common remedies.",
+   "status": "secondary",
+   "sources": [
+    "https://industrialmonitordirect.com/blogs/knowledgebase/sizing-inverters-for-ac-induction-motor-start-lra-vs-surge-rating",
+    "https://community.victronenergy.com/t/multiplus-48-20k-peak-power-ratings/60464"
+   ]
+  },
+  {
+   "id": "R-013",
+   "date": "2026-12-05",
+   "topic": "9 DC protection of battery banks: fuses, breaking capacity, short-circuit current",
+   "question": "Which standard governs DC fuses for battery banks and what breaking capacity and voltage rating apply to lithium banks?",
+   "finding": "IEC 60269-7 (2021, EN IEC 60269-7:2024) is the supplementary standard for battery fuse-links, with gBat and aBat categories and Annex BB on battery fuse selection, covering DC circuits up to 1,500 V. One summary states the fuse DC voltage rating must exceed the battery maximum open-circuit voltage, and vendor catalogues list 30 kA DC at 550 to 800 V for some battery fuse-links. Lithium banks can deliver very high short-circuit current, so the prospective fault current must come from the battery datasheet or a model before selecting breaking capacity.",
+   "status": "secondary",
+   "sources": [
+    "https://standards.iteh.ai/catalog/standards/iec/c062fa46-ba46-4b93-9e6e-3cf0ea92dd5b/iec-60269-7-2021",
+    "https://standards.iteh.ai/catalog/standards/clc/64e51ee2-6fe9-4e48-ad71-d0e27819fa60/en-iec-60269-7-2024",
+    "https://littelfuse.com/esr"
+   ]
+  },
+  {
+   "id": "R-014",
+   "date": "2026-12-05",
+   "topic": "10 Battery DC cable sizing and voltage drop",
+   "question": "What voltage-drop limit and method apply to DC cabling between battery and inverter?",
+   "finding": "A source cites a 3% DC voltage-drop allowance between the array or battery and the inverter under AS/NZS 5033:2021, and Home Power guidance uses 2 to 3%. Voltage drop is calculated as 2 x length x current x resistance per metre, giving 1.44 V at 3% of 48 V. Example battery-to-inverter currents of 100 to 400 A at 48 V are given, and ampacity or temperature can govern cable size instead of voltage drop.",
+   "status": "secondary",
+   "sources": [
+    "https://www.gses.com.au/voltage-drop-cable-sizing-solar-pv-battery-systems/",
+    "https://communityarchive.victronenergy.com/questions/82898/permissible-volt-drop-in-a-dc-bus%EF%B9%96smartspace=grafana.html",
+    "https://www.renogy.com/blogs/learn-center/cable-wire-gauge-selection"
+   ]
+  },
+  {
+   "id": "R-015",
+   "date": "2026-12-05",
+   "topic": "11 System voltage selection 12/24/48/high voltage",
+   "question": "At what inverter power do 12, 24 and 48 V battery systems become appropriate?",
+   "finding": "Vendor sources give rough bands of 12 V up to about 2 to 3 kW, 24 V up to about 4 kW and 48 V above about 4 kW (some say 3 to 10 kW), with cutoffs that differ by vendor. Large multi-kW inverters are mostly built for 48 V, and the rule of thumb is to keep continuous DC current near or below 100 A. A 2.4 kW inverter draws 200 A at 12 V but 100 A at 24 V, which reduces cable size.",
+   "status": "secondary",
+   "sources": [
+    "https://starpoweradvancesolartechnology.freshdesk.com/support/solutions/articles/51000506817-12v-vs-24v-vs-48v-systems-when-to-step-up-voltage-cable-losses-inverter-choice",
+    "https://www.renogy.com/blog/is-a-24v-inverter-better-than-12v/",
+    "https://forum.solar-electric.com/discussion/comment/397912"
+   ]
+  },
+  {
+   "id": "R-016",
+   "date": "2026-12-05",
+   "topic": "12 Backup generator sizing, minimum loading, fuel curves",
+   "question": "What minimum loading and part-load fuel consumption apply to diesel generators in hybrid systems?",
+   "finding": "Caterpillar advises running diesel sets at 30% load for about 30 minutes per four hours of light-load operation to avoid wet stacking, and NFPA 110 requires monthly exercise at no less than 30% of nameplate kW or a load holding the minimum exhaust temperature. Part-load penalty is about 34% more fuel per kWh at 25% load and 8% at 50% load compared with full load (0.381 L/kWh at 25% and 0.306 L/kWh at 50% in one table). Combustion is described as incomplete below about 30% load, and efficiency is highest around 70 to 80% of rated load.",
+   "status": "secondary",
+   "sources": [
+    "https://www.cat.com/en_US/by-industry/electric-power/Articles/White-papers/the-impact-of-generator-set-underloading.html",
+    "https://www.facilitiesdive.com/news/your-standby-generator-may-be-too-big-for-its-own-good/875461/",
+    "https://uspeglobal.com/?p=236176"
+   ]
+  },
+  {
+   "id": "R-017",
+   "date": "2026-12-05",
+   "topic": "13 Control strategies: load following, cycle charging, frequency shifting",
+   "question": "How do cycle charging and load following compare, and what state-of-charge setpoints are used to start and stop the generator?",
+   "finding": "In cycle charging the generator runs at full capacity and surplus charges the battery to a setpoint state of charge, while load following runs it only to meet demand and suits systems with high renewable share. A 1990s NREL study found a simple SOC setpoint strategy nearly as effective as ideal predictive control, and a marine patent uses start near 20% and stop near 90% SOC. Frequency-shifting control was not covered by the sources found.",
+   "status": "secondary",
+   "sources": [
+    "https://support.ul-renewables.com/homer-manual-pro/_system_control.html",
+    "https://nrel.gov/docs/legosti/old/7806.pdf",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12671257"
+   ]
+  },
+  {
+   "id": "R-018",
+   "date": "2026-12-05",
+   "topic": "14 Loss of load probability and reliability targets",
+   "question": "What reliability targets (LPSP or LOLP) are used for off-grid hybrid systems?",
+   "finding": "LPSP, the long-term fraction of load not supplied, is described as the most commonly used reliability index for isolated hybrid systems, with LOLP also used. Sizing studies generally find that higher reliability raises cost, but no standard LPSP or LOLP target value was found in the sources; targets are set per study.",
+   "status": "secondary",
+   "sources": [
+    "https://eprints.soton.ac.uk/506814/",
+    "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2024.1435221/epub"
+   ]
+  },
+  {
+   "id": "R-019",
+   "date": "2026-12-05",
+   "topic": "15 Hourly simulation methods and free tools",
+   "question": "Which hourly simulation tools for off-grid and hybrid sizing are available free or open-source?",
+   "finding": "HOMER Pro is commercial and simulates a microgrid for a year at time steps of one minute to one hour, with a 21-day free trial listed. HOMER Quickstart was described as a free simplified version in a 2018 NREL overview, but its current capabilities were not confirmed. SAMA, an open-source tool, was compared against HOMER Pro in a 2023 Energy Conversion and Management paper and reported congruent results for off-grid and grid-tied sizing.",
+   "status": "secondary",
+   "sources": [
+    "https://www.homerenergy.com/products/software.html",
+    "https://homerenergy.com/homer-pro",
+    "https://ui.adsabs.harvard.edu/abs/2023ECM...29817686A",
+    "https://www.nrel.gov/docs/fy18osti/70578.pdf"
+   ]
+  },
+  {
+   "id": "R-020",
+   "date": "2026-12-05",
+   "topic": "16 Load survey methods and demand growth allowance",
+   "question": "What load survey methods and demand growth allowance are used in off-grid rural electrification design?",
+   "finding": "No standard annual demand-growth percentage was found. Studies model growth through appliance ownership diffusion or use three annual demand growth scenarios over a 20-year horizon for an Ethiopian PV mini-grid, and one review notes that survey estimates can over- or under-estimate peak load. Demand growth is reported as often ignored in mini-grid sizing.",
+   "status": "secondary",
+   "sources": [
+    "https://etheses.whiterose.ac.uk/34292/1/eThesis_Whiterose_ReenaSayani.pdf",
+    "https://research.chalmers.se/publication/539478/file/539478_Fulltext.pdf"
+   ]
+  },
+  {
+   "id": "R-021",
+   "date": "2026-12-05",
+   "topic": "17 Earthing and neutral arrangement in islanded systems",
+   "question": "Which neutral and earthing arrangement applies to an islanded inverter system under IEC 60364-8-82 and manufacturer guidance?",
+   "finding": "IEC 60364-8-82 (2022) requires an islanded residential installation to be TN with a local earth electrode, and TT or TN-S are the island-mode arrangements that use a switch in the neutral-to-earth link, while IT is not a permitted island mode for grid-connected TN or TT installations. SMA guidance calls TN-S the preferred configuration for a new off-grid system and requires an earth electrode in all cases for bonding. One guide advises a single neutral-to-PE bond per islanded source; this is secondary and needs checking against the standard.",
+   "status": "secondary",
+   "sources": [
+    "https://www.electrical-installation.org/enwiki/Specific_protection_of_prosumer_electrical_installations",
+    "https://files.sma.de/downloads/SI-OffGrid-Grounding-TI-en-11.pdf",
+    "https://electrical.theiet.org/wiring-matters/years/2026/110-july-2026/automatic-disconnection-of-supply-for-island-mode-prosumer-electrical-installations/"
+   ]
+  },
+  {
+   "id": "R-022",
+   "date": "2026-12-05",
+   "topic": "18 Residual current protection when supplied by inverters",
+   "question": "Can an RCD operate when the supply is an islanded inverter, and what does the IT configuration imply?",
+   "finding": "Earth-leakage detection works only where the neutral is connected to earth, so it does not operate on an IT system. An inverter needs a neutral-to-earth link for an RCD to function, and SMA requires a type A RCD and a circuit breaker in each final circuit for TT installations. An IT-type islanded setup can still rely on first-fault RCD disconnection according to one source.",
+   "status": "secondary",
+   "sources": [
+    "https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/ground,-earth-and-electrical-safety.html",
+    "https://files.sma.de/downloads/SI-OffGrid-Grounding-TI-en-11.pdf",
+    "https://www.electrical-installation.org/enwiki/Specific_protection_of_prosumer_electrical_installations"
+   ]
+  },
+  {
+   "id": "R-023",
+   "date": "2026-12-05",
+   "topic": "19 Microgrids and parallel inverters",
+   "question": "How do parallel grid-forming inverters share load in islanded microgrids without communication?",
+   "finding": "NREL work shows that primary droop control lets grid-forming inverters share power without communication, tested with two inverters and one diesel generator. Droop accuracy depends on output line impedance, and secondary control is much slower than droop. Island detection becomes harder as more inverters share an island, and IEC 61727 is cited for disconnection times when voltage or frequency is out of limits.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrel.gov/docs/fy24osti/86163.pdf",
+    "https://research-hub.nrel.gov/en/publications/droop-control-based-dispatch-of-an-islanded-microgrid-with-multip/",
+    "https://www.um.edu.mt/library/oar/bitstream/123456789/27415/1/Single-phase_microgrid_with_seamless_transition_capabilities_between_modes_of_operation_2015.pdf"
+   ]
+  },
+  {
+   "id": "R-024",
+   "date": "2026-12-05",
+   "topic": "20a Hybrid on-grid backup: anti-islanding",
+   "question": "What anti-islanding disconnection time applies to grid-tied inverters in North America and under IEEE 1547?",
+   "finding": "IEEE 1547 and UL 1741 require an inverter to stop exporting within 2 seconds after an islanding event, verified by opening the utility breaker during testing. IEEE Std 1547-2018 is the current unintentional-islanding reference, and NREL found that enabling voltage-regulation functions did not adversely affect anti-islanding performance. Standard trip-time values were taken from a patent background and an NREL primer, so they are secondary.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrel.gov/grid/ieee-standard-1547/anti-islanding",
+    "https://www.osti.gov/servlets/purl/1648671"
+   ]
+  },
+  {
+   "id": "R-025",
+   "date": "2026-12-05",
+   "topic": "20b Hybrid on-grid backup: transfer times",
+   "question": "What transfer time between grid and backup modes do hybrid inverters achieve, and what standard limits it?",
+   "finding": "No source giving a transfer-time value or a standard limit for backup switching was found. The anti-islanding search covered only disconnection from the grid, which is a different function from a seamless backup transfer.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-026",
+   "date": "2026-12-05",
+   "topic": "21a Battery degradation: capacity fade and life extrapolation",
+   "question": "How reliable are long-term battery life predictions and how is end of life defined?",
+   "finding": "Ten-year-plus life predictions are often extrapolated from about two years of test data, so long-horizon fade estimates are uncertain. A Berkeley Lab study found that defining end of life by energy retention instead of capacity can change projected cycle life by up to about 15%, and a study of cells aged up to 13 years found LFP fade follows a square-root-of-time pattern.",
+   "status": "secondary",
+   "sources": [
+    "https://global.honda/en/technical-review/PDF/031-1/31-1_94e.pdf",
+    "https://www.osti.gov/pages/servlets/purl/1650174",
+    "https://www.osti.gov/servlets/purl/2536694"
+   ]
+  },
+  {
+   "id": "R-027",
+   "date": "2026-12-05",
+   "topic": "21b Battery degradation: replacement planning threshold",
+   "question": "At what state of health or year should off-grid battery banks be replaced?",
+   "finding": "No source giving a replacement year or a state-of-health threshold such as 70 to 80% for off-grid use was found; the search returned academic calendar-aging studies only. Replacement planning therefore needs the manufacturer warranty terms or a battery management system state-of-health method.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-028",
+   "date": "2026-12-05",
+   "topic": "22 Levelized cost of storage ranges",
+   "question": "What levelized cost of storage ranges in USD per MWh apply to lithium-ion storage?",
+   "finding": "No USD/MWh levelized cost of storage range was found. The NREL ATB does not compute LCOE or LCOS for batteries and publishes capital costs in $/kW and $/kWh instead, so a $/MWh figure would need assumptions on cycles, efficiency, life and discount rate.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-029",
+   "date": "2026-12-05",
+   "topic": "23 Solar water pumping design",
+   "question": "Which design method and reference documents apply to solar water pumping sizing (head, insolation, pump selection)?",
+   "finding": "The USDA NRCS Technical Note 28 gives a step-by-step design for solar pumping covering total dynamic head, insolation, pump selection and array layout. Other sources describe hydraulic power over total head and affinity-law flow relations, and one sizing paper reports that hydraulic losses can add up to 10% of required peak power. The explicit pump-efficiency and array-sizing equations were not retrieved from these snippets.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrcs.usda.gov/sites/default/files/2023-10/ND%20Technical%20Note%201%20-%20Solar-Powered%20Water%20Pump%20Systems%20for%20Stockwater%20Design_1_0.pdf",
+    "https://www.uvm.edu/vtvegandberry/Pubs/Solar_Water_Pumping.pdf"
+   ]
+  },
+  {
+   "id": "R-030",
+   "date": "2026-12-05",
+   "topic": "24 Telecom and critical load off-grid practice",
+   "question": "What autonomy and hybrid configurations are used for off-grid telecom and critical loads?",
+   "finding": "Vertiv defines battery autonomy as the hours the battery can carry the load without recharge, often equal to the number of no-sun days, and offers solar-plus-battery with optional standby generator configurations. A hybrid hydrogen-battery study models a 1 kW telecom load and argues hybrid systems are more reliable than battery-only ones. No source with a 99.9% availability target or a standard autonomy for base stations was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.vertiv.com/en-asia/solutions/hybrid-solutions/off-grid-solar",
+    "https://discovery-pp.ucl.ac.uk/id/eprint/1476211/1/Scamman_Hybrid%20hydrogen-battery%20systems%20for%20renewable%20off-grid%20telecom%20power_Scamman%20et%20al%202015_Accepted%20version.pdf"
+   ]
+  },
+  {
+   "id": "R-031",
+   "date": "2026-12-05",
+   "topic": "25 Commissioning and maintenance of off-grid systems",
+   "question": "What commissioning checks and maintenance intervals apply to off-grid PV and battery systems?",
+   "finding": "A Sri Lankan PUC guideline for stand-alone power systems includes installation and commissioning and maintenance checklists in its annexes, and a Hong Kong EMSD guide includes a battery inspection section for off-grid systems. One commissioning guide suggests re-torquing conductor terminations after about one month, and an industry article recommends battery terminal, case and venting checks every six months, with manufacturer schedules taking precedence. No single consensus interval for off-grid batteries was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.energy.gov.lk/images/guidelines-on-design-installation-operation-and-maintenance-of-standalone-power-systems-and-power-backup-systems.pdf",
+    "https://bestpractice.emsd.gov.hk/en/solar-photovoltaic-systems/appendix",
+    "https://eepower.com/technical-articles/a-maintenance-guide-for-pv-system-safety-and-efficiency/"
+   ]
+  },
+  {
+   "id": "R-032",
+   "date": "2026-12-05",
+   "topic": "26 Common causes of off-grid system failure in field studies",
+   "question": "What are the most frequent failure causes of off-grid PV systems in field audits?",
+   "finding": "A 2025 Ghana field audit of off-grid households found blown fuses to be the most frequent fault, followed by battery over-discharge and damaged bulbs. A 2022 Ghana study of 16 systems found undersized systems and poor panel-battery matching, with four systems abandoned and two partly working due to failed batteries, inverters and charge controllers linked to low-quality components and over-discharge. A 2016 Bangladesh component study found failures tied to inverter efficiency, reverse-polarity protection and battery capacity, and no large multi-country failure-rate survey was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-magazine.com/2025/01/28/field-manual-for-off-grid-residential-pv-in-remote-communities",
+    "https://agris.fao.org/search/en/records/65df3e99b766d82b1800cb59",
+    "https://orca.cardiff.ac.uk/91543"
+   ]
+  }
+ ]
+}

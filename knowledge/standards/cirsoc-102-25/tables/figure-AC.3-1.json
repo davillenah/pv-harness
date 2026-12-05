@@ -1,0 +1,120 @@
+{
+ "id": "figure-AC.3-1",
+ "title": "External pressure coefficients GCpf, main wind force resisting system of low-rise buildings, walls and gable roofs",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   258
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "low-rise",
+  "gable",
+  "MWFRS",
+  "building"
+ ],
+ "grids": [
+  {
+   "name": "case_1",
+   "columns": [
+    "theta_deg",
+    "1",
+    "2",
+    "3",
+    "4",
+    "1E",
+    "2E",
+    "3E",
+    "4E"
+   ],
+   "rows": [
+    [
+     "0-5",
+     0.4,
+     -0.69,
+     -0.37,
+     -0.29,
+     0.61,
+     -1.07,
+     -0.53,
+     -0.43
+    ],
+    [
+     "20",
+     0.53,
+     -0.69,
+     -0.48,
+     -0.43,
+     0.8,
+     -1.07,
+     -0.69,
+     -0.64
+    ],
+    [
+     "30-45",
+     0.56,
+     0.21,
+     -0.43,
+     -0.37,
+     0.69,
+     0.27,
+     -0.53,
+     -0.48
+    ],
+    [
+     "90",
+     0.56,
+     0.56,
+     -0.37,
+     -0.37,
+     0.69,
+     0.69,
+     -0.48,
+     -0.48
+    ]
+   ]
+  },
+  {
+   "name": "case_2",
+   "columns": [
+    "theta_deg",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "1E",
+    "2E",
+    "3E",
+    "4E",
+    "5E",
+    "6E"
+   ],
+   "rows": [
+    [
+     "0-90",
+     -0.45,
+     -0.69,
+     -0.37,
+     -0.45,
+     0.4,
+     -0.29,
+     -0.48,
+     -1.07,
+     -0.53,
+     -0.48,
+     0.61,
+     -0.43
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Appendix C, h <= 20 m. Linear interpolation in theta.",
+  "a = min(10 % of the least horizontal dimension, 0.4h), not less than 4 % of it or 1 m; for slopes up to 7 degrees and least dimension above 90 m, a <= 0.8h.",
+  "h is the mean roof height, or the eave height for theta <= 10 degrees."
+ ]
+}

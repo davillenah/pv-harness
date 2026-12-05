@@ -34,7 +34,9 @@ def _wind(r):
     return dict(speed=compact(basis["speed_m_s"]), exposure=basis["exposure"], gust=number(basis["gust"]),
                 suction=number(r["wind.local_suction_max"]),
                 rear="–" if rating is None else number(rating, 1),
-                uplift=grouped(r["wind.global_uplift"]), self_weight=grouped(r["wind.self_weight"]))
+                uplift=grouped(r["wind.global_uplift"]),
+                uplift_strength=grouped(r["wind.global_uplift"] * basis["service_divisor"]),
+                self_weight=grouped(r["wind.self_weight"]))
 
 
 def build(requirements):

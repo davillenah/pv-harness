@@ -29,6 +29,10 @@ class KnowledgeError(HarnessError):
     """A knowledge base entry is invalid or duplicated."""
 
 
+class CouncilError(HarnessError):
+    """The solution council is asked for something its record does not allow."""
+
+
 class DataSourceError(HarnessError):
     """External data cannot be obtained or is not what was expected."""
 
@@ -39,3 +43,7 @@ class FeedbackError(HarnessError):
 
 class SelectionError(HarnessError):
     """No design alternative satisfies the requirements."""
+
+
+class ProjectError(HarnessError):
+    """A project directory cannot be used or created."""

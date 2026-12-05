@@ -1,0 +1,18 @@
+{
+  "id": "technical-specification",
+  "version": "1.0.0",
+  "title": "Technical specification for tendering (FV-PET-01)",
+  "entry_point": "pvharness.modules.technical_specification.module:TechnicalSpecificationModule",
+  "template": "template.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["14_Pliego_de_Especificaciones_Tecnicas", "FV-PET-01_Pliego_de_Especificaciones_Tecnicas"],
+               "en": ["14_Technical_Specification", "FV-PET-01_Technical_Specification"]},
+  "requires": ["site.project", "site.grid", "site.mount_height", "array.tilt", "array.azimuth",
+               "structure.geometry", "layout.module_count", "layout.dc_power", "pv_module.datasheet",
+               "inverter.unit", "inverter.units", "inverter.ac_power", "design.conditions", "dc.section",
+               "dc.voc_cold_max", "dc.string_count", "ac.feeder", "ac.ct_ratio", "ac.max_earth_resistance",
+               "wind.design_basis", "wind.local_suction_max", "wind.global_uplift", "wind.global_downforce",
+               "wind.required_rear_test_load", "wind.module_capacity_ok"],
+  "optional": ["bom.pending_count", "compliance.open_items"],
+  "publishes": ["specification.earth_limit", "specification.open_conditions", "specification.issue_state"]
+}

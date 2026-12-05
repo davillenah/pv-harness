@@ -1,0 +1,136 @@
+{
+ "id": "figure-2.4-6",
+ "title": "Net pressure coefficients CN of troughed free roofs (gamma 0 and 180)",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   110
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "free roof",
+  "canopy",
+  "troughed",
+  "CN"
+ ],
+ "grids": [
+  {
+   "name": "CN",
+   "columns": [
+    "theta_deg",
+    "case",
+    "clear_CNW",
+    "clear_CNL",
+    "obstructed_CNW",
+    "obstructed_CNL"
+   ],
+   "rows": [
+    [
+     7.5,
+     "A",
+     -1.1,
+     0.3,
+     -1.6,
+     -0.5
+    ],
+    [
+     7.5,
+     "B",
+     -0.2,
+     1.2,
+     -0.9,
+     -0.8
+    ],
+    [
+     15,
+     "A",
+     -1.1,
+     0.4,
+     -1.2,
+     -0.5
+    ],
+    [
+     15,
+     "B",
+     0.1,
+     1.1,
+     -0.6,
+     -0.8
+    ],
+    [
+     22.5,
+     "A",
+     -1.1,
+     -0.1,
+     -1.2,
+     -0.6
+    ],
+    [
+     22.5,
+     "B",
+     -0.1,
+     0.8,
+     -0.8,
+     -0.8
+    ],
+    [
+     30,
+     "A",
+     -1.3,
+     -0.3,
+     -1.4,
+     -0.4
+    ],
+    [
+     30,
+     "B",
+     -0.1,
+     0.9,
+     -0.2,
+     -0.5
+    ],
+    [
+     37.5,
+     "A",
+     -1.3,
+     -0.6,
+     -1.4,
+     -0.3
+    ],
+    [
+     37.5,
+     "B",
+     0.2,
+     0.6,
+     -0.3,
+     -0.4
+    ],
+    [
+     45,
+     "A",
+     -1.1,
+     -0.9,
+     -1.2,
+     -0.3
+    ],
+    [
+     45,
+     "B",
+     0.3,
+     0.5,
+     -0.3,
+     -0.4
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "CNW and CNL are net pressures (top and bottom surfaces) on the windward and leeward halves.",
+  "Clear wind flow: blockage under the roof of 50 % or less; obstructed: more than 50 %.",
+  "Positive towards the top surface, negative away from it. All load cases of each angle are applied.",
+  "0.25 <= h/L <= 1.0; open buildings, main wind force resisting system.",
+  "Linear interpolation between 7.5 and 45 deg; below 7.5 deg use the monoslope coefficients."
+ ]
+}

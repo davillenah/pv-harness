@@ -1,0 +1,49 @@
+{
+ "id": "figure-5.3-7",
+ "title": "GCp of dome roofs",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   198
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "dome",
+  "roof",
+  "components",
+  "GCp"
+ ],
+ "grids": [
+  {
+   "name": "GCp",
+   "columns": [
+    "pressure",
+    "theta_deg",
+    "GCp"
+   ],
+   "rows": [
+    [
+     "negative",
+     "0-90",
+     -0.9
+    ],
+    [
+     "positive",
+     "0-60",
+     0.9
+    ],
+    [
+     "positive",
+     "61-90",
+     0.5
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Use with q at hD + f. Valid for 0 <= hD/D <= 0.5 and 0.2 <= f/D <= 0.5.",
+  "theta = 0 at the springline of the dome and 90 degrees at its top centre."
+ ]
+}

@@ -49,7 +49,7 @@ Modules never import each other: they exchange data only through published outpu
 
 ## Languages
 Spanish is the default. `--lang en` overlays `inputs/i18n/en/<module>.json` on the inputs, renders
-`template.en.md`, switches the number convention (`core/language.py`) and builds into `build/en/`. Documents are
+`template.en.md`, switches the number convention (`core/language.py`) and builds into `.pvharness/build/en/`. Documents are
 published to an `en/` folder beside the Spanish ones; records are not republished. A translation may replace text
 only, never a value (`core/localization.py`). Both templates of a module must use the same markers. Translated
 static files go in `assets/i18n/en/<module>/`. When a Spanish template or wording changes, its translation must
@@ -57,6 +57,10 @@ be updated too: only the marker set is checked automatically.
 
 ## Handover to other harnesses
 `core/handover.py` selects the outputs named in a profile of `handoffs/` into one envelope. See `docs/handover.md`.
+
+## Clauses, optional inputs and issue state
+`core/clauses.py` and `core/clause_library.py` fill project wording. A manifest may list `optional` outputs, used when
+present. Modules report `blockers`; the pipeline writes `.pvharness/build/status.json`.
 
 ## Design feedback
 A module may return `Proposal(module, path, value, reason)`. The pipeline writes the value into the inputs where it
@@ -74,7 +78,7 @@ angles and database name are sent. `--offline` uses the cache only.
 2. Order modules from `requires` / `publishes`; imported envelopes can satisfy requirements.
 3. For each: parse, compute, publish, render, write.
 4. Compare with the previous envelope and list changed outputs.
-5. Write `build/exchange.json`.
+5. Write `.pvharness/build/exchange.json`.
 
 ## Known limitations
 - A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.

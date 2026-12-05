@@ -1,0 +1,82 @@
+{
+  "base": {
+    "scope_exclusions": "Works not stated in this specification are excluded unless expressly agreed.",
+    "structure_label": "Implantation surface",
+    "inverters": "{INVERTERS} inverters of {INVERTER_KW} kW are required ({AC_KW} kW in total), reference {INVERTER} or an approved equivalent, with a maximum input voltage of at least {VDC_MAX} V, anti-islanding protection and DC disconnection.",
+    "ac_circuits": "Each inverter is fed with copper cable of {AC_SECTION} mm² cross section, with a breaker of {BREAKER} A and a residual current device of {RCD} mA of the type required by the inverter manufacturer. The main generation breaker is rated {MAIN_BREAKER} A.",
+    "surge": "Surge protective devices are installed on DC and AC according to the risk assessment.",
+    "mounting": "Rails, clamps and fixings must resist corrosion and respect the clamping zones of the module manufacturer.",
+    "works": [
+      "Installation does not start without approved construction drawings.",
+      "Works comply with the applicable health and safety rules, with qualified staff.",
+      "Every string, cable, protection and item of equipment is identified at both ends."
+    ],
+    "tests": "At least: visual inspection; continuity of protective conductors; polarity, open-circuit voltage and current of every string; insulation resistance; earth resistance; tripping of the protections and anti-islanding check. Results are delivered in signed records.",
+    "documents": [
+      "Calculation reports of the project.",
+      "Equipment and cable list."
+    ]
+  },
+  "grid": {
+    "zero_export": {
+      "grid_interface": "Current transformers of ratio {CT} A are installed at the service entrance with the protection that prevents export to the grid.",
+      "inverters": " They must limit export to the grid.",
+      "tests": " Zero export is also verified."
+    },
+    "export": {
+      "grid_interface": "Surplus export follows the authorisation of the utility, with the meter it requires.",
+      "tests": " The metering of exported energy is also verified."
+    }
+  },
+  "storage": {
+    "none": {},
+    "ready": {
+      "inverters": " They must provide inputs for a future battery bank."
+    }
+  },
+  "support": {
+    "existing_structure": {
+      "mounting": " Before installation a structural engineer must verify the existing structure with the stated loads.",
+      "works": [
+        "Power interruptions and access to the affected areas are coordinated with the owner."
+      ]
+    },
+    "roof": {
+      "mounting": " A structural engineer must verify the roof; fixings must preserve watertightness.",
+      "works": [
+        "Routes over the roof do not damage its waterproofing."
+      ]
+    },
+    "ground": {
+      "mounting": " Foundations are designed from a soil study.",
+      "works": [
+        "The site is fenced off and drainage is provided."
+      ]
+    },
+    "canopy": {
+      "mounting": " The photovoltaic canopy requires its own structural design, foundations included.",
+      "works": [
+        "The circulation area is protected during installation."
+      ]
+    }
+  },
+  "region": {
+    "argentina": {
+      "standards": [
+        "AEA 90364, electrical installations in buildings, and AEA 90364-7-712, photovoltaic power supply systems.",
+        "IEC 61215 and IEC 61730, photovoltaic modules.",
+        "IEC 62109-1 and IEC 62109-2, inverter safety; IEC 62446-1, tests and inspection.",
+        "CIRSOC 102, wind actions, and CIRSOC 301, steel structures.",
+        "The requirements of the utility and the distributed generation rules in force."
+      ]
+    },
+    "international": {
+      "standards": [
+        "IEC 62548, design requirements of photovoltaic arrays.",
+        "IEC 61215 and IEC 61730, photovoltaic modules.",
+        "IEC 62109-1 and IEC 62109-2, inverter safety; IEC 62446-1, tests and inspection.",
+        "The applicable national electrical and structural codes."
+      ]
+    }
+  }
+}

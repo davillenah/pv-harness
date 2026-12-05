@@ -1,0 +1,41 @@
+{
+ "id": "figure-5.6-1",
+ "title": "Wind loads on parapets, components and cladding",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   205
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "parapet",
+  "components"
+ ],
+ "grids": [
+  {
+   "name": "cases",
+   "columns": [
+    "case",
+    "front_face",
+    "back_face"
+   ],
+   "rows": [
+    [
+     "A, windward parapet",
+     "positive wall zone (p5)",
+     "negative roof zone (p7)"
+    ],
+    [
+     "B, leeward parapet",
+     "positive wall zone (p5)",
+     "negative wall zone (p6)"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Note 5 of figure 5.3-2A reduces roof pressures with parapets of 1 m or more."
+ ]
+}

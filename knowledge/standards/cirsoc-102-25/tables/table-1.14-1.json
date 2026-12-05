@@ -1,0 +1,43 @@
+{
+ "id": "table-1.14-1",
+ "title": "Risk category of buildings and other structures",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   85
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "risk category"
+ ],
+ "grids": [
+  {
+   "name": "categories",
+   "columns": [
+    "use or occupancy",
+    "category"
+   ],
+   "rows": [
+    [
+     "Low risk to human life in case of failure.",
+     "I"
+    ],
+    [
+     "All others, except those listed in categories I, III and IV.",
+     "II"
+    ],
+    [
+     "Failure represents a substantial risk to human life; or, not included in category IV, potential for substantial economic impact or mass disruption of daily life; or, not included in category IV, toxic or explosive substances in a quantity above the threshold of the authority and sufficient to pose a threat to the public if released.",
+     "III"
+    ],
+    [
+     "Designated essential facilities; failure represents a substantial hazard to the community; highly toxic substances in a quantity above the threshold of the authority and sufficient to pose a threat to the public if released; or structures needed to keep other category IV facilities working.",
+     "IV"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

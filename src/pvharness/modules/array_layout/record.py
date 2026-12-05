@@ -11,11 +11,11 @@ def _option(text, option):
                 area_mod=option.module_area_m2, efic=option.efficiency_pct)
 
 
-def build(parameters, context, study):
+def build(parameters, context, study, plan):
     chosen, geometry = study.chosen, context.geometry
     return dict(layouts={k: _option(parameters.text, o) for k, o in study.options.items()},
-                adoptada=study.adopted, P_kWp=chosen.layout.kwp, n=chosen.layout.count, beta=context.tilt,
+                adoptada=study.adopted, P_kWp=plan.kwp, n=plan.count, beta=context.tilt,
                 acimut=int(context.azimuth), L_est=geometry.length_m, W_est=geometry.width_m, gap=geometry.gap_m,
                 pitch=chosen.pitch_m, ancho_proy=chosen.layout.projected_width_m, vuelo=chosen.layout.overhang_m,
-                area_modulos=chosen.module_area_m2, elev_borde=study.high_edge_rise_m,
+                area_modulos=plan.module_area_m2, elev_borde=study.high_edge_rise_m,
                 longitud_ocupada=chosen.layout.occupied_length_m)

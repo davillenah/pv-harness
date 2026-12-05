@@ -4,6 +4,9 @@
   "title": "Regulatory compliance (FV-MC-11)",
   "entry_point": "pvharness.modules.regulatory_compliance.module:RegulatoryComplianceModule",
   "template": "template.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["11_Cumplimiento_Normativo", "FV-MC-11_Cumplimiento_Normativo_y_Regulatorio"],
+               "en": ["11_Compliance", "FV-MC-11_Regulatory_Compliance"]},
   "requires": [
     "site.project",
     "site.mount_height",

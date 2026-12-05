@@ -1,0 +1,254 @@
+{
+ "title": "Inputs of technical-specification",
+ "type": "object",
+ "properties": {
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "clauses": {
+     "type": "object",
+     "properties": {
+      "ac_circuits": {
+       "type": "string"
+      },
+      "documents": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "grid_interface": {
+       "type": "string"
+      },
+      "inverters": {
+       "type": "string"
+      },
+      "mounting": {
+       "type": "string"
+      },
+      "scope_exclusions": {
+       "type": "string"
+      },
+      "standards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "structure_label": {
+       "type": "string"
+      },
+      "surge": {
+       "type": "string"
+      },
+      "tests": {
+       "type": "string"
+      },
+      "works": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "ac_circuits",
+      "documents",
+      "grid_interface",
+      "inverters",
+      "mounting",
+      "scope_exclusions",
+      "standards",
+      "structure_label",
+      "surge",
+      "tests",
+      "works"
+     ],
+     "additionalProperties": false
+    },
+    "conditions": {
+     "type": "object",
+     "properties": {
+      "compliance": {
+       "type": "string"
+      },
+      "earth": {
+       "type": "string"
+      },
+      "lists": {
+       "type": "string"
+      },
+      "module_wind": {
+       "type": "string"
+      },
+      "no_compliance": {
+       "type": "string"
+      },
+      "no_lists": {
+       "type": "string"
+      },
+      "short_circuit": {
+       "type": "string"
+      },
+      "terms": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "compliance",
+      "earth",
+      "lists",
+      "module_wind",
+      "no_compliance",
+      "no_lists",
+      "short_circuit",
+      "terms"
+     ],
+     "additionalProperties": false
+    },
+    "earth_source": {
+     "type": "object",
+     "properties": {
+      "arrangement": {
+       "type": "string"
+      },
+      "owner": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "arrangement",
+      "owner"
+     ],
+     "additionalProperties": false
+    },
+    "issue": {
+     "type": "object",
+     "properties": {
+      "draft": {
+       "type": "string"
+      },
+      "issuable": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "draft",
+      "issuable"
+     ],
+     "additionalProperties": false
+    },
+    "no_conditions": {
+     "type": "string"
+    },
+    "term_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "terms": {
+     "type": "object",
+     "properties": {
+      "execution_days": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "inverter_warranty_years": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "module_power_warranty_years": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "module_product_warranty_years": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "works_warranty_years": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "execution_days",
+      "inverter_warranty_years",
+      "module_power_warranty_years",
+      "module_product_warranty_years",
+      "works_warranty_years"
+     ],
+     "additionalProperties": false
+    },
+    "undefined": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "clauses",
+    "conditions",
+    "earth_source",
+    "issue",
+    "no_conditions",
+    "term_headers",
+    "terms",
+    "undefined"
+   ],
+   "additionalProperties": false
+  },
+  "owner_requirements": {
+   "type": "object",
+   "properties": {
+    "earth_requirement_confirmed": {
+     "type": "boolean"
+    },
+    "max_earth_resistance_ohm": {
+     "type": "number"
+    },
+    "short_circuit_confirmed": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "earth_requirement_confirmed",
+    "max_earth_resistance_ohm",
+    "short_circuit_confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "terms": {
+   "type": "object",
+   "properties": {
+    "execution_days": {},
+    "inverter_warranty_years": {},
+    "module_power_warranty_years": {},
+    "module_product_warranty_years": {},
+    "works_warranty_years": {}
+   },
+   "required": [
+    "execution_days",
+    "inverter_warranty_years",
+    "module_power_warranty_years",
+    "module_product_warranty_years",
+    "works_warranty_years"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "output_text",
+  "owner_requirements",
+  "terms"
+ ],
+ "additionalProperties": false
+}

@@ -8,7 +8,7 @@ python harness.py run projects/<project>
 python harness.py handoff projects/<project> --profile cad-bim
 ```
 
-The result is `build/handoff/cad-bim.json` inside the project. The requested names are listed in
+The result is `.pvharness/build/handoff/cad-bim.json` inside the project. The requested names are listed in
 `handoffs/cad-bim.json`; asking for something nobody publishes is an error.
 
 ## Coordinates

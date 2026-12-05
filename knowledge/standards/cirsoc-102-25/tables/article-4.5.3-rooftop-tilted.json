@@ -1,0 +1,72 @@
+{
+ "id": "article-4.5.3-rooftop-tilted",
+ "title": "Solar panels on roofs with slope up to 7 degrees: scope and pressure",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   126,
+   127,
+   128
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "roof",
+  "tilted",
+  "uplift",
+  "GCrn"
+ ],
+ "grids": [
+  {
+   "name": "limits",
+   "columns": [
+    "parameter",
+    "limit"
+   ],
+   "rows": [
+    [
+     "panel chord Lp",
+     "<= 2.10 m"
+    ],
+    [
+     "panel to roof angle omega",
+     "<= 35 deg"
+    ],
+    [
+     "gap under the panel h1",
+     "<= 0.65 m"
+    ],
+    [
+     "maximum height above roof h2",
+     "<= 1.25 m"
+    ],
+    [
+     "gap between panels",
+     ">= 6 mm, with gaps no more than 2.1 m apart"
+    ],
+    [
+     "clear distance to roof edge",
+     ">= max(2*(h2 - hpt), 1.25 m)"
+    ],
+    [
+     "roof",
+     "flat, gable or hip, slope <= 7 deg; enclosed, partially open or partially enclosed buildings, all heights"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "(4.5-5) p = qh * GCrn, N/m2, qh at mean roof height",
+  "(4.5-6) GCrn = gamma_p * gamma_c * gamma_E * GCrn_nom",
+  "gamma_p = min(1.2, 0.9 + hpt/h)",
+  "gamma_c = max(0.6 + 0.06*Lp, 0.8)",
+  "gamma_E = 1.5 for uplift on exposed panels within 1.5*Lp of the end of a row at an exposed edge of the array; 1.0 elsewhere and for downward loads"
+ ],
+ "notes": [
+  "A panel is exposed if d0 (to the roof edge) > 0.5h and d1 (to the next array) > max(4h2, 1.25 m) or d2 (to the next row) > max(4h2, 1.25 m).",
+  "Roof design considers two situations: with the panels present (panel loads together with roof loads on the areas they do not cover) and without them.",
+  "Commentary: a single row or panel has d2 undefined and gamma_E = 1.5. Flat arrays without deflectors only; otherwise use chapter 6.",
+  "The procedure of article 4.5.4 is permitted when omega <= 2 degrees, h2 <= 0.25 m, the gap between all panels is at least 6 mm and the distance between gaps does not exceed 2.1 m."
+ ]
+}

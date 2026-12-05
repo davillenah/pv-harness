@@ -57,6 +57,9 @@ def _wind(r, text):
     values = {f"suction_{name.lower()}": number(zones[name]["suction_kpa"]) for name in ("A", "B", "C")}
     values.update(speed=compact(basis["speed_m_s"]), exposure=basis["exposure"],
                   qh=number(r["wind.velocity_pressure"] / 1000), uplift=grouped(r["wind.global_uplift"]),
+                  uplift_strength=grouped(r["wind.global_uplift"] * basis["service_divisor"]),
+                  downforce=grouped(r["wind.global_downforce"]),
+                  downforce_strength=grouped(r["wind.global_downforce"] * basis["service_divisor"]),
                   self_weight=grouped(r["wind.self_weight"]), suction_max=number(r["wind.local_suction_max"]),
                   loss_min=number(r["shading.obstacle_loss_min"], 1),
                   loss_max=number(r["shading.obstacle_loss_max"], 1),

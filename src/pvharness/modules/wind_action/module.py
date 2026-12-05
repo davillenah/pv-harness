@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core.formatting import number
 from pvharness.core.module import Module
 from pvharness.modules.wind_action import domain, figures, parameters, record, tilt_policy
 from pvharness.modules.wind_action.presenter import Presenter
@@ -44,11 +45,11 @@ class WindActionModule(Module):
 
     def compute(self, p, requirements):
         inputs = gather(requirements)
-        return Results(inputs, domain.run(p, inputs.array))
+        return Results(inputs, domain.run(p, inputs.array, inputs.length_m))
 
     def outputs(self, p, results):
         s = results.study
-        edge = max(s.capacity.suction_by_zone[z] for z in domain.LOCAL_ZONES)
+        edge = s.capacity.suction_by_zone[domain.EDGE]
         return [Output("wind.velocity_pressure", s.qh_n_m2, "N/m2"),
                 Output("wind.global_uplift", s.uplift_kn, "kN"),
                 Output("wind.global_downforce", s.downforce_kn, "kN"),
@@ -58,8 +59,10 @@ class WindActionModule(Module):
                 Output("wind.module_capacity_ok", s.capacity.all_ok, "-"),
                 Output("wind.required_rear_test_load", edge * p.fixing.safety_factor, "kPa"),
                 Output("wind.design_basis", dict(speed_m_s=p.climate.speed_m_s, exposure=p.exposure.adopted,
-                                                 gust=p.climate.gust, height_m=p.structure_height_m), "-",
-                       "input"),
+                                                 gust=p.climate.gust, height_m=p.structure_height_m,
+                                                 risk_category=p.climate.risk_category,
+                                                 service_divisor=p.climate.service_divisor), "-", "input"),
+                Output("wind.fastener_suction_max", s.capacity.suction_by_zone[domain.FASTENER], "kPa"),
                 Output("wind.zones", {k: dict(suction_kpa=-z.envelope_kpa, pressure_kpa=z.down_kpa)
                                       for k, z in s.zones.items()}, "kPa"),
                 Output("wind.module_rating", dict(rear_design_kpa=s.capacity.rear_kpa), "kPa", "declared"),
@@ -75,6 +78,12 @@ class WindActionModule(Module):
     def figures(self, p, results, directory):
         return figures.draw(p, results.inputs, results.study, directory)
 
+    def blockers(self, p, results):
+        v = results.study.validity
+        if v.inside or v.accepted:
+            return []
+        return [p.text["range"]["blocker"].format(ratio=number(v.height_ratio))]
+
     def proposals(self, p, results):
         return tilt_policy.proposals(p, results.inputs.array, results.study.qh_n_m2, results.inputs.optimum_tilt)
 
@@ -82,6 +91,8 @@ class WindActionModule(Module):
         notes = []
         if not results.study.capacity.all_ok:
             notes.append("module wind capacity is NOT satisfied or unknown; certified clamping or another module.")
+        if not results.study.validity.inside:
+            notes.append("the geometry is outside the height ratio range of the free roof figures.")
         if p.max_structure_uplift_kn is None:
             notes.append("uplift admitted by the existing structure is unknown; tilt is not changed automatically.")
         return notes

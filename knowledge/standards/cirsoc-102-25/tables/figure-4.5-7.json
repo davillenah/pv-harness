@@ -1,0 +1,92 @@
+{
+ "id": "figure-4.5-7",
+ "title": "Nominal net pressure coefficient (GCrn)nom, rooftop panels, roof slope up to 7 degrees",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   147,
+   148
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "roof",
+  "GCrn",
+  "coefficient",
+  "zone"
+ ],
+ "grids": [
+  {
+   "name": "omega_0_to_5",
+   "columns": [
+    "An",
+    "zone_1",
+    "zone_2",
+    "zone_3"
+   ],
+   "rows": [
+    [
+     1,
+     1.5,
+     2.0,
+     2.3
+    ],
+    [
+     500,
+     0.35,
+     0.45,
+     0.5
+    ],
+    [
+     5000,
+     0.1,
+     0.15,
+     0.15
+    ]
+   ]
+  },
+  {
+   "name": "omega_15_to_35",
+   "columns": [
+    "An",
+    "zone_1",
+    "zone_2",
+    "zone_3"
+   ],
+   "rows": [
+    [
+     1,
+     2.0,
+     2.9,
+     3.5
+    ],
+    [
+     500,
+     0.56,
+     0.65,
+     0.8
+    ],
+    [
+     5000,
+     0.3,
+     0.4,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "An = A * 1000 / max(Lb, 4.5 m)^2",
+  "Lb = min(0.4*(h*WL)^0.5, h, Ws), m",
+  "Roof zones are bands 2h wide: 1 interior, 2 edge, 3 corner"
+ ],
+ "notes": [
+  "Straight lines between the points on a logarithmic area axis; constant for An <= 1.",
+  "Values at An = 500 and 5000 are printed on the figure; values at An <= 1 are read from the curves.",
+  "GCrn acts towards (+) and away from (-) the upper surface.",
+  "Linear interpolation is permitted for omega between 5 and 15 deg.",
+  "In this figure h is the mean roof height, or the eave height for theta <= 10 degrees (so the eave height within its slope range), while article 4.5.3 takes qh at the mean roof height. Confirm which is meant.",
+  "h2 is the height of the upper edge of the panel above the roof."
+ ]
+}

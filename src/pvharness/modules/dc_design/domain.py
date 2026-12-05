@@ -35,6 +35,8 @@ class Site:
     pitch_m: float
     structure_length_m: float
     current_factor: float
+    positions: tuple = ()  # (area, east, north) of every module when the user defines the areas
+    row_bearing_deg: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -101,6 +103,29 @@ def limits(module, inverter):
                   math.ceil(inverter.mppt_min_v / module.vmp_hot_v))
 
 
+def run_length(site, inverter_x, position):
+    """Distance from the inverters to a module, measured along and across the reference axis."""
+    bearing = math.radians(site.row_bearing_deg)
+    _, east, north = position
+    d_east, d_north = east - inverter_x * math.sin(bearing), north - inverter_x * math.cos(bearing)
+    along = d_east * math.sin(bearing) + d_north * math.cos(bearing)
+    across = d_east * math.cos(bearing) - d_north * math.sin(bearing)
+    return abs(along) + abs(across)
+
+
+def string_ends(site, inverter_x, first, last):
+    """Lengths of the two runs from a string to the inverters."""
+    if site.positions:
+        return [run_length(site, inverter_x, site.positions[n - 1]) for n in (first, last)]
+    return [abs(inverter_x - (first - 1) * site.pitch_m), abs(inverter_x - last * site.pitch_m)]
+
+
+def spanning(site, strings):
+    """Strings whose modules stand in more than one area."""
+    return tuple(s.id for s in strings
+                 if len({p[0] for p in site.positions[s.first - 1:s.last]}) > 1)
+
+
 def build_strings(site, cable, inverter_x):
     """Strings numbered along the row; circuit length runs from both ends of the string to the inverters."""
     module, strings, first = site.module, [], 1
@@ -108,8 +133,7 @@ def build_strings(site, cable, inverter_x):
     for inverter, lengths in enumerate(site.string_plan, start=1):
         for index, count in enumerate(lengths):
             last = first + count - 1
-            start, end = (first - 1) * site.pitch_m, last * site.pitch_m
-            length = abs(inverter_x - start) + abs(inverter_x - end) + cable.extra_length_m
+            length = sum(string_ends(site, inverter_x, first, last)) + cable.extra_length_m
             vmp = count * module.vmp_v
             drops = {s: (module.imp_a * cable.resistivity * length / s) / vmp * 100 for s in cable.sections_mm2}
             strings.append(String(f"S{len(strings) + 1}", inverter, index // per_mppt + 1, count, first, last, length,

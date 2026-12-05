@@ -1,0 +1,74 @@
+import tempfile
+import unittest
+
+from pvharness.core.council import ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief
+from pvharness.core.errors import CouncilError
+
+
+def text(idea, demand):
+    return f"{idea}\n\n## New demands\n- {demand}"
+
+
+class CouncilTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.council = Council(directory.name)
+
+    def propose(self, idea="first idea", demand="verify the anchorage", simulation=1, system="on-grid"):
+        return self.council.propose(system, simulation, text(idea, demand), "2026-01-01")
+
+    def test_a_proposal_waits_for_the_decision_of_the_user(self):
+        self.assertEqual(self.council.state("on-grid", 1), NOT_HELD)
+        self.propose()
+        self.assertEqual(self.council.state("on-grid", 1), PROPOSED)
+        with self.assertRaisesRegex(CouncilError, "already"):
+            self.propose("second idea", "verify the earthing")
+        self.council.decide("on-grid", 1, ACCEPTED)
+        self.assertEqual(self.council.state("on-grid", 1), ACCEPTED)
+
+    def test_every_simulation_needs_its_own_debate(self):
+        self.propose()
+        self.council.decide("on-grid", 1, ACCEPTED)
+        self.assertEqual(self.council.state("on-grid", 2), NOT_HELD)
+        self.assertEqual(self.council.state("off-grid", 1), NOT_HELD)
+
+    def test_each_debate_is_more_demanding_than_the_previous_ones(self):
+        self.propose()
+        with self.assertRaisesRegex(CouncilError, "more demanding"):
+            self.propose("second idea", "Verify the anchorage.", simulation=2)
+        with self.assertRaisesRegex(CouncilError, "more demanding"):
+            self.council.propose("on-grid", 2, "no demands at all", "2026-01-01")
+        self.propose("second idea", "verify the earthing", simulation=2)
+        self.assertEqual(self.council.demands("on-grid"), ["verify the anchorage", "verify the earthing"])
+
+    def test_a_rejection_needs_a_reason_and_a_different_proposal(self):
+        self.propose()
+        with self.assertRaisesRegex(CouncilError, "reason"):
+            self.council.decide("on-grid", 1, REJECTED)
+        self.council.decide("on-grid", 1, REJECTED, "too costly")
+        with self.assertRaisesRegex(CouncilError, "already rejected"):
+            self.propose()
+        self.assertEqual(self.propose("another idea", "bound the cost")["id"], 2)
+
+    def test_nothing_is_decided_without_a_proposal(self):
+        with self.assertRaises(CouncilError):
+            self.council.decide("on-grid", 1, ACCEPTED)
+        with self.assertRaises(CouncilError):
+            self.council.propose("on-grid", 1, "   ", "2026-01-01")
+
+    def test_the_brief_carries_demands_open_matters_results_and_earlier_proposals(self):
+        self.propose()
+        self.council.decide("on-grid", 1, REJECTED, "too costly")
+        content = brief("on-grid", 2, dict(blockers=dict(wind=["capacity unknown"])),
+                        dict(modules=[dict(outputs=[dict(name="layout.count", value=4, unit="-"),
+                                                    dict(name="site.latitude", value=1.5, unit="deg")])]),
+                        self.council.proposals(), self.council.demands("on-grid"))
+        for expected in ("verify the anchorage", "wind: capacity unknown", "layout.count: 4",
+                         "[rejected] first idea", "too costly", "more demanding"):
+            self.assertIn(expected, content)
+        self.assertNotIn("latitude", content)
+
+
+if __name__ == "__main__":
+    unittest.main()

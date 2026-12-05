@@ -10,7 +10,7 @@ El resultado final del estudio son las presiones de diseño por zona, las result
 
 # Datos de diseño
 
-Los parámetros de viento se adoptan del reglamento CIRSOC 102-2005 para el emplazamiento, y la geometría del generador proviene de las memorias anteriores.
+Los parámetros de viento se adoptan del reglamento CIRSOC 102-25 para el emplazamiento, y la geometría del generador proviene de las memorias anteriores.
 
 ## Geometría del generador
 
@@ -27,17 +27,20 @@ Los parámetros de viento se adoptan del reglamento CIRSOC 102-2005 para el empl
 | Peso del módulo (@@MODULE_MODEL@@) | @@MODULE_WEIGHT@@ kg |
 | Peso propio total (módulos + rieles y grampas) | @@DEAD_KPA@@ kPa = @@DEAD_KN@@ kN |
 
-## Parámetros de viento (CIRSOC 102-2005)
+## Parámetros de viento (CIRSOC 102-25)
 
 | **Parámetro** | **Valor** | **Referencia** |
 |---|---|---|
+| Categoría de riesgo | @@RISK_CATEGORY@@ | Tabla 1.14-1, a confirmar con el cliente |
 | Velocidad básica ($V$) | @@BASIC_SPEED@@ m/s | @@SPEED_SOURCE@@ |
 | Categoría de exposición | @@EXPOSURE@@ | @@EXPOSURE_SOURCE@@ |
-| Coeficiente de exposición ($K_z$) | @@KZ@@ | Tabla 5, caso 1, interpolado a $z = @@MEAN_HEIGHT@@$ m |
+| Coeficiente de exposición ($K_z$) | @@KZ@@ | Tabla 1.13-1, interpolado a $z = @@MEAN_HEIGHT@@$ m |
 | Factor topográfico ($K_{zt}$) | @@TOPOGRAPHY_FACTOR@@ | @@TOPOGRAPHY_SOURCE@@ |
-| Factor de direccionalidad ($K_d$) | @@DIRECTIONALITY_FACTOR@@ | Tabla 6 |
-| Factor de importancia ($I$) | @@IMPORTANCE_FACTOR@@ | Tabla 1, Categoría II <!-- a verificar con el cliente según Tabla A-1 --> |
-| Factor de efecto de ráfaga ($G$) | @@GUST_FACTOR@@ | Anexo I, art. I.1 |
+| Factor de direccionalidad ($K_d$) | @@DIRECTIONALITY_FACTOR@@ | Tabla 1.6-1 |
+| Factor de altitud ($K_e$) | @@ALTITUDE_FACTOR@@ | Tabla 1.12-1, para @@ALTITUDE@@ m sobre el nivel del mar |
+| Factor de efecto de ráfaga ($G$) | @@GUST_FACTOR@@ | Art. 1.9.4 |
+
+Las velocidades de esta edición corresponden a la categoría de riesgo y producen presiones de **nivel de resistencia**, que se combinan con factor 1,0. Para comparar con las capacidades de servicio del equipamiento se informan además presiones **de servicio equivalentes**, iguales a las de resistencia divididas por @@SERVICE_DIVISOR@@. Esta conversión es un criterio de cálculo adoptado, que debe aceptar el profesional responsable.
 
 @@SPEED_NOTE@@
 
@@ -47,7 +50,7 @@ La acción del viento sobre una instalación fotovoltaica de baja inclinación s
 
 ## Objetivo de la metodología
 
-La metodología aplica el capítulo 5 y el Anexo I del reglamento CIRSOC 102-2005 para determinar las presiones netas de diseño sobre el generador, tratado como una cubierta libre de una sola agua.
+La metodología aplica el reglamento CIRSOC 102-25 (artículos 2.4.3 y 5.5) para determinar las presiones netas de diseño sobre el generador, tratado como una cubierta aislada de una sola agua.
 
 ## Secuencia general
 
@@ -69,7 +72,7 @@ La presión dinámica se combina con los coeficientes de presión para obtener l
 | $K_z$ | Coeficiente de exposición de presión dinámica | - |
 | $K_{zt}$ | Factor topográfico | - |
 | $K_d$ | Factor de direccionalidad | - |
-| $I$ | Factor de importancia | - |
+| $K_e$ | Factor de altitud | - |
 | $q_h$ | Presión dinámica a la altura de la cubierta | N/m² |
 | $G$ | Factor de efecto de ráfaga | - |
 | $C_{N}$ | Coeficiente de presión neta | - |
@@ -80,10 +83,11 @@ La presión dinámica se combina con los coeficientes de presión para obtener l
 
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
-| CIRSOC 102-2005, capítulo 5 | Presión dinámica |
-| CIRSOC 102-2005, Anexo I | Cubiertas libres de una sola agua |
-| Envolvente de bloqueo ζ | Presiones máximas y mínimas |
-| Tabla I.4 | Fuerzas de fricción |
+| CIRSOC 102-25, ecuación 1.13-1 | Presión dinámica |
+| CIRSOC 102-25, Figura 2.4-4 | Sistema principal resistente: coeficientes globales |
+| CIRSOC 102-25, Figura 5.5-1 | Componentes y revestimientos: coeficientes locales |
+| Flujo libre y flujo obstruido | Envolvente de presiones y succiones |
+| CIRSOC 102-25, Tabla 2.4-1 | Fuerzas de fricción |
 
 La presión neta resulta del producto de la presión dinámica, el factor de ráfaga y el coeficiente de presión neta correspondiente a cada zona.
 
@@ -91,22 +95,26 @@ La presión neta resulta del producto de la presión dinámica, el factor de rá
 
 ### Presión dinámica
 
-$$ q_h = 0{,}613 \cdot K_z \cdot K_{zt} \cdot K_d \cdot V^2 \cdot I \quad [N/m^2] $$
+$$ q_h = 0{,}613 \cdot K_z \cdot K_{zt} \cdot K_d \cdot K_e \cdot V^2 \quad [N/m^2] $$
 
-$$ q_h = 0{,}613 \cdot @@KZ@@ \cdot @@TOPOGRAPHY_FACTOR@@ \cdot @@DIRECTIONALITY_FACTOR@@ \cdot @@BASIC_SPEED_SHORT@@^2 \cdot @@IMPORTANCE_FACTOR@@ = @@QH@@\;N/m^2 = @@QH_KPA@@\;kPa $$
+$$ q_h = 0{,}613 \cdot @@KZ@@ \cdot @@TOPOGRAPHY_FACTOR@@ \cdot @@DIRECTIONALITY_FACTOR@@ \cdot @@ALTITUDE_FACTOR@@ \cdot @@BASIC_SPEED_SHORT@@^2 = @@QH@@\;N/m^2 = @@QH_KPA@@\;kPa $$
 
 ### Presión neta sobre el generador
 
-El Reglamento CIRSOC 102 no contiene un procedimiento específico para generadores fotovoltaicos. Dado que el campo de módulos es un plano único, inclinado y con flujo libre en la cara inferior, se lo asimila a una **cubierta aislada de vertiente única** (Anexo I, Tabla I.1), cuyos coeficientes de presión neta ya incluyen el efecto combinado de la cara superior e inferior:
+El Reglamento CIRSOC 102 no contiene un procedimiento específico para generadores fotovoltaicos. Dado que el campo de módulos es un plano único, inclinado y con flujo libre en la cara inferior, se lo asimila a una **cubierta aislada de una sola agua**, cuyos coeficientes de presión neta ya incluyen el efecto combinado de la cara superior e inferior:
 
-$$ p = q_h \cdot G \cdot C_{pn} \quad [N/m^2] $$
+$$ p = q_h \cdot G \cdot C_{N} \quad [N/m^2] $$
 
-Siendo $C_{pn} > 0$ una presión hacia abajo y $C_{pn} < 0$ una succión (levantamiento). Los coeficientes dependen del grado de bloqueo $\zeta$ bajo el plano:
+Siendo $C_{N} > 0$ una presión hacia abajo y $C_{N} < 0$ una succión (levantamiento). Los coeficientes dependen del bloqueo bajo el plano:
 
-- $\zeta = 0$: sin obstrucciones debajo de los módulos;
-- $\zeta = 1$: totalmente bloqueado hasta el alero de sotavento.
+- flujo libre: bloqueo igual o menor que el 50 %;
+- flujo obstruido: bloqueo mayor que el 50 %.
 
-@@UNDER_STRUCTURE_USE@@, por lo que se adopta como envolvente la succión más desfavorable entre $\zeta = 0$ y $\zeta = 1$. Los coeficientes **globales** se utilizan para las estructuras que soportan el generador; los **locales** (zonas A, B y C de la Figura I.1) para rieles, grampas y módulos.
+@@UNDER_STRUCTURE_USE@@, por lo que se adopta la envolvente de ambas condiciones. Los coeficientes **globales** (Figura 2.4-4, vientos a 0° y 180°, casos A y B, promedio de las mitades de barlovento y sotavento) se utilizan para las estructuras que soportan el generador. Los **locales** (Figura 5.5-1) se utilizan para módulos, rieles y grampas, con un ancho de zona $a = @@ZONE_WIDTH@@$ m: zona A es la zona 1 de la figura para el área de un módulo, zona B las zonas 2 y 3 para el área de un módulo, y zona C la zona 3 para el área de una grampa.
+
+## Rango de validez
+
+Las Figuras 2.4-4 y 5.5-1 son válidas para $@@RATIO_LOW@@ \leq h/L \leq @@RATIO_HIGH@@$. @@RANGE_NOTE@@
 
 ![Esquema de la sección del generador con la acción del viento](./assets/seccion_viento.png){ width=65% }
 
@@ -129,11 +137,11 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 ## Coeficientes y presiones para $\theta = @@TILT@@^\circ$
 
-| **Zona** | **$C_{pn}$ máx.** | **$C_{pn}$ mín. ($\zeta=0$)** | **$C_{pn}$ mín. ($\zeta=1$)** | **$p$ hacia abajo [kPa]** | **$p$ succión envolvente [kPa]** |
+| **Zona** | **$C_{N}$ máx.** | **$C_{N}$ mín. (libre)** | **$C_{N}$ mín. (obstruido)** | **$p$ hacia abajo de servicio [kPa]** | **$p$ succión envolvente de servicio [kPa]** |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 @@ROWS_ZONES@@
 
-Presión dinámica: $q_h \cdot G = @@QH_G@@$ kPa. Para la succión de la zona A se adopta $\zeta = 0$ ($C_{pn} = @@COEF_A@@$) por ser la envolvente. Las zonas B y C afectan los bordes del generador (franjas perimetrales y módulos extremos).
+Presión dinámica de resistencia: $q_h \cdot G = @@QH_G@@$ kPa; las presiones de la tabla son las de servicio equivalentes. La zona B afecta los bordes del generador (franjas perimetrales y módulos extremos) y la zona C a las fijaciones ubicadas en la franja de borde, donde la succión alcanza @@SUCTION_FASTENER@@ kPa.
 
 ![Presiones netas de diseño por zona del campo](./assets/presiones_zonas.png){ width=80% }
 
@@ -149,19 +157,20 @@ La succión crece desde el interior del campo hacia los bordes. En la zona de bo
 
 Cargas globales sobre el generador completo (superficie @@TOTAL_AREA_ROUNDED@@ m²):
 
-| **Concepto** | **Valor** |
-|---|---|
-| Peso propio (D) | @@DEAD_KN@@ kN (@@DEAD_LINE@@ kN/m de estructura) |
-| Viento hacia abajo (W↓), global | @@DOWN_KN@@ kN (@@DOWN_LINE@@ kN/m) |
-| Viento de succión (W↑), global, $\zeta=1$ | @@UPLIFT_KN@@ kN (@@UPLIFT_LINE@@ kN/m) |
-| Viento de succión (W↑), global, $\zeta=0$ | @@UPLIFT_OPEN_KN@@ kN |
-| Componente horizontal por presión normal (caso más desfavorable) | @@HORIZONTAL_KN@@ kN |
-| Empuje por fricción ($C_f = @@FRICTION_COEF@@$, Tabla I.4) | @@FRICTION_KN@@ kN |
-| Posición de la resultante | $@@CENTER_FRACTION@@\,W = @@CENTER_M@@$ m desde el borde de barlovento (Anexo I, art. I.4) |
-| Excentricidad respecto del eje de la estructura | @@ECCENTRICITY@@ m |
-| Momento de vuelco por succión | @@OVERTURNING@@ kN·m por metro de estructura |
+| **Concepto** | **Resistencia (W)** | **Servicio equivalente** |
+|---|---|---|
+| Peso propio (D) | – | @@DEAD_KN@@ kN (@@DEAD_LINE@@ kN/m de estructura) |
+| Viento hacia abajo (W↓), global | @@DOWN_KN_W@@ kN | @@DOWN_KN@@ kN (@@DOWN_LINE@@ kN/m) |
+| Viento de succión (W↑), global, flujo obstruido | @@UPLIFT_KN_W@@ kN | @@UPLIFT_KN@@ kN (@@UPLIFT_LINE@@ kN/m) |
+| Viento de succión (W↑), global, flujo libre | @@UPLIFT_OPEN_KN_W@@ kN | @@UPLIFT_OPEN_KN@@ kN |
+| Componente horizontal por presión normal (caso más desfavorable) | @@HORIZONTAL_KN_W@@ kN | @@HORIZONTAL_KN@@ kN |
+| Carga mínima sobre la proyección vertical (art. 2.1.5) | @@MINIMUM_KN_W@@ kN | @@MINIMUM_KN@@ kN |
+| Empuje por fricción ($C_f = @@FRICTION_COEF@@$, Tabla 2.4-1, @@FRICTION_SURFACES@@ caras) | @@FRICTION_KN_W@@ kN | @@FRICTION_KN@@ kN |
+| Momento de vuelco por metro de estructura | @@OVERTURNING_W@@ kN·m | @@OVERTURNING@@ kN·m |
 
-La succión global (W↑ = @@UPLIFT_KN@@ kN) se compara con el peso propio (@@DEAD_KN@@ kN): el generador, en conjunto con sus soportes, **trabaja a tracción neta** bajo viento y es la fijación a la estructura existente la que debe equilibrar la diferencia. El Ingeniero Estructural deberá combinar estas cargas con las combinaciones del Reglamento CIRSOC 301 (por ejemplo, $1{,}2D + 1{,}6W$ y $0{,}9D + 1{,}6W_{\uparrow}$); las presiones aquí indicadas son las de servicio, sin mayorar.
+El momento de vuelco surge de la diferencia entre las mitades de barlovento y sotavento en el caso más desfavorable (@@MOMENT_CASE@@: $C_{NW} = @@CN_WINDWARD@@$, $C_{NL} = @@CN_LEEWARD@@$), con una excentricidad equivalente de @@ECCENTRICITY@@ m respecto del eje del plano.
+
+La succión global (@@UPLIFT_KN@@ kN de servicio) se compara con el peso propio (@@DEAD_KN@@ kN): el generador, en conjunto con sus soportes, **trabaja a tracción neta** bajo viento y es la fijación a la estructura existente la que debe equilibrar la diferencia. El Ingeniero Estructural deberá combinar las cargas **de resistencia** con las combinaciones del Apéndice B del CIRSOC 102-25 (por ejemplo, $1{,}2D + 1{,}0W$ y $0{,}9D + 1{,}0W_{\uparrow}$) y verificar tanto la succión como la presión hacia abajo sobre la estructura existente.
 
 ![Levantamiento global por viento frente al peso propio del generador](./assets/levantamiento_vs_peso.png){ width=65% }
 
@@ -173,9 +182,9 @@ Figura 4. Levantamiento global por viento frente al peso propio del generador.
 
 ## Reacciones en los soportes
 
-Cada fila de módulos se apoya sobre dos rieles continuos paralelos al eje de la estructura, ubicados a 1/4 de la longitud del módulo desde cada extremo (zona de grampeo habitual de los fabricantes, ≈ @@RAIL_INSET@@ m del borde). Cada riel tiene un ancho tributario de @@TRIBUTARY@@ m. Se muestran las reacciones **de servicio por riel y por apoyo** para distintos espaciamientos $s$ de las vigas transversales de la estructura existente (continuidad @@CONTINUITY@@):
+Cada fila de módulos se apoya sobre dos rieles continuos paralelos al eje de la estructura, ubicados a 1/4 de la longitud del módulo desde cada extremo (zona de grampeo habitual de los fabricantes, ≈ @@RAIL_INSET@@ m del borde). Cada riel tiene un ancho tributario de @@TRIBUTARY@@ m. Se muestran las reacciones **de resistencia (W) por riel y por apoyo** para distintos espaciamientos $s$ de las vigas transversales de la estructura existente (continuidad @@CONTINUITY@@):
 
-| **$s$ [m]** | **Succión interior (zona A) [kN]** | **Succión borde (zona C) [kN]** | **Presión interior [kN]** | **Presión borde (zona B) [kN]** |
+| **$s$ [m]** | **Succión interior (zona A) [kN]** | **Succión borde (zona B) [kN]** | **Presión interior (zona A) [kN]** | **Presión borde (zona B) [kN]** |
 |:---:|:---:|:---:|:---:|:---:|
 @@ROWS_REACTIONS@@
 
@@ -185,7 +194,7 @@ Los rieles se ubican a ±@@RAIL_HALF_SPACING@@ m del eje de la estructura, frent
 
 Esta es la verificación diferida en la memoria FV-MC-02. El módulo adoptado (@@MODULE_MODEL@@) informa una carga de ensayo posterior de @@REAR_TEST_PA@@ Pa y frontal de @@FRONT_TEST_PA@@ Pa. Según IEC 61215, con factor de seguridad @@SAFETY_FACTOR@@, equivalen a cargas de diseño de @@REAR_DESIGN_PA@@ Pa y @@FRONT_DESIGN_PA@@ Pa, con grampeo en la zona de 1/4 de la longitud. Esta interpretación debe confirmarse con la ficha del fabricante.
 
-| **Condición** | **Presión de servicio [kPa]** | **Capacidad de diseño [kPa]** | **Resultado** |
+| **Condición** | **Presión de servicio equivalente [kPa]** | **Capacidad de diseño [kPa]** | **Resultado** |
 |---|---|---|---|
 @@ROWS_CHECK@@
 
@@ -203,7 +212,7 @@ Figura 5. Succión de diseño por zona frente a la capacidad de diseño posterio
 |:---:|:---:|:---:|:---:|:---:|
 @@ROWS_TILT@@
 
-Las cargas de viento crecen con la inclinación. @@TILT_DECISION@@
+Las cargas de viento tienden a crecer con la inclinación. @@TILT_DECISION@@
 
 ## Sensibilidad a la categoría de exposición
 
@@ -239,20 +248,21 @@ Se adopta la categoría @@EXPOSURE@@ porque el predio presenta grandes extension
 
 # Conclusiones
 
-La presión dinámica de diseño es $q_h = @@QH_KPA_SHORT@@$ kPa. Con $\theta = @@TILT@@^\circ$ la succión envolvente alcanza @@SUCTION_EDGE@@ kPa en los bordes, @@SUCTION_INTERIOR@@ kPa en el interior y @@SUCTION_GLOBAL@@ kPa como valor global; la succión total sobre el generador es de @@UPLIFT_KN@@ kN y su peso propio de @@DEAD_KN@@ kN.
+La presión dinámica de diseño, de resistencia, es $q_h = @@QH_KPA_SHORT@@$ kPa. Con $\theta = @@TILT@@^\circ$ la succión envolvente de servicio equivalente alcanza @@SUCTION_EDGE@@ kPa en los bordes, @@SUCTION_INTERIOR@@ kPa en el interior y @@SUCTION_GLOBAL@@ kPa como valor global; la succión total sobre el generador es de @@UPLIFT_KN@@ kN y su peso propio de @@DEAD_KN@@ kN.
 
 Las fijaciones y la estructura existente deberán resistir tracción neta. @@CONCLUSION_TEXT@@
 
 Puntos para resolver:
 
-- confirmar la velocidad básica para el emplazamiento en el mapa de la Figura 1 A y la categoría de importancia con el cliente;
+- confirmar la velocidad básica para el emplazamiento en el mapa de la Figura 1.5-1 y la categoría de riesgo con el cliente;
+- resolver la validez de las figuras para esta geometría (relación $h/L = @@HEIGHT_RATIO@@$);
 - confirmar el peso y la capacidad mecánica del módulo con el fabricante;
 - verificación de la estructura, su fundación y los apoyos por el Ingeniero Estructural;
 - considerar un ensayo en túnel de viento o simulación CFD si el resultado de la verificación lo justifica.
 
 # Referencias
 
-- Reglamento CIRSOC 102-2005. *Reglamento Argentino de Acción del Viento sobre las Construcciones*. INTI-CIRSOC. Cap. 5, Tablas 1, 5 y 6, Figura 1 B y Anexo I.
+- Reglamento CIRSOC 102-25. *Reglamento Argentino de Acción del Viento sobre las Construcciones*. INTI-CIRSOC. Capítulos 1, 2 y 5 y Apéndice B.
 - Reglamento CIRSOC 301. *Estructuras de acero para edificios*.
 - IEC 61215. *Terrestrial photovoltaic (PV) modules – Design qualification and type approval*.
 
@@ -263,7 +273,7 @@ Puntos para resolver:
 | **Parámetro** | **Valor** |
 |---|---|
 | Velocidad básica del viento | @@BASIC_SPEED_SHORT@@ m/s |
-| Exposición / factor de importancia | @@EXPOSURE@@ / @@IMPORTANCE_FACTOR@@ |
+| Exposición / categoría de riesgo | @@EXPOSURE@@ / @@RISK_CATEGORY@@ |
 | Altura de la cubierta | @@MEAN_HEIGHT@@ m |
 | Inclinación | @@TILT@@° |
 | Superficie del generador | @@TOTAL_AREA@@ m² |

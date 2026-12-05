@@ -112,7 +112,7 @@ Figura 5. Producción mensual esperada del generador.
 # Referencias
 
 - Memorias de cálculo FV-MC-01 a FV-MC-09 y FV-MC-11 de este proyecto.
-- CIRSOC 102-2005. *Reglamento argentino de acción del viento sobre las construcciones*.
+- CIRSOC 102-25. *Reglamento argentino de acción del viento sobre las construcciones*.
 - AEA 90364-7-712. *Sistemas de suministro de energía mediante paneles solares fotovoltaicos*.
 - IEC 61215, IEC 61730, IEC 62109, IEC 62116, IEC 62548.
 

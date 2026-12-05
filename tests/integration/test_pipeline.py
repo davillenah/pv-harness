@@ -4,6 +4,7 @@ import json
 import tempfile
 import textwrap
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from pvharness.cli import main
@@ -11,8 +12,10 @@ from pvharness.contracts.envelope import Envelope, Output, load_envelope
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
-from pvharness.core.storage import write_json
-from tests.support import MODULES, ReplayTransport, copy_project, edit_json
+from pvharness.core.services import OfflineTransport
+from pvharness.core.storage import read_json, write_json
+from tests.support import (MODULES, REFERENCE_PROJECT, ReplayTransport, copy_project, edit_json,
+                           require_reference_project)
 
 PLUGIN = '''
 from pvharness.contracts.envelope import Output
@@ -53,7 +56,7 @@ class PipelineTest(unittest.TestCase):
     def test_runs_in_dependency_order_and_publishes_a_valid_exchange(self):
         reports = self.run_project()
         self.assertEqual([r.module_id for r in reports], list(MODULES))
-        exchange = json.loads((self.directory / "build" / "exchange.json").read_text(encoding="utf-8"))
+        exchange = json.loads((self.directory / ".pvharness" / "build" / "exchange.json").read_text(encoding="utf-8"))
         for data in exchange["modules"]:
             load_envelope(data)
 
@@ -65,7 +68,7 @@ class PipelineTest(unittest.TestCase):
 
     def test_reports_have_no_leftover_markers(self):
         self.run_project()
-        for report in (self.directory / "build").glob("*/report.md"):
+        for report in (self.directory / ".pvharness" / "build").glob("*/report.md"):
             self.assertNotIn("@@", report.read_text(encoding="utf-8"))
 
     def test_english_run_draws_figures_and_leaves_templates_and_spanish_build_alone(self):
@@ -73,7 +76,7 @@ class PipelineTest(unittest.TestCase):
         registry = Registry.discover()
         before = {i: registry.get(i).template_for("en").read_bytes() for i in MODULES}
         Pipeline(project, registry, transport=ReplayTransport(), report_language="en").run()
-        build = self.directory / "build"
+        build = self.directory / ".pvharness" / "build"
         self.assertEqual(before, {i: registry.get(i).template_for("en").read_bytes() for i in MODULES})
         for module in MODULES:
             self.assertNotIn("@@", (build / "en" / module / "report.md").read_text(encoding="utf-8"))
@@ -94,7 +97,7 @@ class PipelineTest(unittest.TestCase):
         self.run_project(draw_figures=True)
         for relative in ("solar-resource/assets/irradiacion_mensual.png", "solar-resource/assets/azimut.png",
                          "module-selection/assets/configuraciones_montaje.png"):
-            self.assertGreater((self.directory / "build" / relative).stat().st_size, 0, relative)
+            self.assertGreater((self.directory / ".pvharness" / "build" / relative).stat().st_size, 0, relative)
 
     def test_addon_consumes_data_from_another_discipline(self):
         addon = self.temp / "addons" / "area_addon_plugin"
@@ -131,7 +134,7 @@ class CliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             project = copy_project(directory)
             self.assertEqual(self.call("run", str(project), "--no-figures", "--offline")[0], 0)
-            code, out, _ = self.call("validate", str(project / "build" / "exchange.json"))
+            code, out, _ = self.call("validate", str(project / ".pvharness" / "build" / "exchange.json"))
             self.assertEqual((code, "valid" in out), (0, True))
 
     def test_expected_failures_return_an_error_code(self):
@@ -143,6 +146,20 @@ class CliTest(unittest.TestCase):
         code, out, _ = self.call("knowledge", "search", "IEC 61215")
         self.assertEqual(code, 0)
         self.assertIn("R-001", out)
+
+
+class StatusTest(unittest.TestCase):
+    def test_open_matters_keep_the_documents_in_draft_and_optional_studies_can_be_left_out(self):
+        require_reference_project()
+        with tempfile.TemporaryDirectory() as directory:
+            project = Project.load(REFERENCE_PROJECT)
+            reduced = replace(project, modules=tuple(m for m in project.modules if m != "economic-evaluation"))
+            Pipeline(reduced, Registry.discover(), build_directory=Path(directory), draw_figures=False,
+                     transport=OfflineTransport()).run()
+            status = read_json(Path(directory) / "status.json")
+            self.assertEqual(status["state"], "draft")
+            self.assertIn("technical-specification", status["blockers"])
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,155 @@
+{
+ "id": "figure-4.4-1-cases-a-b",
+ "title": "Force coefficients Cf of solid freestanding walls and signs, cases A and B",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   139,
+   140
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "wall",
+  "sign",
+  "fence",
+  "Cf"
+ ],
+ "grids": [
+  {
+   "name": "Cf",
+   "columns": [
+    "s_over_h",
+    "B_s_<=0.05",
+    "B_s_0.1",
+    "B_s_0.2",
+    "B_s_0.5",
+    "B_s_1",
+    "B_s_2",
+    "B_s_4",
+    "B_s_5",
+    "B_s_10",
+    "B_s_20",
+    "B_s_30",
+    "B_s_>=45"
+   ],
+   "rows": [
+    [
+     1,
+     1.8,
+     1.7,
+     1.65,
+     1.55,
+     1.45,
+     1.4,
+     1.35,
+     1.35,
+     1.3,
+     1.3,
+     1.3,
+     1.3
+    ],
+    [
+     0.9,
+     1.85,
+     1.75,
+     1.7,
+     1.6,
+     1.55,
+     1.5,
+     1.45,
+     1.45,
+     1.4,
+     1.4,
+     1.4,
+     1.4
+    ],
+    [
+     0.7,
+     1.9,
+     1.85,
+     1.75,
+     1.7,
+     1.65,
+     1.6,
+     1.6,
+     1.55,
+     1.55,
+     1.55,
+     1.55,
+     1.55
+    ],
+    [
+     0.5,
+     1.95,
+     1.85,
+     1.8,
+     1.75,
+     1.75,
+     1.7,
+     1.7,
+     1.7,
+     1.7,
+     1.7,
+     1.7,
+     1.75
+    ],
+    [
+     0.3,
+     1.95,
+     1.9,
+     1.85,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.85,
+     1.85,
+     1.85
+    ],
+    [
+     0.2,
+     1.95,
+     1.9,
+     1.85,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.85,
+     1.9,
+     1.9,
+     1.95
+    ],
+    [
+     "<=0.16",
+     1.95,
+     1.9,
+     1.85,
+     1.85,
+     1.8,
+     1.8,
+     1.85,
+     1.85,
+     1.85,
+     1.9,
+     1.9,
+     1.95
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "Two faced closed signs: eccentricity (0.2 - 0.25 Rmax)B where Rmax <= 0.4; factor (1 - 0.133 Rmin) where Rmin <= 0.75"
+ ],
+ "notes": [
+  "Case A: force at the geometric centre; case B: 0.2 of the width towards the windward edge; case C also for B/s >= 2. With s/h = 1 the force acts 0.05h above the centre.",
+  "Rmin = t / min(B, s) and Rmax = t / max(B, s), t = sign thickness; epsilon = solid area over gross area.",
+  "Double-faced signs with all sides closed and Rmax <= 0.4: eccentricity e = (0.2 - 0.25 Rmax) B is permitted in case B.",
+  "Double-faced signs with all sides closed and Rmin <= 0.75: the Cf of cases A and B may be multiplied by 1 - 0.133 Rmin.",
+  "Linear interpolation is permitted in s/h, B/s and Lr/s."
+ ]
+}

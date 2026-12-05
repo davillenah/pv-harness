@@ -1,0 +1,89 @@
+{
+ "id": "table-I.3",
+ "title": "Force coefficients Cfx and Cfy for rectangular prisms",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   269,
+   271,
+   272
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "force",
+  "rectangular",
+  "prism",
+  "structural member"
+ ],
+ "grids": [
+  {
+   "name": "Cfx",
+   "columns": [
+    "d_over_b",
+    "Cfx"
+   ],
+   "rows": [
+    [
+     "0.10",
+     2.2
+    ],
+    [
+     "0.65",
+     3.0
+    ],
+    [
+     "1",
+     2.2
+    ],
+    [
+     "2",
+     1.6
+    ],
+    [
+     "4",
+     1.3
+    ],
+    [
+     ">= 10",
+     1.1
+    ]
+   ]
+  },
+  {
+   "name": "Cfy_plus_or_minus",
+   "columns": [
+    "d_over_b",
+    "Cfy"
+   ],
+   "rows": [
+    [
+     "0.5",
+     1.2
+    ],
+    [
+     "1.5",
+     0.8
+    ],
+    [
+     "2.5",
+     0.6
+    ],
+    [
+     "4",
+     0.8
+    ],
+    [
+     ">= 20",
+     1.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "for d/b > 1 and theta <= 15 deg: Cfx multiplied by 1 + (d/b)*tan(theta)"
+ ],
+ "notes": [
+  "Cfy values are maxima for theta below 20 degrees; beyond that specialist advice is needed."
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "figure-1.8-1-expressions",
+ "title": "Topographic factor Kzt: expressions and parameters",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   56
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "topography",
+  "Kzt",
+  "hill"
+ ],
+ "grids": [
+  {
+   "name": "parameters",
+   "columns": [
+    "shape",
+    "K1_over_H_Lh_B",
+    "K1_over_H_Lh_C",
+    "K1_over_H_Lh_D",
+    "gamma",
+    "mu_upwind",
+    "mu_downwind"
+   ],
+   "rows": [
+    [
+     "2D ridge (or valley with negative H)",
+     1.3,
+     1.45,
+     1.55,
+     3,
+     1.5,
+     1.5
+    ],
+    [
+     "2D escarpment",
+     0.75,
+     0.85,
+     0.95,
+     2.5,
+     1.5,
+     4
+    ],
+    [
+     "3D axisymmetric hill",
+     0.95,
+     1.05,
+     1.15,
+     4,
+     1.5,
+     1.5
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "(1.8-1) Kzt = (1 + K1*K2*K3)^2, K1, K2, K3 >= 0",
+  "K2 = 1 - |x|/(mu*Lh)",
+  "K3 = exp(-gamma*z/Lh)",
+  "For H/Lh > 0.5: use H/Lh = 0.5 for K1 and replace Lh by 2H for K2 and K3"
+ ],
+ "notes": [
+  "Linear interpolation of the tabulated multipliers is permitted.",
+  "Wind approaching along the direction of maximum slope; valid for any exposure."
+ ]
+}

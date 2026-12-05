@@ -1,0 +1,530 @@
+{
+ "description": "Knowledge of the pv-ongrid-expert: generic external facts with sources. Never project data.",
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-05",
+   "topic": "1 DC/AC ratio by climate",
+   "question": "What DC/AC (inverter loading) ratios are typical in practice, and how do they vary with climate?",
+   "finding": "The US fleet's capacity-weighted inverter loading ratio was 1.25 at end-2016, with individual systems usually between 1.13 and 1.30. A 2025 study finds the yield-maximising ratio depends on local climate, and a Brazilian study found an optimum of 1.26 for crystalline silicon. A Madrid/Trappes study reported 1.25, and one semi-desert recommendation gives 1.05 for c-Si and 0.95 for CdTe.",
+   "status": "secondary",
+   "sources": [
+    "https://www.eia.gov/todayinEnergy/detail.php?id=35372",
+    "https://www.mdpi.com/1996-1073/18/9/2203",
+    "https://kb.solargis.com/docs/dcac-ratio-in-pv-systems",
+    "https://www.pv-magazine.com/2025/01/23/improving-pv-plant-performance-via-optimized-inverter-loading-ratio/"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-05",
+   "topic": "2 inverter architecture selection",
+   "question": "What are the selection criteria between string, central and microinverter architectures?",
+   "finding": "Central inverters have the lowest cost per watt for larger plants, while microinverters have the highest per-watt cost. Microinverters and optimisers help where shading or module mismatch occurs, because a string is limited by its weakest module. Central units have higher DC wiring losses, and a central inverter failure affects the whole plant. No numeric LCOE or utility-scale yield comparison was found.",
+   "status": "secondary",
+   "sources": [
+    "https://www.energysage.com/solar/101/microinverter-power-optimizer-options/",
+    "https://www.solarpowerworldonline.com/2013/08/solar-inverters-centralized-vs-distributed/"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-05",
+   "topic": "3 module technologies temperature coefficient",
+   "question": "What are the power temperature coefficients of TOPCon, HJT and back-contact modules?",
+   "finding": "One TUV Rheinland comparison under IEC 60891 measured about -0.27 %/C for a back-contact module versus -0.29 %/C for a TOPCon module, and the authors warn this pair cannot be generalised. A vendor source gives about -0.25 %/C for HJT and -0.29 to -0.30 %/C for BC and TOPCon. An LCOE modelling study ranks HJT first for energy generation, with TOPCon second.",
+   "status": "secondary",
+   "sources": [
+    "https://www.anernstore.com/blogs/diy-solar-guides/topcon-hjt-back-contact-heat",
+    "https://taiyangnews.info/technology/lcoe-based-comparison-of-topcon-and-back-contact-modules"
+   ]
+  },
+  {
+   "id": "R-004",
+   "date": "2026-12-05",
+   "topic": "3 module technologies degradation",
+   "question": "What is the measured power degradation of TOPCon, HJT and back-contact modules in field tests?",
+   "finding": "A three-year desert field test reported HJT losses up to 8.73 %, against a datasheet rate of 0.25 %/year, while one TOPCon module lost 0.14 %. A two-year tracking figure from a TOPCon-favouring press release gives TOPCon 0.67 %, HJT -2.21 %, and IBC -0.77 %. No head-to-head first-year study of the three technologies was found, and sample sizes are small.",
+   "status": "secondary",
+   "sources": [
+    "https://www.pv-magazine.com/2025/05/13/three-year-field-experiment-shows-topcon-heterojunction-solar-module-reliability-in-desert-areas/",
+    "https://www.pv-tech.org/fraunhofer-ise-study-uncovers-critical-degradation-in-topcon-modules"
+   ]
+  },
+  {
+   "id": "R-005",
+   "date": "2026-12-05",
+   "topic": "4 bifacial gain by mounting",
+   "question": "How much bifacial gain is measured for different mounting heights, tilts and albedo?",
+   "finding": "A Kyushu University field study reports an average bifacial power increase of 8.7 % over a monofacial reference, with gain strongly dependent on installation conditions. An NREL tracked-system comparison in Albuquerque measured monthly rear irradiance gains of 10 to 14.9 %. A Sandia ray-tracing study modelled tilts from 5 to 90 degrees, heights up to 3 m and albedo of 21, 43 and 81 %, and found the optimum tilt depends on height and albedo.",
+   "status": "secondary",
+   "sources": [
+    "https://www.tj.kyushu-u.ac.jp/evergreen/contents/EG2026-13_02_content/php_full_articles/p801-812/p801-812.php",
+    "https://www.nrel.gov/docs/fy19osti/72039.pdf",
+    "https://pvpmc.sandia.gov/download/3493",
+    "https://repository.tudelft.nl/file/File_64abdb40-c2db-4a27-97b5-6b18e3b0927f?preview=1"
+   ]
+  },
+  {
+   "id": "R-006",
+   "date": "2026-12-05",
+   "topic": "5 zero-export response time",
+   "question": "What response-time requirements apply to zero-export or dynamic export limits?",
+   "finding": "South Australia limits a compliant dynamic export system to a 1.5 kW fallback if communications are not restored within a reasonable time. Massachusetts draft rules set a maximum of 30 s for systems up to 100 kVA and 10 s above 100 kVA. The South Australian regulator requires distributors to consider dynamic options before imposing a static zero limit.",
+   "status": "secondary",
+   "sources": [
+    "https://www.energymining.sa.gov.au/industry/modern-energy/solar-batteries-and-smarter-homes/regulatory-changes-for-smarter-homes/dynamic-export-limits-requirement",
+    "https://www.mass.gov/doc/iirg-materials-1/download",
+    "https://www.aer.gov.au/system/files/Flexible%20Export%20limits%20Final%20Response%20-%20July%202023_1.pdf"
+   ]
+  },
+  {
+   "id": "R-007",
+   "date": "2026-12-05",
+   "topic": "5 zero-export control methods",
+   "question": "What control loops and response times do zero-export systems typically achieve?",
+   "finding": "A vendor documentation gives a typical zero-export control loop of about 1 s and a total response of 1 to 6 s including communication and device response of 200 ms to 5 s. This is a product example, not a regulatory requirement. PNNL notes that inadvertent export can occur while the power control system is responding.",
+   "status": "secondary",
+   "sources": [
+    "https://support.switchdin.com/hc/en-us/articles/19656943671449-Maintaining-grid-export-below-a-threshold-by-limiting-the-PV-output-Multi-PV-Site-Export-Limit-Controller",
+    "https://www.pnnl.gov/publications/evaluating-thermal-impacts-inadvertent-export-service-transformers"
+   ]
+  },
+  {
+   "id": "R-008",
+   "date": "2026-12-05",
+   "topic": "6 grid codes IEEE 1547",
+   "question": "What are the voltage ride-through and trip rules of IEEE 1547-2018 for distributed PV?",
+   "finding": "Under IEEE 1547-2018 ride-through is a fixed capability while trip settings are adjustable within allowed ranges, and ride-through duration shrinks as voltage moves away from nominal. For three-phase systems the low- and high-voltage checks use the minimum and maximum per-phase voltage. The standard is voluntary in the US and takes effect only when a state commission adopts it.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrel.gov/docs/fy20osti/75046.pdf",
+    "https://www.osti.gov/biblio/2569626",
+    "https://www.mass.gov/doc/tsrg-special-meeting-attachment-agreed-upon-settings-capabilities-operational-modes/download"
+   ]
+  },
+  {
+   "id": "R-009",
+   "date": "2026-12-05",
+   "topic": "6 grid codes EN 50549",
+   "question": "What is the current scope and edition of EN 50549-1 for generating plants in distribution networks?",
+   "finding": "EN 50549-1 covers protection and operational capabilities of generating plants in parallel with low-voltage distribution networks, and plants on medium-voltage networks fall under EN 50549-2. The current consolidated edition is EN 50549-1:2019+A1:2023, which supersedes BS EN 50549-1:2019 (withdrawn 12 December 2024) and adds a normative reference to EN 50549-10 on conformity tests. The standard excludes personnel safety and DC-network connections, and the DSO sets national thresholds.",
+   "status": "secondary",
+   "sources": [
+    "https://evs.ee/en/evs-en-50549-1-2019-a1-2023-consolidated",
+    "https://www.din.de/en/getting-involved/standards-committees/dke/publications/wdc-beuth:din21:303387180"
+   ]
+  },
+  {
+   "id": "R-010",
+   "date": "2026-12-05",
+   "topic": "6 grid codes VDE-AR-N 4105",
+   "question": "What reactive power and small-unit rules apply under VDE-AR-N 4105 (Germany)?",
+   "finding": "Units up to 4.6 kVA must supply reactive power at a minimum power factor of 0.95, and larger units at 0.9, according to a PV-focused secondary source. Forms in the current rule reference the 2026-03 edition, and a 2024-10 draft was also published. A category for units with a total apparent power at or below 800 VA appears in the 2026-03 forms, but its treatment was not confirmed.",
+   "status": "secondary",
+   "sources": [
+    "https://www.vde.com/en/fnn/topics/technical-connection-rules/power-generating-plants",
+    "https://vde.com/resource/blob/2351688/8178a059fccac4cf90b424bcf28e645b/vde-anwendungsregel-anschluss-und-betrieb-von-erzeugungsanlagen-am-niederspannungsnetz-e-vde-ar-n-4105-2024-10-data.pdf",
+    "https://www.vde.com/resource/blob/1785304/266f777b4c67137a95a7e7512db43577/vde-ar-n-4105-formulare-anhang-e-data.pdf"
+   ]
+  },
+  {
+   "id": "R-011",
+   "date": "2026-12-05",
+   "topic": "6 grid codes AS/NZS 4777.2",
+   "question": "Which edition of AS/NZS 4777.2 and which profile apply to grid-connected inverters in Eastern Australia?",
+   "finding": "AS/NZS 4777.2:2020 is the current edition (published 18 December 2020), reissued with Amendment No 1 of October 2021, and covers PV and battery inverters. Victoria's regulator states that systems under distributor connection agreements in Eastern Australia must be set to the Australia A profile. Numeric voltage, frequency and trip-time limits were not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://store.standards.org.au/product/as-nzs-4777-2-2020",
+    "https://aemo.com.au/initiatives/major-programs/nem-distributed-energy-resources-der-program/standards-and-connections/as-nzs-4777-2-inverter-requirements-standard",
+    "https://www.solar.vic.gov.au/configure-inverter-settings"
+   ]
+  },
+  {
+   "id": "R-012",
+   "date": "2026-12-05",
+   "topic": "6 grid codes G99 (UK)",
+   "question": "What are the Type A and Type B thresholds of ENA EREC G99 for UK distributed generation?",
+   "finding": "G99 applies to generation connected to public distribution networks on or after 27 April 2019. One source gives Type B as a power generating module below 110 kV with 1 MW or more but under 10 MW. Application forms are required for Type A modules above 50 kW. The Type A threshold itself was not verified, and each type's requirements are cumulative.",
+   "status": "secondary",
+   "sources": [
+    "https://neso.energy/document/97721/download",
+    "https://www.enwl.co.uk/get-connected/apply-for-a-new-connection/generation-and-storage/g99/",
+    "https://ssen.co.uk/globalassets/our-services/generation-connections/240815-2024-dg-guides-combined-document.pdf"
+   ]
+  },
+  {
+   "id": "R-013",
+   "date": "2026-12-05",
+   "topic": "6 grid codes Brazil",
+   "question": "What technical rules apply to distributed PV in Brazil (NBR 16149, PRODIST)?",
+   "finding": "NBR 16149:2013 defines interface characteristics for PV systems with the distribution grid and, with PRODIST Modules 3 and 8, is cited with ANEEL Resolution 1,059/2023. A comparative thesis reports that NBR 16149 requires systems injecting more than 20 % of inverter rated power to stay within set power factor ranges, and that the compared standards recommend THD below 5 %. A revision of PRODIST Module 3 was proposed but its status was not confirmed.",
+   "status": "secondary",
+   "sources": [
+    "https://bdtd.ufcg.edu.br/bitstream/riufcg/38777/1/LUAN%20BITENCOURT%20BASTOS-MONOGRAFIA-CEEI-BACHARELADO%20EM%20ENGENHARIA%20EL%c3%89TRICA%20%282024%29.pdf",
+    "https://edisciplinas.usp.br/pluginfile.php/4444738/mod_resource/content/1/Apresenta%C3%A7%C3%A3o%20-%20ABNT%20NBR%2016149%2C%2016150%20e%20NBR%20IEC%2062116.pdf"
+   ]
+  },
+  {
+   "id": "R-014",
+   "date": "2026-12-05",
+   "topic": "6 grid codes Chile and Mexico",
+   "question": "What interconnection norms apply to distributed PV in Chile and Mexico?",
+   "finding": "Chile's National Energy Commission publishes PMGD norms, including a medium-voltage connection and operation norm dated February 2024 and a low-voltage equipment norm, with a 2019 netbilling norm. Mexico's regulator has a 2026 consultation on distributed generation that explicitly includes energy storage. Mexico's current framework reportedly allows up to 700 kW, a figure from a consultant overview that may predate the draft. Numeric technical limits were not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://www.cne.cl/wp-content/uploads/2024/02/NTCO-PMGD-Febrero-2024.pdf",
+    "https://www.ess-news.com/2026/04/14/mexico-updates-distributed-generation-rules-to-formally-integrate-energy-storage/"
+   ]
+  },
+  {
+   "id": "R-015",
+   "date": "2026-12-05",
+   "topic": "6 grid codes South Africa",
+   "question": "What scope does NRS 097-2-1 cover for small-scale embedded generation?",
+   "finding": "NRS 097-2-1:2017 sets the utility interface requirements for embedded generators and systems up to 1000 kVA connected to low-voltage networks, with revised EMC requirements in clause 4.1.13. A newer edition may exist, and PV-specific limits were not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://resource.capetown.gov.za/documentcentre/Documents/Procedures, guidelines and regulations/Grid_Interconnection_of_Embedded_Generation - Part 2-Sec1.pdf"
+   ]
+  },
+  {
+   "id": "R-016",
+   "date": "2026-12-05",
+   "topic": "6 grid codes Saudi Arabia",
+   "question": "Which distribution-level rules cover LVRT and reactive power for PV in Saudi Arabia?",
+   "finding": "The Saudi Electricity Company small-scale PV standard and its generator-based renewable standard list low voltage ride-through, reactive power capability and fault reactive current clauses, referencing the 2008 Distribution Code and its later revision (Issue 03 Rev 02, October 2018). The Saudi Arabian Grid Code was updated in September 2021. Numerical LVRT curves and power factor limits were not retrieved.",
+   "status": "secondary",
+   "sources": [
+    "https://www.se.com.sa/-/media/sec/Business/Procurement/10SECStandardsfortheconnectionofsmallscalesolarPVv312Clean.ashx",
+    "https://rise.esmap.org/data/files/library/saudi-arabia/Renewable Energy/Kingdom of Saudi Arabia_The Saudi Arabian Grid Code_2021.pdf"
+   ]
+  },
+  {
+   "id": "R-017",
+   "date": "2026-12-05",
+   "topic": "7 medium voltage connection architecture",
+   "question": "What medium-voltage collection and step-up levels are typical for utility-scale PV?",
+   "finding": "A 234 MW plant in Ohio (US) uses a 34.5 kV medium-voltage bus with a 138/34.5 kV step-up, and a 60 MW reference design steps up from 34.5 kV to 115 kV. Compact substations for PV are rated up to 24 kV under IEC standards. The typical pattern is DC to inverter AC, an MV collector at about 13.8 to 34.5 kV, then transmission step-up, but no single standard fixes these levels.",
+   "status": "secondary",
+   "sources": [
+    "https://www.osti.gov/servlets/purl/1907385",
+    "https://new.abb.com/medium-voltage/modular-systems/compact-secondary-substations/css-applications/solar-css"
+   ]
+  },
+  {
+   "id": "R-018",
+   "date": "2026-12-05",
+   "topic": "8 anti-islanding testing standards",
+   "question": "Which test standard applies to anti-islanding of utility-interconnected PV inverters?",
+   "finding": "IEC 62116 (current edition 2.0, 2014; first edition 2008) defines the test procedure for islanding prevention measures of utility-interconnected PV inverters, including array simulator and load-imbalance test circuits. Compliant equipment is treated as non-islanding under IEC 61727. The step-by-step procedure and pass criteria are in the purchasable standard only.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/p-preview/info_iec62116%7Bed1.0%7Db.pdf",
+    "https://standards.iteh.ai/catalog/standards/iec/2b5c475e-9411-4462-b00b-e4232a001464/iec-62116-2014",
+    "https://knowledge.bsigroup.com/products/utility-interconnected-photovoltaic-inverters-test-procedure-of-islanding-prevention-measures"
+   ]
+  },
+  {
+   "id": "R-019",
+   "date": "2026-12-05",
+   "topic": "9 RCD type with transformerless inverters",
+   "question": "Which residual current device type is required with transformerless PV inverters (HD 60364-7-712 / IEC 60364-7-712)?",
+   "finding": "Transformerless inverters generally require a type B RCD on the AC side under HD 60364-7-712:2016, unless the inverter manufacturer approves another type or the inverter cannot feed DC residual current by design. A manufacturer guidance states that where DC current can exceed 6 mA only type B is permitted, and type B devices per IEC 62423 detect all residual currents a type F detects. Most sources cite the 2016 wording, and the current IEC edition text was not found.",
+   "status": "secondary",
+   "sources": [
+    "https://files.sma.de/downloads/RCD-TI-en-45.pdf",
+    "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/1210_HE-RCD-RCM.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9657196"
+   ]
+  },
+  {
+   "id": "R-020",
+   "date": "2026-12-05",
+   "topic": "10 DC arc fault detection",
+   "question": "When is DC arc-fault protection mandatory for PV, and what standards apply?",
+   "finding": "NEC 690.11 (US) requires listed arc-fault protection for PV systems with operating voltage of 80 V DC or more, first introduced in the 2011 NEC. The international product standard is IEC 63027:2023, adopted in Europe as EN IEC 63027 (June 2023), and the US product standard is UL 1699B. These are product standards, and installation mandates come from national codes or authorities.",
+   "status": "secondary",
+   "sources": [
+    "https://pv-magazine-usa.com/2023/03/02/important-code-requirements-and-recent-developments-for-pv-systems",
+    "https://viox.com/nec-690-11-vs-iec-63027-pv-dc-arc-fault-protection/",
+    "https://iaeimagazine.org/columns/photovoltaic/fire-and-personnel-safety-requirements-for-photovoltaic-systems/"
+   ]
+  },
+  {
+   "id": "R-021",
+   "date": "2026-12-05",
+   "topic": "10 rapid shutdown rules by country",
+   "question": "Which countries outside the US mandate PV rapid shutdown and under what rule?",
+   "finding": "No country-by-country comparison of arc-fault or rapid-shutdown mandates outside the US was found in the search. NEC 690.12 (US) has applied since the 2014 NEC and was greatly expanded in the 2017 NEC.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-022",
+   "date": "2026-12-05",
+   "topic": "11 DC cable sizing and string fuse rules",
+   "question": "What are the DC cable sizing and string fuse rules in IEC 62548-1 and NEC 690?",
+   "finding": "IEC 62548-1:2023 replaces the 2016 IEC 62548 and has a 2025 amendment, with overcurrent protection clauses for strings, sub-arrays and fuses. The clause formulas for cable ampacity and fuse rating were not retrieved from the free previews, so sizing rules remain unverified.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/publication/64171",
+    "https://webstore.iec.ch/en/publication/110893"
+   ]
+  },
+  {
+   "id": "R-023",
+   "date": "2026-12-05",
+   "topic": "11 DC cable sizing formulas",
+   "question": "What numeric DC cable ampacity and string fuse sizing formulas do IEC 62548-1 and NEC 690 specify?",
+   "finding": "The sizing formulas and derating factors in the standard texts were not retrieved. The only worked method found was an illustrative trade article, not a normative source.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-024",
+   "date": "2026-12-05",
+   "topic": "12 surge protection and lightning",
+   "question": "When are DC-side surge protective devices required for PV, and what are the sizing rules?",
+   "finding": "A lightning risk assessment under IEC 62305 decides whether protection is needed. A vendor source states that an SPD is mandatory when an external lightning protection system is installed. The DC SPD continuous operating voltage must be at least the maximum PV system voltage, and its protection level about 20 % below the withstand of connected equipment. The DC-side SPD standard is IEC/CLC/TS 61643-32.",
+   "status": "secondary",
+   "sources": [
+    "https://iaeimagazine.org/issue/2021-march-april/surge-protection-for-photovoltaic-systems/",
+    "https://blog.se.com/infrastructure-and-grid/power-management-metering-monitoring-power-quality/2020/03/03/when-lightning-strikes-is-your-pv-installation-protected/",
+    "https://knowledge.bsigroup.com/products/low-voltage-surge-protective-devices-surge-protective-devices-connected-to-the-d-c-side-of-photovoltaic-installations-selection-and-application-principles"
+   ]
+  },
+  {
+   "id": "R-025",
+   "date": "2026-12-05",
+   "topic": "13 earthing of arrays, limits by country",
+   "question": "What earthing resistance limits apply to PV arrays in different countries?",
+   "finding": "There is no universal ohm limit. An Indian sample tender clause sets 5 ohms (a contract template, not a national code) and refers to IS:3043. Italy's CEI 64-8 approach for TT systems ties earth resistance to the residual current trip value, roughly Re <= 50/Idn. US NEC 690.47 governs PV grounding electrodes without a numeric ohm figure in the sources found.",
+   "status": "secondary",
+   "sources": [
+    "https://lawinsider.com/mr/clause/earthing-protection",
+    "https://www.pv-magazine.com/?p=70798",
+    "https://courses.ems.psu.edu/ae868/book/export/html/940"
+   ]
+  },
+  {
+   "id": "R-026",
+   "date": "2026-12-05",
+   "topic": "13 earthing limits UK and Germany",
+   "question": "What earthing resistance limits do the UK (BS 7671) and Germany apply to PV arrays?",
+   "finding": "Official numeric earthing limits for the UK and Germany were not found in the search results.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-027",
+   "date": "2026-12-05",
+   "topic": "14 performance ratio and loss budget",
+   "question": "What typical performance ratio and loss budget values apply to grid-connected PV?",
+   "finding": "An NREL study of 2,200 systems found an average PR of 91.7 % after corrections. A modelling tool gives a PR range of 68 to 88 %, soiling -1 to -5 % (default 2 %), module mismatch 0 to -7 %, DC wiring 0 to -2 %, and clipping 0 to -3 %. These are tool defaults and differ in definition, so compare only within the same PR definition.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrel.gov/docs/fy20osti/75162.pdf",
+    "https://help-center.helioscope.com/hc/en-us/articles/8198852043027",
+    "https://www.wikipedia.org/wiki/Solar_performance_monitor"
+   ]
+  },
+  {
+   "id": "R-028",
+   "date": "2026-12-05",
+   "topic": "15 soiling losses by region and cleaning",
+   "question": "What soiling losses and cleaning frequencies are reported by region?",
+   "finding": "In the Atacama Desert annual losses of 3 % or less were measured at high-altitude and southern sites, while Santiago showed about 7 %. A 2026 study cites global soiling losses of 4 to 7 %, and cleaning in Jordan is about 25 to 30 times a year. A UAE model estimated cleaning every 12 to 15 days, and one site in Egypt reached 66 % losses at a peak.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nature.com/articles/s41598-018-32291-8",
+    "https://www.pv-tech.org/pv-soiling-in-dry-climates-causes-impacts-and-solutions",
+    "https://en.wikipedia.org/wiki/Soiling_(solar_energy)"
+   ]
+  },
+  {
+   "id": "R-029",
+   "date": "2026-12-05",
+   "topic": "16 tracker versus fixed tilt gain",
+   "question": "What energy yield gain do single-axis trackers give over fixed tilt?",
+   "finding": "NREL (2019) reports 15 to 25 % more energy for single-axis trackers over fixed tilt, with bifacial modules on trackers adding 4 to 15 %. A 20-month field test in Qatar measured 13.5 % higher specific yield for bifacial trackers, with fixed tilt ahead by up to 7.2 % from October to January. An IEA PVPS study reports up to 35 % higher yield for US bifacial trackers, based on simulation.",
+   "status": "secondary",
+   "sources": [
+    "https://www.nrel.gov/docs/fy19osti/72039.pdf",
+    "https://iea-pvps.org/wp-content/uploads/2024/08/18_IEAPVPS-bifacial-tracking-1.pdf",
+    "https://www.pv-magazine.com/2026/05/01/20-month-field-tests-show-tracker-based-bifacial-pv-outpeforms-fixed-tilt-counterparts-with-13-5-higher-ouput-in-desert-enviroments/"
+   ]
+  },
+  {
+   "id": "R-030",
+   "date": "2026-12-05",
+   "topic": "17 agrivoltaics design constraints",
+   "question": "What crop yield losses and design constraints apply to agrivoltaic systems?",
+   "finding": "A Purdue (US) study found a 7.7 % average grain yield loss in the fully shaded area against about 20 % average shading. A 2024 Agronomy case study found biomass and grain yield reductions of up to 25 %, with the smallest decline for east-facing modules at 5 m height on trackers. The ground coverage ratio is proposed as a predictor, but national acceptance of yield loss differs.",
+   "status": "secondary",
+   "sources": [
+    "https://ag.purdue.edu/department/agecon/_docs/fpsg/20241210_agrivoltaic-farming-systems.pdf",
+    "https://doaj.org/article/7d4a8e791c134177996eeccb962740b0",
+    "https://link.springer.com/article/10.1007/s10457-023-00906-3"
+   ]
+  },
+  {
+   "id": "R-031",
+   "date": "2026-12-05",
+   "topic": "17 floating PV design constraints",
+   "question": "What site and load constraints apply to floating PV on reservoirs?",
+   "finding": "A Turkish reservoir study screens sites for high irradiance and low wind and wave height. A Korean study found conventional design criteria overestimated total wind and wave drag, which raises mooring cost. A vendor claims verification to wind speeds of about 72 m/s and significant wave height above 1 m, which is not peer-reviewed.",
+   "status": "secondary",
+   "sources": [
+    "https://koreascience.kr/article/JAKO201933751284546.page?lang=ko",
+    "https://www.sungrowpower.com/en/how-sungrow-floating-pv-systems-meet-reliability-requirements-in-harsh-wind-and-wave-environments"
+   ]
+  },
+  {
+   "id": "R-032",
+   "date": "2026-12-05",
+   "topic": "18 commissioning tests IEC 62446-1",
+   "question": "What documentation and test regimes does IEC 62446-1 require for grid-connected PV?",
+   "finding": "IEC 62446-1:2016 with Amendment 1:2018 defines documentation, commissioning tests and inspection for grid-connected PV, with Category 1 and Category 2 test regimes and a PV array insulation resistance test. It replaces IEC 62446:2009 and excludes AC module systems and systems with storage. Specific test procedures were not retrieved from the free preview.",
+   "status": "secondary",
+   "sources": [
+    "https://webstore.iec.ch/publication/24057",
+    "https://knowledge.bsigroup.com/products/grid-connected-photovoltaic-systems-minimum-requirements-for-system-documentation-commissioning-tests-and-inspection"
+   ]
+  },
+  {
+   "id": "R-033",
+   "date": "2026-12-05",
+   "topic": "19 reactive power and power factor requirements Germany",
+   "question": "What power factor is required for small PV units in Germany?",
+   "finding": "A PV-focused secondary source states that VDE-AR-N 4105 requires units up to 4.6 kVA to supply reactive power at a minimum power factor of 0.95, and larger units at 0.9. This is not verified against the 2026 edition text.",
+   "status": "secondary",
+   "sources": [
+    "https://www.vde.com/en/fnn/topics/technical-connection-rules/power-generating-plants"
+   ]
+  },
+  {
+   "id": "R-034",
+   "date": "2026-12-05",
+   "topic": "19 reactive power and power factor requirements other regions",
+   "question": "How do reactive power and power factor requirements differ across grid codes?",
+   "finding": "Grid codes differ widely and there is no common code across countries. A wind-integration comparison lists 0.95 lagging to 0.95 leading for the UK, 0.90 lagging to 0.95 leading for Alberta, and 0.97 for China at plant connection. A 2023 Japanese grid code allows distribution operators to request adjustable power factor settings, and the EU Regulation 2016/631 leaves details to member states.",
+   "status": "secondary",
+   "sources": [
+    "https://iea-wind.org/wp-content/uploads/2021/01/World-Grid-Codes-as-of-3Mar20.pdf",
+    "https://pv-magazine-india.com/2024/07/30/reactive-power-management-key-to-advancing-grid-stability",
+    "https://restservice.epri.com/publicdownload/000000003002003288/0/Product"
+   ]
+  },
+  {
+   "id": "R-035",
+   "date": "2026-12-05",
+   "topic": "20 harmonics and power quality limits",
+   "question": "What harmonic current and THD limits apply to PV inverters?",
+   "finding": "IEC 61000-3-2 covers equipment up to 16 A per phase, IEC 61000-3-12 covers 16 to 75 A per phase, and IEC TS 61000-3-16 (2023) covers inverter-type equipment up to 75 A per phase with individual harmonic limits. A comparative thesis reports that Brazilian and compared standards recommend THD below 5 %. A secondary source reports 4 % per harmonic (3rd to 9th) and 2 % (11th to 15th) in IEEE 929 and IEEE 1547, which was not verified.",
+   "status": "secondary",
+   "sources": [
+    "https://www.vde-verlag.de/iec-normen/preview-pdf/info_iects61000-3-16{ed1.0}en.pdf",
+    "https://webstore.iec.ch/p-preview/info_iec61000-3-12%7Bed1.0%7Db.pdf",
+    "https://um.edu.mt/library/oar//bitstream/123456789/27232/1/Reduction_of_current_harmonics_in_grid-connected_PV_inverters_using_harmonic_%20compensation_2016.pdf"
+   ]
+  },
+  {
+   "id": "R-036",
+   "date": "2026-12-05",
+   "topic": "21 energy yield uncertainty and P90",
+   "question": "How is P90 derived and what interannual variability is typical?",
+   "finding": "P90 is the 10th percentile of the predicted annual energy distribution, and a single-year P90 is often estimated as P50 minus 1.282 times the standard deviation. A SolarGIS worked example uses interannual variability of 3.2 % and simulation uncertainty of about 5 %, and recommends at least 10 years of data. Sandia notes that the yield distribution is asymmetric and skews downward because of AC capacity limits.",
+   "status": "secondary",
+   "sources": [
+    "https://pvpmc.sandia.gov/modeling-guide/5-ac-system-output/uncertainty-quantification/",
+    "https://solargis.com/blog/best-practices/how-to-calculate-p90-or-other-pxx-pv-energy-yield-estimates/",
+    "https://nrel.gov/docs/fy23osti/86169.pdf"
+   ]
+  },
+  {
+   "id": "R-037",
+   "date": "2026-12-05",
+   "topic": "22 hybrid inverter retrofit with batteries",
+   "question": "What are the main considerations for adding batteries to a grid-connected PV plant?",
+   "finding": "AC coupling is the usual retrofit route, keeping the existing PV inverter and adding a battery inverter on the AC side, but it has lower round-trip efficiency. DC coupling requires replacing the inverter with a hybrid unit, and hybrids generally cannot be added to a system with an AC-coupled PV inverter. During an outage the battery inverter must isolate the PV inverter, and the two must communicate to avoid overcharging.",
+   "status": "secondary",
+   "sources": [
+    "https://renew.org.au/?p=5746",
+    "https://www.solarpowerworldonline.com/2022/03/hybrid-battery-and-pv-inverters-what-are-their-roles/",
+    "https://www.yaskawa.com/documents/20197/10082644/WP.SOL.07-2023.pdf"
+   ]
+  },
+  {
+   "id": "R-038",
+   "date": "2026-12-05",
+   "topic": "23 typical failure modes PID and LeTID",
+   "question": "What are the power losses and field frequency of PID and LeTID in PV modules?",
+   "finding": "EPRI (2014) reports that PID can reduce module output by 20 to 80 %, with moisture and EVA degradation as enablers. An IEA PVPS 2017 field survey covers module failures and PID by shunting. NREL reports that LeTID is being standardised in IEC TS 63342, and hot and humid climates show higher degradation than desert or moderate climates.",
+   "status": "secondary",
+   "sources": [
+    "https://www.tuv.com/content-media-files/master-content/services/products/p06-solar/solar-downloadpage/assessment-of-photovoltaic-module-failures-in-the-field.pdf",
+    "https://iea-pvps.org/wp-content/uploads/2017/09/170515_IEA-PVPS-report_T13-09-2017_Internetversion_2.pdf",
+    "https://restservice.epri.com/publicdownload/000000003002003737/0/Product"
+   ]
+  },
+  {
+   "id": "R-039",
+   "date": "2026-12-05",
+   "topic": "23 hot spots and field survey",
+   "question": "What field survey data exists for hot-spot and LeTID failures in grid-connected PV?",
+   "finding": "No dedicated field survey of LeTID or hot-spot failures was found. The closest source is the IEA PVPS 2017 survey, which covers general module failure modes without a hot-spot count.",
+   "status": "not_found",
+   "sources": []
+  },
+  {
+   "id": "R-040",
+   "date": "2026-12-05",
+   "topic": "24 monitoring and operation KPIs IEC 61724",
+   "question": "What KPIs does IEC 61724-1 define for PV monitoring?",
+   "finding": "IEC 61724-1 (2021 edition) defines array yield YA, final system yield Yf and reference yield Yr, with daily AC performance ratio PR_AC = Yf/Yr. The 2021 edition adds a bifacial performance ratio and performance index variants, and the series includes TS 61724-2 for capacity and TS 61724-3 for energy evaluation. Its PR reference rating basis is not fixed by the standard.",
+   "status": "secondary",
+   "sources": [
+    "https://standards.iteh.ai/catalog/standards/iec/6ae4a07c-3eea-4cfe-b563-90ec730e971a/iec-61724-1-2017",
+    "https://pvpmc.sandia.gov/modeling-guide/5-ac-system-output/pv-performance-metrics/performance-ratio/",
+    "https://kb.solargis.com/docs/pv-performance-indicators"
+   ]
+  },
+  {
+   "id": "R-041",
+   "date": "2026-12-05",
+   "topic": "25 net metering, net billing and self-consumption",
+   "question": "How do net metering and net billing schemes differ across countries?",
+   "finding": "In net metering exports earn kWh credits usable later, while in net billing exports are valued in money and banking is typically not allowed. Italy uses net billing with a monthly average sell price until July 2024 and then the hourly market price. A 2026 vendor blog reports 34 US states plus DC with mandatory net metering and a UK obligation for suppliers above 150,000 customers to offer an export tariff, but this is a weak source.",
+   "status": "secondary",
+   "sources": [
+    "https://rekk.hu/downloads/events/ECF%20Self-consumption%20study%20REKK_final.pdf",
+    "https://www.nrel.gov/state-local-tribal/energy-compensation-mechanisms",
+    "https://www.surgepv.com/solar-compliance/comparisons/net-metering-by-country"
+   ]
+  },
+  {
+   "id": "R-042",
+   "date": "2026-12-05",
+   "topic": "Argentina zero injection rules",
+   "question": "Does an Argentine grid code mandate zero injection for distributed inverters?",
+   "finding": "No mandate found in one search. A secondary summary of Law 27.424 says surplus may be injected.",
+   "status": "not_found",
+   "sources": [
+    "https://netzerocompare.com/policies/argentina-national-framework-for-distributed-renewable-generation"
+   ]
+  },
+  {
+   "id": "R-043",
+   "date": "2026-12-05",
+   "topic": "Argentina distributed generation framework",
+   "question": "What does Law 27.424 require technically for distributed PV?",
+   "finding": "Secondary summary only: technical compliance covers inverters, protection, anti-islanding and installation standards. Official text not read.",
+   "status": "secondary",
+   "sources": [
+    "https://netzerocompare.com/policies/argentina-national-framework-for-distributed-renewable-generation"
+   ]
+  }
+ ]
+}

@@ -5,6 +5,54 @@
   "output_text": {
    "type": "object",
    "properties": {
+    "areas": {
+     "type": "object",
+     "properties": {
+      "headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mode": {
+       "type": "object",
+       "properties": {
+        "auto": {
+         "type": "string"
+        },
+        "manual": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "auto",
+        "manual"
+       ],
+       "additionalProperties": false
+      },
+      "structure": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "headers",
+      "mode",
+      "structure"
+     ],
+     "additionalProperties": false
+    },
+    "clauses": {
+     "type": "object",
+     "properties": {
+      "sizing_basis": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "sizing_basis"
+     ],
+     "additionalProperties": false
+    },
     "figure": {
      "type": "object",
      "properties": {
@@ -72,6 +120,8 @@
     }
    },
    "required": [
+    "areas",
+    "clauses",
     "figure",
     "module_name",
     "orientation_long",

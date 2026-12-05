@@ -1,0 +1,118 @@
+{
+ "id": "table-C1.9-2",
+ "title": "Worked example of along-wind response",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   69
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "gust",
+  "example",
+  "acceleration",
+  "drift"
+ ],
+ "grids": [
+  {
+   "name": "values",
+   "columns": [
+    "symbol",
+    "value"
+   ],
+   "rows": [
+    [
+     "V_m_s",
+     51.4
+    ],
+    [
+     "rho_kg_m3",
+     1.24
+    ],
+    [
+     "Cp_windward",
+     0.8
+    ],
+    [
+     "Cp_leeward",
+     -0.5
+    ],
+    [
+     "Cfx",
+     1.3
+    ],
+    [
+     "xi",
+     1
+    ],
+    [
+     "alpha_gust",
+     "1/7.5"
+    ],
+    [
+     "b_gust",
+     0.84
+    ],
+    [
+     "V_gust_z_m_s",
+     59.4
+    ],
+    [
+     "K",
+     0.501
+    ],
+    [
+     "building_density_kg_m3",
+     192.1
+    ],
+    [
+     "mass_per_height_kg_m",
+     178448
+    ],
+    [
+     "modal_mass_kg",
+     10878295
+    ],
+    [
+     "mode_shape_at_h",
+     1.0
+    ],
+    [
+     "X_max_m",
+     0.53
+    ],
+    [
+     "V_10_year_m_s",
+     34
+    ],
+    [
+     "V_mean_hourly_m_s",
+     27.2
+    ],
+    [
+     "R",
+     0.744
+    ],
+    [
+     "rms_acceleration_m_s2",
+     0.038
+    ],
+    [
+     "T_s",
+     3600
+    ],
+    [
+     "peak_factor",
+     3.79
+    ],
+    [
+     "peak_acceleration_m_s2",
+     0.146
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

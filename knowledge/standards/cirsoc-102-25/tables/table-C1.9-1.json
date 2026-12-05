@@ -1,0 +1,179 @@
+{
+ "id": "table-C1.9-1",
+ "title": "Worked example of gust effect factors",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   68
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "gust",
+  "example",
+  "flexible"
+ ],
+ "grids": [
+  {
+   "name": "rigid_building",
+   "columns": [
+    "symbol",
+    "value"
+   ],
+   "rows": [
+    [
+     "h_m",
+     183
+    ],
+    [
+     "B_m",
+     30
+    ],
+    [
+     "L_m",
+     30
+    ],
+    [
+     "z_equivalent_m",
+     110
+    ],
+    [
+     "exposure",
+     "B"
+    ],
+    [
+     "c",
+     0.3
+    ],
+    [
+     "I_z",
+     0.201
+    ],
+    [
+     "l_m",
+     98
+    ],
+    [
+     "epsilon",
+     "1/3"
+    ],
+    [
+     "L_z_m",
+     217.8
+    ],
+    [
+     "Q2",
+     0.616
+    ],
+    [
+     "gQ",
+     3.4
+    ],
+    [
+     "gv",
+     3.4
+    ],
+    [
+     "G",
+     0.818
+    ]
+   ]
+  },
+  {
+   "name": "flexible_building",
+   "columns": [
+    "symbol",
+    "value"
+   ],
+   "rows": [
+    [
+     "V_m_s",
+     51
+    ],
+    [
+     "n1_Hz",
+     0.2
+    ],
+    [
+     "beta",
+     0.01
+    ],
+    [
+     "alpha_mean",
+     "1/4.5"
+    ],
+    [
+     "b_mean",
+     0.47
+    ],
+    [
+     "V_z_m_s",
+     41.15
+    ],
+    [
+     "N1",
+     1.053
+    ],
+    [
+     "Rn",
+     0.128
+    ],
+    [
+     "eta_h",
+     4.094
+    ],
+    [
+     "eta_B",
+     0.682
+    ],
+    [
+     "eta_L",
+     2.285
+    ],
+    [
+     "Rh",
+     0.214
+    ],
+    [
+     "RB",
+     0.666
+    ],
+    [
+     "RL",
+     0.343
+    ],
+    [
+     "R2",
+     1.261
+    ],
+    [
+     "gR",
+     3.787
+    ],
+    [
+     "Gf",
+     1.162
+    ]
+   ]
+  },
+  {
+   "name": "rigid_default",
+   "columns": [
+    "symbol",
+    "value"
+   ],
+   "rows": [
+    [
+     "G",
+     0.85
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Usable as a reference case to test an implementation of article 1.9.",
+  "The default G = 0.85 and the calculated rigid factor require n1 >= 1 Hz.",
+  "Check of the printed example: B = L = 30 m and V = 51 m/s do not reproduce Vz, eta_B, eta_L and N1 exactly; about 30.5 m and 51.4 m/s do. Use it as a test case with a tolerance of about 2 %."
+ ]
+}

@@ -29,7 +29,7 @@ class WindFeedbackTest(unittest.TestCase):
             self.assertEqual(reports["solar-resource"].envelope.values()["array.tilt"], 30.0)
             self.assertEqual(read_json(directory / "decisions.json")[0]["requested_by"], "wind-action")
             self.assertTrue([u for u in transport.requests if "angle=30" in u])
-            self.assertIn("30°", (directory / "build" / "wind-action" / "report.md").read_text(encoding="utf-8"))
+            self.assertIn("30°", (directory / ".pvharness" / "build" / "wind-action" / "report.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

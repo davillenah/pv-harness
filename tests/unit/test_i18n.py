@@ -71,7 +71,7 @@ class TranslatedPublishingTest(unittest.TestCase):
     def test_translations_go_to_a_language_folder_and_keep_the_record(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            build = root / "build"
+            build = root / ".pvharness" / "build"
             (build / "assets").mkdir(parents=True)
             for name in ("report.md", "results.json"):
                 (build / name).write_text("x", encoding="utf-8")

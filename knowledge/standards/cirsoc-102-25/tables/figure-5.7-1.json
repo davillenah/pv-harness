@@ -1,0 +1,37 @@
+{
+ "id": "figure-5.7-1",
+ "title": "Wind loads on roof overhangs, all building heights",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   206
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "overhang",
+  "roof",
+  "soffit"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "pressure",
+    "rule"
+   ],
+   "rows": [
+    [
+     "povh",
+     "net roof overhang pressure from the interior, edge or corner zones of the roof figures; includes top and bottom surfaces"
+    ],
+    [
+     "ps",
+     "positive soffit pressure equals the wall pressure pw"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

@@ -28,7 +28,7 @@ class HandoverTest(unittest.TestCase):
     def test_only_the_requested_outputs_in_a_valid_envelope(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            write_json(root / "build" / "exchange.json", exchange())
+            write_json(root / ".pvharness" / "build" / "exchange.json", exchange())
             write_json(root / "profile.json", {"consumer": "cad", "outputs": ["a.c"]})
             project = Project("p", "photovoltaic", (), (), (), {}, root)
             target = write_handover(project, root / "profile.json")

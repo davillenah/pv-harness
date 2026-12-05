@@ -42,6 +42,10 @@ class Module(ABC):
         """Optional changes to earlier design parameters (core.feedback.Proposal)."""
         return []
 
+    def blockers(self, parameters, results):
+        """Optional open matters that prevent issuing the documents."""
+        return []
+
     def warnings(self, parameters, results):
         """Optional engineering warnings that must reach the user."""
         return []

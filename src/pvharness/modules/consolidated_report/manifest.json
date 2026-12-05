@@ -4,6 +4,9 @@
   "title": "Consolidated technical report (FV-MC-12)",
   "entry_point": "pvharness.modules.consolidated_report.module:ConsolidatedReportModule",
   "template": "template.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["12_Memoria_Tecnica_Consolidada", "FV-MC-12_Memoria_Tecnica_Consolidada"],
+               "en": ["12_Consolidated_Report", "FV-MC-12_Consolidated_Technical_Report"]},
   "requires": [
     "site.project",
     "site.latitude",
@@ -29,6 +32,7 @@
     "wind.velocity_pressure",
     "wind.zones",
     "wind.global_uplift",
+    "wind.global_downforce",
     "wind.self_weight",
     "wind.local_suction_max",
     "wind.module_capacity_ok",
@@ -58,9 +62,9 @@
     "production.p90",
     "production.degradation",
     "production.self_use",
-    "production.monthly",
-    "economics.evaluated"
+    "production.monthly"
   ],
+  "optional": ["economics.evaluated"],
   "publishes": [
     "report.pending_items",
     "report.electrical_ok"

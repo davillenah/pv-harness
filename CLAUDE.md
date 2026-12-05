@@ -5,12 +5,15 @@ Each module is a self-contained plugin that renders a calculation report from pr
 
 Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. These rules are mandatory.
 
-1. Code, comments, tests and documentation are written in English. Report content (templates) is Spanish, with an English translation.
+1. The whole harness is in English: code, identifiers, comments, tests, documentation, and every file and folder name.
+   What the harness produces for the user (documents, their file and folder names) follows the chosen language (i18n),
+   Spanish by default. Spanish text lives only in translations: templates, input wording and delivery names.
+   **Every terminal conversation with the user is in Spanish.**
 2. Clean code and SOLID. The engine (`core/`, `contracts/`) never depends on a concrete module.
 3. No design value is hard-coded: it is a validated parameter read from the project inputs.
 4. Domain code is pure: no file access, no formatting.
 5. A template is never written by code. Edit a template only when the user asks for it.
-6. Templates hold no project data, only `@@MARKERS@@`.
+6. Templates hold no project data, only `@@MARKERS@@`. Wording that depends on the installation is a clause.
 7. Every change ships with tests. All tests pass before the work is called done.
 8. Golden files change only on purpose, with the diff explained to the user.
 9. Harnesses of other disciplines are reached only through the communication contract.
@@ -19,6 +22,16 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 12. No agent approves engineering. A licensed professional signs.
 13. The repository holds the harness only: never project data, reports, images, documents or drawings.
 14. `workspace/` is personal and unversioned. Nothing in `src/` or `tests/` may depend on it.
+15. `library/` is private: documents are never versioned or stored elsewhere, and never quoted in searches. Data
+    extracted from a published standard is kept, in English and with its file and page, in `knowledge/standards/` and
+    `knowledge/experts/`. What is learnt from any other document stays in `library/memory/`.
+16. Internal files of a project or simulation go in the hidden `.pvharness/` folder. A requested simulation is run with
+    the `simulate` skill: the debate of the solution council is one of its stages and the user decides.
+17. A simulation is 100 % production of the harness: every file, figure and statement in it comes from the engine and
+    the modules, fed by the project inputs and the stored knowledge. Nothing in a simulation folder is written or
+    edited by hand and nothing is invented: a missing value stays an open matter.
+18. Every simulation runs the complete pipeline up to the debate of the council, and each simulation is more demanding
+    than the previous one: earlier demands stay in force and each debate adds at least one.
 
 ## Commands
 | Purpose | Command |
@@ -29,6 +42,12 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Check that nothing private would be published | `python tools/check_privacy.py` |
 | Export the design for another harness | `python harness.py handoff projects/<project> --profile cad-bim` |
 | Regenerate input schemas | `python harness.py schemas projects/<project>` |
+| List the private documents to be studied | `python harness.py library` |
+| Find data extracted from standards | `python harness.py standards search <words>` |
+| Create a blank project | `python harness.py new <directory> [--from <project>] [--system off-grid]` |
+| Run a numbered simulation for the user | `python harness.py simulate projects/<project> [--offline]` |
+| Show, record or decide the council proposal | `python harness.py council projects/<project> [propose <file> \| decide accepted]` |
+| Tell whether the documents may be issued | `python harness.py status projects/<project>` |
 
 ## Languages
 Spanish is the default. English uses `template.en.md` and `inputs/i18n/en/`. See `docs/architecture.md`.

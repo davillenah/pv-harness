@@ -10,7 +10,7 @@ from tests.support import REFERENCE_PROJECT, raw_inputs
 
 
 class _Services:
-    source = CachedSource(REFERENCE_PROJECT / "cache", OfflineTransport())
+    source = CachedSource(REFERENCE_PROJECT / ".pvharness" / "cache", OfflineTransport())
 
 
 def acquired():

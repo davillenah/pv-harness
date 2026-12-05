@@ -1,0 +1,115 @@
+{
+ "id": "figure-2.4-3",
+ "title": "External pressure coefficients Cp of arched roofs",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   107
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "arched",
+  "roof",
+  "Cp"
+ ],
+ "grids": [
+  {
+   "name": "wind_normal_to_ridge",
+   "columns": [
+    "rise_to_span_r",
+    "zone",
+    "Cp_negative"
+   ],
+   "rows": [
+    [
+     "< 0.1",
+     "I",
+     -1.2
+    ],
+    [
+     "0.1 to 0.3",
+     "I",
+     "-1.65 + 4.5r"
+    ],
+    [
+     "> 0.3",
+     "I",
+     -0.3
+    ],
+    [
+     "all",
+     "II",
+     -0.75
+    ],
+    [
+     "all",
+     "III",
+     -0.5
+    ]
+   ]
+  },
+  {
+   "name": "wind_parallel_to_ridge",
+   "columns": [
+    "rise_to_span_r",
+    "zone",
+    "Cp"
+   ],
+   "rows": [
+    [
+     "<= 0.1",
+     1,
+     -1.35
+    ],
+    [
+     "<= 0.1",
+     2,
+     -0.8
+    ],
+    [
+     "<= 0.1",
+     3,
+     -0.4
+    ],
+    [
+     "0.1 to 0.3",
+     1,
+     -1.1
+    ],
+    [
+     "0.1 to 0.3",
+     2,
+     -0.8
+    ],
+    [
+     "0.1 to 0.3",
+     3,
+     -0.4
+    ],
+    [
+     "0.3 to 0.5",
+     1,
+     -1.1
+    ],
+    [
+     "0.3 to 0.5",
+     2,
+     -1.0
+    ],
+    [
+     "0.3 to 0.5",
+     3,
+     -0.5
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "Windward half of zone I, positive case: Cp = 0.105 + 1.39r"
+ ],
+ "notes": [
+  "Zones I, II, III: windward, central and leeward thirds. Parallel zones: up to B/10, up to B/2, rest.",
+  "Zones II, III and the half of zone I next to the ridge take negative pressure only."
+ ]
+}

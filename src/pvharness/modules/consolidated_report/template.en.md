@@ -112,7 +112,7 @@ Figure 5. Expected monthly production of the array.
 # References
 
 - Calculation reports FV-MC-01 to FV-MC-09 and FV-MC-11 of this project.
-- CIRSOC 102-2005. *Argentine regulation for wind action on structures*.
+- CIRSOC 102-25. *Argentine regulation for wind action on structures*.
 - AEA 90364-7-712. *Power supply systems using solar photovoltaic panels*.
 - IEC 61215, IEC 61730, IEC 62109, IEC 62116, IEC 62548.
 

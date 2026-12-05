@@ -1,0 +1,111 @@
+{
+ "id": "table-C5.9-3",
+ "title": "Pressure coefficients on the surfaces of canopies attached to buildings, h > 20 m",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   176,
+   209
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "canopy",
+  "awning",
+  "attached"
+ ],
+ "grids": [
+  {
+   "name": "coefficients",
+   "columns": [
+    "case",
+    "zone",
+    "A_from_m2",
+    "A_to_m2",
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "negative",
+     "upper surface",
+     0,
+     1,
+     -1.9,
+     0
+    ],
+    [
+     "negative",
+     "upper surface",
+     1,
+     10,
+     -1.9,
+     0.2
+    ],
+    [
+     "negative",
+     "upper surface",
+     10,
+     100,
+     -2.4,
+     0.7
+    ],
+    [
+     "negative",
+     "lower surface",
+     0,
+     1,
+     -1.0,
+     0
+    ],
+    [
+     "negative",
+     "lower surface",
+     1,
+     10,
+     -1.0,
+     0.2
+    ],
+    [
+     "negative",
+     "lower surface",
+     10,
+     100,
+     -1.1,
+     0.3
+    ],
+    [
+     "positive",
+     "both surfaces",
+     0,
+     1,
+     0.8,
+     0
+    ],
+    [
+     "positive",
+     "both surfaces",
+     1,
+     10,
+     0.8,
+     -0.2
+    ],
+    [
+     "positive",
+     "both surfaces",
+     10,
+     null,
+     0.6,
+     0
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "GCp = a + b*log10(A)"
+ ],
+ "notes": [
+  "Use with qh. Surface coefficients: negative acts away from the surface. Net coefficient (GCpn): negative acts upwards and positive downwards.",
+  "hc is the mean canopy height and he the mean eave height of the building."
+ ]
+}

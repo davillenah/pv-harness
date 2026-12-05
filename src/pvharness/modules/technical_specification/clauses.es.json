@@ -1,0 +1,82 @@
+{
+  "base": {
+    "scope_exclusions": "Quedan fuera del alcance las obras no indicadas en este pliego, salvo acuerdo expreso.",
+    "structure_label": "Superficie de implantación",
+    "inverters": "Se requieren {INVERTERS} inversores de {INVERTER_KW} kW ({AC_KW} kW en total), referencia {INVERTER} o equivalente aprobado, con tensión máxima de entrada no menor que {VDC_MAX} V, protección anti-isla y seccionamiento de continua.",
+    "ac_circuits": "Cada inversor se alimenta con cable de cobre de {AC_SECTION} mm² de sección, con interruptor de {BREAKER} A y diferencial de {RCD} mA, del tipo que exija el fabricante del inversor. El interruptor general de generación es de {MAIN_BREAKER} A.",
+    "surge": "Se instalan descargadores de sobretensión en continua y en alterna según la evaluación de riesgo.",
+    "mounting": "Rieles, grampas y fijaciones deben resistir la corrosión y respetar las zonas de grampeo del fabricante del módulo.",
+    "works": [
+      "No se inicia el montaje sin planos de construcción aprobados.",
+      "Los trabajos cumplen la normativa de higiene y seguridad aplicable, con personal habilitado.",
+      "Cada string, cable, protección y equipo se identifica en ambos extremos."
+    ],
+    "tests": "Como mínimo: inspección visual; continuidad de los conductores de protección; polaridad, tensión en vacío y corriente de cada string; resistencia de aislación; resistencia de puesta a tierra; disparo de las protecciones y verificación anti-isla. Los resultados se entregan en protocolos firmados.",
+    "documents": [
+      "Memorias de cálculo del proyecto.",
+      "Listado de materiales y cables."
+    ]
+  },
+  "grid": {
+    "zero_export": {
+      "grid_interface": "Se instalan transformadores de corriente de relación {CT} A en la acometida y la protección que impida inyectar energía a la red.",
+      "inverters": " Deben limitar la exportación a la red.",
+      "tests": " Se verifica además la inyección cero."
+    },
+    "export": {
+      "grid_interface": "La inyección de excedentes se realiza según la habilitación de la distribuidora, con el medidor que esta exija.",
+      "tests": " Se verifica además la medición de la energía inyectada."
+    }
+  },
+  "storage": {
+    "none": {},
+    "ready": {
+      "inverters": " Deben contar con entradas para un banco de baterías futuro."
+    }
+  },
+  "support": {
+    "existing_structure": {
+      "mounting": " Antes del montaje un ingeniero estructural debe verificar la estructura existente con las cargas indicadas.",
+      "works": [
+        "Se coordinan con el propietario los cortes de energía y el acceso a las áreas afectadas."
+      ]
+    },
+    "roof": {
+      "mounting": " Un ingeniero estructural debe verificar la cubierta; las fijaciones deben preservar la estanqueidad.",
+      "works": [
+        "Los recorridos sobre la cubierta no dañan su impermeabilización."
+      ]
+    },
+    "ground": {
+      "mounting": " Las fundaciones se dimensionan a partir de un estudio de suelo.",
+      "works": [
+        "El predio se delimita y se prevé el drenaje."
+      ]
+    },
+    "canopy": {
+      "mounting": " La cubierta fotovoltaica requiere proyecto estructural propio, incluidas sus fundaciones.",
+      "works": [
+        "Se protege el área de circulación durante el montaje."
+      ]
+    }
+  },
+  "region": {
+    "argentina": {
+      "standards": [
+        "AEA 90364, instalaciones eléctricas en inmuebles, y AEA 90364-7-712, sistemas de suministro fotovoltaico.",
+        "IEC 61215 e IEC 61730, módulos fotovoltaicos.",
+        "IEC 62109-1 e IEC 62109-2, seguridad de inversores; IEC 62446-1, ensayos e inspección.",
+        "CIRSOC 102, acción del viento, y CIRSOC 301, estructuras de acero.",
+        "Los requisitos de la distribuidora y la normativa de generación distribuida vigente."
+      ]
+    },
+    "international": {
+      "standards": [
+        "IEC 62548, requisitos de diseño de generadores fotovoltaicos.",
+        "IEC 61215 e IEC 61730, módulos fotovoltaicos.",
+        "IEC 62109-1 e IEC 62109-2, seguridad de inversores; IEC 62446-1, ensayos e inspección.",
+        "Los reglamentos nacionales eléctricos y estructurales aplicables."
+      ]
+    }
+  }
+}

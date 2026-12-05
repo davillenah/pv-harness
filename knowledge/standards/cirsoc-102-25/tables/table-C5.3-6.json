@@ -1,0 +1,138 @@
+{
+ "id": "table-C5.3-6",
+ "title": "GCp of hip roofs, slope over 7 up to 20 degrees (figure 5.3-2E)",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   162
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "components",
+  "cladding",
+  "GCp",
+  "building",
+  "roof"
+ ],
+ "grids": [
+  {
+   "name": "GCp",
+   "columns": [
+    "case",
+    "zone",
+    "A_from_m2",
+    "A_to_m2",
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "positive",
+     "all",
+     null,
+     1,
+     0.7,
+     0.0
+    ],
+    [
+     "positive",
+     "all",
+     1,
+     10,
+     0.7,
+     -0.4
+    ],
+    [
+     "positive",
+     "all",
+     10,
+     null,
+     0.3,
+     0.0
+    ],
+    [
+     "negative",
+     "1",
+     null,
+     2,
+     -1.8,
+     0.0
+    ],
+    [
+     "negative",
+     "1",
+     2,
+     20,
+     -2.101,
+     1.0
+    ],
+    [
+     "negative",
+     "1",
+     20,
+     null,
+     -0.8,
+     0.0
+    ],
+    [
+     "negative",
+     "2",
+     null,
+     1,
+     -2.4,
+     0.0
+    ],
+    [
+     "negative",
+     "2",
+     1,
+     20,
+     -2.4,
+     0.8455
+    ],
+    [
+     "negative",
+     "2",
+     20,
+     null,
+     -1.3,
+     0.0
+    ],
+    [
+     "negative",
+     "3",
+     null,
+     1,
+     -2.6,
+     0.0
+    ],
+    [
+     "negative",
+     "3",
+     1,
+     20,
+     -2.6,
+     0.9223
+    ],
+    [
+     "negative",
+     "3",
+     20,
+     null,
+     -1.4,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "GCp = a + b*log10(A) for A_from < A <= A_to; A effective wind area in m2; use with qh"
+ ],
+ "notes": [
+  "From the commentary tables, which give the curves of the figures as expressions.",
+  "a = min(10 % of the least horizontal dimension, 0.4h), not less than 4 % of it or 1 m; measured from the outer edge of an overhang.",
+  "Roof overhangs follow article 5.7. Mean roof height h; eave height for slopes up to 10 degrees.",
+  "The least horizontal dimension used for a does not include the overhang."
+ ]
+}

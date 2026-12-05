@@ -59,4 +59,8 @@ class DcDesignModule(Module):
                   (study.drop_ok, "no cable section meets the voltage drop limit."),
                   (study.ampacity_ok, "cable ampacity is below the design current."),
                   (not study.fuses_needed, "string fuses are required."))
-        return [message for passed, message in checks if not passed]
+        found = [message for passed, message in checks if not passed]
+        mixed = domain.spanning(results.context.site, study.strings)
+        if mixed:
+            found.append(f"strings {', '.join(mixed)} join modules of different areas.")
+        return found

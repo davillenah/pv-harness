@@ -10,7 +10,8 @@ A photovoltaic designer who owns the project data, and the professional who revi
 - Solar resource, module selection, layout, wind, shading (two methods), inverters, DC and AC design,
   production, economics, regulatory compliance and a consolidated report.
 - Reports in Spanish or English, rebuilt from templates on every run.
-- Equipment and cable lists.
+- Equipment and cable lists, and the technical specification for tendering.
+- On-grid, off-grid and hybrid projects (off-grid: preliminary sizing), and numbered simulations.
 - The complete design as data (placement of every module, strings, equipment, cables) for other harnesses,
   through the communication contract.
 

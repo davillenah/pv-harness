@@ -2,10 +2,14 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from pvharness.core.errors import ProjectError
+from pvharness.core.hidden import INTERNAL
 from pvharness.core.parameters import ParameterReader
 from pvharness.core.storage import read_json
 
 PROJECT_FILE = "project.json"
+ON_GRID = "on-grid"
+SYSTEM_TYPES = (ON_GRID, "off-grid", "hybrid")
 
 
 @dataclass(frozen=True)
@@ -17,15 +21,19 @@ class Project:
     plugin_directories: tuple
     publish: dict
     directory: Path
+    system_type: str = ON_GRID
 
     @classmethod
     def load(cls, directory):
         directory = Path(directory).resolve()
         reader = ParameterReader(read_json(directory / PROJECT_FILE), "project")
+        system = reader.text("system_type", ON_GRID)
+        if system not in SYSTEM_TYPES:
+            raise ProjectError(f"project.system_type: use one of {', '.join(SYSTEM_TYPES)}")
         return cls(reader.text("id"), reader.text("discipline"), tuple(reader.raw("modules")),
                    tuple(directory / p for p in reader.raw("imports", [])),
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
-                   reader.raw("publish", {}), directory)
+                   reader.raw("publish", {}), directory, system)
 
     def inputs_path(self, module_id):
         return self.directory / "inputs" / f"{module_id}.json"
@@ -43,4 +51,8 @@ class Project:
 
     @property
     def build_path(self):
-        return self.directory / "build"
+        return self.directory / INTERNAL / "build"
+
+    @property
+    def cache_path(self):
+        return self.directory / INTERNAL / "cache"

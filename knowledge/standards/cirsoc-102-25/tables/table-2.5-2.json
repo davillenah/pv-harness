@@ -1,0 +1,181 @@
+{
+ "id": "table-2.5-2",
+ "title": "Simplified procedure, main wind force resisting system, buildings up to 10 m: design pressures, N/m2",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   99,
+   101,
+   102
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "simplified",
+  "pressure",
+  "building",
+  "MWFRS"
+ ],
+ "grids": [
+  {
+   "name": "pressures",
+   "columns": [
+    "V_m_s",
+    "roof_enclosed_or_partially_open",
+    "roof_partially_enclosed",
+    "walls"
+   ],
+   "rows": [
+    [
+     40.0,
+     -756,
+     -974,
+     750
+    ],
+    [
+     42.9,
+     -870,
+     -1120,
+     750
+    ],
+    [
+     45.7,
+     -987,
+     -1271,
+     849
+    ],
+    [
+     46.0,
+     -1000,
+     -1288,
+     860
+    ],
+    [
+     49.0,
+     -1135,
+     -1461,
+     976
+    ],
+    [
+     51.4,
+     -1249,
+     -1608,
+     1074
+    ],
+    [
+     52.5,
+     -1303,
+     -1678,
+     1120
+    ],
+    [
+     55.1,
+     -1435,
+     -1848,
+     1234
+    ],
+    [
+     57.1,
+     -1541,
+     -1984,
+     1325
+    ],
+    [
+     59.1,
+     -1651,
+     -2126,
+     1419
+    ],
+    [
+     61.2,
+     -1770,
+     -2280,
+     1522
+    ],
+    [
+     62.8,
+     -1864,
+     -2400,
+     1603
+    ],
+    [
+     65.7,
+     -2040,
+     -2627,
+     1754
+    ],
+    [
+     67.4,
+     -2147,
+     -2765,
+     1846
+    ],
+    [
+     68.5,
+     -2217,
+     -2856,
+     1907
+    ],
+    [
+     73.5,
+     -2553,
+     -3288,
+     2195
+    ]
+   ]
+  },
+  {
+   "name": "exposure_factor",
+   "columns": [
+    "exposure",
+    "factor"
+   ],
+   "rows": [
+    [
+     "B",
+     1.0
+    ],
+    [
+     "C",
+     1.41
+    ],
+    [
+     "D",
+     1.68
+    ]
+   ]
+  },
+  {
+   "name": "roof_area_reduction",
+   "columns": [
+    "tributary_area_m2",
+    "factor"
+   ],
+   "rows": [
+    [
+     "<= 10",
+     1.0
+    ],
+    [
+     "25",
+     0.9
+    ],
+    [
+     ">= 100",
+     0.8
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Simple diaphragm buildings, h <= 10 m, roof slope up to 7 degrees, no topographic effect (Kzt = 1).",
+  "Values for exposure B. Roof: net external plus internal pressure on all roof surfaces. Walls: combined windward and leeward, on the windward wall.",
+  "Quadratic interpolation between speeds is permitted. Components are designed also for the cladding pressures.",
+  "Scope also requires a building of regular shape, not classified as flexible, and without expansion joints or separations (article 2.5.2).",
+  "Positive pressures act towards the exterior surface and negative away from it.",
+  "Note 5 of the table says two roof pressures are given and both cases are used, but the table prints one roof value per classification. Confirm.",
+  "Note 3 prints the tributary area limit as '10 m'; square metres are meant.",
+  "The wall value is held at 750 N/m2 for the lowest speeds, so quadratic interpolation next to that floor needs care."
+ ]
+}

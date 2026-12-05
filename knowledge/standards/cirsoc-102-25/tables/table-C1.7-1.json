@@ -1,0 +1,60 @@
+{
+ "id": "table-C1.7-1",
+ "title": "Range of roughness length z0 by exposure category",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   46
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "roughness",
+  "terrain",
+  "exposure"
+ ],
+ "grids": [
+  {
+   "name": "z0_m",
+   "columns": [
+    "exposure",
+    "lower",
+    "typical",
+    "upper",
+    "implicit_in_table_1.13-1"
+   ],
+   "rows": [
+    [
+     "A",
+     0.7,
+     2,
+     null,
+     null
+    ],
+    [
+     "B",
+     0.15,
+     0.3,
+     0.7,
+     0.3
+    ],
+    [
+     "C",
+     0.01,
+     0.03,
+     0.15,
+     0.03
+    ],
+    [
+     "D",
+     null,
+     0.005,
+     0.01,
+     0.005
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

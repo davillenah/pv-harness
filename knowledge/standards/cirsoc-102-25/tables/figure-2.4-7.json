@@ -1,0 +1,72 @@
+{
+ "id": "figure-2.4-7",
+ "title": "Net pressure coefficients CN of free roofs, wind along the ridge (gamma 90 and 270)",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   111
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "free roof",
+  "canopy",
+  "CN"
+ ],
+ "grids": [
+  {
+   "name": "CN",
+   "columns": [
+    "distance_from_windward_edge",
+    "case",
+    "clear",
+    "obstructed"
+   ],
+   "rows": [
+    [
+     "x <= h",
+     "A",
+     -0.8,
+     -1.2
+    ],
+    [
+     "x <= h",
+     "B",
+     0.8,
+     0.5
+    ],
+    [
+     "h < x <= 2h",
+     "A",
+     -0.6,
+     -0.9
+    ],
+    [
+     "h < x <= 2h",
+     "B",
+     0.5,
+     0.5
+    ],
+    [
+     "x > 2h",
+     "A",
+     -0.3,
+     -0.6
+    ],
+    [
+     "x > 2h",
+     "B",
+     0.3,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "All roof shapes, theta <= 45 deg, 0.25 <= h/L <= 1.0. Clear flow: blockage 50 % or less.",
+  "All load cases are investigated.",
+  "Monoslope roofs with theta < 5 deg: these values also apply at gamma = 0 for 0.05 <= h/L <= 0.25.",
+  "For other values of h/L in the monoslope case at gamma = 0, figure 2.4-4 applies."
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "article-4.5.5-ground-fixed",
+ "title": "Ground mounted fixed tilt photovoltaic panels: scope, forces and zones",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   131,
+   132,
+   133,
+   134,
+   135
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "ground",
+  "fixed tilt",
+  "force",
+  "moment",
+  "zone"
+ ],
+ "grids": [
+  {
+   "name": "limits",
+   "columns": [
+    "parameter",
+    "limit"
+   ],
+   "rows": [
+    [
+     "chord Lc",
+     "1.8 m <= Lc <= 4.4 m"
+    ],
+    [
+     "shortest row Wg",
+     "Wg/Lc >= 7"
+    ],
+    [
+     "tilt omega",
+     "0 to 60 deg"
+    ],
+    [
+     "mean panel height h",
+     "0.50 <= h/Lc <= 0.80"
+    ],
+    [
+     "row spacing S, centre to centre",
+     "0.20 <= Lc/S <= 0.60"
+    ],
+    [
+     "gap between panels sp",
+     "<= 0.014 Lc"
+    ],
+    [
+     "opening along a row SL",
+     "<= 0.25 Lc"
+    ],
+    [
+     "clear distance between rows ST",
+     "<= 2 S"
+    ],
+    [
+     "number of rows",
+     ">= 3, all with the same chord"
+    ],
+    [
+     "area blocked by supports below the lower edge",
+     "<= 8 % over any length of 4 Lc"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "(4.5-8) Fn = qh * (+-GCgn) * A, N",
+  "(4.5-9) Mc = qh * (+-GCgm) * A * Lc, N m, about the centre of the panel plane",
+  "(4.5-10) GCgn = +-GCgn_static +- GCgn_dynamic",
+  "(4.5-11) GCgm = +-GCgm_static +- GCgm_dynamic",
+  "(4.5-12) Ns = n * Lc / V, n = lowest natural frequency of the mode, Hz",
+  "qh at the mean panel height h"
+ ],
+ "notes": [
+  "Zone 1 is the sheltered interior, zone 2 the perimeter: its width is three rows across; along the row dp = min(4 Lc, 9 m) from the row end.",
+  "A new zone 2 forms at access openings wider than 0.25 Lc along rows or 2S across them; where offset row ends ds > 1.5 Lc, zone 2 widens to ds.",
+  "For 0.20 <= Lc/S < 0.25 all rows use zone 2.",
+  "Where Kzt > 1 the whole array uses zone 2.",
+  "Supports and foundations take Fn and Mc together; the horizontal component of Fn is not less than 0.1 times the vertical one.",
+  "Commentary: rigid systems only; single axis trackers need aeroelastic assessment; mountain sites need special studies (chapter 6)."
+ ]
+}

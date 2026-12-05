@@ -9,3 +9,18 @@
 - Equipment and cable lists, module placement and design handover (US-005, US-006).
 - Schemas and continuous integration (US-003, US-004). No MCP server here, by decision.
 - Impediment: most tests need a private project, so continuous integration runs only part of the suite (CHG-007).
+- Technical specification for tendering (US-007); it declares the conditions that block its issue.
+- Specification template made independent of the installation: project wording moved to the input clauses.
+- User-defined implantation, blank project, clause library, optional studies and issue state (US-008 to US-012).
+- Solution council, numbered simulations and off-grid and hybrid sizing (US-013 to US-015).
+- Worldwide research stored by the experts, and a private library to learn from documents (US-016).
+- English names rule, block study of the private library (one standard studied).
+- Tables of the wind code extracted from page images to JSON, with consistency tests (US-017).
+- Remaining tables of that code extracted (CHG-022); independent review left open (CHG-023).
+- Review of the transcribed wind code by two agents against the page images; confirmed omissions corrected (FND-011).
+- Document study in two stages: two readers, then two verifiers that correct (US-018).
+- Solution council made a stage of the simulation (US-019); wind code editions compared before changing the module
+  (CHG-019, FND-012).
+- Wind module moved to the current code edition in both languages (US-020); open: CHG-024, CHG-025.
+- Each simulation now has its own debate, stricter than the previous ones; rules 17 and 18 (US-019).
+- Two simulations taken through the full council debate; open: CHG-026, CHG-027.

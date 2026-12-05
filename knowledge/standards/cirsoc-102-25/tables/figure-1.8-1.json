@@ -1,0 +1,224 @@
+{
+ "id": "figure-1.8-1",
+ "title": "Topographic multipliers for Kzt",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   54,
+   55
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "topography",
+  "Kzt",
+  "hill",
+  "escarpment"
+ ],
+ "grids": [
+  {
+   "name": "K1",
+   "columns": [
+    "H/Lh",
+    "2D ridge",
+    "2D escarpment",
+    "3D axisymmetric hill"
+   ],
+   "rows": [
+    [
+     0.2,
+     0.29,
+     0.17,
+     0.21
+    ],
+    [
+     0.25,
+     0.36,
+     0.21,
+     0.26
+    ],
+    [
+     0.3,
+     0.43,
+     0.26,
+     0.32
+    ],
+    [
+     0.35,
+     0.51,
+     0.3,
+     0.37
+    ],
+    [
+     0.4,
+     0.58,
+     0.34,
+     0.42
+    ],
+    [
+     0.45,
+     0.65,
+     0.38,
+     0.47
+    ],
+    [
+     0.5,
+     0.72,
+     0.43,
+     0.53
+    ]
+   ]
+  },
+  {
+   "name": "K2",
+   "columns": [
+    "x/Lh",
+    "2D escarpment",
+    "all other cases"
+   ],
+   "rows": [
+    [
+     0.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.5,
+     0.88,
+     0.67
+    ],
+    [
+     1.0,
+     0.75,
+     0.33
+    ],
+    [
+     1.5,
+     0.63,
+     0.0
+    ],
+    [
+     2.0,
+     0.5,
+     0.0
+    ],
+    [
+     2.5,
+     0.38,
+     0.0
+    ],
+    [
+     3.0,
+     0.25,
+     0.0
+    ],
+    [
+     3.5,
+     0.13,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "K3",
+   "columns": [
+    "z/Lh",
+    "2D ridge",
+    "2D escarpment",
+    "3D axisymmetric hill"
+   ],
+   "rows": [
+    [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.1,
+     0.74,
+     0.78,
+     0.67
+    ],
+    [
+     0.2,
+     0.55,
+     0.61,
+     0.45
+    ],
+    [
+     0.3,
+     0.41,
+     0.47,
+     0.3
+    ],
+    [
+     0.4,
+     0.3,
+     0.37,
+     0.2
+    ],
+    [
+     0.5,
+     0.22,
+     0.29,
+     0.14
+    ],
+    [
+     0.6,
+     0.17,
+     0.22,
+     0.09
+    ],
+    [
+     0.7,
+     0.12,
+     0.17,
+     0.06
+    ],
+    [
+     0.8,
+     0.09,
+     0.14,
+     0.04
+    ],
+    [
+     0.9,
+     0.07,
+     0.11,
+     0.03
+    ],
+    [
+     1.0,
+     0.05,
+     0.08,
+     0.02
+    ],
+    [
+     1.5,
+     0.01,
+     0.02,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Topographic effects apply when the structure is on the upper half of a ridge or hill or near the crest of an escarpment, H/Lh >= 0.2, and H >= 5 m (exposures C and D) or H >= 20 m (exposure B).",
+  "The figure continues on the following page of the standard.",
+  "The ridge, escarpment or hill is isolated and is an abrupt change in the general topography (article 1.8.1).",
+  "The tabulated K1 values correspond to the exposure C multipliers times H/Lh, although the figure expressions are stated for any exposure. Confirm before using them for exposures B or D."
+ ]
+}

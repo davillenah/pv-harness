@@ -39,6 +39,10 @@ class EquipmentListsModule(Module):
         """Not drawings: the same lists as CSV files."""
         return export.write(Presenter(p, results.design, results.study), directory)
 
+    def blockers(self, p, results):
+        pending = results.study.pending
+        return [p.text["blocker"].format(count=pending)] if pending else []
+
     def warnings(self, p, results):
         count = results.study.pending
         return [f"{count} items of the lists are still to be defined."] if count else []

@@ -1,0 +1,63 @@
+{
+ "id": "table-1.11-1",
+ "title": "Internal pressure coefficients GCpi of buildings",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   76
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "internal pressure",
+  "enclosure"
+ ],
+ "grids": [
+  {
+   "name": "GCpi",
+   "columns": [
+    "enclosure",
+    "criterion",
+    "internal_pressure",
+    "GCpi_plus",
+    "GCpi_minus"
+   ],
+   "rows": [
+    [
+     "open",
+     "A0 >= 0.8 Ag",
+     "negligible",
+     0.0,
+     0.0
+    ],
+    [
+     "partially open",
+     "meets neither enclosed, partially enclosed nor open",
+     "moderate",
+     0.18,
+     -0.18
+    ],
+    [
+     "partially enclosed",
+     "A0 > 1.10 A0i; A0 > min(0.4 m2, 0.01 Ag); A0i/Agi <= 0.20",
+     "high",
+     0.55,
+     -0.55
+    ],
+    [
+     "enclosed",
+     "A0 <= min(0.01 Ag, 0.4 m2)",
+     "moderate",
+     0.18,
+     -0.18
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Plus and minus mean pressure towards and away from the internal surfaces.",
+  "Use with qz or qh as article 5.12 states.",
+  "Two cases are checked: the positive value on all internal surfaces, and the negative one."
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "loads": [
+    {
+      "name": "Lighting",
+      "quantity": 10,
+      "power_w": 15,
+      "hours_per_day": 5,
+      "simultaneity": 1.0,
+      "surge_factor": 1.0,
+      "essential": true
+    },
+    {
+      "name": "Refrigerator",
+      "quantity": 1,
+      "power_w": 150,
+      "hours_per_day": 10,
+      "simultaneity": 1.0,
+      "surge_factor": 4.0,
+      "essential": true
+    },
+    {
+      "name": "Water pump",
+      "quantity": 1,
+      "power_w": 750,
+      "hours_per_day": 2,
+      "simultaneity": 1.0,
+      "surge_factor": 3.0,
+      "essential": false
+    }
+  ],
+  "battery": {
+    "depth_of_discharge": 0.8,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "unit_capacity_kwh": 5.0,
+    "max_discharge_c": 0.5,
+    "autonomy_days": 2,
+    "backup_hours": 4
+  },
+  "performance_ratio": 0.75,
+  "inverter": {
+    "efficiency": 0.93,
+    "power_margin": 1.25
+  },
+  "generator_kw": null,
+  "output_text": {
+    "yes": "Yes",
+    "no": "No",
+    "undefined": "None foreseen",
+    "systems": {
+      "off-grid": "off-grid",
+      "hybrid": "hybrid, with grid and batteries"
+    },
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "headers": {
+      "loads": [
+        "Load",
+        "Quantity",
+        "Power [W]",
+        "Hours/day",
+        "Simultaneity",
+        "Energy [kWh/day]",
+        "Essential"
+      ],
+      "months": [
+        "Month",
+        "Generation [kWh/day]",
+        "Need [kWh/day]",
+        "Surplus [kWh]",
+        "Deficit [kWh]"
+      ]
+    },
+    "verdict": {
+      "grid": "The grid covers the annual deficit of {deficit} kWh.",
+      "autonomous": "The array covers the average demand in every month.",
+      "generator": "The generator covers an annual deficit of {deficit} kWh, with about {hours} equivalent full-load running hours.",
+      "unmet": "**The demand is not met:** {deficit} kWh per year are missing and there is no sufficient backup source."
+    },
+    "blockers": {
+      "unmet": "The demand is not met in every month.",
+      "discharge": "The battery bank cannot deliver the required power.",
+      "scope": "The electrical design of the batteries, charge controller, inverter and their protection is not covered."
+    }
+  }
+}

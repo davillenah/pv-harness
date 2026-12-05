@@ -4,6 +4,8 @@
   "title": "Shading by the sky-cell method (FV-MC-05-W)",
   "entry_point": "pvharness.modules.shading_wallace.module:ShadingWallaceModule",
   "template": "template.md",
+  "delivery": {"es": ["05_Sombras_y_Perdidas", "FV-MC-05-W_Sombras_Metodo_Wallace"],
+               "en": ["05_Shading", "FV-MC-05-W_Shading_Wallace_Method"]},
   "requires": [
     "site.latitude",
     "array.tilt",

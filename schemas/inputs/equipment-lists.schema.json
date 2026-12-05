@@ -71,6 +71,9 @@
   "output_text": {
    "type": "object",
    "properties": {
+    "blocker": {
+     "type": "string"
+    },
     "cable_headers": {
      "type": "array",
      "items": {
@@ -174,6 +177,7 @@
     }
    },
    "required": [
+    "blocker",
     "cable_headers",
     "cables",
     "material_headers",

@@ -1,0 +1,207 @@
+{
+ "id": "figure-1.5-1d",
+ "title": "Basic wind speed V in cities, m/s, by risk category",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   41
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "wind speed",
+  "city",
+  "risk category"
+ ],
+ "grids": [
+  {
+   "name": "speeds",
+   "columns": [
+    "city",
+    "I",
+    "II",
+    "III_IV"
+   ],
+   "rows": [
+    [
+     "BAHIA BLANCA",
+     62.8,
+     67.4,
+     72.2
+    ],
+    [
+     "BARILOCHE",
+     52.5,
+     56.3,
+     60.4
+    ],
+    [
+     "BUENOS AIRES",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "CATAMARCA",
+     49.1,
+     52.7,
+     56.5
+    ],
+    [
+     "COMODORO RIVADAVIA",
+     77.1,
+     82.7,
+     88.7
+    ],
+    [
+     "CORDOBA",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "CORRIENTES",
+     52.5,
+     56.3,
+     60.4
+    ],
+    [
+     "FORMOSA",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "LA PLATA",
+     52.5,
+     56.3,
+     60.4
+    ],
+    [
+     "LA RIOJA",
+     50.3,
+     53.9,
+     57.8
+    ],
+    [
+     "MAR DEL PLATA",
+     58.3,
+     62.5,
+     67.0
+    ],
+    [
+     "MENDOZA",
+     44.6,
+     47.8,
+     51.2
+    ],
+    [
+     "NEUQUEN",
+     54.8,
+     58.8,
+     63.0
+    ],
+    [
+     "PARANA",
+     59.4,
+     63.7,
+     68.3
+    ],
+    [
+     "POSADAS",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "RAWSON",
+     68.5,
+     73.5,
+     78.8
+    ],
+    [
+     "RESISTENCIA",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "RIO GALLEGOS",
+     68.5,
+     73.5,
+     78.8
+    ],
+    [
+     "ROSARIO",
+     57.1,
+     61.2,
+     65.7
+    ],
+    [
+     "SALTA",
+     40.0,
+     42.9,
+     46.0
+    ],
+    [
+     "SAN JUAN",
+     45.7,
+     49.0,
+     52.5
+    ],
+    [
+     "SAN LUIS",
+     51.4,
+     55.1,
+     59.1
+    ],
+    [
+     "SAN MIGUEL DE TUCUMAN",
+     45.7,
+     49.0,
+     52.5
+    ],
+    [
+     "SAN SALVADOR DE JUJUY",
+     38.8,
+     41.6,
+     44.7
+    ],
+    [
+     "SANTA FE",
+     58.3,
+     62.5,
+     67.0
+    ],
+    [
+     "SANTA ROSA",
+     57.1,
+     61.2,
+     65.7
+    ],
+    [
+     "SANTIAGO DEL ESTERO",
+     49.1,
+     52.7,
+     56.5
+    ],
+    [
+     "USHUAIA",
+     68.5,
+     73.5,
+     78.8
+    ],
+    [
+     "VIEDMA",
+     68.5,
+     73.5,
+     78.8
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "Commentary C 1.5-6.1: V_T = sqrt(1.5 * V50^2 * I), with V50 from CIRSOC 102-2005; I = 0.87, 1.00 and 1.15 for 300, 700 and 1700 years"
+ ],
+ "notes": []
+}

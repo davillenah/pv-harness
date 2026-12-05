@@ -1,0 +1,56 @@
+{
+ "id": "figures-1.5-1-maps",
+ "title": "Basic wind speed maps by risk category (not digitised)",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   38,
+   39,
+   40
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "wind speed",
+  "map",
+  "isoline",
+  "risk category"
+ ],
+ "grids": [
+  {
+   "name": "maps",
+   "columns": [
+    "figure",
+    "page",
+    "risk_category",
+    "return_period_years"
+   ],
+   "rows": [
+    [
+     "1.5-1A",
+     38,
+     "II",
+     700
+    ],
+    [
+     "1.5-1B",
+     39,
+     "III and IV",
+     1700
+    ],
+    [
+     "1.5-1C",
+     40,
+     "I",
+     300
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Isoline maps: they cannot be turned into a table without digitising them. Cities are in figure-1.5-1d; for other sites read the map on the page.",
+  "Maps 1.5-1A to C: 3-second gust speed in m/s at 10 m, exposure C; linear interpolation between contours.",
+  "Islands, coastal areas and land borders beyond the last contour use that contour. Mountain terrain, gorges, headlands and special wind regions are examined for unusual conditions."
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "id": "figure-4.5-11",
+ "title": "Ground mounted panels: dynamic net pressure and moment coefficients, 1 % damping",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   152
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "ground",
+  "dynamic coefficient",
+  "resonance"
+ ],
+ "grids": [
+  {
+   "name": "GCgn_dynamic_omega_below_15_A_le_A1",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     1.2,
+     2.2
+    ],
+    [
+     0.2,
+     1.2,
+     2.2
+    ],
+    [
+     0.7,
+     0.36,
+     0.8
+    ],
+    [
+     0.8,
+     0.36,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "GCgn_dynamic_omega_below_15_A_ge_A2",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     0.9,
+     1.2
+    ],
+    [
+     0.2,
+     0.9,
+     1.2
+    ],
+    [
+     0.7,
+     0.2,
+     0.3
+    ],
+    [
+     0.8,
+     0.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "GCgn_dynamic_omega_15_to_60_A_le_A1",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     2.4,
+     4.2
+    ],
+    [
+     0.2,
+     2.4,
+     4.2
+    ],
+    [
+     0.3,
+     1.2,
+     1.6
+    ],
+    [
+     0.7,
+     0.4,
+     0.4
+    ],
+    [
+     0.8,
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "GCgn_dynamic_omega_15_to_60_A_ge_A2",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     1.7,
+     3.4
+    ],
+    [
+     0.2,
+     1.7,
+     3.4
+    ],
+    [
+     0.3,
+     0.8,
+     1.2
+    ],
+    [
+     0.7,
+     0.4,
+     0.4
+    ],
+    [
+     0.8,
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "GCgm_dynamic_omega_below_15_A_le_A1",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     0.27,
+     0.4
+    ],
+    [
+     0.2,
+     0.27,
+     0.4
+    ],
+    [
+     0.7,
+     0.08,
+     0.17
+    ],
+    [
+     0.8,
+     0.08,
+     0.17
+    ]
+   ]
+  },
+  {
+   "name": "GCgm_dynamic_omega_below_15_A_ge_A2",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     0.2,
+     0.26
+    ],
+    [
+     0.2,
+     0.2,
+     0.26
+    ],
+    [
+     0.7,
+     0.05,
+     0.1
+    ],
+    [
+     0.8,
+     0.05,
+     0.1
+    ]
+   ]
+  },
+  {
+   "name": "GCgm_dynamic_omega_15_to_60_A_le_A1",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     0.4,
+     0.75
+    ],
+    [
+     0.2,
+     0.4,
+     0.75
+    ],
+    [
+     0.3,
+     0.26,
+     0.4
+    ],
+    [
+     0.7,
+     0.1,
+     0.18
+    ],
+    [
+     0.8,
+     0.1,
+     0.18
+    ]
+   ]
+  },
+  {
+   "name": "GCgm_dynamic_omega_15_to_60_A_ge_A2",
+   "columns": [
+    "Ns",
+    "zone_1",
+    "zone_2"
+   ],
+   "rows": [
+    [
+     0.0,
+     0.34,
+     0.64
+    ],
+    [
+     0.2,
+     0.34,
+     0.64
+    ],
+    [
+     0.3,
+     0.18,
+     0.28
+    ],
+    [
+     0.7,
+     0.08,
+     0.08
+    ],
+    [
+     0.8,
+     0.08,
+     0.08
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "A1 = min(4 Lc^2, 50 m2)",
+  "A2 = min(15 Lc^2, 100 m2)",
+  "For damping beta other than 0.01, beta <= 0.05: multiply by sqrt(0.01/beta)"
+ ],
+ "notes": [
+  "Linear interpolation is permitted for intermediate effective wind areas.",
+  "Values without a printed label are read from the gridlines.",
+  "Commentary: above Ns = 0.8 the values of 0.8 may be used; a factor up to 1.5 applies where a conventional dynamic load is wanted."
+ ]
+}

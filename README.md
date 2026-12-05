@@ -40,6 +40,15 @@ Not implemented here: a second discipline. Drawings and BIM belong to another ha
 
 Results are preliminary until a licensed professional reviews and signs them.
 
+## New projects
+Blank projects, user-defined implantation areas, clause options and issue state: see `docs/project-setup.md`.
+
+## Simulations and system types
+`python harness.py simulate <project>` creates numbered, unversioned folders as the final user receives them.
+Each simulation writes a brief for the solution council, has its own debate, which must add a demand to those in
+force, and stays a draft until the user accepts the proposal (`python harness.py council <project>`).
+Projects may be on-grid, off-grid or hybrid: see `docs/project-setup.md` for what each covers.
+
 ## Design handover and lists
 The pipeline also writes equipment and cable lists. `python harness.py handoff projects/<project> --profile cad-bim`
 exports the design for the independent drawing and BIM harness: see `docs/handover.md`.

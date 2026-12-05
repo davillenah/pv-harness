@@ -1,0 +1,57 @@
+{
+ "id": "article-4.5.4-rooftop-parallel",
+ "title": "Solar panels parallel to the roof, buildings of all heights and roof slopes",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   129,
+   130
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar panel",
+  "roof",
+  "parallel",
+  "flush"
+ ],
+ "grids": [
+  {
+   "name": "limits",
+   "columns": [
+    "parameter",
+    "limit"
+   ],
+   "rows": [
+    [
+     "parallel to the roof",
+     "tolerance 2 deg"
+    ],
+    [
+     "maximum height above roof h2",
+     "<= 0.25 m"
+    ],
+    [
+     "gap between panels",
+     ">= 6 mm, with gaps no more than 2.1 m apart"
+    ],
+    [
+     "distance to roof edge, ridge or hip",
+     ">= 2*h2"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "(4.5-7) p = qh * GCp * gamma_E * gamma_a, N/m2",
+  "GCp: external pressure coefficient of components and cladding of the roof zone (chapter 5)",
+  "gamma_E = 1.5 for uplift on exposed panels within 1.5*Lp of the end of a row at an exposed edge; 1.0 elsewhere and for downward loads"
+ ],
+ "notes": [
+  "A panel is exposed if d0 > 0.5h and either d1 > 1.25 m or d2 > 1.25 m.",
+  "Same two roof situations as article 4.5.3.",
+  "gamma_a from figure 4.5-8.",
+  "Commentary: based on panels up to 2 m; on metal roofs the 0.25 m is measured from the flat of the panels rather than the rib crests.",
+  "Applies to enclosed, partially enclosed or partially open buildings of all heights."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "figure-4.5-3",
+ "title": "Force coefficients Cf of lattice towers",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   143
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "tower",
+  "mast",
+  "lattice",
+  "Cf"
+ ],
+ "grids": [
+  {
+   "name": "Cf",
+   "columns": [
+    "section",
+    "expression"
+   ],
+   "rows": [
+    [
+     "square",
+     "4.0e^2 - 5.9e + 4.0"
+    ],
+    [
+     "triangular",
+     "3.4e^2 - 4.7e + 3.4"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "Round members: factor 0.51e^2 + 0.57, not above 1.0",
+  "Square towers, wind along the diagonal: factor 1 + 0.75e, not above 1.2"
+ ],
+ "notes": [
+  "e: solidity of one face. Af: solid area of one face. Ice accretion per CIRSOC 104.",
+  "The coefficients are for towers of structural angles or similar flat sided members.",
+  "Forces on appurtenances (ladders, conduits, lights, lifts) are computed with their own force coefficients."
+ ]
+}

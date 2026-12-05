@@ -22,14 +22,44 @@ that and only receives data through the communication contract.
 | US-004 | E4 | Continuous integration | integration | `.github` | 3 | done |
 | US-005 | E3 | Equipment and cable lists from the published outputs | deliverable | `equipment_lists` | 3 | done |
 | US-006 | E3 | Complete design handover to the independent CAD/BIM harness, with every module position and string | drawings and models are made elsewhere | engine, layout, DC design | 2 | done |
+| US-007 | E3 | Technical specification for tendering | deliverable | `technical_specification` | 1 | done |
+| US-008 | E1 | Implantation areas defined by the user, automatic or manual, with exclusions | projects can be described | `array_layout`, `dc_design` | 1 | done |
+| US-009 | E2 | Blank project command | new projects can start | `core/scaffold.py` | 1 | done |
+| US-010 | E3 | Clause library with options for the specification | less wording per project | `technical_specification` | 2 | done |
+| US-011 | E4 | Optional studies | a project runs only what it needs | engine, manifests | 2 | done |
+| US-012 | E2 | Issue state computed from open matters | no draft passes as final | engine | 2 | done |
+| US-013 | E2 | Council of three low-cost experts that debate and propose a solution | decisions with alternatives | `.claude`, `knowledge/experts` | 1 | done |
+| US-014 | E3 | Numbered simulations shaped as the user receives them, internal files hidden | progress can be measured | `core/simulation.py` | 1 | done |
+| US-015 | E1 | Off-grid and hybrid systems: demand, batteries, autonomy, generator and monthly balance | new system types | `energy_storage`, engine | 1 | done |
+| US-016 | E2 | Private library of standards and documents with a study record and private memory | experts learn from official sources | `knowledge/library.py`, `.claude` | 1 | done |
 | CHG-001 | E1 | Hand-annotated site photo of the solar memo shows an outdated azimuth | wrong figure in a report | private project assets | 1 | blocked |
 | CHG-002 | E1 | Sequence image of the solar memo exists only in Spanish | English report shows Spanish | private project assets | 3 | open |
 | CHG-003 | E1 | Annex figure descriptions are file-like and lack accents | readability | module templates | 2 | open |
 | CHG-004 | E1 | English translation not reviewed by a person | risk of wording errors | `template.en.md`, translations | 2 | open |
-| CHG-005 | E1 | Method sentences of some templates assume one kind of installation | reuse on other projects | module templates | 2 | open |
+| CHG-005 | E1 | Templates other than the specification fix choices of one kind of installation (existing structure, zero export, batteries, three-phase, local standards) | the harness is not reusable as is; layout and specification are done | module templates | 1 | in progress |
+| CHG-013 | E1 | The layout describes one rectangular structure with equal rows; several areas or free module positions cannot be defined | many projects cannot be described | `array_layout`, `shared/geometry.py` | 1 | done |
 | CHG-006 | E1 | Reference added to the economic memo not checked against the document | traceability | `economic_evaluation` | 2 | open |
 | CHG-007 | E4 | Most tests are skipped without a private project | weak checks on a clean clone | `tests` | 2 | open |
 | CHG-008 | E1 | Shading and DC studies space the modules evenly instead of using the layout positions | cable lengths and shade per module are estimates | `shading`, `dc_design` | 2 | open |
 | CHG-009 | E3 | The reports still draw a simplified single-line figure; decide whether the drawing harness replaces it | overlap with the drawing harness | `shared/single_line.py` | 3 | open |
 | CHG-010 | E3 | The quotation spreadsheet of the owner is not filled: its blank form was not found; lists are Markdown and CSV | manual transfer | `equipment_lists` | 3 | blocked |
 | CHG-011 | E4 | Input schemas are checked by tests, not by the pipeline | bad structure is reported only by the parameter classes | `core/pipeline.py` | 3 | open |
+| CHG-012 | E1 | Design memos do not yet apply the stricter conditions declared by the specification (earthing, breaking capacity, residual current device type) | memos and specification may differ | `ac_design`, `regulatory_compliance` | 1 | open |
+| CHG-014 | E1 | Areas share one tilt and azimuth; row shading, wind zones and quantities by structure length ignore the areas | wrong results if relied on for multi-area sites | `shading`, `wind_action`, `equipment_lists`, figures of `array_layout` and `dc_design` | 1 | open |
+| CHG-015 | E2 | A blank project still needs the wording of most modules, there is no neutral default set | heavy start for a new user | module inputs | 2 | open |
+| CHG-016 | E1 | Off-grid and hybrid lack inverter, charge controller, battery protection, cables, lists and specification for the stored-energy side | preliminary sizing only | `energy_storage`, electrical modules | 1 | open |
+| CHG-017 | E1 | Energy balance is a monthly average, without hourly simulation or runs of cloudy days | autonomy rests on an assumption | `energy_storage` | 2 | open |
+| CHG-018 | E2 | Knowledge of the experts is empty until research is requested | proposals rest on model judgement | `knowledge/experts` | 2 | open |
+| CHG-019 | E1 | The wind module implements the current edition of the wind code (US-020) | | `wind_action` | 1 | done |
+| CHG-020 | E2 | Figure file names and calculation record keys are still Spanish | against the English harness rule | module figures, templates, records | 1 | open |
+| CHG-021 | E2 | Rendering pages of a document works only on Windows; study records read from text stay unverified | other systems cannot read tables from images | `tools/render_pdf_pages.ps1` | 3 | open |
+| US-017 | E2 | Data of standards as English JSON with file and page, searchable and checked | values usable in brainstorms and later in modules | `knowledge/standards`, `knowledge/standards.py` | 1 | done |
+| US-018 | E2 | Documents are studied by two Haiku readers and checked and corrected by two Sonnet verifiers | extracted data is not stored unchecked | `.claude/agents/study`, `.claude/skills/study-library` | 1 | done |
+| US-019 | E2 | The debate of the solution council is a stage of every simulation, decided by the user | designs are not closed without a decision | `core/council.py`, `core/simulation.py`, `.claude/skills/simulate` | 1 | done |
+| US-020 | E1 | Wind action follows the current edition of the wind code | outdated design loads | `wind_action` | 1 | done |
+| CHG-022 | E2 | Some tables of the studied wind code are not extracted (listed under `pending` in its `standard.json`) | those cases must be read in the document | `knowledge/standards/cirsoc-102-25` | 2 | done |
+| CHG-023 | E2 | The transcriptions of the studied wind code had one review by agents (no wrong grid value found; notes and missing rows corrected) but no review by a professional; curve readings are approximate and the standard has apparent misprints and inconsistencies, recorded in the notes of each table | a wrong value could reach a design | `knowledge/standards/cirsoc-102-25` | 1 | open |
+| CHG-024 | E1 | The consolidated report and the specification cite the current wind edition and give strength and service wind loads | | `consolidated_report`, `technical_specification` | 1 | done |
+| CHG-025 | E1 | The free roof figures do not cover the height ratio of a narrow raised row; the wind study stays a draft until a professional accepts the analogy or a specific study exists | wind pressures not covered by the code | `wind_action` | 1 | open |
+| CHG-026 | E2 | The council brief carries only numeric results, so experts miss text results such as module orientation and the type of a load | weaker debate | `core/council.py` | 2 | open |
+| CHG-027 | E2 | Demands accumulate between simulations but the engine cannot tell whether one is met; that comes only from the debate | exigency is not checked by code | `core/council.py`, modules | 1 | open |

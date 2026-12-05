@@ -1,8 +1,8 @@
 # Introducción
 
-El presente estudio tiene por objeto definir la implantación del generador fotovoltaico sobre la estructura existente: la cantidad de módulos que caben, la potencia pico resultante y la geometría del campo en planta.
+El presente estudio tiene por objeto definir la implantación del generador fotovoltaico: la cantidad de módulos que caben, la potencia pico resultante y la geometría del campo en planta.
 
-La potencia del generador no se determina a partir de una demanda: el generador se instala sobre una estructura metálica existente de @@AVAILABLE_LENGTH@@ m de longitud y @@AVAILABLE_WIDTH@@ m de ancho, por lo que la superficie disponible, y no el consumo, es el factor que limita la potencia. Por este motivo el dimensionamiento se resuelve por área disponible.
+@@CLAUSE_SIZING_BASIS@@
 
 La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-02. La inclinación se toma como dato de partida y se valida en la memoria FV-MC-04.
 
@@ -10,7 +10,7 @@ El resultado final de la memoria es la cantidad de módulos, la potencia pico de
 
 # Datos de diseño
 
-Los datos de partida son las dimensiones de la estructura existente, informadas por el cliente, la orientación del generador y las medidas del módulo adoptado.
+Los datos de partida son las dimensiones de la estructura de referencia o de las áreas definidas para el proyecto, la orientación del generador y las medidas del módulo adoptado.
 
 ## Estructura disponible
 
@@ -111,10 +111,10 @@ Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia 
 - **Opción B (vertical):** presenta un voladizo de @@PORTRAIT_OVERHANG@@ m por lado.
 - **Opción C (vertical, módulo menor):** voladizo de @@REFERENCE_OVERHANG@@ m por lado y @@REFERENCE_KWP@@ kWp.
 
-![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura existente](./assets/planta_campo_fv.png){ width=90% }
+![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/planta_campo_fv.png){ width=90% }
 
 ::: {custom-style="Anexo"}
-Figura 2. Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura existente.
+Figura 2. Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura.
 :::
 
 > **Nota.** El vuelo lateral corresponde al módulo en posición @@ADOPTED_ORIENTATION@@ sobre una estructura de @@AVAILABLE_WIDTH@@ m. Su fijación y el efecto del viento sobre los bordes se analizan en la memoria FV-MC-04.
@@ -140,20 +140,23 @@ Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la configuración
 
 El voladizo de @@ADOPTED_OVERHANG@@ m por lado de la disposición adoptada condiciona la acción del viento sobre el generador, que se verifica en FV-MC-04 junto con la inclinación.
 
+## Áreas de implantación
+
+@@TABLE_AREAS@@
+
 # Resultados
 
 ## Resumen
 
 | **Resultado** | **Valor** |
 |---|---|
-| Cantidad de módulos | @@ADOPTED_COUNT@@ |
-| Potencia pico | @@ADOPTED_KWP@@ kWp |
-| Distribución | Una fila de @@ADOPTED_COUNT@@ módulos en disposición @@ADOPTED_ORIENTATION@@ sobre @@ADOPTED_OCCUPIED@@ m |
+| Cantidad de módulos | @@TOTAL_COUNT@@ |
+| Potencia pico | @@TOTAL_KWP@@ kWp |
 | Acimut / inclinación de partida | @@AZIMUTH@@° / @@TILT@@° |
 
 # Conclusiones
 
-La estructura existente de @@AVAILABLE_LENGTH@@ m × @@AVAILABLE_WIDTH@@ m aloja @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, con una potencia pico de **@@ADOPTED_KWP@@ kWp**. Esta potencia, limitada por el área disponible, es el dato de partida de las memorias siguientes.
+La implantación adoptada aloja @@TOTAL_COUNT@@ módulos de @@MODULE_POWER@@ Wp, con una potencia pico de **@@TOTAL_KWP@@ kWp**, distribuidos según la tabla de áreas. Esta potencia es el dato de partida de las memorias siguientes.
 
 Queda pendiente la verificación de la inclinación y de la resistencia frente al viento (FV-MC-04); si no se cumpliera, la implantación deberá revisarse a partir de esta memoria.
 

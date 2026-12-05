@@ -1,6 +1,7 @@
 """Repository over the research JSON file (one writer, atomic writes)."""
 import re
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 from pvharness.core.errors import KnowledgeError
 from pvharness.core.storage import read_json, write_json
@@ -35,8 +36,8 @@ class Entry:
 
 class KnowledgeBase:
     def __init__(self, path):
-        self.path = path
-        data = read_json(path)
+        self.path = Path(path)
+        data = read_json(path) if self.path.is_file() else {"entries": []}  # created on the first record
         self.description = data.get("description", "")
         self.entries = [Entry(**dict(e, sources=tuple(e.get("sources", ())))) for e in data["entries"]]
 
@@ -54,6 +55,21 @@ class KnowledgeBase:
         """True unless the question already has a verified or secondary answer."""
         entry = self.find_question(question)
         return entry is None or entry.status == "not_found"
+
+    def add_many(self, date, records, others=()):
+        """Add research results. Returns the added entries and the (question, reason) of every rejected one."""
+        added, rejected = [], []
+        for record in records:
+            try:
+                for other in others:
+                    if not other.needs_research(record["question"]):
+                        raise KnowledgeError(f"question already answered in {other.path}")
+                added.append(self.add(date, record["topic"], record["question"], record["finding"],
+                                      record["status"], record.get("sources", ())))
+            except (KnowledgeError, KeyError, TypeError) as error:
+                question = record.get("question", "?") if isinstance(record, dict) else "?"
+                rejected.append((question, str(error)))
+        return added, rejected
 
     def next_id(self):
         numbers = [int(e.id.split("-")[1]) for e in self.entries]

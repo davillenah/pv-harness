@@ -1,0 +1,50 @@
+{
+ "id": "figure-5.3-5B",
+ "title": "GCp of monoslope roofs, slope over 10 up to 30 degrees, h up to 20 m",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   196
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "monoslope",
+  "roof",
+  "components",
+  "GCp"
+ ],
+ "grids": [
+  {
+   "name": "GCp",
+   "columns": [
+    "A_m2",
+    "zone_1",
+    "zone_2",
+    "zone_3",
+    "positive_all"
+   ],
+   "rows": [
+    [
+     1,
+     -1.3,
+     -1.6,
+     -2.9,
+     0.4
+    ],
+    [
+     10,
+     -1.1,
+     -1.2,
+     -2.0,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Read from the curves of the figure, to about 0.05. Straight lines on a logarithmic area axis; constant below 1 m2 and above 10 m2.",
+  "h is the mean roof height."
+ ]
+}

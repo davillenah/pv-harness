@@ -1,0 +1,46 @@
+{
+ "id": "table-I.6",
+ "title": "Slenderness correction factor Ke for force coefficients",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   274
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "slenderness",
+  "force"
+ ],
+ "grids": [
+  {
+   "name": "factor",
+   "columns": [
+    "l_over_b",
+    "Ke"
+   ],
+   "rows": [
+    [
+     "8",
+     0.7
+    ],
+    [
+     "14",
+     0.8
+    ],
+    [
+     "30",
+     0.9
+    ],
+    [
+     ">= 40",
+     1.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Linear interpolation. This Ke is not the ground elevation factor Ke of article 1.12."
+ ]
+}

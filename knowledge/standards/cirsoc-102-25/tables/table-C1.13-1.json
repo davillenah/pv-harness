@@ -1,0 +1,66 @@
+{
+ "id": "table-C1.13-1",
+ "title": "Worked example of exposure coefficients across several roughness changes",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   83
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "exposure",
+  "roughness",
+  "transition",
+  "example"
+ ],
+ "grids": [
+  {
+   "name": "transitions",
+   "columns": [
+    "transition",
+    "K_upwind",
+    "K_downwind_equilibrium",
+    "K15_downwind",
+    "F_delta_K",
+    "delta_K",
+    "K_result"
+   ],
+   "rows": [
+    [
+     "sea to station 1",
+     1.192,
+     0.715,
+     null,
+     0.226,
+     0.108,
+     0.823
+    ],
+    [
+     "station 1 to 2",
+     0.823,
+     1.192,
+     null,
+     0.337,
+     -0.124,
+     1.068
+    ],
+    [
+     "station 2 to 3",
+     1.068,
+     0.715,
+     0.796,
+     0.524,
+     0.206,
+     1.002
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  "qz = 0.613 * Kz * Kzt * Kd * Ke * V^2  (N/m2, V in m/s)"
+ ],
+ "notes": [
+  "At 15 m the result 1.002 compares with 0.80 (B), 1.07 (C) and 1.28 (D)."
+ ]
+}

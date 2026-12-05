@@ -1,0 +1,49 @@
+{
+ "id": "figure-4.5-9",
+ "title": "Zoning of ground mounted fixed tilt solar panel systems",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   150
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "solar",
+  "ground",
+  "panel",
+  "zone",
+  "photovoltaic"
+ ],
+ "grids": [
+  {
+   "name": "dimensions",
+   "columns": [
+    "symbol",
+    "rule"
+   ],
+   "rows": [
+    [
+     "dp",
+     "edge zone length from the row end: min(4*Lc, 9 m)"
+    ],
+    [
+     "zone_2_across_rows",
+     "always three rows"
+    ],
+    [
+     "new_zone_2",
+     "at open access areas longer than 0.25*Lc along the row or 2*S across rows"
+    ],
+    [
+     "offset_row_ends",
+     "if ds > 1.5*Lc the zone 2 width grows to ds along the row"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Zones 1 (interior) and 2 (edge). Lc is the panel chord, S the row spacing."
+ ]
+}

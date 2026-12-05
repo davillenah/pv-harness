@@ -3,5 +3,10 @@
   "researcher": {"team": "engineering", "tools": ["Read", "WebSearch", "WebFetch"], "model": "haiku", "effort": "low"},
   "auditor": {"team": "platform", "tools": ["Read", "Glob", "Grep"], "model": null, "effort": null},
   "verifier": {"team": "platform", "tools": ["Read", "Glob", "Grep", "Bash"], "model": null, "effort": null},
-  "developer": {"team": "platform", "tools": ["Read", "Write", "Edit", "Glob", "Grep", "Bash"], "model": null, "effort": null}
+  "developer": {"team": "platform", "tools": ["Read", "Write", "Edit", "Glob", "Grep", "Bash"], "model": null, "effort": null},
+  "document-reader": {"team": "study", "tools": ["Read", "Glob", "Grep"], "model": "haiku", "effort": "low"},
+  "document-verifier": {"team": "study", "tools": ["Read", "Glob", "Grep", "Edit", "Write"], "model": "sonnet", "effort": "medium"},
+  "pv-ongrid-expert": {"team": "solutions", "tools": ["Read", "Glob", "Grep", "WebSearch", "WebFetch"], "model": "haiku", "effort": "low"},
+  "pv-offgrid-expert": {"team": "solutions", "tools": ["Read", "Glob", "Grep", "WebSearch", "WebFetch"], "model": "haiku", "effort": "low"},
+  "pv-works-expert": {"team": "solutions", "tools": ["Read", "Glob", "Grep", "WebSearch", "WebFetch"], "model": "haiku", "effort": "low"}
 }

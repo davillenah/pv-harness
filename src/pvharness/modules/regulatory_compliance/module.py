@@ -39,6 +39,9 @@ class RegulatoryComplianceModule(Module):
     def figures(self, p, results, directory):
         return figures.draw(p, results.study, directory)
 
+    def blockers(self, p, results):
+        return [row.standard.format(**results.facts) for row in results.study.open_rows]
+
     def warnings(self, p, results):
         counts = results.study.counts
         messages = [f"{counts['pending']} requirements pending and {counts['conditional']} conditional; "

@@ -25,3 +25,38 @@ Internal technical findings. External facts with sources go to `knowledge/resear
 ## FND-006 Heuristic privacy check
 - Context: publishing. Limitation: only known identity terms and file types are detected.
 - Solution: add extra terms in the unversioned `private-terms.json` and review the file list before publishing.
+
+## FND-007 A specification can cite a report that does not hold the matter
+- Context: technical specification. Impact: a first draft pointed commissioning tests to a report without them.
+- Solution: the reference was removed. Cross references between documents are not checked automatically.
+
+## FND-008 Text extraction can shift table rows
+- Context: studying a standard. Impact: a table of values by location was read one block out of place and stored as read.
+- Solution: pages are now extracted in content order, and table or figure values stay unverified until checked.
+
+## FND-009 A published table can carry a misprint
+
+One value of a simplified pressure table (`table-5.13-2`) is far from the square-of-speed relation that every
+other value of the table follows. It is stored as printed, with a note, and excluded by name in its test.
+
+## FND-010 Printed page numbers are not PDF page numbers
+
+Some extracted panel figures pointed to the page number printed in the chapter instead of the page of the file.
+They were corrected by checking the figure title on the page. Source references are always pages of the file.
+
+## FND-011 Correct numbers are not a complete transcription
+
+An independent review against the page images found no wrong value in the grids, but found missing zone
+dimensions, applicability limits, load combination exceptions, rows of a cross reference and a note that
+understated a difference between a figure and its expression. A table is checked for its notes and drawings,
+not only for its numbers.
+
+## FND-012 A geometry can fall outside the range of the free roof figures
+
+The net pressure figures for free roofs are limited by the ratio of mean height to plan dimension along the wind.
+A narrow row of modules raised well above ground can be far outside it. The wind module does not check this range.
+
+## FND-013 A brief for outside agents carried the site location
+
+Published numeric values included coordinates. The brief now leaves out the namespace of values that locate the
+project; any new namespace of that kind must be added to the same filter.

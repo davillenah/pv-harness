@@ -25,3 +25,9 @@ __pycache__/
 *.tmp
 *.egg-info/
 build/
+# internal files and simulations of projects kept elsewhere in the tree
+.pvharness/
+simulaciones/
+simulations/
+# private standards and documents for the experts, and what they learn from them
+/library/

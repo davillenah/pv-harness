@@ -1,0 +1,36 @@
+{
+ "id": "figure-5.3-3",
+ "title": "Stepped roofs with slope up to 7 degrees: coefficients",
+ "source": {
+  "file": "library/standards/Argentina-Reglamento-CIRSOC-102-25.pdf",
+  "pages": [
+   193
+  ]
+ },
+ "read_from": "page image",
+ "keywords": [
+  "stepped",
+  "roof",
+  "components"
+ ],
+ "grids": [
+  {
+   "name": "rule",
+   "columns": [
+    "roofs",
+    "coefficients_from"
+   ],
+   "rows": [
+    [
+     "stepped, slope <= 7 deg",
+     "figure 5.3-2A (table C5.3-2), zones as drawn in figure 5.3-3"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Zone designations and coefficients are those of figure 5.3-2A.",
+  "The upper diagram dimensions a zone 2 strip as 1.5 h2 and the lower one as 1.5 h1. Confirm which step height is meant."
+ ]
+}
