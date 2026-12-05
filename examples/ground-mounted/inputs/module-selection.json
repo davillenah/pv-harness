@@ -13,6 +13,9 @@
       "expansion_break_gap_m": 0.1,
       "walkway_count": 0,
       "walkway_width_m": 0.0
+    },
+    "row_spacing": {
+      "no_shade_hours": 2.0
     }
   },
   "conditions": {

@@ -3,6 +3,7 @@ import math
 from dataclasses import dataclass
 
 from pvharness.shared.allowance import Allowance, longest_row
+from pvharness.shared.row_spacing import pitch
 
 TOLERANCE = 1e-9
 
@@ -17,6 +18,7 @@ class Geometry:
     modules_removed: int
     mounting_type: str
     allowance: Allowance
+    spacing: object = None  # row_spacing.Spacing: tilted rows apart from each other; None: coplanar rows
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,21 @@ class Layout:
     end_clearance_m: float
 
 
+@dataclass(frozen=True)
+class SpacedLayout(Layout):
+    row_depth_m: float = 0.0
+    row_step_m: float = 0.0
+
+
+def row_depth_and_step(result, geometry):
+    """Horizontal depth of one row and distance between the front edges of two rows."""
+    if isinstance(result, SpacedLayout):
+        return result.row_depth_m, result.row_step_m
+    rows = max(result.rows, 1)
+    depth = (result.projected_width_m - (rows - 1) * geometry.gap_m) / rows
+    return depth, depth + geometry.gap_m
+
+
 def layout(candidate, orientation, geometry, tilt_deg):
     """Maximum number of modules of one orientation, keeping the structural allowance along the row.
 
@@ -46,17 +63,19 @@ def layout(candidate, orientation, geometry, tilt_deg):
     along, across = orientation.sides(candidate)
     projected = across * math.cos(math.radians(tilt_deg))
     gap = geometry.gap_m
-    rows = min(geometry.max_rows,
-               int((geometry.width_m + 2 * geometry.max_overhang_m + gap) / (projected + gap) + TOLERANCE))
+    step = pitch(geometry.spacing, across, tilt_deg, gap) if geometry.spacing else projected + gap
+    free = geometry.width_m + 2 * geometry.max_overhang_m - projected
+    rows = min(geometry.max_rows, int(free / step + TOLERANCE) + 1) if free > -TOLERANCE else 0
     ideal = int((geometry.length_m + gap) / (along + gap) + TOLERANCE)
     row = longest_row(geometry.length_m, along, gap, geometry.allowance, geometry.modules_removed)
     count = rows * row.modules
     shown_rows = max(rows, 1)  # the geometry of one row is reported even when it does not fit
-    total_width = shown_rows * projected + (shown_rows - 1) * gap
-    return Layout(count > 0, rows, row.modules, count, count * candidate.pmax_w / 1000, along, total_width,
-                  max(0.0, (total_width - geometry.width_m) / 2), row.occupied_m,
-                  row.occupied_m / geometry.length_m * 100, rows * (ideal - row.modules), row.segments,
-                  row.expansion_breaks, row.walkways, (geometry.length_m - row.occupied_m) / 2)
+    total_width = projected + (shown_rows - 1) * step
+    values = (count > 0, rows, row.modules, count, count * candidate.pmax_w / 1000, along, total_width,
+              max(0.0, (total_width - geometry.width_m) / 2), row.occupied_m,
+              row.occupied_m / geometry.length_m * 100, rows * (ideal - row.modules), row.segments,
+              row.expansion_breaks, row.walkways, (geometry.length_m - row.occupied_m) / 2)
+    return SpacedLayout(*values, projected, step) if geometry.spacing else Layout(*values)
 
 
 def module_id(number):
@@ -83,11 +102,11 @@ def row_starts(result, geometry):
 
 def placements(result, geometry, row_bearing_deg):
     """Centre of every module: along and across the structure axis, and east and north of its start."""
-    width = (result.projected_width_m - (result.rows - 1) * geometry.gap_m) / result.rows
+    width, step = row_depth_and_step(result, geometry)
     bearing = math.radians(row_bearing_deg)
     placed = []
     for row in range(result.rows):
-        across = (row - (result.rows - 1) / 2) * (width + geometry.gap_m)
+        across = (row - (result.rows - 1) / 2) * step
         for start in row_starts(result, geometry):
             along = start + result.along_m / 2
             east = along * math.sin(bearing) + across * math.cos(bearing)

@@ -1,6 +1,6 @@
 """User-defined implantation: any number of rectangular areas, filled automatically or by hand. Pure functions.
 
-All areas share one module plane (tilt and azimuth). Positions are given in the frame of each area: ``along`` from
+An area may be a surface with its own module plane (tilt and azimuth); otherwise it takes that of the array. Positions are given in the frame of each area: ``along`` from
 its start on the row axis and ``across`` from that axis. Area origins and the results are east/north of the site
 origin.
 """
@@ -43,6 +43,8 @@ class Area:
     max_rows: object  # None: the value of the reference structure
     exclusions: tuple
     modules: tuple  # (along, across) centres, manual mode
+    tilt_deg: object = None  # None: the plane of the array
+    azimuth_deg: object = None
 
 
 @dataclass(frozen=True)
@@ -63,9 +65,8 @@ def _area(reader):
     mode = reader.text("mode", AUTO)
     if mode not in (AUTO, MANUAL):
         raise ParameterError(f"{reader.text('id')}: mode must be {AUTO!r} or {MANUAL!r}")
-    for plane in ("tilt_deg", "azimuth_deg"):
-        if plane in reader.data:
-            raise ParameterError(f"{reader.text('id')}.{plane}: every area shares the module plane of the array")
+    tilt = reader.number("tilt_deg", 0, 90) if reader.raw("tilt_deg", None) is not None else None
+    azimuth = reader.number("azimuth_deg", 0, 360) if reader.raw("azimuth_deg", None) is not None else None
     names = tuple(o.name.lower() for o in ORIENTATIONS)
     orientation = reader.raw("orientation", None)
     if orientation is not None and str(orientation).lower() not in names:
@@ -78,7 +79,7 @@ def _area(reader):
     return Area(reader.text("id"), reader.text("name"), reader.number("origin_east_m"),
                 reader.number("origin_north_m"), reader.number("row_bearing_deg", 0, 360),
                 reader.number("length_m", 0.1), reader.number("width_m", 0.1), mode, orientation, rows, exclusions,
-                modules)
+                modules, tilt, azimuth)
 
 
 def parse(reader):
@@ -110,6 +111,8 @@ def _footprint(item):
 def _automatic(area, module, orientation, geometry, tilt_deg):
     own = replace(geometry, length_m=area.length_m, width_m=area.width_m, modules_removed=0,
                   max_rows=area.max_rows or geometry.max_rows)
+    if own.spacing and area.azimuth_deg is not None:
+        own = replace(own, spacing=replace(own.spacing, azimuth=area.azimuth_deg))
     result = layout(module, orientation, own, tilt_deg)
     if not result.admissible:
         raise ParameterError(f"area {area.id}: no module fits")
@@ -146,7 +149,8 @@ def place(areas, module, configuration, geometry, tilt_deg):
     for area in areas:
         orientation = _orientation(area, configuration)
         fill = _manual if area.mode == MANUAL else _automatic
-        found, excluded = fill(area, module, orientation, geometry, tilt_deg)
+        tilt = tilt_deg if area.tilt_deg is None else area.tilt_deg
+        found, excluded = fill(area, module, orientation, geometry, tilt)
         numbered = []
         for item in found:
             count += 1

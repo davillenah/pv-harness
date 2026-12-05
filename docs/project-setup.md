@@ -22,7 +22,7 @@ Without `implantation` the array fills the reference structure. With it, the use
 `along_m` runs from the start of the area on its axis; `across_m` from that axis. Exclusions and modules are given by
 their centre. `orientation` and `max_rows` are optional.
 
-Limits: every area shares tilt and azimuth. Overlap between areas is not checked. Row shading, wind zones and
+Limits: Overlap between areas is not checked. Row shading, wind zones and
 quantities by structure length still describe the reference structure, and a warning says so. String circuit lengths
 do use the real positions.
 
@@ -75,3 +75,14 @@ until the user accepts its proposal, which must add a demand to those in force, 
 
 Allowed values are in `core/installation.py`. A module without a method for them is not calculated and is listed as an
 open matter. See `examples/`.
+
+## Rows on a horizontal surface
+
+`flat-roof` and `ground` installations declare in `module-selection.geometry.row_spacing` either the pitch between rows,
+`{"pitch_m": 3.5}`, or the hours around solar noon of the winter solstice without shade between rows,
+`{"no_shade_hours": 2}`. The surface is taken as horizontal, with one module per row in depth.
+
+## Surfaces with their own plane
+
+An area of `array-layout.implantation` may give `tilt_deg` and `azimuth_deg`. It is placed with them, and the set stays
+a draft (wording in `output_text.areas.other_planes`) because energy, shading and strings use a single plane.

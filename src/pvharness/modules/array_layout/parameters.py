@@ -25,4 +25,6 @@ def parse(raw):
     module = PvModule(reference.number("length_m", 0.1, 5), reference.number("width_m", 0.1, 5),
                       reference.number("power_w", 1))
     areas = implantation.parse(root.section("implantation")) if root.raw("implantation", None) else ()
+    if any(a.tilt_deg is not None or a.azimuth_deg is not None for a in areas):
+        root.section("output_text").section("areas").text("other_planes")  # wording of the open matter
     return Parameters(module, root.section("output_text").data, areas)

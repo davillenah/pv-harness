@@ -27,3 +27,4 @@
 - Installation description, module gating and invented example projects (US-021, US-022); strength loads in the
   specification (CHG-024); open: CHG-028 to CHG-033.
 - Native Windows OpenFOAM installed and tried in 2D, kept outside the repository (R-011, FND-015).
+- Row spacing on horizontal surfaces and surfaces with their own plane (US-023, CHG-028); open: CHG-034 to CHG-036.

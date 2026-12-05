@@ -53,10 +53,21 @@
       "mode": {
         "auto": "Automatic",
         "manual": "Manual"
-      }
+      },
+      "other_planes": "Surfaces with their own plane: {areas}. Production, shading and strings are calculated for a single plane and do not represent them."
     },
     "clauses": {
       "sizing_basis": "The array power is limited by the available surface, {AVAILABLE_LENGTH} m by {AVAILABLE_WIDTH} m; for this reason the sizing is solved by available area."
     }
+  },
+  "implantation": {
+    "areas": [
+      {
+        "name": "Roof slope 1"
+      },
+      {
+        "name": "Roof slope 2"
+      }
+    ]
   }
 }

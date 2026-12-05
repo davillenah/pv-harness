@@ -20,7 +20,9 @@ def design_data(results):
     frame = dict(origin="start of the reference structure, on its axis", east="x", north="y",
                  row_bearing_deg=adopted.row_bearing_deg, user_defined=adopted.user_defined)
     areas = [dict(id=z.id, name=z.name, mode=z.mode, orientation=z.orientation, modules=z.count,
-                  kwp=round(z.kwp, 3), excluded=z.excluded) for z in adopted.zones]
+                  kwp=round(z.kwp, 3), excluded=z.excluded,
+                  **({} if z.tilt_deg is None else dict(tilt_deg=z.tilt_deg, azimuth_deg=z.azimuth_deg)))
+             for z in adopted.zones]
     return [Output("layout.frame", frame, "-"), Output("layout.areas", areas, "-"),
             Output("layout.placements", list(adopted.placements), "m")]
 
@@ -56,6 +58,10 @@ class ArrayLayoutModule(Module):
 
     def figures(self, p, results, directory):
         return figures.draw(p, results.context, results.study, directory)
+
+    def blockers(self, p, results):
+        others = [z.name for z in results.plan.zones if z.tilt_deg is not None]
+        return [p.text["areas"]["other_planes"].format(areas=", ".join(others))] if others else []
 
     def warnings(self, p, results):
         if not results.plan.user_defined:

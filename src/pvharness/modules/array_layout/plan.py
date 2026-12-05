@@ -16,6 +16,8 @@ class Zone:
     count: int
     kwp: float
     excluded: int
+    tilt_deg: object = None  # only for a surface with its own plane
+    azimuth_deg: object = None
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,13 @@ def _plan(user_defined, zones, placed, module, bearing):
                 count * module.length_m * module.width_m, bearing)
 
 
+def _own_plane(area, context):
+    """Tilt and azimuth of an area when they differ from those of the array."""
+    tilt = context.tilt if area.tilt_deg is None else area.tilt_deg
+    azimuth = context.azimuth if area.azimuth_deg is None else area.azimuth_deg
+    return (tilt, azimuth) if (tilt, azimuth) != (context.tilt, context.azimuth) else (None, None)
+
+
 def build(areas, context, study, structure_name):
     bearing = (context.azimuth + 90) % 360
     if not areas:
@@ -44,6 +53,7 @@ def build(areas, context, study, structure_name):
         return _plan(False, (zone,), placed, context.module, bearing)
     results = place(areas, context.module, context.configuration, context.geometry, context.tilt)
     zones = tuple(Zone(r.area.id, r.area.name, r.area.mode, r.orientation, len(r.placements),
-                       len(r.placements) * context.module.pmax_w / 1000, r.excluded) for r in results)
+                       len(r.placements) * context.module.pmax_w / 1000, r.excluded, *_own_plane(r.area, context))
+                  for r in results)
     placed = tuple(p for r in results for p in r.placements)
     return _plan(True, zones, placed, context.module, bearing)

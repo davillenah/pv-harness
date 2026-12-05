@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 from pvharness.shared.allowance import Allowance
+from pvharness.shared import row_spacing
 from pvharness.shared.geometry import Geometry
 
 CHECKS = ("availability", "iec61215", "iec61730", "datasheet")
@@ -74,7 +75,8 @@ def _geometry(reader):
     return Geometry(reader.number("available_length_m", 0.1), reader.number("available_width_m", 0.1),
                     reader.number("module_gap_m", 0, 1), reader.number("max_overhang_per_side_m", 0, 5),
                     reader.integer("max_rows", 1), reader.integer("modules_removed_for_structure", 0),
-                    reader.text("mounting_type"), _allowance(reader.section("structure_allowance")))
+                    reader.text("mounting_type"), _allowance(reader.section("structure_allowance")),
+                    row_spacing.parse(reader.section("row_spacing")) if reader.raw("row_spacing", None) else None)
 
 
 def _conditions(reader):

@@ -14,8 +14,8 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE, {"shading"}),
-    "commercial-flat-roof": ({"solar-resource"}, {"module-selection", "array-layout", "shading"}),
-    "ground-mounted": ({"solar-resource"}, {"module-selection", "array-layout", "shading"}),
+    "commercial-flat-roof": (BASE, {"shading"}),
+    "ground-mounted": (BASE, {"shading"}),
     "carport": (BASE, {"shading"}),
     "rural-off-grid-roof": (BASE | {"energy-storage"}, set()),
 }
@@ -48,9 +48,30 @@ class ExampleSimulationTest(unittest.TestCase):
                             transport=SyntheticTransport())
             summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
-            self.assertFalse((done.directory / "03_Implantacion_y_Layout").exists())
+            self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())
+            self.assertEqual(len(list(done.directory.glob("0*"))), 3)
             self.assertIn("mounting ground", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
+
+
+class SurfacesAndRowsTest(unittest.TestCase):
+    def test_rows_on_the_ground_stand_apart(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("ground-mounted", "es", temp)
+            values = {k: v for r in reports for k, v in r.envelope.values().items()}
+            rows = sorted({p["across_m"] for p in values["layout.placements"]})
+            depth = values["layout.placements"][0]["size_across_m"]
+            self.assertGreater(len(rows), 1)
+            self.assertGreater(rows[1] - rows[0], depth * 1.3)
+
+    def test_each_surface_keeps_its_plane_and_stays_open(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("residential-pitched-roof", "en", temp)
+            layout = next(r for r in reports if r.module_id == "array-layout")
+            areas = layout.envelope.values()["layout.areas"]
+            self.assertEqual(areas[1]["azimuth_deg"], 270.0)
+            self.assertNotIn("azimuth_deg", areas[0])
+            self.assertTrue(any("Roof slope 2" in b for b in layout.blockers))
 
 
 class ExampleProjectsTest(unittest.TestCase):

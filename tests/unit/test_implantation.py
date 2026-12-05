@@ -59,9 +59,9 @@ class ManualAreaTest(unittest.TestCase):
         with self.assertRaisesRegex(ParameterError, "overlaps"):
             self.manual((1, 0), (1.5, 0))
 
-    def test_another_module_plane_is_rejected(self):
-        with self.assertRaisesRegex(ParameterError, "module plane"):
-            place(area(azimuth_deg=10))
+    def test_a_surface_with_its_own_tilt_projects_its_modules_with_it(self):
+        flat, steep = (place(area(**plane))[0].placements[0] for plane in ({}, dict(tilt_deg=60)))
+        self.assertAlmostEqual(steep["size_across_m"], flat["size_across_m"] / 2, places=3)
 
 
 class CableRunTest(unittest.TestCase):

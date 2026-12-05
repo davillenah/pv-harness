@@ -1,7 +1,7 @@
 """Plan view of the array: module row with its breaks, and cross section with the overhang."""
 from pvharness.core.formatting import compact, number
 from pvharness.shared import diagrams
-from pvharness.shared.geometry import row_starts
+from pvharness.shared.geometry import SpacedLayout, row_depth_and_step, row_starts
 
 FIGURE_NAME = "planta_campo_fv.png"
 MODULE, STRUCTURE = "#1e3a8a", "#94a3b8"
@@ -22,17 +22,23 @@ def draw(parameters, context, study, directory):
     labels, geometry, result = parameters.text["figure"], context.geometry, study.chosen.layout
     fig, (plan, section) = plt.subplots(2, 1, figsize=(10, 4.6), gridspec_kw={"height_ratios": [1, 1.3]})
     plan.add_patch(plt.Rectangle((0, -geometry.width_m / 2), geometry.length_m, geometry.width_m, color=STRUCTURE))
+    half = result.projected_width_m / 2
+    bands = [(-half, result.projected_width_m)]
+    if isinstance(result, SpacedLayout):
+        depth, step = row_depth_and_step(result, geometry)
+        bands = [(-half + row * step, depth) for row in range(result.rows)]
     for start in row_starts(result, geometry):
-        plan.add_patch(plt.Rectangle((start, -result.projected_width_m / 2), result.along_m,
-                                     result.projected_width_m, fc=MODULE, ec="white", lw=.3, alpha=.85))
+        for edge, depth in bands:
+            plan.add_patch(plt.Rectangle((start, edge), result.along_m, depth, fc=MODULE, ec="white", lw=.3, alpha=.85))
     plan.set_xlim(-2, geometry.length_m + 2)
-    plan.set_ylim(-3, 3)
+    reach = max(3, half + 1, geometry.width_m / 2 + 1)
+    plan.set_ylim(-reach, reach)
     plan.set_title(labels["plan_title"].format(count=result.count, kwp=number(result.kwp),
                                                length=compact(geometry.length_m)), fontsize=10)
     plan.set_xlabel(labels["x_label"])
     section.add_patch(plt.Rectangle((-geometry.width_m / 2, -0.2), geometry.width_m, 0.12, color=STRUCTURE))
-    half = result.projected_width_m / 2
-    section.plot([-half, half], [0, study.high_edge_rise_m], color=MODULE, lw=5)
+    for edge, depth in bands:
+        section.plot([edge, edge + depth], [0, study.high_edge_rise_m], color=MODULE, lw=5)
     section.set_aspect("equal")
     section.set_ylim(-0.4, study.high_edge_rise_m + 0.3)
     section.set_xlim(-max(half, geometry.width_m / 2) - 0.3, max(half, geometry.width_m / 2) + 0.3)

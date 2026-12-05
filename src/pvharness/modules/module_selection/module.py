@@ -1,7 +1,8 @@
 """Plugin facade of the module selection."""
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 from pvharness.contracts.envelope import Output
+from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.module_selection import domain, figures, parameters, record
 from pvharness.modules.module_selection.presenter import Presenter
@@ -11,6 +12,28 @@ from pvharness.modules.module_selection.presenter import Presenter
 class Results:
     tilt_deg: float
     selection: domain.Selection
+    geometry: object = None  # the geometry used, with the site data row spacing needs
+
+
+SPACED_MOUNTINGS = ("flat-roof", "ground")  # tilted rows on a horizontal surface
+
+
+def _placed(p, requirements):
+    """Parameters with the site data completed, refusing tilted rows without a spacing rule."""
+    mounting, spacing = requirements.get("installation.mounting"), p.geometry.spacing
+    if not spacing:
+        if mounting in SPACED_MOUNTINGS:
+            raise ParameterError(f"module-selection.geometry.row_spacing: required for {mounting}")
+        return p
+    spacing = replace(spacing, latitude=requirements.get("site.latitude"), azimuth=requirements.get("array.azimuth"))
+    return replace(p, geometry=replace(p.geometry, spacing=spacing))
+
+
+def _geometry(geometry):
+    data = asdict(geometry)
+    if geometry.spacing is None:
+        del data["spacing"]
+    return data
 
 
 def _candidate(p, key):
@@ -33,7 +56,8 @@ class ModuleSelectionModule(Module):
 
     def compute(self, p, requirements):
         tilt = float(requirements["array.tilt"])
-        return Results(tilt, domain.select(p, tilt))
+        p = _placed(p, requirements)
+        return Results(tilt, domain.select(p, tilt), p.geometry)
 
     def outputs(self, p, results):
         candidate = _candidate(p, results.selection.selected)
@@ -59,16 +83,16 @@ class ModuleSelectionModule(Module):
                 Output("pv_module.electrical", asdict(result.electrical), "-"),
                 Output("design.conditions", asdict(p.conditions), "-", "input"),
                 Output("pv_module.checks", dict(candidate.checks), "-", "declared"),
-                Output("structure.geometry", asdict(p.geometry), "-", "input")]
+                Output("structure.geometry", _geometry(results.geometry), "-", "input")]
 
     def markers(self, p, results):
-        return Presenter(p, results.tilt_deg, results.selection).markers()
+        return Presenter(replace(p, geometry=results.geometry), results.tilt_deg, results.selection).markers()
 
     def serialize(self, p, results):
-        return record.build(p, results.tilt_deg, results.selection)
+        return record.build(replace(p, geometry=results.geometry), results.tilt_deg, results.selection)
 
     def figures(self, p, results, directory):
-        return figures.draw(p, results.tilt_deg, results.selection, directory)
+        return figures.draw(replace(p, geometry=results.geometry), results.tilt_deg, results.selection, directory)
 
     def warnings(self, p, results):
         candidate = _candidate(p, results.selection.selected)

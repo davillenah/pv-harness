@@ -2,6 +2,7 @@
 import math
 
 from pvharness.core.formatting import compact, number
+from pvharness.shared.geometry import SpacedLayout
 
 FIGURE_NAME = "configuraciones_montaje.png"
 FITS, DOES_NOT_FIT, STRUCTURE = "#1e3a8a", "#dc2626", "#94a3b8"
@@ -38,10 +39,14 @@ def _panel(plt, ax, item, geometry, slope, labels):
     start = -item.projected_width_m / 2
     single = item.rows <= 1
     step = item.projected_width_m if single else (item.projected_width_m + gap) / item.rows
+    spaced = isinstance(item, SpacedLayout)
+    depth = item.row_depth_m if spaced else (step if single else step - gap)
+    step = item.row_step_m if spaced else step
     for row in range(max(item.rows, 1)):
         x0 = start + row * step
-        x1 = x0 + (step if single else step - gap)
-        ax.plot([x0, x1], [0.15 + (x0 - start) * slope, 0.15 + (x1 - start) * slope],
+        x1 = x0 + depth
+        base = 0.15 if spaced else 0.15 + (x0 - start) * slope  # spaced rows start again from the surface
+        ax.plot([x0, x1], [base, base + depth * slope],
                 color=FITS if item.admissible else DOES_NOT_FIT, lw=5)
     ax.text(0, -0.32, labels["structure_label"].format(width=compact(width)), ha="center", fontsize=8)
     ax.set_aspect("equal")
