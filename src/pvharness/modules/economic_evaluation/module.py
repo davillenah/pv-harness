@@ -1,0 +1,51 @@
+"""Plugin facade of the economic evaluation (internal memo)."""
+from dataclasses import dataclass
+
+from pvharness.contracts.envelope import Output
+from pvharness.core.module import Module
+from pvharness.modules.economic_evaluation import domain, parameters, record
+from pvharness.modules.economic_evaluation.presenter import Presenter
+
+
+@dataclass(frozen=True)
+class Results:
+    plant: domain.Plant
+    study: domain.Study
+
+
+def gather(r):
+    degradation = r["production.degradation"]
+    return domain.Plant(r["layout.dc_power"], r["production.annual"], degradation["first_year_pct"],
+                        degradation["annual_pct"], degradation["years"])
+
+
+class EconomicEvaluationModule(Module):
+    def parse(self, raw):
+        return parameters.parse(raw)
+
+    def compute(self, p, requirements):
+        plant = gather(requirements)
+        return Results(plant, domain.run(p, plant))
+
+    def outputs(self, p, results):
+        indicators = results.study.indicators
+        data = {}
+        if indicators is not None:
+            data = dict(npv=indicators.npv, irr=indicators.irr, payback_years=indicators.payback_years,
+                        lcoe=indicators.lcoe)
+        return [Output("economics.evaluated", indicators is not None, "-"),
+                Output("economics.indicators", data, "-")]
+
+    def markers(self, p, results):
+        return Presenter(p, results.plant, results.study).markers()
+
+    def serialize(self, p, results):
+        return record.build(results.plant, results.study)
+
+    def figures(self, p, results, directory):
+        return []
+
+    def warnings(self, p, results):
+        if p.missing:
+            return [f"economic data missing ({', '.join(p.missing)}); indicators are not evaluated."]
+        return []

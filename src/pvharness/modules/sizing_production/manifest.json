@@ -1,0 +1,40 @@
+{
+  "id": "sizing-production",
+  "version": "1.0.0",
+  "title": "Final sizing and energy production (FV-MC-09)",
+  "entry_point": "pvharness.modules.sizing_production.module:SizingProductionModule",
+  "template": "template.md",
+  "requires": [
+    "solar.monthly",
+    "solar.poa_daily",
+    "array.tilt",
+    "array.azimuth",
+    "layout.module_count",
+    "pv_module.datasheet",
+    "design.conditions",
+    "shading.incidence_loss",
+    "shading.obstacle_loss",
+    "inverter.unit",
+    "inverter.units",
+    "inverter.ac_power",
+    "inverter.dc_ac_ratio",
+    "inverter.efficiency",
+    "inverter.clipping",
+    "load.profile",
+    "dc.loss_pct",
+    "ac.loss_pct"
+  ],
+  "publishes": [
+    "production.annual",
+    "production.p90",
+    "production.performance_ratio",
+    "production.specific_yield",
+    "production.effective_ac",
+    "production.monthly",
+    "production.exceedance",
+    "production.accumulated",
+    "production.degradation",
+    "production.losses",
+    "production.self_use"
+  ]
+}

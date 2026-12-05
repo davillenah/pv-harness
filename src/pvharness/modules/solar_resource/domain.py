@@ -1,0 +1,159 @@
+"""Solar geometry and irradiation model. Pure functions: no files, no formatting.
+
+Conventions
+  - Latitude is negative in the southern hemisphere.
+  - Array azimuth: degrees from geographic north, clockwise (N=0, E=90, S=180, W=270).
+"""
+import math
+from dataclasses import dataclass
+
+import numpy as np
+
+MONTHS = 12
+DAYS_PER_YEAR = 365
+
+
+@dataclass(frozen=True)
+class MonthBasics:
+    day_number: int
+    declination: float
+    sunset_angle: float
+    extraterrestrial: float
+    ghi: float
+    clearness: float
+    diffuse_fraction: float
+    diffuse: float
+
+
+@dataclass(frozen=True)
+class PlaneIrradiation:
+    total: float
+    beam: float
+    sky: float
+    ground: float
+
+
+@dataclass(frozen=True)
+class MonthResult:
+    basics: MonthBasics
+    day_length: float
+    beam_horizontal: float
+    beam_factor: float
+    beam_factor_closed: float
+    plane: PlaneIrradiation
+    plane_closed_total: float
+
+    @property
+    def transposition_factor(self):
+        return self.plane.total / self.basics.ghi
+
+
+def declination(day_number):
+    """Cooper (1969), degrees."""
+    return 23.45 * math.sin(np.radians(360.0 * (284 + day_number) / 365.0))
+
+
+def sunset_angle(latitude, dec):
+    return math.degrees(math.acos(-math.tan(np.radians(latitude)) * math.tan(np.radians(dec))))
+
+
+def extraterrestrial(day_number, latitude, dec, ws, solar_constant_kw):
+    """Daily extraterrestrial irradiation on a horizontal plane, kWh/m2.day."""
+    rad = np.radians
+    return (24 * solar_constant_kw / math.pi) * (1 + 0.033 * math.cos(rad(360.0 * day_number / 365.0))) * (
+        math.cos(rad(dec)) * math.cos(rad(latitude)) * math.sin(rad(ws))
+        + math.pi * ws / 180.0 * math.sin(rad(dec)) * math.sin(rad(latitude)))
+
+
+def diffuse_fraction(ws, clearness):
+    """Collares-Pereira and Rabl (1979)."""
+    return 0.775 + 0.00606 * (ws - 90) - (0.505 + 0.00455 * (ws - 90)) * math.cos(np.radians(115 * clearness - 103))
+
+
+def closed_form_beam_factor(latitude, tilt, dec, ws):
+    """Closed-form beam factor of a plane facing the equator."""
+    rad = np.radians
+    plane_ws = min(ws, math.degrees(math.acos(-math.tan(rad(latitude + tilt)) * math.tan(rad(dec)))))
+    numerator = (math.cos(rad(latitude + tilt)) * math.cos(rad(dec)) * math.sin(rad(plane_ws))
+                 + math.pi * plane_ws / 180 * math.sin(rad(latitude + tilt)) * math.sin(rad(dec)))
+    denominator = (math.cos(rad(latitude)) * math.cos(rad(dec)) * math.sin(rad(ws))
+                   + math.pi * ws / 180 * math.sin(rad(latitude)) * math.sin(rad(dec)))
+    return numerator / denominator
+
+
+def plane_irradiation(ghi, diffuse, latitude, dec, ws, plane, points, min_cos_zenith):
+    """Daily irradiation on a tilted plane: Liu and Jordan isotropic model with hourly beam factor."""
+    rad = np.radians
+    hour = np.linspace(-ws, ws, points)
+    step = hour[1] - hour[0]
+    a = 0.409 + 0.5016 * math.sin(rad(ws - 60))
+    b = 0.6609 - 0.4767 * math.sin(rad(ws - 60))
+    denominator = math.sin(rad(ws)) - math.pi * ws / 180 * math.cos(rad(ws))
+    diffuse_ratio = (math.pi / 24) * (np.cos(rad(hour)) - math.cos(rad(ws))) / denominator
+    global_ratio = diffuse_ratio * (a + b * np.cos(rad(hour)))
+    hourly_global = global_ratio * ghi
+    hourly_diffuse = diffuse_ratio * diffuse
+    hourly_beam = hourly_global - hourly_diffuse
+    lat_r, dec_r, hour_r = rad(latitude), rad(dec), rad(hour)
+    cos_zenith = np.sin(lat_r) * math.sin(dec_r) + math.cos(lat_r) * math.cos(dec_r) * np.cos(hour_r)
+    sun_north = math.sin(dec_r) * math.cos(lat_r) - math.cos(dec_r) * math.sin(lat_r) * np.cos(hour_r)
+    sun_east = -math.cos(dec_r) * np.sin(hour_r)
+    tilt_r, azimuth_r = rad(plane.tilt), rad(plane.azimuth)
+    cos_incidence = (np.sin(tilt_r) * (math.cos(azimuth_r) * sun_north + math.sin(azimuth_r) * sun_east)
+                     + math.cos(tilt_r) * cos_zenith)
+    lit = (cos_zenith > min_cos_zenith) & (cos_incidence > 0)
+    beam_factor = np.where(lit, cos_incidence / np.maximum(cos_zenith, min_cos_zenith), 0.0)
+    hours = step / 15.0
+    beam = float(np.sum(hourly_beam * beam_factor) * hours)
+    sky = float(np.sum(hourly_diffuse) * hours * (1 + math.cos(tilt_r)) / 2)
+    ground = float(np.sum(hourly_global) * hours * plane.albedo * (1 - math.cos(tilt_r)) / 2)
+    return PlaneIrradiation(beam + sky + ground, beam, sky, ground)
+
+
+class SiteModel:
+    """Irradiation model of one site. Receives its parameters, holds no global state."""
+
+    def __init__(self, latitude, solar_constant_kw, mean_day_numbers, days_per_month, min_cos_zenith):
+        self.latitude = latitude
+        self.solar_constant_kw = solar_constant_kw
+        self.mean_day_numbers = mean_day_numbers
+        self.days = days_per_month
+        self.min_cos_zenith = min_cos_zenith
+
+    def month_basics(self, month, ghi_series):
+        day = self.mean_day_numbers[month]
+        dec = declination(day)
+        ws = sunset_angle(self.latitude, dec)
+        h0 = extraterrestrial(day, self.latitude, dec, ws, self.solar_constant_kw)
+        ghi = ghi_series[month]
+        clearness = ghi / h0
+        fraction = diffuse_fraction(ws, clearness)
+        return MonthBasics(day, dec, ws, h0, ghi, clearness, fraction, fraction * ghi)
+
+    def irradiation(self, basics, plane, points):
+        return plane_irradiation(basics.ghi, basics.diffuse, self.latitude, basics.declination, basics.sunset_angle,
+                                 plane, points, self.min_cos_zenith)
+
+    def monthly(self, ghi_series, plane, points):
+        results = []
+        for month in range(MONTHS):
+            basics = self.month_basics(month, ghi_series)
+            beam = basics.ghi - basics.diffuse
+            tilted = self.irradiation(basics, plane, points)
+            closed = closed_form_beam_factor(self.latitude, plane.tilt, basics.declination, basics.sunset_angle)
+            cos_tilt = math.cos(np.radians(plane.tilt))
+            closed_total = (beam * closed + basics.diffuse * (1 + cos_tilt) / 2
+                            + basics.ghi * plane.albedo * (1 - cos_tilt) / 2)
+            results.append(MonthResult(basics, 2 * basics.sunset_angle / 15, beam, tilted.beam / beam, closed,
+                                       tilted, closed_total))
+        return results
+
+    def weighted(self, values):
+        """Annual daily mean weighted by the days of each month."""
+        return sum(v * d for v, d in zip(values, self.days)) / DAYS_PER_YEAR
+
+    def annual(self, ghi_series, plane, points):
+        total = 0
+        for month in range(MONTHS):
+            total += self.irradiation(self.month_basics(month, ghi_series), plane, points).total * self.days[month]
+        return total / DAYS_PER_YEAR

@@ -1,0 +1,94 @@
+"""Plugin discovery: any directory holding a ``manifest.json`` is a module."""
+import importlib
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from pvharness.core.errors import ManifestError
+from pvharness.core.language import DEFAULT
+from pvharness.core.module import Module
+from pvharness.core.storage import read_json
+
+BUILTIN_MODULES = Path(__file__).resolve().parents[1] / "modules"
+REQUIRED_KEYS = ("id", "version", "title", "entry_point", "template", "requires", "publishes")
+
+
+@dataclass(frozen=True)
+class Manifest:
+    id: str
+    version: str
+    title: str
+    entry_point: str
+    template: Path
+    requires: tuple
+    publishes: tuple
+    directory: Path
+
+    def template_for(self, language):
+        """The default template, or its translated sibling ``template.<language>.md``."""
+        if language == DEFAULT:
+            return self.template
+        path = self.template.with_name(f"{self.template.stem}.{language}{self.template.suffix}")
+        if not path.is_file():
+            raise ManifestError(f"{self.id}: there is no {language!r} template")
+        return path
+
+    def create(self):
+        """Instantiate the module class named ``package.module:Class``."""
+        module_name, _, class_name = self.entry_point.partition(":")
+        try:
+            cls = getattr(importlib.import_module(module_name), class_name)
+        except (ImportError, AttributeError) as error:
+            raise ManifestError(f"{self.id}: cannot load entry point {self.entry_point!r}: {error}") from error
+        if not (isinstance(cls, type) and issubclass(cls, Module)):
+            raise ManifestError(f"{self.id}: {self.entry_point} is not a Module")
+        return cls()
+
+
+def load_manifest(path):
+    data = read_json(path)
+    missing = [key for key in REQUIRED_KEYS if key not in data]
+    if missing:
+        raise ManifestError(f"{path}: missing keys {', '.join(missing)}")
+    directory = Path(path).parent
+    template = directory / data["template"]
+    if not template.is_file():
+        raise ManifestError(f"{data['id']}: template not found: {template}")
+    return Manifest(data["id"], data["version"], data["title"], data["entry_point"], template,
+                    tuple(data["requires"]), tuple(data["publishes"]), directory)
+
+
+class Registry:
+    """Catalogue of the available modules, built-in plus external plugin directories."""
+
+    def __init__(self):
+        self._manifests = {}
+
+    @classmethod
+    def discover(cls, *plugin_directories):
+        registry = cls()
+        registry.add_directory(BUILTIN_MODULES)
+        for directory in plugin_directories:
+            parent = str(Path(directory).resolve())
+            if parent not in sys.path:
+                sys.path.append(parent)
+            registry.add_directory(parent)
+        return registry
+
+    def add_directory(self, directory):
+        for path in sorted(Path(directory).glob("*/manifest.json")):
+            self.register(load_manifest(path))
+
+    def register(self, manifest):
+        if manifest.id in self._manifests:
+            raise ManifestError(f"duplicated module id: {manifest.id}")
+        self._manifests[manifest.id] = manifest
+
+    def get(self, module_id):
+        try:
+            return self._manifests[module_id]
+        except KeyError as error:
+            raise ManifestError(f"unknown module: {module_id}") from error
+
+    def ids(self):
+        return sorted(self._manifests)

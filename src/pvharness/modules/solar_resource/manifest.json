@@ -1,0 +1,10 @@
+{
+  "id": "solar-resource",
+  "version": "1.0.0",
+  "title": "Solar resource study (FV-MC-01)",
+  "entry_point": "pvharness.modules.solar_resource.module:SolarResourceModule",
+  "template": "template.md",
+  "requires": [],
+  "publishes": ["site.project", "site.mount_height", "solar.summary", "array.tilt", "array.azimuth", "array.albedo", "site.latitude", "site.longitude",
+                "solar.ghi_daily", "solar.poa_daily", "solar.poa_annual", "solar.optimum_tilt", "solar.monthly"]
+}

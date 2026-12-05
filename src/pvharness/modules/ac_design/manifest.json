@@ -1,0 +1,25 @@
+{
+  "id": "ac-design",
+  "version": "1.0.0",
+  "title": "AC electrical design (FV-MC-08)",
+  "entry_point": "pvharness.modules.ac_design.module:AcDesignModule",
+  "template": "template.md",
+  "requires": [
+    "inverter.unit",
+    "inverter.units",
+    "inverter.ac_power",
+    "load.profile",
+    "site.grid",
+    "array.string_plan",
+    "layout.module_count",
+    "pv_module.datasheet",
+    "dc.inverter_height"
+  ],
+  "publishes": [
+    "ac.loss_pct",
+    "ac.drop_max_pct",
+    "ac.feeder",
+    "ac.max_earth_resistance",
+    "ac.ct_ratio"
+  ]
+}

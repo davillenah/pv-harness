@@ -1,0 +1,12 @@
+{
+  "id": "shading",
+  "version": "1.0.0",
+  "title": "Shading and geometric losses (FV-MC-05)",
+  "entry_point": "pvharness.modules.shading.module:ShadingModule",
+  "template": "template.md",
+  "requires": ["site.latitude", "array.tilt", "array.azimuth", "array.albedo", "solar.monthly", "layout.module_count",
+               "layout.occupied_length", "layout.high_edge_rise", "array.configuration", "pv_module.length",
+               "pv_module.width", "structure.geometry"],
+  "publishes": ["shading.incidence_loss", "shading.obstacle_loss_min", "shading.obstacle_loss_max",
+                "shading.affected_modules", "shading.obstacle_loss", "shading.obstacles", "shading.height_losses"]
+}

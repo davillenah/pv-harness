@@ -1,0 +1,21 @@
+{
+  "id": "shading-wallace",
+  "version": "1.0.0",
+  "title": "Shading by the sky-cell method (FV-MC-05-W)",
+  "entry_point": "pvharness.modules.shading_wallace.module:ShadingWallaceModule",
+  "template": "template.md",
+  "requires": [
+    "site.latitude",
+    "array.tilt",
+    "array.azimuth",
+    "layout.module_count",
+    "layout.occupied_length",
+    "structure.geometry",
+    "shading.obstacles",
+    "shading.height_losses"
+  ],
+  "publishes": [
+    "wallace.height_losses",
+    "wallace.validation"
+  ]
+}

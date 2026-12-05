@@ -1,0 +1,45 @@
+# pv-harness
+
+Photovoltaic engineering harness. Self-contained calculation modules, project data kept apart, and a
+versioned contract to talk to harnesses of other disciplines.
+
+## Quick start
+No installation needed:
+```
+python harness.py modules
+python harness.py run projects/reference-project
+python harness.py validate projects/reference-project/build/exchange.json
+python harness.py knowledge search "IEC 61215"
+python -m unittest discover -s tests -t .
+```
+Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides the `pvharness` command.
+
+## Layout
+| Path | Content |
+|---|---|
+| `src/pvharness/core` | Engine: registry, pipeline, parameters, templating |
+| `src/pvharness/contracts` | Communication contract |
+| `src/pvharness/modules` | One self-contained plugin per memo |
+| `src/pvharness/knowledge` | Research repository |
+| `projects/` | Data of each job; `build/` is generated |
+| `knowledge/research.json` | Research already done |
+| `.claude/agents/` | Engineering and platform agents |
+| `tests/` | Unit, integration, golden and agent tests |
+| `docs/` | Documentation |
+
+## Documentation
+[Architecture](docs/architecture.md) · [Coding standards](docs/coding-standards.md) ·
+[Testing](docs/testing.md) · [Design parameters](docs/design-parameters.md) ·
+[Communication contract](docs/communication-contract.md) · [Agents](docs/agents.md) ·
+[Adding a module](docs/adding-a-module.md) · [Migration](docs/migration.md) · [Decisions](docs/adr)
+
+## Status
+Migrated: FV-MC-01 to 12 and 05-W. They publish over the legacy documents.
+Reports in Spanish (default) or English: `python harness.py run projects/reference-project --lang en`.
+Not implemented yet: equipment lists, MCP server, a second discipline.
+
+Results are preliminary until a licensed professional reviews and signs them.
+
+## What is not in this repository
+Project inputs, images, published reports and golden reports are private (`projects/` is ignored). Create your own
+project folder to run the modules; without one, most tests are skipped.

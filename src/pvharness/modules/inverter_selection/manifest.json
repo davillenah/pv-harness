@@ -1,0 +1,11 @@
+{
+  "id": "inverter-selection",
+  "version": "1.0.0",
+  "title": "Inverter selection (FV-MC-06)",
+  "entry_point": "pvharness.modules.inverter_selection.module:InverterSelectionModule",
+  "template": "template.md",
+  "requires": ["solar.monthly", "site.latitude", "array.tilt", "array.azimuth", "array.albedo", "layout.module_count",
+               "pv_module.datasheet", "pv_module.electrical", "design.conditions"],
+  "publishes": ["inverter.unit", "inverter.units", "inverter.ac_power", "inverter.dc_ac_ratio", "inverter.efficiency",
+                "inverter.clipping", "array.string_plan", "load.profile", "site.grid", "site.country"]
+}

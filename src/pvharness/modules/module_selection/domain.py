@@ -1,0 +1,116 @@
+"""Layout, electrical check and selection. Pure functions: no files, no formatting."""
+from dataclasses import dataclass
+
+from pvharness.core.errors import SelectionError
+from pvharness.shared.geometry import layout
+from pvharness.shared.orientation import ORIENTATIONS
+
+STC_CELL_C = 25
+NOCT_AMBIENT_C = 20
+NOCT_IRRADIANCE = 800
+ELECTRICAL_FIELDS = ("voc_v", "vmp_v", "isc_a", "g_pmax_pct", "g_voc_pct", "nmot_c")
+
+
+@dataclass(frozen=True)
+class Electrical:
+    """Field names match the legacy interface read by FV-MC-06 and FV-MC-07."""
+
+    tc_max: float
+    voc_cold: float
+    vmp_hot: float
+    p_hot: float
+    p_cold: float
+    p_pico_modulo: float
+    isc_d: float
+    n1500: int
+    n1000: int
+    vmp_cold: float
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    layouts: dict
+    best: str
+    kwp: float
+    electrical: Electrical
+    eligible: bool
+
+    @property
+    def count(self):
+        return self.layouts[self.best].count if self.best else 0
+
+
+@dataclass(frozen=True)
+class Selection:
+    evaluations: dict
+    ranking: tuple
+
+    @property
+    def selected(self):
+        return self.ranking[0]
+
+
+@dataclass(frozen=True)
+class Rule:
+    """Specification: one admissibility requirement."""
+
+    name: str
+    predicate: object
+
+    def is_satisfied(self, candidate, best, electric, parameters):
+        return bool(self.predicate(candidate, best, electric, parameters))
+
+
+ELIGIBILITY_RULES = (
+    Rule("availability verified", lambda c, best, e, p: c.checks["availability"] == "yes"),
+    Rule("electrical data complete", lambda c, best, e, p: e is not None),
+    Rule("one orientation fits", lambda c, best, e, p: best is not None),
+    Rule("no failed check", lambda c, best, e, p: "no" not in c.checks.values()),
+    Rule("system voltage supported", lambda c, best, e, p: c.max_voltage_v >= p.conditions.system_voltage_v),
+)
+
+
+def electrical(candidate, conditions):
+    """Electrical behaviour at design temperatures, or None when catalogue data is incomplete."""
+    if any(getattr(candidate, name) is None for name in ELECTRICAL_FIELDS):
+        return None
+    c, k = candidate, conditions
+    cell_max = k.ambient_max_c + (c.nmot_c - NOCT_AMBIENT_C) / NOCT_IRRADIANCE * k.irradiance_w_m2
+
+    def voltage(value, cell):
+        return value * (1 + c.g_voc_pct / 100 * (cell - STC_CELL_C))
+
+    def power(cell):
+        return c.pmax_w * (1 + c.g_pmax_pct / 100 * (cell - STC_CELL_C))
+
+    voc_cold = voltage(c.voc_v, k.ambient_min_c)
+    p_cold = power(k.cold_cell_c)
+    return Electrical(tc_max=cell_max, voc_cold=voc_cold, vmp_hot=voltage(c.vmp_v, cell_max), p_hot=power(cell_max),
+                      p_cold=p_cold, p_pico_modulo=p_cold * k.peak_irradiance_w_m2 / 1000,
+                      isc_d=c.isc_a * k.current_factor, n1500=int(k.system_voltage_v // voc_cold),
+                      n1000=int(k.alternative_voltage_v // voc_cold), vmp_cold=voltage(c.vmp_v, k.ambient_min_c))
+
+
+def evaluate(candidate, parameters, tilt_deg, orientations=ORIENTATIONS, rules=ELIGIBILITY_RULES):
+    layouts = {o.name: layout(candidate, o, parameters.geometry, tilt_deg) for o in orientations}
+    admissible = [name for name, item in layouts.items() if item.admissible]
+    best = max(admissible, key=lambda name: layouts[name].kwp) if admissible else None
+    electric = electrical(candidate, parameters.conditions)
+    eligible = all(rule.is_satisfied(candidate, best, electric, parameters) for rule in rules)
+    return Evaluation(layouts, best, layouts[best].kwp if best else 0.0, electric, eligible)
+
+
+def select(parameters, tilt_deg):
+    """Eligible first, then highest installable power, then lowest module weight."""
+    evaluations = {c.id: evaluate(c, parameters, tilt_deg) for c in parameters.candidates}
+    weights = {c.id: c.weight_kg for c in parameters.candidates}
+    ranking = tuple(sorted(evaluations, key=lambda k: (not evaluations[k].eligible, -evaluations[k].kwp,
+                                                       weights[k], k)))
+    if not evaluations[ranking[0]].eligible:
+        raise SelectionError("no eligible candidate: check availability, geometry and system voltage")
+    return Selection(evaluations, ranking)
+
+
+def weighted_scores(matrix):
+    weights = matrix["weights"]
+    return {k: sum(s * w for s, w in zip(v, weights)) / sum(weights) for k, v in matrix["scores"].items()}

@@ -1,0 +1,16 @@
+{
+  "id": "economic-evaluation",
+  "version": "1.0.0",
+  "title": "Economic evaluation, internal use (FV-MC-10)",
+  "entry_point": "pvharness.modules.economic_evaluation.module:EconomicEvaluationModule",
+  "template": "template.md",
+  "requires": [
+    "layout.dc_power",
+    "production.annual",
+    "production.degradation"
+  ],
+  "publishes": [
+    "economics.evaluated",
+    "economics.indicators"
+  ]
+}

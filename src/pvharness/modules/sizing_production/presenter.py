@@ -1,0 +1,77 @@
+"""Spanish texts of the report. Phrases that carry project wording come from the inputs."""
+from pvharness.core.formatting import compact, grouped, number
+from pvharness.modules.sizing_production import tables
+
+
+class Presenter:
+    def __init__(self, parameters, context, study):
+        self.p, self.context, self.study = parameters, context, study
+        self.text = parameters.text
+
+    def _say(self, key, **values):
+        return self.text[key].format(**values)
+
+    def _load(self):
+        load = self.context.requirements["load.profile"]
+        return self._say("load", name=load["name"].lower(), power=number(load["power_kw"], 0))
+
+    def _tables(self):
+        builder = tables.Tables(self.p, self.context, self.study)
+        return {"TABLE_LOSSES": builder.losses(), "TABLE_PR": builder.performance(),
+                "TABLE_PRODUCTION": builder.production(), "TABLE_EXCEEDANCE": builder.exceedance(),
+                "TABLE_DEGRADATION": builder.degradation(), "TABLE_SENSITIVITY": builder.sensitivity(),
+                "TABLE_WINDOWS": builder.windows(), "TABLE_COVERAGE": builder.coverage()}
+
+    def _months(self):
+        study, names = self.study, self.text["month_names"]
+        best, worst = study.best_month, study.worst_month
+        return {"BEST_MONTH": names[best], "WORST_MONTH": names[worst],
+                "BEST_MONTH_TITLE": names[best].capitalize(), "WORST_MONTH_TITLE": names[worst].capitalize(),
+                "BEST_MONTH_KWH": grouped(study.energy_months[best]),
+                "WORST_MONTH_KWH": grouped(study.energy_months[worst]),
+                "BEST_DAY_KWH": grouped(study.energy_day[best]), "WORST_DAY_KWH": grouped(study.energy_day[worst])}
+
+    def _inputs(self):
+        r, system, p = self.context.requirements, self.context.system, self.p
+        conditions, sheet = r["design.conditions"], r["pv_module.datasheet"]
+        boost = compact(round((r["inverter.clipping"]["boost"] - 1) * 100, 1))
+        return {
+            "N": str(r["layout.module_count"]), "PMAX": compact(sheet["pmax_w"]), "KWP": number(system.kwp),
+            "TILT": number(r["array.tilt"], 0), "AZIMUTH": number(r["array.azimuth"], 0),
+            "AC_KW": number(system.ac_kw, 0), "RATIO": number(r["inverter.dc_ac_ratio"]),
+            "INVERTERS": self._say("inverters", units=r["inverter.units"],
+                                   power=compact(r["inverter.unit"]["pac_nom_kw"])),
+            "LOAD": self._load(), "DAY_RISE": number(p.thermal.day_temperature_rise_k, 0),
+            "NOCT": number(system.nmot_c, 0), "GAMMA": number(abs(system.g_pmax_pct)),
+            "DATABASE": p.irradiance_database, "COLD_CELL": compact(conditions["cold_cell_c"]),
+            "PEAK_IRRADIANCE": grouped(conditions["peak_irradiance_w_m2"]), "BOOST_PCT": boost,
+            "DEGRADATION_FIRST": compact(p.degradation.first_year_pct),
+            "DEGRADATION_ANNUAL": compact(p.degradation.annual_pct), "YEARS": str(p.degradation.years),
+            "SIG_IRRADIANCE": number(p.uncertainty_pct["irradiance_pct"], 1),
+            "SIG_MODEL": number(p.uncertainty_pct["model_pct"], 1),
+            "SIG_LOSSES": number(p.uncertainty_pct["losses_pct"], 1),
+            "SIG_YEAR": number(p.uncertainty_pct["variability_pct"], 1),
+        }
+
+    def markers(self):
+        study, system = self.study, self.context.system
+        above = self.context.requirements["load.profile"]["power_kw"] > system.ac_kw
+        clipped = system.clipping_boost_pct >= 0.05
+        values = {
+            "ANNUAL_PLANE": grouped(study.plane_yearly), "E0": grouped(study.energy), "PR": number(study.pr, 3),
+            "YIELD": grouped(study.specific_yield), "P90": grouped(study.exceedance["P90"]),
+            "SIGMA": number(study.sigma_pct, 1), "PEAK_DC_KW": number(system.peak_dc_kw, 1),
+            "EFFECTIVE_KW": number(study.effective_ac_kw, 1),
+            "EFFECTIVE_BOOST_KW": number(study.effective_boost_kw, 1),
+            "BOOST_COMMENT": self._say("boost_clipped" if clipped else "boost_none",
+                                       clipping=number(system.clipping_boost_pct, 1)),
+            "ACCUMULATED_KWH": grouped(study.accumulated),
+            "AVERAGE_KWH": grouped(study.accumulated / self.p.degradation.years),
+            "LAST_YEAR_KWH": grouped(study.yearly[-1]),
+            "CAPACITY_FACTOR": number(study.capacity_factor_pct, 1),
+            "LOAD_COMMENT": self._say("load_above" if above else "load_below", load=self._load(),
+                                      ac=number(system.ac_kw, 0)),
+        }
+        for part in (self._inputs(), self._months(), self._tables()):
+            values.update(part)
+        return values

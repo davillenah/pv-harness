@@ -1,0 +1,6 @@
+{
+  "discipline-expert": {"team": "engineering", "tools": ["Read", "Glob", "Grep", "Bash", "Agent"], "model": null, "effort": null},
+  "researcher": {"team": "engineering", "tools": ["Read", "WebSearch", "WebFetch"], "model": "haiku", "effort": "low"},
+  "auditor": {"team": "platform", "tools": ["Read", "Glob", "Grep"], "model": null, "effort": null},
+  "developer": {"team": "platform", "tools": ["Read", "Write", "Edit", "Glob", "Grep", "Bash"], "model": null, "effort": null}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "module-selection",
+  "version": "1.0.0",
+  "title": "Photovoltaic module selection (FV-MC-02)",
+  "entry_point": "pvharness.modules.module_selection.module:ModuleSelectionModule",
+  "template": "template.md",
+  "requires": ["array.tilt"],
+  "publishes": ["pv_module.checks", "pv_module.id", "pv_module.model", "pv_module.weight", "pv_module.voc_cold",
+                "array.configuration", "array.module_count", "array.dc_power", "array.module_mass",
+                "array.overhang_per_side", "array.end_clearance", "pv_module.test_load", "pv_module.mechanical",
+                "pv_module.power", "pv_module.length", "pv_module.width", "structure.geometry",
+                "pv_module.datasheet", "pv_module.electrical", "design.conditions"]
+}

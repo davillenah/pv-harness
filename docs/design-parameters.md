@@ -1,0 +1,85 @@
+# Design parameters
+
+All inputs live in `projects/<project>/inputs/<module>.json` and are validated on load.
+
+## Memos 05-W to 12
+Each file in `inputs/` holds the parameters below and `output_text`, the Spanish wording that carries project data.
+Wording may quote results with `{name}` fields.
+
+| Module | Parameters |
+|---|---|
+| `shading-wallace` | `band_declinations_deg`, `reference_table` and `validation.table` (14 columns, 4 bands), `validation.vertices`, `module_groups`, `highlight_heights_m` (two, both studied by `shading`) |
+| `inverter-selection` | `country`, `grid`, `load`, `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
+| `dc-design` | `inverter_position`, `cable` (sections, ampacity, temperature factor, drop limit) |
+| `ac-design` | `feeder`, `protection`, `metering`, `earthing_system`, `nominal_voltage_v` |
+| `sizing-production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
+| `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
+| `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
+| `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
+
+`shading.design_height_m` selects the obstacle height that enters the production estimate.
+
+## module-selection
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `geometry.available_length_m` | m | usable length of the structure |
+| `geometry.available_width_m` | m | usable width |
+| `geometry.module_gap_m` | m | gap between modules |
+| `geometry.max_overhang_per_side_m` | m | admitted lateral overhang |
+| `geometry.max_rows` | - | maximum rows across |
+| `geometry.modules_removed_for_structure` | - | extra positions removed by hand |
+| `geometry.structure_allowance.end_clearance_min_m` | m | free length at each end |
+| `geometry.structure_allowance.rail_segment_max_m` | m | longest rail segment |
+| `geometry.structure_allowance.expansion_break_gap_m` | m | gap at an expansion break |
+| `geometry.structure_allowance.walkway_count`, `walkway_width_m` | -, m | maintenance passages |
+
+The allowance values are preliminary engineering judgement; confirm them with the mounting manufacturer.
+| `conditions.ambient_max_c`, `ambient_min_c` | °C | design temperatures |
+| `conditions.irradiance_w_m2` | W/m² | irradiance for cell temperature |
+| `conditions.current_factor` | - | factor on Isc |
+| `conditions.cold_cell_temperature_c` | °C | cell temperature of the cold clear case |
+| `conditions.peak_irradiance_w_m2` | W/m² | peak irradiance |
+| `conditions.system_voltage_v`, `alternative_voltage_v` | V | string limits |
+| `conditions.load_safety_factor` | - | test load / design load |
+| `candidates[]` | | catalogue data; `checks` take `yes`, `declared`, `pending`, `no` |
+| `score_matrix` | | legacy matrix kept for downstream memos; it does not drive the selection |
+
+## solar-resource
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `location.latitude`, `longitude`, `standard_meridian` | deg | site |
+| `array.tilt`, `azimuth` | deg | adopted plane (azimuth from north, clockwise) |
+| `array.albedo` | - | ground reflectance |
+| `array.structure_bearing` | deg | axis of the structure |
+| `solar_constant_kw` | kW/m² | solar constant |
+| `meteo.pvgis.endpoint`, `database` | - | horizontal and in-plane series are fetched and cached |
+| `meteo.ghi_nasa`, `ghi_annex` | kWh/m²·day | twelve monthly values each, typed in |
+| `reference_case` | | published case used for verification |
+| `method` | | numerical settings and sensitivity sweeps; `sweep_points`, `grid_points` are optional |
+
+## array-layout
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `reference_module.length_m`, `width_m`, `power_w` | m, m, Wp | smaller module of option C |
+
+Structure, module and configuration are received from earlier modules.
+
+## wind-action
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `climate.*` | m/s, - | basic speed and CIRSOC factors |
+| `site.structure_height_m`, `module_rise_m` | m | height of the surface |
+| `exposure.adopted`, `heights_m`, `categories` | -, m | exposure coefficient table |
+| `coefficients.<tilt>.<zone>` | - | net pressure coefficients (max, min open, min blocked) |
+| `fixing.*` | - | friction, accessory load, clamping and safety factor |
+| `tilt_policy.max_structure_uplift_kn` | kN or null | uplift admitted by the structure; null disables automatic tilt changes |
+
+Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` in module-selection.
+
+## shading
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `obstacles[]` | m | vertical cylinders: position from the start of the structure and radius |
+| `heights_m`, `estimated_heights_m` | m | obstacle tops studied and the expected range |
+| `incidence_b0`, `min_cos_zenith` | - | ASHRAE coefficient and low-sun cut |
+| `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `winter_declination_deg`, `groups` | m, deg, - | distance table and grouping |

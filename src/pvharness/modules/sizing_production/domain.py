@@ -1,0 +1,114 @@
+"""Performance ratio, monthly production, uncertainty, degradation and self-use. Pure functions."""
+import math
+from dataclasses import dataclass
+
+STC_CELL_C = 25
+NOCT_AMBIENT_C = 20
+NOCT_IRRADIANCE = 800
+HOURS_PER_YEAR = 8760
+
+
+@dataclass(frozen=True)
+class System:
+    """Everything received from the earlier studies."""
+
+    months: tuple
+    poa_daily: float
+    kwp: float
+    g_pmax_pct: float
+    nmot_c: float
+    obstacle_loss_pct: float
+    incidence_loss_pct: float
+    dc_loss_pct: float
+    ac_loss_pct: float
+    inverter_efficiency: float
+    ac_kw: float
+    clipping_pct: float
+    clipping_boost_pct: float
+    peak_dc_kw: float
+    peak_dc_boost_kw: float
+
+
+@dataclass(frozen=True)
+class Study:
+    fixed_losses: tuple
+    thermal: tuple
+    pr_months: tuple
+    energy_months: tuple
+    energy_day: tuple
+    energy_before_clipping: float
+    energy: float
+    pr_before_clipping: float
+    pr: float
+    plane_yearly: float
+    specific_yield: float
+    thermal_yearly_pct: float
+    effective_ac_kw: float
+    effective_boost_kw: float
+    sigma_pct: float
+    exceedance: dict
+    yearly: tuple
+    accumulated: float
+    self_use: dict
+    capacity_factor_pct: float
+
+    @property
+    def best_month(self):
+        return self.energy_day.index(max(self.energy_day))
+
+    @property
+    def worst_month(self):
+        return self.energy_day.index(min(self.energy_day))
+
+
+def thermal_loss(month, system, thermal):
+    """Fraction lost to cell temperature in one month. ``month['N']`` is the day length in hours."""
+    ambient = month["ta"] + thermal.day_temperature_rise_k
+    irradiance = thermal.operating_irradiance_factor * month["HT"] * 1000 / month["N"]
+    cell = ambient + (system.nmot_c - NOCT_AMBIENT_C) / NOCT_IRRADIANCE * irradiance
+    return max(0.0, abs(system.g_pmax_pct) / 100 * (cell - STC_CELL_C))
+
+
+def fixed_losses(parameters, system):
+    losses = parameters.losses
+    return (("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+            ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
+            ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
+            ("ac", system.ac_loss_pct), ("other", losses.other_pct))
+
+
+def used_fraction(window_h, months, energy):
+    """Share of the energy produced inside a window centred on noon, with a sinusoidal day."""
+    used = sum(e * min(1.0, math.sin(math.pi * min(window_h, m["N"]) / (2 * m["N"])))
+               for e, m in zip(energy, months))
+    return used / sum(energy)
+
+
+def run(parameters, system):
+    months = system.months
+    fixed = fixed_losses(parameters, system)
+    constant = math.prod(1 - value / 100 for _, value in fixed)
+    thermal = tuple(thermal_loss(m, system, parameters.thermal) for m in months)
+    pr = tuple((1 - t) * constant for t in thermal)
+    reference = tuple(system.kwp * m["HT"] * m["days"] for m in months)
+    before = tuple(r * p for r, p in zip(reference, pr))
+    kept = 1 - system.clipping_pct / 100
+    energy_months = tuple(e * kept for e in before)
+    energy = sum(energy_months)
+    ideal = system.kwp * system.poa_daily * 365
+    sigma = math.sqrt(sum(v * v for v in parameters.uncertainty_pct.values()))
+    degradation = parameters.degradation
+    yearly = tuple(energy * (1 - (degradation.first_year_pct + degradation.annual_pct * (year - 1)) / 100)
+                   for year in range(1, degradation.years + 1))
+
+    def effective(peak):
+        return min(system.ac_kw, peak * system.inverter_efficiency * (1 - system.ac_loss_pct / 100))
+
+    thermal_yearly = 1 - sum(before) / sum(r * constant for r in reference)
+    return Study(
+        fixed, thermal, pr, energy_months, tuple(e / m["days"] for e, m in zip(energy_months, months)), sum(before),
+        energy, sum(before) / ideal, energy / ideal, sum(m["HT"] * m["days"] for m in months),
+        energy / system.kwp, thermal_yearly * 100, effective(system.peak_dc_kw), effective(system.peak_dc_boost_kw),
+        sigma, {name: energy * (1 - z * sigma / 100) for name, z in parameters.exceedance}, yearly, sum(yearly),
+        {w: used_fraction(w, months, energy_months) for w in parameters.use.windows_h},
+        energy / (system.ac_kw * HOURS_PER_YEAR) * 100)

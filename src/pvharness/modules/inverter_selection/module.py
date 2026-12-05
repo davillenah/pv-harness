@@ -1,0 +1,79 @@
+"""Plugin facade of the inverter selection."""
+from dataclasses import dataclass
+
+from pvharness.contracts.envelope import Output
+from pvharness.core.module import Module
+from pvharness.modules.inverter_selection import domain, figures, parameters, record
+from pvharness.modules.inverter_selection.presenter import Presenter
+from pvharness.shared import hourly
+
+
+@dataclass(frozen=True)
+class Context:
+    plane: hourly.Plane
+    months: tuple
+    datasheet: dict
+    cold_cell_c: float
+    peak_irradiance_w_m2: float
+    generator: domain.Generator
+
+
+@dataclass(frozen=True)
+class Results:
+    context: Context
+    study: domain.Study
+
+
+def gather(r):
+    sheet, electrical, conditions = r["pv_module.datasheet"], r["pv_module.electrical"], r["design.conditions"]
+    generator = domain.Generator(r["layout.module_count"], sheet["pmax_w"], sheet["g_pmax_pct"], sheet["nmot_c"],
+                                 electrical["p_pico_modulo"])
+    plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
+    return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
+                   conditions["peak_irradiance_w_m2"], generator)
+
+
+class InverterSelectionModule(Module):
+    def parse(self, raw):
+        return parameters.parse(raw)
+
+    def compute(self, p, requirements):
+        context = gather(requirements)
+        return Results(context, domain.run(p, context.plane, context.months, context.generator))
+
+    def outputs(self, p, results):
+        study = results.study
+        chosen = study.chosen
+        unit = chosen.configuration.inverter
+        clipping = dict(nominal_pct=chosen.nominal.clipping_pct, boosted_pct=chosen.boosted.clipping_pct,
+                        boost=p.losses.irradiance_boost, peak_dc_kw=chosen.nominal.peak_dc_kw,
+                        peak_dc_boost_kw=chosen.boosted.peak_dc_kw)
+        return [Output("inverter.unit", dict(unit.data, brand=unit.brand, model=unit.model), "-", "declared"),
+                Output("inverter.units", chosen.configuration.units, "-"),
+                Output("inverter.ac_power", chosen.ac_kw, "kW"),
+                Output("inverter.dc_ac_ratio", chosen.ratio, "-"),
+                Output("inverter.efficiency", unit.value("efficiency_euro_pct") / 100, "-", "declared"),
+                Output("inverter.clipping", clipping, "%"),
+                Output("array.string_plan", [list(i) for i in study.string_plan], "-"),
+                Output("load.profile", dict(name=p.load.name, short_name=p.load.short_name,
+                                            power_kw=p.load.power_kw), "kW", "input"),
+                Output("site.grid", dict(p.grid), "-", "input"),
+                Output("site.country", p.country, "-", "input")]
+
+    def markers(self, p, results):
+        return Presenter(p, results.context, results.study).markers()
+
+    def serialize(self, p, results):
+        return record.build(p, results.study)
+
+    def figures(self, p, results, directory):
+        return figures.draw(p, results.context, results.study, directory)
+
+    def warnings(self, p, results):
+        study = results.study
+        messages = ["zero export mode and local approval of the inverter are not confirmed by the manufacturer."]
+        if not study.eligible:
+            messages.append("no inverter configuration meets every criterion; the adopted one is the closest.")
+        if study.unit_cold_dc_kw > study.chosen.configuration.inverter.value("pdc_max_kw"):
+            messages.append("cold clear-sky DC power exceeds the maximum PV input of the inverter.")
+        return messages

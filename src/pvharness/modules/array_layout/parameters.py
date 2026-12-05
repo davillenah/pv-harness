@@ -1,0 +1,25 @@
+"""Design parameters of the array layout. Structure and module data come from earlier modules."""
+from dataclasses import dataclass
+
+from pvharness.core.parameters import ParameterReader
+
+
+@dataclass(frozen=True)
+class PvModule:
+    length_m: float
+    width_m: float
+    pmax_w: float
+
+
+@dataclass(frozen=True)
+class Parameters:
+    reference_module: PvModule
+    text: dict
+
+
+def parse(raw):
+    root = ParameterReader(raw, "array-layout")
+    reference = root.section("reference_module")
+    module = PvModule(reference.number("length_m", 0.1, 5), reference.number("width_m", 0.1, 5),
+                      reference.number("power_w", 1))
+    return Parameters(module, root.section("output_text").data)

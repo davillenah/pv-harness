@@ -1,0 +1,79 @@
+# Architecture
+
+```
+project (data) ──► Pipeline ──► Module plugin ──► report.md / results.json / assets
+                      │              │
+                   Registry      outputs() ──► Envelope ──► outputs.json ──► exchange.json ──► other harnesses
+                      ▲                                          ▲
+                manifest.json                          imports from other disciplines
+```
+
+## Layers (dependencies point inwards)
+| Layer | May depend on |
+|---|---|
+| `domain` (pure model) | standard library, numpy |
+| `parameters`, `presenter`, `record` | domain, core helpers |
+| `module` (facade) | the layers above, contracts |
+| `shared` (domain knowledge used by several modules) | standard library |
+| `core`, `contracts`, `knowledge`, `shared` | never on a concrete module |
+
+Modules never import each other: they exchange data only through published outputs.
+
+## Shared packages
+| Module | Content |
+|---|---|
+| `shared/orientation.py` | mounting orientations |
+| `shared/strings.py` | distribution of modules in strings and inverter inputs |
+| `shared/hourly.py` | hourly irradiance on a plane for the mean day |
+| `shared/diagrams.py`, `charts.py` | drawing helpers and charts used by several reports |
+| `shared/single_line.py` | simplified single-line diagram |
+
+## Design patterns in use
+| Pattern | Where | Why |
+|---|---|---|
+| Plugin + Registry | `core/registry.py`, `manifest.json` | add modules without touching the engine |
+| Template Method | `core/pipeline.py` driving `core/module.py` | one execution sequence for all modules |
+| Strategy | `shared/orientation.py` | new mounting orientations |
+| Specification | `module_selection/domain.py` (`Rule`) | admissibility rules as data |
+| Repository | `knowledge/repository.py` | one access point to the research file |
+| Adapter | `*/record.py` | keep the legacy result keys without polluting the domain |
+| Presenter | `*/presenter.py` | formatting separated from calculation |
+| Dependency Injection | `Pipeline(project, registry, build_directory)` | testability |
+
+## SOLID
+- **S**: parameters, domain, presenter, record and figures are separate files.
+- **O**: new modules, orientations and rules are added, not edited in.
+- **L**: every `Module` is interchangeable for the pipeline.
+- **I**: optional behaviour (`figures`, `warnings`) has defaults.
+- **D**: the engine depends on the `Module` abstraction.
+
+## Languages
+Spanish is the default. `--lang en` overlays `inputs/i18n/en/<module>.json` on the inputs, renders
+`template.en.md`, switches the number convention (`core/language.py`) and builds into `build/en/`. Documents are
+published to an `en/` folder beside the Spanish ones; records are not republished. A translation may replace text
+only, never a value (`core/localization.py`). Both templates of a module must use the same markers. Translated
+static files go in `assets/i18n/en/<module>/`. When a Spanish template or wording changes, its translation must
+be updated too: only the marker set is checked automatically.
+
+## Design feedback
+A module may return `Proposal(module, path, value, reason)`. The pipeline writes the value into the inputs where it
+is defined, records it in `projects/<p>/decisions.json`, and runs the **whole** pipeline again until nothing else
+is asked (maximum 5 passes; oscillations and conflicting requests are errors). No built-in module proposes
+changes yet: the wind study is the first candidate.
+
+## External data
+`Module.acquire` is the only step that may reach outside, through a cached, injectable source
+(`core/services.py`). Solar data is requested from PVGIS whenever the site or the plane changes. Only coordinates,
+angles and database name are sent. `--offline` uses the cache only.
+
+## Execution
+1. Load `project.json`; discover manifests.
+2. Order modules from `requires` / `publishes`; imported envelopes can satisfy requirements.
+3. For each: parse, compute, publish, render, write.
+4. Compare with the previous envelope and list changed outputs.
+5. Write `build/exchange.json`.
+
+## Known limitations
+- A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.
+- `eligibility` checks do not yet verify catalogue wind load against site pressures.
+- Presenters of the selection module expect the `Portrait` and `Landscape` orientations by name.
