@@ -32,8 +32,8 @@ The list of work is `docs/agile/PRODUCT_BACKLOG.md`. Notes on the migration:
 - English reports exist (`--lang en`); the translation has not been reviewed by a person.
 - `azimut.png` (memo 1) is a hand-annotated photo that still shows 31°; the adopted azimuth is 28°.
 - `diagrama-de-secuencia.jpg` (memo 1) is a Spanish image, also used by the English report.
-- Equipment lists (`generar_listados.py`): the quotation spreadsheet it fills was not found.
-- The single-line drawing (`generar_unifilar_dxf.py`) runs, but still has equipment data typed in.
+- Equipment and cable lists are now the `equipment-lists` module; the quotation spreadsheet is not filled.
+- The legacy single-line drawing script is not migrated: drawings belong to another harness.
 - Method sentences of some templates assume this case (single row, cylindrical obstacles, load larger than the PV).
 
 ## Open engineering findings

@@ -8,5 +8,5 @@ States: `[ ]` pending, `[~]` in progress, `[x]` done.
 - [x] US-002 workflow tools
 - [ ] US-003 schemas
 - [ ] US-004 integrations
-- [ ] US-005 equipment lists
-- [ ] US-006 design handover to the CAD/BIM harness
+- [x] US-005 equipment lists
+- [x] US-006 design handover to the CAD/BIM harness

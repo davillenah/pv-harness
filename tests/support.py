@@ -13,7 +13,8 @@ GOLDEN = ROOT / "tests" / "golden" / "files"
 GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
 MODULES = ("solar-resource", "module-selection", "array-layout", "wind-action", "shading", "shading-wallace",
            "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation",
-           "regulatory-compliance", "consolidated-report")
+           "regulatory-compliance", "consolidated-report",
+           "equipment-lists")
 
 
 def require_reference_project():

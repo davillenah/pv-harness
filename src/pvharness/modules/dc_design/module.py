@@ -5,12 +5,21 @@ from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.modules.dc_design import context, domain, figures, parameters, record
 from pvharness.modules.dc_design.presenter import Presenter
+from pvharness.shared.geometry import module_id
 
 
 @dataclass(frozen=True)
 class Results:
     context: context.Context
     study: domain.Study
+
+
+def design_data(parameters, study):
+    """Which modules form every string and where the inverters stand."""
+    strings = [dict(string=s.id, inverter=s.inverter, mppt=s.mppt, circuit_length_m=round(s.length_m, 3),
+                    modules=[module_id(n) for n in range(s.first, s.last + 1)]) for s in study.strings]
+    position = dict(along_m=round(study.inverter_x_m, 3), height_m=parameters.position.height_m)
+    return [Output("dc.strings", strings, "-"), Output("dc.inverter_position", position, "m")]
 
 
 class DcDesignModule(Module):
@@ -31,7 +40,8 @@ class DcDesignModule(Module):
                 Output("dc.checks", dict(voltages_ok=study.voltages_ok, currents_ok=study.currents_ok,
                                          drop_ok=study.drop_ok, ampacity_ok=study.ampacity_ok,
                                          fuses_needed=study.fuses_needed), "-"),
-                Output("dc.string_count", len(study.strings), "-")]
+                Output("dc.string_count", len(study.strings), "-"),
+                *design_data(p, study)]
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study).markers()

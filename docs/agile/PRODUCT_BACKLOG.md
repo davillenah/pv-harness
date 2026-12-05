@@ -20,8 +20,8 @@ that and only receives data through the communication contract.
 | US-002 | E2 | Skills, rules, hooks and verifier agent | repeatable workflow | `.claude` | 2 | done |
 | US-003 | E4 | Contract and input schemas | early rejection of bad data | `schemas` | 3 | open |
 | US-004 | E4 | Continuous integration | integration | `.github` | 3 | open |
-| US-005 | E3 | Equipment and cable lists from the published outputs | deliverable | new module | 3 | open |
-| US-006 | E3 | Complete design handover to the independent CAD/BIM harness, with every module position and string | drawings and models are made elsewhere | engine, layout, DC design | 2 | open |
+| US-005 | E3 | Equipment and cable lists from the published outputs | deliverable | `equipment_lists` | 3 | done |
+| US-006 | E3 | Complete design handover to the independent CAD/BIM harness, with every module position and string | drawings and models are made elsewhere | engine, layout, DC design | 2 | done |
 | CHG-001 | E1 | Hand-annotated site photo of the solar memo shows an outdated azimuth | wrong figure in a report | private project assets | 1 | blocked |
 | CHG-002 | E1 | Sequence image of the solar memo exists only in Spanish | English report shows Spanish | private project assets | 3 | open |
 | CHG-003 | E1 | Annex figure descriptions are file-like and lack accents | readability | module templates | 2 | open |
@@ -29,3 +29,6 @@ that and only receives data through the communication contract.
 | CHG-005 | E1 | Method sentences of some templates assume one kind of installation | reuse on other projects | module templates | 2 | open |
 | CHG-006 | E1 | Reference added to the economic memo not checked against the document | traceability | `economic_evaluation` | 2 | open |
 | CHG-007 | E4 | Most tests are skipped without a private project | weak checks on a clean clone | `tests` | 2 | open |
+| CHG-008 | E1 | Shading and DC studies space the modules evenly instead of using the layout positions | cable lengths and shade per module are estimates | `shading`, `dc_design` | 2 | open |
+| CHG-009 | E3 | The reports still draw a simplified single-line figure; decide whether the drawing harness replaces it | overlap with the drawing harness | `shared/single_line.py` | 3 | open |
+| CHG-010 | E3 | The quotation spreadsheet of the owner is not filled: its blank form was not found; lists are Markdown and CSV | manual transfer | `equipment_lists` | 3 | blocked |

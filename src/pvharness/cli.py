@@ -6,6 +6,7 @@ from pathlib import Path
 
 from pvharness.contracts.envelope import load_envelope
 from pvharness.core.errors import HarnessError
+from pvharness.core.handover import write_handover
 from pvharness.core.language import DEFAULT, LANGUAGES
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
@@ -16,6 +17,7 @@ from pvharness.knowledge.repository import STATUSES, KnowledgeBase
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research.json"
+PROFILES = ROOT / "handoffs"
 
 
 def build_parser():
@@ -27,6 +29,9 @@ def build_parser():
     run.add_argument("--no-figures", action="store_true")
     run.add_argument("--offline", action="store_true", help="use only cached external data")
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
+    handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
+    handoff.add_argument("project", help="project directory, already run")
+    handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
     check = commands.add_parser("validate", help="validate an exchange envelope or exchange file")
     check.add_argument("file")
     knowledge = commands.add_parser("knowledge", help="research knowledge base")
@@ -65,6 +70,11 @@ def _run(arguments):
     print(f"Build directory: {project.build_path}")
 
 
+def _handoff(arguments):
+    project = Project.load(arguments.project)
+    print(f"written: {write_handover(project, PROFILES / f'{arguments.profile}.json')}")
+
+
 def _validate(arguments):
     data = read_json(arguments.file)
     envelopes = [load_envelope(item) for item in data.get("modules", [data])]
@@ -84,7 +94,7 @@ def _knowledge(arguments):
         print(f"saved {entry.id}")
 
 
-HANDLERS = {"modules": _modules, "run": _run, "validate": _validate, "knowledge": _knowledge}
+HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "validate": _validate, "knowledge": _knowledge}
 
 
 def main(argv=None):

@@ -40,6 +40,10 @@ Not implemented yet: equipment lists, a second discipline.
 
 Results are preliminary until a licensed professional reviews and signs them.
 
+## Design handover and lists
+The pipeline also writes equipment and cable lists. `python harness.py handoff projects/<project> --profile cad-bim`
+exports the design for the independent drawing and BIM harness: see `docs/handover.md`.
+
 ## What is not in this repository
 Project inputs, images, published reports and golden reports are private (`projects/` is ignored). Create your own
 project folder to run the modules; without one, most tests are skipped.

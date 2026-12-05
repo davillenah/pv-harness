@@ -18,6 +18,8 @@
     "dc.loss_pct",
     "dc.inverter_height", "dc.section",
     "dc.voc_cold_max",
-    "dc.string_count"
+    "dc.string_count",
+    "dc.strings",
+    "dc.inverter_position"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "consumer": "cad-bim",
+  "description": "Design data for the independent harness that draws diagrams and plans and builds 3D or BIM models.",
+  "outputs": [
+    "site.project", "site.latitude", "site.longitude", "site.mount_height", "site.grid",
+    "array.tilt", "array.azimuth", "array.configuration", "structure.geometry", "shading.obstacles",
+    "layout.frame", "layout.placements", "layout.module_count", "layout.dc_power", "layout.high_edge_rise",
+    "pv_module.datasheet", "inverter.unit", "inverter.units", "load.profile",
+    "dc.strings", "dc.inverter_position", "dc.section", "ac.feeder", "ac.ct_ratio",
+    "wind.zones", "wind.global_uplift", "wind.self_weight"
+  ]
+}

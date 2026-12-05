@@ -1,0 +1,27 @@
+"""One envelope with the design data another harness asks for. The request is a profile file, not code."""
+from pvharness.contracts.envelope import Envelope, load_envelope
+from pvharness.core.errors import ContractError
+from pvharness.core.parameters import ParameterReader
+from pvharness.core.storage import read_json, write_json
+
+HANDOVER_MODULE = "design-handover"
+HANDOVER_VERSION = "1.0.0"
+FOLDER = "handoff"
+
+
+def select(exchange, names):
+    """The requested outputs of a complete exchange file, each validated against the contract."""
+    published = {o.name: o for item in exchange["modules"] for o in load_envelope(item).outputs}
+    missing = [name for name in names if name not in published]
+    if missing:
+        raise ContractError(f"nobody publishes: {', '.join(missing)}")
+    return [published[name] for name in names]
+
+
+def write_handover(project, profile_path):
+    """Writes ``build/handoff/<profile>.json`` from the last run of the project."""
+    reader = ParameterReader(read_json(profile_path), "profile")
+    exchange = read_json(project.build_path / "exchange.json")
+    outputs = select(exchange, reader.raw("outputs"))
+    envelope = Envelope.create(project.discipline, project.id, HANDOVER_MODULE, HANDOVER_VERSION, outputs)
+    return write_json(project.build_path / FOLDER / f"{reader.text('consumer')}.json", envelope.to_dict())

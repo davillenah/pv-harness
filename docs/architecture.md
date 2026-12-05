@@ -55,6 +55,9 @@ only, never a value (`core/localization.py`). Both templates of a module must us
 static files go in `assets/i18n/en/<module>/`. When a Spanish template or wording changes, its translation must
 be updated too: only the marker set is checked automatically.
 
+## Handover to other harnesses
+`core/handover.py` selects the outputs named in a profile of `handoffs/` into one envelope. See `docs/handover.md`.
+
 ## Design feedback
 A module may return `Proposal(module, path, value, reason)`. The pipeline writes the value into the inputs where it
 is defined, records it in `projects/<p>/decisions.json`, and runs the **whole** pipeline again until nothing else

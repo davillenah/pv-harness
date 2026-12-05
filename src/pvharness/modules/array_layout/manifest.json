@@ -7,5 +7,6 @@
   "requires": ["array.tilt", "array.azimuth", "site.latitude", "site.longitude", "structure.geometry",
                "pv_module.model", "pv_module.power", "pv_module.length", "pv_module.width", "array.configuration"],
   "publishes": ["layout.option", "layout.module_count", "layout.dc_power", "layout.pitch", "layout.occupied_length",
-                "layout.projected_width", "layout.overhang_per_side", "layout.high_edge_rise", "layout.module_area"]
+                "layout.projected_width", "layout.overhang_per_side", "layout.high_edge_rise", "layout.module_area",
+                "layout.frame", "layout.placements"]
 }

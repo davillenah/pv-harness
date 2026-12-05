@@ -5,12 +5,22 @@ from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.modules.array_layout import context, domain, figures, parameters, record
 from pvharness.modules.array_layout.presenter import Presenter
+from pvharness.shared.geometry import placements
 
 
 @dataclass(frozen=True)
 class Results:
     context: context.Context
     study: domain.Study
+
+
+def design_data(results):
+    """Where every module stands, for the harnesses that draw or model the installation."""
+    bearing = (results.context.azimuth + 90) % 360
+    frame = dict(origin="start of the structure, on its axis", east="x", north="y", row_bearing_deg=bearing)
+    return [Output("layout.frame", frame, "-"),
+            Output("layout.placements", placements(results.study.chosen.layout, results.context.geometry, bearing),
+                   "m")]
 
 
 class ArrayLayoutModule(Module):
@@ -33,7 +43,8 @@ class ArrayLayoutModule(Module):
                 Output("layout.projected_width", result.projected_width_m, "m"),
                 Output("layout.overhang_per_side", result.overhang_m, "m"),
                 Output("layout.high_edge_rise", study.high_edge_rise_m, "m"),
-                Output("layout.module_area", chosen.module_area_m2, "m2")]
+                Output("layout.module_area", chosen.module_area_m2, "m2"),
+                *design_data(results)]
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study).markers()
