@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "project.json",
+  "type": "object",
+  "required": ["id", "discipline", "modules"],
+  "properties": {
+    "id": {"type": "string"},
+    "discipline": {"type": "string"},
+    "modules": {"type": "array", "items": {"type": "string"}},
+    "imports": {"type": "array", "items": {"type": "string"}},
+    "plugin_directories": {"type": "array", "items": {"type": "string"}},
+    "publish": {"type": "object", "additionalProperties": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"report": {"type": "string"}, "record": {"type": "string"}, "assets": {"type": "string"}}}}
+  }
+}

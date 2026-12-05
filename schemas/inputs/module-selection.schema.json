@@ -1,0 +1,382 @@
+{
+ "title": "Inputs of module-selection",
+ "type": "object",
+ "properties": {
+  "candidates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "type": "string"
+     },
+     "cells": {
+      "type": "string"
+     },
+     "checks": {
+      "type": "object",
+      "properties": {
+       "availability": {
+        "type": "string"
+       },
+       "datasheet": {
+        "type": "string"
+       },
+       "iec61215": {
+        "type": "string"
+       },
+       "iec61730": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "availability",
+       "datasheet",
+       "iec61215",
+       "iec61730"
+      ]
+     },
+     "efficiency_pct": {},
+     "front_test_load_pa": {
+      "type": "number"
+     },
+     "g_isc_pct": {},
+     "g_pmax_pct": {},
+     "g_voc_pct": {},
+     "id": {
+      "type": "string"
+     },
+     "imp_a": {},
+     "isc_a": {},
+     "length_m": {
+      "type": "number"
+     },
+     "max_voltage_v": {
+      "type": "number"
+     },
+     "model": {
+      "type": "string"
+     },
+     "nmot_c": {},
+     "pmax_w": {
+      "type": "number"
+     },
+     "rear_test_load_pa": {
+      "type": "number"
+     },
+     "series_fuse_a": {},
+     "source": {
+      "type": "string"
+     },
+     "technology": {
+      "type": "string"
+     },
+     "test_load_pa": {
+      "type": "string"
+     },
+     "thickness_m": {
+      "type": "number"
+     },
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "vmp_v": {},
+     "voc_v": {},
+     "weight_kg": {
+      "type": "number"
+     },
+     "width_m": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "brand",
+     "cells",
+     "checks",
+     "efficiency_pct",
+     "g_isc_pct",
+     "g_pmax_pct",
+     "g_voc_pct",
+     "id",
+     "imp_a",
+     "isc_a",
+     "length_m",
+     "max_voltage_v",
+     "model",
+     "nmot_c",
+     "pmax_w",
+     "series_fuse_a",
+     "source",
+     "technology",
+     "test_load_pa",
+     "thickness_m",
+     "urls",
+     "vmp_v",
+     "voc_v",
+     "weight_kg",
+     "width_m"
+    ]
+   }
+  },
+  "conditions": {
+   "type": "object",
+   "properties": {
+    "alternative_voltage_v": {
+     "type": "number"
+    },
+    "ambient_max_c": {
+     "type": "number"
+    },
+    "ambient_min_c": {
+     "type": "number"
+    },
+    "cold_cell_temperature_c": {
+     "type": "number"
+    },
+    "current_factor": {
+     "type": "number"
+    },
+    "irradiance_w_m2": {
+     "type": "number"
+    },
+    "load_safety_factor": {
+     "type": "number"
+    },
+    "peak_irradiance_w_m2": {
+     "type": "number"
+    },
+    "system_voltage_v": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "alternative_voltage_v",
+    "ambient_max_c",
+    "ambient_min_c",
+    "cold_cell_temperature_c",
+    "current_factor",
+    "irradiance_w_m2",
+    "load_safety_factor",
+    "peak_irradiance_w_m2",
+    "system_voltage_v"
+   ],
+   "additionalProperties": false
+  },
+  "geometry": {
+   "type": "object",
+   "properties": {
+    "available_length_m": {
+     "type": "number"
+    },
+    "available_width_m": {
+     "type": "number"
+    },
+    "max_overhang_per_side_m": {
+     "type": "number"
+    },
+    "max_rows": {
+     "type": "number"
+    },
+    "module_gap_m": {
+     "type": "number"
+    },
+    "modules_removed_for_structure": {
+     "type": "number"
+    },
+    "mounting_type": {
+     "type": "string"
+    },
+    "structure_allowance": {
+     "type": "object",
+     "properties": {
+      "end_clearance_min_m": {
+       "type": "number"
+      },
+      "expansion_break_gap_m": {
+       "type": "number"
+      },
+      "rail_segment_max_m": {
+       "type": "number"
+      },
+      "walkway_count": {
+       "type": "number"
+      },
+      "walkway_width_m": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "end_clearance_min_m",
+      "expansion_break_gap_m",
+      "rail_segment_max_m",
+      "walkway_count",
+      "walkway_width_m"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "available_length_m",
+    "available_width_m",
+    "max_overhang_per_side_m",
+    "max_rows",
+    "module_gap_m",
+    "modules_removed_for_structure",
+    "mounting_type",
+    "structure_allowance"
+   ],
+   "additionalProperties": false
+  },
+  "market": {
+   "type": "string"
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "complete": {
+     "type": "string"
+    },
+    "figure": {
+     "type": "object",
+     "properties": {
+      "panel_title": {
+       "type": "string"
+      },
+      "structure_label": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "x_label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "panel_title",
+      "structure_label",
+      "title",
+      "x_label"
+     ],
+     "additionalProperties": false
+    },
+    "incomplete": {
+     "type": "string"
+    },
+    "no": {
+     "type": "string"
+    },
+    "not_admissible": {
+     "type": "string"
+    },
+    "source_line": {
+     "type": "string"
+    },
+    "status": {
+     "type": "object",
+     "properties": {
+      "declared": {
+       "type": "string"
+      },
+      "no": {
+       "type": "string"
+      },
+      "pending": {
+       "type": "string"
+      },
+      "yes": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "declared",
+      "no",
+      "pending",
+      "yes"
+     ],
+     "additionalProperties": false
+    },
+    "yes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "complete",
+    "figure",
+    "incomplete",
+    "no",
+    "not_admissible",
+    "source_line",
+    "status",
+    "yes"
+   ],
+   "additionalProperties": false
+  },
+  "score_matrix": {
+   "type": "object",
+   "properties": {
+    "scores": {
+     "type": "object",
+     "properties": {
+      "M-01": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "M-02": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "M-03": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "M-04": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04"
+     ],
+     "additionalProperties": false
+    },
+    "weights": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "scores",
+    "weights"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "candidates",
+  "conditions",
+  "geometry",
+  "market",
+  "output_text",
+  "score_matrix"
+ ],
+ "additionalProperties": false
+}

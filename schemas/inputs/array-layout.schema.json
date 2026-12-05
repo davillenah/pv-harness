@@ -1,0 +1,108 @@
+{
+ "title": "Inputs of array-layout",
+ "type": "object",
+ "properties": {
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "figure": {
+     "type": "object",
+     "properties": {
+      "plan_title": {
+       "type": "string"
+      },
+      "section_title": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "x_label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "plan_title",
+      "section_title",
+      "sequence",
+      "x_label"
+     ],
+     "additionalProperties": false
+    },
+    "module_name": {
+     "type": "string"
+    },
+    "orientation_long": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "Landscape",
+      "Portrait"
+     ],
+     "additionalProperties": false
+    },
+    "orientation_short": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "Landscape",
+      "Portrait"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "figure",
+    "module_name",
+    "orientation_long",
+    "orientation_short"
+   ],
+   "additionalProperties": false
+  },
+  "reference_module": {
+   "type": "object",
+   "properties": {
+    "length_m": {
+     "type": "number"
+    },
+    "power_w": {
+     "type": "number"
+    },
+    "width_m": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "length_m",
+    "power_w",
+    "width_m"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "output_text",
+  "reference_module"
+ ],
+ "additionalProperties": false
+}

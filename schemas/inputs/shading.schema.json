@@ -1,0 +1,220 @@
+{
+ "title": "Inputs of shading",
+ "type": "object",
+ "properties": {
+  "design_height_m": {
+   "type": "number"
+  },
+  "distance_heights_m": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "estimated_heights_m": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "groups": {
+   "type": "number"
+  },
+  "heights_m": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "incidence_b0": {
+   "type": "number"
+  },
+  "low_sun_margin_deg": {
+   "type": "number"
+  },
+  "min_cos_zenith": {
+   "type": "number"
+  },
+  "obstacles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "radius_m": {
+      "type": "number"
+     },
+     "x_m": {
+      "type": "number"
+     },
+     "y_m": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "radius_m",
+     "x_m",
+     "y_m"
+    ]
+   }
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "figure": {
+     "type": "object",
+     "properties": {
+      "azimuth": {
+       "type": "string"
+      },
+      "december": {
+       "type": "string"
+      },
+      "elevation": {
+       "type": "string"
+      },
+      "equinox": {
+       "type": "string"
+      },
+      "height": {
+       "type": "string"
+      },
+      "incidence": {
+       "type": "string"
+      },
+      "june": {
+       "type": "string"
+      },
+      "loss": {
+       "type": "string"
+      },
+      "obstacles": {
+       "type": "string"
+      },
+      "rows": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": [
+      "azimuth",
+      "december",
+      "elevation",
+      "equinox",
+      "height",
+      "incidence",
+      "june",
+      "loss",
+      "obstacles",
+      "rows",
+      "sequence"
+     ],
+     "additionalProperties": false
+    },
+    "orientation": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "Landscape",
+      "Portrait"
+     ],
+     "additionalProperties": false
+    },
+    "site": {
+     "type": "object",
+     "properties": {
+      "IMAGE_CONTENT": {
+       "type": "string"
+      },
+      "OBSTACLE": {
+       "type": "string"
+      },
+      "OBSTACLES": {
+       "type": "string"
+      },
+      "OBSTACLES_COUNTED": {
+       "type": "string"
+      },
+      "OBSTACLES_IDENTIFIED": {
+       "type": "string"
+      },
+      "OBSTACLES_LOCATED": {
+       "type": "string"
+      },
+      "OBSTACLES_SUMMARY": {
+       "type": "string"
+      },
+      "OBSTACLE_PLURAL": {
+       "type": "string"
+      },
+      "SECTOR": {
+       "type": "string"
+      },
+      "SITE_OBSERVATION": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "IMAGE_CONTENT",
+      "OBSTACLE",
+      "OBSTACLES",
+      "OBSTACLES_COUNTED",
+      "OBSTACLES_IDENTIFIED",
+      "OBSTACLES_LOCATED",
+      "OBSTACLES_SUMMARY",
+      "OBSTACLE_PLURAL",
+      "SECTOR",
+      "SITE_OBSERVATION"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "figure",
+    "orientation",
+    "site"
+   ],
+   "additionalProperties": false
+  },
+  "structure_height_m": {
+   "type": "number"
+  },
+  "winter_declination_deg": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "design_height_m",
+  "distance_heights_m",
+  "estimated_heights_m",
+  "groups",
+  "heights_m",
+  "incidence_b0",
+  "low_sun_margin_deg",
+  "min_cos_zenith",
+  "obstacles",
+  "output_text",
+  "structure_height_m",
+  "winter_declination_deg"
+ ],
+ "additionalProperties": false
+}

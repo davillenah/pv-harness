@@ -11,13 +11,15 @@ from pvharness.core.language import DEFAULT, LANGUAGES
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
+from pvharness.core.schema import infer
 from pvharness.core.services import OfflineTransport
-from pvharness.core.storage import read_json
+from pvharness.core.storage import read_json, write_json
 from pvharness.knowledge.repository import STATUSES, KnowledgeBase
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research.json"
 PROFILES = ROOT / "handoffs"
+INPUT_SCHEMAS = ROOT / "schemas" / "inputs"
 
 
 def build_parser():
@@ -32,6 +34,8 @@ def build_parser():
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
     handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
+    schemas = commands.add_parser("schemas", help="regenerate the input schemas from a project")
+    schemas.add_argument("project", help="project directory")
     check = commands.add_parser("validate", help="validate an exchange envelope or exchange file")
     check.add_argument("file")
     knowledge = commands.add_parser("knowledge", help="research knowledge base")
@@ -75,6 +79,14 @@ def _handoff(arguments):
     print(f"written: {write_handover(project, PROFILES / f'{arguments.profile}.json')}")
 
 
+def _schemas(arguments):
+    project = Project.load(arguments.project)
+    for module_id in project.modules:
+        schema = infer(read_json(project.inputs_path(module_id)))
+        write_json(INPUT_SCHEMAS / f"{module_id}.schema.json", dict(title=f"Inputs of {module_id}", **schema))
+    print(f"written: {len(project.modules)} schemas in {INPUT_SCHEMAS}")
+
+
 def _validate(arguments):
     data = read_json(arguments.file)
     envelopes = [load_envelope(item) for item in data.get("modules", [data])]
@@ -94,7 +106,7 @@ def _knowledge(arguments):
         print(f"saved {entry.id}")
 
 
-HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "validate": _validate, "knowledge": _knowledge}
+HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "schemas": _schemas, "validate": _validate, "knowledge": _knowledge}
 
 
 def main(argv=None):

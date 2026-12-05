@@ -27,6 +27,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Tests | `python -m unittest discover -s tests -t .` |
 | Update golden files, on purpose | `python -m tests.golden.update` |
 | Check that nothing private would be published | `python tools/check_privacy.py` |
+| Export the design for another harness | `python harness.py handoff projects/<project> --profile cad-bim` |
+| Regenerate input schemas | `python harness.py schemas projects/<project>` |
 
 ## Languages
 Spanish is the default. English uses `template.en.md` and `inputs/i18n/en/`. See `docs/architecture.md`.

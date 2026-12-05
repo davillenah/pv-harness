@@ -6,7 +6,7 @@ States: `[ ]` pending, `[~]` in progress, `[x]` done.
 - [x] US-001 constitution, local preferences, permissions, workspace
 - [x] US-001 agile documents and privacy check
 - [x] US-002 workflow tools
-- [ ] US-003 schemas
-- [ ] US-004 integrations
+- [x] US-003 schemas
+- [x] US-004 continuous integration
 - [x] US-005 equipment lists
 - [x] US-006 design handover to the CAD/BIM harness

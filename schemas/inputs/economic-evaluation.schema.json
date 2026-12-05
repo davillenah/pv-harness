@@ -1,0 +1,103 @@
+{
+ "title": "Inputs of economic-evaluation",
+ "type": "object",
+ "properties": {
+  "money": {
+   "type": "object",
+   "properties": {
+    "capex": {},
+    "discount_rate": {},
+    "opex_annual": {},
+    "tariff": {},
+    "tariff_escalation": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "capex",
+    "discount_rate",
+    "opex_annual",
+    "tariff",
+    "tariff_escalation"
+   ],
+   "additionalProperties": false
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "conclusion": {
+     "type": "object",
+     "properties": {
+      "loaded": {
+       "type": "string"
+      },
+      "pending": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "loaded",
+      "pending"
+     ],
+     "additionalProperties": false
+    },
+    "headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "indicators": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "over": {
+     "type": "string"
+    },
+    "per_kwh": {
+     "type": "string"
+    },
+    "status": {
+     "type": "object",
+     "properties": {
+      "loaded": {
+       "type": "string"
+      },
+      "pending": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "loaded",
+      "pending"
+     ],
+     "additionalProperties": false
+    },
+    "undefined": {
+     "type": "string"
+    },
+    "years": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "conclusion",
+    "headers",
+    "indicators",
+    "over",
+    "per_kwh",
+    "status",
+    "undefined",
+    "years"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "money",
+  "output_text"
+ ],
+ "additionalProperties": false
+}

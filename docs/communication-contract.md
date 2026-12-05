@@ -30,6 +30,7 @@ The only agreement between harnesses. Each discipline keeps its own engine.
 Save one envelope as JSON, list it in `project.json` under `imports`, and require its output names.
 
 ## Validation and change
+- `schemas/envelope.schema.json` describes the structure for consumers in any language.
 - `python -m pvharness validate <file>` rejects non-compliant files.
 - Each run lists the outputs that changed since the previous one.
 - A different major `contract_version` is rejected.

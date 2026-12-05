@@ -36,7 +36,7 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 ## Status
 Migrated: FV-MC-01 to 12 and 05-W. They publish over the legacy documents.
 Reports in Spanish (default) or English: `python harness.py run projects/reference-project --lang en`.
-Not implemented yet: equipment lists, a second discipline.
+Not implemented here: a second discipline. Drawings and BIM belong to another harness.
 
 Results are preliminary until a licensed professional reviews and signs them.
 

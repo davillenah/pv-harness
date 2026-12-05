@@ -1,0 +1,192 @@
+{
+ "title": "Inputs of equipment-lists",
+ "type": "object",
+ "properties": {
+  "extra_cables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "cable": {
+      "type": "string"
+     },
+     "code": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     },
+     "length_m": {},
+     "origin": {
+      "type": "string"
+     },
+     "section": {
+      "type": "string"
+     },
+     "service": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "cable",
+     "code",
+     "destination",
+     "length_m",
+     "origin",
+     "section",
+     "service"
+    ]
+   }
+  },
+  "materials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "quantity": {},
+     "specification": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "category",
+     "description",
+     "quantity",
+     "specification",
+     "unit"
+    ]
+   }
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "cable_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "cables": {
+     "type": "object",
+     "properties": {
+      "ac": {
+       "type": "object",
+       "properties": {
+        "cable": {
+         "type": "string"
+        },
+        "destination": {
+         "type": "string"
+        },
+        "origin": {
+         "type": "string"
+        },
+        "section": {
+         "type": "string"
+        },
+        "service": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "cable",
+        "destination",
+        "origin",
+        "section",
+        "service"
+       ],
+       "additionalProperties": false
+      },
+      "dc": {
+       "type": "object",
+       "properties": {
+        "cable": {
+         "type": "string"
+        },
+        "destination": {
+         "type": "string"
+        },
+        "origin": {
+         "type": "string"
+        },
+        "section": {
+         "type": "string"
+        },
+        "service": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "cable",
+        "destination",
+        "origin",
+        "section",
+        "service"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "ac",
+      "dc"
+     ],
+     "additionalProperties": false
+    },
+    "material_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "state": {
+     "type": "object",
+     "properties": {
+      "calculated": {
+       "type": "string"
+      },
+      "estimated": {
+       "type": "string"
+      },
+      "pending": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "calculated",
+      "estimated",
+      "pending"
+     ],
+     "additionalProperties": false
+    },
+    "undefined": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "cable_headers",
+    "cables",
+    "material_headers",
+    "state",
+    "undefined"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "extra_cables",
+  "materials",
+  "output_text"
+ ],
+ "additionalProperties": false
+}

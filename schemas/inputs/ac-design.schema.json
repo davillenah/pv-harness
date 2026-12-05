@@ -1,0 +1,295 @@
+{
+ "title": "Inputs of ac-design",
+ "type": "object",
+ "properties": {
+  "earthing_system": {
+   "type": "string"
+  },
+  "feeder": {
+   "type": "object",
+   "properties": {
+    "cables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ampacity_a": {
+        "type": "number"
+       },
+       "resistance_ohm_km": {
+        "type": "number"
+       },
+       "section_mm2": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "ampacity_a",
+       "resistance_ohm_km",
+       "section_mm2"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "conductor": {
+     "type": "string"
+    },
+    "length_m": {
+     "type": "number"
+    },
+    "max_drop_pct": {
+     "type": "number"
+    },
+    "resistance_temperature_c": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "cables",
+    "conductor",
+    "length_m",
+    "max_drop_pct",
+    "resistance_temperature_c"
+   ],
+   "additionalProperties": false
+  },
+  "metering": {
+   "type": "object",
+   "properties": {
+    "ct_margin": {
+     "type": "number"
+    },
+    "ct_primaries_a": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ct_secondary_a": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "ct_margin",
+    "ct_primaries_a",
+    "ct_secondary_a"
+   ],
+   "additionalProperties": false
+  },
+  "nominal_voltage_v": {
+   "type": "number"
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string"
+    },
+    "conclusion_fail": {
+     "type": "string"
+    },
+    "conclusion_ok": {
+     "type": "string"
+    },
+    "feeder_fail": {
+     "type": "string"
+    },
+    "feeder_ok": {
+     "type": "string"
+    },
+    "figure": {
+     "type": "object",
+     "properties": {
+      "drop": {
+       "type": "string"
+      },
+      "drop_title": {
+       "type": "string"
+      },
+      "length": {
+       "type": "string"
+      },
+      "limit": {
+       "type": "string"
+      },
+      "line": {
+       "type": "object",
+       "properties": {
+        "battery": {
+         "type": "string"
+        },
+        "battery_sub": {
+         "type": "string"
+        },
+        "breaker": {
+         "type": "string"
+        },
+        "bus": {
+         "type": "string"
+        },
+        "ct": {
+         "type": "string"
+        },
+        "dc": {
+         "type": "string"
+        },
+        "generator": {
+         "type": "string"
+        },
+        "generator_sub": {
+         "type": "string"
+        },
+        "inverter": {
+         "type": "string"
+        },
+        "inverter_sub": {
+         "type": "string"
+        },
+        "load": {
+         "type": "string"
+        },
+        "load_sub": {
+         "type": "string"
+        },
+        "rcd": {
+         "type": "string"
+        },
+        "relay": {
+         "type": "string"
+        },
+        "relay_sub": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "utility": {
+         "type": "string"
+        },
+        "utility_sub": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "battery",
+        "battery_sub",
+        "breaker",
+        "bus",
+        "ct",
+        "dc",
+        "generator",
+        "generator_sub",
+        "inverter",
+        "inverter_sub",
+        "load",
+        "load_sub",
+        "rcd",
+        "relay",
+        "relay_sub",
+        "title",
+        "utility",
+        "utility_sub"
+       ],
+       "additionalProperties": false
+      },
+      "point": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": [
+      "drop",
+      "drop_title",
+      "length",
+      "limit",
+      "line",
+      "point",
+      "sequence"
+     ],
+     "additionalProperties": false
+    },
+    "load": {
+     "type": "string"
+    },
+    "metering": {
+     "type": "string"
+    },
+    "no": {
+     "type": "string"
+    },
+    "yes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "board",
+    "conclusion_fail",
+    "conclusion_ok",
+    "feeder_fail",
+    "feeder_ok",
+    "figure",
+    "load",
+    "metering",
+    "no",
+    "yes"
+   ],
+   "additionalProperties": false
+  },
+  "protection": {
+   "type": "object",
+   "properties": {
+    "breaker_margin": {
+     "type": "number"
+    },
+    "breaker_ratings_a": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "curve": {
+     "type": "string"
+    },
+    "inverter_fault_factor": {
+     "type": "number"
+    },
+    "rcd_ma": {
+     "type": "number"
+    },
+    "short_circuit_ka": {
+     "type": "number"
+    },
+    "touch_voltage_v": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "breaker_margin",
+    "breaker_ratings_a",
+    "curve",
+    "inverter_fault_factor",
+    "rcd_ma",
+    "short_circuit_ka",
+    "touch_voltage_v"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "earthing_system",
+  "feeder",
+  "metering",
+  "nominal_voltage_v",
+  "output_text",
+  "protection"
+ ],
+ "additionalProperties": false
+}

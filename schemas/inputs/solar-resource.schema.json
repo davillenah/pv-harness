@@ -1,0 +1,384 @@
+{
+ "title": "Inputs of solar-resource",
+ "type": "object",
+ "properties": {
+  "array": {
+   "type": "object",
+   "properties": {
+    "albedo": {
+     "type": "number"
+    },
+    "azimuth": {
+     "type": "number"
+    },
+    "mount_height_m": {
+     "type": "number"
+    },
+    "structure_bearing": {
+     "type": "number"
+    },
+    "tilt": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "albedo",
+    "azimuth",
+    "mount_height_m",
+    "structure_bearing",
+    "tilt"
+   ],
+   "additionalProperties": false
+  },
+  "location": {
+   "type": "object",
+   "properties": {
+    "altitude_m": {
+     "type": "number"
+    },
+    "latitude": {
+     "type": "number"
+    },
+    "longitude": {
+     "type": "number"
+    },
+    "standard_meridian": {
+     "type": "number"
+    },
+    "time_zone_note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "altitude_m",
+    "latitude",
+    "longitude",
+    "standard_meridian",
+    "time_zone_note"
+   ],
+   "additionalProperties": false
+  },
+  "meteo": {
+   "type": "object",
+   "properties": {
+    "ambient_temperature_c": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ambient_temperature_source": {
+     "type": "string"
+    },
+    "annex_survey_decade": {
+     "type": "number"
+    },
+    "ghi_annex": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ghi_nasa": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "pvgis": {
+     "type": "object",
+     "properties": {
+      "database": {
+       "type": "string"
+      },
+      "endpoint": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "database",
+      "endpoint"
+     ],
+     "additionalProperties": false
+    },
+    "resolution_deg": {
+     "type": "number"
+    },
+    "resolution_km": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "tool": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ambient_temperature_c",
+    "ambient_temperature_source",
+    "annex_survey_decade",
+    "ghi_annex",
+    "ghi_nasa",
+    "pvgis",
+    "resolution_deg",
+    "resolution_km",
+    "source",
+    "tool"
+   ],
+   "additionalProperties": false
+  },
+  "method": {
+   "type": "object",
+   "properties": {
+    "albedo_sweep": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "azimuth_sweep": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "days_per_month": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "integration_points": {
+     "type": "number"
+    },
+    "mean_day_numbers": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "min_cos_zenith": {
+     "type": "number"
+    },
+    "optimum_search": {
+     "type": "object",
+     "properties": {
+      "azimuth_max": {
+       "type": "number"
+      },
+      "azimuth_min": {
+       "type": "number"
+      },
+      "tilt_max": {
+       "type": "number"
+      },
+      "tilt_min": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "azimuth_max",
+      "azimuth_min",
+      "tilt_max",
+      "tilt_min"
+     ],
+     "additionalProperties": false
+    },
+    "plateau_tolerance_pct": {
+     "type": "number"
+    },
+    "tilt_sweep": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "albedo_sweep",
+    "azimuth_sweep",
+    "days_per_month",
+    "integration_points",
+    "mean_day_numbers",
+    "min_cos_zenith",
+    "optimum_search",
+    "plateau_tolerance_pct",
+    "tilt_sweep"
+   ],
+   "additionalProperties": false
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "compass": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "disc_figure": {
+     "type": "object",
+     "properties": {
+      "adopted_label": {
+       "type": "string"
+      },
+      "colorbar_label": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "adopted_label",
+      "colorbar_label",
+      "title"
+     ],
+     "additionalProperties": false
+    },
+    "east": {
+     "type": "string"
+    },
+    "month_long": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "month_short": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "monthly_figure": {
+     "type": "object",
+     "properties": {
+      "horizontal_label": {
+       "type": "string"
+      },
+      "poa_label": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "y_label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "horizontal_label",
+      "poa_label",
+      "title",
+      "y_label"
+     ],
+     "additionalProperties": false
+    },
+    "north": {
+     "type": "string"
+    },
+    "south": {
+     "type": "string"
+    },
+    "west": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "compass",
+    "disc_figure",
+    "east",
+    "month_long",
+    "month_short",
+    "monthly_figure",
+    "north",
+    "south",
+    "west"
+   ],
+   "additionalProperties": false
+  },
+  "project": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "locality": {
+     "type": "string"
+    },
+    "province": {
+     "type": "string"
+    },
+    "site": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "client",
+    "country",
+    "locality",
+    "province",
+    "site"
+   ],
+   "additionalProperties": false
+  },
+  "reference_case": {
+   "type": "object",
+   "properties": {
+    "annual_r_azimuth_0": {
+     "type": "number"
+    },
+    "annual_r_azimuth_30": {
+     "type": "number"
+    },
+    "azimuth": {
+     "type": "number"
+    },
+    "monthly_r": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "station": {
+     "type": "string"
+    },
+    "station_latitude_latex": {
+     "type": "string"
+    },
+    "tilt": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "annual_r_azimuth_0",
+    "annual_r_azimuth_30",
+    "azimuth",
+    "monthly_r",
+    "station",
+    "station_latitude_latex",
+    "tilt"
+   ],
+   "additionalProperties": false
+  },
+  "solar_constant_kw": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "array",
+  "location",
+  "meteo",
+  "method",
+  "output_text",
+  "project",
+  "reference_case",
+  "solar_constant_kw"
+ ],
+ "additionalProperties": false
+}

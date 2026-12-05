@@ -1,0 +1,656 @@
+{
+ "title": "Inputs of wind-action",
+ "type": "object",
+ "properties": {
+  "climate": {
+   "type": "object",
+   "properties": {
+    "basic_speed_m_s": {
+     "type": "number"
+    },
+    "directionality_factor": {
+     "type": "number"
+    },
+    "gust_factor": {
+     "type": "number"
+    },
+    "importance_factor": {
+     "type": "number"
+    },
+    "pressure_constant": {
+     "type": "number"
+    },
+    "topography_factor": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "basic_speed_m_s",
+    "directionality_factor",
+    "gust_factor",
+    "importance_factor",
+    "pressure_constant",
+    "topography_factor"
+   ],
+   "additionalProperties": false
+  },
+  "coefficients": {
+   "type": "object",
+   "properties": {
+    "0": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "10": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "15": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "20": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "30": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "5": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "G": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "0",
+    "10",
+    "15",
+    "20",
+    "30",
+    "5"
+   ],
+   "additionalProperties": false
+  },
+  "exposure": {
+   "type": "object",
+   "properties": {
+    "adopted": {
+     "type": "string"
+    },
+    "categories": {
+     "type": "object",
+     "properties": {
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "C": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "D": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "B",
+      "C",
+      "D"
+     ],
+     "additionalProperties": false
+    },
+    "heights_m": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "adopted",
+    "categories",
+    "heights_m"
+   ],
+   "additionalProperties": false
+  },
+  "fixing": {
+   "type": "object",
+   "properties": {
+    "accessory_load_kpa": {
+     "type": "number"
+    },
+    "continuity_factor": {
+     "type": "number"
+    },
+    "friction_coefficient": {
+     "type": "number"
+    },
+    "pressure_center_fraction": {
+     "type": "number"
+    },
+    "rails_per_row": {
+     "type": "number"
+    },
+    "safety_factor": {
+     "type": "number"
+    },
+    "support_spans_modules": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "accessory_load_kpa",
+    "continuity_factor",
+    "friction_coefficient",
+    "pressure_center_fraction",
+    "rails_per_row",
+    "safety_factor",
+    "support_spans_modules"
+   ],
+   "additionalProperties": false
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "check": {
+     "type": "object",
+     "properties": {
+      "down": {
+       "type": "string"
+      },
+      "edge": {
+       "type": "string"
+      },
+      "interior": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "down",
+      "edge",
+      "interior"
+     ],
+     "additionalProperties": false
+    },
+    "conclusion": {
+     "type": "object",
+     "properties": {
+      "fail": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "string"
+      },
+      "unknown": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "fail",
+      "ok",
+      "unknown"
+     ],
+     "additionalProperties": false
+    },
+    "exposures": {
+     "type": "object",
+     "properties": {
+      "B": {
+       "type": "string"
+      },
+      "C": {
+       "type": "string"
+      },
+      "D": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "B",
+      "C",
+      "D"
+     ],
+     "additionalProperties": false
+    },
+    "figure": {
+     "type": "object",
+     "properties": {
+      "capacity": {
+       "type": "string"
+      },
+      "down": {
+       "type": "string"
+      },
+      "force_axis": {
+       "type": "string"
+      },
+      "pressure_axis": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "structure": {
+       "type": "string"
+      },
+      "suction": {
+       "type": "string"
+      },
+      "suction_axis": {
+       "type": "string"
+      },
+      "uplift": {
+       "type": "string"
+      },
+      "weight": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "capacity",
+      "down",
+      "force_axis",
+      "pressure_axis",
+      "sequence",
+      "structure",
+      "suction",
+      "suction_axis",
+      "uplift",
+      "weight"
+     ],
+     "additionalProperties": false
+    },
+    "orientation": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "Landscape",
+      "Portrait"
+     ],
+     "additionalProperties": false
+    },
+    "result": {
+     "type": "object",
+     "properties": {
+      "fail": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "string"
+      },
+      "unknown": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "fail",
+      "ok",
+      "unknown"
+     ],
+     "additionalProperties": false
+    },
+    "site": {
+     "type": "object",
+     "properties": {
+      "EXISTING_CABLING": {
+       "type": "string"
+      },
+      "EXPOSURE_SOURCE": {
+       "type": "string"
+      },
+      "SPEED_NOTE": {
+       "type": "string"
+      },
+      "SPEED_SOURCE": {
+       "type": "string"
+      },
+      "TOPOGRAPHY_SOURCE": {
+       "type": "string"
+      },
+      "UNDER_STRUCTURE_USE": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "EXISTING_CABLING",
+      "EXPOSURE_SOURCE",
+      "SPEED_NOTE",
+      "SPEED_SOURCE",
+      "TOPOGRAPHY_SOURCE",
+      "UNDER_STRUCTURE_USE"
+     ],
+     "additionalProperties": false
+    },
+    "tilt": {
+     "type": "object",
+     "properties": {
+      "admissible": {
+       "type": "string"
+      },
+      "no_limit": {
+       "type": "string"
+      },
+      "none": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "admissible",
+      "no_limit",
+      "none"
+     ],
+     "additionalProperties": false
+    },
+    "verdict": {
+     "type": "object",
+     "properties": {
+      "fail": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "string"
+      },
+      "unknown": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "fail",
+      "ok",
+      "unknown"
+     ],
+     "additionalProperties": false
+    },
+    "zones": {
+     "type": "object",
+     "properties": {
+      "A": {
+       "type": "string"
+      },
+      "B": {
+       "type": "string"
+      },
+      "C": {
+       "type": "string"
+      },
+      "G": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "check",
+    "conclusion",
+    "exposures",
+    "figure",
+    "orientation",
+    "result",
+    "site",
+    "tilt",
+    "verdict",
+    "zones"
+   ],
+   "additionalProperties": false
+  },
+  "site": {
+   "type": "object",
+   "properties": {
+    "module_rise_m": {
+     "type": "number"
+    },
+    "structure_height_m": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "module_rise_m",
+    "structure_height_m"
+   ],
+   "additionalProperties": false
+  },
+  "tilt_policy": {
+   "type": "object",
+   "properties": {
+    "max_structure_uplift_kn": {}
+   },
+   "required": [
+    "max_structure_uplift_kn"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "climate",
+  "coefficients",
+  "exposure",
+  "fixing",
+  "output_text",
+  "site",
+  "tilt_policy"
+ ],
+ "additionalProperties": false
+}

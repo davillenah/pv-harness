@@ -1,0 +1,542 @@
+{
+ "title": "Inputs of shading-wallace",
+ "type": "object",
+ "properties": {
+  "band_declinations_deg": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "highlight_heights_m": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "module_groups": {
+   "type": "number"
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "abacus": {
+     "type": "string"
+    },
+    "abacus_comment": {
+     "type": "string"
+    },
+    "and_join": {
+     "type": "string"
+    },
+    "and_word": {
+     "type": "string"
+    },
+    "comparison_comment": {
+     "type": "string"
+    },
+    "comparison_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "conclusion": {
+     "type": "string"
+    },
+    "data_rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "figure": {
+     "type": "object",
+     "properties": {
+      "azimuth": {
+       "type": "string"
+      },
+      "cells": {
+       "type": "string"
+      },
+      "chart_title": {
+       "type": "string"
+      },
+      "comparison_title": {
+       "type": "string"
+      },
+      "elevation": {
+       "type": "string"
+      },
+      "group": {
+       "type": "string"
+      },
+      "group_title": {
+       "type": "string"
+      },
+      "height": {
+       "type": "string"
+      },
+      "loss": {
+       "type": "string"
+      },
+      "loss_short": {
+       "type": "string"
+      },
+      "profile": {
+       "type": "string"
+      },
+      "ray_tracing": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "top": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "azimuth",
+      "cells",
+      "chart_title",
+      "comparison_title",
+      "elevation",
+      "group",
+      "group_title",
+      "height",
+      "loss",
+      "loss_short",
+      "profile",
+      "ray_tracing",
+      "sequence",
+      "top"
+     ],
+     "additionalProperties": false
+    },
+    "group_comment": {
+     "type": "string"
+    },
+    "group_comment_all": {
+     "type": "string"
+    },
+    "group_header": {
+     "type": "string"
+    },
+    "group_loss": {
+     "type": "string"
+    },
+    "height_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "input_rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "obstacle": {
+     "type": "string"
+    },
+    "obstacle_long": {
+     "type": "string"
+    },
+    "obstacle_short": {
+     "type": "string"
+    },
+    "obstacles": {
+     "type": "string"
+    },
+    "obstacles_label": {
+     "type": "string"
+    },
+    "obstruction": {
+     "type": "string"
+    },
+    "of": {
+     "type": "string"
+    },
+    "pair_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "profile_note": {
+     "type": "string"
+    },
+    "reference_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "region": {
+     "type": "string"
+    },
+    "result_affected": {
+     "type": "string"
+    },
+    "result_affected_value": {
+     "type": "string"
+    },
+    "result_row": {
+     "type": "string"
+    },
+    "survey_note": {
+     "type": "string"
+    },
+    "table_difference": {
+     "type": "string"
+    },
+    "table_intro": {
+     "type": "string"
+    },
+    "validation": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "abacus",
+    "abacus_comment",
+    "and_join",
+    "and_word",
+    "comparison_comment",
+    "comparison_headers",
+    "conclusion",
+    "data_rows",
+    "figure",
+    "group_comment",
+    "group_comment_all",
+    "group_header",
+    "group_loss",
+    "height_headers",
+    "input_rows",
+    "note",
+    "obstacle",
+    "obstacle_long",
+    "obstacle_short",
+    "obstacles",
+    "obstacles_label",
+    "obstruction",
+    "of",
+    "pair_headers",
+    "profile_note",
+    "reference_headers",
+    "region",
+    "result_affected",
+    "result_affected_value",
+    "result_row",
+    "survey_note",
+    "table_difference",
+    "table_intro",
+    "validation"
+   ],
+   "additionalProperties": false
+  },
+  "reference_table": {
+   "type": "object",
+   "properties": {
+    "azimuth_deg": {
+     "type": "number"
+    },
+    "columns": {
+     "type": "object",
+     "properties": {
+      "1": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "10": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "11": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "12": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "13": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "14": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "2": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "3": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "4": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "5": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "6": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "7": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "8": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "9": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "additionalProperties": false
+    },
+    "source": {
+     "type": "string"
+    },
+    "tilt_deg": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "azimuth_deg",
+    "columns",
+    "source",
+    "tilt_deg"
+   ],
+   "additionalProperties": false
+  },
+  "validation": {
+   "type": "object",
+   "properties": {
+    "latitude_deg": {
+     "type": "number"
+    },
+    "published_pct": {
+     "type": "number"
+    },
+    "table": {
+     "type": "object",
+     "properties": {
+      "azimuth_deg": {
+       "type": "number"
+      },
+      "columns": {
+       "type": "object",
+       "properties": {
+        "1": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "10": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "11": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "12": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "13": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "14": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "2": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "3": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "4": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "5": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "6": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "7": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "8": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "9": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "required": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+       ],
+       "additionalProperties": false
+      },
+      "tilt_deg": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "azimuth_deg",
+      "columns",
+      "tilt_deg"
+     ],
+     "additionalProperties": false
+    },
+    "vertices": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "required": [
+    "latitude_deg",
+    "published_pct",
+    "table",
+    "vertices"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "band_declinations_deg",
+  "highlight_heights_m",
+  "module_groups",
+  "output_text",
+  "reference_table",
+  "validation"
+ ],
+ "additionalProperties": false
+}
