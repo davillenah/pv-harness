@@ -8,6 +8,7 @@ Definitions in `.claude/agents/`, usable by Claude Code when it is opened in `pv
 | engineering | `researcher` | one question, Haiku, low effort, at most 2 | no |
 | platform | `developer` | code, tests, documentation | yes |
 | platform | `auditor` | independent review | no |
+| platform | `verifier` | runs tests, pipelines and privacy check | no |
 
 Rules for all of them: `CLAUDE.md`. They are started only on demand; running a module starts none.
 
@@ -15,4 +16,6 @@ Rules for all of them: `CLAUDE.md`. They are started only on demand; running a m
 expert changes is an instruction, not an enforcement.
 
 ## Planned, not created
-Coordinator, report writer, technical reviewer, maintenance. Create them when there is recurring work.
+Report writer, technical reviewer, maintenance. Create them when there is recurring work.
+There is no coordinator agent: the main session coordinates through the `sprint-loop` skill. Drawing agents
+belong to the drawing harness.

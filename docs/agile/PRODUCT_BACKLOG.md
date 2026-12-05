@@ -7,20 +7,21 @@ Priority: 1 highest. Status: open, in progress, blocked, done. No project data h
 - E1 Correct and complete calculation reports.
 - E2 Governance and traceability.
 - E3 Deliverables: equipment lists, and data for other harnesses.
-
-Out of scope: single-line and multi-line diagrams, 2D drawings and 3D modelling belong to an independent drawing
-harness. This one only hands over data through the communication contract.
 - E4 Contracts and integrations.
+
+This harness resolves the whole design, including layout and placement. Out of scope: single-line and multi-line
+diagrams, 2D drawings, 3D modelling and any use of CAD or BIM tools or MCP servers. An independent harness does
+that and only receives data through the communication contract.
 
 ## Items
 | ID | Epic | Title | Impact | Affected | Priority | Status |
 |---|---|---|---|---|---|---|
 | US-001 | E2 | Governance files, agile documents and privacy check | traceability | repository root, `docs/agile` | 1 | done |
-| US-002 | E2 | Skills, rules, hooks and verifier agent | repeatable workflow | `.claude` | 2 | open |
+| US-002 | E2 | Skills, rules, hooks and verifier agent | repeatable workflow | `.claude` | 2 | done |
 | US-003 | E4 | Contract and input schemas | early rejection of bad data | `schemas` | 3 | open |
-| US-004 | E4 | Read-only MCP server and continuous integration | integration | `src`, `.github` | 3 | open |
+| US-004 | E4 | Continuous integration | integration | `.github` | 3 | open |
 | US-005 | E3 | Equipment and cable lists from the published outputs | deliverable | new module | 3 | open |
-| US-006 | E3 | Data handover to the independent drawing harness | drawings are made elsewhere | engine, `handoffs` | 2 | open |
+| US-006 | E3 | Complete design handover to the independent CAD/BIM harness, with every module position and string | drawings and models are made elsewhere | engine, layout, DC design | 2 | open |
 | CHG-001 | E1 | Hand-annotated site photo of the solar memo shows an outdated azimuth | wrong figure in a report | private project assets | 1 | blocked |
 | CHG-002 | E1 | Sequence image of the solar memo exists only in Spanish | English report shows Spanish | private project assets | 3 | open |
 | CHG-003 | E1 | Annex figure descriptions are file-like and lack accents | readability | module templates | 2 | open |
