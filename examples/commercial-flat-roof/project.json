@@ -1,0 +1,20 @@
+{
+  "id": "example-commercial-flat-roof",
+  "discipline": "photovoltaic",
+  "system_type": "on-grid",
+  "installation": {
+    "mounting": "flat-roof",
+    "connection": "export",
+    "phases": 3,
+    "voltage": "low",
+    "inverter": "string",
+    "country": "XX"
+  },
+  "modules": [
+    "solar-resource",
+    "module-selection",
+    "array-layout",
+    "shading"
+  ],
+  "publish": {}
+}

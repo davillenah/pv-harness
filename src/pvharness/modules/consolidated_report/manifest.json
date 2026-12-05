@@ -7,6 +7,7 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["12_Memoria_Tecnica_Consolidada", "FV-MC-12_Memoria_Tecnica_Consolidada"],
                "en": ["12_Consolidated_Report", "FV-MC-12_Consolidated_Technical_Report"]},
+  "installation": {"wording": {"mounting": ["existing-structure"], "connection": ["zero-export"]}},
   "requires": [
     "site.project",
     "site.latitude",

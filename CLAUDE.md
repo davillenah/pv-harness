@@ -32,6 +32,9 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
     edited by hand and nothing is invented: a missing value stays an open matter.
 18. Every simulation runs the complete pipeline up to the debate of the council, and each simulation is more demanding
     than the previous one: earlier demands stay in force and each debate adds at least one.
+19. The harness serves any photovoltaic installation. A module declares in its manifest what its method and wording
+    cover; it never borrows a method. A kind of installation is supported only when its example in `examples/` runs the
+    whole pipeline.
 
 ## Commands
 | Purpose | Command |

@@ -128,6 +128,8 @@ def _run(arguments):
             print("     WARNING: " + warning)
         for path in report.published:
             print(f"     published: {path}")
+    for module_id, reason in pipeline.skipped.items():
+        print(f"[skipped] {module_id}: {reason}")
     print(f"Build directory: {project.build_path}")
 
 

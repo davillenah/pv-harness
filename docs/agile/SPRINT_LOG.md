@@ -24,3 +24,6 @@
 - Wind module moved to the current code edition in both languages (US-020); open: CHG-024, CHG-025.
 - Each simulation now has its own debate, stricter than the previous ones; rules 17 and 18 (US-019).
 - Two simulations taken through the full council debate; open: CHG-026, CHG-027.
+- Installation description, module gating and invented example projects (US-021, US-022); strength loads in the
+  specification (CHG-024); open: CHG-028 to CHG-033.
+- Native Windows OpenFOAM installed and tried in 2D, kept outside the repository (R-011, FND-015).

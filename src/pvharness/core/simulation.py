@@ -63,9 +63,12 @@ def _write_brief(project, number, internal):
     build, council = internal / "build", Council(project.directory)
     folder = internal / COUNCIL_KEY
     folder.mkdir(exist_ok=True)
-    write_text(folder / "brief.md",
-               brief(project.system_type, number, read_json(build / STATUS_FILE), read_json(build / EXCHANGE_FILE),
-                     council.proposals(), council.demands(project.system_type)))
+    kind = project.system_type
+    if project.installation:
+        kind += f" ({project.installation.describe()})"
+    text = brief(project.system_type, number, read_json(build / STATUS_FILE), read_json(build / EXCHANGE_FILE),
+                 council.proposals(), council.demands(project.system_type))
+    write_text(folder / "brief.md", text.replace(f"System type: {project.system_type}.", f"System type: {kind}.", 1))
 
 
 def _hold_council(project, number, internal, language):
@@ -91,6 +94,8 @@ def _delivery(manifest, language):
 
 def _deliver(target, build, manifests, language):
     for manifest in manifests:
+        if not (build / manifest.id / REPORT_FILE).is_file():
+            continue  # no method for this installation: nothing to deliver
         folder, name = _delivery(manifest, language)
         destination = target / folder
         destination.mkdir(exist_ok=True)
@@ -129,7 +134,8 @@ def _progress(previous, exchange, status, words):
 def _summary(target, number, project, manifests, language, previous, build):
     words, status = WORDS[language], read_json(build / STATUS_FILE)
     rows = lambda items: "\n".join("| " + " | ".join(str(c) for c in row) + " |" for row in items)
-    documents = [(*_delivery(m, language), len(status["blockers"].get(m.id, ()))) for m in manifests]
+    documents = [(*_delivery(m, language), len(status["blockers"].get(m.id, ()))) for m in manifests
+                 if (build / m.id / REPORT_FILE).is_file()]
     matters = [f"- **{_delivery(self_, language)[1]}:** {text}" for self_ in manifests
                for text in status["blockers"].get(self_.id, ())]
     matters += [f"- **{COUNCIL_LABEL[language]}:** {text}" for text in status["blockers"].get(COUNCIL_KEY, ())]
@@ -156,11 +162,13 @@ def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=N
         internal = ensure_internal(target)
         build = internal / "build"
         isolated = replace(project, publish={})
-        reports = Pipeline(isolated, registry, build_directory=build, draw_figures=draw_figures, transport=transport,
-                           report_language=language).run()
+        pipeline = Pipeline(isolated, registry, build_directory=build, draw_figures=draw_figures, transport=transport,
+                            report_language=language)
+        reports = pipeline.run()
         shutil.copytree(project.directory / "inputs", internal / "inputs")
         write_json(internal / "project.json", read_json(project.directory / "project.json"))
-        manifests = sorted((registry.get(r.module_id) for r in reports), key=lambda m: _delivery(m, language))
+        ran = [r.module_id for r in reports]
+        manifests = sorted((registry.get(m) for m in (*ran, *pipeline.skipped)), key=lambda m: _delivery(m, language))
         _deliver(target, build, manifests, language)
         write_json(internal / RECORD, dict(language=language, modules=[m.id for m in manifests]))
         _write_brief(project, number, internal)

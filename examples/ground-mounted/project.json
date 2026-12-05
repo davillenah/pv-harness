@@ -1,0 +1,20 @@
+{
+  "id": "example-ground-mounted",
+  "discipline": "photovoltaic",
+  "system_type": "on-grid",
+  "installation": {
+    "mounting": "ground",
+    "connection": "export",
+    "phases": 3,
+    "voltage": "low",
+    "inverter": "string",
+    "country": "XX"
+  },
+  "modules": [
+    "solar-resource",
+    "module-selection",
+    "array-layout",
+    "shading"
+  ],
+  "publish": {}
+}

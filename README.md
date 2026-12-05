@@ -43,6 +43,11 @@ Results are preliminary until a licensed professional reviews and signs them.
 ## New projects
 Blank projects, user-defined implantation areas, clause options and issue state: see `docs/project-setup.md`.
 
+## Kinds of installation
+
+The engine is generic; the engineering methods are not yet. `examples/README.md` states what is covered for each kind
+of installation.
+
 ## Simulations and system types
 `python harness.py simulate <project>` creates numbered, unversioned folders as the final user receives them.
 Each simulation writes a brief for the solution council, has its own debate, which must add a demand to those in

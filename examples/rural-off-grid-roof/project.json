@@ -1,0 +1,20 @@
+{
+  "id": "example-rural-off-grid-roof",
+  "discipline": "photovoltaic",
+  "system_type": "off-grid",
+  "installation": {
+    "mounting": "pitched-roof",
+    "connection": "off-grid",
+    "phases": 1,
+    "voltage": "low",
+    "inverter": "string",
+    "country": "XX"
+  },
+  "modules": [
+    "solar-resource",
+    "module-selection",
+    "array-layout",
+    "energy-storage"
+  ],
+  "publish": {}
+}

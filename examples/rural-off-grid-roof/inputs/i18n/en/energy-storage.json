@@ -1,0 +1,65 @@
+{
+  "loads": [
+    {
+      "name": "Lighting"
+    },
+    {
+      "name": "Refrigerator"
+    },
+    {
+      "name": "Water pump"
+    }
+  ],
+  "output_text": {
+    "yes": "Yes",
+    "no": "No",
+    "undefined": "None foreseen",
+    "systems": {
+      "off-grid": "off-grid",
+      "hybrid": "hybrid, with grid and batteries"
+    },
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "headers": {
+      "loads": [
+        "Load",
+        "Quantity",
+        "Power [W]",
+        "Hours/day",
+        "Simultaneity",
+        "Energy [kWh/day]",
+        "Essential"
+      ],
+      "months": [
+        "Month",
+        "Generation [kWh/day]",
+        "Need [kWh/day]",
+        "Surplus [kWh]",
+        "Deficit [kWh]"
+      ]
+    },
+    "verdict": {
+      "grid": "The grid covers the annual deficit of {deficit} kWh.",
+      "autonomous": "The array covers the average demand in every month.",
+      "generator": "The generator covers an annual deficit of {deficit} kWh, with about {hours} equivalent full-load running hours.",
+      "unmet": "**The demand is not met:** {deficit} kWh per year are missing and there is no sufficient backup source."
+    },
+    "blockers": {
+      "unmet": "The demand is not met in every month.",
+      "discharge": "The battery bank cannot deliver the required power.",
+      "scope": "The electrical design of the batteries, charge controller, inverter and their protection is not covered."
+    }
+  }
+}

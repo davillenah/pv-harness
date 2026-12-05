@@ -110,6 +110,15 @@
    "sources": [
     "https://github.com/wind-python/windpowerlib"
    ]
-  }
- ]
+  },
+    {
+      "id": "R-011",
+      "date": "2026-12-05",
+      "topic": "CFD solver on Windows, trial run",
+      "question": "Does the native Windows build run a serial 2D steady case without MS-MPI?",
+      "finding": "The v2606 MinGW installer (unsigned; MD5 equal to the one in the download server feed) installs silently per user. Without MS-MPI the solvers do not start until libPstream.dll is replaced by the shipped libPstream.dll-dummy. blockMesh, checkMesh and simpleFoam then run serially.",
+      "status": "verified",
+      "sources": ["https://dl.openfoam.com/source/latest/OpenFOAM-windows-mingw.exe", "https://sourceforge.net/projects/openfoam/rss?path=/v2606"]
+    }
+  ]
 }

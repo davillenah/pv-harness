@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pvharness.core.errors import ManifestError
+from pvharness.core.installation import check_constraints
 from pvharness.core.language import DEFAULT
 from pvharness.core.module import Module
 from pvharness.core.storage import read_json
@@ -26,6 +27,7 @@ class Manifest:
     optional: tuple = ()  # outputs used when some module of the project publishes them
     systems: tuple = ()  # system types the module applies to; empty: all
     delivery: dict = field(default_factory=dict)  # language -> (folder, document) in a simulation
+    installation: dict = field(default_factory=dict)  # method and wording constraints
 
     def template_for(self, language):
         """The default template, or its translated sibling ``template.<language>.md``."""
@@ -57,10 +59,13 @@ def load_manifest(path):
     template = directory / data["template"]
     if not template.is_file():
         raise ManifestError(f"{data['id']}: template not found: {template}")
+    problem = check_constraints(data.get("installation", {}))
+    if problem:
+        raise ManifestError(f"{data['id']}: {problem}")
     return Manifest(data["id"], data["version"], data["title"], data["entry_point"], template,
                     tuple(data["requires"]), tuple(data["publishes"]), directory,
                     tuple(data.get("optional", ())), tuple(data.get("systems", ())),
-                    {k: tuple(v) for k, v in data.get("delivery", {}).items()})
+                    {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}))
 
 
 class Registry:

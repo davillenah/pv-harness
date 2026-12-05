@@ -63,3 +63,15 @@ until the user accepts its proposal, which must add a demand to those in force, 
 
 ## Issue state
 `python harness.py status <project>` shows `draft` while any module reports an open matter, with the list.
+
+## Installation
+
+`project.json` may describe the installation; every field is required when the section is present:
+
+```json
+"installation": {"mounting": "pitched-roof", "connection": "export", "phases": 1, "voltage": "low",
+                 "inverter": "string", "country": "XX"}
+```
+
+Allowed values are in `core/installation.py`. A module without a method for them is not calculated and is listed as an
+open matter. See `examples/`.

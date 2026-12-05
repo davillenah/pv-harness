@@ -1,0 +1,227 @@
+{
+  "project": {
+    "client": "Cliente de ejemplo",
+    "site": "Sitio de ejemplo",
+    "locality": "Localidad de ejemplo",
+    "province": "Provincia de ejemplo",
+    "country": "País de ejemplo"
+  },
+  "location": {
+    "latitude": -33.0,
+    "longitude": -64.0,
+    "standard_meridian": -60.0,
+    "time_zone_note": "UTC-4, dato de ejemplo",
+    "altitude_m": 200
+  },
+  "array": {
+    "tilt": 40.0,
+    "azimuth": 0.0,
+    "albedo": 0.2,
+    "mount_height_m": 6,
+    "structure_bearing": 90.0
+  },
+  "solar_constant_kw": 1.367,
+  "meteo": {
+    "source": "Datos sintéticos de ejemplo",
+    "tool": "Datos sintéticos",
+    "resolution_km": 5,
+    "resolution_deg": 0.05,
+    "ambient_temperature_source": "Datos sintéticos de ejemplo",
+    "ambient_temperature_c": [
+      23,
+      22,
+      20,
+      16,
+      13,
+      10,
+      9,
+      11,
+      14,
+      17,
+      19,
+      22
+    ],
+    "ghi_nasa": [
+      7.0,
+      6.1,
+      4.9,
+      3.7,
+      2.7,
+      2.2,
+      2.4,
+      3.3,
+      4.4,
+      5.4,
+      6.5,
+      7.1
+    ],
+    "ghi_annex": [
+      6.3,
+      5.49,
+      4.41,
+      3.33,
+      2.43,
+      1.98,
+      2.16,
+      2.97,
+      3.96,
+      4.86,
+      5.85,
+      6.39
+    ],
+    "annex_survey_decade": 1990,
+    "pvgis": {
+      "endpoint": "https://re.jrc.ec.europa.eu/api/v5_2/PVcalc",
+      "database": "PVGIS-SARAH2"
+    }
+  },
+  "reference_case": {
+    "station": "Estación de ejemplo",
+    "station_latitude_latex": "33^\\circ\\text{ S}",
+    "tilt": 30,
+    "azimuth": 0,
+    "monthly_r": [
+      0.93,
+      0.98,
+      1.05,
+      1.18,
+      1.33,
+      1.41,
+      1.36,
+      1.23,
+      1.1,
+      1.0,
+      0.95,
+      0.92
+    ],
+    "annual_r_azimuth_0": 1.15,
+    "annual_r_azimuth_30": 1.12
+  },
+  "method": {
+    "mean_day_numbers": [
+      17,
+      47,
+      75,
+      105,
+      135,
+      162,
+      198,
+      228,
+      258,
+      288,
+      318,
+      344
+    ],
+    "days_per_month": [
+      31,
+      28,
+      31,
+      30,
+      31,
+      30,
+      31,
+      31,
+      30,
+      31,
+      30,
+      31
+    ],
+    "integration_points": 721,
+    "min_cos_zenith": 0.05,
+    "optimum_search": {
+      "tilt_min": 0,
+      "tilt_max": 90,
+      "azimuth_min": 0,
+      "azimuth_max": 360
+    },
+    "tilt_sweep": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "azimuth_sweep": [
+      0,
+      15,
+      45,
+      60,
+      90
+    ],
+    "albedo_sweep": [
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "plateau_tolerance_pct": 1
+  },
+  "output_text": {
+    "month_short": [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic"
+    ],
+    "month_long": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "south": "S",
+    "north": "N",
+    "west": "O",
+    "east": "E",
+    "compass": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSO",
+      "SO",
+      "OSO",
+      "O",
+      "ONO",
+      "NO",
+      "NNO"
+    ],
+    "monthly_figure": {
+      "title": "Irradiación diaria media mensual – ejemplo",
+      "horizontal_label": "$\\bar H$ horizontal ({source})",
+      "poa_label": "$\\bar H_T$ plano β={tilt}°, acimut {azimuth}°",
+      "y_label": "kWh/m²·día"
+    },
+    "disc_figure": {
+      "title": "Disco de irradiación calculado – radio: inclinación β, ángulo: acimut desde el Norte",
+      "adopted_label": "Adoptado\nβ={tilt}°, A={azimuth}°\n{percent}%",
+      "colorbar_label": "% del máximo anual"
+    }
+  }
+}

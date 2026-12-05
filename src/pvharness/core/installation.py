@@ -1,0 +1,101 @@
+"""What kind of installation a project is, and which modules can work with it.
+
+A module declares in its manifest the installations its method covers and the ones its report wording assumes.
+Outside the method the module is not run: no other method is borrowed. Outside the wording the report is produced
+but stays an open matter.
+"""
+from dataclasses import dataclass
+
+from pvharness.core.errors import ProjectError
+from pvharness.core.parameters import ParameterReader
+
+DIMENSIONS = {
+    "mounting": ("existing-structure", "flat-roof", "pitched-roof", "ground", "carport", "facade", "floating",
+                 "tracker"),
+    "connection": ("zero-export", "export", "off-grid", "hybrid", "pumping"),
+    "phases": (1, 2, 3),
+    "voltage": ("low", "medium"),
+    "inverter": ("string", "micro", "optimizer", "central"),
+}
+CONNECTIONS = {"on-grid": ("zero-export", "export"), "off-grid": ("off-grid", "pumping"), "hybrid": ("hybrid",)}
+METHOD, WORDING = "method", "wording"
+
+NAMES = {"es": dict(mounting="montaje", connection="conexión", phases="fases", voltage="nivel de tensión",
+                    inverter="tipo de inversor", country="país"),
+         "en": dict(mounting="mounting", connection="connection", phases="phases", voltage="voltage level",
+                    inverter="inverter type", country="country")}
+MESSAGES = {
+    "es": dict(method="No hay método para {cases}: el documento no se calculó.",
+               needs="No se calculó porque necesita resultados de: {modules}.",
+               wording="La redacción del documento supone otra instalación ({cases}): debe revisarse."),
+    "en": dict(method="There is no method for {cases}: the document was not calculated.",
+               needs="Not calculated because it needs results of: {modules}.",
+               wording="The wording of the document assumes another installation ({cases}): it must be reviewed.")}
+
+
+@dataclass(frozen=True)
+class Installation:
+    mounting: str
+    connection: str
+    phases: int
+    voltage: str
+    inverter: str
+    country: str
+
+    def unmet(self, constraints):
+        """Dimensions whose value is not among those a module accepts."""
+        return [(name, getattr(self, name)) for name, accepted in constraints.items()
+                if getattr(self, name) not in accepted]
+
+    def describe(self):
+        return ", ".join(f"{name} {getattr(self, name)}" for name in (*DIMENSIONS, "country"))
+
+
+def parse(raw, system_type):
+    """The installation of a project, or None when the project does not declare one."""
+    if raw is None:
+        return None
+    reader = ParameterReader(raw, "project.installation")
+    values = {}
+    for name, allowed in DIMENSIONS.items():
+        value = reader.integer(name, 1) if name == "phases" else reader.text(name)
+        if value not in allowed:
+            raise ProjectError(f"project.installation.{name}: use one of {', '.join(map(str, allowed))}")
+        values[name] = value
+    if values["connection"] not in CONNECTIONS[system_type]:
+        raise ProjectError(f"project.installation.connection: a {system_type} system uses "
+                           f"{' or '.join(CONNECTIONS[system_type])}")
+    return Installation(**values, country=reader.text("country"))
+
+
+def check_constraints(constraints):
+    """Names and values a manifest uses must exist. Returns the first problem found, or None."""
+    for kind, dimensions in constraints.items():
+        if kind not in (METHOD, WORDING):
+            return f"unknown installation constraint {kind!r}"
+        for name, accepted in dimensions.items():
+            if name != "country" and name not in DIMENSIONS:
+                return f"unknown installation dimension {name!r}"
+            unknown = [v for v in accepted if name != "country" and v not in DIMENSIONS[name]]
+            if unknown:
+                return f"unknown {name}: {unknown}"
+    return None
+
+
+def _cases(unmet, language):
+    return "; ".join(f"{NAMES[language][name]} «{value}»" for name, value in unmet)
+
+
+def skip_reason(manifest, installation, missing, language):
+    """Why a module cannot run: no method for the installation, or a result nobody could calculate."""
+    if installation:
+        unmet = installation.unmet(manifest.installation.get(METHOD, {}))
+        if unmet:
+            return MESSAGES[language]["method"].format(cases=_cases(unmet, language))
+    sources = sorted({missing[name] for name in manifest.requires if name in missing})
+    return MESSAGES[language]["needs"].format(modules=", ".join(sources)) if sources else None
+
+
+def wording_matter(manifest, installation, language):
+    unmet = installation.unmet(manifest.installation.get(WORDING, {})) if installation else []
+    return MESSAGES[language]["wording"].format(cases=_cases(unmet, language)) if unmet else None

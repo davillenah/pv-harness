@@ -6,6 +6,7 @@
   "template": "template.md",
   "delivery": {"es": ["05_Sombras_y_Perdidas", "FV-MC-05_Sombras_y_Perdidas_Geometricas"],
                "en": ["05_Shading", "FV-MC-05_Shading_and_Losses"]},
+  "installation": {"method": {"mounting": ["existing-structure"]}},
   "requires": ["site.latitude", "array.tilt", "array.azimuth", "array.albedo", "solar.monthly", "layout.module_count",
                "layout.occupied_length", "layout.high_edge_rise", "array.configuration", "pv_module.length",
                "pv_module.width", "structure.geometry"],

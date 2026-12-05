@@ -1,0 +1,127 @@
+{
+  "note": "Invented values, only for tests",
+  "horizontal": {
+    "inputs": {
+      "meteo_data": {
+        "year_min": 2001,
+        "year_max": 2020
+      }
+    },
+    "outputs": {
+      "monthly": {
+        "fixed": [
+          {
+            "month": 1,
+            "H(i)_d": 7.0
+          },
+          {
+            "month": 2,
+            "H(i)_d": 6.1
+          },
+          {
+            "month": 3,
+            "H(i)_d": 4.9
+          },
+          {
+            "month": 4,
+            "H(i)_d": 3.7
+          },
+          {
+            "month": 5,
+            "H(i)_d": 2.7
+          },
+          {
+            "month": 6,
+            "H(i)_d": 2.2
+          },
+          {
+            "month": 7,
+            "H(i)_d": 2.4
+          },
+          {
+            "month": 8,
+            "H(i)_d": 3.3
+          },
+          {
+            "month": 9,
+            "H(i)_d": 4.4
+          },
+          {
+            "month": 10,
+            "H(i)_d": 5.4
+          },
+          {
+            "month": 11,
+            "H(i)_d": 6.5
+          },
+          {
+            "month": 12,
+            "H(i)_d": 7.1
+          }
+        ]
+      }
+    }
+  },
+  "plane": {
+    "inputs": {
+      "meteo_data": {
+        "year_min": 2001,
+        "year_max": 2020
+      }
+    },
+    "outputs": {
+      "monthly": {
+        "fixed": [
+          {
+            "month": 1,
+            "H(i)_d": 6.0
+          },
+          {
+            "month": 2,
+            "H(i)_d": 5.8
+          },
+          {
+            "month": 3,
+            "H(i)_d": 5.3
+          },
+          {
+            "month": 4,
+            "H(i)_d": 4.7
+          },
+          {
+            "month": 5,
+            "H(i)_d": 4.0
+          },
+          {
+            "month": 6,
+            "H(i)_d": 3.6
+          },
+          {
+            "month": 7,
+            "H(i)_d": 3.9
+          },
+          {
+            "month": 8,
+            "H(i)_d": 4.6
+          },
+          {
+            "month": 9,
+            "H(i)_d": 5.2
+          },
+          {
+            "month": 10,
+            "H(i)_d": 5.6
+          },
+          {
+            "month": 11,
+            "H(i)_d": 5.9
+          },
+          {
+            "month": 12,
+            "H(i)_d": 6.0
+          }
+        ]
+      }
+    }
+  }
+}

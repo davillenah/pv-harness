@@ -60,3 +60,14 @@ A narrow row of modules raised well above ground can be far outside it. The wind
 
 Published numeric values included coordinates. The brief now leaves out the namespace of values that locate the
 project; any new namespace of that kind must be added to the same filter.
+
+## FND-014 Generic engine, specific engineering
+
+Running invented projects of other installations showed that placement ignores row spacing, shading and wind have a
+single method, the electrical design is three phase only and several reports keep the wording of one structure and
+country even with neutral data.
+
+## FND-015 A first 2D CFD trial is feasible but is not a design method
+
+A generic inclined plate above the ground solves in minutes in serial. With uniform inflow, one mesh and residual
+targets not fully met, the values only illustrate the flow; they validate no coefficient.

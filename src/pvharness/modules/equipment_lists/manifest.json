@@ -7,6 +7,7 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["13_Listados_de_Materiales", "FV-LM-01_Listado_de_Materiales_y_Cables"],
                "en": ["13_Material_Lists", "FV-LM-01_Equipment_and_Cable_List"]},
+  "installation": {"method": {"inverter": ["string"]}},
   "requires": ["layout.module_count", "layout.dc_power", "pv_module.datasheet", "inverter.unit", "inverter.units",
                "dc.strings", "dc.section", "ac.feeder", "ac.ct_ratio", "structure.geometry"],
   "publishes": ["bom.materials", "bom.cables", "bom.pending_count"]

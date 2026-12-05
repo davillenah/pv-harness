@@ -7,6 +7,7 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["09_Dimensionamiento_y_Produccion", "FV-MC-09_Dimensionamiento_y_Produccion"],
                "en": ["09_Sizing_and_Production", "FV-MC-09_Sizing_and_Production"]},
+  "installation": {"wording": {"connection": ["zero-export"]}},
   "requires": [
     "solar.monthly",
     "solar.poa_daily",

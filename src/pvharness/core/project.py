@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from pvharness.core import installation
 from pvharness.core.errors import ProjectError
 from pvharness.core.hidden import INTERNAL
 from pvharness.core.parameters import ParameterReader
@@ -22,6 +23,7 @@ class Project:
     publish: dict
     directory: Path
     system_type: str = ON_GRID
+    installation: object = None  # core.installation.Installation, when the project declares it
 
     @classmethod
     def load(cls, directory):
@@ -33,7 +35,8 @@ class Project:
         return cls(reader.text("id"), reader.text("discipline"), tuple(reader.raw("modules")),
                    tuple(directory / p for p in reader.raw("imports", [])),
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
-                   reader.raw("publish", {}), directory, system)
+                   reader.raw("publish", {}), directory, system,
+                   installation.parse(reader.raw("installation", None), system))
 
     def inputs_path(self, module_id):
         return self.directory / "inputs" / f"{module_id}.json"

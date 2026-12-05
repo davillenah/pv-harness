@@ -4,7 +4,7 @@ import shutil
 from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
-from pvharness.core import clause_library, clauses, language, templating
+from pvharness.core import clause_library, clauses, installation, language, templating
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
@@ -76,6 +76,7 @@ class Pipeline:
         self.build = build_directory or (project.build_path if default else project.build_path / report_language)
         self.draw_figures = draw_figures
         self.services = Services(project.cache_path, transport)
+        self.skipped = {}  # module id -> why it was not calculated
 
     def run(self):
         """Always the complete pipeline. Repeats while a module asks to change an earlier decision."""
@@ -103,16 +104,30 @@ class Pipeline:
 
     def _pass(self):
         values = {SYSTEM_TYPE: self.project.system_type, **self._imported_values()}
-        reports = []
+        reports, missing, self.skipped = [], {}, {}
         for manifest in execution_order(self._manifests(), values):
+            reason = installation.skip_reason(manifest, self.project.installation, missing, self.language)
+            if reason:
+                self._skip(manifest, reason, missing)
+                continue
             report = self._run_module(manifest, values)
             values.update(report.envelope.values())
             reports.append(report)
         return reports
 
+    def _skip(self, manifest, reason, missing):
+        """A module without a method leaves no document, and neither do those that need its results."""
+        self.skipped[manifest.id] = reason
+        missing.update({name: manifest.id for name in manifest.publishes})
+        shutil.rmtree(self.build / manifest.id, ignore_errors=True)
+
     def _previous_envelopes(self):
         paths = {m.id: self.build / m.id / OUTPUTS_FILE for m in self._manifests()}
         return {key: load_envelope(read_json(path)) for key, path in paths.items() if path.exists()}
+
+    def _open_matters(self, manifest, module, parameters, results):
+        wording = installation.wording_matter(manifest, self.project.installation, self.language)
+        return [*module.blockers(parameters, results), *([wording] if wording else [])]
 
     def _finish(self, reports, before):
         """Only a settled design is compared, published and exported."""
@@ -155,7 +170,7 @@ class Pipeline:
         self._write_assets(manifest, module, parameters, results, target / "assets")
         return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
                          proposals=module.proposals(parameters, results),
-                         blockers=module.blockers(parameters, results))
+                         blockers=self._open_matters(manifest, module, parameters, results))
 
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""
@@ -179,6 +194,7 @@ class Pipeline:
     def _write_status(self, reports):
         """The set of documents is issuable only when no module reports an open matter."""
         blockers = {r.module_id: r.blockers for r in reports if r.blockers}
+        blockers.update({module_id: [reason] for module_id, reason in self.skipped.items()})
         write_json(self.build / STATUS_FILE, dict(state=DRAFT if blockers else ISSUABLE, blockers=blockers))
 
     def _write_exchange(self, reports):
