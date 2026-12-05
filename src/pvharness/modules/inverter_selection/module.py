@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.inverter_selection import domain, figures, parameters, record
 from pvharness.modules.inverter_selection.presenter import Presenter
@@ -33,11 +34,28 @@ def gather(r):
                    conditions["peak_irradiance_w_m2"], generator)
 
 
+def _load_profile(load):
+    profile = dict(name=load.name, short_name=load.short_name, power_kw=load.power_kw)
+    declared = dict(efficiency=load.efficiency, power_factor=load.power_factor)
+    return {**profile, **{name: value for name, value in declared.items() if value is not None}}
+
+
+def _check_phases(p, phases):
+    """Every candidate must feed the installation; an undeclared inverter is taken as three phase."""
+    if phases is None:
+        return
+    wrong = [i.id for i in p.inverters if i.data.get("phases", 3) != phases]
+    if wrong:
+        raise ParameterError(f"inverter-selection.inverters {', '.join(wrong)}: phases differ from the installation "
+                             f"({phases})")
+
+
 class InverterSelectionModule(Module):
     def parse(self, raw):
         return parameters.parse(raw)
 
     def compute(self, p, requirements):
+        _check_phases(p, requirements.get("installation.phases"))
         context = gather(requirements)
         return Results(context, domain.run(p, context.plane, context.months, context.generator))
 
@@ -55,8 +73,7 @@ class InverterSelectionModule(Module):
                 Output("inverter.efficiency", unit.value("efficiency_euro_pct") / 100, "-", "declared"),
                 Output("inverter.clipping", clipping, "%"),
                 Output("array.string_plan", [list(i) for i in study.string_plan], "-"),
-                Output("load.profile", dict(name=p.load.name, short_name=p.load.short_name,
-                                            power_kw=p.load.power_kw), "kW", "input"),
+                Output("load.profile", _load_profile(p.load), "kW", "input"),
                 Output("site.grid", dict(p.grid), "-", "input"),
                 Output("site.country", p.country, "-", "input")]
 

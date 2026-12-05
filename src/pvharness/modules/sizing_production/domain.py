@@ -84,6 +84,22 @@ def used_fraction(window_h, months, energy):
     return used / sum(energy)
 
 
+@dataclass(frozen=True)
+class Coverage:
+    """Yearly demand at the supply and the largest share of it the production could cover."""
+    demand_low_kwh: float
+    demand_high_kwh: float
+    low_pct: float
+    high_pct: float
+
+
+def coverage(demand, efficiency, energy_kwh):
+    """Upper bound: it assumes the load takes every produced kilowatt hour."""
+    low, high = (demand.hours_per_year * kw / efficiency
+                 for kw in (demand.consumption_low_kw, demand.consumption_high_kw))
+    return Coverage(low, high, min(1.0, energy_kwh / high) * 100, min(1.0, energy_kwh / low) * 100)
+
+
 def run(parameters, system):
     months = system.months
     fixed = fixed_losses(parameters, system)

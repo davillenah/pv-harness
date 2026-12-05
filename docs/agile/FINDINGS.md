@@ -71,3 +71,14 @@ country even with neutral data.
 
 A generic inclined plate above the ground solves in minutes in serial. With uniform inflow, one mesh and residual
 targets not fully met, the values only illustrate the flow; they validate no coefficient.
+
+## FND-016 A load rated at its output draws more from the supply
+
+The metering current was calculated from the rated power of the load with unity power factor. With a declared
+conversion efficiency and power factor the supply current is higher by the inverse of their product. Fixed in US-025.
+
+## FND-017 Secondary material suggests a wider yearly variability
+
+Material copied from another harness, pending review, gives a root-sum-of-squares P90 method that matches the
+production module, and ranges of interannual irradiance variability that depend on the climate. A project assumption
+below the range of its climate makes P90 optimistic (CHG-041).

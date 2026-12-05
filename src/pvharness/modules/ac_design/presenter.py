@@ -21,6 +21,8 @@ class Presenter:
                     load=number(context.source.load_kw, 0), icc=compact(p.protection.short_circuit_ka),
                     earthing=p.earthing_system, voltage=compact(p.nominal_voltage_v),
                     current=number(study.load_current_a, 0),
+                    efficiency=compact(round(context.source.load_efficiency * 100, 1)),
+                    pf=number(context.source.load_power_factor),
                     ct=f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}")
 
     def markers(self):

@@ -190,8 +190,14 @@
   "load": {
    "type": "object",
    "properties": {
+    "efficiency": {
+     "type": "number"
+    },
     "name": {
      "type": "string"
+    },
+    "power_factor": {
+     "type": "number"
     },
     "power_kw": {
      "type": "number"
@@ -201,7 +207,9 @@
     }
    },
    "required": [
+    "efficiency",
     "name",
+    "power_factor",
     "power_kw",
     "short_name"
    ],

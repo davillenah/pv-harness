@@ -28,3 +28,6 @@
   specification (CHG-024); open: CHG-028 to CHG-033.
 - Native Windows OpenFOAM installed and tried in 2D, kept outside the repository (R-011, FND-015).
 - Row spacing on horizontal surfaces and surfaces with their own plane (US-023, CHG-028); open: CHG-034 to CHG-036.
+- Single phase AC design, residential electrical example and shade between rows (US-024); open: CHG-037 to CHG-039.
+- Supply data of the main load, yearly demand coverage and value of a known tariff (US-025); reference data of
+  another harness kept in the private library; open: CHG-040 to CHG-043.

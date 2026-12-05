@@ -25,10 +25,18 @@ class Presenter:
         rows += [table_row(name, value) for name, value in zip(self.text["indicators"], self._values())]
         return "\n".join(rows)
 
+    def _conclusion(self, state):
+        """A known tariff gives the value of the first year even when the indicators cannot be evaluated."""
+        conclusion = self.text["conclusion"][state]
+        if self.study.indicators is not None or self.p.tariff is None:
+            return conclusion
+        return conclusion + " " + self.text["tariff_known"].format(
+            tariff=number(self.p.tariff, 3), value=grouped(self.plant.energy_kwh * self.p.tariff))
+
     def markers(self):
         state = "loaded" if self.study.indicators is not None else "pending"
         return {
             "KWP": number(self.plant.kwp), "E1": grouped(self.plant.energy_kwh), "YEARS": str(self.plant.years),
             "ACCUMULATED": grouped(self.study.accumulated), "DATA_STATUS": self.text["status"][state],
-            "TABLE_INDICATORS": self._table(), "CONCLUSION": self.text["conclusion"][state],
+            "TABLE_INDICATORS": self._table(), "CONCLUSION": self._conclusion(state),
         }

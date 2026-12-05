@@ -53,7 +53,8 @@
       "mode": {
         "auto": "Automatic",
         "manual": "Manual"
-      }
+      },
+      "row_shading": "Spaced rows lose {loss} % of the annual in-plane irradiation to direct shade between rows (geometric only). There is no shading report for this installation and production does not deduct it."
     },
     "clauses": {
       "sizing_basis": "The array power is limited by the available surface, {AVAILABLE_LENGTH} m by {AVAILABLE_WIDTH} m; for this reason the sizing is solved by available area."

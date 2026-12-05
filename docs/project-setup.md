@@ -86,3 +86,11 @@ open matter. See `examples/`.
 
 An area of `array-layout.implantation` may give `tilt_deg` and `azimuth_deg`. It is placed with them, and the set stays
 a draft (wording in `output_text.areas.other_planes`) because energy, shading and strings use a single plane.
+
+## Single phase
+
+A single phase installation declares `phases` in every inverter candidate. The AC design computes it, but its template
+is written for three phases, so the set stays a draft until that wording is adapted.
+
+When rows are spaced, `array-layout.output_text.areas.row_shading` states the estimated direct shade between rows as an
+open matter.

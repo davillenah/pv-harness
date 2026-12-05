@@ -1,0 +1,66 @@
+{
+  "feeder": {
+    "conductor": "Copper, XLPE insulation"
+  },
+  "output_text": {
+    "load": "{name}, {power} kW",
+    "yes": "met",
+    "no": "**not met**",
+    "feeder_ok": "With the maximum length of {length} m, the voltage drop ({drop} %) meets the {limit} % limit.",
+    "feeder_fail": "**With {length} m, the voltage drop ({drop} %) exceeds the {limit} % limit.**",
+    "board": "The feeders connect at the switchboard of the installation through a {main} A main breaker ({units} × {breaker} A). The generation power is {ac} kW and the demand considered {load} kW.",
+    "metering": "A meter with one current transformer of ratio {ct} A at the service entrance measures the {load} kW demand at {voltage} V ({current} A).",
+    "conclusion_ok": "The {section} mm² feeder and {breaker} A protection comply with {length} m, {icc} kA and an {earthing} system.",
+    "conclusion_fail": "**The {section} mm² feeder with a {breaker} A protection does not meet all the verifications**; the catalogue of conductors or protections must be extended.",
+    "figure": {
+      "sequence": [
+        [
+          "Inverter current",
+          "nominal and maximum I"
+        ],
+        [
+          "Conductor and protection",
+          "Ib ≤ In ≤ Iz"
+        ],
+        [
+          "Voltage drop",
+          "project limit"
+        ],
+        [
+          "Short circuit",
+          "prospective current"
+        ],
+        [
+          "Earthing arrangement",
+          "RCD and R_A"
+        ],
+        [
+          "Metering and zero export",
+          "CT + relay 32"
+        ]
+      ],
+      "limit": "limit {value} %",
+      "length": "Feeder length [m]",
+      "drop": "Voltage drop [%]",
+      "drop_title": "Voltage drop of the {section} mm² feeder with {current} A",
+      "line": {
+        "generator": "PV array",
+        "inverter": "Inverter {index}",
+        "inverter_sub": "{power} kW",
+        "breaker": "2P breaker {breaker} A",
+        "rcd": "+ RCD {rcd} mA",
+        "dc": "DC",
+        "bus": "Switchboard busbars",
+        "load": "Demand",
+        "battery": "Battery bank",
+        "battery_sub": "(future)",
+        "utility": "Utility",
+        "utility_sub": "{voltage} V 1Ph+N · {earthing}",
+        "relay": "Reverse power relay (32)",
+        "relay_sub": "zero export backup",
+        "title": "Simplified single-line diagram",
+        "ct": "CT {ct} A"
+      }
+    }
+  }
+}

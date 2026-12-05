@@ -43,6 +43,9 @@ class Load:
     name: str
     short_name: str
     power_kw: float
+    # conversion efficiency and power factor at the supply; None when the declared power is the supply power
+    efficiency: object = None
+    power_factor: object = None
 
 
 @dataclass(frozen=True)
@@ -62,6 +65,8 @@ def _inverter(reader):
     data = {name: reader.number(name, -60) for name in INVERTER_NUMBERS}
     if data["mppt_used"] > data["mppt_count"]:
         raise ParameterError(f"inverter {reader.text('id')}: mppt_used exceeds mppt_count")
+    if reader.raw("phases", None) is not None:
+        data["phases"] = reader.integer("phases", 1)
     return Inverter(reader.text("id"), reader.text("brand"), reader.text("model"), reader.text("protection"), data)
 
 
@@ -73,6 +78,12 @@ def _configuration(reader, catalogue):
                          reader.integer("removed_modules", 0))
 
 
+def _load(reader):
+    optional = {name: reader.number(name, 0.5, 1) for name in ("efficiency", "power_factor")
+                if reader.raw(name, None) is not None}
+    return Load(reader.text("name"), reader.text("short_name"), reader.number("power_kw", 0.1), **optional)
+
+
 def parse(raw):
     root = ParameterReader(raw, "inverter-selection")
     inverters = tuple(_inverter(item) for item in root.items("inverters"))
@@ -81,7 +92,7 @@ def parse(raw):
     load, losses = root.section("load"), root.section("losses")
     return Parameters(
         root.text("country"), root.section("grid").data,
-        Load(load.text("name"), load.text("short_name"), load.number("power_kw", 0.1)),
+        _load(load),
         Losses(losses.number("dc_factor", 0.5, 1), losses.number("cell_rise_k", 0, 20),
                losses.number("irradiance_boost", 1, 1.5)),
         root.number("max_dc_ac", 1, 2), root.section("specification").data, inverters, configurations,

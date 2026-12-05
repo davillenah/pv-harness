@@ -14,7 +14,8 @@ def _drop_curve(parameters, context, study, directory):
                for i in range(LENGTH_SAMPLES)]
 
     def percent(length):
-        drop = domain.voltage_drop(context.source.iac_max_a, length, study.cable.resistance_ohm_km)
+        drop = domain.voltage_drop(context.source.iac_max_a, length, study.cable.resistance_ohm_km,
+                                   context.source.phases)
         return drop / context.source.line_voltage_v * 100
 
     figure, axis = plt.subplots(figsize=(9, 3.8))

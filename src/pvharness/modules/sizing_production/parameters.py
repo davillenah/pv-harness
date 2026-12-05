@@ -27,10 +27,19 @@ class Degradation:
 
 
 @dataclass(frozen=True)
+class Demand:
+    """Yearly use of the main load: running hours and the range of its consumption while running."""
+    hours_per_year: float
+    consumption_low_kw: float
+    consumption_high_kw: float
+
+
+@dataclass(frozen=True)
 class Use:
     windows_h: tuple
     usage_hours: tuple
     pr_offsets: tuple
+    demand: object = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +52,14 @@ class Parameters:
     use: Use
     irradiance_database: str
     text: dict
+
+
+def _demand(use):
+    if use.raw("demand", None) is None:
+        return None
+    reader = use.section("demand")
+    low = reader.number("consumption_low_kw", 0.001)
+    return Demand(reader.number("hours_per_year", 1, 8784), low, reader.number("consumption_high_kw", low))
 
 
 def parse(raw):
@@ -65,5 +82,5 @@ def parse(raw):
         exceedance,
         Degradation(degradation.number("first_year_pct", 0, 20), degradation.number("annual_pct", 0, 10), years,
                     report),
-        Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets")),
+        Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
         root.text("irradiance_database"), root.section("output_text").data)

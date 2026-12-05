@@ -4,16 +4,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.errors import ParameterError
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from pvharness.core.simulation import simulate
 from pvharness.core.storage import read_json
+from tests.support import edit_json
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
-    "residential-pitched-roof": (BASE, {"shading"}),
+    "residential-pitched-roof": (BASE | {"inverter-selection", "dc-design", "ac-design"}, {"shading"}),
     "commercial-flat-roof": (BASE, {"shading"}),
     "ground-mounted": (BASE, {"shading"}),
     "carport": (BASE, {"shading"}),
@@ -64,6 +66,12 @@ class SurfacesAndRowsTest(unittest.TestCase):
             self.assertGreater(len(rows), 1)
             self.assertGreater(rows[1] - rows[0], depth * 1.3)
 
+    def test_the_shade_between_rows_is_stated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("ground-mounted", "en", temp)
+            layout = next(r for r in reports if r.module_id == "array-layout")
+            self.assertTrue(any("annual in-plane irradiation" in b for b in layout.blockers))
+
     def test_each_surface_keeps_its_plane_and_stays_open(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "en", temp)
@@ -72,6 +80,24 @@ class SurfacesAndRowsTest(unittest.TestCase):
             self.assertEqual(areas[1]["azimuth_deg"], 270.0)
             self.assertNotIn("azimuth_deg", areas[0])
             self.assertTrue(any("Roof slope 2" in b for b in layout.blockers))
+
+
+class SinglePhaseTest(unittest.TestCase):
+    def test_the_residential_feeder_is_single_phase(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("residential-pitched-roof", "es", temp)
+            ac = next(r for r in reports if r.module_id == "ac-design")
+            self.assertEqual(ac.envelope.values()["ac.feeder"]["voltage_v"], 230)
+            self.assertTrue(any("fases «1»" in b for b in ac.blockers))
+
+    def test_an_inverter_of_other_phases_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "project"
+            shutil.copytree(EXAMPLES / "residential-pitched-roof", target)
+            edit_json(target / "inputs" / "inverter-selection.json", lambda d: d["inverters"][0].update(phases=3))
+            with self.assertRaisesRegex(ParameterError, "phases differ"):
+                Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
+                         transport=SyntheticTransport()).run()
 
 
 class ExampleProjectsTest(unittest.TestCase):

@@ -23,6 +23,9 @@ class Day:
     hour_angle: object
     irradiance: object
     step_h: float
+    beam: object = None  # part of the irradiance that comes straight from the sun
+    sun_up: object = None  # sine of the solar altitude
+    sun_facing: object = None  # horizontal component of the sun direction towards the azimuth of the plane
 
 
 def mean_day(month, plane):
@@ -43,6 +46,8 @@ def mean_day(month, plane):
     incidence = math.sin(tilt) * (math.cos(azimuth) * north + math.sin(azimuth) * east) + math.cos(tilt) * zenith
     lit = (zenith > MINIMUM_COSINE) & (incidence > 0)
     beam_ratio = np.where(lit, incidence / np.maximum(zenith, MINIMUM_COSINE), 0)
-    on_plane = ((total - diffuse) * beam_ratio + diffuse * (1 + math.cos(tilt)) / 2
+    beam = (total - diffuse) * beam_ratio
+    facing = math.cos(azimuth) * north + math.sin(azimuth) * east
+    on_plane = (beam + diffuse * (1 + math.cos(tilt)) / 2
                 + total * plane.albedo * (1 - math.cos(tilt)) / 2)
-    return Day(omega, on_plane, (omega[1] - omega[0]) / 15.0)
+    return Day(omega, on_plane, (omega[1] - omega[0]) / 15.0, beam, zenith, facing)

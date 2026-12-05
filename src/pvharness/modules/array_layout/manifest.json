@@ -7,6 +7,7 @@
   "delivery": {"es": ["03_Implantacion_y_Layout", "FV-MC-03_Implantacion_y_Layout"],
                "en": ["03_Layout", "FV-MC-03_Array_Layout"]},
   "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground"]}, "wording": {"mounting": ["existing-structure"]}},
+  "optional": ["solar.monthly", "array.albedo"],
   "requires": ["array.tilt", "array.azimuth", "site.latitude", "site.longitude", "structure.geometry",
                "pv_module.model", "pv_module.power", "pv_module.length", "pv_module.width", "array.configuration"],
   "publishes": ["layout.option", "layout.module_count", "layout.dc_power", "layout.pitch", "layout.occupied_length",

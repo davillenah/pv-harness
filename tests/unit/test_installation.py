@@ -21,9 +21,9 @@ class InstallationTest(unittest.TestCase):
 
     def test_a_module_without_a_method_says_why(self):
         manifest = Registry.discover().get("ac-design")
-        project = installation.parse(RAW, "on-grid")
+        project = installation.parse(dict(RAW, phases=2), "on-grid")
         reason = installation.skip_reason(manifest, project, {}, "en")
-        self.assertIn("phases «1»", reason)
+        self.assertIn("phases «2»", reason)
 
     def test_missing_results_are_traced_to_their_module(self):
         manifest = Registry.discover().get("array-layout")

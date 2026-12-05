@@ -14,6 +14,8 @@ Wording may quote results with `{name}` fields.
 | `ac-design` | `feeder`, `protection`, `metering`, `earthing_system`, `nominal_voltage_v` |
 | `sizing-production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
 | `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
+| `inverter-selection` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
+| `sizing-production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
 | `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
 | `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
 

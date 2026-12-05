@@ -8,7 +8,9 @@
     "capex": {},
     "discount_rate": {},
     "opex_annual": {},
-    "tariff": {},
+    "tariff": {
+     "type": "number"
+    },
     "tariff_escalation": {
      "type": "number"
     }
@@ -75,6 +77,9 @@
      ],
      "additionalProperties": false
     },
+    "tariff_known": {
+     "type": "string"
+    },
     "undefined": {
      "type": "string"
     },
@@ -89,6 +94,7 @@
     "over",
     "per_kwh",
     "status",
+    "tariff_known",
     "undefined",
     "years"
    ],

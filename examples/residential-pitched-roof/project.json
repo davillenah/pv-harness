@@ -14,7 +14,10 @@
     "solar-resource",
     "module-selection",
     "array-layout",
-    "shading"
+    "shading",
+    "inverter-selection",
+    "dc-design",
+    "ac-design"
   ],
   "publish": {}
 }

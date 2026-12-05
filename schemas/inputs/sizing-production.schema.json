@@ -86,6 +86,9 @@
       "type": "string"
      }
     },
+    "demand": {
+     "type": "string"
+    },
     "exceedance_headers": {
      "type": "array",
      "items": {
@@ -349,6 +352,7 @@
     "calculated",
     "coverage_headers",
     "degradation_headers",
+    "demand",
     "exceedance_headers",
     "figure",
     "inverters",
@@ -414,6 +418,26 @@
   "use": {
    "type": "object",
    "properties": {
+    "demand": {
+     "type": "object",
+     "properties": {
+      "consumption_high_kw": {
+       "type": "number"
+      },
+      "consumption_low_kw": {
+       "type": "number"
+      },
+      "hours_per_year": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "consumption_high_kw",
+      "consumption_low_kw",
+      "hours_per_year"
+     ],
+     "additionalProperties": false
+    },
     "pr_offsets": {
      "type": "array",
      "items": {
@@ -434,6 +458,7 @@
     }
    },
    "required": [
+    "demand",
     "pr_offsets",
     "usage_hours",
     "windows_h"
