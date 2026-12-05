@@ -28,6 +28,7 @@ archive: edits there have no effect.
 They were authored once from the legacy texts with temporary scripts. No code of the harness writes templates.
 
 ## Pending
+The list of work is `docs/agile/PRODUCT_BACKLOG.md`. Notes on the migration:
 - English reports exist (`--lang en`); the translation has not been reviewed by a person.
 - `azimut.png` (memo 1) is a hand-annotated photo that still shows 31°; the adopted azimuth is 28°.
 - `diagrama-de-secuencia.jpg` (memo 1) is a Spanish image, also used by the English report.

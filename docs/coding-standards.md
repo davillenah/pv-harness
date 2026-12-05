@@ -23,4 +23,4 @@ The engine uses the standard library only. A new third-party dependency needs an
 - Legacy Spanish keys survive only inside `record.py` adapters.
 
 ## Definition of done
-Tests added and passing, documentation updated, templates untouched unless requested, audit requested.
+See `docs/agile/DEFINITION_OF_DONE.md`.
