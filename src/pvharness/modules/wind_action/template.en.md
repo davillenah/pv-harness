@@ -56,7 +56,7 @@ The methodology applies the CIRSOC 102-25 regulation (articles 2.4.3 and 5.5) to
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence of the wind action](./assets/secuencia_viento.png){ width=100% }
+![Calculation sequence of the wind action](./assets/wind_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the wind action.
@@ -116,7 +116,7 @@ $C_{N} > 0$ is a downward pressure and $C_{N} < 0$ a suction (uplift). The coeff
 
 Figures 2.4-4 and 5.5-1 are valid for $@@RATIO_LOW@@ \leq h/L \leq @@RATIO_HIGH@@$. @@RANGE_NOTE@@
 
-![Section of the array with the wind action](./assets/seccion_viento.png){ width=65% }
+![Section of the array with the wind action](./assets/wind_section.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Section of the array with the wind action.
@@ -143,7 +143,7 @@ These analyses are developed in specific complementary reports.
 
 Strength velocity pressure: $q_h \cdot G = @@QH_G@@$ kPa; the pressures in the table are the equivalent service ones. Zone B affects the edges of the array (perimeter strips and end modules) and zone C the fasteners in the edge strip, where the suction reaches @@SUCTION_FASTENER@@ kPa.
 
-![Net design pressures by zone of the array](./assets/presiones_zonas.png){ width=80% }
+![Net design pressures by zone of the array](./assets/zone_pressures.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Net design pressures by zone of the array.
@@ -172,7 +172,7 @@ The overturning moment comes from the difference between the windward and leewar
 
 The global suction (@@UPLIFT_KN@@ kN, service) is compared with the self-weight (@@DEAD_KN@@ kN): the array together with its supports **works in net tension** under wind, and the fixing to the existing structure must balance the difference. The structural engineer must combine the **strength** loads with the combinations of Appendix B of CIRSOC 102-25 (for example, $1.2D + 1.0W$ and $0.9D + 1.0W_{\uparrow}$) and verify both the suction and the downward pressure on the existing structure.
 
-![Global wind uplift against the self-weight of the array](./assets/levantamiento_vs_peso.png){ width=65% }
+![Global wind uplift against the self-weight of the array](./assets/uplift_vs_weight.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Global wind uplift against the self-weight of the array.
@@ -200,7 +200,7 @@ This is the verification deferred in report FV-MC-02. The adopted module (@@MODU
 
 @@VERDICT_TEXT@@
 
-![Design suction by zone against the rear design capacity of the module](./assets/capacidad_vs_succion.png){ width=75% }
+![Design suction by zone against the rear design capacity of the module](./assets/capacity_vs_suction.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Design suction by zone against the rear design capacity of the module.
@@ -284,19 +284,19 @@ Points to resolve:
 
 ### Pressures and forces
 
-![Zone pressures](./assets/presiones_zonas.png)
+![Net design pressures by zone of the array](./assets/zone_pressures.png)
 
-![Uplift against weight](./assets/levantamiento_vs_peso.png)
+![Global wind uplift against the self-weight of the array](./assets/uplift_vs_weight.png)
 
-![Capacity against suction](./assets/capacidad_vs_succion.png)
+![Design suction by zone against the rear design capacity of the module](./assets/capacity_vs_suction.png)
 
 ### Action diagram
 
-![Wind section](./assets/seccion_viento.png)
+![Section of the array with the wind action](./assets/wind_section.png)
 
 ### Calculation diagrams
 
-![Wind sequence](./assets/secuencia_viento.png)
+![Calculation sequence of the wind action](./assets/wind_sequence.png)
 
 ## Anexo C - Variable traceability
 

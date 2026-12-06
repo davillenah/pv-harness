@@ -1,0 +1,21 @@
+{
+  "headers": [
+    "Month",
+    "Loss [%]"
+  ],
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "limits": "The shade between rows is geometric on direct irradiation only: the electrical effect of partial shade and the diffuse irradiation hidden by the rows remain to be evaluated."
+}

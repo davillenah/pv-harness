@@ -34,7 +34,7 @@ La metodología determina el porcentaje de la irradiación global anual que pier
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia del método de Wallace para el cálculo de pérdidas por sombras](./assets/w_secuencia_wallace.png){ width=100% }
+![Secuencia del método de Wallace para el cálculo de pérdidas por sombras](./assets/w_wallace_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Secuencia del método de Wallace para el cálculo de pérdidas por sombras.
@@ -93,7 +93,7 @@ No se incluyen los siguientes análisis:
 
 @@ABACUS@@
 
-![Ábaco de asoleamiento con el perfil de obstáculos visto desde el primer módulo](./assets/w_abaco_perfil.png){ width=85% }
+![Ábaco de asoleamiento con el perfil de obstáculos visto desde el primer módulo](./assets/w_profile_chart.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Ábaco de asoleamiento con el perfil de obstáculos visto desde el primer módulo.
@@ -113,7 +113,7 @@ Figura 3. Ábaco de asoleamiento con el perfil de obstáculos visto desde el pri
 
 @@TABLE_GROUPS@@
 
-![Pérdida por sombras según la posición a lo largo del campo (método de Wallace)](./assets/w_perdida_por_grupo.png){ width=75% }
+![Pérdida por sombras según la posición a lo largo del campo (método de Wallace)](./assets/w_loss_by_group.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Pérdida por sombras según la posición a lo largo del campo (método de Wallace).
@@ -138,7 +138,7 @@ La memoria FV-MC-05 calcula la pérdida por trazado de rayos sobre las component
 
 @@TABLE_COMPARISON@@
 
-![Comparación entre el trazado de rayos (FV-MC-05) y el método de Wallace (FV-MC-05-W)](./assets/w_comparacion_metodos.png){ width=70% }
+![Comparación entre el trazado de rayos (FV-MC-05) y el método de Wallace (FV-MC-05-W)](./assets/w_method_comparison.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Comparación entre el trazado de rayos (FV-MC-05) y el método de Wallace (FV-MC-05-W).
@@ -182,19 +182,19 @@ Como criterio de uso, el método de Wallace resulta adecuado como cota superior 
 
 ### Emplazamiento
 
-![Zona de implantación](./assets/zona_de_implantacion.png)
+![Imagen aérea de la zona de implantación](./assets/zona_de_implantacion.png)
 
 ### Ábaco y perfil de obstáculos
 
-![Ábaco con perfil](./assets/w_abaco_perfil.png)
+![Ábaco de asoleamiento con el perfil de obstáculos visto desde el primer módulo](./assets/w_profile_chart.png)
 
 ### Resultados
 
-![Pérdida por grupo](./assets/w_perdida_por_grupo.png)
+![Pérdida por sombras según la posición a lo largo del campo (método de Wallace)](./assets/w_loss_by_group.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia](./assets/w_secuencia_wallace.png)
+![Secuencia del método de Wallace para el cálculo de pérdidas por sombras](./assets/w_wallace_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

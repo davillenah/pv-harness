@@ -51,7 +51,7 @@ La metodología adoptada determina el número de módulos por string que respeta
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo del diseño eléctrico de corriente continua](./assets/secuencia_dc.png){ width=100% }
+![Secuencia de cálculo del diseño eléctrico de corriente continua](./assets/dc_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo del diseño eléctrico de corriente continua.
@@ -134,7 +134,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 El rango admisible es de @@N_MIN_FULL@@ a @@N_MAX@@ módulos por string. Se adoptan strings de **@@LENGTHS@@ módulos**; los @@N@@ módulos se reparten así: @@PLAN@@. @@PARALLEL_SENTENCE@@
 
-![Tensión del string frente a la ventana de operación del inversor](./assets/ventana_tension.png){ width=80% }
+![Tensión del string frente a la ventana de operación del inversor](./assets/voltage_window.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Tensión del string frente a la ventana de operación del inversor.
@@ -152,7 +152,7 @@ Los módulos se numeran del 1 al @@N@@ a lo largo de los @@STRUCTURE_LENGTH@@ m 
 
 @@STRING_CHECK@@
 
-![Agrupación de los @@N@@ módulos en @@STRING_COUNT@@ strings conectados a los inversores](./assets/topologia_strings.png){ width=100% }
+![Agrupación de los @@N@@ módulos en @@STRING_COUNT@@ strings conectados a los inversores](./assets/string_topology.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Agrupación de los @@N@@ módulos en @@STRING_COUNT@@ strings conectados a los inversores.
@@ -174,7 +174,7 @@ Conductor solar de cobre estañado, doble aislación, con resistencia a la intem
 
 @@SECTION_COMMENT@@
 
-![Caída de tensión de cada string con cable de @@SECTION@@ mm²](./assets/caida_tension_strings.png){ width=75% }
+![Caída de tensión de cada string con cable de @@SECTION@@ mm²](./assets/string_voltage_drop.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Caída de tensión de cada string con cable de @@SECTION@@ mm².
@@ -241,17 +241,17 @@ La ubicación de los inversores y las longitudes de los strings se confirmarán 
 
 ### Configuración de strings
 
-![Topologia strings](./assets/topologia_strings.png)
+![Agrupación de los @@N@@ módulos en @@STRING_COUNT@@ strings conectados a los inversores](./assets/string_topology.png)
 
 ### Verificaciones de tensión y caída
 
-![Ventana tension](./assets/ventana_tension.png)
+![Tensión del string frente a la ventana de operación del inversor](./assets/voltage_window.png)
 
-![Caida tension strings](./assets/caida_tension_strings.png)
+![Caída de tensión de cada string con cable de @@SECTION@@ mm²](./assets/string_voltage_drop.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia dc](./assets/secuencia_dc.png)
+![Secuencia de cálculo del diseño eléctrico de corriente continua](./assets/dc_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

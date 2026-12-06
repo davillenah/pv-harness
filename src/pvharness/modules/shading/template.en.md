@@ -38,7 +38,7 @@ The methodology calculates, hour by hour and module by module, whether the Sun i
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence for shading and geometric losses](./assets/secuencia_sombras.png){ width=100% }
+![Calculation sequence for shading and geometric losses](./assets/shading_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Calculation sequence for shading and geometric losses.
@@ -114,13 +114,13 @@ These analyses are developed in specific complementary reports.
 
 The most affected modules are the first ones at the @@SECTOR@@; the shadow occurs with a low Sun in the north during winter and at sunrise or sunset.
 
-![Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@](./assets/trayectoria_solar.png){ width=60% }
+![Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@](./assets/sun_path.png){ width=60% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@.
 :::
 
-![Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules](./assets/perdida_vs_altura.png){ width=70% }
+![Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules](./assets/loss_vs_height.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules.
@@ -149,7 +149,7 @@ Any equipment or structure installed in the future (masts, luminaires, antennas)
 | Incidence angle loss | @@INCIDENCE_PCT@@ % |
 | Horizon | No relevant obstructions, except @@OBSTACLES@@ |
 
-![Summary of geometric and shading losses](./assets/resumen_perdidas.png){ width=65% }
+![Summary of geometric and shading losses](./assets/loss_summary.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Summary of geometric and shading losses.
@@ -186,19 +186,19 @@ The results do not consider electrical mismatch effects under partial shading; t
 
 ### Site
 
-![Installation area](./assets/zona_de_implantacion.png)
+![Aerial image of the installation area, with the existing structure and @@OBSTACLES_LOCATED@@](./assets/zona_de_implantacion.png)
 
 ### Shadows and losses
 
-![Sun path](./assets/trayectoria_solar.png)
+![Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@](./assets/sun_path.png)
 
-![Loss against height](./assets/perdida_vs_altura.png)
+![Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules](./assets/loss_vs_height.png)
 
-![Loss summary](./assets/resumen_perdidas.png)
+![Summary of geometric and shading losses](./assets/loss_summary.png)
 
 ### Calculation diagrams
 
-![Shading sequence](./assets/secuencia_sombras.png)
+![Calculation sequence for shading and geometric losses](./assets/shading_sequence.png)
 
 ## Annex C - Variable traceability
 

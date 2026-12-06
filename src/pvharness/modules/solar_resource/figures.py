@@ -21,8 +21,8 @@ def _pyplot():
 def draw(parameters, study, directory):
     shown = dict(source=parameters.meteo["source"], tilt=f"{parameters.plane.tilt:.0f}",
                  azimuth=f"{parameters.plane.azimuth:.0f}")
-    return [_monthly(parameters, study, directory / "irradiacion_mensual.png", shown),
-            _disc(parameters, study, directory / "disco_irradiacion_calculado.png", shown)]
+    return [_monthly(parameters, study, directory / "monthly_irradiation.png", shown),
+            _disc(parameters, study, directory / "irradiation_disc.png", shown)]
 
 
 def _monthly(parameters, study, path, shown):

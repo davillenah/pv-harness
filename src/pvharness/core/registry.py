@@ -28,6 +28,7 @@ class Manifest:
     systems: tuple = ()  # system types the module applies to; empty: all
     delivery: dict = field(default_factory=dict)  # language -> (folder, document) in a simulation
     installation: dict = field(default_factory=dict)  # method and wording constraints
+    reference_structure_only: bool = False  # the method ignores areas defined by the user
 
     def template_for(self, language):
         """The default template, or its translated sibling ``template.<language>.md``."""
@@ -65,7 +66,8 @@ def load_manifest(path):
     return Manifest(data["id"], data["version"], data["title"], data["entry_point"], template,
                     tuple(data["requires"]), tuple(data["publishes"]), directory,
                     tuple(data.get("optional", ())), tuple(data.get("systems", ())),
-                    {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}))
+                    {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
+                    bool(data.get("reference_structure_only", False)))
 
 
 class Registry:

@@ -25,7 +25,7 @@ El proyecto abarca desde la determinación del recurso solar hasta la verificaci
 | FV-MC-09 | Dimensionamiento final y producción |
 | FV-MC-11 | Cumplimiento normativo y regulatorio |
 
-![Secuencia de las memorias de ingeniería que componen el proyecto](./assets/secuencia_ingenieria.png){ width=100% }
+![Secuencia de las memorias de ingeniería que componen el proyecto](./assets/engineering_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de las memorias de ingeniería que componen el proyecto.
@@ -73,13 +73,13 @@ Figura 1. Secuencia de las memorias de ingeniería que componen el proyecto.
 
 @@TABLE_PRODUCTION@@
 
-![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/esquema_general.png){ width=100% }
+![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/general_scheme.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Esquema unifilar simplificado del sistema fotovoltaico sin inyección.
 :::
 
-![Presiones netas de diseño por zona del campo, según el cálculo de viento](./assets/presiones_zonas.png){ width=70% }
+![Presiones netas de diseño por zona del campo, según el cálculo de viento](./assets/zone_pressures.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Presiones netas de diseño por zona del campo, según el cálculo de viento.
@@ -89,13 +89,13 @@ Figura 3. Presiones netas de diseño por zona del campo, según el cálculo de v
 
 @@TABLE_RESULTS@@
 
-![Indicadores clave del proyecto](./assets/indicadores_clave.png){ width=100% }
+![Indicadores clave del proyecto](./assets/key_indicators.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Indicadores clave del proyecto.
 :::
 
-![Producción mensual esperada del generador](./assets/produccion_mensual.png){ width=75% }
+![Producción mensual esperada del generador](./assets/monthly_production.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Producción mensual esperada del generador.
@@ -126,17 +126,17 @@ Figura 5. Producción mensual esperada del generador.
 
 ### Esquemas del proyecto
 
-![Esquema general](./assets/esquema_general.png)
+![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/general_scheme.png)
 
-![Secuencia ingenieria](./assets/secuencia_ingenieria.png)
+![Secuencia de las memorias de ingeniería que componen el proyecto](./assets/engineering_sequence.png)
 
 ### Resultados
 
-![Indicadores clave](./assets/indicadores_clave.png)
+![Indicadores clave del proyecto](./assets/key_indicators.png)
 
-![Produccion mensual](./assets/produccion_mensual.png)
+![Producción mensual esperada del generador](./assets/monthly_production.png)
 
-![Presiones zonas](./assets/presiones_zonas.png)
+![Presiones netas de diseño por zona del campo, según el cálculo de viento](./assets/zone_pressures.png)
 
 ## Anexo C - Trazabilidad de variables
 

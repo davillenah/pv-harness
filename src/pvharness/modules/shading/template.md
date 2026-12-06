@@ -38,7 +38,7 @@ La metodología calcula, hora por hora y módulo por módulo, si el Sol es visib
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo de sombras y pérdidas geométricas](./assets/secuencia_sombras.png){ width=100% }
+![Secuencia de cálculo de sombras y pérdidas geométricas](./assets/shading_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Secuencia de cálculo de sombras y pérdidas geométricas.
@@ -114,13 +114,13 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 Los módulos más afectados son los primeros del @@SECTOR@@; la sombra se produce con el sol bajo en el norte durante el invierno y al amanecer o atardecer.
 
-![Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@](./assets/trayectoria_solar.png){ width=60% }
+![Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@](./assets/sun_path.png){ width=60% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@.
 :::
 
-![Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos](./assets/perdida_vs_altura.png){ width=70% }
+![Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos](./assets/loss_vs_height.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos.
@@ -149,7 +149,7 @@ Todo equipo o estructura a instalar en el futuro (mástiles, luminarias, antenas
 | Pérdida por ángulo de incidencia | @@INCIDENCE_PCT@@ % |
 | Horizonte | Sin obstrucciones relevantes, salvo @@OBSTACLES@@ |
 
-![Resumen de las pérdidas geométricas y por sombras](./assets/resumen_perdidas.png){ width=65% }
+![Resumen de las pérdidas geométricas y por sombras](./assets/loss_summary.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Resumen de las pérdidas geométricas y por sombras.
@@ -186,19 +186,19 @@ Los resultados no consideran los efectos de desajuste eléctrico por sombreado p
 
 ### Emplazamiento
 
-![Zona de implantacion](./assets/zona_de_implantacion.png)
+![Imagen aérea de la zona de implantación, con la estructura existente y @@OBSTACLES_LOCATED@@](./assets/zona_de_implantacion.png)
 
 ### Sombras y pérdidas
 
-![Trayectoria solar](./assets/trayectoria_solar.png)
+![Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@](./assets/sun_path.png)
 
-![Perdida vs altura](./assets/perdida_vs_altura.png)
+![Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos](./assets/loss_vs_height.png)
 
-![Resumen perdidas](./assets/resumen_perdidas.png)
+![Resumen de las pérdidas geométricas y por sombras](./assets/loss_summary.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia sombras](./assets/secuencia_sombras.png)
+![Secuencia de cálculo de sombras y pérdidas geométricas](./assets/shading_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

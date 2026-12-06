@@ -27,6 +27,7 @@ class System:
     clipping_boost_pct: float
     peak_dc_kw: float
     peak_dc_boost_kw: float
+    rows_loss_pct: object = None  # shade between rows, when a study of it exists
 
 
 @dataclass(frozen=True)
@@ -71,7 +72,8 @@ def thermal_loss(month, system, thermal):
 
 def fixed_losses(parameters, system):
     losses = parameters.losses
-    return (("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+    rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
+    return (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
             ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
             ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
             ("ac", system.ac_loss_pct), ("other", losses.other_pct))

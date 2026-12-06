@@ -6,8 +6,8 @@ installation counts as supported only when its example runs every module of the 
 | Example | Calculated | Without a method |
 |---|---|---|
 | `residential-pitched-roof` (single phase, export, two roof slopes) | resource, module, layout, inverter, DC, AC | shading |
-| `commercial-flat-roof` (rows spaced for the winter sun) | resource, module, layout | shading |
-| `ground-mounted` (rows spaced for the winter sun) | resource, module, layout | shading |
+| `commercial-flat-roof` (rows spaced for the winter sun) | resource, module, layout, row shading | shading |
+| `ground-mounted` (rows spaced for the winter sun) | resource, module, layout, row shading | shading |
 | `carport` | resource, module, layout | shading |
 | `rural-off-grid-roof` | resource, module, layout, storage | - |
 

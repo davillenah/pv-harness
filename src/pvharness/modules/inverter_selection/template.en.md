@@ -45,7 +45,7 @@ The methodology compares alternative inverter configurations by the DC to AC pow
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence of the inverter selection](./assets/secuencia_inversores.png){ width=100% }
+![Calculation sequence of the inverter selection](./assets/inverter_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the inverter selection.
@@ -112,7 +112,7 @@ These analyses are developed in specific complementary reports.
 
 @@LIST_CONFIGURATIONS@@
 
-![Comparison between the inverter configurations analysed](./assets/comparacion_configuraciones.png){ width=75% }
+![Comparison between the inverter configurations analysed](./assets/configuration_comparison.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Comparison between the inverter configurations analysed.
@@ -132,7 +132,7 @@ Figure 2. Comparison between the inverter configurations analysed.
 
 @@COLD_COMMENT@@
 
-![Mean-day DC power in December and June against the inverter capacity](./assets/curva_diaria_potencia.png){ width=80% }
+![Mean-day DC power in December and June against the inverter capacity](./assets/daily_power_curve.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Mean-day DC power in December and June against the inverter capacity.
@@ -166,7 +166,7 @@ The selected inverters accept high-voltage batteries (@@BATTERY_RANGE@@ V) on @@
 
 @@BATTERY_LIMIT@@
 
-![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/esquema_hibrido.png){ width=85% }
+![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.
@@ -234,17 +234,17 @@ Pending: confirm with the manufacturer the zero export mode and the approval of 
 
 ### Comparison and operation
 
-![Configuration comparison](./assets/comparacion_configuraciones.png)
+![Comparison between the inverter configurations analysed](./assets/configuration_comparison.png)
 
-![Daily power curve](./assets/curva_diaria_potencia.png)
+![Mean-day DC power in December and June against the inverter capacity](./assets/daily_power_curve.png)
 
 ### Functional diagram
 
-![Hybrid diagram](./assets/esquema_hibrido.png)
+![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png)
 
 ### Calculation diagrams
 
-![Inverter sequence](./assets/secuencia_inversores.png)
+![Calculation sequence of the inverter selection](./assets/inverter_sequence.png)
 
 ## Annex C - Variable traceability
 

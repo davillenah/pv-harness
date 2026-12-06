@@ -82,3 +82,7 @@ conversion efficiency and power factor the supply current is higher by the inver
 Material copied from another harness, pending review, gives a root-sum-of-squares P90 method that matches the
 production module, and ranges of interannual irradiance variability that depend on the climate. A project assumption
 below the range of its climate makes P90 optimistic (CHG-041).
+
+## FND-018 One missing method stops most installations before production
+
+Production needs the incidence and obstacle losses, and only the existing structure has a method for them (CHG-045).

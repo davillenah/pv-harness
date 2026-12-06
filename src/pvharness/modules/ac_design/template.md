@@ -34,7 +34,7 @@ La metodología verifica que cada alimentador cumpla simultáneamente con la cap
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo del diseño eléctrico de corriente alterna](./assets/secuencia_ac.png){ width=100% }
+![Secuencia de cálculo del diseño eléctrico de corriente alterna](./assets/ac_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo del diseño eléctrico de corriente alterna.
@@ -102,7 +102,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar al otro.
 
-![Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A según su longitud](./assets/caida_alimentador.png){ width=75% }
+![Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A según su longitud](./assets/feeder_voltage_drop.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A según su longitud.
@@ -114,7 +114,7 @@ Figura 2. Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A
 
 @@BOARD_CONNECTION@@
 
-![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/unifilar_ac.png){ width=100% }
+![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/ac_single_line.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Esquema unifilar simplificado del sistema fotovoltaico sin inyección.
@@ -183,15 +183,15 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 
 ### Esquema eléctrico
 
-![Unifilar ac](./assets/unifilar_ac.png)
+![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/ac_single_line.png)
 
 ### Verificación de la caída de tensión
 
-![Caida alimentador](./assets/caida_alimentador.png)
+![Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A según su longitud](./assets/feeder_voltage_drop.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia ac](./assets/secuencia_ac.png)
+![Secuencia de cálculo del diseño eléctrico de corriente alterna](./assets/ac_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

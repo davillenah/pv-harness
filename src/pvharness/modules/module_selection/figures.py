@@ -4,7 +4,7 @@ import math
 from pvharness.core.formatting import compact, number
 from pvharness.shared.geometry import SpacedLayout
 
-FIGURE_NAME = "configuraciones_montaje.png"
+FIGURE_NAME = "mounting_configurations.png"
 FITS, DOES_NOT_FIT, STRUCTURE = "#1e3a8a", "#dc2626", "#94a3b8"
 
 

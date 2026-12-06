@@ -16,9 +16,9 @@ def _donut(parameters, study, directory):
     axis.legend(wedges, [f"{text['states'][s]}: {c}" for s, c in shown.items()], frameon=False, loc="center left",
                 bbox_to_anchor=(1.0, 0.5))
     axis.set_title(text["donut_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "estado_cumplimiento")
+    return diagrams.save(figure, directory, "compliance_state")
 
 
 def draw(parameters, study, directory):
-    return [diagrams.flow(parameters.sequence, directory, "secuencia_normativa"),
+    return [diagrams.flow(parameters.sequence, directory, "regulatory_sequence"),
             _donut(parameters, study, directory)]

@@ -35,6 +35,13 @@ class InstallationTest(unittest.TestCase):
         project = installation.parse(RAW, "on-grid")
         self.assertIsNotNone(installation.wording_matter(manifest, project, "es"))
 
+    def test_user_areas_stay_open_where_the_method_ignores_them(self):
+        values = {"layout.frame": dict(user_defined=True)}
+        registry = Registry.discover()
+        self.assertIsNotNone(installation.areas_matter(registry.get("wind-action"), values, "en"))
+        self.assertIsNone(installation.areas_matter(registry.get("array-layout"), values, "en"))
+        self.assertIsNone(installation.areas_matter(registry.get("wind-action"), {}, "es"))
+
 
 if __name__ == "__main__":
     unittest.main()

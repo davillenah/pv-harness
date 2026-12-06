@@ -80,8 +80,8 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(before, {i: registry.get(i).template_for("en").read_bytes() for i in MODULES})
         for module in MODULES:
             self.assertNotIn("@@", (build / "en" / module / "report.md").read_text(encoding="utf-8"))
-        for relative in ("array-layout/assets/secuencia_implantacion.png", "wind-action/assets/secuencia_viento.png",
-                         "shading/assets/secuencia_sombras.png"):
+        for relative in ("array-layout/assets/layout_sequence.png", "wind-action/assets/wind_sequence.png",
+                         "shading/assets/shading_sequence.png"):
             self.assertGreater((build / "en" / relative).stat().st_size, 0, relative)
         self.assertFalse((build / "solar-resource").exists())
 
@@ -95,8 +95,8 @@ class PipelineTest(unittest.TestCase):
 
     def test_figures_and_static_assets_are_written(self):
         self.run_project(draw_figures=True)
-        for relative in ("solar-resource/assets/irradiacion_mensual.png", "solar-resource/assets/azimut.png",
-                         "module-selection/assets/configuraciones_montaje.png"):
+        for relative in ("solar-resource/assets/monthly_irradiation.png", "solar-resource/assets/azimut.png",
+                         "module-selection/assets/mounting_configurations.png"):
             self.assertGreater((self.directory / ".pvharness" / "build" / relative).stat().st_size, 0, relative)
 
     def test_addon_consumes_data_from_another_discipline(self):

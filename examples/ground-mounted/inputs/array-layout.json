@@ -60,7 +60,7 @@
         "auto": "Automático",
         "manual": "Manual"
       },
-      "row_shading": "Las filas separadas pierden {loss} % de la irradiación anual del plano por sombra directa entre filas (solo geométrica). No hay memoria de sombras para esta instalación y la producción no la descuenta."
+      "row_shading": "Las filas separadas pierden {loss} % de la irradiación anual del plano por sombra directa entre filas (solo geométrica). El efecto eléctrico de la sombra parcial no está calculado."
     },
     "clauses": {
       "sizing_basis": "La potencia del generador queda limitada por la superficie disponible, de {AVAILABLE_LENGTH} m por {AVAILABLE_WIDTH} m; por este motivo el dimensionamiento se resuelve por área disponible."

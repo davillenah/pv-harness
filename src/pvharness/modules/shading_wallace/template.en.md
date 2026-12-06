@@ -34,7 +34,7 @@ The methodology determines the percentage of the annual global irradiation that 
 
 The calculation sequence adopted is the following:
 
-![Sequence of the Wallace method for calculating shading losses](./assets/w_secuencia_wallace.png){ width=100% }
+![Sequence of the Wallace method for calculating shading losses](./assets/w_wallace_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Sequence of the Wallace method for calculating shading losses.
@@ -93,7 +93,7 @@ The following analyses are not included:
 
 @@ABACUS@@
 
-![Sun path chart with the obstacle profile seen from the first module](./assets/w_abaco_perfil.png){ width=85% }
+![Sun path chart with the obstacle profile seen from the first module](./assets/w_profile_chart.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Sun path chart with the obstacle profile seen from the first module.
@@ -113,7 +113,7 @@ Figure 3. Sun path chart with the obstacle profile seen from the first module.
 
 @@TABLE_GROUPS@@
 
-![Shading loss according to the position along the array (Wallace method)](./assets/w_perdida_por_grupo.png){ width=75% }
+![Shading loss according to the position along the array (Wallace method)](./assets/w_loss_by_group.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Shading loss according to the position along the array (Wallace method).
@@ -138,7 +138,7 @@ Report FV-MC-05 calculates the loss by ray tracing on the hourly radiation compo
 
 @@TABLE_COMPARISON@@
 
-![Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-MC-05-W)](./assets/w_comparacion_metodos.png){ width=70% }
+![Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-MC-05-W)](./assets/w_method_comparison.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-MC-05-W).
@@ -182,19 +182,19 @@ As a criterion of use, the Wallace method is suitable as an upper bound of the l
 
 ### Site
 
-![Installation area](./assets/zona_de_implantacion.png)
+![Aerial image of the installation area](./assets/zona_de_implantacion.png)
 
 ### Chart and obstacle profile
 
-![Chart with profile](./assets/w_abaco_perfil.png)
+![Sun path chart with the obstacle profile seen from the first module](./assets/w_profile_chart.png)
 
 ### Results
 
-![Loss by group](./assets/w_perdida_por_grupo.png)
+![Shading loss according to the position along the array (Wallace method)](./assets/w_loss_by_group.png)
 
 ### Calculation diagrams
 
-![Sequence](./assets/w_secuencia_wallace.png)
+![Sequence of the Wallace method for calculating shading losses](./assets/w_wallace_sequence.png)
 
 ## Annex C - Variable traceability
 

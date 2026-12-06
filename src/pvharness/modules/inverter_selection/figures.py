@@ -24,7 +24,7 @@ def _comparison(text, study, directory):
     axis.set_ylim(0, 1.25 * max(max(e.dc_max_kw, e.dc_kwp) for e in items))
     axis.legend(frameon=False, ncol=3, loc="upper left")
     axis.set_title(text["comparison_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "comparacion_configuraciones")
+    return diagrams.save(figure, directory, "configuration_comparison")
 
 
 def _daily_curve(parameters, context, study, directory):
@@ -45,7 +45,7 @@ def _daily_curve(parameters, context, study, directory):
     axis.set_ylabel(text["power"])
     axis.legend(frameon=False, loc="center left")
     axis.set_title(text["curve_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "curva_diaria_potencia")
+    return diagrams.save(figure, directory, "daily_power_curve")
 
 
 def _hybrid(parameters, study, directory):
@@ -64,11 +64,11 @@ def _hybrid(parameters, study, directory):
     diagrams.arrow(axis, (15.2, 3.1), (15.2, 5.3))
     axis.text(0.4, 0.4, text["future"], fontsize=8, color=diagrams.PALETTE["slate"])
     axis.text(15.4, 4.1, text["no_export"], fontsize=8, color=diagrams.PALETTE["bad"], va="center")
-    return diagrams.save(figure, directory, "esquema_hibrido")
+    return diagrams.save(figure, directory, "hybrid_scheme")
 
 
 def draw(parameters, context, study, directory):
     text = parameters.text["figure"]
-    return [diagrams.flow(text["sequence"], directory, "secuencia_inversores"),
+    return [diagrams.flow(text["sequence"], directory, "inverter_sequence"),
             _comparison(text, study, directory), _daily_curve(parameters, context, study, directory),
             _hybrid(parameters, study, directory)]

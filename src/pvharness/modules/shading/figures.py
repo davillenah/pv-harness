@@ -48,17 +48,17 @@ def draw(parameters, inputs, study, directory):
     axis.set_ylabel(text["elevation"])
     axis.set_xlim(0, 360)
     axis.legend(frameon=False)
-    paths.append(_save(plt, figure, directory, "trayectoria_solar"))
+    paths.append(_save(plt, figure, directory, "sun_path"))
     figure, axis = plt.subplots(figsize=(7, 4))
     axis.plot(heights, losses, "o-", color=BLUE)
     axis.set_xlabel(text["height"])
     axis.set_ylabel(text["loss"])
-    paths.append(_save(plt, figure, directory, "perdida_vs_altura"))
+    paths.append(_save(plt, figure, directory, "loss_vs_height"))
     figure, axis = plt.subplots(figsize=(7, 3.6))
     upper = study.heights[parameters.estimated_heights_m[1]].loss_pct
     axis.bar([text["rows"], text["obstacles"], text["incidence"]], [0, upper, study.incidence_pct],
              color=[SLATE, AMBER, BLUE])
     axis.set_ylabel(text["loss"])
-    paths.append(_save(plt, figure, directory, "resumen_perdidas"))
-    paths.append(diagrams.flow(text["sequence"], directory, "secuencia_sombras"))
+    paths.append(_save(plt, figure, directory, "loss_summary"))
+    paths.append(diagrams.flow(text["sequence"], directory, "shading_sequence"))
     return paths

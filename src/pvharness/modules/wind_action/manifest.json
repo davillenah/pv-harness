@@ -1,4 +1,5 @@
 {
+  "reference_structure_only": true,
   "id": "wind-action",
   "version": "2.0.0",
   "title": "Wind action and fixings (FV-MC-04)",

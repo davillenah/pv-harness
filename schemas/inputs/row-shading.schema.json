@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of row-shading",
+ "type": "object",
+ "properties": {
+  "output_text": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "output_text"
+ ],
+ "additionalProperties": false
+}

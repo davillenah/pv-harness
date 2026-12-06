@@ -25,7 +25,7 @@ The project runs from the determination of the solar resource to the compliance 
 | FV-MC-09 | Final sizing and production |
 | FV-MC-11 | Standards and regulatory compliance |
 
-![Sequence of the engineering reports that make up the project](./assets/secuencia_ingenieria.png){ width=100% }
+![Sequence of the engineering reports that make up the project](./assets/engineering_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Sequence of the engineering reports that make up the project.
@@ -73,13 +73,13 @@ Figure 1. Sequence of the engineering reports that make up the project.
 
 @@TABLE_PRODUCTION@@
 
-![Simplified single-line diagram of the zero-export photovoltaic system](./assets/esquema_general.png){ width=100% }
+![Simplified single-line diagram of the zero-export photovoltaic system](./assets/general_scheme.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Simplified single-line diagram of the zero-export photovoltaic system.
 :::
 
-![Net design pressures by zone of the array, from the wind calculation](./assets/presiones_zonas.png){ width=70% }
+![Net design pressures by zone of the array, from the wind calculation](./assets/zone_pressures.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Net design pressures by zone of the array, from the wind calculation.
@@ -89,13 +89,13 @@ Figure 3. Net design pressures by zone of the array, from the wind calculation.
 
 @@TABLE_RESULTS@@
 
-![Key indicators of the project](./assets/indicadores_clave.png){ width=100% }
+![Key indicators of the project](./assets/key_indicators.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Key indicators of the project.
 :::
 
-![Expected monthly production of the array](./assets/produccion_mensual.png){ width=75% }
+![Expected monthly production of the array](./assets/monthly_production.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Expected monthly production of the array.
@@ -126,17 +126,17 @@ Figure 5. Expected monthly production of the array.
 
 ### Project diagrams
 
-![General diagram](./assets/esquema_general.png)
+![Simplified single-line diagram of the zero-export photovoltaic system](./assets/general_scheme.png)
 
-![Engineering sequence](./assets/secuencia_ingenieria.png)
+![Sequence of the engineering reports that make up the project](./assets/engineering_sequence.png)
 
 ### Results
 
-![Key indicators](./assets/indicadores_clave.png)
+![Key indicators of the project](./assets/key_indicators.png)
 
-![Monthly production](./assets/produccion_mensual.png)
+![Expected monthly production of the array](./assets/monthly_production.png)
 
-![Pressures by zone](./assets/presiones_zonas.png)
+![Net design pressures by zone of the array, from the wind calculation](./assets/zone_pressures.png)
 
 ## Annex C - Variable traceability
 

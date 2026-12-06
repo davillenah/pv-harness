@@ -469,7 +469,7 @@ Where:
 
 To identify the optimum and show the sensitivity of the resource to orientation and tilt, a full parametric sweep was made $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ with the same transposition model. The results are shown in the irradiation disc of Figure 4.
 
-![](./assets/disco_irradiacion_calculado.png){ width=65% }
+![](./assets/irradiation_disc.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Irradiation disc calculated with the data of this report. The star marks the adopted configuration.
@@ -573,7 +573,7 @@ $$ \bar{R}_{b,\text{annual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}
 
 The seasonal evolution of global horizontal irradiation $(\bar{H})$ against the effective irradiation on the tilted plane $(\bar{H}_T)$ is shown in Figure 5.
 
-![](./assets/irradiacion_mensual.png){ width=80% }
+![](./assets/monthly_irradiation.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Monthly horizontal and collector plane irradiation.
@@ -674,9 +674,9 @@ The irradiation determined in this report is the energy boundary condition used 
 
 ### Results
 
-![Monthly irradiation](./assets/irradiacion_mensual.png)
+![Monthly irradiation](./assets/monthly_irradiation.png)
 
-![Calculated irradiation disc](./assets/disco_irradiacion_calculado.png)
+![Calculated irradiation disc](./assets/irradiation_disc.png)
 
 ## Annex C - Variable traceability
 

@@ -469,7 +469,7 @@ Donde:
 
 Para identificar el punto óptimo y visualizar la sensibilidad del recurso frente a variaciones de orientación e inclinación, se realizó un barrido paramétrico completo $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ utilizando el mismo modelo de transposición. Los resultados se representan en el disco de irradiación de la Figura 4.
 
-![](./assets/disco_irradiacion_calculado.png){ width=65% }
+![](./assets/irradiation_disc.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Disco de irradiación calculado con los datos de la presente memoria. La estrella indica la configuración adoptada.
@@ -573,7 +573,7 @@ $$ \bar{R}_{b,\text{anual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}_
 
 La evolución estacional de la irradiación global horizontal $(\bar{H})$ frente a la irradiación efectiva incidente sobre el plano inclinado $(\bar{H}_T)$ se presenta en la Figura 5.
 
-![](./assets/irradiacion_mensual.png){ width=80% }
+![](./assets/monthly_irradiation.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Irradiación horizontal y sobre el plano de captación por mes.
@@ -674,9 +674,9 @@ La irradiación determinada en la presente memoria constituye la condición de b
 
 ### Resultados
 
-![Irradiación mensual](./assets/irradiacion_mensual.png)
+![Irradiación mensual](./assets/monthly_irradiation.png)
 
-![Disco de irradiación calculado](./assets/disco_irradiacion_calculado.png)
+![Disco de irradiación calculado](./assets/irradiation_disc.png)
 
 ## Anexo C - Trazabilidad de variables
 

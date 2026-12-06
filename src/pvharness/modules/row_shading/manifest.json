@@ -1,0 +1,37 @@
+{
+  "id": "row-shading",
+  "version": "1.0.0",
+  "title": "Shading between rows (FV-MC-05-F)",
+  "entry_point": "pvharness.modules.row_shading.module:RowShadingModule",
+  "template": "template.md",
+  "delivery": {
+    "es": [
+      "05_Sombras_entre_Filas",
+      "FV-MC-05-F_Sombras_entre_Filas"
+    ],
+    "en": [
+      "05_Row_Shading",
+      "FV-MC-05-F_Row_Shading"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "flat-roof",
+        "ground"
+      ]
+    }
+  },
+  "requires": [
+    "site.latitude",
+    "array.tilt",
+    "array.azimuth",
+    "array.albedo",
+    "solar.monthly",
+    "layout.areas",
+    "layout.placements"
+  ],
+  "publishes": [
+    "shading.rows_loss"
+  ]
+}

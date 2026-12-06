@@ -33,7 +33,7 @@ The methodology places each requirement in a category according to its degree of
 
 The verification sequence adopted is the following:
 
-![Sequence for verifying standards and regulatory compliance](./assets/secuencia_normativa.png){ width=100% }
+![Sequence for verifying standards and regulatory compliance](./assets/regulatory_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Sequence for verifying standards and regulatory compliance.
@@ -97,7 +97,7 @@ These analyses are developed in specific complementary documents.
 
 @@TABLE_COUNTS@@
 
-![Regulatory compliance status of the project](./assets/estado_cumplimiento.png){ width=60% }
+![Regulatory compliance status of the project](./assets/compliance_state.png){ width=60% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Regulatory compliance status of the project.
@@ -127,11 +127,11 @@ Figure 2. Regulatory compliance status of the project.
 
 ### Compliance status
 
-![Compliance status](./assets/estado_cumplimiento.png)
+![Regulatory compliance status of the project](./assets/compliance_state.png)
 
 ### Calculation diagrams
 
-![Compliance sequence](./assets/secuencia_normativa.png)
+![Sequence for verifying standards and regulatory compliance](./assets/regulatory_sequence.png)
 
 ## Annex C - Variable traceability
 

@@ -1,4 +1,5 @@
 {
+  "reference_structure_only": true,
   "id": "shading",
   "version": "1.0.0",
   "title": "Shading and geometric losses (FV-MC-05)",

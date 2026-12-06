@@ -34,7 +34,7 @@ that and only receives data through the communication contract.
 | US-016 | E2 | Private library of standards and documents with a study record and private memory | experts learn from official sources | `knowledge/library.py`, `.claude` | 1 | done |
 | CHG-001 | E1 | Hand-annotated site photo of the solar memo shows an outdated azimuth | wrong figure in a report | private project assets | 1 | blocked |
 | CHG-002 | E1 | Sequence image of the solar memo exists only in Spanish | English report shows Spanish | private project assets | 3 | open |
-| CHG-003 | E1 | Annex figure descriptions are file-like and lack accents | readability | module templates | 2 | open |
+| CHG-003 | E1 | Annex figure descriptions are file-like and lack accents | readability | module templates | 2 | done |
 | CHG-004 | E1 | English translation not reviewed by a person | risk of wording errors | `template.en.md`, translations | 2 | open |
 | CHG-005 | E1 | Templates other than the specification fix choices of one kind of installation (existing structure, zero export, batteries, three-phase, local standards) | the harness is not reusable as is; layout and specification are done | module templates | 1 | in progress |
 | CHG-013 | E1 | The layout describes one rectangular structure with equal rows; several areas or free module positions cannot be defined | many projects cannot be described | `array_layout`, `shared/geometry.py` | 1 | done |
@@ -45,13 +45,13 @@ that and only receives data through the communication contract.
 | CHG-010 | E3 | The quotation spreadsheet of the owner is not filled: its blank form was not found; lists are Markdown and CSV | manual transfer | `equipment_lists` | 3 | blocked |
 | CHG-011 | E4 | Input schemas are checked by tests, not by the pipeline | bad structure is reported only by the parameter classes | `core/pipeline.py` | 3 | open |
 | CHG-012 | E1 | Design memos do not yet apply the stricter conditions declared by the specification (earthing, breaking capacity, residual current device type) | memos and specification may differ | `ac_design`, `regulatory_compliance` | 1 | open |
-| CHG-014 | E1 | Row shading, wind zones and quantities by structure length ignore the areas | wrong results if relied on for multi-area sites | `shading`, `wind_action`, `equipment_lists`, figures of `array_layout` and `dc_design` | 1 | open |
+| CHG-014 | E1 | Row shading, wind zones and quantities by structure length ignore the areas; the affected documents now stay open when the user defines areas | wrong results if relied on for multi-area sites | `shading`, `wind_action`, `equipment_lists`, figures of `array_layout` and `dc_design` | 1 | open |
 | CHG-015 | E2 | A blank project still needs the wording of most modules, there is no neutral default set | heavy start for a new user | module inputs | 2 | open |
 | CHG-016 | E1 | Off-grid and hybrid lack inverter, charge controller, battery protection, cables, lists and specification for the stored-energy side | preliminary sizing only | `energy_storage`, electrical modules | 1 | open |
 | CHG-017 | E1 | Energy balance is a monthly average, without hourly simulation or runs of cloudy days | autonomy rests on an assumption | `energy_storage` | 2 | open |
 | CHG-018 | E2 | Knowledge of the experts is empty until research is requested | proposals rest on model judgement | `knowledge/experts` | 2 | open |
 | CHG-019 | E1 | The wind module implements the current edition of the wind code (US-020) | | `wind_action` | 1 | done |
-| CHG-020 | E2 | Figure file names and calculation record keys are still Spanish | against the English harness rule | module figures, templates, records | 1 | open |
+| CHG-020 | E2 | Calculation record keys are still Spanish; figure file names are English now | against the English harness rule | module figures, templates, records | 1 | in progress |
 | CHG-021 | E2 | Rendering pages of a document works only on Windows; study records read from text stay unverified | other systems cannot read tables from images | `tools/render_pdf_pages.ps1` | 3 | open |
 | US-017 | E2 | Data of standards as English JSON with file and page, searchable and checked | values usable in brainstorms and later in modules | `knowledge/standards`, `knowledge/standards.py` | 1 | done |
 | US-018 | E2 | Documents are studied by two Haiku readers and checked and corrected by two Sonnet verifiers | extracted data is not stored unchecked | `.claude/agents/study`, `.claude/skills/study-library` | 1 | done |
@@ -72,15 +72,17 @@ that and only receives data through the communication contract.
 | CHG-030 | E1 | Example projects do not include the electrical, wind, economic and document modules | their behaviour for other installations is untested | `examples/` | 1 | open |
 | CHG-031 | E1 | Standards and wording of one country are inside templates and inputs; there are no country packs | reports for other countries need rewriting (with CHG-005) | templates, `regulatory_compliance` | 2 | open |
 | CHG-032 | E2 | A blank project does not ask for the installation description | it must be added by hand | `core/scaffold.py` | 2 | done |
-| CHG-033 | E2 | Successive simulations tighten the demands on one project only; each level should also exercise another kind of installation | generality is not exercised | `.claude/skills/simulate` | 2 | open |
+| CHG-033 | E2 | Successive simulations tighten the demands on one project only; each level should also exercise another kind of installation | generality is not exercised | `.claude/skills/simulate` | 2 | done |
 | CHG-034 | E1 | Energy, shading, wind and strings use one plane; surfaces with another plane are only placed | multi-slope designs stay drafts | `solar_resource`, `sizing_production`, `dc_design` | 1 | open |
 | CHG-035 | E2 | The layout report states row pitch, spacing rule and the plane of each surface; module selection does not | reports omit how rows were spaced | `module_selection`, `array_layout` templates | 2 | done |
 | CHG-036 | E2 | Row spacing assumes a horizontal surface and one module per row in depth; only direct shade is estimated | tables of several modules, slopes and annual row shading missing | `shared/row_spacing.py`, `shading` | 2 | open |
 | CHG-037 | E1 | AC and inverter templates and the single-line diagram assume three phase, hybrid and zero export (needs approval to edit templates) | single phase reports show three phase formulas | `ac_design`, `inverter_selection`, `shared/single_line.py` | 1 | done |
-| CHG-038 | E1 | Shading between rows has no document and is not deducted from production (needs a new template) | row installations lack a shading report | `shading`, `sizing_production` | 1 | open |
+| CHG-038 | E1 | Shading between rows has its own report and production deducts it when it runs; no example reaches production because incidence loss has no method for row installations | row installations lack a shading report | `shading`, `sizing_production` | 1 | done |
 | CHG-039 | E1 | Wind on rooftop and ground panels has extracted data but no method nor document (needs a new template) | no wind loads for those installations | `wind_action`, `knowledge/standards` | 1 | open |
 | CHG-040 | E1 | Reference data brought from another harness (uncertainty, monthly temperatures, string cable, DC protection, bonding, equipment families) sits in the private library, pending review and unused | none until reviewed | `library/memory`, `sizing_production`, `dc_design` | 2 | open |
 | CHG-041 | E1 | The yearly irradiance variability of a project should be justified against a source before P90 is relied on | P90 may be optimistic | `sizing_production` inputs | 1 | open |
 | CHG-042 | E1 | Short circuit is only bounded at the terminals of declared transformers; cable impedance, upstream network and other phases are not calculated | breaking capacities unverified | `ac_design` | 1 | open |
 | CHG-043 | E1 | The load supply voltage range is not checked against the site voltage | a mismatch would pass unnoticed | `inverter_selection`, `ac_design` | 3 | done |
 | CHG-044 | E1 | Phase wording follows the installation in AC and inverter reports; zero export, hybrid and battery wording and single-line labels still assume one kind of connection (with CHG-005) | reports of other connections must be reviewed | `ac_design`, `inverter_selection` | 1 | open |
+| CHG-045 | E1 | Incidence angle and obstacle losses have a method only for the existing structure, so flat roof, ground, carport and pitched roof projects reach no production, economic or consolidated report | most installations stop at the electrical design (blocks CHG-030) | `shading`, `sizing_production` | 1 | open |
+| CHG-046 | E4 | Input schemas inferred from one project list optional values as required and cannot be used to validate inputs as they are (with CHG-011) | validation would reject valid projects | `schemas`, `core/schema.py` | 3 | open |

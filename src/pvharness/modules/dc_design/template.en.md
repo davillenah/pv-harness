@@ -51,7 +51,7 @@ The methodology adopted determines the number of modules per string that respect
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence of the DC electrical design](./assets/secuencia_dc.png){ width=100% }
+![Calculation sequence of the DC electrical design](./assets/dc_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the DC electrical design.
@@ -134,7 +134,7 @@ These analyses are developed in specific complementary reports.
 
 The admissible range is @@N_MIN_FULL@@ to @@N_MAX@@ modules per string. Strings of **@@LENGTHS@@ modules** are adopted; the @@N@@ modules are distributed as follows: @@PLAN@@. @@PARALLEL_SENTENCE@@
 
-![String voltage against the operating window of the inverter](./assets/ventana_tension.png){ width=80% }
+![String voltage against the operating window of the inverter](./assets/voltage_window.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figure 2. String voltage against the operating window of the inverter.
@@ -152,7 +152,7 @@ The modules are numbered 1 to @@N@@ along the @@STRUCTURE_LENGTH@@ m of the stru
 
 @@STRING_CHECK@@
 
-![Grouping of the @@N@@ modules into @@STRING_COUNT@@ strings connected to the inverters](./assets/topologia_strings.png){ width=100% }
+![Grouping of the @@N@@ modules into @@STRING_COUNT@@ strings connected to the inverters](./assets/string_topology.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Grouping of the @@N@@ modules into @@STRING_COUNT@@ strings connected to the inverters.
@@ -174,7 +174,7 @@ Tinned copper solar conductor, double insulation, weather and UV resistant, for 
 
 @@SECTION_COMMENT@@
 
-![Voltage drop of each string with @@SECTION@@ mm² cable](./assets/caida_tension_strings.png){ width=75% }
+![Voltage drop of each string with @@SECTION@@ mm² cable](./assets/string_voltage_drop.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Voltage drop of each string with @@SECTION@@ mm² cable.
@@ -241,17 +241,17 @@ The inverter location and the string lengths will be confirmed when the position
 
 ### String configuration
 
-![String topology](./assets/topologia_strings.png)
+![Grouping of the @@N@@ modules into @@STRING_COUNT@@ strings connected to the inverters](./assets/string_topology.png)
 
 ### Voltage and drop verifications
 
-![Voltage window](./assets/ventana_tension.png)
+![String voltage against the operating window of the inverter](./assets/voltage_window.png)
 
-![String voltage drop](./assets/caida_tension_strings.png)
+![Voltage drop of each string with @@SECTION@@ mm² cable](./assets/string_voltage_drop.png)
 
 ### Calculation diagrams
 
-![DC sequence](./assets/secuencia_dc.png)
+![Calculation sequence of the DC electrical design](./assets/dc_sequence.png)
 
 ## Annex C - Variable traceability
 

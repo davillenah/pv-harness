@@ -24,7 +24,7 @@ def _losses(text, context, study, directory):
     axis.set_ylim(min(70, level - 5), 106)
     axis.set_ylabel(text["potential"])
     axis.set_title(text["losses_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "perdidas_pr")
+    return diagrams.save(figure, directory, "pr_losses")
 
 
 def _coverage(parameters, context, study, directory):
@@ -39,7 +39,7 @@ def _coverage(parameters, context, study, directory):
     axis.set_ylabel(text["yearly"])
     axis.legend(frameon=False)
     axis.set_title(text["coverage_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "cobertura_carga")
+    return diagrams.save(figure, directory, "load_coverage")
 
 
 def _exceedance(text, study, directory):
@@ -52,7 +52,7 @@ def _exceedance(text, study, directory):
     axis.set_ylabel(text["yearly"])
     axis.set_ylim(0, 1.12 * max(values))
     axis.set_title(text["exceedance_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "probabilidades_excedencia")
+    return diagrams.save(figure, directory, "exceedance_probabilities")
 
 
 def _degradation(text, study, directory):
@@ -67,7 +67,7 @@ def _degradation(text, study, directory):
     axis.set_xlabel(text["year"])
     axis.set_ylabel(text["yearly"])
     axis.set_title(text["degradation_title"].format(years=len(study.yearly)), color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "degradacion")
+    return diagrams.save(figure, directory, "degradation")
 
 
 def _self_use(text, study, directory):
@@ -79,15 +79,15 @@ def _self_use(text, study, directory):
     axis.set_ylabel(text["used"])
     axis.set_ylim(0, 105)
     axis.set_title(text["used_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "aprovechamiento")
+    return diagrams.save(figure, directory, "self_use")
 
 
 def draw(parameters, context, study, directory):
     text = parameters.text["figure"]
     labels = dict(title=text["monthly_title"], energy=text["energy"])
-    return [diagrams.flow(text["sequence"], directory, "secuencia_produccion"),
+    return [diagrams.flow(text["sequence"], directory, "production_sequence"),
             charts.monthly_energy(parameters.text["months"], study.energy_months, labels, directory,
-                                  "produccion_mensual"),
+                                  "monthly_production"),
             _losses(text, context, study, directory), _coverage(parameters, context, study, directory),
             _exceedance(text, study, directory), _degradation(text, study, directory),
             _self_use(text, study, directory)]

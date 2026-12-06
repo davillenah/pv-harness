@@ -3,7 +3,7 @@ from pvharness.core.formatting import compact, number
 from pvharness.shared import diagrams
 from pvharness.shared.geometry import SpacedLayout, row_depth_and_step, row_starts
 
-FIGURE_NAME = "planta_campo_fv.png"
+FIGURE_NAME = "pv_field_plan.png"
 MODULE, STRUCTURE = "#1e3a8a", "#94a3b8"
 
 
@@ -11,7 +11,7 @@ def _sequence(parameters, context, directory):
     values = dict(length=compact(context.geometry.length_m), width=compact(context.geometry.width_m),
                   tilt=compact(context.tilt), azimuth=compact(context.azimuth), power=compact(context.module.pmax_w))
     steps = [(title, detail.format(**values)) for title, detail in parameters.text["figure"]["sequence"]]
-    return diagrams.flow(steps, directory, "secuencia_implantacion")
+    return diagrams.flow(steps, directory, "layout_sequence")
 
 
 def draw(parameters, context, study, directory):

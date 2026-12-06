@@ -33,7 +33,7 @@ La metodología clasifica cada requisito en una de tres categorías según su gr
 
 La secuencia de verificación adoptada es la siguiente:
 
-![Secuencia de verificación del cumplimiento normativo y regulatorio](./assets/secuencia_normativa.png){ width=100% }
+![Secuencia de verificación del cumplimiento normativo y regulatorio](./assets/regulatory_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de verificación del cumplimiento normativo y regulatorio.
@@ -97,7 +97,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 @@TABLE_COUNTS@@
 
-![Estado de cumplimiento normativo del proyecto](./assets/estado_cumplimiento.png){ width=60% }
+![Estado de cumplimiento normativo del proyecto](./assets/compliance_state.png){ width=60% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Estado de cumplimiento normativo del proyecto.
@@ -127,11 +127,11 @@ Figura 2. Estado de cumplimiento normativo del proyecto.
 
 ### Estado de cumplimiento
 
-![Estado cumplimiento](./assets/estado_cumplimiento.png)
+![Estado de cumplimiento normativo del proyecto](./assets/compliance_state.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia normativa](./assets/secuencia_normativa.png)
+![Secuencia de verificación del cumplimiento normativo y regulatorio](./assets/regulatory_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

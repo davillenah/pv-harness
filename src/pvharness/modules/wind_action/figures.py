@@ -25,7 +25,7 @@ def draw(parameters, inputs, study, directory):
     paths.append(charts.zone_pressures([parameters.text["zones"][z] for z in names],
                                        [zones[z].down_kpa for z in names],
                                        [zones[z].envelope_kpa for z in names], text, directory,
-                                       "presiones_zonas"))
+                                       "zone_pressures"))
     figure, axis = plt.subplots(figsize=(7, 2.6))
     values = [study.dead_load_kn, study.uplift_kn]
     axis.barh([text["weight"], text["uplift"]], values, color=[SLATE, AMBER])
@@ -33,7 +33,7 @@ def draw(parameters, inputs, study, directory):
         axis.text(value, index, f" {number(value, 0)} kN", va="center")
     axis.set_xlim(0, max(values) * 1.2)
     axis.set_xlabel(text["force_axis"])
-    paths.append(_save(plt, figure, directory, "levantamiento_vs_peso"))
+    paths.append(_save(plt, figure, directory, "uplift_vs_weight"))
     figure, axis = plt.subplots(figsize=(7, 4))
     checked = [z for z in names if z != domain.FASTENER]
     axis.bar([parameters.text["zones"][z] for z in checked], [-zones[z].envelope_kpa for z in checked], color=BLUE)
@@ -41,11 +41,11 @@ def draw(parameters, inputs, study, directory):
         axis.axhline(study.capacity.rear_kpa, color=AMBER, lw=2, label=text["capacity"])
         axis.legend(frameon=False)
     axis.set_ylabel(text["suction_axis"])
-    paths.append(_save(plt, figure, directory, "capacidad_vs_succion"))
+    paths.append(_save(plt, figure, directory, "capacity_vs_suction"))
     paths.append(_section(plt, parameters, inputs, directory))
     speed = compact(parameters.climate.speed_m_s)
     steps = [(title, detail.format(speed=speed)) for title, detail in text["sequence"]]
-    paths.append(diagrams.flow(steps, directory, "secuencia_viento"))
+    paths.append(diagrams.flow(steps, directory, "wind_sequence"))
     return paths
 
 
@@ -67,4 +67,4 @@ def _section(plt, parameters, inputs, directory):
     axis.set_ylim(-0.75, rise + 1.1)
     axis.set_aspect("equal")
     axis.axis("off")
-    return _save(plt, figure, directory, "seccion_viento")
+    return _save(plt, figure, directory, "wind_section")

@@ -19,6 +19,7 @@ DIMENSIONS = {
 }
 CONNECTIONS = {"on-grid": ("zero-export", "export"), "off-grid": ("off-grid", "pumping"), "hybrid": ("hybrid",)}
 METHOD, WORDING = "method", "wording"
+LAYOUT_FRAME = "layout.frame"  # published by the layout; tells whether the user defined the areas
 
 NAMES = {"es": dict(mounting="montaje", connection="conexión", phases="fases", voltage="nivel de tensión",
                     inverter="tipo de inversor", country="país"),
@@ -27,9 +28,11 @@ NAMES = {"es": dict(mounting="montaje", connection="conexión", phases="fases", 
 MESSAGES = {
     "es": dict(method="No hay método para {cases}: el documento no se calculó.",
                needs="No se calculó porque necesita resultados de: {modules}.",
+               areas="El cálculo describe solo la estructura de referencia y no las áreas definidas por el usuario.",
                wording="La redacción del documento supone otra instalación ({cases}): debe revisarse."),
     "en": dict(method="There is no method for {cases}: the document was not calculated.",
                needs="Not calculated because it needs results of: {modules}.",
+               areas="The calculation describes the reference structure only, not the areas defined by the user.",
                wording="The wording of the document assumes another installation ({cases}): it must be reviewed.")}
 
 
@@ -99,3 +102,9 @@ def skip_reason(manifest, installation, missing, language):
 def wording_matter(manifest, installation, language):
     unmet = installation.unmet(manifest.installation.get(WORDING, {})) if installation else []
     return MESSAGES[language]["wording"].format(cases=_cases(unmet, language)) if unmet else None
+
+
+def areas_matter(manifest, values, language):
+    """Open when the user defined the areas and the method of the module does not read them."""
+    defined = values.get(LAYOUT_FRAME, {}).get("user_defined")
+    return MESSAGES[language]["areas"] if defined and manifest.reference_structure_only else None

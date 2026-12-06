@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.sizing_production import domain, figures, parameters, record
 from pvharness.modules.sizing_production.presenter import Presenter
@@ -25,7 +26,7 @@ def gather(r):
         tuple(r["solar.monthly"]), r["solar.poa_daily"], r["layout.module_count"] * sheet["pmax_w"] / 1000,
         sheet["g_pmax_pct"], sheet["nmot_c"], r["shading.obstacle_loss"], r["shading.incidence_loss"],
         r["dc.loss_pct"], r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
-        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"])
+        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("shading.rows_loss"))
     return Context(system, dict(r))
 
 
@@ -35,6 +36,8 @@ class SizingProductionModule(Module):
 
     def compute(self, p, requirements):
         context = gather(requirements)
+        if context.system.rows_loss_pct is not None and "rows" not in p.text["loss_labels"]:
+            raise ParameterError("sizing-production.output_text.loss_labels.rows: required when rows shade each other")
         return Results(context, domain.run(p, context.system))
 
     def outputs(self, p, results):

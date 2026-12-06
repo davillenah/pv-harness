@@ -178,6 +178,9 @@
         },
         "thermal": {
          "type": "string"
+        },
+        "rows": {
+         "type": "string"
         }
        },
        "required": [
@@ -279,6 +282,9 @@
        "type": "string"
       },
       "thermal": {
+       "type": "string"
+      },
+      "rows": {
        "type": "string"
       }
      },

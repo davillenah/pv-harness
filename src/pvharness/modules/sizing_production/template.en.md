@@ -33,7 +33,7 @@ The methodology determines the expected production and its uncertainty, projects
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence for final sizing and production](./assets/secuencia_produccion.png){ width=100% }
+![Calculation sequence for final sizing and production](./assets/production_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence for final sizing and production.
@@ -109,7 +109,7 @@ These analyses are developed in specific complementary reports.
 
 @@TABLE_PR@@
 
-![Loss waterfall that determines the annual Performance Ratio](./assets/perdidas_pr.png){ width=75% }
+![Loss waterfall that determines the annual Performance Ratio](./assets/pr_losses.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Loss waterfall that determines the annual Performance Ratio.
@@ -125,7 +125,7 @@ In cold and clear conditions (cell at @@COLD_CELL@@ °C and @@PEAK_IRRADIANCE@@ 
 
 The array delivers between @@WORST_DAY_KWH@@ kWh/day (@@WORST_MONTH@@) and @@BEST_DAY_KWH@@ kWh/day (@@BEST_MONTH@@).
 
-![Expected monthly production of the array (P50)](./assets/produccion_mensual.png){ width=80% }
+![Expected monthly production of the array (P50)](./assets/monthly_production.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Expected monthly production of the array (P50).
@@ -141,7 +141,7 @@ Figure 3. Expected monthly production of the array (P50).
 
 The accumulated energy over @@YEARS@@ years is @@ACCUMULATED_KWH@@ kWh, with an average of @@AVERAGE_KWH@@ kWh/year.
 
-![Evolution of annual production due to module degradation](./assets/degradacion.png){ width=75% }
+![Evolution of annual production due to module degradation](./assets/degradation.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 4. Evolution of annual production due to module degradation.
@@ -161,13 +161,13 @@ Figure 4. Evolution of annual production due to module degradation.
 
 The planned battery bank would recover part of the curtailed energy; sizing it requires knowing the load use profile.
 
-![Annual photovoltaic production against the load demand according to daily hours of use](./assets/cobertura_carga.png){ width=75% }
+![Annual photovoltaic production against the load demand according to daily hours of use](./assets/load_coverage.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 5. Annual photovoltaic production against the load demand according to daily hours of use.
 :::
 
-![Energy used according to the daily operating hours of the load](./assets/aprovechamiento.png){ width=75% }
+![Energy used according to the daily operating hours of the load](./assets/self_use.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 6. Energy used according to the daily operating hours of the load.
@@ -189,7 +189,7 @@ Figure 6. Energy used according to the daily operating hours of the load.
 | Accumulated production over @@YEARS@@ years | @@ACCUMULATED_KWH@@ kWh |
 | Month of highest / lowest production | @@BEST_MONTH_TITLE@@ (@@BEST_MONTH_KWH@@ kWh) / @@WORST_MONTH_TITLE@@ (@@WORST_MONTH_KWH@@ kWh) |
 
-![Annual production according to the exceedance probability](./assets/probabilidades_excedencia.png){ width=70% }
+![Annual production according to the exceedance probability](./assets/exceedance_probabilities.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figure 7. Annual production according to the exceedance probability.
@@ -222,23 +222,23 @@ The @@KWP@@ kWp array produces @@E0@@ kWh in the first year (P50), with an actua
 
 ### Production
 
-![PR losses](./assets/perdidas_pr.png)
+![Loss waterfall that determines the annual Performance Ratio](./assets/pr_losses.png)
 
-![Monthly production](./assets/produccion_mensual.png)
+![Expected monthly production of the array (P50)](./assets/monthly_production.png)
 
-![Exceedance probabilities](./assets/probabilidades_excedencia.png)
+![Annual production according to the exceedance probability](./assets/exceedance_probabilities.png)
 
 ### Degradation and use
 
-![Degradation](./assets/degradacion.png)
+![Evolution of annual production due to module degradation](./assets/degradation.png)
 
-![Energy use](./assets/aprovechamiento.png)
+![Energy used according to the daily operating hours of the load](./assets/self_use.png)
 
-![Load coverage](./assets/cobertura_carga.png)
+![Annual photovoltaic production against the load demand according to daily hours of use](./assets/load_coverage.png)
 
 ### Calculation diagrams
 
-![Production sequence](./assets/secuencia_produccion.png)
+![Calculation sequence for final sizing and production](./assets/production_sequence.png)
 
 ## Annex C - Variable traceability
 

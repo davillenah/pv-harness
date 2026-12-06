@@ -243,7 +243,7 @@ The use is the ratio between the length occupied by the module row and the avail
 
 ## Annex B - Graphic evidence
 
-![Mounting configurations](./assets/configuraciones_montaje.png){ width=100% }
+![Mounting configurations](./assets/mounting_configurations.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Cross-section of the mounting configurations of the selected module on the available width.

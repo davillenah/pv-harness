@@ -24,4 +24,7 @@ debate of each simulation.
    what the accepted proposal says, and the next simulation reflects it.
 5. Report the state of the simulation, its open matters and the progress since the previous one.
 
+Each level of demand also runs another kind of installation: `python harness.py run examples/<example> --lang en`
+on a copy of the example the previous level did not use, and report what it could not calculate.
+
 An accepted proposal is a decision of the user, not an approval of the engineering.

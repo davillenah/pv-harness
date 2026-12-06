@@ -39,7 +39,7 @@ The methodology compares module arrangements, landscape and portrait, and adopts
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence of the array placement](./assets/secuencia_implantacion.png){ width=100% }
+![Calculation sequence of the array placement](./assets/layout_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the array placement.
@@ -111,7 +111,7 @@ Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an a
 - **Option B (portrait):** has an overhang of @@PORTRAIT_OVERHANG@@ m per side.
 - **Option C (portrait, smaller module):** overhang of @@REFERENCE_OVERHANG@@ m per side and @@REFERENCE_KWP@@ kWp.
 
-![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/planta_campo_fv.png){ width=90% }
+![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/pv_field_plan.png){ width=90% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Plan of the photovoltaic array and detail of the module overhang relative to the structure.
@@ -181,11 +181,11 @@ The verification of the tilt and of the wind resistance is pending (FV-MC-04); i
 
 ### Array layout
 
-![PV array plan](./assets/planta_campo_fv.png)
+![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/pv_field_plan.png)
 
 ### Calculation diagrams
 
-![Placement sequence](./assets/secuencia_implantacion.png)
+![Calculation sequence of the array placement](./assets/layout_sequence.png)
 
 ## Annex C - Variable traceability
 

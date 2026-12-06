@@ -18,7 +18,7 @@ def _indicators(items, facts, directory):
     for index, (value, label) in enumerate(items):
         diagrams.box(axis, index * width + 0.05, 0.6, width - 0.2, 1.9, value.format(**facts),
                      label.format(**facts), "box", "edge", 12)
-    return diagrams.save(figure, directory, "indicadores_clave")
+    return diagrams.save(figure, directory, "key_indicators")
 
 
 def draw(parameters, requirements, facts, directory):
@@ -26,10 +26,10 @@ def draw(parameters, requirements, facts, directory):
     zones = requirements["wind.zones"]
     monthly = dict(title=text["monthly_title"], energy=text["energy"])
     return [
-        single_line.draw(text["line"], _system(requirements), directory, "esquema_general"),
+        single_line.draw(text["line"], _system(requirements), directory, "general_scheme"),
         _indicators(text["indicators"], facts, directory),
         charts.monthly_energy(text["months"], requirements["production.monthly"], monthly, directory,
-                              "produccion_mensual"),
+                              "monthly_production"),
         charts.zone_pressures([text["zones"][z] for z in ZONES], [zones[z]["pressure_kpa"] for z in ZONES],
-                              [-zones[z]["suction_kpa"] for z in ZONES], text, directory, "presiones_zonas"),
-        diagrams.flow(parameters.sequence, directory, "secuencia_ingenieria", 4)]
+                              [-zones[z]["suction_kpa"] for z in ZONES], text, directory, "zone_pressures"),
+        diagrams.flow(parameters.sequence, directory, "engineering_sequence", 4)]

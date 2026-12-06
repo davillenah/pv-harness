@@ -1,0 +1,21 @@
+{
+  "headers": [
+    "Mes",
+    "Pérdida [%]"
+  ],
+  "months": [
+    "Enero",
+    "Febrero",
+    "Marzo",
+    "Abril",
+    "Mayo",
+    "Junio",
+    "Julio",
+    "Agosto",
+    "Septiembre",
+    "Octubre",
+    "Noviembre",
+    "Diciembre"
+  ],
+  "limits": "La sombra entre filas es solo geométrica sobre la radiación directa: falta evaluar el efecto eléctrico de la sombra parcial y la radiación difusa que ocultan las filas."
+}

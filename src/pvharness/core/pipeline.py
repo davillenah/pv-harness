@@ -129,9 +129,10 @@ class Pipeline:
         paths = {m.id: self.build / m.id / OUTPUTS_FILE for m in self._manifests()}
         return {key: load_envelope(read_json(path)) for key, path in paths.items() if path.exists()}
 
-    def _open_matters(self, manifest, module, parameters, results):
-        wording = installation.wording_matter(manifest, self.project.installation, self.language)
-        return [*module.blockers(parameters, results), *([wording] if wording else [])]
+    def _open_matters(self, manifest, module, parameters, results, available):
+        found = (installation.wording_matter(manifest, self.project.installation, self.language),
+                 installation.areas_matter(manifest, available, self.language))
+        return [*module.blockers(parameters, results), *(matter for matter in found if matter)]
 
     def _finish(self, reports, before):
         """Only a settled design is compared, published and exported."""
@@ -174,7 +175,7 @@ class Pipeline:
         self._write_assets(manifest, module, parameters, results, target / "assets")
         return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
                          proposals=module.proposals(parameters, results),
-                         blockers=self._open_matters(manifest, module, parameters, results))
+                         blockers=self._open_matters(manifest, module, parameters, results, available))
 
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""

@@ -27,7 +27,7 @@ def _chart(parameters, site, study, directory):
     axis.set_ylabel(text["elevation"])
     axis.legend(loc="upper right", fontsize=8, frameon=True)
     axis.set_title(text["chart_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "w_abaco_perfil")
+    return diagrams.save(figure, directory, "w_profile_chart")
 
 
 def _comparison(parameters, study, directory):
@@ -46,7 +46,7 @@ def _comparison(parameters, study, directory):
     axis.set_ylabel(text["loss"])
     axis.legend(frameon=False)
     axis.set_title(text["comparison_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "w_comparacion_metodos")
+    return diagrams.save(figure, directory, "w_method_comparison")
 
 
 def _groups(parameters, study, directory):
@@ -62,10 +62,10 @@ def _groups(parameters, study, directory):
     axis.set_ylabel(text["loss_short"])
     axis.legend(frameon=False)
     axis.set_title(text["group_title"], color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "w_perdida_por_grupo")
+    return diagrams.save(figure, directory, "w_loss_by_group")
 
 
 def draw(parameters, site, study, directory):
-    return [diagrams.flow(parameters.text["figure"]["sequence"], directory, "w_secuencia_wallace"),
+    return [diagrams.flow(parameters.text["figure"]["sequence"], directory, "w_wallace_sequence"),
             _chart(parameters, site, study, directory), _comparison(parameters, study, directory),
             _groups(parameters, study, directory)]

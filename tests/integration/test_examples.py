@@ -16,8 +16,8 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE | {"inverter-selection", "dc-design", "ac-design"}, {"shading"}),
-    "commercial-flat-roof": (BASE, {"shading"}),
-    "ground-mounted": (BASE, {"shading"}),
+    "commercial-flat-roof": (BASE | {"row-shading"}, {"shading"}),
+    "ground-mounted": (BASE | {"row-shading"}, {"shading"}),
     "carport": (BASE, {"shading"}),
     "rural-off-grid-roof": (BASE | {"energy-storage"}, set()),
 }
@@ -51,7 +51,7 @@ class ExampleSimulationTest(unittest.TestCase):
             summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
             self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())
-            self.assertEqual(len(list(done.directory.glob("0*"))), 3)
+            self.assertEqual(len(list(done.directory.glob("0*"))), 4)
             self.assertIn("mounting ground", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
 

@@ -253,7 +253,7 @@ El aprovechamiento es la relación entre la longitud ocupada por la fila de mód
 
 ## Anexo B - Evidencia gráfica
 
-![Configuraciones de montaje](./assets/configuraciones_montaje.png){ width=100% }
+![Configuraciones de montaje](./assets/mounting_configurations.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Sección transversal de las configuraciones de montaje del módulo seleccionado sobre el ancho disponible.

@@ -45,7 +45,7 @@ La metodología compara configuraciones alternativas de inversores según la rel
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo de la selección de los inversores](./assets/secuencia_inversores.png){ width=100% }
+![Secuencia de cálculo de la selección de los inversores](./assets/inverter_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo de la selección de los inversores.
@@ -112,7 +112,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 @@LIST_CONFIGURATIONS@@
 
-![Comparación entre las configuraciones de inversores analizadas](./assets/comparacion_configuraciones.png){ width=75% }
+![Comparación entre las configuraciones de inversores analizadas](./assets/configuration_comparison.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Comparación entre las configuraciones de inversores analizadas.
@@ -132,7 +132,7 @@ Figura 2. Comparación entre las configuraciones de inversores analizadas.
 
 @@COLD_COMMENT@@
 
-![Potencia de continua del día medio de diciembre y de junio frente a la capacidad de los inversores](./assets/curva_diaria_potencia.png){ width=80% }
+![Potencia de continua del día medio de diciembre y de junio frente a la capacidad de los inversores](./assets/daily_power_curve.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Potencia de continua del día medio de diciembre y de junio frente a la capacidad de los inversores.
@@ -166,7 +166,7 @@ Los inversores seleccionados admiten baterías de alta tensión (@@BATTERY_RANGE
 
 @@BATTERY_LIMIT@@
 
-![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/esquema_hibrido.png){ width=85% }
+![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista.
@@ -234,17 +234,17 @@ Pendientes: confirmar con el fabricante el modo de inyección cero y la homologa
 
 ### Comparación y operación
 
-![Comparacion configuraciones](./assets/comparacion_configuraciones.png)
+![Comparación entre las configuraciones de inversores analizadas](./assets/configuration_comparison.png)
 
-![Curva diaria potencia](./assets/curva_diaria_potencia.png)
+![Potencia de continua del día medio de diciembre y de junio frente a la capacidad de los inversores](./assets/daily_power_curve.png)
 
 ### Esquema funcional
 
-![Esquema hibrido](./assets/esquema_hibrido.png)
+![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia inversores](./assets/secuencia_inversores.png)
+![Secuencia de cálculo de la selección de los inversores](./assets/inverter_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

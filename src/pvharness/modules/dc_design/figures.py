@@ -27,7 +27,7 @@ def _topology(text, context, study, directory):
         axis.plot([(start + end) / 2, (start + end) / 2, centre], [3.2, 0.5, -3.8], color=colors["slate"], lw=0.8,
                   ls="--")
     axis.text(length / 2, 7, text["topology_title"], ha="center", fontsize=10, weight="bold", color=colors["dark"])
-    return diagrams.save(figure, directory, "topologia_strings")
+    return diagrams.save(figure, directory, "string_topology")
 
 
 def _window(text, context, study, directory):
@@ -57,7 +57,7 @@ def _window(text, context, study, directory):
     axis.set_ylim(0, top)
     axis.set_title(text["window_title"], color=colors["dark"], weight="bold")
     axis.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.88))
-    return diagrams.save(figure, directory, "ventana_tension")
+    return diagrams.save(figure, directory, "voltage_window")
 
 
 def _drops(parameters, study, directory):
@@ -73,10 +73,10 @@ def _drops(parameters, study, directory):
         axis.text(index, value + 0.02, f"{value:.2f}", ha="center", fontsize=8)
     axis.set_ylabel(text["drop"])
     axis.set_title(text["drop_title"].format(section=f"{section:g}"), color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "caida_tension_strings")
+    return diagrams.save(figure, directory, "string_voltage_drop")
 
 
 def draw(parameters, context, study, directory):
     text = parameters.text["figure"]
-    return [diagrams.flow(text["sequence"], directory, "secuencia_dc"), _topology(text, context, study, directory),
+    return [diagrams.flow(text["sequence"], directory, "dc_sequence"), _topology(text, context, study, directory),
             _window(text, context, study, directory), _drops(parameters, study, directory)]

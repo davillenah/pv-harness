@@ -39,7 +39,7 @@ La metodología compara disposiciones de los módulos, apaisada y vertical, y ad
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo de la implantación del generador](./assets/secuencia_implantacion.png){ width=100% }
+![Secuencia de cálculo de la implantación del generador](./assets/layout_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo de la implantación del generador.
@@ -111,7 +111,7 @@ Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia 
 - **Opción B (vertical):** presenta un voladizo de @@PORTRAIT_OVERHANG@@ m por lado.
 - **Opción C (vertical, módulo menor):** voladizo de @@REFERENCE_OVERHANG@@ m por lado y @@REFERENCE_KWP@@ kWp.
 
-![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/planta_campo_fv.png){ width=90% }
+![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/pv_field_plan.png){ width=90% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura.
@@ -181,11 +181,11 @@ Queda pendiente la verificación de la inclinación y de la resistencia frente a
 
 ### Disposición del campo
 
-![Planta campo fv](./assets/planta_campo_fv.png)
+![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/pv_field_plan.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia implantacion](./assets/secuencia_implantacion.png)
+![Secuencia de cálculo de la implantación del generador](./assets/layout_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

@@ -33,7 +33,7 @@ def _drop_curve(parameters, context, study, directory):
     axis.set_title(text["drop_title"].format(section=f"{study.cable.section_mm2:g}",
                                              current=f"{context.source.iac_max_a:g}"),
                    color=colors["dark"], weight="bold")
-    return diagrams.save(figure, directory, "caida_alimentador")
+    return diagrams.save(figure, directory, "feeder_voltage_drop")
 
 
 def system(parameters, context, study):
@@ -45,6 +45,6 @@ def system(parameters, context, study):
 
 def draw(parameters, context, study, directory):
     text = parameters.text["figure"]
-    return [diagrams.flow(text["sequence"], directory, "secuencia_ac"),
-            single_line.draw(text["line"], system(parameters, context, study), directory, "unifilar_ac"),
+    return [diagrams.flow(text["sequence"], directory, "ac_sequence"),
+            single_line.draw(text["line"], system(parameters, context, study), directory, "ac_single_line"),
             _drop_curve(parameters, context, study, directory)]

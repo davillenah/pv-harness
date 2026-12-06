@@ -33,7 +33,7 @@ La metodología determina la producción esperada y su incertidumbre, proyecta l
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo del dimensionamiento final y la producción](./assets/secuencia_produccion.png){ width=100% }
+![Secuencia de cálculo del dimensionamiento final y la producción](./assets/production_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo del dimensionamiento final y la producción.
@@ -109,7 +109,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 @@TABLE_PR@@
 
-![Cascada de pérdidas que determina el Performance Ratio anual](./assets/perdidas_pr.png){ width=75% }
+![Cascada de pérdidas que determina el Performance Ratio anual](./assets/pr_losses.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Cascada de pérdidas que determina el Performance Ratio anual.
@@ -125,7 +125,7 @@ En condiciones frías y despejadas (celda a @@COLD_CELL@@ °C y @@PEAK_IRRADIANC
 
 El generador entrega entre @@WORST_DAY_KWH@@ kWh/día (@@WORST_MONTH@@) y @@BEST_DAY_KWH@@ kWh/día (@@BEST_MONTH@@).
 
-![Producción mensual esperada del generador (P50)](./assets/produccion_mensual.png){ width=80% }
+![Producción mensual esperada del generador (P50)](./assets/monthly_production.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Producción mensual esperada del generador (P50).
@@ -141,7 +141,7 @@ Figura 3. Producción mensual esperada del generador (P50).
 
 La energía acumulada a @@YEARS@@ años es de @@ACCUMULATED_KWH@@ kWh, con un promedio de @@AVERAGE_KWH@@ kWh/año.
 
-![Evolución de la producción anual por degradación de los módulos](./assets/degradacion.png){ width=75% }
+![Evolución de la producción anual por degradación de los módulos](./assets/degradation.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Evolución de la producción anual por degradación de los módulos.
@@ -161,13 +161,13 @@ Figura 4. Evolución de la producción anual por degradación de los módulos.
 
 El banco de baterías previsto permitiría recuperar parte de la energía recortada; su dimensionamiento requiere conocer el perfil de uso de la carga.
 
-![Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso](./assets/cobertura_carga.png){ width=75% }
+![Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso](./assets/load_coverage.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso.
 :::
 
-![Energía aprovechada según las horas diarias de operación de la carga](./assets/aprovechamiento.png){ width=75% }
+![Energía aprovechada según las horas diarias de operación de la carga](./assets/self_use.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 6. Energía aprovechada según las horas diarias de operación de la carga.
@@ -189,7 +189,7 @@ Figura 6. Energía aprovechada según las horas diarias de operación de la carg
 | Producción acumulada en @@YEARS@@ años | @@ACCUMULATED_KWH@@ kWh |
 | Mes de mayor / menor producción | @@BEST_MONTH_TITLE@@ (@@BEST_MONTH_KWH@@ kWh) / @@WORST_MONTH_TITLE@@ (@@WORST_MONTH_KWH@@ kWh) |
 
-![Producción anual según la probabilidad de excedencia](./assets/probabilidades_excedencia.png){ width=70% }
+![Producción anual según la probabilidad de excedencia](./assets/exceedance_probabilities.png){ width=70% }
 
 ::: {custom-style="Anexo"}
 Figura 7. Producción anual según la probabilidad de excedencia.
@@ -222,23 +222,23 @@ El generador de @@KWP@@ kWp produce @@E0@@ kWh en el primer año (P50), con un P
 
 ### Producción
 
-![Perdidas pr](./assets/perdidas_pr.png)
+![Cascada de pérdidas que determina el Performance Ratio anual](./assets/pr_losses.png)
 
-![Produccion mensual](./assets/produccion_mensual.png)
+![Producción mensual esperada del generador (P50)](./assets/monthly_production.png)
 
-![Probabilidades excedencia](./assets/probabilidades_excedencia.png)
+![Producción anual según la probabilidad de excedencia](./assets/exceedance_probabilities.png)
 
 ### Degradación y aprovechamiento
 
-![Degradacion](./assets/degradacion.png)
+![Evolución de la producción anual por degradación de los módulos](./assets/degradation.png)
 
-![Aprovechamiento](./assets/aprovechamiento.png)
+![Energía aprovechada según las horas diarias de operación de la carga](./assets/self_use.png)
 
-![Cobertura de la carga](./assets/cobertura_carga.png)
+![Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso](./assets/load_coverage.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia produccion](./assets/secuencia_produccion.png)
+![Secuencia de cálculo del dimensionamiento final y la producción](./assets/production_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

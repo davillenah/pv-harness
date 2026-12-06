@@ -34,7 +34,7 @@ The methodology verifies that each feeder simultaneously meets the current-carry
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence of the AC electrical design](./assets/secuencia_ac.png){ width=100% }
+![Calculation sequence of the AC electrical design](./assets/ac_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the AC electrical design.
@@ -102,7 +102,7 @@ These analyses are developed in specific complementary reports.
 
 Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the other.
 
-![Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according to its length](./assets/caida_alimentador.png){ width=75% }
+![Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according to its length](./assets/feeder_voltage_drop.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figure 2. Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according to its length.
@@ -114,7 +114,7 @@ Figure 2. Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according
 
 @@BOARD_CONNECTION@@
 
-![Simplified single-line diagram of the zero-export photovoltaic system](./assets/unifilar_ac.png){ width=100% }
+![Simplified single-line diagram of the zero-export photovoltaic system](./assets/ac_single_line.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figure 3. Simplified single-line diagram of the zero-export photovoltaic system.
@@ -183,15 +183,15 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 
 ### Electrical diagram
 
-![AC single-line](./assets/unifilar_ac.png)
+![Simplified single-line diagram of the zero-export photovoltaic system](./assets/ac_single_line.png)
 
 ### Voltage drop verification
 
-![Feeder drop](./assets/caida_alimentador.png)
+![Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according to its length](./assets/feeder_voltage_drop.png)
 
 ### Calculation diagrams
 
-![AC sequence](./assets/secuencia_ac.png)
+![Calculation sequence of the AC electrical design](./assets/ac_sequence.png)
 
 ## Annex C - Variable traceability
 

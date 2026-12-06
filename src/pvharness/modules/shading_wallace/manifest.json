@@ -1,4 +1,5 @@
 {
+  "reference_structure_only": true,
   "id": "shading-wallace",
   "version": "1.0.0",
   "title": "Shading by the sky-cell method (FV-MC-05-W)",

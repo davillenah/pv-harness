@@ -56,7 +56,7 @@ La metodología aplica el reglamento CIRSOC 102-25 (artículos 2.4.3 y 5.5) para
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo de la acción del viento](./assets/secuencia_viento.png){ width=100% }
+![Secuencia de cálculo de la acción del viento](./assets/wind_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo de la acción del viento.
@@ -116,7 +116,7 @@ Siendo $C_{N} > 0$ una presión hacia abajo y $C_{N} < 0$ una succión (levantam
 
 Las Figuras 2.4-4 y 5.5-1 son válidas para $@@RATIO_LOW@@ \leq h/L \leq @@RATIO_HIGH@@$. @@RANGE_NOTE@@
 
-![Esquema de la sección del generador con la acción del viento](./assets/seccion_viento.png){ width=65% }
+![Esquema de la sección del generador con la acción del viento](./assets/wind_section.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figura 2. Esquema de la sección del generador con la acción del viento.
@@ -143,7 +143,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 Presión dinámica de resistencia: $q_h \cdot G = @@QH_G@@$ kPa; las presiones de la tabla son las de servicio equivalentes. La zona B afecta los bordes del generador (franjas perimetrales y módulos extremos) y la zona C a las fijaciones ubicadas en la franja de borde, donde la succión alcanza @@SUCTION_FASTENER@@ kPa.
 
-![Presiones netas de diseño por zona del campo](./assets/presiones_zonas.png){ width=80% }
+![Presiones netas de diseño por zona del campo](./assets/zone_pressures.png){ width=80% }
 
 ::: {custom-style="Anexo"}
 Figura 3. Presiones netas de diseño por zona del campo.
@@ -172,7 +172,7 @@ El momento de vuelco surge de la diferencia entre las mitades de barlovento y so
 
 La succión global (@@UPLIFT_KN@@ kN de servicio) se compara con el peso propio (@@DEAD_KN@@ kN): el generador, en conjunto con sus soportes, **trabaja a tracción neta** bajo viento y es la fijación a la estructura existente la que debe equilibrar la diferencia. El Ingeniero Estructural deberá combinar las cargas **de resistencia** con las combinaciones del Apéndice B del CIRSOC 102-25 (por ejemplo, $1{,}2D + 1{,}0W$ y $0{,}9D + 1{,}0W_{\uparrow}$) y verificar tanto la succión como la presión hacia abajo sobre la estructura existente.
 
-![Levantamiento global por viento frente al peso propio del generador](./assets/levantamiento_vs_peso.png){ width=65% }
+![Levantamiento global por viento frente al peso propio del generador](./assets/uplift_vs_weight.png){ width=65% }
 
 ::: {custom-style="Anexo"}
 Figura 4. Levantamiento global por viento frente al peso propio del generador.
@@ -200,7 +200,7 @@ Esta es la verificación diferida en la memoria FV-MC-02. El módulo adoptado (@
 
 @@VERDICT_TEXT@@
 
-![Succión de diseño por zona frente a la capacidad de diseño posterior del módulo](./assets/capacidad_vs_succion.png){ width=75% }
+![Succión de diseño por zona frente a la capacidad de diseño posterior del módulo](./assets/capacity_vs_suction.png){ width=75% }
 
 ::: {custom-style="Anexo"}
 Figura 5. Succión de diseño por zona frente a la capacidad de diseño posterior del módulo.
@@ -284,19 +284,19 @@ Puntos para resolver:
 
 ### Presiones y esfuerzos
 
-![Presiones zonas](./assets/presiones_zonas.png)
+![Presiones netas de diseño por zona del campo](./assets/zone_pressures.png)
 
-![Levantamiento vs peso](./assets/levantamiento_vs_peso.png)
+![Levantamiento global por viento frente al peso propio del generador](./assets/uplift_vs_weight.png)
 
-![Capacidad vs succion](./assets/capacidad_vs_succion.png)
+![Succión de diseño por zona frente a la capacidad de diseño posterior del módulo](./assets/capacity_vs_suction.png)
 
 ### Esquema de acciones
 
-![Seccion viento](./assets/seccion_viento.png)
+![Esquema de la sección del generador con la acción del viento](./assets/wind_section.png)
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia viento](./assets/secuencia_viento.png)
+![Secuencia de cálculo de la acción del viento](./assets/wind_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

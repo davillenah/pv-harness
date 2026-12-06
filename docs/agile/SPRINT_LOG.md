@@ -34,3 +34,6 @@
 - Phase wording in the AC and inverter templates, row pitch and surface planes in the layout report, fault bound at the
   supply transformers, supply voltage range of the load, text results in the council brief and installation choices in a
   blank project (CHG-026, CHG-032, CHG-035, CHG-037, CHG-043; CHG-042 partly); open: CHG-044.
+- Report of the shade between rows and its deduction from production, English figure file names, descriptive annex
+  captions, open matter where a method ignores user areas, and another installation per simulation level (CHG-003,
+  CHG-033, CHG-038; CHG-014 and CHG-020 partly); golden files updated, only picture lines changed; open: CHG-045, CHG-046.
