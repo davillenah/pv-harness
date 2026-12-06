@@ -24,11 +24,11 @@ Se consideran filas largas y paralelas sobre una superficie horizontal, con un m
 
 # Resultados
 
-La pérdida anual del campo es **@@ANNUAL_LOSS@@ %** de la irradiación sobre el plano de los módulos.
+@@RESULT_SENTENCE@@
 
 # Conclusiones
 
-La pérdida anual por sombra directa entre filas es de @@ANNUAL_LOSS@@ %. @@DEDUCTION@@
+@@CONCLUSION@@
 
 El cálculo es geométrico. No incluye el efecto eléctrico de la sombra parcial, la radiación difusa que ocultan las filas, el terreno en pendiente ni obstáculos del entorno.
 

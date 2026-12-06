@@ -56,7 +56,7 @@ class Presenter:
             "RCD_MA": compact(p.protection.rcd_ma), "RCD_A": compact(p.protection.rcd_ma / 1000),
             "TOUCH_V": compact(p.protection.touch_voltage_v),
             "RA_MAX": str(math.floor(study.max_earth_resistance_ohm)) if earthing.family(p.earthing_system) == "TT" else "–", "ICC": common["icc"],
-            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common) + checks.export_metering(context.source),
+            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common) + checks.export_metering(context.source, study.load_current_a),
             "CT": common["ct"], "ISOLATION": _isolation(context.source.units), "LINE_VOLTAGE": compact(context.source.line_voltage_v),
             "INVERTER_HEIGHT": compact(context.inverter_height_m),
             "CONCLUSION": self._say("conclusion_ok" if passed else "conclusion_fail", **common),

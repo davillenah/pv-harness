@@ -29,11 +29,13 @@ MESSAGES = {
     "es": dict(method="No hay método para {cases}: el documento no se calculó.",
                needs="No se calculó porque necesita resultados de: {modules}.",
                generic="No hay redacción propia para «{value}»: se usa la genérica, que debe revisarse.",
+               outdated="Queda un documento publicado antes, ahora desactualizado: {paths}.",
                areas="El cálculo describe solo la estructura de referencia y no las áreas definidas por el usuario.",
                wording="La redacción del documento supone otra instalación ({cases}): debe revisarse."),
     "en": dict(method="There is no method for {cases}: the document was not calculated.",
                needs="Not calculated because it needs results of: {modules}.",
                generic="There is no wording for «{value}»: the generic one is used and must be reviewed.",
+               outdated="A document published earlier remains and is now outdated: {paths}.",
                areas="The calculation describes the reference structure only, not the areas defined by the user.",
                wording="The wording of the document assumes another installation ({cases}): it must be reviewed.")}
 
@@ -97,7 +99,9 @@ def skip_reason(manifest, installation, missing, language):
         unmet = installation.unmet(manifest.installation.get(METHOD, {}))
         if unmet:
             return MESSAGES[language]["method"].format(cases=_cases(unmet, language))
-    sources = sorted({missing[name] for name in manifest.requires if name in missing})
+    lacking = [name for name in manifest.requires if name in missing]
+    sources = [f"{module} ({', '.join(n for n in lacking if missing[n] == module)})"
+               for module in sorted({missing[name] for name in lacking})]
     return MESSAGES[language]["needs"].format(modules=", ".join(sources)) if sources else None
 
 

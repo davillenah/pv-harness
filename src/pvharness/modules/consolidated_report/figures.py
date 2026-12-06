@@ -9,7 +9,9 @@ def _system(r):
     return single_line.System(
         r["layout.module_count"], sheet["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["inverter.units"],
         r["inverter.unit"]["pac_nom_kw"], feeder["breaker_a"], feeder["rcd_ma"], r["load.profile"]["power_kw"],
-        feeder["voltage_v"], feeder["earthing"], r["ac.ct_ratio"])
+        feeder["voltage_v"], feeder["earthing"], r["ac.ct_ratio"],
+        r.get("installation.connection", "zero-export") == "zero-export",
+        feeder["earthing"] != "IT", r.get("installation.connection", "zero-export") != "export")
 
 
 def _indicators(items, facts, directory):

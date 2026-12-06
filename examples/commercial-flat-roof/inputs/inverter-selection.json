@@ -224,7 +224,7 @@
         ],
         [
           "Conexión a red",
-          "CT + relé 32"
+          "TC + medidor"
         ],
         [
           "Preparación para baterías",
@@ -252,7 +252,7 @@
       "utility": "Distribuidora",
       "utility_sub": "acometida + CT",
       "future": "Preparado, sin banco en esta etapa",
-      "no_export": "flujo neto ≥ 0\n(sin inyección)"
+      "no_export": "flujo neto\n(excedente a la red)"
     }
   }
 }

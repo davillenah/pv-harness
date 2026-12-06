@@ -16,5 +16,6 @@
     "array-layout",
     "shading"
   ],
-  "publish": {}
+  "publish": {},
+  "synthetic_data": true
 }

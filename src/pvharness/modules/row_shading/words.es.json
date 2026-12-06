@@ -21,5 +21,8 @@
   "deducted": "El estudio de producción la descuenta.",
   "not_deducted": "La pérdida no está evaluada y la producción no la descuenta.",
   "not-spaced": "Superficie {area}: sus filas no se declaran separadas (pueden formar un único plano), por lo que la sombra entre filas no está evaluada.",
-  "bearing": "Superficie {area}: sus filas no son perpendiculares al acimut del plano; no hay método para esa sombra."
+  "bearing": "Superficie {area}: sus filas no son perpendiculares al acimut del plano; no hay método para esa sombra.",
+  "result": "La pérdida anual del campo es **{loss} %** de la irradiación sobre el plano de los módulos.",
+  "conclusion": "La pérdida anual por sombra directa entre filas es de {loss} %. {deduction}",
+  "no_result": "**La pérdida anual por sombra entre filas no está evaluada.**"
 }

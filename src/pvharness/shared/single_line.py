@@ -18,6 +18,7 @@ class System:
     earthing: str
     ct_ratio: str
     zero_export: bool = True
+    residual_current: bool = True  # an IT arrangement draws none
     battery: bool = True  # a plant that exports and declares no storage shows none
 
 
@@ -35,7 +36,7 @@ def draw(text, system, directory, name):
         diagrams.box(axis, 4.7, level - height / 2, 3.6, height, text["inverter"].format(index=index + 1),
                      text["inverter_sub"].format(power=f"{system.inverter_power_kw:g}"))
         diagrams.box(axis, 9.6, level - height / 2, 2.6, height, text["breaker"].format(breaker=f"{system.breaker_a:g}"),
-                     text["rcd"].format(rcd=f"{system.rcd_ma:g}"), "muted", "warn", 8.5)
+                     text["rcd"].format(rcd=f"{system.rcd_ma:g}") if system.residual_current else "", "muted", "warn", 8.5)
         if index == 0:
             diagrams.arrow(axis, (3.7, level), (4.7, level), "blue")
         else:

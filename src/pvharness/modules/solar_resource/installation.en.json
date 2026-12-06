@@ -14,5 +14,66 @@
         "local_reference": "- Local irradiation sources: still to be added."
       }
     }
+  },
+  "mounting": {
+    "undeclared": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m on an existing steel structure}}$",
+        "azimuth_basis": "According to the survey on satellite imagery, the longitudinal axis of the existing structure has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ follows the line of the existing structure, deviating only ${AZIMUTH_DEVIATION}^\\circ$ from its geometric normal and remaining within the zone of maximum energy capture (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the existing structure and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For the purposes of this energy analysis only the angles $\\beta$ and $A$ intervene; the impact of nearby obstructions and mutual shading is assessed separately in report **FV-MC-05**.",
+        "tilt_reason": "This marginal geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum justifies adopting the reduced tilt of ${TILT}^\\circ$, giving priority to lower wind loads and to fitting the existing structure without significantly compromising annual capture.",
+        "tilt_choice": "Considering that the array is installed on an existing structure about ${MOUNT_HEIGHT}\\text{{ m}}$ high and that wind loads increase with tilt, an angle of $\\beta = {TILT}^\\circ$ is adopted. This configuration reduces annual capture by only ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "pitched-roof": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "flat-roof": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "ground": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "carport": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "facade": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "floating": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      },
+      "tracker": {
+        "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the northern quadrant points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure 4).",
+        "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+        "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
+        "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
+      }
+    }
   }
 }

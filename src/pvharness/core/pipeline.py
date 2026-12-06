@@ -5,11 +5,12 @@ from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
+from pvharness.core import synthetic
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
 from pvharness.core.localization import translate
-from pvharness.core.publishing import publish
+from pvharness.core.publishing import published_targets, publish
 from pvharness.core.services import Services
 from pvharness.core.storage import read_json, read_text, write_json, write_text
 
@@ -110,6 +111,8 @@ class Pipeline:
         if self.project.installation:
             declared = self.project.installation
             values.update({MOUNTING: declared.mounting, PHASES: declared.phases, CONNECTION: declared.connection})
+        elif self.project.system_type != ON_GRID:
+            values[CONNECTION] = self.project.system_type  # the system type already tells it is not zero export
         reports, missing, self.skipped = [], {}, {}
         for manifest in execution_order(self._manifests(), values):
             reason = installation.skip_reason(manifest, self.project.installation, missing, self.language)
@@ -124,6 +127,9 @@ class Pipeline:
 
     def _skip(self, manifest, reason, missing):
         """A module without a method leaves no document, and neither do those that need its results."""
+        old = [str(p) for p in published_targets(self.project, manifest.id, self.language) if p.exists()]
+        if old:  # never delete a document of the user: say it no longer holds
+            reason += " " + installation.MESSAGES[self.language]["outdated"].format(paths=", ".join(old))
         self.skipped[manifest.id] = reason
         missing.update({name: manifest.id for name in manifest.publishes})
         shutil.rmtree(self.build / manifest.id, ignore_errors=True)
@@ -171,16 +177,18 @@ class Pipeline:
         target = self.build / manifest.id
         template = manifest.template_for(self.language)
         own = module.markers(parameters, results)
-        chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own)
+        chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own,
+                                                              self.project.system_type)
         markers = clauses.with_clauses(raw, {**own, **chosen})
-        report = templating.render(read_text(template), markers)
+        report, invented = synthetic.mark(self.project, templating.render(read_text(template), markers), self.language)
         write_text(target / REPORT_FILE, report)
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
         return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
                          proposals=module.proposals(parameters, results),
-                         blockers=[*self._open_matters(manifest, module, parameters, results, available), *choice_matters])
+                         blockers=[*invented, *self._open_matters(manifest, module, parameters, results, available),
+                                   *choice_matters])
 
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""

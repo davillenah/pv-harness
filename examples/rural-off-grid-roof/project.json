@@ -17,5 +17,6 @@
     "energy-storage",
     "battery-circuit"
   ],
-  "publish": {}
+  "publish": {},
+  "synthetic_data": true
 }

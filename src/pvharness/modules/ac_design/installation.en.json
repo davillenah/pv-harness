@@ -92,6 +92,12 @@
         "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
         "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
         "icc_source": "(project input)"
+      },
+      "tracker": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
       }
     }
   }

@@ -92,6 +92,12 @@
         "earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {SECTION} mm².",
         "earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
         "icc_source": "(dato de entrada del proyecto)"
+      },
+      "tracker": {
+        "input_data": "Los datos de entrada del diseño de alterna provienen de la selección del inversor (memoria FV-MC-06) y de los datos de emplazamiento declarados en el proyecto.",
+        "earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {SECTION} mm².",
+        "earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "icc_source": "(dato de entrada del proyecto)"
       }
     }
   }

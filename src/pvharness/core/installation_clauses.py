@@ -10,7 +10,7 @@ from pvharness.core.installation import MESSAGES
 from pvharness.core.storage import read_json
 
 
-def markers(manifest, installation, language, values):
+def markers(manifest, installation, language, values, system_type="on-grid"):
     """The clause markers for this installation and the open matters of the choice."""
     path = manifest.directory / f"installation.{language}.json"
     if not path.is_file():
@@ -18,6 +18,8 @@ def markers(manifest, installation, language, values):
     wording, matters = {}, []
     for dimension, group in read_json(path).items():
         value = getattr(installation, dimension) if installation else group["undeclared"]
+        if not installation and dimension == "connection" and system_type != "on-grid":
+            value = system_type
         if value not in group["options"]:
             if "fallback" not in group:
                 raise ParameterError(f"{manifest.id}: there is no wording for {dimension} {value!r}")

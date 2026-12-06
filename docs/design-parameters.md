@@ -111,3 +111,6 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `ac-design.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
 | `ac-design.supply_cable` | `length_m`, `resistance_ohm_km`, `reactance_ohm_km` from those transformers to the connection point; lowers the bound. |
 | `inverter-selection.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |
+
+## Invented data
+`project.json` may set `synthetic_data: true`: every report then says its data is invented and stays open.

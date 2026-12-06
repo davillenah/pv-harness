@@ -48,7 +48,9 @@ class RowShadingModule(Module):
                 "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: number(s.rows.pitch_m)),
                 "DEPTH": each(lambda s: number(s.rows.depth_m)), "SLOPE": each(lambda s: number(s.rows.slope_m)),
                 "ANNUAL_LOSS": number(results.annual_pct) if studied else "–",
-                "DEDUCTION": words["deducted" if studied else "not_deducted"], "TABLE_MONTHS": "\n".join(table)}
+                "RESULT_SENTENCE": words["result"].format(loss=number(results.annual_pct)) if studied else words["no_result"],
+                "CONCLUSION": words["conclusion"].format(loss=number(results.annual_pct), deduction=words["deducted"])
+                if studied else words["not_deducted"], "TABLE_MONTHS": "\n".join(table)}
 
     def serialize(self, p, results):
         return dict(surfaces=[dict(name=s.name, modules=s.modules, rows=s.rows.count, pitch_m=s.rows.pitch_m,

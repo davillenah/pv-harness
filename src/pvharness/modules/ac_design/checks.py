@@ -5,12 +5,13 @@ from pvharness.modules.ac_design import domain, earthing
 
 MESSAGES = {
     "es": dict(
+        above="La estimación supera además los {assumed} kA adoptados: deben verificarse los poderes de corte.",
         ct_export="Como la instalación puede entregar energía a la red, el transformador de corriente se dimensiona "
                   "con la mayor entre la corriente de la carga y la de los inversores ({current} A).",
         factors="La corriente de cortocircuito estimada ({bound} kA) usa la tensión nominal y la impedancia nominal: "
                 "no es una cota mientras no se declaren el factor de tensión y la tolerancia de impedancia.",
-        earthing="La protección contra contactos indirectos del esquema {system} no se calcula; el valor de "
-                 "resistencia de tierra publicado corresponde a un esquema TT.",
+        earthing="La protección contra contactos indirectos del esquema {system} no se calcula; no se publica un límite "
+                 "de resistencia de tierra.",
         fault="La cota de la corriente de cortocircuito calculada con los transformadores de alimentación es de "
               "{bound} kA y supera los {assumed} kA adoptados: deben verificarse los poderes de corte.",
         fault_phases="No hay método para estimar el cortocircuito con los transformadores declarados en una "
@@ -18,12 +19,13 @@ MESSAGES = {
         voltage="La tensión nominal del sitio ({site} V) está fuera del rango de alimentación de la carga "
                 "({low} a {high} V)."),
     "en": dict(
+        above="The estimate is also above the {assumed} kA adopted: breaking capacities must be verified.",
         ct_export="As the installation may deliver energy to the grid, the current transformer is sized for the larger "
                   "of the load current and the inverter current ({current} A).",
         factors="The estimated fault current ({bound} kA) uses nominal voltage and nominal impedance: it is not a bound "
                 "until the voltage factor and the impedance tolerance are declared.",
-        earthing="The protection against indirect contact of the {system} arrangement is not calculated; the "
-                 "published earth resistance is the one of a TT arrangement.",
+        earthing="The protection against indirect contact of the {system} arrangement is not calculated; no earth "
+                 "resistance limit is published.",
         fault="The bound of the short-circuit current from the supply transformers is {bound} kA, above "
               "the {assumed} kA adopted: breaking capacities must be verified.",
         fault_phases="There is no method to estimate the fault current from the declared transformers in an "
@@ -32,11 +34,11 @@ MESSAGES = {
 }
 
 
-def export_metering(source):
+def export_metering(source, load_current_a):
     """Sentence added to the metering text when the transformer must also carry the exported current."""
     if not source.export:
         return ""
-    current = max(source.units * source.iac_max_a, 0)
+    current = max(source.units * source.iac_max_a, load_current_a)
     return " " + MESSAGES[language.current()]["ct_export"].format(current=number(current, 0))
 
 
@@ -52,7 +54,8 @@ def _fault(parameters, source):
     assumed = parameters.protection.short_circuit_ka
     found = [] if declared else [MESSAGES[language.current()]["factors"].format(bound=number(bound, 1))]
     if bound > assumed:
-        found.append(MESSAGES[language.current()]["fault"].format(bound=number(bound, 1), assumed=compact(assumed)))
+        found.append(MESSAGES[language.current()]["fault" if declared else "above"].format(
+            bound=number(bound, 1), assumed=compact(assumed)))
     return " ".join(found) or None
 
 

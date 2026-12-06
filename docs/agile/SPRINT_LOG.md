@@ -49,3 +49,7 @@
 - Preliminary battery circuit module for off-grid and hybrid systems (CHG-016 partly).
 - Irradiation of surfaces with their own plane, deducted in production (CHG-034 partly).
 - Audit of the day's changes and correction of its findings (CHG-051 to CHG-062); open: CHG-063.
+- Demands with a check on a published number, notice of invented data in example reports, solar study wording by
+  mounting (CHG-027; CHG-063 partly).
+- Second audit of the corrections and fix of its findings (tracker wording, diagrams, earth limit, skip reasons,
+  demand checks, undescribed hybrid); open: CHG-064.

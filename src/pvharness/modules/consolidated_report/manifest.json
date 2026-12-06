@@ -63,7 +63,7 @@
     "production.self_use",
     "production.monthly"
   ],
-  "optional": ["economics.evaluated", "shading.obstacle_loss_min", "shading.obstacle_loss_max"],
+  "optional": ["installation.connection", "economics.evaluated", "shading.obstacle_loss_min", "shading.obstacle_loss_max"],
   "publishes": [
     "report.pending_items",
     "report.electrical_ok"

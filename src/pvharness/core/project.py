@@ -13,6 +13,13 @@ ON_GRID = "on-grid"
 SYSTEM_TYPES = (ON_GRID, "off-grid", "hybrid")
 
 
+def _flag(reader, key):
+    value = reader.raw(key, False)
+    if not isinstance(value, bool):
+        raise ProjectError(f"project.{key}: use true or false")
+    return value
+
+
 @dataclass(frozen=True)
 class Project:
     id: str
@@ -24,6 +31,7 @@ class Project:
     directory: Path
     system_type: str = ON_GRID
     installation: object = None  # core.installation.Installation, when the project declares it
+    synthetic_data: bool = False  # invented inputs: every report says so and stays open
 
     @classmethod
     def load(cls, directory):
@@ -36,7 +44,7 @@ class Project:
                    tuple(directory / p for p in reader.raw("imports", [])),
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
                    reader.raw("publish", {}), directory, system,
-                   installation.parse(reader.raw("installation", None), system))
+                   installation.parse(reader.raw("installation", None), system), _flag(reader, "synthetic_data"))
 
     def inputs_path(self, module_id):
         return self.directory / "inputs" / f"{module_id}.json"

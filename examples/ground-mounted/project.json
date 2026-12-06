@@ -22,5 +22,6 @@
     "sizing-production",
     "economic-evaluation"
   ],
-  "publish": {}
+  "publish": {},
+  "synthetic_data": true
 }

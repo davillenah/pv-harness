@@ -24,11 +24,11 @@ Long parallel rows on a horizontal surface are considered, one module in depth. 
 
 # Results
 
-The yearly loss of the field is **@@ANNUAL_LOSS@@ %** of the irradiation on the plane of the modules.
+@@RESULT_SENTENCE@@
 
 # Conclusions
 
-The yearly loss to direct shade between rows is @@ANNUAL_LOSS@@ %. @@DEDUCTION@@
+@@CONCLUSION@@
 
 The calculation is geometric. It does not include the electrical effect of partial shade, the diffuse irradiation hidden by the rows, sloping ground or surrounding obstacles.
 

@@ -125,7 +125,7 @@
         ],
         [
           "Grid connection",
-          "CT + relay 32"
+          "CT + meter"
         ],
         [
           "Battery readiness",
@@ -153,7 +153,7 @@
       "utility": "Utility",
       "utility_sub": "service entrance + CT",
       "future": "Ready, no bank at this stage",
-      "no_export": "net flow ≥ 0\n(no export)"
+      "no_export": "net flow\n(surplus to the grid)"
     }
   },
   "country": "Example country"

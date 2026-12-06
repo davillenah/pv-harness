@@ -20,6 +20,13 @@ class ExampleWordingAuditTest(unittest.TestCase):
             for claim in ("existing earth grid", "(client data)", "sizing of the battery bank", "Argentine"):
                 self.assertNotIn(claim, found[module], f"{module}: {claim}")
 
+    def test_example_reports_say_their_data_is_invented(self):
+        for name, report in self.reports("ground-mounted").items():
+            self.assertIn("Invented input data", report, name)
+
+    def test_the_solar_study_assumes_no_existing_structure_elsewhere(self):
+        self.assertNotIn("existing structure", self.reports("ground-mounted")["solar-resource"])
+
     def test_hybrid_wording_does_not_assume_export(self):
         modules = ROOT / "src" / "pvharness" / "modules"
         for module in ("inverter_selection", "sizing_production"):

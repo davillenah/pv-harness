@@ -54,7 +54,7 @@ Estos valores definen la orientación y la configuración física consideradas e
 - **Inclinación del plano $(\beta)$:** $@@TILT@@^\circ \text{ } (\text{adoptada por criterio estructural / viento})$
 - **Acimut del plano $(A)$:** $@@AZIMUTH@@^\circ @@AZIMUTH_CARDINAL@@ (\gamma \text{=} @@AZIMUTH_DUFFIE@@^\circ \text{en convención Duffie–Beckman})$
 - **Albedo del terreno $(\rho)$:** $@@ALBEDO@@ \text{ } (\text{superficie estándar de suelo natural / pavimento})$
-- **Altura de montaje:** $\approx @@MOUNT_HEIGHT@@\text{ m sobre estructura metálica existente}$
+@@CLAUSE_MOUNT_HEIGHT@@
 
 La disposición en planta del campo fotovoltaico y su orientación respecto del Norte geográfico se ilustran en la siguiente Figura.
 
@@ -64,9 +64,9 @@ La disposición en planta del campo fotovoltaico y su orientación respecto del 
 Figura 2. Acimut del plano de captación respecto del Norte geográfico $(A = @@AZIMUTH@@^\circ)$.
 :::
 
-Según el relevamiento sobre imagen satelital, el eje longitudinal de la estructura existente posee un rumbo de $@@STRUCTURE_BEARING@@^\circ$, por lo que su normal hacia el cuadrante norte apunta a $@@STRUCTURE_NORMAL@@^\circ$. El acimut adoptado $(@@AZIMUTH@@^\circ)$ acompaña la traza de la estructura existente, presentando un desvío de apenas $@@AZIMUTH_DEVIATION@@^\circ$ respecto de su normal geométrica y manteniéndose dentro de la zona de máximo aprovechamiento energético (Figura 4).
+@@CLAUSE_AZIMUTH_BASIS@@
 
-**Alcance:** La verificación mecánica de la estructura existente y su altura de montaje $(@@MOUNT_HEIGHT@@\text{ m})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\beta$ y $A$; el impacto por obstrucciones cercanas y sombreado mutuo se evalúa por separado en la memoria **FV-MC-05**.
+@@CLAUSE_AZIMUTH_SCOPE@@
 
 ## Parámetros físicos
 
@@ -479,7 +479,7 @@ El barrido paramétrico arroja un óptimo anual de $\bar{H}_{T,\text{opt}} = @@P
 
 $$ P = \frac{@@POA_DAILY@@}{@@POA_OPTIMUM@@} \cdot 100 = @@UTILIZATION_PCT@@\;\% $$
 
-Esta pérdida geométrica marginal del $@@UTILIZATION_LOSS_PCT@@\;\%$ respecto del óptimo teórico justifica adoptar la inclinación reducida de $@@TILT@@^\circ$, priorizando la menor exposición a cargas de viento y la adecuación a la estructura existente sin comprometer significativamente la captación anual.
+@@CLAUSE_TILT_REASON@@
 
 ### Sensibilidad a la inclinación y al acimut
 
@@ -507,7 +507,7 @@ Los resultados obtenidos muestran que la orientación adoptada presenta una infl
 
 En relación con la inclinación, la irradiación anual presenta una meseta amplia entre $@@PLATEAU_TILT_MIN@@^\circ$ y $@@PLATEAU_TILT_MAX@@^\circ$, dentro de la cual las variaciones de captación resultan inferiores al $@@PLATEAU_TOLERANCE_PCT@@\;\%$. Esto indica que el rendimiento energético es poco sensible a modificaciones moderadas del ángulo de inclinación.
 
-Considerando que el generador se instala sobre una estructura existente ubicada a aproximadamente $@@MOUNT_HEIGHT@@\text{ m}$ de altura y que las cargas de viento aumentan con la inclinación, se adopta un ángulo de $\beta = @@TILT@@^\circ$. Esta configuración reduce la captación anual en apenas $@@TILT_LOSS_PCT@@\;\%$ respecto del máximo correspondiente a ese mismo acimut.
+@@CLAUSE_TILT_CHOICE@@
 
 Por último, el análisis de sensibilidad muestra que una variación del albedo entre $\rho = @@ALBEDO_SENS_MIN@@$ y $\rho = @@ALBEDO_SENS_MAX@@$ modifica la irradiación anual sobre el plano de captación en aproximadamente $@@ALBEDO_EFFECT_PCT@@\;\%$, por lo que la influencia de este parámetro resulta despreciable para el presente estudio.
 

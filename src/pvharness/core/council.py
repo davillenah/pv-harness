@@ -5,6 +5,8 @@ user in the hidden folder of the project, and keeps a simulation as a draft unti
 simulation has its own debate, and each one is more demanding than the previous: the demands of all earlier
 proposals stay in force and a new proposal must add at least one.
 """
+import operator
+import re
 from pathlib import Path
 
 from pvharness.core.errors import CouncilError
@@ -16,6 +18,11 @@ NOT_HELD, PROPOSED, ACCEPTED, REJECTED = "not_held", "proposed", "accepted", "re
 DECISIONS = (ACCEPTED, REJECTED)
 DEMANDS_HEADING = "## new demands"
 IDENTIFYING = "site."  # published values that locate the project never leave it
+CHECK = re.compile(r"\[check:\s*([A-Za-z0-9_.]+)\s*(<=|>=|==|<|>)\s*(-?\d+(?:\.\d+)?)\s*\]")
+OPENING = "[check"
+COMPARISONS = {"<=": operator.le, ">=": operator.ge, "==": operator.eq, "<": operator.lt, ">": operator.gt}
+MET, NOT_MET, UNCHECKED = "met", "not met", "left to the debate"
+INVALID = "check not understood"
 
 
 def demands_of(summary):
@@ -96,6 +103,34 @@ class Council:
         write_json(self.path, dict(proposals=proposals))
 
 
+def _published(name, exchange):
+    """A published number, or a field of a published record named as ``output.name.field``."""
+    for module in exchange["modules"]:
+        for output in module["outputs"]:
+            if name == output["name"]:
+                return output["value"]
+            if name.startswith(output["name"] + "."):
+                value = output["value"]
+                for field in name[len(output["name"]) + 1:].split("."):
+                    value = value.get(field) if isinstance(value, dict) else None
+                return value
+    return None
+
+
+def assess(demand, exchange):
+    """Whether every ``[check: output operator number]`` of a demand is met by the published results."""
+    checks = CHECK.findall(demand)
+    if len(checks) != demand.lower().count(OPENING):
+        return INVALID
+    if not checks:
+        return UNCHECKED
+    for name, sign, limit in checks:
+        value = _published(name, exchange)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not COMPARISONS[sign](value, float(limit)):
+            return NOT_MET  # a demand on a result nobody published is not met
+    return MET
+
+
 def _results(exchange):
     """Published numbers and texts, including the plain fields of a record. Site values are left out."""
     for module in exchange["modules"]:
@@ -120,7 +155,7 @@ def brief(system_type, simulation, status, exchange, proposals, demands):
              "least one new one under the heading '## New demands'. State only what the data below or the stored",
              "knowledge supports; what is missing stays open.", "",
              f"## Demands in force ({len(demands)})", ""]
-    lines += [f"- {demand}" for demand in demands] or ["- none: this is the first debate"]
+    lines += [f"- ({assess(demand, exchange)}) {demand}" for demand in demands] or ["- none: this is the first debate"]
     lines += ["", "## Open matters", ""]
     matters = [f"- {module}: {text}" for module, texts in status["blockers"].items() for text in texts]
     lines += matters or ["- none"]

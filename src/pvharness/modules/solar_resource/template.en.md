@@ -54,7 +54,7 @@ These values define the orientation and physical configuration considered in all
 - **Plane tilt $(\beta)$:** $@@TILT@@^\circ \text{ } (\text{adopted by structural / wind criterion})$
 - **Plane azimuth $(A)$:** $@@AZIMUTH@@^\circ @@AZIMUTH_CARDINAL@@ (\gamma \text{=} @@AZIMUTH_DUFFIE@@^\circ \text{in the Duffie–Beckman convention})$
 - **Ground albedo $(\rho)$:** $@@ALBEDO@@ \text{ } (\text{standard surface of natural ground / pavement})$
-- **Mounting height:** $\approx @@MOUNT_HEIGHT@@\text{ m on an existing steel structure}$
+@@CLAUSE_MOUNT_HEIGHT@@
 
 The plan layout of the photovoltaic array and its orientation relative to geographic North are shown in the following figure.
 
@@ -64,9 +64,9 @@ The plan layout of the photovoltaic array and its orientation relative to geogra
 Figure 2. Azimuth of the collector plane relative to geographic North $(A = @@AZIMUTH@@^\circ)$.
 :::
 
-According to the survey on satellite imagery, the longitudinal axis of the existing structure has a bearing of $@@STRUCTURE_BEARING@@^\circ$, so its normal towards the northern quadrant points to $@@STRUCTURE_NORMAL@@^\circ$. The adopted azimuth $(@@AZIMUTH@@^\circ)$ follows the line of the existing structure, deviating only $@@AZIMUTH_DEVIATION@@^\circ$ from its geometric normal and remaining within the zone of maximum energy capture (Figure 4).
+@@CLAUSE_AZIMUTH_BASIS@@
 
-**Scope:** The mechanical verification of the existing structure and its mounting height $(@@MOUNT_HEIGHT@@\text{ m})$ are outside the scope of this document. For the purposes of this energy analysis only the angles $\beta$ and $A$ intervene; the impact of nearby obstructions and mutual shading is assessed separately in report **FV-MC-05**.
+@@CLAUSE_AZIMUTH_SCOPE@@
 
 ## Physical parameters
 
@@ -479,7 +479,7 @@ The sweep gives an annual optimum of $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\t
 
 $$ P = \frac{@@POA_DAILY@@}{@@POA_OPTIMUM@@} \cdot 100 = @@UTILIZATION_PCT@@\;\% $$
 
-This marginal geometric loss of $@@UTILIZATION_LOSS_PCT@@\;\%$ with respect to the theoretical optimum justifies adopting the reduced tilt of $@@TILT@@^\circ$, giving priority to lower wind loads and to fitting the existing structure without significantly compromising annual capture.
+@@CLAUSE_TILT_REASON@@
 
 ### Sensitivity to tilt and azimuth
 
@@ -507,7 +507,7 @@ The results show that the adopted orientation has a small influence on the avail
 
 Regarding tilt, annual irradiation shows a wide plateau between $@@PLATEAU_TILT_MIN@@^\circ$ and $@@PLATEAU_TILT_MAX@@^\circ$, within which the variations of capture are below $@@PLATEAU_TOLERANCE_PCT@@\;\%$. The energy yield is therefore not very sensitive to moderate changes of the tilt angle.
 
-Considering that the array is installed on an existing structure about $@@MOUNT_HEIGHT@@\text{ m}$ high and that wind loads increase with tilt, an angle of $\beta = @@TILT@@^\circ$ is adopted. This configuration reduces annual capture by only $@@TILT_LOSS_PCT@@\;\%$ with respect to the maximum for the same azimuth.
+@@CLAUSE_TILT_CHOICE@@
 
 Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$, so the influence of this parameter is negligible for this study.
 

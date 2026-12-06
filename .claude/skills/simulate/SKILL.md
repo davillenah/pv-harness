@@ -12,7 +12,8 @@ debate of each simulation.
    file inside a simulation folder.
 2. Debate it: follow the `brainstorm` skill, starting from `.pvharness/council/brief.md` of the new simulation,
    without names of people, companies, clients, sites or project identifiers. The experts answer every demand in
-   force and propose new ones. A claim that neither the brief nor the stored knowledge supports is marked as
+   force and propose new ones; a demand on a published number ends with `[check: production.annual >= 10000]`, so that
+   the engine states in the next brief whether it is met. A claim that neither the brief nor the stored knowledge supports is marked as
    unverified or left out.
 3. Write the synthesis to a temporary file in English. Its first line says the recommendation in one sentence; under
    the heading `## New demands` it lists, as bullets, what this debate adds. Record it:

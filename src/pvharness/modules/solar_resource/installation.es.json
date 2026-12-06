@@ -14,5 +14,66 @@
         "local_reference": "- Fuentes locales de irradiación: pendientes de incorporar."
       }
     }
+  },
+  "mounting": {
+    "undeclared": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m sobre estructura metálica existente}}$",
+        "azimuth_basis": "Según el relevamiento sobre imagen satelital, el eje longitudinal de la estructura existente posee un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ acompaña la traza de la estructura existente, presentando un desvío de apenas ${AZIMUTH_DEVIATION}^\\circ$ respecto de su normal geométrica y manteniéndose dentro de la zona de máximo aprovechamiento energético (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica de la estructura existente y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; el impacto por obstrucciones cercanas y sombreado mutuo se evalúa por separado en la memoria **FV-MC-05**.",
+        "tilt_reason": "Esta pérdida geométrica marginal del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico justifica adoptar la inclinación reducida de ${TILT}^\\circ$, priorizando la menor exposición a cargas de viento y la adecuación a la estructura existente sin comprometer significativamente la captación anual.",
+        "tilt_choice": "Considerando que el generador se instala sobre una estructura existente ubicada a aproximadamente ${MOUNT_HEIGHT}\\text{{ m}}$ de altura y que las cargas de viento aumentan con la inclinación, se adopta un ángulo de $\\beta = {TILT}^\\circ$. Esta configuración reduce la captación anual en apenas ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "pitched-roof": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "flat-roof": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "ground": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "carport": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "facade": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "floating": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      },
+      "tracker": {
+        "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+        "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el cuadrante norte apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura 4).",
+        "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+        "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
+        "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
+      }
+    }
   }
 }
