@@ -52,6 +52,7 @@ class Parameters:
     use: Use
     irradiance_database: str
     text: dict
+    variability_source: str = ""  # where the yearly irradiance variability comes from
 
 
 def _demand(use):
@@ -83,4 +84,5 @@ def parse(raw):
         Degradation(degradation.number("first_year_pct", 0, 20), degradation.number("annual_pct", 0, 10), years,
                     report),
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
-        root.text("irradiance_database"), root.section("output_text").data)
+        root.text("irradiance_database"), root.section("output_text").data,
+        uncertainty.text("variability_source", ""))

@@ -1,0 +1,95 @@
+{
+  "title": "Inputs of battery-circuit",
+  "type": "object",
+  "properties": {
+    "bus": {
+      "type": "object",
+      "properties": {
+        "nominal_voltage_v": {
+          "type": "number"
+        },
+        "minimum_voltage_v": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum_voltage_v",
+        "nominal_voltage_v"
+      ],
+      "additionalProperties": false
+    },
+    "inverter_efficiency": {
+      "type": "number"
+    },
+    "controller_margin": {
+      "type": "number"
+    },
+    "protection": {
+      "type": "object",
+      "properties": {
+        "margin": {
+          "type": "number"
+        },
+        "ratings_a": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "margin",
+        "ratings_a"
+      ],
+      "additionalProperties": false
+    },
+    "cable": {
+      "type": "object",
+      "properties": {
+        "length_m": {
+          "type": "number"
+        },
+        "resistivity_ohm_mm2_m": {
+          "type": "number"
+        },
+        "max_drop_pct": {
+          "type": "number"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section_mm2": {
+                "type": "number"
+              },
+              "ampacity_a": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "ampacity_a",
+              "section_mm2"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "length_m",
+        "max_drop_pct",
+        "options",
+        "resistivity_ohm_mm2_m"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "bus",
+    "cable",
+    "controller_margin",
+    "inverter_efficiency",
+    "protection"
+  ],
+  "additionalProperties": false
+}

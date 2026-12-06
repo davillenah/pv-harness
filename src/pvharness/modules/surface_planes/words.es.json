@@ -1,0 +1,10 @@
+{
+  "headers": [
+    "Superficie",
+    "Inclinación [°]",
+    "Acimut [°]",
+    "kWp",
+    "Irradiación relativa [%]"
+  ],
+  "limits": "Las superficies con plano propio solo se consideran en la irradiación anual: faltan los strings por superficie, el desacople horario y el viento y las sombras en cada plano."
+}

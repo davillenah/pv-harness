@@ -39,7 +39,7 @@
     "fallback": "default",
     "options": {
       "AR": {
-        "standards": "| AEA 90364 | Electrical installations in buildings |\n| AEA 90364-7-712 | Photovoltaic systems |\n| IEC 60364-5-52 | Selection of wiring systems and current-carrying capacity |\n| IEC 60364-4-41 | Protection against electric shock (TT arrangement) |",
+        "standards": "| AEA 90364 | Electrical installations in buildings |\n| AEA 90364-7-712 | Photovoltaic systems |\n| IEC 60364-5-52 | Selection of wiring systems and current-carrying capacity |\n| IEC 60364-4-41 | Protection against electric shock ({EARTHING} arrangement) |",
         "references": "- AEA 90364-7-712. *Solar photovoltaic power supply systems*.\n- AEA 90364-7-771. *Electrical installations in dwellings, offices and commercial premises*.\n- IEC 60364-5-52. *Selection and erection of wiring systems*."
       },
       "default": {

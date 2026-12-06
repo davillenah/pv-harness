@@ -1,0 +1,32 @@
+{
+  "id": "battery-circuit",
+  "version": "1.0.0",
+  "title": "Battery circuit and charge controller (FV-MC-14)",
+  "entry_point": "pvharness.modules.battery_circuit.module:BatteryCircuitModule",
+  "template": "template.md",
+  "systems": [
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "16_Circuito_de_Baterias",
+      "FV-MC-14_Circuito_de_Baterias"
+    ],
+    "en": [
+      "16_Battery_Circuit",
+      "FV-MC-14_Battery_Circuit"
+    ]
+  },
+  "requires": [
+    "storage.inverter_power",
+    "storage.battery",
+    "layout.dc_power"
+  ],
+  "publishes": [
+    "battery.current",
+    "battery.protection",
+    "battery.cable",
+    "battery.controller_current"
+  ]
+}

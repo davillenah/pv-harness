@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.core.parameters import ParameterReader
+from pvharness.modules.ac_design.earthing import family
 
 
 @dataclass(frozen=True)
@@ -86,6 +87,7 @@ def _supply_cable(root):
 
 def parse(raw):
     root = ParameterReader(raw, "ac-design")
+    family(root.text("earthing_system"))  # refuse an arrangement without wording before calculating
     feeder, protection, metering = root.section("feeder"), root.section("protection"), root.section("metering")
     cables = tuple(sorted((_cable(item) for item in feeder.items("cables")), key=lambda c: c.section_mm2))
     return Parameters(

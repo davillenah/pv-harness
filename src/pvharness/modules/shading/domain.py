@@ -19,6 +19,7 @@ class Site:
     module_count: int
     occupied_m: float
     structure_length_m: float
+    positions: tuple = ()  # (east, north) of every module, from the layout, when the user defined the areas
 
     @property
     def row_bearing(self):
@@ -43,7 +44,9 @@ class Study:
 
 
 def module_positions(site):
-    """Centres of the modules along the row, from the start of the structure (east, north)."""
+    """Centres of the modules from the start of the structure (east, north): those placed, or evenly along the row."""
+    if site.positions:
+        return np.array(site.positions, dtype=float)
     start = (site.structure_length_m - site.occupied_m) / 2
     along = start + (np.arange(site.module_count) + 0.5) * site.occupied_m / site.module_count
     bearing = math.radians(site.row_bearing)

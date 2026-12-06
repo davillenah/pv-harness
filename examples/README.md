@@ -5,11 +5,11 @@ installation counts as supported only when its example runs every module of the 
 
 | Example | Calculated | Without a method |
 |---|---|---|
-| `residential-pitched-roof` (single phase, export, two roof slopes) | resource, module, layout, plane losses, inverter, DC, AC, production, economics | - |
+| `residential-pitched-roof` (single phase, export, two roof slopes) | resource, module, layout, surface planes, plane losses, inverter, DC, AC, production, economics | - |
 | `commercial-flat-roof` (rows spaced for the winter sun) | resource, module, layout, plane losses, row shading, inverter, DC, AC, production, economics | - |
 | `ground-mounted` (rows spaced for the winter sun) | resource, module, layout, plane losses, row shading, inverter, DC, AC, production, economics | - |
 | `carport` | resource, module, layout | shading |
-| `rural-off-grid-roof` | resource, module, layout, storage | - |
+| `rural-off-grid-roof` | resource, module, layout, storage, battery circuit | - |
 
 No example runs the wind study or the document modules (consolidated report, compliance, specification, lists) yet.
 Reports that are produced still carry wording of one installation and country, and say so as an open matter.

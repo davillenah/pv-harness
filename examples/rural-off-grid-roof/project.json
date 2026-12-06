@@ -14,7 +14,8 @@
     "solar-resource",
     "module-selection",
     "array-layout",
-    "energy-storage"
+    "energy-storage",
+    "battery-circuit"
   ],
   "publish": {}
 }

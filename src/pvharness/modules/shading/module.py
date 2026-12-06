@@ -26,10 +26,17 @@ class Results:
     study: domain.Study
 
 
+def _placed(r):
+    """Real positions replace the even spacing only where the user defined the areas."""
+    if not r.get("layout.frame", {}).get("user_defined"):
+        return ()
+    return tuple((p["east_m"], p["north_m"]) for p in r["layout.placements"])
+
+
 def gather(r):
     site = domain.Site(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"],
                        tuple(r["solar.monthly"]), r["layout.module_count"], r["layout.occupied_length"],
-                       r["structure.geometry"]["length_m"])
+                       r["structure.geometry"]["length_m"], _placed(r))
     return Inputs(site, r["array.configuration"], r["pv_module.length"], r["pv_module.width"],
                   r["layout.high_edge_rise"])
 

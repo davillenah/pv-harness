@@ -14,6 +14,10 @@ class ShadingTest(unittest.TestCase):
     def setUp(self):
         self.p = parameters.parse(raw_inputs("shading"))
 
+    def test_placed_modules_replace_the_even_spacing(self):
+        placed = domain.Site(-35.0, 10, 28, 0.2, (MONTH,), 2, 23.0, 25.0, ((1.0, 2.0), (3.0, 4.0)))
+        self.assertEqual(domain.module_positions(placed).tolist(), [[1.0, 2.0], [3.0, 4.0]])
+
     def test_row_is_perpendicular_to_the_azimuth(self):
         self.assertEqual(SITE.row_bearing, 118)
 

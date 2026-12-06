@@ -84,7 +84,7 @@ Cada etapa utiliza los resultados de la anterior: el número de módulos por str
 | IEC 62548 | Diseño de generadores fotovoltaicos |
 | EN 50618 | Cables solares de 1,5 kV en continua |
 | IEC 60364-5-52 | Capacidad de corriente de los conductores |
-| AEA 90364-7-712 | Protecciones y seccionamiento del lado de continua |
+@@CLAUSE_STANDARD_ROW@@
 
 Los criterios anteriores constituyen la práctica habitual en ingeniería fotovoltaica y se aplican de forma conservadora, adoptando las condiciones de temperatura más desfavorables para cada verificación.
 
@@ -219,7 +219,7 @@ La ubicación de los inversores y las longitudes de los strings se confirmarán 
 
 - IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.
 - EN 50618. *Electric cables for photovoltaic systems*.
-- AEA 90364-7-712. *Instalaciones eléctricas en inmuebles – Sistemas de alimentación solar fotovoltaica*.
+@@CLAUSE_REFERENCE@@
 - Hoja de datos del inversor @@INVERTER_NAME@@ y ficha del módulo @@MODULE_NAME@@.
 
 # Anexos

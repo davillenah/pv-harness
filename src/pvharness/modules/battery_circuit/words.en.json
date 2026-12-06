@@ -1,0 +1,6 @@
+{
+  "yes": "complies",
+  "no": "**does not comply**",
+  "cable": "No declared conductor meets both the current capacity and the voltage drop of the battery circuit.",
+  "scope": "The short circuit of the bank, the breaking capacity, the photovoltaic voltage window of the controller and the compatibility of battery, controller and inverter are not calculated."
+}

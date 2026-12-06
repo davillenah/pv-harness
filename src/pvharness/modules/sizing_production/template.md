@@ -1,10 +1,10 @@
 # Introducción
 
-El presente estudio tiene por objeto establecer el dimensionamiento final del generador y evaluar su producción de energía durante la vida útil: la potencia máxima efectiva, el Performance Ratio real, la producción mensual y anual esperada, su incertidumbre, la degradación a lo largo del tiempo y el aprovechamiento de la energía en un régimen de autoconsumo sin inyección.
+@@CLAUSE_PURPOSE@@
 
 La producción esperada de un sistema fotovoltaico no es un valor único: depende de la irradiación del año, de la temperatura, de las pérdidas del sistema y del envejecimiento de los módulos. Por este motivo, además del valor central (P50), se determinan valores de producción con mayores probabilidades de ser superados, que resultan relevantes para el análisis de riesgo.
 
-En este proyecto la energía producida solo es útil si la carga principal (@@LOAD@@) consume en el momento de la generación, ya que el sistema no inyecta a la red. El aprovechamiento depende, por lo tanto, del perfil de uso de la carga, que se desconoce, y se analiza mediante escenarios.
+@@CLAUSE_CONTEXT@@
 
 El resultado final del estudio es la producción anual y mensual, los valores de P50 a P99, la evolución de la producción a 25 años y la energía aprovechada según distintos escenarios de uso.
 
@@ -95,7 +95,7 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 La presente memoria evalúa la producción de energía del generador y su aprovechamiento.
 
 - la evaluación económica (FV-MC-10);
-- el dimensionamiento del banco de baterías;
+@@CLAUSE_STORAGE@@
 - las simulaciones horarias de detalle;
 - la determinación del recurso solar.
 
@@ -151,7 +151,7 @@ Figura 4. Evolución de la producción anual por degradación de los módulos.
 
 @@TABLE_SENSITIVITY@@
 
-## Aprovechamiento en autoconsumo sin inyección
+@@CLAUSE_TITLE@@
 
 @@LOAD_COMMENT@@
 
@@ -159,7 +159,7 @@ Figura 4. Evolución de la producción anual por degradación de los módulos.
 
 @@TABLE_COVERAGE@@
 
-El banco de baterías previsto permitiría recuperar parte de la energía recortada; su dimensionamiento requiere conocer el perfil de uso de la carga.
+@@CLAUSE_NOTE@@
 
 ![Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso](./assets/load_coverage.png){ width=75% }
 

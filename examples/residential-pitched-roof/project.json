@@ -14,6 +14,7 @@
     "solar-resource",
     "module-selection",
     "array-layout",
+    "surface-planes",
     "site-losses",
     "inverter-selection",
     "dc-design",

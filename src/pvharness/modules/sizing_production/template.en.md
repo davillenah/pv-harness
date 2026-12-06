@@ -1,10 +1,10 @@
 # Introduction
 
-The purpose of this study is to establish the final sizing of the array and to assess its energy production over its service life: the maximum effective power, the actual Performance Ratio, the expected monthly and annual production, its uncertainty, the degradation over time and the use of the energy in zero-export self-consumption.
+@@CLAUSE_PURPOSE@@
 
 The expected production of a photovoltaic system is not a single value: it depends on the irradiation of the year, on temperature, on system losses and on module ageing. For this reason, in addition to the central value (P50), production values with higher probabilities of being exceeded are determined, which are relevant for risk analysis.
 
-In this project the energy produced is useful only if the main load (@@LOAD@@) is consuming at the time of generation, since the system does not export to the grid. The use of the energy therefore depends on the load use profile, which is unknown, and is analysed by scenarios.
+@@CLAUSE_CONTEXT@@
 
 The final result of the study is the annual and monthly production, the P50 to P99 values, the evolution of production over 25 years and the energy used in different use scenarios.
 
@@ -95,7 +95,7 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 This report assesses the energy production of the array and its use. It does not include:
 
 - the economic evaluation (FV-MC-10);
-- the sizing of the battery bank;
+@@CLAUSE_STORAGE@@
 - detailed hourly simulations;
 - the determination of the solar resource.
 
@@ -151,7 +151,7 @@ Figure 4. Evolution of annual production due to module degradation.
 
 @@TABLE_SENSITIVITY@@
 
-## Use in zero-export self-consumption
+@@CLAUSE_TITLE@@
 
 @@LOAD_COMMENT@@
 
@@ -159,7 +159,7 @@ Figure 4. Evolution of annual production due to module degradation.
 
 @@TABLE_COVERAGE@@
 
-The planned battery bank would recover part of the curtailed energy; sizing it requires knowing the load use profile.
+@@CLAUSE_NOTE@@
 
 ![Annual photovoltaic production against the load demand according to daily hours of use](./assets/load_coverage.png){ width=75% }
 

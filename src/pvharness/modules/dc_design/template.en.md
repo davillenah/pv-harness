@@ -84,7 +84,7 @@ Each stage uses the results of the previous one: the number of modules per strin
 | IEC 62548 | Design of photovoltaic arrays |
 | EN 50618 | 1.5 kV DC solar cables |
 | IEC 60364-5-52 | Current-carrying capacity of conductors |
-| AEA 90364-7-712 | Protections and isolation on the DC side |
+@@CLAUSE_STANDARD_ROW@@
 
 These criteria are usual practice in photovoltaic engineering and are applied conservatively, adopting the most unfavourable temperature conditions for each verification.
 
@@ -219,7 +219,7 @@ The inverter location and the string lengths will be confirmed when the position
 
 - IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.
 - EN 50618. *Electric cables for photovoltaic systems*.
-- AEA 90364-7-712. *Electrical installations in buildings – Solar photovoltaic power supply systems*.
+@@CLAUSE_REFERENCE@@
 - Datasheet of the inverter @@INVERTER_NAME@@ and of the module @@MODULE_NAME@@.
 
 # Annexes

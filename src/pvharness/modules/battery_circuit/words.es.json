@@ -1,0 +1,6 @@
+{
+  "yes": "cumple",
+  "no": "**no cumple**",
+  "cable": "Ningún conductor declarado cumple a la vez la capacidad de corriente y la caída de tensión del circuito de batería.",
+  "scope": "Quedan sin calcular el cortocircuito del banco, el poder de corte, la ventana de tensión del regulador del lado fotovoltaico y la compatibilidad entre batería, regulador e inversor."
+}

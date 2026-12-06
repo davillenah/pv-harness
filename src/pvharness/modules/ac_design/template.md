@@ -4,7 +4,7 @@
 
 @@CLAUSE_BOARD@@
 
-El sistema opera con esquema de conexión a tierra @@EARTHING@@, lo que condiciona la protección contra contactos indirectos: en este esquema, la seguridad depende de los dispositivos diferenciales y del valor de la resistencia de puesta a tierra de las masas.
+@@CLAUSE_EARTH_INTRO@@
 
 @@CLAUSE_RESULT@@
 
@@ -28,7 +28,7 @@ El diseño de un alimentador de alterna se basa en la corriente que debe transpo
 
 ## Objetivo de la metodología
 
-La metodología verifica que cada alimentador cumpla simultáneamente con la capacidad de corriente, la caída de tensión admisible y la coordinación con su protección, y define las medidas de seguridad propias del esquema TT.
+@@CLAUSE_EARTH_METHOD@@
 
 ## Secuencia general
 
@@ -40,7 +40,7 @@ La secuencia de cálculo adoptada es la siguiente:
 Figura 1. Secuencia de cálculo del diseño eléctrico de corriente alterna.
 :::
 
-Los resultados de cada etapa condicionan a las siguientes: la corriente de los inversores determina la protección, ésta el conductor y su caída de tensión, y el esquema TT define los dispositivos diferenciales y la puesta a tierra.
+@@CLAUSE_EARTH_SEQUENCE@@
 
 ## Variables empleadas
 
@@ -121,7 +121,7 @@ Figura 3. @@CLAUSE_DIAGRAM@@.
 
 ## Protección diferencial
 
-En el esquema @@EARTHING@@ el diferencial es obligatorio: un dispositivo por inversor, de sensibilidad @@RCD_MA@@ mA y clase compatible con la corriente de fuga continua del equipo, según lo indique el fabricante (los inversores integran monitoreo de corriente residual).
+@@CLAUSE_EARTH_RCD@@
 
 ## Cortocircuito
 
@@ -135,7 +135,7 @@ Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder 
 
 - Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la malla existente, con sección mínima de @@SECTION@@ mm².
 - La estructura metálica, los rieles y los marcos de los módulos se unen a la misma malla (ver FV-MC-07).
-- El esquema de conexión a tierra es @@EARTHING@@. La protección contra contactos indirectos se realiza con los dispositivos diferenciales, por lo que la resistencia de la puesta a tierra de las masas debe cumplir R_A ≤ @@TOUCH_V@@ V / I_Δn = @@TOUCH_V@@ V / @@RCD_A@@ A = @@RA_MAX@@ Ω. Se mide y verifica la continuidad y la resistencia de puesta a tierra antes de la puesta en servicio.
+@@CLAUSE_EARTH_FAULT@@
 - Descargadores de sobretensión tipo II en el tablero de generación.
 
 ## Tendido

@@ -16,11 +16,11 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
 DESIGN = {"site-losses", "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
-    "residential-pitched-roof": (BASE | DESIGN, set()),
+    "residential-pitched-roof": (BASE | DESIGN | {"surface-planes"}, set()),
     "commercial-flat-roof": (BASE | DESIGN | {"row-shading"}, set()),
     "ground-mounted": (BASE | DESIGN | {"row-shading"}, set()),
     "carport": (BASE, {"shading"}),
-    "rural-off-grid-roof": (BASE | {"energy-storage"}, set()),
+    "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
 
 
@@ -140,6 +140,14 @@ class GenericWordingTest(unittest.TestCase):
         text, blockers = self.report("en")
         self.assertIn("IEC 60364-7-712", text)
         self.assertTrue(any("generic" in b for b in blockers))
+
+
+class VariabilityTest(unittest.TestCase):
+    def test_p90_stays_open_without_a_source_of_variability(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("ground-mounted", "en", temp)
+            sizing = next(r for r in reports if r.module_id == "sizing-production")
+            self.assertTrue(any("P90" in b for b in sizing.blockers))
 
 
 class SinglePhaseTest(unittest.TestCase):

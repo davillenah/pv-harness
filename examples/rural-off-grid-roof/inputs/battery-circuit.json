@@ -1,0 +1,49 @@
+{
+  "bus": {
+    "nominal_voltage_v": 48,
+    "minimum_voltage_v": 44
+  },
+  "inverter_efficiency": 0.93,
+  "controller_margin": 1.25,
+  "protection": {
+    "margin": 1.25,
+    "ratings_a": [
+      63,
+      100,
+      125,
+      160,
+      200,
+      250,
+      315,
+      400,
+      500
+    ]
+  },
+  "cable": {
+    "length_m": 3,
+    "resistivity_ohm_mm2_m": 0.0225,
+    "max_drop_pct": 1.5,
+    "options": [
+      {
+        "section_mm2": 35,
+        "ampacity_a": 150
+      },
+      {
+        "section_mm2": 70,
+        "ampacity_a": 230
+      },
+      {
+        "section_mm2": 120,
+        "ampacity_a": 330
+      },
+      {
+        "section_mm2": 185,
+        "ampacity_a": 430
+      },
+      {
+        "section_mm2": 240,
+        "ampacity_a": 530
+      }
+    ]
+  }
+}

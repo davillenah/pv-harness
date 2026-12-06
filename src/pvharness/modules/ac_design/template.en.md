@@ -4,7 +4,7 @@
 
 @@CLAUSE_BOARD@@
 
-The system operates with a @@EARTHING@@ earthing arrangement, which conditions protection against indirect contact: in this arrangement safety depends on the residual current devices and on the value of the earth electrode resistance of the exposed conductive parts.
+@@CLAUSE_EARTH_INTRO@@
 
 @@CLAUSE_RESULT@@
 
@@ -28,7 +28,7 @@ The design of an AC feeder is based on the current it must carry, the installati
 
 ## Purpose of the methodology
 
-The methodology verifies that each feeder simultaneously meets the current-carrying capacity, the permissible voltage drop and the coordination with its protection, and defines the safety measures of the TT arrangement.
+@@CLAUSE_EARTH_METHOD@@
 
 ## General sequence
 
@@ -40,7 +40,7 @@ The calculation sequence adopted is the following:
 Figure 1. Calculation sequence of the AC electrical design.
 :::
 
-The results of each stage condition the following ones: the inverter current determines the protection, the protection determines the conductor and its voltage drop, and the TT arrangement defines the residual current devices and the earthing.
+@@CLAUSE_EARTH_SEQUENCE@@
 
 ## Variables used
 
@@ -121,7 +121,7 @@ Figure 3. @@CLAUSE_DIAGRAM@@.
 
 ## Residual current protection
 
-In the @@EARTHING@@ arrangement the residual current device is mandatory: one device per inverter, with a sensitivity of @@RCD_MA@@ mA and a class compatible with the DC leakage current of the equipment, as stated by the manufacturer (the inverters include residual current monitoring).
+@@CLAUSE_EARTH_RCD@@
 
 ## Short circuit
 
@@ -135,7 +135,7 @@ A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the break
 
 - The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the existing earth grid, with a minimum cross-section of @@SECTION@@ mm².
 - The steel structure, the rails and the module frames are bonded to the same grid (see FV-MC-07).
-- The earthing arrangement is @@EARTHING@@. Protection against indirect contact is provided by the residual current devices, so the earth electrode resistance of the exposed conductive parts must satisfy R_A ≤ @@TOUCH_V@@ V / I_Δn = @@TOUCH_V@@ V / @@RCD_A@@ A = @@RA_MAX@@ Ω. Earth continuity and resistance are measured and verified before commissioning.
+@@CLAUSE_EARTH_FAULT@@
 - Type II surge arresters in the generation switchboard.
 
 ## Cable routing

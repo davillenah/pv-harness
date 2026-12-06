@@ -181,6 +181,9 @@
         },
         "rows": {
          "type": "string"
+        },
+        "planes": {
+         "type": "string"
         }
        },
        "required": [
@@ -285,6 +288,9 @@
        "type": "string"
       },
       "rows": {
+       "type": "string"
+      },
+      "planes": {
        "type": "string"
       }
      },
@@ -411,6 +417,9 @@
     },
     "variability_pct": {
      "type": "number"
+    },
+    "variability_source": {
+     "type": "string"
     }
    },
    "required": [

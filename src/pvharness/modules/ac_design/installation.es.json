@@ -39,7 +39,7 @@
     "fallback": "default",
     "options": {
       "AR": {
-        "standards": "| AEA 90364 | Instalaciones eléctricas en inmuebles |\n| AEA 90364-7-712 | Sistemas fotovoltaicos |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema TT) |",
+        "standards": "| AEA 90364 | Instalaciones eléctricas en inmuebles |\n| AEA 90364-7-712 | Sistemas fotovoltaicos |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema {EARTHING}) |",
         "references": "- AEA 90364-7-712. *Sistemas de alimentación solar fotovoltaica*.\n- AEA 90364-7-771. *Instalaciones eléctricas en viviendas, oficinas y locales*.\n- IEC 60364-5-52. *Selección e instalación de canalizaciones*."
       },
       "default": {

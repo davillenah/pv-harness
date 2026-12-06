@@ -17,4 +17,4 @@ pvharness = "pvharness.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"*" = ["manifest.json", "template*.md", "clauses.*.json", "phases.*.json", "notes.*.json", "words.*.json", "installation.*.json", "example.*.json"]
+"*" = ["manifest.json", "template*.md", "clauses.*.json", "phases.*.json", "notes.*.json", "words.*.json", "installation.*.json", "earthing.*.json", "example.*.json"]

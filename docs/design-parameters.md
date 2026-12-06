@@ -92,6 +92,18 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `incidence_b0`, `min_cos_zenith` | ASHRAE incidence modifier and lowest sun height used. |
 | `obstacle_loss_pct` | Loss by obstacle shade taken from a survey or another study; empty leaves it as an open matter. |
 
+## Production
+| Parameter | Meaning |
+|---|---|
+| `sizing-production.uncertainty.variability_source` | Source of the yearly irradiance variability. Without it P90 is an open matter. |
+
+## Battery circuit (`battery-circuit`)
+| Parameter | Meaning |
+|---|---|
+| `bus` | Nominal and lowest voltage of the battery bank. |
+| `inverter_efficiency`, `controller_margin` | Used for the discharge and charge controller currents. |
+| `protection`, `cable` | Margin and ratings of the protection; length, resistivity, drop limit and conductor options. |
+
 ## Supply checks (optional)
 | Parameter | Meaning |
 |---|---|

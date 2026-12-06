@@ -1,0 +1,10 @@
+{
+  "headers": [
+    "Surface",
+    "Tilt [°]",
+    "Azimuth [°]",
+    "kWp",
+    "Relative irradiation [%]"
+  ],
+  "limits": "Surfaces with their own plane are only considered in the yearly irradiation: strings per surface, the hourly mismatch and the wind and shade on every plane are missing."
+}

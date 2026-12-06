@@ -44,3 +44,7 @@
 - Supply cable in the fault current bound (CHG-042).
 - Wording chosen from the installation in the AC and inverter reports, with standards per country and a generic fallback
   (CHG-044; CHG-005 and CHG-031 partly); the reference reports are unchanged; open: CHG-048, CHG-049.
+- Earthing arrangement in the AC report, connection wording in production, standards in DC, module positions in the
+  shading study and P90 open without a source of variability (CHG-048, CHG-008, CHG-041; CHG-005 partly); open: CHG-050.
+- Preliminary battery circuit module for off-grid and hybrid systems (CHG-016 partly).
+- Irradiation of surfaces with their own plane, deducted in production (CHG-034 partly).

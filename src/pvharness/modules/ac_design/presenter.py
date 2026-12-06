@@ -2,6 +2,7 @@
 import math
 
 from pvharness.core.formatting import compact, number
+from pvharness.modules.ac_design import earthing
 from pvharness.shared import phrases
 
 
@@ -31,7 +32,7 @@ class Presenter:
         common = self._common()
         passed = study.coordinated and study.drop_ok
         load = self._say("load", name=context.load["name"].lower(), power=common["load"])
-        return {
+        values = {
             **phrases.by_phases(__file__, context.source.phases),
             "GRID": context.grid["requirement"], "LOAD": load, "UNITS": str(context.source.units),
             "POWER": compact(context.unit["pac_nom_kw"]), "I_NOM": number(context.source.iac_nom_a, 1),
@@ -52,3 +53,4 @@ class Presenter:
             "INVERTER_HEIGHT": compact(context.inverter_height_m),
             "CONCLUSION": self._say("conclusion_ok" if passed else "conclusion_fail", **common),
         }
+        return {**values, **earthing.markers(p.earthing_system, values)}

@@ -1,0 +1,16 @@
+{
+  "country": {
+    "undeclared": "AR",
+    "fallback": "default",
+    "options": {
+      "AR": {
+        "standard_row": "| AEA 90364-7-712 | Protections and isolation on the DC side |",
+        "reference": "- AEA 90364-7-712. *Electrical installations in buildings – Solar photovoltaic power supply systems*."
+      },
+      "default": {
+        "standard_row": "| IEC 60364-7-712 | Protections and isolation on the DC side |",
+        "reference": "- IEC 60364-7-712. *Solar photovoltaic power supply systems*."
+      }
+    }
+  }
+}

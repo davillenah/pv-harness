@@ -1,0 +1,28 @@
+{
+  "id": "surface-planes",
+  "version": "1.0.0",
+  "title": "Irradiation of surfaces with their own plane (FV-MC-01-S)",
+  "entry_point": "pvharness.modules.surface_planes.module:SurfacePlanesModule",
+  "template": "template.md",
+  "delivery": {
+    "es": [
+      "01_Planos_de_las_Superficies",
+      "FV-MC-01-S_Planos_de_las_Superficies"
+    ],
+    "en": [
+      "01_Surface_Planes",
+      "FV-MC-01-S_Surface_Planes"
+    ]
+  },
+  "requires": [
+    "site.latitude",
+    "array.tilt",
+    "array.azimuth",
+    "array.albedo",
+    "solar.monthly",
+    "layout.areas"
+  ],
+  "publishes": [
+    "planes.loss"
+  ]
+}
