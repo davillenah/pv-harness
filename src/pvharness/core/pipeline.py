@@ -4,7 +4,7 @@ import shutil
 from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
-from pvharness.core import clause_library, clauses, installation, language, templating
+from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
@@ -169,7 +169,9 @@ class Pipeline:
 
         target = self.build / manifest.id
         template = manifest.template_for(self.language)
-        markers = clauses.with_clauses(raw, module.markers(parameters, results))
+        own = module.markers(parameters, results)
+        chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own)
+        markers = clauses.with_clauses(raw, {**own, **chosen})
         report = templating.render(read_text(template), markers)
         write_text(target / REPORT_FILE, report)
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
@@ -177,7 +179,7 @@ class Pipeline:
         self._write_assets(manifest, module, parameters, results, target / "assets")
         return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
                          proposals=module.proposals(parameters, results),
-                         blockers=self._open_matters(manifest, module, parameters, results, available))
+                         blockers=[*self._open_matters(manifest, module, parameters, results, available), *choice_matters])
 
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""

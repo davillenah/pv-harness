@@ -28,10 +28,12 @@ NAMES = {"es": dict(mounting="montaje", connection="conexión", phases="fases", 
 MESSAGES = {
     "es": dict(method="No hay método para {cases}: el documento no se calculó.",
                needs="No se calculó porque necesita resultados de: {modules}.",
+               generic="No hay redacción propia para «{value}»: se usa la genérica, que debe revisarse.",
                areas="El cálculo describe solo la estructura de referencia y no las áreas definidas por el usuario.",
                wording="La redacción del documento supone otra instalación ({cases}): debe revisarse."),
     "en": dict(method="There is no method for {cases}: the document was not calculated.",
                needs="Not calculated because it needs results of: {modules}.",
+               generic="There is no wording for «{value}»: the generic one is used and must be reviewed.",
                areas="The calculation describes the reference structure only, not the areas defined by the user.",
                wording="The wording of the document assumes another installation ({cases}): it must be reviewed.")}
 

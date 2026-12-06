@@ -35,7 +35,7 @@
           "RCD and R_A"
         ],
         [
-          "Metering and zero export",
+          "Metering and exchange",
           "CT + relay 32"
         ]
       ],
@@ -57,7 +57,7 @@
         "utility": "Utility",
         "utility_sub": "{voltage} V 1Ph+N · {earthing}",
         "relay": "Reverse power relay (32)",
-        "relay_sub": "zero export backup",
+        "relay_sub": "protection backup",
         "title": "Simplified single-line diagram",
         "ct": "CT {ct} A"
       }

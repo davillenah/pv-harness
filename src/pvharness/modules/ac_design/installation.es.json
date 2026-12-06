@@ -1,0 +1,51 @@
+{
+  "connection": {
+    "undeclared": "zero-export",
+    "options": {
+      "zero-export": {
+        "purpose": "El presente estudio tiene por objeto definir el diseño eléctrico en corriente alterna del sistema fotovoltaico: los alimentadores que conectan los inversores con el tablero de la carga, las protecciones que garantizan la seguridad de las personas y de los equipos, la medición necesaria para evitar la inyección de energía a la red y la puesta a tierra.",
+        "board": "La corriente alterna que entregan los inversores se incorpora a un tablero que ya alimenta a la carga principal ({LOAD}) y que recibe energía de la distribuidora. Por este motivo, el diseño debe resolver no solo el dimensionamiento de los conductores, sino también la coordinación con las protecciones existentes, el comportamiento ante fallas y el control del sentido del flujo de potencia.",
+        "result": "El resultado final del estudio es la definición de los alimentadores, las protecciones, la medición para la inyección cero y la puesta a tierra, que permiten conectar el generador de forma segura al tablero de la carga.",
+        "storage": "- el dimensionamiento del banco de baterías;",
+        "diagram": "Esquema unifilar simplificado del sistema fotovoltaico sin inyección",
+        "note": "> **Nota.** El banco de baterías figura en el esquema de manera indicativa: la instalación se prepara para recibirlo, pero no se incluye en esta etapa.",
+        "flow_title": "Inyección cero",
+        "flow": "| Protección contra inyección | Limitación del inversor + relé de potencia inversa |"
+      },
+      "export": {
+        "purpose": "El presente estudio tiene por objeto definir el diseño eléctrico en corriente alterna del sistema fotovoltaico: los alimentadores que conectan los inversores con el tablero, las protecciones que garantizan la seguridad de las personas y de los equipos, la medición de la energía intercambiada con la red y la puesta a tierra.",
+        "board": "La corriente alterna que entregan los inversores se incorpora a un tablero que alimenta a los consumos ({LOAD}) y que está conectado a la red de la distribuidora, a la que se entregan los excedentes en las condiciones que ésta autorice. El diseño debe resolver el dimensionamiento de los conductores, la coordinación con las protecciones existentes, el comportamiento ante fallas y la conexión con la red.",
+        "result": "El resultado final del estudio es la definición de los alimentadores, las protecciones, la medición y la puesta a tierra, que permiten conectar el generador de forma segura.",
+        "storage": "- el almacenamiento de energía;",
+        "diagram": "Esquema unifilar simplificado del sistema fotovoltaico con entrega de excedentes",
+        "note": "",
+        "flow_title": "Entrega de excedentes",
+        "flow": "| **Protección contra inyección** | No aplica: los excedentes se entregan a la red |"
+      },
+      "hybrid": {
+        "purpose": "El presente estudio tiene por objeto definir el diseño eléctrico en corriente alterna del sistema fotovoltaico con almacenamiento: los alimentadores, las protecciones, la medición del intercambio con la red y la puesta a tierra.",
+        "board": "La corriente alterna que entregan los inversores se incorpora a un tablero que alimenta a los consumos ({LOAD}), conectado a la red de la distribuidora y respaldado por un banco de baterías. El diseño debe resolver además la separación de la red durante la operación en respaldo.",
+        "result": "El resultado final del estudio es la definición de los alimentadores, las protecciones, la medición y la puesta a tierra del lado de alterna.",
+        "storage": "- el dimensionamiento del banco de baterías;",
+        "diagram": "Esquema unifilar simplificado del sistema fotovoltaico híbrido",
+        "note": "> **Nota.** La conmutación y las protecciones de la operación en respaldo requieren verificación específica.",
+        "flow_title": "Intercambio con la red y respaldo",
+        "flow": "| **Operación en respaldo** | Separación de la red a verificar con el fabricante y la distribuidora |"
+      }
+    }
+  },
+  "country": {
+    "undeclared": "AR",
+    "fallback": "default",
+    "options": {
+      "AR": {
+        "standards": "| AEA 90364 | Instalaciones eléctricas en inmuebles |\n| AEA 90364-7-712 | Sistemas fotovoltaicos |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema TT) |",
+        "references": "- AEA 90364-7-712. *Sistemas de alimentación solar fotovoltaica*.\n- AEA 90364-7-771. *Instalaciones eléctricas en viviendas, oficinas y locales*.\n- IEC 60364-5-52. *Selección e instalación de canalizaciones*."
+      },
+      "default": {
+        "standards": "| IEC 60364-7-712 | Sistemas fotovoltaicos |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico |",
+        "references": "- IEC 60364-7-712. *Sistemas de alimentación solar fotovoltaica*.\n- IEC 60364-5-52. *Selección e instalación de canalizaciones*."
+      }
+    }
+  }
+}

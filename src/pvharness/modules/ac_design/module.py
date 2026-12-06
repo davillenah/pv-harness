@@ -18,6 +18,7 @@ class Context:
     module_power_w: float
     strings: int
     inverter_height_m: float
+    connection: str = "zero-export"  # assumed when the installation is not described
 
 
 @dataclass(frozen=True)
@@ -31,7 +32,8 @@ def gather(r):
     source = domain.Source(units, unit["iac_nom_a"], unit["iac_max_a"], grid["line_voltage_v"], load["power_kw"],
                            r.get("installation.phases", 3), load.get("efficiency", 1.0), load.get("power_factor", 1.0))
     return Context(source, unit, load, grid, r["inverter.ac_power"], r["layout.module_count"],
-                   r["pv_module.datasheet"]["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["dc.inverter_height"])
+                   r["pv_module.datasheet"]["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["dc.inverter_height"],
+                   r.get("installation.connection", "zero-export"))
 
 
 class AcDesignModule(Module):

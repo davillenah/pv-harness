@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,9 @@ class PhaseWordingTest(unittest.TestCase):
                     self.assertEqual(set(words["1"]), set(words["3"]))
                     name = "template.md" if code == "es" else "template.en.md"
                     used = markers_in((MODULES / module / name).read_text(encoding="utf-8"))
+                    chosen = MODULES / module / f"installation.{code}.json"
+                    if chosen.is_file():  # a word may also be quoted by the clauses of an installation
+                        used |= set(re.findall(r"\{(\w+)\}", chosen.read_text(encoding="utf-8")))
                     self.assertTrue(set(words["3"]) <= used)
 
     def test_the_words_follow_the_language_of_the_run(self):

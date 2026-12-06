@@ -1,12 +1,12 @@
 # Introduction
 
-The purpose of this study is to define the inverter of the photovoltaic system: to compare the possible configurations with equipment available in the market of @@COUNTRY@@, verify their compatibility with the array and establish the criteria for operation without export to the grid and for the future addition of a battery bank.
+@@CLAUSE_PURPOSE@@
 
 The inverter is the element that converts the direct current of the modules into alternating current usable by the load switchboard. Its power, input voltage range and ability to integrate storage condition the design of the rest of the system, so it is selected once the characteristics of the array are known.
 
-Two project requirements guide the selection: the system must not export energy to the utility grid and it must be ready to add batteries in the future. Both favour @@PHASE_PLURAL@@ high-voltage hybrid inverters, which can control the exchange with the grid and accept batteries without replacing the equipment.
+@@CLAUSE_NEEDS@@
 
-The final result of the study is the inverter selection, the DC to AC power ratio, the estimate of power clipping and the criteria for zero export and storage readiness.
+@@CLAUSE_RESULT@@
 
 # Design data
 
@@ -18,11 +18,9 @@ The project requirements and the characteristics of the candidate equipment are 
 |---|---|
 | Array | @@N@@ modules of @@MODULE_POWER@@ Wp = @@KWP@@ kWp (FV-MC-03) |
 | Grid connection | @@GRID@@ |
-| Operating regime | Self-consumption, no export to the grid |
+@@CLAUSE_REGIME@@
 | Main load | @@LOAD@@ |
-| Switchboard supply | Two sources: photovoltaic array and utility |
-| Storage | Not at this stage; system ready for a future battery bank |
-| Inverter type | Hybrid (accepts batteries without replacing the equipment) |
+@@CLAUSE_SUPPLY@@
 | Availability | Obtainable in @@COUNTRY@@ |
 
 ## Inverters considered
@@ -51,7 +49,7 @@ The calculation sequence adopted is the following:
 Figure 1. Calculation sequence of the inverter selection.
 :::
 
-Each stage depends on the previous ones: the requirements define the candidates, these are compared by DC/AC ratio and clipping, and the adopted configuration determines how zero export and battery readiness are implemented.
+@@CLAUSE_SEQUENCE@@
 
 ## Variables used
 
@@ -73,7 +71,7 @@ Each stage depends on the previous ones: the requirements define the candidates,
 | DC/AC ratio | Inverter sizing |
 | Hourly profile of the mean day | Estimate of power clipping |
 | IEC 62109 / IEC 62116 | Inverter safety and anti-islanding protection |
-| Metering with current transformers | Zero export control |
+@@CLAUSE_METHOD@@
 
 The hourly profile is obtained with the transposition model of report FV-MC-01 and complemented with a case of instantaneous irradiance @@BOOST_PCT@@ % higher, which represents the effect of cloud reflection.
 
@@ -95,9 +93,9 @@ with $k_{DC} = @@K_DC@@$ (soiling, mismatch, DC cables and other losses, accordi
 
 ## Scope of the methodology
 
-This report determines the type and number of inverters and defines the conditions for operation without export and for battery readiness. It does not include:
+@@CLAUSE_SCOPE@@
 
-- the sizing of the battery bank;
+@@CLAUSE_SCOPE_STORAGE@@
 - the DC and AC design;
 - the string configuration;
 - the economic evaluation.
@@ -142,35 +140,7 @@ Figure 3. Mean-day DC power in December and June against the inverter capacity.
 
 > **Note.** The curves correspond to the mean day of each month according to the model of the methodology; they do not represent instantaneous peaks due to cloud reflection.
 
-## Operation without export
-
-The array must not export energy to the utility grid. The scheme is the following:
-
-1. A @@PHASE_ADJ@@ meter with current transformers (CT) is installed at the utility service entrance, upstream of the inverter connection point, measuring the net power exchanged with the grid.
-2. The inverters, set to zero export mode, reduce their production when the imported power tends to zero, so that the power generated never exceeds the instantaneous demand of the switchboard.
-3. @@LOAD_BALANCE@@
-4. As a backup protection independent of the inverter, a reverse power relay (function 32) is recommended to disconnect the inverters if a flow towards the grid is detected.
-5. The CTs must be of a suitable accuracy class and sized for the current of the switchboard service entrance; ratio and direction are verified at commissioning.
-
-The manufacturer must confirm in writing the export limitation mode, the response time and the metering accuracy for the equipment supplied. The utility must also be asked about the requirements that apply to an installation without export connected to its grid.
-
-## Readiness for the battery bank
-
-The selected inverters accept high-voltage batteries (@@BATTERY_RANGE@@ V) on @@BATTERY_INPUTS@@ inputs per unit, with @@BATTERY_CURRENTS@@ A of charge and discharge. So that the future addition requires no equipment replacement or changes to the installation, the following is provided:
-
-- physical space for the battery cabinet or rack next to the inverters, with ventilation and access;
-- DC conduits and trays for the battery cabling, and a communications provision (CAN/RS485) towards the inverters;
-- power and space reserve in the AC switchboard for the associated protections;
-- in the equipment supplied, firmware and battery inputs enabled, and confirmed compatibility with the battery brand chosen (the manufacturer publishes a list of approved batteries);
-- the sizing of the battery bank (capacity and power) will be covered by a specific report, once the load use profile is known.
-
-@@BATTERY_LIMIT@@
-
-![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){ width=85% }
-
-::: {custom-style="Anexo"}
-Figure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.
-:::
+@@CLAUSE_FLOW_SECTION@@
 
 # Results
 
@@ -181,20 +151,18 @@ Figure 4. Functional diagram of the hybrid inverter with the array, the grid and
 | DC/AC ratio | @@RATIO@@ |
 | Annual energy clipping | @@CLIPPING@@ % (mean profile); @@CLIPPING_BOOST@@ % (with irradiance +@@BOOST_PCT@@ %) |
 | Total rated AC current | @@IAC_NOM@@ A |
-| Export to the grid | Zero (meter with CT and reverse power relay) |
-| Storage | Ready for a high-voltage battery bank |
+@@CLAUSE_DATA_ROWS@@
 
 ## Minimum technical specification of the inverter
 
 | **Feature** | **Requirement** |
 |---|---|
-| Type | @@PHASE_TYPE@@ hybrid, with high-voltage battery input |
+@@CLAUSE_SPEC_TYPE@@
 | Total rated AC power | @@SPEC_POWER@@ |
 | Output voltage | @@GRID_SPEC@@ |
 | DC inputs | @@SPEC_DC_INPUTS@@ |
 | European efficiency | ≥ @@SPEC_EFFICIENCY@@ % |
-| Zero export | Export limitation function with CT, response ≤ @@SPEC_EXPORT_RESPONSE@@ s |
-| Storage | Battery inputs of @@SPEC_BATTERY_RANGE@@ V, with CAN/RS485 communication |
+@@CLAUSE_SPEC_FLOW@@
 | Protections | Anti-islanding, reverse polarity, insulation, residual current, type II DC surge |
 | Standards | IEC 62109-1/-2, IEC 62116, IEC 61727, EMC according to IEC 61000-6 |
 | Ingress protection | IP65 or higher |
@@ -204,15 +172,13 @@ Figure 4. Functional diagram of the hybrid inverter with the array, the grid and
 
 @@CONCLUSION@@
 
-Operation without export is solved with a meter with CT at the service entrance and a backup reverse power relay. The system is ready to add high-voltage batteries without replacing equipment.
-
-Pending: confirm with the manufacturer the zero export mode and the approval of the equipment in @@COUNTRY@@; ask the utility about the requirements for installations without export; and define the load use profile to size the battery bank.
+@@CLAUSE_CONCLUSION@@
 
 # References
 
 - IEC 62109-1 / 62109-2. *Safety of power converters for use in photovoltaic power systems*.
 - IEC 62116. *Utility-interconnected photovoltaic inverters – Test procedure of islanding prevention measures*.
-- AEA 90364-7-712. *Electrical installations in buildings – Solar photovoltaic power supply systems*.
+@@CLAUSE_GRID_STANDARD@@
 - Datasheets of the inverters @@INVERTER_BRANDS@@ @@INVERTER_MODELS@@.
 
 # Annexes
@@ -223,12 +189,12 @@ Pending: confirm with the manufacturer the zero export mode and the approval of 
 |---|---|
 | Array | @@N@@ modules of @@MODULE_POWER@@ Wp (@@KWP@@ kWp) |
 | Grid | @@GRID_SHORT@@ |
-| Operating regime | Self-consumption without export |
+@@CLAUSE_ANNEX_REGIME@@
 | Load | @@LOAD_SHORT@@ |
-| Inverter type | @@PHASE_TYPE@@ high-voltage hybrid |
+@@CLAUSE_ANNEX_TYPE@@
 | Adopted configuration | @@UNITS_SHORT@@ (@@AC_POWER@@ kW) |
 | DC/AC ratio | @@RATIO@@ |
-| Battery inputs | @@BATTERY_INPUTS@@ per inverter, @@SPEC_BATTERY_RANGE@@ V |
+@@CLAUSE_ANNEX_BATTERY@@
 
 ## Annex B - Graphical evidence
 
@@ -238,9 +204,7 @@ Pending: confirm with the manufacturer the zero export mode and the approval of 
 
 ![Mean-day DC power in December and June against the inverter capacity](./assets/daily_power_curve.png)
 
-### Functional diagram
-
-![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png)
+@@CLAUSE_FIGURE@@
 
 ### Calculation diagrams
 

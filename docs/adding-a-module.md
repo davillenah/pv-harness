@@ -21,3 +21,9 @@ The published outputs must match `publishes` exactly.
 Introduction, design data, general methodology, calculation, results, conclusions, references and annexes, in that
 order; extra sections may sit between them. Captions use the Word style `Anexo`. Both languages. Checked by
 `tests/unit/test_templates.py`.
+
+## Wording that follows the installation
+A module may ship `installation.<language>.json`: for a dimension of the installation (`connection`, `country`), the
+clauses of each value, marked in the template as `@@CLAUSE_<NAME>@@`. `undeclared` names the option of a project that
+does not describe its installation; `fallback` the generic option used, and reported as open, for any other value.
+Clauses given in the project inputs replace them.

@@ -116,6 +116,32 @@ class ConnectionTest(unittest.TestCase):
             self.assertFalse(any("zero export" in w for w in inverter.warnings))
 
 
+class GenericWordingTest(unittest.TestCase):
+    def report(self, language):
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline, reports = run("residential-pitched-roof", language, temp)
+            ac = next(r for r in reports if r.module_id == "ac-design")
+            return (pipeline.build / "ac-design" / "report.md").read_text(encoding="utf-8"), ac.blockers
+
+    def test_an_exporting_project_gets_export_wording(self):
+        text, _ = self.report("es")
+        self.assertIn("Entrega de excedentes", text)
+        self.assertNotIn("inyección cero", text.split("# Referencias")[0].split("## Entrega de excedentes")[0])
+        self.assertNotIn("AEA", text)
+
+    def test_the_inverter_report_does_not_ask_for_zero_export(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline, _ = run("residential-pitched-roof", "en", temp)
+            text = (pipeline.build / "inverter-selection" / "report.md").read_text(encoding="utf-8")
+        self.assertIn("## Export of the surplus", text)
+        self.assertNotIn("zero export", text.lower())
+
+    def test_a_country_without_wording_is_stated(self):
+        text, blockers = self.report("en")
+        self.assertIn("IEC 60364-7-712", text)
+        self.assertTrue(any("generic" in b for b in blockers))
+
+
 class SinglePhaseTest(unittest.TestCase):
     def test_the_residential_feeder_is_single_phase(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -42,3 +42,5 @@
 - Electrical, production and economic inputs in the ground and flat roof examples, a warning that follows the declared
   connection, and a consolidated report without the obstacle range (CHG-047; CHG-030, CHG-015 partly).
 - Supply cable in the fault current bound (CHG-042).
+- Wording chosen from the installation in the AC and inverter reports, with standards per country and a generic fallback
+  (CHG-044; CHG-005 and CHG-031 partly); the reference reports are unchanged; open: CHG-048, CHG-049.

@@ -1,12 +1,12 @@
 # Introduction
 
-The purpose of this study is to define the AC electrical design of the photovoltaic system: the feeders that connect the inverters to the load switchboard, the protections that guarantee the safety of people and equipment, the metering needed to prevent exporting energy to the grid, and the earthing.
+@@CLAUSE_PURPOSE@@
 
-The alternating current delivered by the inverters joins a switchboard that already supplies the main load (@@LOAD@@) and receives energy from the utility. The design must therefore solve not only conductor sizing but also coordination with the existing protections, behaviour under faults and control of the direction of power flow.
+@@CLAUSE_BOARD@@
 
 The system operates with a @@EARTHING@@ earthing arrangement, which conditions protection against indirect contact: in this arrangement safety depends on the residual current devices and on the value of the earth electrode resistance of the exposed conductive parts.
 
-The final result of the study is the definition of the feeders, protections, zero export metering and earthing that allow the array to be connected safely to the load switchboard.
+@@CLAUSE_RESULT@@
 
 # Design data
 
@@ -61,10 +61,7 @@ The results of each stage condition the following ones: the inverter current det
 
 | **Model / criterion** | **Application** |
 |---|---|
-| AEA 90364 | Electrical installations in buildings |
-| AEA 90364-7-712 | Photovoltaic systems |
-| IEC 60364-5-52 | Selection of wiring systems and current-carrying capacity |
-| IEC 60364-4-41 | Protection against electric shock (TT arrangement) |
+@@CLAUSE_STANDARDS@@
 
 The coordination criterion $I_b \leq I_n \leq I_z$ guarantees that the conductor is protected against overload, and the voltage drop limit of @@DV_LIMIT@@ % secures the system performance.
 
@@ -84,7 +81,7 @@ This report defines the AC design between the inverters and the load switchboard
 
 - the main load (@@LOAD@@);
 - the utility service entrance and metering;
-- the sizing of the battery bank;
+@@CLAUSE_STORAGE@@
 - the DC side.
 
 These analyses are developed in specific complementary reports.
@@ -114,13 +111,13 @@ Figure 2. Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according
 
 @@BOARD_CONNECTION@@
 
-![Simplified single-line diagram of the zero-export photovoltaic system](./assets/ac_single_line.png){ width=100% }
+![@@CLAUSE_DIAGRAM@@](./assets/ac_single_line.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figure 3. Simplified single-line diagram of the zero-export photovoltaic system.
+Figure 3. @@CLAUSE_DIAGRAM@@.
 :::
 
-> **Note.** The battery bank is shown on the diagram for guidance: the installation is prepared to receive it, but it is not included at this stage.
+@@CLAUSE_NOTE@@
 
 ## Residual current protection
 
@@ -130,7 +127,7 @@ In the @@EARTHING@@ arrangement the residual current device is mandatory: one de
 
 A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the breaking capacity of the upstream protective device of the switchboard (client data). It is a conservative assumption and not the short-circuit current available at the connection point, which must be requested from the utility or calculated with the service entrance data; if it proved higher, the breaking capacities must be reviewed. The inverter and generation circuit breakers are selected with a breaking capacity of not less than @@ICC@@ kA. The contribution of the inverters is limited (about @@ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
 
-## Zero export
+## @@CLAUSE_FLOW_TITLE@@
 
 @@METERING@@
 
@@ -153,7 +150,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 | Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ + residual current device |
 | Maximum voltage drop | @@DV_PCT@@ % |
 | Metering | @@CT_COUNT@@ CT @@CT@@ A at the service entrance |
-| Export protection | Inverter limitation + reverse power relay |
+@@CLAUSE_FLOW@@
 
 # Conclusions
 
@@ -161,9 +158,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 
 # References
 
-- AEA 90364-7-712. *Solar photovoltaic power supply systems*.
-- AEA 90364-7-771. *Electrical installations in dwellings, offices and commercial premises*.
-- IEC 60364-5-52. *Selection and erection of wiring systems*.
+@@CLAUSE_REFERENCES@@
 
 # Annexes
 
@@ -183,7 +178,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 
 ### Electrical diagram
 
-![Simplified single-line diagram of the zero-export photovoltaic system](./assets/ac_single_line.png)
+![@@CLAUSE_DIAGRAM@@](./assets/ac_single_line.png)
 
 ### Voltage drop verification
 

@@ -91,7 +91,7 @@
           "diferencial y R_A"
         ],
         [
-          "Medición e inyección cero",
+          "Medición e intercambio",
           "CT + relé 32"
         ]
       ],
@@ -117,7 +117,7 @@
         "utility_sub": "{voltage} V 3F+N · {earthing}",
         "ct": "CT {ct} A",
         "relay": "Relé de potencia inversa (32)",
-        "relay_sub": "respaldo de inyección cero",
+        "relay_sub": "respaldo de protección",
         "title": "Esquema unifilar simplificado"
       }
     }

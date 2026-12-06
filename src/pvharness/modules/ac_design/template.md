@@ -1,12 +1,12 @@
 # Introducción
 
-El presente estudio tiene por objeto definir el diseño eléctrico en corriente alterna del sistema fotovoltaico: los alimentadores que conectan los inversores con el tablero de la carga, las protecciones que garantizan la seguridad de las personas y de los equipos, la medición necesaria para evitar la inyección de energía a la red y la puesta a tierra.
+@@CLAUSE_PURPOSE@@
 
-La corriente alterna que entregan los inversores se incorpora a un tablero que ya alimenta a la carga principal (@@LOAD@@) y que recibe energía de la distribuidora. Por este motivo, el diseño debe resolver no solo el dimensionamiento de los conductores, sino también la coordinación con las protecciones existentes, el comportamiento ante fallas y el control del sentido del flujo de potencia.
+@@CLAUSE_BOARD@@
 
 El sistema opera con esquema de conexión a tierra @@EARTHING@@, lo que condiciona la protección contra contactos indirectos: en este esquema, la seguridad depende de los dispositivos diferenciales y del valor de la resistencia de puesta a tierra de las masas.
 
-El resultado final del estudio es la definición de los alimentadores, las protecciones, la medición para la inyección cero y la puesta a tierra, que permiten conectar el generador de forma segura al tablero de la carga.
+@@CLAUSE_RESULT@@
 
 # Datos de diseño
 
@@ -61,10 +61,7 @@ Los resultados de cada etapa condicionan a las siguientes: la corriente de los i
 
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
-| AEA 90364 | Instalaciones eléctricas en inmuebles |
-| AEA 90364-7-712 | Sistemas fotovoltaicos |
-| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |
-| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema TT) |
+@@CLAUSE_STANDARDS@@
 
 El criterio de coordinación $I_b \leq I_n \leq I_z$ garantiza que el conductor quede protegido ante sobrecargas, y el límite de caída de tensión del @@DV_LIMIT@@ % asegura el rendimiento del sistema.
 
@@ -84,7 +81,7 @@ La presente memoria define el diseño de alterna entre los inversores y el table
 
 - la carga principal (@@LOAD@@);
 - la acometida y la medición de la distribuidora;
-- el dimensionamiento del banco de baterías;
+@@CLAUSE_STORAGE@@
 - el lado de continua.
 
 Los análisis anteriores se desarrollan en memorias complementarias específicas.
@@ -114,13 +111,13 @@ Figura 2. Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A
 
 @@BOARD_CONNECTION@@
 
-![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/ac_single_line.png){ width=100% }
+![@@CLAUSE_DIAGRAM@@](./assets/ac_single_line.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figura 3. Esquema unifilar simplificado del sistema fotovoltaico sin inyección.
+Figura 3. @@CLAUSE_DIAGRAM@@.
 :::
 
-> **Nota.** El banco de baterías figura en el esquema de manera indicativa: la instalación se prepara para recibirlo, pero no se incluye en esta etapa.
+@@CLAUSE_NOTE@@
 
 ## Protección diferencial
 
@@ -130,7 +127,7 @@ En el esquema @@EARTHING@@ el diferencial es obligatorio: un dispositivo por inv
 
 Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder de corte del dispositivo de protección de cabecera del tablero (dato del cliente). Se trata de un valor adoptado como hipótesis conservadora y no de la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida; si resultara mayor, deben revisarse los poderes de corte. Los interruptores de los inversores y el de generación se seleccionan con poder de corte no menor que @@ICC@@ kA. El aporte de los inversores es limitado (del orden de @@ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
 
-## Inyección cero
+## @@CLAUSE_FLOW_TITLE@@
 
 @@METERING@@
 
@@ -153,7 +150,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 | Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ + diferencial |
 | Caída de tensión máxima | @@DV_PCT@@ % |
 | Medición | @@CT_COUNT@@ CT @@CT@@ A en la acometida |
-| Protección contra inyección | Limitación del inversor + relé de potencia inversa |
+@@CLAUSE_FLOW@@
 
 # Conclusiones
 
@@ -161,9 +158,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 
 # Referencias
 
-- AEA 90364-7-712. *Sistemas de alimentación solar fotovoltaica*.
-- AEA 90364-7-771. *Instalaciones eléctricas en viviendas, oficinas y locales*.
-- IEC 60364-5-52. *Selección e instalación de canalizaciones*.
+@@CLAUSE_REFERENCES@@
 
 # Anexos
 
@@ -183,7 +178,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 
 ### Esquema eléctrico
 
-![Esquema unifilar simplificado del sistema fotovoltaico sin inyección](./assets/ac_single_line.png)
+![@@CLAUSE_DIAGRAM@@](./assets/ac_single_line.png)
 
 ### Verificación de la caída de tensión
 
