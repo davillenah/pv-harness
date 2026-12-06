@@ -11,8 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FORBIDDEN_FOLDERS = ("projects/", "workspace/", "library/")
-ALLOWED_FILES = ("workspace/.gitkeep",)
+FORBIDDEN_FOLDERS = ("projects/", "simulations/", "library/")
+ALLOWED_FILES = ()
 FORBIDDEN_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".dxf", ".dwg", ".png", ".jpg", ".jpeg", ".zip",
                       ".env")
 

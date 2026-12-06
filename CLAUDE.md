@@ -21,7 +21,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 11. Never put names of people, companies, clients, sites or project identifiers in web searches.
 12. No agent approves engineering. A licensed professional signs.
 13. The repository holds the harness only: never project data, reports, images, documents or drawings.
-14. `workspace/` is personal and unversioned. Nothing in `src/` or `tests/` may depend on it.
+14. There is no personal space in the repository: the user hands over projects or asks for simulations. Nothing in
+    `src/` or `tests/` may depend on a folder outside the repository, nor on `projects/` or `simulations/`.
 15. `library/` is private: documents are never versioned or stored elsewhere, and never quoted in searches. Data
     extracted from a published standard is kept, in English and with its file and page, in `knowledge/standards/` and
     `knowledge/experts/`. What is learnt from any other document stays in `library/memory/`.

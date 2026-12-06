@@ -18,10 +18,11 @@ def load_privacy_tool():
     return module
 
 
-class WorkspaceTest(unittest.TestCase):
-    def test_workspace_is_ignored_and_unused(self):
+class PrivateFoldersTest(unittest.TestCase):
+    def test_private_folders_are_ignored_and_there_is_no_workspace(self):
         ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
-        self.assertLessEqual({"workspace/*", "!workspace/.gitkeep", "CLAUDE.local.md"}, set(ignored))
+        self.assertLessEqual({"projects/", "simulations/", "CLAUDE.local.md"}, set(ignored))
+        self.assertFalse((ROOT / "workspace").exists())
         for path in (ROOT / "src").rglob("*.py"):
             with self.subTest(path=path.name):
                 self.assertNotIn("workspace", path.read_text(encoding="utf-8"))
@@ -32,7 +33,7 @@ class PrivacyTest(unittest.TestCase):
         self.tool = load_privacy_tool()
 
     def test_project_files_and_documents_are_refused(self):
-        found = self.tool.violations({"projects/x/inputs/a.json": "", "docs/plan.PDF": "", "workspace/.gitkeep": "",
+        found = self.tool.violations({"projects/x/inputs/a.json": "", "docs/plan.PDF": "",
                                       "src/a.py": ""}, [])
         self.assertEqual([line.split(":")[0] for line in found], ["docs/plan.PDF", "projects/x/inputs/a.json"])
 

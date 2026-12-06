@@ -3,7 +3,7 @@
 States: `[ ]` pending, `[~]` in progress, `[x]` done.
 
 ## Sprint 1: governance
-- [x] US-001 constitution, local preferences, permissions, workspace
+- [x] US-001 constitution, local preferences, permissions
 - [x] US-001 agile documents and privacy check
 - [x] US-002 workflow tools
 - [x] US-003 schemas
