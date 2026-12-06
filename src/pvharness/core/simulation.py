@@ -1,9 +1,12 @@
 """Numbered simulations: each one is a folder exactly as the final user receives it.
 
-``<project>/simulations/sim-NNN/`` holds one folder per discipline and a summary; everything internal goes to a
-hidden folder inside it. Simulations are never versioned and are never overwritten.
+Every simulation of every project lives in one folder, ``simulations/sim-NNN/`` (override: the
+``PVHARNESS_SIMULATIONS`` variable), with one global number. Each holds one folder per discipline and a summary;
+everything internal, including the id of its project, goes to a hidden folder inside it. Simulations are never
+versioned and are never overwritten.
 """
 import datetime
+import os
 import re
 import shutil
 from dataclasses import dataclass, replace
@@ -18,7 +21,8 @@ from pvharness.core.language import DEFAULT
 from pvharness.core.pipeline import DRAFT, EXCHANGE_FILE, ISSUABLE, REPORT_FILE, STATUS_FILE, Pipeline
 from pvharness.core.storage import read_json, read_text, write_json, write_text
 
-CONTAINER = {"es": "simulaciones", "en": "simulations"}
+SIMULATIONS_VARIABLE = "PVHARNESS_SIMULATIONS"
+HARNESS_ROOT = Path(__file__).resolve().parents[3]
 SUMMARY = {"es": "LEEME.md", "en": "README.md"}
 WORDS = {"es": dict(draft="BORRADOR", issuable="EMITIBLE", none="–", nothing="No quedan asuntos abiertos.",
                     first="Primera simulación", open="Asuntos abiertos", state="Estado"),
@@ -59,11 +63,29 @@ def existing(container):
     return [path for _, path in sorted(found)]
 
 
-def latest_number(project_directory):
-    """Number of the newest simulation of a project in any language, or 0."""
-    numbers = [int(NAME.match(path.name).group(1)) for folder in set(CONTAINER.values())
-               for path in existing(Path(project_directory) / folder)]
-    return max(numbers, default=0)
+def default_root():
+    """The single folder that holds every simulation."""
+    return Path(os.environ.get(SIMULATIONS_VARIABLE) or HARNESS_ROOT / "simulations")
+
+
+def number_of(path):
+    return int(NAME.match(path.name).group(1))
+
+
+def of_project(root, project_id):
+    """Simulations of one project, in numeric order."""
+    found = []
+    for path in existing(root):
+        record = path / INTERNAL / RECORD
+        if record.is_file() and read_json(record).get("project") == project_id:
+            found.append(path)
+    return found
+
+
+def latest_number(project, root=None):
+    """Number of the newest simulation of a project, or 0."""
+    found = of_project(root or default_root(), project.id)
+    return number_of(found[-1]) if found else 0
 
 
 def _write_brief(project, number, internal):
@@ -174,13 +196,14 @@ def _summary(target, number, project, manifests, language, previous, build):
     return status
 
 
-def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=None):
+def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=None, root=None):
     """Run the whole design into the next ``sim-NNN`` folder. A failed run leaves no folder behind."""
-    container = project.directory / CONTAINER[language]
+    container = Path(root) if root else default_root()
     container.mkdir(parents=True, exist_ok=True)
     write_text(container / ".gitignore", "*\n")
-    earlier = existing(container)
-    number = int(NAME.match(earlier[-1].name).group(1)) + 1 if earlier else 1
+    everything = existing(container)
+    earlier = of_project(container, project.id)
+    number = number_of(everything[-1]) + 1 if everything else 1
     target = container / f"sim-{number:03d}"
     target.mkdir()
     try:
@@ -195,7 +218,7 @@ def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=N
         ran = [r.module_id for r in reports]
         manifests = sorted((registry.get(m) for m in (*ran, *pipeline.skipped)), key=lambda m: _delivery(m, language))
         _deliver(target, build, manifests, language)
-        write_json(internal / RECORD, dict(language=language, modules=[m.id for m in manifests]))
+        write_json(internal / RECORD, dict(language=language, project=project.id, modules=[m.id for m in manifests]))
         _write_brief(project, number, internal)
         _hold_council(project, number, internal, language)
         status = _summary(target, number, project, manifests, language, earlier[-1] if earlier else None, build)
@@ -205,16 +228,17 @@ def simulate(project, registry, language=DEFAULT, draw_figures=True, transport=N
     return Simulation(number, target, reports, status)
 
 
-def refresh(project, registry, number):
+def refresh(project, registry, number, root=None):
     """Bring one simulation up to date after its debate: council record, state and summary."""
-    for language, folder in CONTAINER.items():
-        earlier = existing(project.directory / folder)
-        target = project.directory / folder / f"sim-{number:03d}"
-        record = target / INTERNAL / RECORD
-        if target in earlier and record.is_file() and read_json(record)["language"] == language:
-            internal, position = target / INTERNAL, earlier.index(target)
-            manifests = [registry.get(name) for name in read_json(record)["modules"]]
-            _hold_council(project, number, internal, language)
-            return _summary(target, number, project, manifests, language,
-                            earlier[position - 1] if position else None, internal / "build")
-    raise CouncilError(f"simulation {number:03d} cannot be updated: run a new one")
+    container = Path(root) if root else default_root()
+    earlier = of_project(container, project.id)
+    target = container / f"sim-{number:03d}"
+    record = target / INTERNAL / RECORD
+    if target not in earlier:
+        raise CouncilError(f"simulation {number:03d} cannot be updated: it is not a simulation of {project.id}")
+    data, position = read_json(record), earlier.index(target)
+    internal = target / INTERNAL
+    manifests = [registry.get(name) for name in data["modules"]]
+    _hold_council(project, number, internal, data["language"])
+    return _summary(target, number, project, manifests, data["language"],
+                    earlier[position - 1] if position else None, internal / "build")

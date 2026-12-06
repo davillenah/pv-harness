@@ -52,13 +52,13 @@ def _azimuth(azimuth_deg, path, labels):
     start, end = sorted((90.0, 90.0 - azimuth_deg))
     ax.add_patch(Arc((0, 0), 0.7, 0.7, theta1=start, theta2=end, color="#475569", lw=1.6))
     middle = np.radians(90.0 - azimuth_deg / 2)
-    ax.text(0.58 * np.cos(middle), 0.58 * np.sin(middle), labels["azimuth_label"].format(azimuth=f"{azimuth_deg:.0f}"),
+    ax.text(0.7 * np.cos(middle), 0.7 * np.sin(middle), labels["azimuth_label"].format(azimuth=f"{azimuth_deg:.0f}"),
             ha="center", va="center", fontsize=11, color="#475569",
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+            zorder=5, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
     plane = Rectangle((-0.42, -0.04), 0.84, 0.08, fc="#3b82f6", ec="#1e3a8a", lw=1.0,
                       transform=matplotlib_transform(ax, -azimuth_deg))
     ax.add_patch(plane)
-    ax.text(0, -0.3, labels["plane_label"], ha="center", va="center", fontsize=10, color="#1e3a8a")
+    ax.text(-0.08, -0.3, labels["plane_label"], ha="right", va="center", fontsize=10, color="#1e3a8a")
     ax.set_title(labels["azimuth_title"], fontsize=11, pad=8)
     fig.tight_layout()
     fig.savefig(path, dpi=DPI)

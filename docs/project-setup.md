@@ -51,8 +51,9 @@ protection, cable, list or specification studies, so its documents stay in draft
 not an hourly simulation.
 
 ## Simulations
-`python harness.py simulate <project> [--lang en] [--offline]` writes the next `simulaciones/sim-NNN/` folder
-(`simulations/` in English): one folder per discipline and a summary with the state, the open matters and every
+`python harness.py simulate <project> [--lang en] [--offline]` writes the next `sim-NNN/` folder of the single
+folder `simulations/` (override: the `PVHARNESS_SIMULATIONS` variable). The number is global: it does not
+depend on the project or the language. Each folder has one folder per discipline and a summary with the state, the open matters and every
 numeric result that changed since the previous one. Inputs, records and exchange files are in its hidden
 `.pvharness/` folder. Simulations are never versioned. `run` remains the development command and publishes where
 `project.json` says.

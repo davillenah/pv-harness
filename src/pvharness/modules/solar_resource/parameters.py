@@ -66,7 +66,12 @@ class Parameters:
 
     @property
     def azimuth_sweep(self):
-        return tuple(sorted(set(self.method.azimuth_sweep) | {self.azimuth_key}))
+        return tuple(sorted(set(self.method.azimuth_sweep) | {self.azimuth_key, self.equator_azimuth}))
+
+    @property
+    def equator_azimuth(self):
+        """Azimuth of a plane facing the equator: north in the southern hemisphere, south in the northern one."""
+        return 0 if self.latitude < 0 else 180
 
     @property
     def albedo_sweep(self):
@@ -75,8 +80,6 @@ class Parameters:
 
 def _method(reader):
     sweep = reader.series("azimuth_sweep")
-    if 0 not in sweep:
-        raise ParameterError("method.azimuth_sweep: must include 0, the reference of the relative values")
     search = reader.section("optimum_search")
     for key in ("tilt_min", "tilt_max", "azimuth_min", "azimuth_max"):
         search.number(key, 0, 360)

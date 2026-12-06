@@ -8,6 +8,8 @@ description: Run a simulation for an end user project, with the debate of the so
 Invoking this skill authorises the council (`pv-ongrid-expert`, `pv-offgrid-expert`, `pv-works-expert`) for the
 debate of each simulation.
 
+0. A simulation is always of a realistic example project with fictitious data, and goes to `simulations/`
+   with the next global number. Never delete or recreate a simulation folder.
 1. `python harness.py simulate projects/<project>` (add `--offline` or `--lang en` as asked). Never write or edit a
    file inside a simulation folder.
 2. Debate it: follow the `brainstorm` skill, starting from `.pvharness/council/brief.md` of the new simulation,

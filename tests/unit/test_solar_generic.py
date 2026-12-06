@@ -68,15 +68,26 @@ if __name__ == "__main__":
 
 
 class TemplateSetTest(unittest.TestCase):
-    def test_a_prefixed_set_has_the_same_markers_and_modules_without_it_keep_the_default(self):
+    def test_a_prefixed_set_has_the_same_markers_in_both_languages_and_other_modules_keep_the_default(self):
         import re
         from pvharness.core.registry import Registry
         registry = Registry.discover()
         solar = registry.get("solar-resource")
+        found = []
         for name in ("es", "en"):
-            default, chosen = solar.template_for(name), solar.template_for(name, "AR-")
+            chosen = solar.template_for(name, "AR-")
             self.assertTrue(chosen.name.startswith("AR-"))
-            markers = [set(re.findall(r"@@(\w+)@@", p.read_text(encoding="utf-8"))) for p in (default, chosen)]
-            self.assertLessEqual(markers[0], markers[1])
+            found.append(set(re.findall(r"@@(\w+)@@", chosen.read_text(encoding="utf-8"))))
+        self.assertEqual(found[0], found[1])
         other = registry.get("module-selection")
         self.assertEqual(other.template_for("en", "AR-"), other.template_for("en"))
+
+
+class HemisphereTest(unittest.TestCase):
+    def test_the_closed_form_factor_is_mirrored_between_hemispheres(self):
+        from pvharness.modules.solar_resource.domain import closed_form_beam_factor
+        for dec, ws in ((-20.0, 75.0), (0.0, 90.0), (20.0, 105.0)):
+            south = closed_form_beam_factor(-33.0, 30.0, dec, ws)
+            north = closed_form_beam_factor(33.0, 30.0, -dec, ws)
+            self.assertAlmostEqual(south, north, places=9)
+        self.assertGreater(closed_form_beam_factor(40.0, 35.0, -20.0, 70.0), 1.0)

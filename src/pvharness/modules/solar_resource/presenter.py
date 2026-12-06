@@ -42,6 +42,11 @@ class Presenter:
         values.update(clauses.render(words()["clauses"], values))  # a project may replace each one in its inputs
         return values
 
+    def _normal(self):
+        """Bearing of the normal of the reference axis that faces the equator."""
+        shift = -90 if self.p.latitude < 0 else 90
+        return (self.p.structure_bearing + shift) % 360
+
     def _figures(self):
         """Figure numbers follow the figures that exist: the site image is the project's own, so it is optional."""
         text, image = words(), self.p.project.get("site_image")
@@ -78,8 +83,8 @@ class Presenter:
             "AZIMUTH_DUFFIE": number(-p.plane.azimuth, 0), "ALBEDO": number(p.plane.albedo, 2),
             "MOUNT_HEIGHT": str(p.array["mount_height_m"]),
             "STRUCTURE_BEARING": number(p.structure_bearing, 2),
-            "STRUCTURE_NORMAL": number(p.structure_bearing - 90, 2),
-            "AZIMUTH_DEVIATION": number(p.plane.azimuth - (p.structure_bearing - 90), 2),
+            "STRUCTURE_NORMAL": number(self._normal(), 2),
+            "AZIMUTH_DEVIATION": number(p.plane.azimuth - self._normal(), 2),
         }
 
     def _method(self):
@@ -191,8 +196,9 @@ class Presenter:
             "ROW_TILT_SENS_RELATIVE": row(tilt, p.tilt_key, 1, 100 / tilt_max),
             "ROW_AZIMUTH_SENS_HEADER": header(p.azimuth_sweep, p.azimuth_key),
             "ROW_AZIMUTH_SENS_POA": row(azimuth, p.azimuth_key),
-            "ROW_AZIMUTH_SENS_RELATIVE": row(azimuth, p.azimuth_key, 1, 100 / azimuth["0"]),
-            "AZIMUTH_LOSS_PCT": number(100 - azimuth[str(p.azimuth_key)] / azimuth["0"] * 100, 1),
+            "ROW_AZIMUTH_SENS_RELATIVE": row(azimuth, p.azimuth_key, 1, 100 / azimuth[str(p.equator_azimuth)]),
+            "AZIMUTH_LOSS_PCT": number(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100, 1),
+            "AZIMUTH_EQUATOR": str(p.equator_azimuth),
             "TILT_LOSS_PCT": tilt_loss,
             "ALBEDO_EFFECT_PCT": number(span / albedo[str(p.plane.albedo)] * 100, 1),
             "TILT_MAX_AT_AZIMUTH": number(float(best_tilt), 0), "POA_MAX_AT_AZIMUTH": number(tilt[best_tilt]),

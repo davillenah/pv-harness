@@ -35,6 +35,11 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 19. The harness serves any photovoltaic installation. A module declares in its manifest what its method and wording
     cover; it never borrows a method. A kind of installation is supported only when its example in `examples/` runs the
     whole pipeline.
+20. **IMPORTANT. Every simulation lives in one single folder, `simulations/`, with one global number
+    (`sim-001`, `sim-002`, ... whatever the project or language). Every simulation is a simulation of a realistic
+    example project with fictitious data (`examples/` or a copy of it): never a loose scratch folder, never a folder
+    deleted and recreated, never a second place. The record of a simulation names its project; the progress is
+    compared with the previous simulation of the same project.**
 
 ## Commands
 | Purpose | Command |

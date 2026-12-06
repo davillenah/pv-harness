@@ -63,3 +63,5 @@
 - MC-01: generic solar memo (one wording per language, project wording in its own clauses), azimuth and sequence figures drawn by the harness in both languages, optional site image with figure numbers that follow it (CHG-001, CHG-002, CHG-063 solar part, CHG-005 and CHG-031 solar part).
 - MC-01: neutral solar templates; previous wording kept as the AR- set, chosen by `project.template_prefix` (reference project uses it).
 - Templates: one file per language, `template.es.md` and `template.en.md` (manifests, registry, simulation delivery, tests, docs updated).
+- MC-01 checked in four quadrants (NW, NE, SW, SE): hemisphere-aware closed form, equator-facing reference azimuth, azimuth figure labels.
+- Simulations: one folder `simulations/`, one global number, project id in the record; reference simulations 001-008 moved there (rule 20 in CLAUDE.md).

@@ -3,3 +3,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+# Tests never write into the real simulations folder of the user.
+import atexit
+import os
+import shutil
+import tempfile
+
+_SIMULATIONS = tempfile.mkdtemp(prefix="pvharness-simulations-")
+os.environ.setdefault("PVHARNESS_SIMULATIONS", _SIMULATIONS)
+atexit.register(shutil.rmtree, _SIMULATIONS, ignore_errors=True)

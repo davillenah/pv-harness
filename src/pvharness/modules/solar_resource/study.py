@@ -70,7 +70,7 @@ def run(parameters):
 
     nasa = model.monthly(p.ghi_nasa, p.plane, points)
     annex = model.monthly(p.ghi_annex, p.plane, points)
-    north = model.monthly(p.ghi, replace(p.plane, azimuth=0.0), points)
+    north = model.monthly(p.ghi, replace(p.plane, azimuth=float(p.equator_azimuth)), points)
     reference = Plane(float(p.reference["tilt"]), float(p.reference["azimuth"]), p.plane.albedo)
     return Study(
         months=months, annual=annual, optimum=best, utilization_pct=annual.poa_daily / best.value * 100,

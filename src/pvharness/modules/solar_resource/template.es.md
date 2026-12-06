@@ -344,9 +344,9 @@ Donde:
 
 El factor anterior permite corregir la componente directa de la radiación en función de la geometría real del campo fotovoltaico.
 
-#### Plano con acimut distinto de cero
+#### Plano con cualquier acimut
 
-La expresión cerrada anterior es válida únicamente para planos orientados al ecuador. Dado que el plano del proyecto presenta un acimut de $@@AZIMUTH@@^\circ$, la aplicación directa de dicha expresión sobreestimaría la componente directa captada.
+La expresión cerrada anterior es válida únicamente para planos orientados al ecuador. El plano del proyecto presenta un acimut de $@@AZIMUTH@@^\circ$ y el método debe valer para cualquier orientación.
 
 Por este motivo, para la configuración adoptada el factor $\bar{R}_b$ se determina por integración horaria a lo largo del día medio de cada mes:
 
@@ -467,7 +467,7 @@ Para identificar el punto óptimo y visualizar la sensibilidad del recurso frent
 Figura @@FIG_DISC@@. Disco de irradiación calculado con los datos de la presente memoria. La estrella indica la configuración adoptada.
 :::
 
-El barrido paramétrico arroja un óptimo anual de $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{día}$ para $\beta \approx @@TILT_OPTIMUM@@^\circ$ y $A = @@AZIMUTH_OPTIMUM@@^\circ$ (orientación Norte pura). La configuración adoptada alcanza $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{día}$, lo que representa un aprovechamiento relativo de:
+El barrido paramétrico arroja un óptimo anual de $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{día}$ para $\beta \approx @@TILT_OPTIMUM@@^\circ$ y $A = @@AZIMUTH_OPTIMUM@@^\circ$. La configuración adoptada alcanza $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{día}$, lo que representa un aprovechamiento relativo de:
 
 $$ P = \frac{@@POA_DAILY@@}{@@POA_OPTIMUM@@} \cdot 100 = @@UTILIZATION_PCT@@\;\% $$
 
@@ -493,9 +493,9 @@ Los resultados se resumen a continuación.
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
-| **Relativo a $A = 0^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
+| **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-Los resultados obtenidos muestran que la orientación adoptada presenta una influencia reducida sobre el recurso disponible. Para el caso analizado, el acimut del proyecto $(A = @@AZIMUTH@@^\circ)$ produce una disminución de apenas $@@AZIMUTH_LOSS_PCT@@\;\%$ respecto de la orientación Norte pura $(A = 0^\circ)$.
+Los resultados obtenidos muestran que la orientación adoptada presenta una influencia reducida sobre el recurso disponible. Para el caso analizado, el acimut del proyecto $(A = @@AZIMUTH@@^\circ)$ produce una disminución de apenas $@@AZIMUTH_LOSS_PCT@@\;\%$ respecto de la orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
 
 En relación con la inclinación, la irradiación anual presenta una meseta amplia entre $@@PLATEAU_TILT_MIN@@^\circ$ y $@@PLATEAU_TILT_MAX@@^\circ$, dentro de la cual las variaciones de captación resultan inferiores al $@@PLATEAU_TOLERANCE_PCT@@\;\%$. Esto indica que el rendimiento energético es poco sensible a modificaciones moderadas del ángulo de inclinación.
 
@@ -528,7 +528,7 @@ Los resultados evidencian el comportamiento estacional característico del recur
 
 Asimismo, se observa que la inclinación adoptada permite mantener un factor de transposición anual superior a la unidad, incrementando la energía captada respecto de una superficie horizontal.
 
-Los promedios anuales de las magnitudes diarias se ponderan por la cantidad de días calendario de cada mes $(d_m)$. Por su parte, el factor geométrico $\bar{R}_b$ corresponde al valor efectivo obtenido mediante integración horaria (apartado *Plano con acimut distinto de cero*), cuyo promedio anual se pondera por la irradiación directa horizontal mensual:
+Los promedios anuales de las magnitudes diarias se ponderan por la cantidad de días calendario de cada mes $(d_m)$. Por su parte, el factor geométrico $\bar{R}_b$ corresponde al valor efectivo obtenido mediante integración horaria (apartado *Plano con cualquier acimut*), cuyo promedio anual se pondera por la irradiación directa horizontal mensual:
 
 $$ \bar{R}_{b,\text{anual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}_{b,m}}{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}} $$
 

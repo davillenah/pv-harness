@@ -173,7 +173,7 @@ def _record_council(arguments, project, council, number):
 
 def _council(arguments):
     project = Project.load(arguments.project)
-    council, number = Council(project.directory), latest_number(project.directory)
+    council, number = Council(project.directory), latest_number(project)
     if arguments.action:
         if not number:
             raise ProjectError("simulate the project before the debate")

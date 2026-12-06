@@ -11,7 +11,7 @@ from pvharness.core.hidden import INTERNAL
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from pvharness.core.services import OfflineTransport
-from pvharness.core.simulation import _figures, existing, simulate
+from pvharness.core.simulation import SIMULATIONS_VARIABLE, _figures, existing, simulate
 from pvharness.core.storage import read_json, write_json
 from tests.support import ROOT, copy_project, require_reference_project
 
@@ -24,6 +24,11 @@ class SimulationTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.directory = copy_project(Path(directory.name))
+        self.root = Path(directory.name) / "simulations"
+        saved = os.environ.get(SIMULATIONS_VARIABLE)
+        os.environ[SIMULATIONS_VARIABLE] = str(self.root)
+        self.addCleanup(lambda: os.environ.pop(SIMULATIONS_VARIABLE, None) if saved is None
+                        else os.environ.__setitem__(SIMULATIONS_VARIABLE, saved))
 
     def simulate(self, **changes):
         project = dataclasses.replace(Project.load(self.directory), **changes)
@@ -72,7 +77,7 @@ class SimulationTest(unittest.TestCase):
         (self.directory / "inputs" / "wind-action.json").unlink()
         with self.assertRaises(Exception):
             self.simulate()
-        self.assertEqual(existing(self.directory / "simulaciones"), [])
+        self.assertEqual(existing(self.root), [])
 
     def test_an_off_grid_project_runs_its_own_chain(self):
         write_json(self.directory / "inputs" / "energy-storage.json",
@@ -102,3 +107,22 @@ class FiguresTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GlobalNumberingTest(unittest.TestCase):
+    def test_every_project_and_language_shares_one_folder_and_one_number(self):
+        from pvharness.core.simulation import latest_number, of_project
+        require_reference_project()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "simulations"
+            one, other = copy_project(Path(temp) / "a"), copy_project(Path(temp) / "b")
+            write_json(other / "project.json", {**read_json(other / "project.json"), "id": "another-project"})
+            run = lambda directory, language: simulate(Project.load(directory), Registry.discover(), language,
+                                                       draw_figures=False, transport=OfflineTransport(), root=root)
+            first, second, third = run(one, "es"), run(other, "es"), run(one, "en")
+            self.assertEqual([first.number, second.number, third.number], [1, 2, 3])
+            self.assertEqual([p.name for p in root.glob("sim-*")], ["sim-001", "sim-002", "sim-003"])
+            self.assertEqual([p.name for p in of_project(root, Project.load(one).id)], ["sim-001", "sim-003"])
+            self.assertEqual(latest_number(Project.load(other), root), 2)
+            self.assertIn("Primera simulación", (second.directory / "LEEME.md").read_text(encoding="utf-8"))
+            self.assertNotIn("First simulation", (third.directory / "README.md").read_text(encoding="utf-8"))

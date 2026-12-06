@@ -344,9 +344,9 @@ Where:
 
 This factor corrects the beam component according to the actual geometry of the photovoltaic array.
 
-#### Plane with non-zero azimuth
+#### Plane with any azimuth
 
-The closed expression above is valid only for planes facing the equator. Since the project plane has an azimuth of $@@AZIMUTH@@^\circ$, applying it directly would overestimate the captured beam component.
+The closed expression above is valid only for planes facing the equator. The project plane has an azimuth of $@@AZIMUTH@@^\circ$ and the method must hold for any orientation.
 
 For the adopted configuration the factor $\bar{R}_b$ is therefore determined by hourly integration over the mean day of each month:
 
@@ -467,7 +467,7 @@ To identify the optimum and show the sensitivity of the resource to orientation 
 Figure @@FIG_DISC@@. Irradiation disc calculated with the data of this report. The star marks the adopted configuration.
 :::
 
-The sweep gives an annual optimum of $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{day}$ for $\beta \approx @@TILT_OPTIMUM@@^\circ$ and $A = @@AZIMUTH_OPTIMUM@@^\circ$ (due North). The adopted configuration reaches $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{day}$, a relative utilization of:
+The sweep gives an annual optimum of $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{day}$ for $\beta \approx @@TILT_OPTIMUM@@^\circ$ and $A = @@AZIMUTH_OPTIMUM@@^\circ$. The adopted configuration reaches $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{day}$, a relative utilization of:
 
 $$ P = \frac{@@POA_DAILY@@}{@@POA_OPTIMUM@@} \cdot 100 = @@UTILIZATION_PCT@@\;\% $$
 
@@ -493,9 +493,9 @@ The results are summarized below.
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
-| **Relative to $A = 0^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
+| **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-The results show that the adopted orientation has a small influence on the available resource. In this case the project azimuth $(A = @@AZIMUTH@@^\circ)$ produces a decrease of only $@@AZIMUTH_LOSS_PCT@@\;\%$ with respect to due North $(A = 0^\circ)$.
+The results show that the adopted orientation has a small influence on the available resource. In this case the project azimuth $(A = @@AZIMUTH@@^\circ)$ produces a decrease of only $@@AZIMUTH_LOSS_PCT@@\;\%$ with respect to the orientation facing the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
 
 Regarding tilt, annual irradiation shows a wide plateau between $@@PLATEAU_TILT_MIN@@^\circ$ and $@@PLATEAU_TILT_MAX@@^\circ$, within which the variations of capture are below $@@PLATEAU_TOLERANCE_PCT@@\;\%$. The energy yield is therefore not very sensitive to moderate changes of the tilt angle.
 
@@ -528,7 +528,7 @@ The results show the characteristic seasonal behaviour of the solar resource at 
 
 The adopted tilt also keeps an annual transposition factor above one, increasing the energy captured with respect to a horizontal surface.
 
-Annual averages of daily quantities are weighted by the number of calendar days of each month $(d_m)$. The geometric factor $\bar{R}_b$ is the effective value obtained by hourly integration (section *Plane with non-zero azimuth*), whose annual average is weighted by the monthly horizontal beam irradiation:
+Annual averages of daily quantities are weighted by the number of calendar days of each month $(d_m)$. The geometric factor $\bar{R}_b$ is the effective value obtained by hourly integration (section *Plane with any azimuth*), whose annual average is weighted by the monthly horizontal beam irradiation:
 
 $$ \bar{R}_{b,\text{annual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}_{b,m}}{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}} $$
 

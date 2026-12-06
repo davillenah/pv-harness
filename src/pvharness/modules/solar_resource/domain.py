@@ -71,11 +71,13 @@ def diffuse_fraction(ws, clearness):
 
 
 def closed_form_beam_factor(latitude, tilt, dec, ws):
-    """Closed-form beam factor of a plane facing the equator."""
+    """Closed-form beam factor of a plane facing the equator (north in the south, south in the north)."""
     rad = np.radians
-    plane_ws = min(ws, math.degrees(math.acos(-math.tan(rad(latitude + tilt)) * math.tan(rad(dec)))))
-    numerator = (math.cos(rad(latitude + tilt)) * math.cos(rad(dec)) * math.sin(rad(plane_ws))
-                 + math.pi * plane_ws / 180 * math.sin(rad(latitude + tilt)) * math.sin(rad(dec)))
+    tilted = latitude - tilt if latitude >= 0 else latitude + tilt
+    cos_ws = min(1.0, max(-1.0, -math.tan(rad(tilted)) * math.tan(rad(dec))))
+    plane_ws = min(ws, math.degrees(math.acos(cos_ws)))
+    numerator = (math.cos(rad(tilted)) * math.cos(rad(dec)) * math.sin(rad(plane_ws))
+                 + math.pi * plane_ws / 180 * math.sin(rad(tilted)) * math.sin(rad(dec)))
     denominator = (math.cos(rad(latitude)) * math.cos(rad(dec)) * math.sin(rad(ws))
                    + math.pi * ws / 180 * math.sin(rad(latitude)) * math.sin(rad(dec)))
     return numerator / denominator

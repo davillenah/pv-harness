@@ -73,8 +73,6 @@ class SolarParametersTest(unittest.TestCase):
         self.assertEqual((len(p.ghi), len(p.poa_pvgis)), (12, 12))
         self.assertEqual((p.meteo["period_start"], p.meteo["period_end"]), (2005, 2020))
 
-    def test_azimuth_sweep_needs_zero(self):
-        self.assert_rejected(lambda r: r["method"].update(azimuth_sweep=[15, 30]))
 
     def test_sweeps_include_the_adopted_plane(self):
         p = parameters.parse(raw_inputs("solar-resource"))

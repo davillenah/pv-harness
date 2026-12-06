@@ -48,7 +48,7 @@ class ExampleSimulationTest(unittest.TestCase):
             target = Path(temp) / "project"
             shutil.copytree(EXAMPLES / "carport", target)
             done = simulate(Project.load(target), Registry.discover(), draw_figures=False,
-                            transport=SyntheticTransport())
+                            transport=SyntheticTransport(), root=Path(temp) / "simulations")
             summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
             self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())

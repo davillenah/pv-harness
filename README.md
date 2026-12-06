@@ -49,7 +49,8 @@ The engine is generic; the engineering methods are not yet. `examples/README.md`
 of installation.
 
 ## Simulations and system types
-`python harness.py simulate <project>` creates numbered, unversioned folders as the final user receives them.
+`python harness.py simulate <project>` creates numbered, unversioned folders, all in `simulations/` with one global
+number, as the final user receives them.
 Each simulation writes a brief for the solution council, has its own debate, which must add a demand to those in
 force, and stays a draft until the user accepts the proposal (`python harness.py council <project>`).
 Projects may be on-grid, off-grid or hybrid: see `docs/project-setup.md` for what each covers.
