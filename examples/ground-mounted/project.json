@@ -14,7 +14,7 @@
     "solar-resource",
     "module-selection",
     "array-layout",
-    "shading",
+    "site-losses",
     "row-shading"
   ],
   "publish": {}

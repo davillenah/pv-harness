@@ -1,0 +1,4 @@
+{
+  "not_evaluated": "Shade from obstacles is not evaluated: no loss was declared and production does not deduct it.",
+  "declared": "The loss by obstacle shade declared by the project is {loss} %; this document does not calculate it."
+}

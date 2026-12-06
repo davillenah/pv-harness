@@ -86,3 +86,9 @@ below the range of its climate makes P90 optimistic (CHG-041).
 ## FND-018 One missing method stops most installations before production
 
 Production needs the incidence and obstacle losses, and only the existing structure has a method for them (CHG-045).
+
+## FND-019 The incidence loss does not depend on the mounting
+
+It follows from the plane and the radiation, so it was separated from the obstacle study, which keeps its own method.
+A published output must carry a value, so an obstacle loss nobody evaluated is published as zero together with its
+basis, and production shows no row for it.

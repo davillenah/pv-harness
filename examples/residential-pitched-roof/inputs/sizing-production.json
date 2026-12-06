@@ -1,0 +1,210 @@
+{
+  "losses": {
+    "soiling_pct": 3.0,
+    "mismatch_pct": 1.5,
+    "other_pct": 2.0
+  },
+  "thermal": {
+    "day_temperature_rise_k": 3,
+    "operating_irradiance_factor": 1.3
+  },
+  "uncertainty": {
+    "irradiance_pct": 5.0,
+    "model_pct": 3.0,
+    "losses_pct": 2.0,
+    "variability_pct": 3.0
+  },
+  "exceedance": [
+    [
+      "P50",
+      0
+    ],
+    [
+      "P75",
+      0.6745
+    ],
+    [
+      "P90",
+      1.2816
+    ]
+  ],
+  "degradation": {
+    "first_year_pct": 1.0,
+    "annual_pct": 0.4,
+    "years": 25,
+    "report_years": [
+      1,
+      5,
+      10,
+      25
+    ]
+  },
+  "use": {
+    "windows_h": [
+      4,
+      8,
+      24
+    ],
+    "usage_hours": [
+      2,
+      4,
+      8
+    ],
+    "pr_offsets": [
+      -0.05,
+      0.0,
+      0.05
+    ]
+  },
+  "irradiance_database": "Datos sintéticos",
+  "output_text": {
+    "months": [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic"
+    ],
+    "month_names": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "load": "{name} de {power} kW",
+    "inverters": "{units} inversores de {power} kW",
+    "loss_labels": {
+      "thermal": "Térmica",
+      "soiling": "Suciedad",
+      "mismatch": "Desajuste entre módulos",
+      "obstacles": "Sombras de obstáculos",
+      "incidence": "Ángulo de incidencia",
+      "dc": "Conductores de continua",
+      "inverter": "Inversor",
+      "ac": "Conductores de alterna",
+      "other": "Otras",
+      "clipping": "Recorte del inversor"
+    },
+    "loss_headers": [
+      "Pérdida",
+      "Valor [%]"
+    ],
+    "month": "Mes",
+    "year": "Año",
+    "thermal_row": "Pérdida térmica [%]",
+    "pr_row": "PR mensual",
+    "production_rows": [
+      "$\\bar H_T$ [kWh/m²·d]",
+      "PR",
+      "Energía [kWh/mes]",
+      "Energía [kWh/día]"
+    ],
+    "exceedance_headers": [
+      "Probabilidad de excedencia",
+      "Energía anual [kWh]",
+      "Rendimiento [kWh/kWp·año]"
+    ],
+    "degradation_headers": [
+      "Año",
+      "Energía [kWh]",
+      "Pérdida acumulada"
+    ],
+    "window_headers": [
+      "Ventana diaria de consumo",
+      "Energía aprovechada [%]",
+      "Energía aprovechada [kWh/año]",
+      "Fuera de la ventana [kWh/año]"
+    ],
+    "window": "{hours} h",
+    "all_day": "Todo el día",
+    "coverage_headers": [
+      "Uso del consumo",
+      "Energía diaria [kWh]",
+      "Cobertura anual",
+      "Cobertura en {month}"
+    ],
+    "usage": "{hours} h/día a {power} kW",
+    "sensitivity_headers": [
+      "PR",
+      "Energía anual (kWh)",
+      "Variación"
+    ],
+    "calculated": " (calculado)",
+    "boost_none": "sin recorte en el inversor.",
+    "boost_clipped": "con un recorte anual de {clipping} %.",
+    "load_above": "El consumo principal ({load}) supera la potencia de los inversores ({ac} kW). Las ventanas siguientes suponen consumo total dentro de ellas:",
+    "load_below": "El consumo principal ({load}) es menor que la potencia de los inversores ({ac} kW). Las ventanas siguientes son una cota superior:",
+    "figure": {
+      "sequence": [
+        [
+          "Irradiación en el plano",
+          "recurso solar"
+        ],
+        [
+          "Pérdidas",
+          "del sistema"
+        ],
+        [
+          "Producción mensual",
+          "P50"
+        ],
+        [
+          "Incertidumbre",
+          "P90"
+        ],
+        [
+          "Degradación",
+          "vida útil"
+        ],
+        [
+          "Aprovechamiento",
+          "de la energía"
+        ]
+      ],
+      "short": {
+        "thermal": "Térmica",
+        "soiling": "Suciedad",
+        "mismatch": "Desajuste",
+        "obstacles": "Sombras",
+        "incidence": "IAM",
+        "dc": "Cable CC",
+        "inverter": "Inversor",
+        "ac": "Cable CA",
+        "other": "Otras",
+        "clipping": "Recorte"
+      },
+      "energy": "Energía [MWh]",
+      "monthly_title": "Producción mensual esperada (P50)",
+      "base": "Potencia\nbase",
+      "final": "PR\nanual",
+      "potential": "% de la energía potencial",
+      "losses_title": "Pérdidas consideradas",
+      "yearly": "MWh/año",
+      "demand": "Demanda a {power} kW",
+      "production": "Producción FV: {value} MWh/año",
+      "hours_per_day": "{hours} h",
+      "coverage_title": "Producción frente a demanda",
+      "exceedance_title": "Producción según probabilidad de excedencia",
+      "year": "Año de operación",
+      "degradation_title": "Degradación a {years} años",
+      "hours": "Horas diarias de consumo",
+      "used": "Energía aprovechada [%]",
+      "used_title": "Aprovechamiento de la energía"
+    }
+  }
+}

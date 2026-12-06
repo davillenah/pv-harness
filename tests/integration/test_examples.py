@@ -15,9 +15,10 @@ from tests.support import edit_json
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
-    "residential-pitched-roof": (BASE | {"inverter-selection", "dc-design", "ac-design"}, {"shading"}),
-    "commercial-flat-roof": (BASE | {"row-shading"}, {"shading"}),
-    "ground-mounted": (BASE | {"row-shading"}, {"shading"}),
+    "residential-pitched-roof": (BASE | {"inverter-selection", "dc-design", "ac-design", "site-losses",
+                                         "sizing-production"}, set()),
+    "commercial-flat-roof": (BASE | {"site-losses", "row-shading"}, set()),
+    "ground-mounted": (BASE | {"site-losses", "row-shading"}, set()),
     "carport": (BASE, {"shading"}),
     "rural-off-grid-roof": (BASE | {"energy-storage"}, set()),
 }
@@ -45,14 +46,14 @@ class ExampleSimulationTest(unittest.TestCase):
     def test_a_simulation_states_what_was_not_calculated(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
-            shutil.copytree(EXAMPLES / "ground-mounted", target)
+            shutil.copytree(EXAMPLES / "carport", target)
             done = simulate(Project.load(target), Registry.discover(), draw_figures=False,
                             transport=SyntheticTransport())
             summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
             self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())
-            self.assertEqual(len(list(done.directory.glob("0*"))), 4)
-            self.assertIn("mounting ground", (done.directory / ".pvharness" / "council" / "brief.md")
+            self.assertEqual(len(list(done.directory.glob("0*"))), 3)
+            self.assertIn("mounting carport", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
 
 
@@ -94,6 +95,17 @@ class LayoutNotesTest(unittest.TestCase):
 
     def test_the_report_states_the_plane_of_each_surface(self):
         self.assertIn("azimuth 270", self.report("residential-pitched-roof", "en"))
+
+
+class ProductionTest(unittest.TestCase):
+    def test_a_pitched_roof_reaches_production_and_states_the_obstacles(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("residential-pitched-roof", "en", temp)
+            by_id = {r.module_id: r for r in reports}
+            self.assertGreater(by_id["sizing-production"].envelope.values()["production.annual"], 0)
+            self.assertTrue(any("obstacles" in b for b in by_id["site-losses"].blockers))
+            fixed = [k for k, _ in by_id["sizing-production"].envelope.values()["production.losses"]["fixed"]]
+            self.assertNotIn("obstacles", fixed)
 
 
 class SinglePhaseTest(unittest.TestCase):

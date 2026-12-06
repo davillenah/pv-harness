@@ -21,10 +21,11 @@ class Results:
 
 
 def gather(r):
+    unknown = r.get("shading.obstacle_basis") == "not-evaluated"  # then no loss row is shown
     sheet, clipping = r["pv_module.datasheet"], r["inverter.clipping"]
     system = domain.System(
         tuple(r["solar.monthly"]), r["solar.poa_daily"], r["layout.module_count"] * sheet["pmax_w"] / 1000,
-        sheet["g_pmax_pct"], sheet["nmot_c"], r["shading.obstacle_loss"], r["shading.incidence_loss"],
+        sheet["g_pmax_pct"], sheet["nmot_c"], None if unknown else r["shading.obstacle_loss"], r["shading.incidence_loss"],
         r["dc.loss_pct"], r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
         clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("shading.rows_loss"))
     return Context(system, dict(r))

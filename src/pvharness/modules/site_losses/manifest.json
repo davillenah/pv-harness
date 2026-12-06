@@ -1,0 +1,42 @@
+{
+  "id": "site-losses",
+  "version": "1.0.0",
+  "title": "Incidence and declared obstacle losses (FV-MC-05-S)",
+  "entry_point": "pvharness.modules.site_losses.module:SiteLossesModule",
+  "template": "template.md",
+  "delivery": {
+    "es": [
+      "05_Perdidas_del_Plano",
+      "FV-MC-05-S_Perdidas_del_Plano"
+    ],
+    "en": [
+      "05_Plane_Losses",
+      "FV-MC-05-S_Plane_Losses"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "existing-structure",
+        "pitched-roof",
+        "flat-roof",
+        "ground",
+        "carport",
+        "facade",
+        "floating"
+      ]
+    }
+  },
+  "requires": [
+    "site.latitude",
+    "array.tilt",
+    "array.azimuth",
+    "array.albedo",
+    "solar.monthly"
+  ],
+  "publishes": [
+    "shading.incidence_loss",
+    "shading.obstacle_loss",
+    "shading.obstacle_basis"
+  ]
+}

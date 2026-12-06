@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from pvharness.shared.incidence import day, incidence_loss
+
 
 @dataclass(frozen=True)
 class Site:
@@ -24,15 +26,6 @@ class Site:
 
 
 @dataclass(frozen=True)
-class Day:
-    beam: np.ndarray
-    diffuse: np.ndarray
-    cos_incidence: np.ndarray
-    cos_zenith: np.ndarray
-    sun: np.ndarray
-
-
-@dataclass(frozen=True)
 class HeightResult:
     height_m: float
     loss_pct: float
@@ -47,27 +40,6 @@ class Study:
     incidence_pct: float
     winter_elevation: float
     distances: tuple
-
-
-def day(site, month, min_cos):
-    """Hourly irradiation on the plane for the mean day of a month, with the sun direction."""
-    delta, sunset = math.radians(month["delta"]), month["ws"]
-    angle = np.arange(-sunset + 7.5, sunset, 15.0)
-    omega, ws = np.radians(angle), math.radians(sunset)
-    a, b = 0.409 + 0.5016 * math.sin(math.radians(sunset - 60)), 0.6609 - 0.4767 * math.sin(math.radians(sunset - 60))
-    diffuse_ratio = (math.pi / 24) * (np.cos(omega) - math.cos(ws)) / (math.sin(ws) - ws * math.cos(ws))
-    total = diffuse_ratio * (a + b * np.cos(omega)) * month["H"]
-    diffuse = diffuse_ratio * month["Hd"]
-    phi = math.radians(site.latitude)
-    up = np.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * np.cos(omega)
-    north = math.sin(delta) * math.cos(phi) - math.cos(delta) * math.sin(phi) * np.cos(omega)
-    east = -math.cos(delta) * np.sin(omega)
-    tilt, azimuth = math.radians(site.tilt), math.radians(site.azimuth)
-    incidence = math.sin(tilt) * (math.cos(azimuth) * north + math.sin(azimuth) * east) + math.cos(tilt) * up
-    valid = (up > min_cos) & (incidence > 0)
-    ratio = np.where(valid, incidence / np.maximum(up, min_cos), 0)
-    on_plane = diffuse * (1 + math.cos(tilt)) / 2 + total * site.albedo * (1 - math.cos(tilt)) / 2
-    return Day((total - diffuse) * ratio, on_plane, incidence, up, np.stack([east, north, up], axis=1))
 
 
 def module_positions(site):
@@ -114,17 +86,6 @@ def height_result(parameters, site, days, height):
                         tuple(float(lost[g].sum() / (available * len(g)) * 100) for g in groups))
 
 
-def incidence_loss(parameters, days):
-    """ASHRAE loss of the beam component, relative to the irradiation on the plane."""
-    available = lost = 0.0
-    for data, count in days:
-        sunny = (data.beam > 0) & (data.cos_zenith > parameters.min_cos_zenith)
-        available += (data.diffuse.sum() + data.beam[sunny].sum()) * count
-        cos = np.maximum(data.cos_incidence[sunny], parameters.min_cos_zenith)
-        lost += (data.beam[sunny] * parameters.incidence_b0 * (1 / cos - 1)).sum() * count
-    return float(lost / available * 100)
-
-
 def clear_distance(height, elevation_deg):
     return height / math.tan(math.radians(elevation_deg))
 
@@ -136,4 +97,5 @@ def run(parameters, site):
     distances = tuple((h, clear_distance(h, elevation), clear_distance(h, low))
                       for h in parameters.distance_heights_m)
     return Study({h: height_result(parameters, site, days, h) for h in parameters.heights_m},
-                 incidence_loss(parameters, days), elevation, distances)
+                 incidence_loss(parameters.incidence_b0, parameters.min_cos_zenith, days),
+                 elevation, distances)

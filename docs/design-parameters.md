@@ -86,6 +86,12 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `incidence_b0`, `min_cos_zenith` | - | ASHRAE coefficient and low-sun cut |
 | `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `winter_declination_deg`, `groups` | m, deg, - | distance table and grouping |
 
+## Plane losses (`site-losses`)
+| Parameter | Meaning |
+|---|---|
+| `incidence_b0`, `min_cos_zenith` | ASHRAE incidence modifier and lowest sun height used. |
+| `obstacle_loss_pct` | Loss by obstacle shade taken from a survey or another study; empty leaves it as an open matter. |
+
 ## Supply checks (optional)
 | Parameter | Meaning |
 |---|---|

@@ -73,10 +73,11 @@ def thermal_loss(month, system, thermal):
 def fixed_losses(parameters, system):
     losses = parameters.losses
     rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
-    return (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+    found = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
             ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
             ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
             ("ac", system.ac_loss_pct), ("other", losses.other_pct))
+    return tuple((name, value) for name, value in found if value is not None)
 
 
 def used_fraction(window_h, months, energy):

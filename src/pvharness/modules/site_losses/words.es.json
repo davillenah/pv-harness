@@ -1,0 +1,4 @@
+{
+  "not_evaluated": "Las sombras de obstáculos no están evaluadas: no se declaró su pérdida y la producción no la descuenta.",
+  "declared": "La pérdida por sombras de obstáculos declarada por el proyecto es de {loss} %; este documento no la calcula."
+}
