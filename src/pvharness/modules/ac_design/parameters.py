@@ -45,6 +45,14 @@ class Transformer:
 
 
 @dataclass(frozen=True)
+class SupplyCable:
+    """From the transformers to the connection point."""
+    length_m: float
+    resistance_ohm_km: float
+    reactance_ohm_km: float
+
+
+@dataclass(frozen=True)
 class Parameters:
     feeder: Feeder
     protection: Protection
@@ -53,6 +61,7 @@ class Parameters:
     nominal_voltage_v: float
     text: dict
     supply_transformers: tuple = ()  # transformers feeding the connection point, when known
+    supply_cable: object = None  # SupplyCable; None: the bound is taken at the transformer terminals
 
 
 def _cable(reader):
@@ -65,6 +74,14 @@ def _transformers(root):
         return ()
     return tuple(Transformer(item.number("rated_kva", 1), item.number("impedance_pct", 1, 25))
                  for item in root.items("supply_transformers"))
+
+
+def _supply_cable(root):
+    if root.raw("supply_cable", None) is None:
+        return None
+    reader = root.section("supply_cable")
+    return SupplyCable(reader.number("length_m", 0), reader.number("resistance_ohm_km", 0),
+                       reader.number("reactance_ohm_km", 0))
 
 
 def parse(raw):
@@ -80,4 +97,4 @@ def parse(raw):
         Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
                  metering.number("ct_margin", 1, 3)),
         root.text("earthing_system"), root.number("nominal_voltage_v", 100), 
-        root.section("output_text").data, _transformers(root))
+        root.section("output_text").data, _transformers(root), _supply_cable(root))

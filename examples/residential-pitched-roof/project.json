@@ -18,7 +18,8 @@
     "inverter-selection",
     "dc-design",
     "ac-design",
-    "sizing-production"
+    "sizing-production",
+    "economic-evaluation"
   ],
   "publish": {}
 }

@@ -1,0 +1,160 @@
+{
+  "grid": {
+    "requirement": "Three-phase 400 V, 50 Hz",
+    "short": "Three-phase 400 V, 50 Hz",
+    "specification": "3Ph+N 400 V, 50 Hz",
+    "board": "3Ph+N 400 V"
+  },
+  "load": {
+    "name": "Sitehold demand",
+    "short_name": "Site"
+  },
+  "output_text": {
+    "availability": "Synthetic example data.",
+    "common_features": "Both models have a three-phase 400 V output.",
+    "inverter_header": "Feature",
+    "inverter_rows": [
+      [
+        "Rated AC power",
+        "{pac_nom_kw} kW"
+      ],
+      [
+        "Maximum AC power",
+        "{pac_max_kw} kW"
+      ],
+      [
+        "Maximum PV input power",
+        "{pdc_max_kw} kW"
+      ],
+      [
+        "Maximum input voltage",
+        "{vdc_max_v} V"
+      ],
+      [
+        "MPPT range / full load",
+        "{mppt_min_v}–{mppt_max_v} V / {vfull_min_v}–{mppt_max_v} V"
+      ],
+      [
+        "MPPT × strings",
+        "{mppt_count} × {strings_per_mppt}"
+      ],
+      [
+        "Current per MPPT / max. Isc",
+        "{mppt_current_a} A / {mppt_isc_a} A"
+      ],
+      [
+        "Rated AC current",
+        "{iac_nom_a} A"
+      ],
+      [
+        "Battery inputs / range",
+        "{battery_inputs} / {battery_min_v}–{battery_max_v} V"
+      ],
+      [
+        "Charge / discharge current",
+        "{battery_charge_a} + {battery_discharge_a} A"
+      ],
+      [
+        "Max. / European efficiency",
+        "{efficiency_max_pct} % / {efficiency_euro_pct} %"
+      ],
+      [
+        "Operating temperature",
+        "{temperature_min_c} to {temperature_max_c} °C (derating above {derating_from_c} °C)"
+      ],
+      [
+        "Weight / protection",
+        "{weight_kg} kg / {protection}"
+      ]
+    ],
+    "configuration_headers": [
+      "Op.",
+      "Configuration",
+      "Array [kWp]",
+      "AC power [kW]",
+      "DC/AC",
+      "Max. PV input [kW]",
+      "Within maximum input?",
+      "Annual clipping (mean profile)",
+      "Annual clipping (irradiance +{boost} %)"
+    ],
+    "configuration_name": "{units} × {model} with {modules} modules",
+    "yes": "Yes",
+    "no": "No",
+    "bullet": "- **Option {id}:** {assessment}.",
+    "alternative": "in option {id}, {assessment}",
+    "exceeds_input": "the {kwp} kWp array exceeds the maximum input of {dc_max} kW",
+    "removes_modules": "it stays within the maximum input but requires removing {removed} modules from the array ({kwp} kWp)",
+    "uses_all": "it uses the {modules} modules with a DC/AC ratio of {ratio}, an annual clipping of {clipping} % and a total AC power of {ac} kW (max. {ac_max} kW)",
+    "exceeds_ratio": "it exceeds the recommended DC/AC ratio of {limit}",
+    "redundancy": "it offers redundancy, since if one unit fails the system keeps operating with part of the power",
+    "inverter_plan": "inverter {index}: {lengths}",
+    "adopted": "**Option {id}: {units} × {model}** is adopted ({ac} kW AC), with the following connection features:",
+    "unit_result": "{units} × {brand} {model} (three phase)",
+    "load": "{name}, {power} kW",
+    "below": "below",
+    "above": "above",
+    "cold_ok": "The peak DC power per inverter, estimated in cold clear conditions, stays below the maximum input.",
+    "cold_exceeded": "The peak DC power per inverter, estimated in cold clear conditions, **exceeds the maximum input**: the string distribution must be reviewed.",
+    "clipping_negligible": "The annual energy clipping with the adopted configuration is {clipping} %, so it is negligible.",
+    "clipping_relevant": "The annual energy clipping with the adopted configuration is {clipping} % and must be considered in the production.",
+    "load_above": "With the {load} kW load operating, demand exceeds the inverter power ({ac} kW) and there is no limitation; when the load is idle, the array is curtailed.",
+    "load_below": "The inverter power ({ac} kW) exceeds the load demand ({load} kW), so the limitation also acts while the load operates.",
+    "battery_limited": "The inverters limit the AC power to {ac} kW ({ac_max} kW maximum) against the {load} kW of the load, so batteries could not supply it at full power: they would complement the grid.",
+    "battery_sufficient": "The inverters deliver up to {ac} kW AC, enough for the {load} kW load, depending on the capacity of the batteries chosen.",
+    "spec_power": "≥ {ac} kW ({units} units of {power} kW or equivalent)",
+    "spec_dc": "Maximum voltage ≥ {vdc} V; MPPT range including {low}–{high} V; at least {mppt} MPPT per unit with {strings} strings each; current per MPPT ≥ {current} A and Isc ≥ {isc} A",
+    "conclusion": "Option {id} ({units} × {model}) is adopted, with an AC power of {ac} kW and a DC/AC ratio of {ratio}, using {modules} modules. Among the alternatives, {alternatives}.",
+    "figure": {
+      "sequence": [
+        [
+          "Requirements",
+          "three-phase connection"
+        ],
+        [
+          "Candidates",
+          "available catalogue"
+        ],
+        [
+          "DC/AC ratio",
+          "and maximum input"
+        ],
+        [
+          "Power clipping",
+          "hourly profile"
+        ],
+        [
+          "Zero export",
+          "CT + relay 32"
+        ],
+        [
+          "Battery readiness",
+          "space and reserves"
+        ]
+      ],
+      "generator": "Array [kWp]",
+      "dc_max": "Max. PV input [kW]",
+      "ac": "AC power [kW]",
+      "tick": "{id}: {units} × {power} kW\n{modules} modules",
+      "comparison_title": "Comparison of inverter configurations",
+      "december": "December (mean day)",
+      "june": "June (mean day)",
+      "ac_limit": "Inverter AC power: {value} kW",
+      "dc_limit": "Max. PV input: {value} kW",
+      "hour": "Solar time",
+      "power": "Array DC power [kW]",
+      "curve_title": "Mean-day DC power against the inverters",
+      "pv": "PV array",
+      "pv_sub": "{strings} strings per inverter",
+      "battery": "Battery bank",
+      "battery_sub": "{low}–{high} V · future",
+      "inverter": "Inverter",
+      "board": "Load switchboard",
+      "utility": "Utility",
+      "utility_sub": "service entrance + CT",
+      "future": "Ready, no bank at this stage",
+      "no_export": "net flow ≥ 0\n(no export)"
+    }
+  },
+  "country": "Example country"
+}

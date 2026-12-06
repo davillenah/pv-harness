@@ -1,0 +1,34 @@
+{
+  "money": {
+    "capex": null,
+    "opex_annual": null,
+    "tariff": null,
+    "discount_rate": null,
+    "tariff_escalation": 0.0
+  },
+  "output_text": {
+    "headers": [
+      "Indicador",
+      "Valor"
+    ],
+    "indicators": [
+      "VAN",
+      "TIR",
+      "Período de repago",
+      "LCOE"
+    ],
+    "undefined": "A definir",
+    "over": "mayor a {years} años",
+    "years": "{years} años",
+    "per_kwh": "{value} por kWh",
+    "tariff_known": "La tarifa cargada es {tariff} USD/kWh; la energía del primer año equivale como máximo a {value} USD.",
+    "status": {
+      "loaded": "Cargados en el proyecto",
+      "pending": "A definir"
+    },
+    "conclusion": {
+      "loaded": "Los indicadores se calcularon con los datos cargados.",
+      "pending": "La evaluación económica queda pendiente de los datos de costos y descuento."
+    }
+  }
+}

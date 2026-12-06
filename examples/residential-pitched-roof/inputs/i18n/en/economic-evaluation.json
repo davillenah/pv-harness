@@ -1,0 +1,27 @@
+{
+  "output_text": {
+    "headers": [
+      "Indicator",
+      "Value"
+    ],
+    "indicators": [
+      "NPV",
+      "IRR",
+      "Payback",
+      "LCOE"
+    ],
+    "undefined": "To be defined",
+    "over": "over {years} years",
+    "years": "{years} years",
+    "per_kwh": "{value} per kWh",
+    "tariff_known": "The loaded tariff is {tariff} USD/kWh; the first-year energy is worth at most {value} USD.",
+    "status": {
+      "loaded": "Loaded in the project",
+      "pending": "To be defined"
+    },
+    "conclusion": {
+      "loaded": "The indicators were calculated with the loaded data.",
+      "pending": "The economic evaluation waits for cost and discount data."
+    }
+  }
+}

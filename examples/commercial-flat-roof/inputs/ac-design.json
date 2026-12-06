@@ -1,0 +1,125 @@
+{
+  "feeder": {
+    "length_m": 15,
+    "conductor": "Cobre, aislación XLPE",
+    "resistance_temperature_c": 90,
+    "max_drop_pct": 1.0,
+    "cables": [
+      {
+        "section_mm2": 16,
+        "resistance_ohm_km": 1.47,
+        "ampacity_a": 85
+      },
+      {
+        "section_mm2": 25,
+        "resistance_ohm_km": 0.927,
+        "ampacity_a": 110
+      },
+      {
+        "section_mm2": 35,
+        "resistance_ohm_km": 0.668,
+        "ampacity_a": 140
+      },
+      {
+        "section_mm2": 50,
+        "resistance_ohm_km": 0.494,
+        "ampacity_a": 170
+      }
+    ]
+  },
+  "protection": {
+    "breaker_ratings_a": [
+      32,
+      40,
+      50,
+      63,
+      80,
+      100,
+      125,
+      160,
+      200,
+      250
+    ],
+    "breaker_margin": 1.25,
+    "curve": "C",
+    "rcd_ma": 30,
+    "touch_voltage_v": 50,
+    "short_circuit_ka": 6,
+    "inverter_fault_factor": 1.2
+  },
+  "metering": {
+    "ct_primaries_a": [
+      100,
+      200,
+      300
+    ],
+    "ct_secondary_a": 5,
+    "ct_margin": 1.25
+  },
+  "earthing_system": "TT",
+  "nominal_voltage_v": 400,
+  "output_text": {
+    "load": "{name} de {power} kW",
+    "yes": "cumple",
+    "no": "**no cumple**",
+    "feeder_ok": "Con la longitud máxima de {length} m, la caída de tensión ({drop} %) cumple el límite del {limit} %.",
+    "feeder_fail": "**Con {length} m, la caída de tensión ({drop} %) supera el límite del {limit} %.**",
+    "board": "Los alimentadores se conectan en el tablero de la instalación mediante un interruptor general de {main} A ({units} × {breaker} A). La potencia de generación es de {ac} kW y el consumo considerado de {load} kW.",
+    "metering": "Un medidor con un transformador de corriente de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
+    "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A cumplen con {length} m, {icc} kA y esquema {earthing}.",
+    "conclusion_fail": "**El alimentador de {section} mm² con protección de {breaker} A no cumple todas las verificaciones**; debe ampliarse el catálogo de conductores o protecciones.",
+    "figure": {
+      "sequence": [
+        [
+          "Corriente de los inversores",
+          "I nominal y máxima"
+        ],
+        [
+          "Conductor y protección",
+          "Ib ≤ In ≤ Iz"
+        ],
+        [
+          "Caída de tensión",
+          "límite de proyecto"
+        ],
+        [
+          "Cortocircuito",
+          "corriente presunta"
+        ],
+        [
+          "Esquema de tierra",
+          "diferencial y R_A"
+        ],
+        [
+          "Medición e inyección cero",
+          "CT + relé 32"
+        ]
+      ],
+      "limit": "límite {value} %",
+      "point": "{length} m: {drop} %",
+      "length": "Longitud del alimentador [m]",
+      "drop": "Caída de tensión [%]",
+      "drop_title": "Caída de tensión del alimentador de {section} mm² con {current} A",
+      "line": {
+        "generator": "Generador FV",
+        "generator_sub": "{modules} × {power} Wp · {strings} strings",
+        "inverter": "Inversor {index}",
+        "inverter_sub": "{power} kW",
+        "breaker": "Int. 4P {breaker} A",
+        "rcd": "+ diferencial {rcd} mA",
+        "dc": "CC",
+        "bus": "Barras del tablero",
+        "load": "Consumo",
+        "load_sub": "{power} kW",
+        "battery": "Banco de baterías",
+        "battery_sub": "(futuro)",
+        "utility": "Distribuidora",
+        "utility_sub": "{voltage} V 3F+N · {earthing}",
+        "ct": "CT {ct} A",
+        "relay": "Relé de potencia inversa (32)",
+        "relay_sub": "respaldo de inyección cero",
+        "title": "Esquema unifilar simplificado"
+      }
+    }
+  }
+}

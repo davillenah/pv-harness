@@ -1,0 +1,127 @@
+{
+  "inverter_position": {
+    "ratio_of_length": 0.5,
+    "description": "el centro de la superficie",
+    "height_m": 1.5
+  },
+  "cable": {
+    "extra_length_m": 20,
+    "max_drop_pct": 1.5,
+    "resistivity_ohm_mm2_m": 0.0225,
+    "conductor_temperature_c": 70,
+    "ambient_under_modules_c": 70,
+    "sections_mm2": [
+      4,
+      6,
+      10,
+      16,
+      25
+    ],
+    "minimum_section_mm2": 6,
+    "ampacity_30c_a": 60,
+    "temperature_factor": 0.58,
+    "bonding_section_mm2": 6
+  },
+  "output_text": {
+    "inverter_sentence": "Se adopta {units} inversor {brand} {model} (FV-MC-06).",
+    "inverter_name": "{brand} {model}",
+    "inverters_short": "{units} × {brand} {model}",
+    "inverter_plan": "inversor {index}: {lengths}",
+    "and_word": "y",
+    "parallel": "Cada MPPT recibe {count} strings idénticos, de modo que los strings en paralelo trabajan con la misma tensión.",
+    "window_ok": "Los strings de {lengths} módulos se ubican dentro del rango admisible: la tensión de circuito abierto en frío permanece por debajo del límite de {vdc} V y la tensión de operación con celdas calientes supera el mínimo de plena carga del inversor.",
+    "window_fail": "**Los strings de {lengths} módulos quedan fuera del rango admisible** y deben redistribuirse.",
+    "placement": "Los inversores se ubican en {location} (x = {x} m).",
+    "placement_range": "el inversor {index} recibe los módulos {first} a {last}",
+    "string_check": "Verificación de tensiones: {nmax} módulos en frío = {voc} V (límite {vdc} V); {nmax} módulos a Vmp en frío = {vmp_cold} V (límite {mppt_high} V); {nmin} módulos en calor = {vmp_hot} V (mínimo de plena carga {vfull} V).",
+    "mppt_ok": "La corriente de operación de {count} strings en paralelo ({imp} A) y la de cortocircuito ({isc} A) quedan por debajo de los límites del inversor.",
+    "mppt_fail": "**La corriente de {count} strings en paralelo ({imp} A; cortocircuito {isc} A) supera los límites del inversor.**",
+    "mppt_free": " En cada inversor quedan {free} MPPT libres, como reserva.",
+    "section_ok": "La sección de **{section} mm²** cumple con la caída de tensión máxima de {limit} % en el string más desfavorable ({drop} %).",
+    "section_fail": "**Ninguna sección disponible cumple la caída de tensión máxima de {limit} %**; la mayor ({section} mm²) alcanza {drop} %.",
+    "ampacity": " En cuanto a la capacidad de corriente, se adopta de forma conservadora la capacidad de {minimum} mm²: {ampacity} A a 30 °C, con un factor de {factor} por temperatura ambiente de {under} °C bajo los módulos: $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
+    "greater": "mayor",
+    "lower": "**menor**",
+    "drop_note": "\n\nEl valor de caída de tensión ponderado por potencia se traslada a FV-MC-09 como pérdida en conductores de continua.",
+    "fuse_not_needed": "No se requieren: hay como máximo {count} strings en paralelo por MPPT, y la corriente inversa posible ({reverse} A) no supera el fusible máximo en serie del módulo ({fuse} A)",
+    "fuse_needed": "**Requeridos**: la corriente inversa posible ({reverse} A) supera el fusible máximo en serie del módulo ({fuse} A)",
+    "fuse_result_no": "No requeridos",
+    "fuse_result_yes": "Requeridos",
+    "yes": "Sí",
+    "no": "No",
+    "conclusion": "Los {modules} módulos se agrupan en {strings} strings de {lengths} módulos, con {units} inversores ubicados en {location}. {limits} La tensión de circuito abierto en frío alcanza el {use} % del máximo admisible. El conductor de {section} mm² presenta una caída de tensión de {drop} % en el string más largo.",
+    "limits_ok": "Las tensiones y corrientes quedan dentro de los límites de los inversores.",
+    "limits_fail": "**Hay verificaciones de tensión o corriente que no se cumplen.**",
+    "string_headers": [
+      "String",
+      "Inversor / MPPT",
+      "Módulos",
+      "N°",
+      "Voc frío [V]",
+      "Vmp caliente [V]",
+      "Vmp frío [V]",
+      "kWp",
+      "Longitud del circuito [m]",
+      "ΔV {section} mm² [%]"
+    ],
+    "section_headers": [
+      "Sección",
+      "ΔV máx. [%]",
+      "Cumple ≤ {limit} %"
+    ],
+    "mppt_headers": [
+      "Inversor",
+      "MPPT",
+      "Módulos",
+      "kWp",
+      "Imp [A]",
+      "Isc [A]",
+      "Límite de corriente MPPT [A]",
+      "Límite Isc [A]"
+    ],
+    "figure": {
+      "sequence": [
+        [
+          "Datos del módulo",
+          "Voc, Vmp, Isc, γ"
+        ],
+        [
+          "Temperaturas de diseño",
+          "mínima y máxima"
+        ],
+        [
+          "Longitud del string",
+          "n mín. y n máx."
+        ],
+        [
+          "Corrientes por MPPT",
+          "Imp, Isc"
+        ],
+        [
+          "Cableado de CC",
+          "sección y caída"
+        ],
+        [
+          "Protecciones",
+          "seccionador, SPD"
+        ]
+      ],
+      "string_label": "{id} · {n} mód.",
+      "inverters_label": "Inversores",
+      "topology_title": "Esquema de agrupación de los strings (vista en planta, escala horizontal comprimida)",
+      "voc": "V_oc en frío",
+      "vmp_cold": "V_mp en frío",
+      "vmp_hot": "V_mp con celda caliente",
+      "vdc": "Tensión máxima de entrada: {value} V",
+      "mppt": "Rango MPPT {low}–{high} V",
+      "full": "Plena carga ≥ {value} V",
+      "adopted": "strings\nadoptados",
+      "series": "Módulos en serie por string",
+      "voltage": "Tensión [V]",
+      "window_title": "Tensión del string frente a la ventana del inversor",
+      "limit": "límite {value} %",
+      "drop": "Caída de tensión [%]",
+      "drop_title": "Caída de tensión por string ({section} mm²)"
+    }
+  }
+}

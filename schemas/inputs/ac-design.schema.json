@@ -300,6 +300,26 @@
     ],
     "additionalProperties": false
    }
+  },
+  "supply_cable": {
+   "type": "object",
+   "properties": {
+    "length_m": {
+     "type": "number"
+    },
+    "reactance_ohm_km": {
+     "type": "number"
+    },
+    "resistance_ohm_km": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "length_m",
+    "reactance_ohm_km",
+    "resistance_ohm_km"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

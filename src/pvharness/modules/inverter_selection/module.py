@@ -18,6 +18,7 @@ class Context:
     peak_irradiance_w_m2: float
     generator: domain.Generator
     phases: int = 3
+    connection: str = "zero-export"  # assumed when the installation is not described
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ def gather(r):
     plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
                    conditions["peak_irradiance_w_m2"], generator,
-                   r.get("installation.phases", 3))
+                   r.get("installation.phases", 3), r.get("installation.connection", "zero-export"))
 
 
 def _load_profile(load):
@@ -91,7 +92,8 @@ class InverterSelectionModule(Module):
 
     def warnings(self, p, results):
         study = results.study
-        messages = ["zero export mode and local approval of the inverter are not confirmed by the manufacturer."]
+        mode = "zero export mode and " if results.context.connection == "zero-export" else ""
+        messages = [f"{mode}local approval of the inverter are not confirmed by the manufacturer."]
         if not study.eligible:
             messages.append("no inverter configuration meets every criterion; the adopted one is the closest.")
         if study.unit_cold_dc_kw > study.chosen.configuration.inverter.value("pdc_max_kw"):

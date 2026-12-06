@@ -5,14 +5,14 @@ from pvharness.modules.ac_design import domain
 
 MESSAGES = {
     "es": dict(
-        fault="La corriente de cortocircuito en bornes de los transformadores de alimentación puede alcanzar "
+        fault="La cota de la corriente de cortocircuito calculada con los transformadores de alimentación es de "
               "{bound} kA y supera los {assumed} kA adoptados: deben verificarse los poderes de corte.",
         fault_phases="No hay método para estimar el cortocircuito con los transformadores declarados en una "
                      "instalación que no es trifásica.",
         voltage="La tensión nominal del sitio ({site} V) está fuera del rango de alimentación de la carga "
                 "({low} a {high} V)."),
     "en": dict(
-        fault="The short-circuit current at the terminals of the supply transformers may reach {bound} kA, above "
+        fault="The bound of the short-circuit current from the supply transformers is {bound} kA, above "
               "the {assumed} kA adopted: breaking capacities must be verified.",
         fault_phases="There is no method to estimate the fault current from the declared transformers in an "
                      "installation that is not three phase.",
@@ -25,7 +25,7 @@ def _fault(parameters, source):
         return None
     if source.phases != 3:
         return MESSAGES[language.current()]["fault_phases"]
-    bound = domain.fault_bound_ka(parameters.supply_transformers, source.line_voltage_v)
+    bound = domain.fault_bound_ka(parameters.supply_transformers, source.line_voltage_v, parameters.supply_cable)
     assumed = parameters.protection.short_circuit_ka
     if bound <= assumed:
         return None

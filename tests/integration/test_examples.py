@@ -14,11 +14,11 @@ from tests.support import edit_json
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "module-selection", "array-layout"}
+DESIGN = {"site-losses", "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
-    "residential-pitched-roof": (BASE | {"inverter-selection", "dc-design", "ac-design", "site-losses",
-                                         "sizing-production"}, set()),
-    "commercial-flat-roof": (BASE | {"site-losses", "row-shading"}, set()),
-    "ground-mounted": (BASE | {"site-losses", "row-shading"}, set()),
+    "residential-pitched-roof": (BASE | DESIGN, set()),
+    "commercial-flat-roof": (BASE | DESIGN | {"row-shading"}, set()),
+    "ground-mounted": (BASE | DESIGN | {"row-shading"}, set()),
     "carport": (BASE, {"shading"}),
     "rural-off-grid-roof": (BASE | {"energy-storage"}, set()),
 }
@@ -106,6 +106,14 @@ class ProductionTest(unittest.TestCase):
             self.assertTrue(any("obstacles" in b for b in by_id["site-losses"].blockers))
             fixed = [k for k, _ in by_id["sizing-production"].envelope.values()["production.losses"]["fixed"]]
             self.assertNotIn("obstacles", fixed)
+
+
+class ConnectionTest(unittest.TestCase):
+    def test_an_exporting_project_is_not_warned_about_zero_export(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("residential-pitched-roof", "en", temp)
+            inverter = next(r for r in reports if r.module_id == "inverter-selection")
+            self.assertFalse(any("zero export" in w for w in inverter.warnings))
 
 
 class SinglePhaseTest(unittest.TestCase):

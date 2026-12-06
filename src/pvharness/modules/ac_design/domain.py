@@ -49,10 +49,18 @@ def voltage_drop(current_a, length_m, resistance_ohm_km, phases=3):
     return phase_factor(phases)[0] * current_a * length_m * resistance_ohm_km / 1000
 
 
-def fault_bound_ka(transformers, line_voltage_v):
-    """Upper bound of the three phase fault current: terminals of parallel transformers on an unlimited network."""
-    amperes = sum(t.rated_kva * 1000 / (math.sqrt(3) * line_voltage_v * t.impedance_pct / 100) for t in transformers)
-    return amperes / 1000
+def fault_bound_ka(transformers, line_voltage_v, cable=None):
+    """Upper bound of the three phase fault current of parallel transformers on an unlimited network.
+
+    The transformer impedance is taken as pure reactance and its resistance neglected; without a cable the bound is
+    at the transformer terminals.
+    """
+    admittance = sum(t.rated_kva * 1000 / (line_voltage_v ** 2 * t.impedance_pct / 100) for t in transformers)
+    resistance, reactance = 0.0, 1 / admittance
+    if cable is not None:
+        resistance = cable.resistance_ohm_km * cable.length_m / 1000
+        reactance += cable.reactance_ohm_km * cable.length_m / 1000
+    return line_voltage_v / (math.sqrt(3) * math.hypot(resistance, reactance)) / 1000
 
 
 def run(parameters, source):

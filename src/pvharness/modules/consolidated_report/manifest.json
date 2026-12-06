@@ -38,8 +38,6 @@
     "wind.local_suction_max",
     "wind.module_capacity_ok",
     "wind.module_rating",
-    "shading.obstacle_loss_min",
-    "shading.obstacle_loss_max",
     "shading.incidence_loss",
     "inverter.unit",
     "inverter.units",
@@ -65,7 +63,7 @@
     "production.self_use",
     "production.monthly"
   ],
-  "optional": ["economics.evaluated"],
+  "optional": ["economics.evaluated", "shading.obstacle_loss_min", "shading.obstacle_loss_max"],
   "publishes": [
     "report.pending_items",
     "report.electrical_ok"

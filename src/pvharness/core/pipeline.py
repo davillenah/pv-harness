@@ -20,6 +20,7 @@ EXCHANGE_FILE = "exchange.json"
 SYSTEM_TYPE = "system.type"  # given by the project, published by no module
 MOUNTING = "installation.mounting"  # given by the project when it describes its installation
 PHASES = "installation.phases"
+CONNECTION = "installation.connection"
 STATUS_FILE = "status.json"
 DRAFT, ISSUABLE = "draft", "issuable"
 
@@ -107,7 +108,8 @@ class Pipeline:
     def _pass(self):
         values = {SYSTEM_TYPE: self.project.system_type, **self._imported_values()}
         if self.project.installation:
-            values.update({MOUNTING: self.project.installation.mounting, PHASES: self.project.installation.phases})
+            declared = self.project.installation
+            values.update({MOUNTING: declared.mounting, PHASES: declared.phases, CONNECTION: declared.connection})
         reports, missing, self.skipped = [], {}, {}
         for manifest in execution_order(self._manifests(), values):
             reason = installation.skip_reason(manifest, self.project.installation, missing, self.language)

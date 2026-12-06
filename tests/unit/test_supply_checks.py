@@ -7,7 +7,7 @@ from pvharness.core import scaffold
 from pvharness.core.council import brief
 from pvharness.core.errors import ParameterError
 from pvharness.modules.ac_design import checks, domain
-from pvharness.modules.ac_design.parameters import Transformer
+from pvharness.modules.ac_design.parameters import SupplyCable, Transformer
 from pvharness.modules.inverter_selection import parameters as inverter_parameters
 from tests.support import ROOT
 
@@ -21,6 +21,7 @@ class Protection:
 class Parameters:
     protection = Protection()
     nominal_voltage_v = 400
+    supply_cable = None
 
     def __init__(self, *transformers):
         self.supply_transformers = transformers
@@ -36,6 +37,13 @@ class SupplyChecksTest(unittest.TestCase):
     def test_the_fault_bound_follows_the_transformer(self):
         found = domain.fault_bound_ka([Transformer(400, 4)], 400)
         self.assertAlmostEqual(found, 400 / (math.sqrt(3) * 400 * 0.04), places=6)
+
+    def test_a_cable_lowers_the_bound(self):
+        transformers = [Transformer(400, 4)]
+        long_cable = SupplyCable(200, 0.2, 0.08)
+        self.assertLess(domain.fault_bound_ka(transformers, 400, long_cable), domain.fault_bound_ka(transformers, 400))
+        self.assertAlmostEqual(domain.fault_bound_ka(transformers, 400, SupplyCable(0, 0.2, 0.08)),
+                               domain.fault_bound_ka(transformers, 400))
 
     def test_a_bound_above_the_assumption_is_an_open_matter(self):
         self.assertEqual(len(checks.open_matters(Parameters(Transformer(630, 4)), Context())), 1)

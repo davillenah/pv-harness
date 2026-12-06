@@ -52,6 +52,10 @@ def _modules(r, text):
                 overhang=number(r["layout.overhang_per_side"]))
 
 
+def _optional(r, name, decimals=1):
+    return number(r[name], decimals) if name in r else "–"
+
+
 def _wind(r, text):
     zones, basis = r["wind.zones"], r["wind.design_basis"]
     values = {f"suction_{name.lower()}": number(zones[name]["suction_kpa"]) for name in ("A", "B", "C")}
@@ -61,8 +65,8 @@ def _wind(r, text):
                   downforce=grouped(r["wind.global_downforce"]),
                   downforce_strength=grouped(r["wind.global_downforce"] * basis["service_divisor"]),
                   self_weight=grouped(r["wind.self_weight"]), suction_max=number(r["wind.local_suction_max"]),
-                  loss_min=number(r["shading.obstacle_loss_min"], 1),
-                  loss_max=number(r["shading.obstacle_loss_max"], 1),
+                  # a range exists only where obstacles were studied one by one
+                  loss_min=_optional(r, "shading.obstacle_loss_min"), loss_max=_optional(r, "shading.obstacle_loss_max"),
                   iam=number(r["shading.incidence_loss"], 1))
     return values
 

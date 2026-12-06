@@ -15,7 +15,12 @@
     "module-selection",
     "array-layout",
     "site-losses",
-    "row-shading"
+    "row-shading",
+    "inverter-selection",
+    "dc-design",
+    "ac-design",
+    "sizing-production",
+    "economic-evaluation"
   ],
   "publish": {}
 }
