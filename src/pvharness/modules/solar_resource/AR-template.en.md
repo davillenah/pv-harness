@@ -127,7 +127,7 @@ To ease the reading of the document and the interpretation of the equations, the
 | $\phi$ | Geographic latitude | ° |
 | $\beta$ | Module tilt | ° |
 | $A$ | Plane azimuth (from North towards East) | ° |
-| $\gamma$ | Azimuth in the Duffie–Beckman convention $(\gamma = -A)$ | ° |
+| $\gamma$ | Azimuth in the Duffie–Beckman convention $(\gamma = A - 180^\circ$, zero towards the south, east negative and west positive$)$ | ° |
 | $n$ | Monthly mean day | - |
 | $\delta$ | Solar declination | ° |
 | $\omega_{s}$ | Sunset hour angle | ° |

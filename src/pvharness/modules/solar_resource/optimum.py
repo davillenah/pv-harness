@@ -3,13 +3,13 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from pvharness.modules.solar_resource.domain import DAYS_PER_YEAR, MONTHS
+from pvharness.modules.solar_resource.domain import MONTHS
 from pvharness.modules.solar_resource.parameters import Plane
 
-TILT_STEP = 2.5
-AZIMUTH_STEP = 7.5
-REFINE_TILT_SPAN = 3
-REFINE_AZIMUTH_OFFSETS = (-7.5, -5, -2.5, 0, 2.5, 5, 7.5)
+DEFAULT_TILT_STEP = 2.5
+DEFAULT_AZIMUTH_STEP = 7.5
+DEFAULT_REFINE_TILT_SPAN = 3
+REFINE_AZIMUTH_STEPS = 7
 
 
 @dataclass(frozen=True)
@@ -23,8 +23,11 @@ class Optimum:
 
 
 def search(model, ghi, albedo, limits, grid_points, refine_points):
-    tilts = np.arange(limits["tilt_min"], limits["tilt_max"] + 1, TILT_STEP)
-    azimuths = np.arange(limits["azimuth_min"], limits["azimuth_max"], AZIMUTH_STEP)
+    tilt_step = limits.get("tilt_step", DEFAULT_TILT_STEP)
+    azimuth_step = limits.get("azimuth_step", DEFAULT_AZIMUTH_STEP)
+    span = limits.get("refine_tilt_span", DEFAULT_REFINE_TILT_SPAN)
+    tilts = np.arange(limits["tilt_min"], limits["tilt_max"] + 1, tilt_step)
+    azimuths = np.arange(limits["azimuth_min"], limits["azimuth_max"], azimuth_step)
     months = [model.month_basics(m, ghi) for m in range(MONTHS)]
     grid = np.zeros((len(tilts), len(azimuths)))
     for i, tilt in enumerate(tilts):
@@ -32,12 +35,15 @@ def search(model, ghi, albedo, limits, grid_points, refine_points):
             total = 0
             for m, basics in enumerate(months):
                 total += model.irradiation(basics, Plane(tilt, azimuth, albedo), grid_points).total * model.days[m]
-            grid[i, j] = total / DAYS_PER_YEAR
-    i, _ = np.unravel_index(grid.argmax(), grid.shape)
+            grid[i, j] = total / sum(model.days)
+    i, j = np.unravel_index(grid.argmax(), grid.shape)
+    offsets = np.linspace(-azimuth_step, azimuth_step, REFINE_AZIMUTH_STEPS)
+    low, high = max(limits["tilt_min"], tilts[i] - span), min(limits["tilt_max"], tilts[i] + span)
     best = (0, 0, 0)
-    for tilt in np.arange(max(0, tilts[i] - REFINE_TILT_SPAN), tilts[i] + REFINE_TILT_SPAN + 0.1, 1.0):
-        for offset in REFINE_AZIMUTH_OFFSETS:
-            value = model.annual(ghi, Plane(tilt, offset % 360, albedo), refine_points)
+    for tilt in np.arange(low, high + 0.1, 1.0):
+        for offset in offsets:
+            azimuth = float((azimuths[j] + offset) % 360)
+            value = model.annual(ghi, Plane(float(tilt), azimuth, albedo), refine_points)
             if value > best[0]:
-                best = (value, tilt, offset % 360)
+                best = (value, float(tilt), azimuth)
     return Optimum(best[0], best[1], best[2], grid, tilts, azimuths)

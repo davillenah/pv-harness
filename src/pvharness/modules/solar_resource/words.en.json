@@ -53,5 +53,10 @@
     ]
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure {NUMBER}. Project site.\n:::",
-  "site_annex": "### Project site\n\n![Project site](./assets/{IMAGE})\n\n"
+  "site_annex": "### Project site\n\n![Project site](./assets/{IMAGE})\n\n",
+  "azimuth_effect": {
+    "loss": "produces a decrease of $@LOSS@\\;\\%$",
+    "gain": "produces an increase of $@LOSS@\\;\\%$",
+    "none": "does not change the resource"
+  }
 }

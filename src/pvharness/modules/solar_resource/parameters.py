@@ -81,6 +81,9 @@ class Parameters:
 def _method(reader):
     sweep = reader.series("azimuth_sweep")
     search = reader.section("optimum_search")
+    days = reader.series("days_per_month", MONTHS)
+    if round(sum(days)) != 365:
+        raise ParameterError("method.days_per_month: the days of the twelve months must add up to 365")
     for key in ("tilt_min", "tilt_max", "azimuth_min", "azimuth_max"):
         search.number(key, 0, 360)
     return Method(reader.series("mean_day_numbers", MONTHS), reader.series("days_per_month", MONTHS),
@@ -93,7 +96,7 @@ def _method(reader):
 def parse(raw):
     root = ParameterReader(raw, "solar-resource")
     location, array, meteo = root.section("location"), root.section("array"), root.section("meteo")
-    plane = Plane(float(array.number("tilt", 0, 90)), float(array.number("azimuth", -180, 360)),
+    plane = Plane(float(array.number("tilt", 0, 90)), float(array.number("azimuth", -180, 360)) % 360,
                   float(array.number("albedo", 0, 1)))
 
     def monthly(key):

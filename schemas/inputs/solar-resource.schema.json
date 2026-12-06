@@ -175,6 +175,15 @@
       },
       "tilt_min": {
        "type": "number"
+      },
+      "tilt_step": {
+       "type": "number"
+      },
+      "azimuth_step": {
+       "type": "number"
+      },
+      "refine_tilt_span": {
+       "type": "number"
       }
      },
      "required": [

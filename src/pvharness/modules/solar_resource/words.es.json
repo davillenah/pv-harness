@@ -53,5 +53,10 @@
     ]
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigura {NUMBER}. Emplazamiento del proyecto.\n:::",
-  "site_annex": "### Emplazamiento\n\n![Emplazamiento del proyecto](./assets/{IMAGE})\n\n"
+  "site_annex": "### Emplazamiento\n\n![Emplazamiento del proyecto](./assets/{IMAGE})\n\n",
+  "azimuth_effect": {
+    "loss": "produce una disminución de $@LOSS@\\;\\%$",
+    "gain": "produce un aumento de $@LOSS@\\;\\%$",
+    "none": "no modifica el recurso"
+  }
 }

@@ -91,3 +91,10 @@ class HemisphereTest(unittest.TestCase):
             north = closed_form_beam_factor(33.0, 30.0, -dec, ws)
             self.assertAlmostEqual(south, north, places=9)
         self.assertGreater(closed_form_beam_factor(40.0, 35.0, -20.0, 70.0), 1.0)
+
+
+class SurfaceAzimuthTest(unittest.TestCase):
+    def test_gamma_is_zero_due_south_east_negative_in_any_hemisphere(self):
+        from pvharness.modules.solar_resource.presenter import surface_azimuth
+        for azimuth, gamma in ((180, 0), (0, 180), (90, -90), (270, 90), (28, -152), (359, 179), (1, -179), (181, 1)):
+            self.assertEqual(surface_azimuth(azimuth), gamma, azimuth)

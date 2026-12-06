@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from pvharness.core.errors import ParameterError
+
 MONTHS = 12
 DAYS_PER_YEAR = 365
 
@@ -48,13 +50,20 @@ class MonthResult:
         return self.plane.total / self.basics.ghi
 
 
+def surface_azimuth(azimuth):
+    """Duffie and Beckman surface azimuth (zero due south, east negative, west positive) from the azimuth from North."""
+    gamma = (azimuth - 180) % 360
+    return gamma - 360 if gamma > 180 else gamma
+
+
 def declination(day_number):
     """Cooper (1969), degrees."""
     return 23.45 * math.sin(np.radians(360.0 * (284 + day_number) / 365.0))
 
 
 def sunset_angle(latitude, dec):
-    return math.degrees(math.acos(-math.tan(np.radians(latitude)) * math.tan(np.radians(dec))))
+    cosine = -math.tan(np.radians(latitude)) * math.tan(np.radians(dec))
+    return math.degrees(math.acos(min(1.0, max(-1.0, cosine))))
 
 
 def extraterrestrial(day_number, latitude, dec, ws, solar_constant_kw):
@@ -128,8 +137,10 @@ class SiteModel:
         ws = sunset_angle(self.latitude, dec)
         h0 = extraterrestrial(day, self.latitude, dec, ws, self.solar_constant_kw)
         ghi = ghi_series[month]
-        clearness = ghi / h0
-        fraction = diffuse_fraction(ws, clearness)
+        if ghi <= 0 or h0 <= 0:
+            raise ParameterError(f"month {month + 1}: the irradiation must be positive (global {ghi}, extraterrestrial {h0:.3f})")
+        clearness = min(1.0, ghi / h0)
+        fraction = min(1.0, max(0.0, diffuse_fraction(ws, clearness)))
         return MonthBasics(day, dec, ws, h0, ghi, clearness, fraction, fraction * ghi)
 
     def irradiation(self, basics, plane, points):
@@ -146,13 +157,13 @@ class SiteModel:
             cos_tilt = math.cos(np.radians(plane.tilt))
             closed_total = (beam * closed + basics.diffuse * (1 + cos_tilt) / 2
                             + basics.ghi * plane.albedo * (1 - cos_tilt) / 2)
-            results.append(MonthResult(basics, 2 * basics.sunset_angle / 15, beam, tilted.beam / beam, closed,
+            results.append(MonthResult(basics, 2 * basics.sunset_angle / 15, beam, tilted.beam / beam if beam > 0 else 0.0, closed,
                                        tilted, closed_total))
         return results
 
     def weighted(self, values):
         """Annual daily mean weighted by the days of each month."""
-        return sum(v * d for v, d in zip(values, self.days)) / DAYS_PER_YEAR
+        return sum(v * d for v, d in zip(values, self.days)) / sum(self.days)
 
     def annual(self, ghi_series, plane, points):
         total = 0

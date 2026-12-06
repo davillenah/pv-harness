@@ -123,7 +123,7 @@ Con el fin de facilitar la lectura del documento y la interpretación de las ecu
 | $\phi$ | Latitud geográfica | ° |
 | $\beta$ | Inclinación de los módulos | ° |
 | $A$ | Acimut del plano (desde el Norte hacia el Este) | ° |
-| $\gamma$ | Acimut en convención Duffie–Beckman $(\gamma = -A)$ | ° |
+| $\gamma$ | Acimut en convención Duffie–Beckman $(\gamma = A - 180^\circ$, cero hacia el sur, este negativo y oeste positivo$)$ | ° |
 | $n$ | Día medio mensual | - |
 | $\delta$ | Declinación solar | ° |
 | $\omega_{s}$ | Ángulo horario de puesta del sol | ° |
@@ -326,12 +326,12 @@ Por este motivo, resulta necesario transformar las componentes radiativas horizo
 
 La corrección de la componente directa se realiza mediante el factor geométrico de transposición:
 
-$$ \bar{R}_{b} = \frac{ \cos(\phi + \beta)\cos\delta\sin\omega'_{s} + \left(\frac{\pi}{180}\right)\omega'_{s}\sin(\phi+\beta)\sin\delta }{
+$$ \bar{R}_{b} = \frac{ \cos\phi_\beta\cos\delta\sin\omega'_{s} + \left(\frac{\pi}{180}\right)\omega'_{s}\sin\phi_\beta\sin\delta }{
 \cos\phi\cos\delta\sin\omega_{s} + \left(\frac{\pi}{180}\right)\omega_{s}\sin\phi\sin\delta } $$
 
 Siendo:
 
-$$ \omega'_{s} = \min \left[ \arccos(-\tan\phi\tan\delta); \arccos(-\tan(\phi+\beta)\tan\delta) \right] $$
+$$ \omega'_{s} = \min \left[ \arccos(-\tan\phi\tan\delta); \arccos(-\tan\phi_\beta\tan\delta) \right] $$
 
 Donde:
 
@@ -341,6 +341,7 @@ Donde:
 - **$\delta$:** declinación solar.
 - **$\omega_s$:** ángulo horario horizontal.
 - **$\omega'_s$:** ángulo horario del plano inclinado.
+- **$\phi_\beta$:** latitud efectiva del plano orientado al ecuador: $\phi - \beta$ si $\phi \ge 0$ y $\phi + \beta$ si $\phi < 0$.
 
 El factor anterior permite corregir la componente directa de la radiación en función de la geometría real del campo fotovoltaico.
 
@@ -402,7 +403,7 @@ La componente directa únicamente se computa cuando el Sol se encuentra por enci
 
 Este procedimiento evita singularidades numéricas en las proximidades del horizonte y garantiza que solo se contabilice la radiación efectivamente incidente sobre la superficie de captación.
 
-<!-- La expresión cerrada se conserva como referencia para la condición $A = 0^\circ$ y como verificación interna del procedimiento horario (apartado «Verificación de los resultados»). -->
+<!-- La expresión cerrada se conserva como referencia para la orientación hacia el ecuador y como verificación interna del procedimiento horario (apartado «Verificación de los resultados»). -->
 
 ### Irradiación total sobre el plano inclinado
 
@@ -495,13 +496,33 @@ Los resultados se resumen a continuación.
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-Los resultados obtenidos muestran que la orientación adoptada presenta una influencia reducida sobre el recurso disponible. Para el caso analizado, el acimut del proyecto $(A = @@AZIMUTH@@^\circ)$ produce una disminución de apenas $@@AZIMUTH_LOSS_PCT@@\;\%$ respecto de la orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
+Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = @@AZIMUTH@@^\circ)$ @@AZIMUTH_EFFECT@@ respecto de la orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
 
-En relación con la inclinación, la irradiación anual presenta una meseta amplia entre $@@PLATEAU_TILT_MIN@@^\circ$ y $@@PLATEAU_TILT_MAX@@^\circ$, dentro de la cual las variaciones de captación resultan inferiores al $@@PLATEAU_TOLERANCE_PCT@@\;\%$. Esto indica que el rendimiento energético es poco sensible a modificaciones moderadas del ángulo de inclinación.
+En relación con la inclinación, la irradiación anual se mantiene dentro del $@@PLATEAU_TOLERANCE_PCT@@\;\%$ del máximo entre $\beta = @@PLATEAU_TILT_MIN@@^\circ$ y $\beta = @@PLATEAU_TILT_MAX@@^\circ$.
 
 @@CLAUSE_TILT_CHOICE@@
 
-Por último, el análisis de sensibilidad muestra que una variación del albedo entre $\rho = @@ALBEDO_SENS_MIN@@$ y $\rho = @@ALBEDO_SENS_MAX@@$ modifica la irradiación anual sobre el plano de captación en aproximadamente $@@ALBEDO_EFFECT_PCT@@\;\%$, por lo que la influencia de este parámetro resulta despreciable para el presente estudio.
+Por último, el análisis de sensibilidad muestra que una variación del albedo entre $\rho = @@ALBEDO_SENS_MIN@@$ y $\rho = @@ALBEDO_SENS_MAX@@$ modifica la irradiación anual sobre el plano de captación en aproximadamente $@@ALBEDO_EFFECT_PCT@@\;\%$.
+
+<!--
+### Verificación y contraste de resultados
+
+Con el objeto de validar tanto el algoritmo de cálculo como la representatividad de la base meteorológica adoptada, se efectuaron dos verificaciones independientes:
+
+#### 1. Consistencia interna del algoritmo de transposición
+Para el caso particular de orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$, la integración horaria utilizada para planos con acimut no nulo reproduce la formulación analítica cerrada de Liu y Jordan con una desviación media anual de apenas $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ en $\bar{H}_T$, confirmando la consistencia matemática del procedimiento numérico.
+
+#### 2. Sensibilidad frente a fuentes meteorológicas alternativas
+Finalmente, se evaluó la irradiación anual sobre el plano de diseño $(\beta = @@TILT@@^\circ,\ A = @@AZIMUTH@@^\circ)$ utilizando distintas bases climáticas disponibles para el emplazamiento y comparando contra el algoritmo de transposición interno de PVGIS:
+
+| **Base meteorológica y método de transposición** | $\bar{H}$ $[\text{kWh/m}^2\cdot\text{día}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{año}]$ | **Diferencia vs. adoptado $[\%]$** |
+| :--- | :---: | :---: | :---: | :---: |
+| **@@DATA_SOURCE@@ (modelo propio, adoptado)** | @@ROW_COMPARE_ADOPTED@@ |
+| @@DATA_SOURCE@@ (transposición horaria de PVGIS) | @@ROW_COMPARE_PVGIS@@ |
+| NASA POWER (modelo propio) | @@ROW_COMPARE_NASA@@ |
+
+@@CLAUSE_SOURCE_COMPARISON@@
+-->
 
 # Resultados
 
@@ -524,9 +545,9 @@ La tabla siguiente resume las principales variables intervinientes y los resulta
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA@@ |
 
-Los resultados evidencian el comportamiento estacional característico del recurso solar para la latitud analizada, con máximos durante el período estival y mínimos durante los meses de invierno.
+Los resultados muestran el comportamiento estacional del recurso solar para la latitud analizada, con el máximo en @@PEAK_MONTH@@ y el mínimo en @@CRITICAL_MONTH@@.
 
-Asimismo, se observa que la inclinación adoptada permite mantener un factor de transposición anual superior a la unidad, incrementando la energía captada respecto de una superficie horizontal.
+El factor de transposición anual de la inclinación adoptada es $@@TRANSPOSITION_FACTOR_ANNUAL@@$ respecto de una superficie horizontal.
 
 Los promedios anuales de las magnitudes diarias se ponderan por la cantidad de días calendario de cada mes $(d_m)$. Por su parte, el factor geométrico $\bar{R}_b$ corresponde al valor efectivo obtenido mediante integración horaria (apartado *Plano con cualquier acimut*), cuyo promedio anual se pondera por la irradiación directa horizontal mensual:
 
@@ -553,9 +574,9 @@ A continuación se presenta el desglose de dichas componentes para cada mes del 
 | **Reflejada $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA_REFLECTED@@ |
 | **Total $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA@@ |
 
-Se observa que la componente directa constituye la principal contribución al recurso energético disponible durante la mayor parte del año, representando aproximadamente el @@BEAM_SHARE_PCT@@ % de la irradiación total anual sobre el plano de captación.
+La componente directa representa aproximadamente el @@BEAM_SHARE_PCT@@ % de la irradiación total anual sobre el plano de captación.
 
-La componente difusa aporta cerca del @@DIFFUSE_SHARE_PCT@@ %, mientras que la contribución reflejada por el terreno resulta prácticamente despreciable para los valores de albedo adoptados.
+La componente difusa y la reflejada por el terreno aportan en conjunto cerca del @@DIFFUSE_SHARE_PCT@@ %, con el albedo adoptado.
 
 ## Indicadores principales del recurso solar
 
@@ -588,7 +609,7 @@ Hipótesis de diseño adoptadas: inclinación $\beta = @@TILT@@^\circ$; albedo $
 
 Los resultados obtenidos confirman que la geometría adoptada resulta técnicamente adecuada para el proyecto y constituyen la base de cálculo para la memoria de implantación y layout FV-MC-03 y para las memorias posteriores de ingeniería.
 
-En consecuencia, el emplazamiento dispone de un recurso solar adecuado para aplicaciones fotovoltaicas, presentando una disponibilidad energética estable durante todo el año y un comportamiento consistente con las condiciones climáticas características de la región.
+En consecuencia, el emplazamiento dispone de un recurso solar de @@POA_ANNUAL@@ kWh/m²·año sobre el plano de captación adoptado.
 
 La irradiación determinada en la presente memoria constituye la condición de borde energética utilizada para el dimensionamiento del sistema fotovoltaico y para la estimación de la producción eléctrica desarrollada en las memorias posteriores del proyecto.
 

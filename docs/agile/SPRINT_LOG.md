@@ -65,3 +65,4 @@
 - Templates: one file per language, `template.es.md` and `template.en.md` (manifests, registry, simulation delivery, tests, docs updated).
 - MC-01 checked in four quadrants (NW, NE, SW, SE): hemisphere-aware closed form, equator-facing reference azimuth, azimuth figure labels.
 - Simulations: one folder `simulations/`, one global number, project id in the record; reference simulations 001-008 moved there (rule 20 in CLAUDE.md).
+- MC-01: two research and audit agents. Fixed the optimum search (it refined around North whatever the best azimuth, so every northern site reported a wrong optimum), gamma = A - 180 in report and record, normal of the structure toward the equator, clamps for polar months and days, azimuth normalised, plateau tolerance of zero, claims of the generic template computed from the results, hidden verification block restored as a comment; CHG-068 and CHG-069 opened.

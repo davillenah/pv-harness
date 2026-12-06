@@ -134,6 +134,18 @@
     "https://www.osti.gov/biblio/35391",
     "https://docs.nlr.gov/docs/legosti/old/5173.pdf"
    ]
+  },
+  {
+   "id": "R-013",
+   "date": "2026-12-06",
+   "topic": "Surface azimuth convention in both hemispheres",
+   "question": "How is the surface azimuth gamma defined in Duffie and Beckman and how does it map to an azimuth from North, for any hemisphere?",
+   "finding": "Gamma is zero due south, east negative and west positive, range -180 to 180; it is tied to geographic north, not to the hemisphere. From an azimuth A measured from North clockwise: gamma = wrap(A - 180) (A=180 gives 0, A=0 gives 180, A=90 gives -90, A=270 gives 90). The earlier gamma = -A was wrong. The effective latitude of a plane facing the equator is phi - beta in the northern and phi + beta in the southern hemisphere (phi signed). Book equation numbers were not read: unverified. PVGIS aspect (0 south, 90 west) and pvlib surface_azimuth (0 north) agree with the mapping.",
+   "status": "secondary",
+   "sources": [
+    "https://pvlib-python.readthedocs.io/en/latest/_modules/pvlib/iotools/pvgis.html",
+    "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/api-non-interactive-service_en"
+   ]
   }
  ]
 }

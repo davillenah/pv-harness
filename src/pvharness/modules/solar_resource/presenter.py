@@ -4,6 +4,7 @@ from pathlib import Path
 from pvharness.core import clauses, language
 from pvharness.core.formatting import bold, cells, number
 from pvharness.core.storage import read_json
+from pvharness.modules.solar_resource.domain import surface_azimuth
 
 LATEX_PERCENT = r"\;\%"
 
@@ -44,8 +45,21 @@ class Presenter:
 
     def _normal(self):
         """Bearing of the normal of the reference axis that faces the equator."""
-        shift = -90 if self.p.latitude < 0 else 90
-        return (self.p.structure_bearing + shift) % 360
+        facing = self.p.equator_azimuth
+        candidates = [(self.p.structure_bearing + shift) % 360 for shift in (-90, 90)]
+        return min(candidates, key=lambda c: abs((c - facing + 180) % 360 - 180))
+
+    @staticmethod
+    def _azimuth_effect(loss):
+        """Sentence fragment: what the adopted azimuth does against the equator-facing one."""
+        effect = words()["azimuth_effect"]
+        kind = "none" if round(abs(loss), 1) == 0 else ("loss" if loss > 0 else "gain")
+        return effect[kind].replace("@LOSS@", number(abs(loss), 1))
+
+    def _deviation(self):
+        """Signed deviation of the adopted azimuth from that normal, in (-180, 180]."""
+        raw = (self.p.plane.azimuth - self._normal()) % 360
+        return raw - 360 if raw > 180 else raw
 
     def _figures(self):
         """Figure numbers follow the figures that exist: the site image is the project's own, so it is optional."""
@@ -80,11 +94,11 @@ class Presenter:
             "ALTITUDE": str(p.location["altitude_m"]),
             "TILT": number(p.plane.tilt, 0), "AZIMUTH": number(p.plane.azimuth, 0),
             "AZIMUTH_CARDINAL": compass_point(p.plane.azimuth, text["compass"]),
-            "AZIMUTH_DUFFIE": number(-p.plane.azimuth, 0), "ALBEDO": number(p.plane.albedo, 2),
+            "AZIMUTH_DUFFIE": number(surface_azimuth(p.plane.azimuth), 0), "ALBEDO": number(p.plane.albedo, 2),
             "MOUNT_HEIGHT": str(p.array["mount_height_m"]),
             "STRUCTURE_BEARING": number(p.structure_bearing, 2),
             "STRUCTURE_NORMAL": number(self._normal(), 2),
-            "AZIMUTH_DEVIATION": number(p.plane.azimuth - self._normal(), 2),
+            "AZIMUTH_DEVIATION": number(self._deviation(), 2),
         }
 
     def _method(self):
@@ -174,7 +188,7 @@ class Presenter:
         tilt, azimuth, albedo = s.tilt_sensitivity, s.azimuth_sensitivity, s.albedo_sensitivity
         tilt_max = max(tilt.values())
         best_tilt = max(tilt, key=tilt.get)
-        plateau = [int(k) for k, v in tilt.items() if (1 - v / tilt_max) * 100 < p.method.plateau_tolerance_pct]
+        plateau = [int(k) for k, v in tilt.items() if (1 - v / tilt_max) * 100 <= p.method.plateau_tolerance_pct]
         keys = p.albedo_sweep
         span = abs(albedo[str(keys[-1])] - albedo[str(keys[0])])
         tilt_loss = number(100 - tilt[str(p.tilt_key)] / tilt_max * 100, 1)
@@ -198,6 +212,7 @@ class Presenter:
             "ROW_AZIMUTH_SENS_POA": row(azimuth, p.azimuth_key),
             "ROW_AZIMUTH_SENS_RELATIVE": row(azimuth, p.azimuth_key, 1, 100 / azimuth[str(p.equator_azimuth)]),
             "AZIMUTH_LOSS_PCT": number(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100, 1),
+            "AZIMUTH_EFFECT": self._azimuth_effect(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100),
             "AZIMUTH_EQUATOR": str(p.equator_azimuth),
             "TILT_LOSS_PCT": tilt_loss,
             "ALBEDO_EFFECT_PCT": number(span / albedo[str(p.plane.albedo)] * 100, 1),

@@ -1,4 +1,5 @@
 """Adapter: study -> calculation record."""
+from pvharness.modules.solar_resource.domain import surface_azimuth
 
 
 def _month(parameters, index, month):
@@ -18,7 +19,7 @@ def build(parameters, study):
     period = f"{p.meteo['period_start']}-{p.meteo['period_end']}"
     return {
         "inputs": dict(phi=p.latitude, lon=p.longitude, standard_meridian=p.standard_meridian, tilt=p.plane.tilt,
-                        azimuth_geographic=p.plane.azimuth, gamma_duffie=-p.plane.azimuth, albedo=p.plane.albedo,
+                        azimuth_geographic=p.plane.azimuth, gamma_duffie=surface_azimuth(p.plane.azimuth), albedo=p.plane.albedo,
                         days_per_month=list(p.method.days_per_month), irradiation_source=f"{p.meteo['source']} {period}",
                         ghi_base=list(p.ghi), ghi_annex=list(p.ghi_annex)),
         "monthly": [_month(p, i, m) for i, m in enumerate(study.months)],

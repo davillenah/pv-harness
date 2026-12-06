@@ -123,7 +123,7 @@ To ease the reading of the document and the interpretation of the equations, the
 | $\phi$ | Geographic latitude | ° |
 | $\beta$ | Module tilt | ° |
 | $A$ | Plane azimuth (from North towards East) | ° |
-| $\gamma$ | Azimuth in the Duffie–Beckman convention $(\gamma = -A)$ | ° |
+| $\gamma$ | Azimuth in the Duffie–Beckman convention $(\gamma = A - 180^\circ$, zero towards the south, east negative and west positive$)$ | ° |
 | $n$ | Monthly mean day | - |
 | $\delta$ | Solar declination | ° |
 | $\omega_{s}$ | Sunset hour angle | ° |
@@ -326,12 +326,12 @@ The horizontal radiation components must therefore be transformed to the actual 
 
 The beam component is corrected with the geometric transposition factor:
 
-$$ \bar{R}_{b} = \frac{ \cos(\phi + \beta)\cos\delta\sin\omega'_{s} + \left(\frac{\pi}{180}\right)\omega'_{s}\sin(\phi+\beta)\sin\delta }{
+$$ \bar{R}_{b} = \frac{ \cos\phi_\beta\cos\delta\sin\omega'_{s} + \left(\frac{\pi}{180}\right)\omega'_{s}\sin\phi_\beta\sin\delta }{
 \cos\phi\cos\delta\sin\omega_{s} + \left(\frac{\pi}{180}\right)\omega_{s}\sin\phi\sin\delta } $$
 
 With:
 
-$$ \omega'_{s} = \min \left[ \arccos(-\tan\phi\tan\delta); \arccos(-\tan(\phi+\beta)\tan\delta) \right] $$
+$$ \omega'_{s} = \min \left[ \arccos(-\tan\phi\tan\delta); \arccos(-\tan\phi_\beta\tan\delta) \right] $$
 
 Where:
 
@@ -341,6 +341,7 @@ Where:
 - **$\delta$:** solar declination.
 - **$\omega_s$:** horizontal hour angle.
 - **$\omega'_s$:** hour angle of the tilted plane.
+- **$\phi_\beta$:** effective latitude of the plane facing the equator: $\phi - \beta$ if $\phi \ge 0$ and $\phi + \beta$ if $\phi < 0$.
 
 This factor corrects the beam component according to the actual geometry of the photovoltaic array.
 
@@ -402,7 +403,7 @@ The beam component is counted only when the Sun is above the horizon $(\cos\thet
 
 This procedure avoids numerical singularities near the horizon and guarantees that only radiation actually incident on the collector surface is counted.
 
-<!-- The closed expression is kept as a reference for the condition $A = 0^\circ$ and as an internal check of the hourly procedure (section «Verification of results»). -->
+<!-- The closed expression is kept as a reference for the orientation facing the equator and as an internal check of the hourly procedure (section «Verification of results»). -->
 
 ### Total irradiation on the tilted plane
 
@@ -495,13 +496,33 @@ The results are summarized below.
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-The results show that the adopted orientation has a small influence on the available resource. In this case the project azimuth $(A = @@AZIMUTH@@^\circ)$ produces a decrease of only $@@AZIMUTH_LOSS_PCT@@\;\%$ with respect to the orientation facing the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
+The results show the influence of the orientation on the available resource: the project azimuth $(A = @@AZIMUTH@@^\circ)$ @@AZIMUTH_EFFECT@@ with respect to the orientation facing the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
 
-Regarding tilt, annual irradiation shows a wide plateau between $@@PLATEAU_TILT_MIN@@^\circ$ and $@@PLATEAU_TILT_MAX@@^\circ$, within which the variations of capture are below $@@PLATEAU_TOLERANCE_PCT@@\;\%$. The energy yield is therefore not very sensitive to moderate changes of the tilt angle.
+Regarding tilt, annual irradiation stays within $@@PLATEAU_TOLERANCE_PCT@@\;\%$ of the maximum between $\beta = @@PLATEAU_TILT_MIN@@^\circ$ and $\beta = @@PLATEAU_TILT_MAX@@^\circ$.
 
 @@CLAUSE_TILT_CHOICE@@
 
-Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$, so the influence of this parameter is negligible for this study.
+Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$.
+
+<!--
+### Verification and comparison of results
+
+To validate both the calculation algorithm and the representativeness of the adopted meteorological database, two independent verifications were made:
+
+#### 1. Internal consistency of the transposition algorithm
+For the particular case of due North orientation $(A = 0^\circ)$, the hourly integration used for planes with non-zero azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of only $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$, confirming the mathematical consistency of the numerical procedure.
+
+#### 2. Sensitivity to alternative meteorological sources
+Finally, the annual irradiation on the design plane $(\beta = @@TILT@@^\circ,\ A = @@AZIMUTH@@^\circ)$ was assessed with different climate databases available for the site and compared with the internal transposition algorithm of PVGIS:
+
+| **Meteorological database and transposition method** | $\bar{H}$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{year}]$ | **Difference vs. adopted $[\%]$** |
+| :--- | :---: | :---: | :---: | :---: |
+| **@@DATA_SOURCE@@ (own model, adopted)** | @@ROW_COMPARE_ADOPTED@@ |
+| @@DATA_SOURCE@@ (PVGIS hourly transposition) | @@ROW_COMPARE_PVGIS@@ |
+| NASA POWER (own model) | @@ROW_COMPARE_NASA@@ |
+
+@@CLAUSE_SOURCE_COMPARISON@@
+-->
 
 # Results
 
@@ -524,9 +545,9 @@ The following table summarizes the main variables involved and the final results
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_POA@@ |
 
-The results show the characteristic seasonal behaviour of the solar resource at this latitude, with maxima in summer and minima in the winter months.
+The results show the seasonal behaviour of the solar resource at this latitude, with the maximum in @@PEAK_MONTH@@ and the minimum in @@CRITICAL_MONTH@@.
 
-The adopted tilt also keeps an annual transposition factor above one, increasing the energy captured with respect to a horizontal surface.
+The annual transposition factor of the adopted tilt is $@@TRANSPOSITION_FACTOR_ANNUAL@@$ with respect to a horizontal surface.
 
 Annual averages of daily quantities are weighted by the number of calendar days of each month $(d_m)$. The geometric factor $\bar{R}_b$ is the effective value obtained by hourly integration (section *Plane with any azimuth*), whose annual average is weighted by the monthly horizontal beam irradiation:
 
@@ -553,9 +574,9 @@ The breakdown of these components for each month is presented below.
 | **Reflected $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_POA_REFLECTED@@ |
 | **Total $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_POA@@ |
 
-The beam component is the main contribution to the available resource during most of the year, about @@BEAM_SHARE_PCT@@ % of the total annual irradiation on the collector plane.
+The beam component is about @@BEAM_SHARE_PCT@@ % of the total annual irradiation on the collector plane.
 
-The diffuse component provides close to @@DIFFUSE_SHARE_PCT@@ %, while the ground-reflected contribution is practically negligible for the albedo values adopted.
+The diffuse and ground-reflected components together provide close to @@DIFFUSE_SHARE_PCT@@ %, with the albedo adopted.
 
 ## Main indicators of the solar resource
 
@@ -588,7 +609,7 @@ Design assumptions adopted: tilt $\beta = @@TILT@@^\circ$; albedo $\rho = @@ALBE
 
 The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report FV-MC-03 and of the later engineering reports.
 
-Consequently, the site has a solar resource suitable for photovoltaic applications, with a stable energy availability throughout the year and behaviour consistent with the climate of the region.
+Consequently, the site has a solar resource of @@POA_ANNUAL@@ kWh/m²·year on the adopted collector plane.
 
 The irradiation determined in this report is the energy boundary condition used for sizing the photovoltaic system and for the electricity production estimate developed in the later reports of the project.
 

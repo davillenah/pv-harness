@@ -127,7 +127,7 @@ Con el fin de facilitar la lectura del documento y la interpretación de las ecu
 | $\phi$ | Latitud geográfica | ° |
 | $\beta$ | Inclinación de los módulos | ° |
 | $A$ | Acimut del plano (desde el Norte hacia el Este) | ° |
-| $\gamma$ | Acimut en convención Duffie–Beckman $(\gamma = -A)$ | ° |
+| $\gamma$ | Acimut en convención Duffie–Beckman $(\gamma = A - 180^\circ$, cero hacia el sur, este negativo y oeste positivo$)$ | ° |
 | $n$ | Día medio mensual | - |
 | $\delta$ | Declinación solar | ° |
 | $\omega_{s}$ | Ángulo horario de puesta del sol | ° |
