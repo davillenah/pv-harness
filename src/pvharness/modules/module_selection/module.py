@@ -4,8 +4,7 @@ from dataclasses import asdict, dataclass, replace
 from pvharness.contracts.envelope import Output
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
-from pvharness.modules.module_selection import domain, figures, parameters, record
-from pvharness.modules.module_selection.presenter import Presenter
+from pvharness.modules.module_selection import domain, figures, parameters, presenter, record
 
 
 @dataclass(frozen=True)
@@ -42,7 +41,9 @@ def _candidate(p, key):
 
 DATASHEET_FIELDS = ("id", "brand", "model", "technology", "cells", "pmax_w", "length_m", "width_m", "thickness_m",
                     "weight_kg", "efficiency_pct", "voc_v", "vmp_v", "isc_a", "imp_a", "g_pmax_pct", "g_voc_pct",
-                    "g_isc_pct", "nmot_c", "series_fuse_a", "max_voltage_v")
+                    "g_isc_pct", "nmot_c", "series_fuse_a", "max_voltage_v", "iec61730_class", "bypass_diodes",
+                    "degradation_first_year_pct", "degradation_annual_pct", "product_warranty_years",
+                    "performance_warranty_years")
 
 
 def _datasheet(candidate):
@@ -56,6 +57,8 @@ class ModuleSelectionModule(Module):
 
     def compute(self, p, requirements):
         tilt = float(requirements["array.tilt"])
+        if not 0 <= tilt < 90:
+            raise ParameterError(f"module-selection: the tilt {tilt:g} must be at least 0 and below 90 degrees")
         p = _placed(p, requirements)
         return Results(tilt, domain.select(p, tilt), p.geometry)
 
@@ -86,7 +89,7 @@ class ModuleSelectionModule(Module):
                 Output("structure.geometry", _geometry(results.geometry), "-", "input")]
 
     def markers(self, p, results):
-        return Presenter(replace(p, geometry=results.geometry), results.tilt_deg, results.selection).markers()
+        return presenter.Presenter(replace(p, geometry=results.geometry), results.tilt_deg, results.selection).markers()
 
     def serialize(self, p, results):
         return record.build(replace(p, geometry=results.geometry), results.tilt_deg, results.selection)
@@ -96,8 +99,11 @@ class ModuleSelectionModule(Module):
 
     def warnings(self, p, results):
         candidate = _candidate(p, results.selection.selected)
-        messages = [f"{candidate.id}: wind suction capacity is not verified here; the wind study must verify it."]
+        text = presenter.words()["warnings"]
+        messages = []
+        if p.conditions.design_load_front_pa is None and p.conditions.design_load_rear_pa is None:
+            messages.append(text["load"].format(id=candidate.id))
         pending = [name for name, state in candidate.checks.items() if state != "yes"]
         if pending:
-            messages.append(f"{candidate.id}: not verified against official documents: {', '.join(pending)}.")
+            messages.append(text["pending"].format(id=candidate.id, names=", ".join(pending)))
         return messages

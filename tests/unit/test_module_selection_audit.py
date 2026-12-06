@@ -1,0 +1,222 @@
+"""Module selection on the example project: electrical limits, loads, row spacing, any number of orientations."""
+import copy
+import json
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+from pvharness.core import language
+from pvharness.core.errors import ParameterError, SelectionError
+from pvharness.modules.module_selection import domain, figures, parameters
+from pvharness.modules.module_selection.module import ModuleSelectionModule
+from pvharness.modules.module_selection.presenter import Presenter
+from pvharness.shared import row_spacing
+from pvharness.shared.orientation import Landscape, Portrait
+from tests.support import ROOT
+
+EXAMPLE = ROOT / "examples" / "ground-mounted" / "inputs" / "module-selection.json"
+TILT = 20.0
+
+
+def raw():
+    return copy.deepcopy(json.loads(EXAMPLE.read_text(encoding="utf-8")))
+
+
+def parse(change=None):
+    data = raw()
+    if change:
+        change(data)
+    p = parameters.parse(data)
+    spacing = p.geometry.spacing
+    if spacing and spacing.latitude is None:  # the site data the module adds from its requirements
+        spacing = replace(spacing, latitude=-33.0, azimuth=0.0)
+        p = replace(p, geometry=replace(p.geometry, spacing=spacing))
+    return p
+
+
+def first(p):
+    return p.candidates[0]
+
+
+class ColdVoltageTest(unittest.TestCase):
+    def electrical(self, p, **candidate):
+        return domain.electrical(replace(first(p), **candidate), p.conditions)
+
+    def test_cold_voltage_rises_below_stc_and_falls_above(self):
+        p = parse()
+        cold = self.electrical(p).voc_cold
+        self.assertGreater(cold, first(p).voc_v)
+        warm = parse(lambda d: d["conditions"].update(ambient_min_c=30, ambient_max_c=45, voc_irradiance_margin_pct=0))
+        self.assertLess(self.electrical(warm).voc_cold, first(warm).voc_v)
+
+    def test_positive_coefficient_lowers_cold_voltage(self):
+        p = parse()
+        self.assertLess(self.electrical(p, g_voc_pct=0.1).voc_cold, first(p).voc_v)
+
+    def test_margin_raises_cold_voltage(self):
+        base = parse(lambda d: d["conditions"].update(voc_irradiance_margin_pct=0))
+        margin = parse(lambda d: d["conditions"].update(voc_irradiance_margin_pct=5))
+        self.assertAlmostEqual(self.electrical(margin).voc_cold, self.electrical(base).voc_cold * 1.05)
+
+    def test_non_positive_cold_voltage_is_refused(self):
+        p = parse()
+        with self.assertRaises(ParameterError):
+            self.electrical(p, g_voc_pct=5, voc_v=10)
+
+    def test_non_positive_voc_is_refused_when_read(self):
+        def change(data):
+            data["candidates"][0]["voc_v"] = 0
+        with self.assertRaises(ParameterError):
+            parse(change)
+
+    def test_legacy_and_new_string_counts_agree(self):
+        e = self.electrical(parse())
+        self.assertEqual((e.n1500, e.n1000), (e.n_system, e.n_alternative))
+
+    def test_mounting_rise_and_reference_conditions_move_the_cell_temperature(self):
+        base = parse()
+        hot = parse(lambda d: d["conditions"].update(mounting_temperature_rise_c=10))
+        self.assertAlmostEqual(self.electrical(hot).tc_max - self.electrical(base).tc_max, 10)
+
+
+class EligibilityTest(unittest.TestCase):
+    def selected(self, change):
+        return domain.select(parse(change), TILT)
+
+    def test_a_module_that_does_not_fit_a_string_is_ineligible(self):
+        def change(data):
+            data["conditions"]["system_voltage_v"] = 100
+            for c in data["candidates"]:
+                c["voc_v"] = 120  # not even one module fits a string
+        with self.assertRaises(SelectionError):
+            self.selected(change)
+
+    def test_equipment_limit_below_cold_voltage_excludes(self):
+        with self.assertRaises(SelectionError):
+            self.selected(lambda d: d["conditions"].update(inverter_vdc_max_v=10))
+
+    def test_design_load_above_capacity_excludes_and_below_admits(self):
+        with self.assertRaises(SelectionError):
+            self.selected(lambda d: d["conditions"].update(design_load_front_pa=1e6))
+        selection = self.selected(lambda d: d["conditions"].update(design_load_front_pa=10, design_load_rear_pa=10))
+        self.assertTrue(selection.evaluations[selection.selected].eligible)
+
+    def test_unknown_test_load_cannot_cover_a_declared_load(self):
+        def change(data):
+            data["conditions"]["design_load_front_pa"] = 100
+            for c in data["candidates"]:
+                c.pop("front_test_load_pa", None)
+        with self.assertRaises(SelectionError):
+            self.selected(change)
+
+    def test_capacity_is_test_load_over_safety_factor(self):
+        p = parse()
+        c = replace(first(p), front_test_load_pa=3000, rear_test_load_pa=None)
+        capacity = domain.mechanical_capacity(c, p.conditions)
+        self.assertAlmostEqual(capacity["front"], 3000 / p.conditions.load_safety_factor)
+        self.assertIsNone(capacity["rear"])
+
+
+class ValidationTest(unittest.TestCase):
+    def test_empty_candidates_are_refused(self):
+        with self.assertRaises(ParameterError):
+            parse(lambda d: d.update(candidates=[]))
+
+    def test_zero_weights_are_refused(self):
+        with self.assertRaises(ParameterError):
+            parse(lambda d: d["score_matrix"].update(weights=[0, 0]))
+
+    def test_scores_must_match_the_weights(self):
+        def change(data):
+            key = next(iter(data["score_matrix"]["scores"]))
+            data["score_matrix"]["scores"][key] = [1]
+        with self.assertRaises(ParameterError):
+            parse(change)
+
+    def test_tilt_outside_the_range_is_refused(self):
+        module, p = ModuleSelectionModule(), parse()
+        for tilt in (-1, 90, 120):
+            with self.assertRaises(ParameterError):
+                module.compute(p, {"array.tilt": tilt})
+
+    def test_flat_surface_and_steep_tilt_are_accepted(self):
+        module, p = ModuleSelectionModule(), parse()
+        for tilt in (0, 89):
+            module.compute(p, {"array.tilt": tilt, "site.latitude": -33, "array.azimuth": 0})
+
+    def test_new_module_fields_are_read(self):
+        c = first(parse())
+        self.assertEqual((c.iec61730_class, c.bypass_diodes, c.product_warranty_years), ("Class II", 3, 12))
+        self.assertIsNone(first(parse(lambda d: [x.pop("bypass_diodes") for x in d["candidates"]])).bypass_diodes)
+
+
+class RowSpacingTest(unittest.TestCase):
+    def pitch(self, latitude, azimuth, hours=3.0):
+        spacing = row_spacing.Spacing(no_shade_hours=hours, latitude=latitude, azimuth=azimuth)
+        return row_spacing.pitch(spacing, 2.0, 20.0, 0.02)
+
+    def test_both_hemispheres_space_the_rows(self):
+        north, south = self.pitch(45, 180), self.pitch(-33, 0)
+        self.assertGreater(north, 2.0 * 0.9396)
+        self.assertGreater(south, 2.0 * 0.9396)
+
+    def test_mirror_sites_give_the_same_pitch(self):
+        self.assertAlmostEqual(self.pitch(45, 180), self.pitch(-45, 0))
+
+    def test_low_latitude_needs_less_space_than_high_latitude(self):
+        self.assertLess(self.pitch(5, 180), self.pitch(50, 180))
+
+    def test_missing_latitude_is_an_error(self):
+        spacing = row_spacing.Spacing(no_shade_hours=3.0)
+        with self.assertRaises(ParameterError):
+            row_spacing.pitch(spacing, 2.0, 20.0, 0.02)
+
+    def test_ground_and_flat_roof_need_a_spacing_rule(self):
+        module, p = ModuleSelectionModule(), parse()
+        p = replace(p, geometry=replace(p.geometry, spacing=None))
+        for mounting in ("ground", "flat-roof"):
+            with self.assertRaises(ParameterError):
+                module.compute(p, {"array.tilt": TILT, "installation.mounting": mounting})
+        module.compute(p, {"array.tilt": TILT, "installation.mounting": "pitched-roof"})
+
+
+class OrientationCountTest(unittest.TestCase):
+    def selection(self, orientations):
+        p = parse()
+        evaluations = {c.id: domain.evaluate(c, p, TILT, orientations=orientations) for c in p.candidates}
+        ranking = tuple(sorted(evaluations, key=lambda k: (-evaluations[k].kwp, k)))
+        return p, domain.Selection(evaluations, ranking)
+
+    def test_report_and_figure_with_one_orientation(self):
+        p, selection = self.selection((Portrait(),))
+        for code in ("es", "en"):
+            with language.use(code):
+                markers = Presenter(p, TILT, selection).markers()
+            self.assertEqual(markers["HEAD_INDIVIDUAL"].count("Landscape"), 0)
+            self.assertNotIn("@@", "".join(markers.values()))
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(len(figures.draw(p, TILT, selection, Path(folder))), 1)
+
+    def test_two_orientations_have_a_description_each(self):
+        p, selection = self.selection((Portrait(), Landscape()))
+        with language.use("en"):
+            markers = Presenter(p, TILT, selection).markers()
+        self.assertIn("Portrait", markers["ROWS_ORIENTATIONS"])
+        self.assertIn("Landscape", markers["ROWS_ORIENTATIONS"])
+        self.assertIn("ROWS_SAFETY", markers)
+
+    def test_wording_follows_the_spacing_and_the_declared_loads(self):
+        p, selection = self.selection((Portrait(), Landscape()))
+        with language.use("en"):
+            spaced = Presenter(p, TILT, selection).markers()
+        self.assertIn("CLAUSE_ROW_METHOD", spaced)
+        self.assertIn("tilted rows", spaced["CLAUSE_ROW_METHOD"])
+        self.assertIn("declared", spaced["LOAD_BASIS"])
+        bare = replace(p, conditions=replace(p.conditions, design_load_front_pa=None, design_load_rear_pa=None))
+        with language.use("en"):
+            self.assertIn("declares no design loads", Presenter(bare, TILT, selection).markers()["LOAD_BASIS"])
+
+
+if __name__ == "__main__":
+    unittest.main()

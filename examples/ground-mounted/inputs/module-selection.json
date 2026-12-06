@@ -27,7 +27,11 @@
     "peak_irradiance_w_m2": 1100,
     "system_voltage_v": 1000,
     "alternative_voltage_v": 600,
-    "load_safety_factor": 1.5
+    "load_safety_factor": 1.5,
+    "voc_irradiance_margin_pct": 2,
+    "mounting_temperature_rise_c": 0,
+    "design_load_front_pa": 2400,
+    "design_load_rear_pa": 1600
   },
   "market": "Ejemplo",
   "candidates": [
@@ -65,7 +69,13 @@
         "https://example.com/datasheet"
       ],
       "rear_test_load_pa": 2400,
-      "front_test_load_pa": 5400
+      "front_test_load_pa": 5400,
+      "iec61730_class": "Class II",
+      "bypass_diodes": 3,
+      "degradation_first_year_pct": 1.0,
+      "degradation_annual_pct": 0.4,
+      "product_warranty_years": 12,
+      "performance_warranty_years": 30
     },
     {
       "id": "M-02",
@@ -101,7 +111,13 @@
         "https://example.com/datasheet"
       ],
       "rear_test_load_pa": 2400,
-      "front_test_load_pa": 5400
+      "front_test_load_pa": 5400,
+      "iec61730_class": "Class II",
+      "bypass_diodes": 3,
+      "degradation_first_year_pct": 1.0,
+      "degradation_annual_pct": 0.4,
+      "product_warranty_years": 12,
+      "performance_warranty_years": 30
     }
   ],
   "score_matrix": {

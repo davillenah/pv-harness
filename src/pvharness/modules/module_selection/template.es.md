@@ -35,18 +35,15 @@ La geometría disponible determina la configuración de montaje y la potencia in
 
 ## Configuraciones de montaje evaluadas
 
-| Configuración | Descripción |
-|--------------|-------------|
-| Portrait | Módulo vertical: el lado mayor se dispone transversal al eje longitudinal de la estructura. |
-| Landscape | Módulo apaisado: rotado 90° respecto de Portrait, con el lado mayor paralelo al eje longitudinal de la estructura. |
+@@ROWS_ORIENTATIONS@@
 
 ## Requisitos de admisibilidad
 
 | Requisito | Condición |
 | :--- | :--- |
 | Disponibilidad comercial | Verificable en @@MARKET@@ |
-| Certificación IEC 61215 | Requerida |
-| Certificación IEC 61730 | Requerida |
+| Certificación @@CHECK_NAME_IEC61215@@ | Requerida |
+| Certificación @@CHECK_NAME_IEC61730@@ | Requerida |
 | Tensión máxima de sistema | Compatible con @@SYSTEM_VOLTAGE@@ V CC |
 | Ficha técnica oficial | Disponible |
 | Información dimensional | Disponible |
@@ -92,6 +89,8 @@ Un candidato es elegible cuando su disponibilidad comercial está verificada, cu
 
 El lado transversal $a_t$ es $L_m$ en Portrait y $W_m$ en Landscape; el lado longitudinal $a_l$ es el restante. La cantidad de filas que admite el ancho disponible se determina con la proyección horizontal del lado transversal, permitiendo el vuelo lateral máximo adoptado.
 
+@@CLAUSE_ROW_METHOD@@
+
 $$
 F = \min \left( F_{max},\; \left\lfloor \frac{W_{disp} + 2\,v_{max} + g}{a_t \cos\beta + g} \right\rfloor \right)
 $$
@@ -136,23 +135,23 @@ $$
 
 Temperatura de celda máxima:
 
-$$ T_{c,max} = T_{amb,max} + \frac{NMOT - 20}{800} \cdot G $$
+$$ T_{c,max} = T_{amb,max} + \frac{NMOT - T_{NMOT}}{G_{NMOT}} \cdot G + \Delta T_{mont} $$
 
 Tensión de circuito abierto a temperatura mínima:
 
-$$ V_{oc,frío} = V_{oc} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{mín} - 25)\right] $$
+$$ V_{oc,frío} = V_{oc} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{mín} - T_{STC})\right] \cdot \left(1 + \frac{m_G}{100}\right) $$
 
 Tensión de máxima potencia a temperatura de celda máxima, usando como aproximación el coeficiente de $V_{oc}$:
 
-$$ V_{mp,caliente} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - 25)\right] $$
+$$ V_{mp,caliente} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - T_{STC})\right] $$
 
-Se adoptan $T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{mín} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m² y una corriente de diseño $I_{sc} \cdot @@CURRENT_FACTOR@@$.
+Se adoptan $T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{mín} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², una corriente de diseño $I_{sc} \cdot @@CURRENT_FACTOR@@$, una temperatura de celda de referencia de @@STC_CELL@@ °C, condiciones NMOT de @@NMOT_AMBIENT@@ °C y @@NMOT_IRRADIANCE@@ W/m², un margen de @@VOC_MARGIN@@ % sobre $V_{oc}$ por irradiancia y un sobrecalentamiento por el montaje de @@MOUNTING_RISE@@ °C.
 
 ## Verificación mecánica de catálogo
 
-La carga de diseño equivalente resulta de dividir la carga de ensayo por @@SAFETY_FACTOR@@ (IEC 61215).
+La carga de diseño equivalente que soporta el módulo resulta de dividir la carga de ensayo por @@SAFETY_FACTOR@@ (IEC 61215). @@LOAD_BASIS@@
 
-> **Advertencia:** la capacidad del módulo frente a la succión local del viento no queda verificada en esta memoria y podría ser insuficiente. Se verificará en la memoria de viento (FV-MC-04), cuyo resultado puede obligar a modificar el módulo, su fijación o la inclinación.
+@@LOAD_WARNING@@
 
 ## Criterio de selección
 
@@ -162,8 +161,7 @@ Entre los candidatos elegibles se selecciona el de mayor potencia máxima instal
 
 ## Evaluación geométrica
 
-| ID | Potencia [Wp] | Módulos Portrait | Potencia Portrait [kWp] | Módulos Landscape | Potencia Landscape [kWp] |
-|------|------:|------:|------:|------:|------:|
+@@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@
 
 | ID | Configuración | Filas | Ancho proyectado [m] | Vuelo por lado [m] | Longitud ocupada [m] | Admisible |
@@ -184,9 +182,15 @@ Entre los candidatos elegibles se selecciona el de mayor potencia máxima instal
 
 ## Verificación mecánica de los candidatos
 
-| ID | Peso [kg] | Peso por unidad de superficie [kPa] | Carga de ensayo informada [Pa] |
-|------|------:|------:|------|
+| ID | Peso [kg] | Peso por unidad de superficie [kPa] | Carga de ensayo informada [Pa] | Capacidad de diseño frontal [Pa] | Capacidad de diseño posterior [Pa] |
+|------|------:|------:|------|------:|------:|
 @@ROWS_MECHANICAL@@
+
+## Seguridad, degradación y garantía de los candidatos
+
+| ID | Clase IEC 61730 | Diodos de bypass | Degradación primer año [%] | Degradación anual [%] | Garantía de producto [años] | Garantía de potencia [años] |
+|------|------|------:|------:|------:|------:|------:|
+@@ROWS_SAFETY@@
 
 ## Ranking de alternativas
 
@@ -233,8 +237,7 @@ El aprovechamiento es la relación entre la longitud ocupada por la fila de mód
 
 # Referencias
 
-- IEC 61215 - Terrestrial Photovoltaic (PV) Modules – Design Qualification and Type Approval.
-- IEC 61730 - Photovoltaic (PV) Module Safety Qualification.
+@@LIST_STANDARDS@@
 - Fichas técnicas oficiales de los fabricantes evaluados.
 - Documentación técnica y comercial utilizada durante el relevamiento de alternativas.
 

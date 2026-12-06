@@ -25,18 +25,15 @@ The available geometry determines the mounting configuration and the installable
 
 ## Mounting configurations evaluated
 
-| Configuration | Description |
-|--------------|-------------|
-| Portrait | Upright module: the longer side is transverse to the longitudinal axis of the structure. |
-| Landscape | Module rotated 90° from Portrait, with the longer side parallel to the longitudinal axis of the structure. |
+@@ROWS_ORIENTATIONS@@
 
 ## Admissibility requirements
 
 | Requirement | Condition |
 | :--- | :--- |
 | Commercial availability | Verifiable in @@MARKET@@ |
-| IEC 61215 certification | Required |
-| IEC 61730 certification | Required |
+| @@CHECK_NAME_IEC61215@@ certification | Required |
+| @@CHECK_NAME_IEC61730@@ certification | Required |
 | Maximum system voltage | Compatible with @@SYSTEM_VOLTAGE@@ V DC |
 | Official datasheet | Available |
 | Dimensional information | Available |
@@ -82,6 +79,8 @@ A candidate is eligible when its commercial availability is verified, it has com
 
 The transverse side $a_t$ is $L_m$ in Portrait and $W_m$ in Landscape; the longitudinal side $a_l$ is the other one. The number of rows admitted by the available width is determined with the horizontal projection of the transverse side, allowing the maximum lateral overhang adopted.
 
+@@CLAUSE_ROW_METHOD@@
+
 $$
 F = \min \left( F_{max},\; \left\lfloor \frac{W_{disp} + 2\,v_{max} + g}{a_t \cos\beta + g} \right\rfloor \right)
 $$
@@ -126,23 +125,23 @@ $$
 
 Maximum cell temperature:
 
-$$ T_{c,max} = T_{amb,max} + \frac{NMOT - 20}{800} \cdot G $$
+$$ T_{c,max} = T_{amb,max} + \frac{NMOT - T_{NMOT}}{G_{NMOT}} \cdot G + \Delta T_{mont} $$
 
 Open-circuit voltage at minimum temperature:
 
-$$ V_{oc,cold} = V_{oc} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{min} - 25)\right] $$
+$$ V_{oc,cold} = V_{oc} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{min} - T_{STC})\right] \cdot \left(1 + \frac{m_G}{100}\right) $$
 
 Maximum power voltage at maximum cell temperature, using the $V_{oc}$ coefficient as an approximation:
 
-$$ V_{mp,hot} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - 25)\right] $$
+$$ V_{mp,hot} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - T_{STC})\right] $$
 
-$T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{min} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m² and a design current $I_{sc} \cdot @@CURRENT_FACTOR@@$ are adopted.
+$T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{min} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², a design current $I_{sc} \cdot @@CURRENT_FACTOR@@$, a reference cell temperature of @@STC_CELL@@ °C, NMOT conditions of @@NMOT_AMBIENT@@ °C and @@NMOT_IRRADIANCE@@ W/m², an irradiance margin of @@VOC_MARGIN@@ % on $V_{oc}$ and a mounting temperature rise of @@MOUNTING_RISE@@ °C are adopted.
 
 ## Catalogue mechanical verification
 
-The equivalent design load results from dividing the test load by @@SAFETY_FACTOR@@ (IEC 61215).
+The design load the module carries results from dividing the test load by @@SAFETY_FACTOR@@ (IEC 61215). @@LOAD_BASIS@@
 
-> **Warning:** the capacity of the module against the local wind suction is not verified in this report and could be insufficient. It will be verified in the wind report (FV-MC-04), whose result may force a change of module, of its fixing or of the tilt.
+@@LOAD_WARNING@@
 
 ## Selection criterion
 
@@ -152,8 +151,7 @@ Among the eligible candidates the one with the highest maximum installable power
 
 ## Geometric evaluation
 
-| ID | Power [Wp] | Portrait modules | Portrait power [kWp] | Landscape modules | Landscape power [kWp] |
-|------|------:|------:|------:|------:|------:|
+@@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@
 
 | ID | Configuration | Rows | Projected width [m] | Overhang per side [m] | Occupied length [m] | Admissible |
@@ -174,9 +172,15 @@ Among the eligible candidates the one with the highest maximum installable power
 
 ## Mechanical verification of the candidates
 
-| ID | Weight [kg] | Weight per unit area [kPa] | Reported test load [Pa] |
-|------|------:|------:|------|
+| ID | Weight [kg] | Weight per unit area [kPa] | Reported test load [Pa] | Front design capacity [Pa] | Rear design capacity [Pa] |
+|------|------:|------:|------|------:|------:|
 @@ROWS_MECHANICAL@@
+
+## Safety, degradation and warranty of the candidates
+
+| ID | IEC 61730 class | Bypass diodes | First-year degradation [%] | Annual degradation [%] | Product warranty [years] | Power warranty [years] |
+|------|------|------:|------:|------:|------:|------:|
+@@ROWS_SAFETY@@
 
 ## Ranking of alternatives
 
@@ -223,8 +227,7 @@ The use is the ratio between the length occupied by the module row and the avail
 
 # References
 
-- IEC 61215 - Terrestrial Photovoltaic (PV) Modules – Design Qualification and Type Approval.
-- IEC 61730 - Photovoltaic (PV) Module Safety Qualification.
+@@LIST_STANDARDS@@
 - Official datasheets of the manufacturers evaluated.
 - Technical and commercial documentation used in the survey of alternatives.
 

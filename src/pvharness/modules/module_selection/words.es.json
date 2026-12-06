@@ -1,0 +1,46 @@
+{
+  "individual": {
+    "id": "ID",
+    "power": "Potencia [Wp]",
+    "modules": "Módulos {name}",
+    "kwp": "Potencia {name} [kWp]"
+  },
+  "orientation_headers": [
+    "Configuración",
+    "Descripción"
+  ],
+  "orientations": {
+    "Portrait": "Módulo vertical: el lado mayor se dispone transversal a la dirección de la fila.",
+    "Landscape": "Módulo apaisado: rotado 90° respecto de Portrait; el lado mayor sigue la dirección de la fila."
+  },
+  "no_description": "Configuración declarada por el proyecto.",
+  "check_names": {
+    "iec61215": "IEC 61215",
+    "iec61730": "IEC 61730"
+  },
+  "standards": [
+    "IEC 61215 - Terrestrial Photovoltaic (PV) Modules – Design Qualification and Type Approval.",
+    "IEC 61730 - Photovoltaic (PV) Module Safety Qualification."
+  ],
+  "dash": "–",
+  "clauses": {
+    "row_method_plain": "Las filas son coplanares: la distancia $s$ entre los bordes frontales de dos filas es la proyección horizontal del lado transversal más la separación entre módulos, $s = a_t \\cos\\beta + g$.",
+    "row_method_spaced": "Las filas inclinadas se apoyan sobre una superficie horizontal y se separan para que una no sombree a la siguiente: la distancia entre bordes frontales de dos filas es $s = p = {SELECTED_ROW_STEP}$ m, {SPACING_BASIS}."
+  },
+  "spacing_basis": {
+    "pitch": "paso declarado en el proyecto",
+    "hours": "calculado para que no haya sombra mutua {NO_SHADE_HOURS} h a cada lado del mediodía solar del solsticio de invierno"
+  },
+  "load_basis": {
+    "declared": "Las cargas de diseño del sitio declaradas en el proyecto son {DESIGN_LOAD_FRONT} Pa frontal y {DESIGN_LOAD_REAR} Pa posterior; la capacidad de diseño del módulo debe cubrirlas para ser elegible.",
+    "none": "El proyecto no declara cargas de diseño del sitio: la comparación con las acciones de viento y nieve queda para el estudio de cargas."
+  },
+  "load_warning": {
+    "declared": "> **Nota:** la capacidad del módulo está verificada solo contra las cargas declaradas; el estudio de cargas puede exigir un módulo, una fijación o una inclinación distintos.",
+    "none": "> **Advertencia:** la capacidad del módulo frente a las acciones locales del viento y la nieve no queda verificada en esta memoria y podría ser insuficiente; el estudio de cargas puede obligar a modificar el módulo, su fijación o la inclinación."
+  },
+  "warnings": {
+    "load": "{id}: la capacidad frente a las acciones del viento y la nieve no se verifica aquí; debe verificarla el estudio de cargas.",
+    "pending": "{id}: no verificado contra documentos oficiales: {names}."
+  }
+}

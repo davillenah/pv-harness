@@ -1,13 +1,10 @@
 """Layout, electrical check and selection. Pure functions: no files, no formatting."""
 from dataclasses import dataclass
 
-from pvharness.core.errors import SelectionError
+from pvharness.core.errors import ParameterError, SelectionError
 from pvharness.shared.geometry import layout
 from pvharness.shared.orientation import ORIENTATIONS
 
-STC_CELL_C = 25
-NOCT_AMBIENT_C = 20
-NOCT_IRRADIANCE = 800
 ELECTRICAL_FIELDS = ("voc_v", "vmp_v", "isc_a", "g_pmax_pct", "g_voc_pct", "nmot_c")
 
 
@@ -22,9 +19,11 @@ class Electrical:
     p_cold: float
     p_pico_modulo: float
     isc_d: float
-    n1500: int
+    n1500: int  # legacy names: modules per string at the system and at the alternative voltage
     n1000: int
     vmp_cold: float
+    n_system: int = 0
+    n_alternative: int = 0
 
 
 @dataclass(frozen=True)
@@ -67,7 +66,27 @@ ELIGIBILITY_RULES = (
     Rule("one orientation fits", lambda c, best, e, p: best is not None),
     Rule("no failed check", lambda c, best, e, p: "no" not in c.checks.values()),
     Rule("system voltage supported", lambda c, best, e, p: c.max_voltage_v >= p.conditions.system_voltage_v),
+    Rule("one module fits a string at the system voltage", lambda c, best, e, p: e is None or e.n_system >= 1),
+    Rule("cold voltage below the equipment limit",
+         lambda c, best, e, p: p.conditions.inverter_vdc_max_v is None or e is None
+         or e.voc_cold <= p.conditions.inverter_vdc_max_v),
+    Rule("mechanical capacity covers the design loads", lambda c, best, e, p: loads_covered(c, p.conditions)),
 )
+
+
+def mechanical_capacity(candidate, conditions):
+    """Design load a module carries: the test load over the safety factor (None where the test load is unknown)."""
+    def capacity(test):
+        return test / conditions.load_safety_factor if isinstance(test, (int, float)) else None
+
+    return dict(front=capacity(candidate.front_test_load_pa), rear=capacity(candidate.rear_test_load_pa))
+
+
+def loads_covered(candidate, conditions):
+    """True when no design load is given, or the module carries every one that is given."""
+    capacity = mechanical_capacity(candidate, conditions)
+    required = dict(front=conditions.design_load_front_pa, rear=conditions.design_load_rear_pa)
+    return all(load is None or (capacity[side] is not None and capacity[side] >= load) for side, load in required.items())
 
 
 def electrical(candidate, conditions):
@@ -75,20 +94,24 @@ def electrical(candidate, conditions):
     if any(getattr(candidate, name) is None for name in ELECTRICAL_FIELDS):
         return None
     c, k = candidate, conditions
-    cell_max = k.ambient_max_c + (c.nmot_c - NOCT_AMBIENT_C) / NOCT_IRRADIANCE * k.irradiance_w_m2
+    cell_max = (k.ambient_max_c + (c.nmot_c - k.nmot_ambient_c) / k.nmot_irradiance_w_m2 * k.irradiance_w_m2
+                + k.mounting_temperature_rise_c)
 
     def voltage(value, cell):
-        return value * (1 + c.g_voc_pct / 100 * (cell - STC_CELL_C))
+        return value * (1 + c.g_voc_pct / 100 * (cell - k.stc_cell_c))
 
     def power(cell):
-        return c.pmax_w * (1 + c.g_pmax_pct / 100 * (cell - STC_CELL_C))
+        return c.pmax_w * (1 + c.g_pmax_pct / 100 * (cell - k.stc_cell_c))
 
-    voc_cold = voltage(c.voc_v, k.ambient_min_c)
+    voc_cold = voltage(c.voc_v, k.ambient_min_c) * (1 + k.voc_irradiance_margin_pct / 100)
+    if voc_cold <= 0:
+        raise ParameterError(f"{c.id}: the open-circuit voltage at the minimum temperature is not positive")
+    in_system, in_alternative = int(k.system_voltage_v // voc_cold), int(k.alternative_voltage_v // voc_cold)
     p_cold = power(k.cold_cell_c)
     return Electrical(tc_max=cell_max, voc_cold=voc_cold, vmp_hot=voltage(c.vmp_v, cell_max), p_hot=power(cell_max),
                       p_cold=p_cold, p_pico_modulo=p_cold * k.peak_irradiance_w_m2 / 1000,
-                      isc_d=c.isc_a * k.current_factor, n1500=int(k.system_voltage_v // voc_cold),
-                      n1000=int(k.alternative_voltage_v // voc_cold), vmp_cold=voltage(c.vmp_v, k.ambient_min_c))
+                      isc_d=c.isc_a * k.current_factor, n1500=in_system, n1000=in_alternative,
+                      vmp_cold=voltage(c.vmp_v, k.ambient_min_c), n_system=in_system, n_alternative=in_alternative)
 
 
 def evaluate(candidate, parameters, tilt_deg, orientations=ORIENTATIONS, rules=ELIGIBILITY_RULES):
@@ -113,4 +136,6 @@ def select(parameters, tilt_deg):
 
 def weighted_scores(matrix):
     weights = matrix["weights"]
+    if not weights or sum(weights) <= 0:
+        raise ParameterError("score_matrix.weights: positive numbers are needed")
     return {k: sum(s * w for s, w in zip(v, weights)) / sum(weights) for k, v in matrix["scores"].items()}

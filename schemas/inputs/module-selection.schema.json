@@ -91,6 +91,24 @@
      },
      "width_m": {
       "type": "number"
+     },
+     "iec61730_class": {
+      "type": "string"
+     },
+     "bypass_diodes": {
+      "type": "integer"
+     },
+     "degradation_first_year_pct": {
+      "type": "number"
+     },
+     "degradation_annual_pct": {
+      "type": "number"
+     },
+     "product_warranty_years": {
+      "type": "number"
+     },
+     "performance_warranty_years": {
+      "type": "number"
      }
     },
     "additionalProperties": false,
@@ -151,6 +169,30 @@
      "type": "number"
     },
     "system_voltage_v": {
+     "type": "number"
+    },
+    "voc_irradiance_margin_pct": {
+     "type": "number"
+    },
+    "inverter_vdc_max_v": {
+     "type": "number"
+    },
+    "design_load_front_pa": {
+     "type": "number"
+    },
+    "design_load_rear_pa": {
+     "type": "number"
+    },
+    "mounting_temperature_rise_c": {
+     "type": "number"
+    },
+    "nmot_ambient_c": {
+     "type": "number"
+    },
+    "nmot_irradiance_w_m2": {
+     "type": "number"
+    },
+    "stc_cell_c": {
      "type": "number"
     }
    },

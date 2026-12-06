@@ -38,6 +38,15 @@ Wording may quote results with `{name}` fields.
 The allowance values are preliminary engineering judgement; confirm them with the mounting manufacturer.
 | `conditions.ambient_max_c`, `ambient_min_c` | °C | design temperatures |
 | `conditions.irradiance_w_m2` | W/m² | irradiance for cell temperature |
+| `conditions.voc_irradiance_margin_pct` | % | extra Voc at low temperature for irradiance above 1000 W/m² (default 0) |
+| `conditions.inverter_vdc_max_v` | V | lowest maximum DC input voltage of the equipment; cold Voc above it makes a module ineligible (optional) |
+| `conditions.design_load_front_pa`, `design_load_rear_pa` | Pa | design loads of the site; a module is eligible only if test load / `load_safety_factor` covers them (optional) |
+| `conditions.mounting_temperature_rise_c` | °C | extra cell temperature of a poorly ventilated mounting (default 0) |
+| `conditions.nmot_ambient_c`, `nmot_irradiance_w_m2`, `stc_cell_c` | °C, W/m², °C | reference conditions of the NMOT test and of STC (defaults 20, 800, 25) |
+| `candidates[].iec61730_class`, `bypass_diodes` | -, - | safety application class and number of bypass diodes (optional) |
+| `candidates[].degradation_first_year_pct`, `degradation_annual_pct` | % | catalogue degradation (optional) |
+| `candidates[].product_warranty_years`, `performance_warranty_years` | years | catalogue warranties (optional) |
+| `output_text.check_names`, `output_text.standards` | text | names of the certifications and the reference list, when the market uses other standards than the defaults |
 | `conditions.current_factor` | - | factor on Isc |
 | `conditions.cold_cell_temperature_c` | °C | cell temperature of the cold clear case |
 | `conditions.peak_irradiance_w_m2` | W/m² | peak irradiance |

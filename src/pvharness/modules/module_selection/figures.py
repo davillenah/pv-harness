@@ -18,8 +18,8 @@ def draw(parameters, tilt_deg, selection, directory):
     geometry, labels = parameters.geometry, parameters.text["figure"]
     span = max(geometry.width_m, max(v.projected_width_m for v in layouts.values())) / 2 + 0.2
     slope = math.tan(math.radians(tilt_deg))
-    fig, axes = plt.subplots(1, len(layouts), figsize=(10, 3.2), sharey=True)
-    for ax, (name, item) in zip(axes, layouts.items()):
+    fig, axes = plt.subplots(1, len(layouts), figsize=(5 * len(layouts), 3.2), sharey=True, squeeze=False)
+    for ax, (name, item) in zip(axes[0], layouts.items()):
         _panel(plt, ax, item, geometry, slope, labels)
         ax.set_title(labels["panel_title"].format(configuration=name, count=item.count, kwp=number(item.kwp)),
                      fontsize=9)
