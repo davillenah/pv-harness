@@ -8,6 +8,14 @@
 | Estado | **@@STATE@@** |
 | Asuntos abiertos | @@OPEN@@ |
 
+# Problema
+
+@@PROBLEM@@
+
+# Propuesta del consejo de soluciones
+
+@@PROPOSAL@@
+
 # Documentos
 
 | **Carpeta** | **Documento** | **Asuntos abiertos** |

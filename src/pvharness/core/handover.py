@@ -11,6 +11,8 @@ FOLDER = "handoff"
 
 def select(exchange, names):
     """The requested outputs of a complete exchange file, each validated against the contract."""
+    if exchange.get("synthetic_data"):
+        raise ContractError("the data of this project is invented: it is not handed to another harness")
     published = {o.name: o for item in exchange["modules"] for o in load_envelope(item).outputs}
     missing = [name for name in names if name not in published]
     if missing:

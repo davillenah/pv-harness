@@ -2,10 +2,17 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core import language
 from pvharness.core.module import Module
 from pvharness.modules.dc_design import context, domain, figures, parameters, record
 from pvharness.modules.dc_design.presenter import Presenter
 from pvharness.shared.geometry import module_id
+
+PLANES = {
+    "es": "Hay superficies con distinto plano y los strings y entradas MPPT no se asignan por plano: debe verificarse "
+          "el diseño (strings que unen superficies: {strings}).",
+    "en": "Some surfaces have another plane and strings and MPPT inputs are not assigned by plane: the design must be "
+          "verified (strings joining surfaces: {strings})."}
 
 
 @dataclass(frozen=True)
@@ -51,6 +58,12 @@ class DcDesignModule(Module):
 
     def figures(self, p, results, directory):
         return figures.draw(p, results.context, results.study, directory)
+
+    def blockers(self, p, results):
+        if not results.context.own_planes:
+            return []
+        mixed = domain.spanning(results.context.site, results.study.strings)
+        return [PLANES[language.current()].format(strings=", ".join(mixed) if mixed else "-")]
 
     def warnings(self, p, results):
         study = results.study

@@ -142,6 +142,14 @@ class GenericWordingTest(unittest.TestCase):
         self.assertTrue(any("generic" in b for b in blockers))
 
 
+class PlanesInDcTest(unittest.TestCase):
+    def test_surfaces_with_another_plane_keep_the_dc_design_open(self):
+        with tempfile.TemporaryDirectory() as temp:
+            _, reports = run("residential-pitched-roof", "en", temp)
+            dc = next(r for r in reports if r.module_id == "dc-design")
+            self.assertTrue(any("assigned by plane" in m for m in dc.blockers))
+
+
 class VariabilityTest(unittest.TestCase):
     def test_p90_stays_open_without_a_source_of_variability(self):
         with tempfile.TemporaryDirectory() as temp:

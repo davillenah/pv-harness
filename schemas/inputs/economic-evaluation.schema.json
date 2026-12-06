@@ -9,7 +9,10 @@
     "discount_rate": {},
     "opex_annual": {},
     "tariff": {
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "tariff_escalation": {
      "type": "number"

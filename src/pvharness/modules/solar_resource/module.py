@@ -13,15 +13,15 @@ MONTHLY_KEYS = ("delta", "ws", "H", "Hd", "HT", "N", "days", "ta")
 def _months(p, results):
     """Monthly rows of the record, with the number of days of each month."""
     data = record.build(p, results)
-    return [dict(row, days=days, ta=ta) for row, days, ta in zip(data["mensual"], data["entrada"]["dm"], p.ambient_c)]
+    return [dict(row, days=days, ta=ta) for row, days, ta in zip(data["monthly"], data["inputs"]["days_per_month"], p.ambient_c)]
 
 
 def _summary(p, results):
     """Annual figures quoted by the consolidated report."""
     data = record.build(p, results)
-    annual, contrast = data["anual"], data["contraste"]
-    return dict(ghi_daily=annual["H_dia"], poa_daily=annual["HT_dia"], poa_yearly=annual["HT_anio"],
-                gain_pct=annual["ganancia_pct"], poa_nasa=contrast["HT_NASA"], poa_annex=contrast["HT_ANEXO"],
+    annual, contrast = data["annual"], data["comparison"]
+    return dict(ghi_daily=annual["ghi_daily"], poa_daily=annual["poa_daily"], poa_yearly=annual["poa_yearly"],
+                gain_pct=annual["gain_pct"], poa_nasa=contrast["poa_nasa"], poa_annex=contrast["poa_annex"],
                 database=p.meteo["source"], first_year=p.meteo["period_start"], last_year=p.meteo["period_end"])
 
 
@@ -53,7 +53,7 @@ class SolarResourceModule(Module):
                 Output("solar.poa_annual", annual.poa_daily * 365, "kWh/m2.year"),
                 Output("solar.monthly", [{k: row[k] for k in MONTHLY_KEYS}
                                         for row in _months(p, results)], "-"),
-                Output("site.project", dict(p.project), "-", "input"),
+                Output("site.project", {k: v for k, v in p.project.items() if k != "site_image"}, "-", "input"),
                 Output("site.mount_height", p.array["mount_height_m"], "m", "input"),
                 Output("solar.summary", _summary(p, results), "-"),
                 Output("solar.optimum_tilt", float(results.optimum.tilt), "deg")]

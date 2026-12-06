@@ -32,6 +32,12 @@
       },
       "structure": {
        "type": "string"
+      },
+      "row_shading": {
+       "type": "string"
+      },
+      "other_planes": {
+       "type": "string"
       }
      },
      "required": [
@@ -146,6 +152,66 @@
     "length_m",
     "power_w",
     "width_m"
+   ],
+   "additionalProperties": false
+  },
+  "implantation": {
+   "type": "object",
+   "properties": {
+    "areas": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "azimuth_deg": {
+        "type": "number"
+       },
+       "id": {
+        "type": "string"
+       },
+       "length_m": {
+        "type": "number"
+       },
+       "max_rows": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "origin_east_m": {
+        "type": "number"
+       },
+       "origin_north_m": {
+        "type": "number"
+       },
+       "row_bearing_deg": {
+        "type": "number"
+       },
+       "width_m": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "azimuth_deg",
+       "id",
+       "length_m",
+       "max_rows",
+       "mode",
+       "name",
+       "origin_east_m",
+       "origin_north_m",
+       "row_bearing_deg",
+       "width_m"
+      ]
+     }
+    }
+   },
+   "required": [
+    "areas"
    ],
    "additionalProperties": false
   }

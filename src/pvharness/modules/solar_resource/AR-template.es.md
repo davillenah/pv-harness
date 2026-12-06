@@ -30,11 +30,7 @@ La instalación objeto de análisis corresponde a:
 
 El emplazamiento se encuentra localizado en una región con condiciones climáticas aptas para aplicaciones fotovoltaicas de generación distribuida.
 
-![](./assets/google-earth.png){ width=50% }
-
-::: {custom-style="Anexo"}
-Figura 1. Emplazamiento del proyecto.
-:::
+@@SITE_FIGURE@@
 
 ## Ubicación geográfica
 
@@ -58,10 +54,10 @@ Estos valores definen la orientación y la configuración física consideradas e
 
 La disposición en planta del campo fotovoltaico y su orientación respecto del Norte geográfico se ilustran en la siguiente Figura.
 
-![](./assets/azimut.png){ width=65% }
+![](./assets/azimuth_plane.png){ width=65% }
 
 ::: {custom-style="Anexo"}
-Figura 2. Acimut del plano de captación respecto del Norte geográfico $(A = @@AZIMUTH@@^\circ)$.
+Figura @@FIG_AZIMUTH@@. Acimut del plano de captación respecto del Norte geográfico $(A = @@AZIMUTH@@^\circ)$.
 :::
 
 @@CLAUSE_AZIMUTH_BASIS@@
@@ -110,10 +106,10 @@ En primer lugar debe caracterizarse el movimiento aparente del Sol respecto de l
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![](./assets/diagrama-de-secuencia.jpg)
+![](./assets/solar_sequence.png)
 
 ::: {custom-style="Anexo"}
-Figura 3. Diagrama de secuencia para la determinación de la irradiación en el plano de captación.
+Figura @@FIG_SEQUENCE@@. Diagrama de secuencia para la determinación de la irradiación en el plano de captación.
 :::
 
 La secuencia anterior muestra la dependencia existente entre las variables empleadas durante el estudio.
@@ -467,12 +463,12 @@ Donde:
 * **$\bar{H}_{T}$:** irradiación global media anual en el plano inclinado adoptado, en $\text{kWh/m}^2\cdot\text{día}$.
 * **$\bar{H}_{T,\text{opt}}$:** irradiación global media anual máxima teórica para la ubicación, en $\text{kWh/m}^2\cdot\text{día}$.
 
-Para identificar el punto óptimo y visualizar la sensibilidad del recurso frente a variaciones de orientación e inclinación, se realizó un barrido paramétrico completo $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ utilizando el mismo modelo de transposición. Los resultados se representan en el disco de irradiación de la Figura 4.
+Para identificar el punto óptimo y visualizar la sensibilidad del recurso frente a variaciones de orientación e inclinación, se realizó un barrido paramétrico completo $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ utilizando el mismo modelo de transposición. Los resultados se representan en el disco de irradiación de la Figura @@FIG_DISC@@.
 
 ![](./assets/irradiation_disc.png){ width=65% }
 
 ::: {custom-style="Anexo"}
-Figura 4. Disco de irradiación calculado con los datos de la presente memoria. La estrella indica la configuración adoptada.
+Figura @@FIG_DISC@@. Disco de irradiación calculado con los datos de la presente memoria. La estrella indica la configuración adoptada.
 :::
 
 El barrido paramétrico arroja un óptimo anual de $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{día}$ para $\beta \approx @@TILT_OPTIMUM@@^\circ$ y $A = @@AZIMUTH_OPTIMUM@@^\circ$ (orientación Norte pura). La configuración adoptada alcanza $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{día}$, lo que representa un aprovechamiento relativo de:
@@ -571,12 +567,12 @@ Los promedios anuales de las magnitudes diarias se ponderan por la cantidad de d
 
 $$ \bar{R}_{b,\text{anual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}_{b,m}}{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}} $$
 
-La evolución estacional de la irradiación global horizontal $(\bar{H})$ frente a la irradiación efectiva incidente sobre el plano inclinado $(\bar{H}_T)$ se presenta en la Figura 5.
+La evolución estacional de la irradiación global horizontal $(\bar{H})$ frente a la irradiación efectiva incidente sobre el plano inclinado $(\bar{H}_T)$ se presenta en la Figura @@FIG_MONTHLY@@.
 
 ![](./assets/monthly_irradiation.png){ width=80% }
 
 ::: {custom-style="Anexo"}
-Figura 5. Irradiación horizontal y sobre el plano de captación por mes.
+Figura @@FIG_MONTHLY@@. Irradiación horizontal y sobre el plano de captación por mes.
 :::
 
 La irradiación total incidente sobre el plano de captación no proviene de un único mecanismo físico, sino de la contribución simultánea de las componentes directa, difusa y reflejada.
@@ -668,11 +664,7 @@ La irradiación determinada en la presente memoria constituye la condición de b
 
 ## Anexo B - Evidencia gráfica
 
-### Emplazamiento
-
-![Emplazamiento del proyecto](./assets/google-earth.png)
-
-### Resultados
+@@SITE_ANNEX@@### Resultados
 
 ![Irradiación mensual](./assets/monthly_irradiation.png)
 

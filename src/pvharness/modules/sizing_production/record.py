@@ -1,14 +1,14 @@
-"""Adapter: study -> calculation record (key names kept for external consumers of the legacy files)."""
+"""Adapter: study -> calculation record."""
 
 
 def build(parameters, system, study):
     return dict(
-        E0=study.energy, Ep=study.exceedance, acum=study.accumulated,
-        auto={f"{w:g}": v for w, v in study.self_use.items()}, sig=study.sigma_pct, P_kWp=system.kwp,
-        HSP=study.plane_yearly / 365, PR=study.pr, PR_bruto=study.pr_before_clipping, YF=study.specific_yield,
-        E_anual=study.energy, E_antes_recorte=study.energy_before_clipping, E_mes=list(study.energy_months),
-        PR_mes=list(study.pr_months), perdida_termica_anual=study.thermal_yearly_pct / 100,
-        factor_capacidad=study.capacity_factor_pct, E_dia_prom=study.energy / 365, E_dia_critico=min(study.energy_day),
-        E_dia_max=max(study.energy_day), P_efectiva=study.effective_ac_kw, P_efectiva_15=study.effective_boost_kw,
-        perdidas=dict(fijas=[[parameters.text["loss_labels"][key], value] for key, value in study.fixed_losses],
-                      termica=study.thermal_yearly_pct, recorte=system.clipping_pct))
+        energy_kwh=study.energy, exceedance_kwh=study.exceedance, accumulated_kwh=study.accumulated,
+        self_use={f"{w:g}": v for w, v in study.self_use.items()}, sigma_pct=study.sigma_pct, dc_kwp=system.kwp,
+        peak_sun_hours=study.plane_yearly / 365, performance_ratio=study.pr, performance_ratio_before_clipping=study.pr_before_clipping, specific_yield=study.specific_yield,
+        annual_kwh=study.energy, energy_before_clipping_kwh=study.energy_before_clipping, monthly_kwh=list(study.energy_months),
+        monthly_performance_ratio=list(study.pr_months), yearly_thermal_loss=study.thermal_yearly_pct / 100,
+        capacity_factor_pct=study.capacity_factor_pct, mean_day_kwh=study.energy / 365, worst_day_kwh=min(study.energy_day),
+        best_day_kwh=max(study.energy_day), effective_ac_kw=study.effective_ac_kw, effective_boost_kw=study.effective_boost_kw,
+        losses=dict(fixed=[[parameters.text["loss_labels"][key], value] for key, value in study.fixed_losses],
+                      thermal_pct=study.thermal_yearly_pct, clipping_pct=system.clipping_pct))

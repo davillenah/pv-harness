@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Consolidated technical report (FV-MC-12)",
   "entry_point": "pvharness.modules.consolidated_report.module:ConsolidatedReportModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["12_Memoria_Tecnica_Consolidada", "FV-MC-12_Memoria_Tecnica_Consolidada"],
                "en": ["12_Consolidated_Report", "FV-MC-12_Consolidated_Technical_Report"]},

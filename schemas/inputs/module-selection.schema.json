@@ -218,6 +218,18 @@
       "walkway_width_m"
      ],
      "additionalProperties": false
+    },
+    "row_spacing": {
+     "type": "object",
+     "properties": {
+      "no_shade_hours": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "no_shade_hours"
+     ],
+     "additionalProperties": false
     }
    },
    "required": [
@@ -350,9 +362,7 @@
      },
      "required": [
       "M-01",
-      "M-02",
-      "M-03",
-      "M-04"
+      "M-02"
      ],
      "additionalProperties": false
     },

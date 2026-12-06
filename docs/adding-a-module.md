@@ -5,7 +5,7 @@ Create `src/pvharness/modules/<name>/` (or a folder in a plugin directory listed
 | File | Content |
 |---|---|
 | `manifest.json` | `id`, `version`, `title`, `entry_point`, `template`, `requires`, `publishes` |
-| `template.md` | wording and `@@MARKERS@@`, no data |
+| `template.es.md`, `template.en.md` | wording and `@@MARKERS@@`, no data |
 | `parameters.py` | validated immutable parameters |
 | `domain.py` | pure calculation |
 | `presenter.py` | marker texts |

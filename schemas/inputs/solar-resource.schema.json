@@ -284,6 +284,36 @@
     },
     "west": {
      "type": "string"
+    },
+    "clauses": {
+     "type": "object",
+     "properties": {
+      "azimuth_basis": {
+       "type": "string"
+      },
+      "azimuth_scope": {
+       "type": "string"
+      },
+      "local_reference": {
+       "type": "string"
+      },
+      "mount_height": {
+       "type": "string"
+      },
+      "source_basis": {
+       "type": "string"
+      },
+      "source_comparison": {
+       "type": "string"
+      },
+      "tilt_choice": {
+       "type": "string"
+      },
+      "tilt_reason": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
     }
    },
    "required": [
@@ -315,6 +345,9 @@
      "type": "string"
     },
     "site": {
+     "type": "string"
+    },
+    "site_image": {
      "type": "string"
     }
    },

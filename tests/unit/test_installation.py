@@ -31,7 +31,7 @@ class InstallationTest(unittest.TestCase):
         self.assertIn("solar-resource", reason)
 
     def test_wording_of_another_installation_stays_open(self):
-        manifest = Registry.discover().get("solar-resource")
+        manifest = Registry.discover().get("module-selection")
         project = installation.parse(RAW, "on-grid")
         self.assertIsNotNone(installation.wording_matter(manifest, project, "es"))
 

@@ -60,6 +60,7 @@ class Parameters:
     inverters: tuple
     configurations: tuple
     text: dict
+    min_dc_ac: float = None
 
 
 def _inverter(reader):
@@ -96,10 +97,12 @@ def parse(raw):
     catalogue = {i.id: i for i in inverters}
     configurations = tuple(_configuration(item, catalogue) for item in root.items("configurations"))
     load, losses = root.section("load"), root.section("losses")
+    max_ratio = root.number("max_dc_ac", 1, 2)
+    min_ratio = root.number("min_dc_ac", 0.3, max_ratio, None) if root.raw("min_dc_ac", None) is not None else None
     return Parameters(
         root.text("country"), root.section("grid").data,
         _load(load),
         Losses(losses.number("dc_factor", 0.5, 1), losses.number("cell_rise_k", 0, 20),
                losses.number("irradiance_boost", 1, 1.5)),
-        root.number("max_dc_ac", 1, 2), root.section("specification").data, inverters, configurations,
-        root.section("output_text").data)
+        max_ratio, root.section("specification").data, inverters, configurations,
+        root.section("output_text").data, min_ratio)

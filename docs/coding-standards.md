@@ -1,7 +1,7 @@
 # Coding standards (people and agents)
 
 ## Language
-Code, comments, documentation and tests in English. Templates (report content) in Spanish, with an English translation (`template.en.md`).
+Code, comments, documentation and tests in English. Templates (report content) in Spanish, one file per language (`template.es.md`, `template.en.md`).
 
 ## Clean code
 - Names say intent; units are part of parameter names (`length_m`, `ambient_max_c`).

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Technical specification for tendering (FV-PET-01)",
   "entry_point": "pvharness.modules.technical_specification.module:TechnicalSpecificationModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["14_Pliego_de_Especificaciones_Tecnicas", "FV-PET-01_Pliego_de_Especificaciones_Tecnicas"],
                "en": ["14_Technical_Specification", "FV-PET-01_Technical_Specification"]},

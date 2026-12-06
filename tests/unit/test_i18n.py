@@ -77,7 +77,7 @@ class TranslatedPublishingTest(unittest.TestCase):
                 (build / name).write_text("x", encoding="utf-8")
             targets = {"m": {"report": "out/memo.md", "record": "out/record.json", "assets": "out/assets"}}
             project = Project("p", "d", ("m",), (), (), targets, root)
-            publish(project, "m", build, root / "template.md", "en")
+            publish(project, "m", build, root / "template.es.md", "en")
             self.assertTrue((root / "out" / "en" / "memo.md").is_file())
             self.assertTrue((root / "out" / "en" / "assets").is_dir())
             self.assertFalse((root / "out" / "memo.md").exists())

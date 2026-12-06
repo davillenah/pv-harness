@@ -51,9 +51,9 @@ class FeedbackTest(unittest.TestCase):
         package.mkdir(parents=True)
         (package / "__init__.py").write_text("", encoding="utf-8")
         (package / "module.py").write_text(textwrap.dedent(REVIEWER), encoding="utf-8")
-        (package / "template.md").write_text("@@TILT@@", encoding="utf-8")
+        (package / "template.es.md").write_text("@@TILT@@", encoding="utf-8")
         write_json(package / "manifest.json", {
-            "id": "review-addon", "version": "1.0.0", "title": "Review", "template": "template.md",
+            "id": "review-addon", "version": "1.0.0", "title": "Review", "template": "template.es.md",
             "entry_point": "review_addon_plugin.module:Reviewer", "requires": ["array.tilt"],
             "publishes": ["review.tilt"]})
         edit_json(self.directory / "project.json", lambda d: d.update(

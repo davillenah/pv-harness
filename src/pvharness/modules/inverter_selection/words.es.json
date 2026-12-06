@@ -1,0 +1,5 @@
+{
+  "ratio_below_one": "La configuración adoptada ({id}: {ac} kW de alterna) supera la potencia del generador ({kwp} kWp): relación DC/AC de {ratio}. Parte de la capacidad de alterna no se usa; confirmar la elección o declarar un mínimo en min_dc_ac.",
+  "better_matched": "La configuración {other} entrega la misma energía con una relación DC/AC de {other_ratio}; se adoptó {id} por mayor número de unidades.",
+  "superseded": "Configuraciones sin utilidad para este generador, no comparadas: {ids}."
+}

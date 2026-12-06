@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Photovoltaic module selection (FV-MC-02)",
   "entry_point": "pvharness.modules.module_selection.module:ModuleSelectionModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {"es": ["02_Seleccion_de_Modulos", "FV-MC-02_Seleccion_de_Modulos_Fotovoltaicos"],
                "en": ["02_Module_Selection", "FV-MC-02_PV_Module_Selection"]},
   "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground"]}, "wording": {"mounting": ["existing-structure"]}},

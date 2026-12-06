@@ -105,6 +105,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `protection`, `cable` | Margin and ratings of the protection; length, resistivity, drop limit and conductor options. |
 
 ## Supply checks (optional)
+`ac-design.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
 `ac-design.fault_voltage_factor` and `ac-design.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |
 |---|---|
@@ -114,3 +115,9 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 
 ## Invented data
 `project.json` may set `synthetic_data: true`: every report then says its data is invented and stays open.
+
+`inverter-selection.min_dc_ac` (optional): a configuration below this DC/AC ratio is not eligible. Without it, an adopted configuration with a ratio below 1 stays an open matter. A configuration that removes modules the same inverters could take is left out of the comparison and named in a warning.
+
+`solar-resource`: one generic wording per language, with no clauses by installation or country. `project.site_image` (optional) names a project image of the site in the assets of the module; the azimuth figure and the sequence diagram are drawn by the harness. A project may replace any generic sentence in `output_text.clauses` (`azimuth_basis`, `azimuth_scope`, `local_reference`, `mount_height`, `source_basis`, `source_comparison`, `tilt_choice`, `tilt_reason`).
+
+`template_prefix` (project.json, optional): chooses a set of templates by prefix, e.g. `AR-`; a module without that set keeps its default template. `solar-resource` has `AR-template.es.md` and `AR-template.en.md` (the previous wording, kept for adjusting later).

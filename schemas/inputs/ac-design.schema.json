@@ -332,6 +332,12 @@
     "number",
     "null"
    ]
+  },
+  "required_earth_resistance_ohm": {
+   "type": [
+    "number",
+    "null"
+   ]
   }
  },
  "required": [

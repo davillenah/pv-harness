@@ -7,7 +7,7 @@ from tests.support import ROOT
 
 MODULES_DIRECTORY = ROOT / "src" / "pvharness" / "modules"
 SECTIONS = {
-    "template.md": ("Introducción", "Datos de diseño", "Metodología general de cálculo", "Desarrollo del cálculo",
+    "template.es.md": ("Introducción", "Datos de diseño", "Metodología general de cálculo", "Desarrollo del cálculo",
                     "Resultados", "Conclusiones", "Referencias", "Anexos"),
     "template.en.md": ("Introduction", "Design data", "General calculation methodology", "Calculation",
                        "Results", "Conclusions", "References", "Annexes"),
@@ -16,7 +16,7 @@ SYNTHESIS = "consolidated_report"
 # a tender specification is not a calculation report: it has its own structure
 SPECIFICATION = "technical_specification"
 SPECIFICATION_SECTIONS = {
-    "template.md": ("Objeto", "Alcance", "Normas aplicables", "Condiciones del sitio y de diseño",
+    "template.es.md": ("Objeto", "Alcance", "Normas aplicables", "Condiciones del sitio y de diseño",
                     "Especificaciones de los equipos", "Ejecución de la obra", "Ensayos y puesta en marcha",
                     "Documentación a entregar", "Plazos y garantías", "Recepción", "Anexos"),
     "template.en.md": ("Purpose", "Scope", "Applicable standards", "Site and design conditions",

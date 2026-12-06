@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Battery circuit and charge controller (FV-MC-14)",
   "entry_point": "pvharness.modules.battery_circuit.module:BatteryCircuitModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": [
     "off-grid",
     "hybrid"

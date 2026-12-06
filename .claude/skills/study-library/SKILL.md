@@ -11,7 +11,7 @@ No more than that, and never the verifiers before the readers' results are store
 1. `python harness.py library` lists every document as new, changed or studied. Study only new and changed ones,
    unless the user names a studied one.
 2. Prepare: `python harness.py library split <document>` writes blocks of 10 pages in the hidden folder. Render the
-   pages with `tools/render_pdf_pages.ps1` into a temporary folder.
+   pages with `tools/render_pdf_pages.ps1` (Windows) or `tools/render_pdf_pages.py` (Poppler) into a temporary folder.
 3. **Read.** Start the two `document-reader` agents (Haiku, low effort) together, each with half of the page range,
    the paths of its blocks and page images, and where the stored data is.
 4. **Store.** Record their results in English. From a published standard: `knowledge/experts/<standard>.json`, and

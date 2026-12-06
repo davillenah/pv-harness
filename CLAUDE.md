@@ -53,7 +53,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Tell whether the documents may be issued | `python harness.py status projects/<project>` |
 
 ## Languages
-Spanish is the default. English uses `template.en.md` and `inputs/i18n/en/`. See `docs/architecture.md`.
+Spanish is the default. Every language has its own `template.<language>.md` (`template.es.md`, `template.en.md`) and `inputs/i18n/en/`. See `docs/architecture.md`.
 
 ## Git
 `main` is the published branch. Commit and push only when the user asks. See `.claude/rules/git-workflow.md`.

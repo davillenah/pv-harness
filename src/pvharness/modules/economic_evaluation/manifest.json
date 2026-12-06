@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Economic evaluation, internal use (FV-MC-10)",
   "entry_point": "pvharness.modules.economic_evaluation.module:EconomicEvaluationModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["10_Evaluacion_Economica", "FV-MC-10_Evaluacion_Economica"],
                "en": ["10_Economic_Evaluation", "FV-MC-10_Economic_Evaluation"]},

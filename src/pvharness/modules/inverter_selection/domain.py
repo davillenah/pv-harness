@@ -42,8 +42,9 @@ class Evaluation:
     def within_input_limit(self):
         return self.dc_kwp <= self.dc_max_kw
 
-    def eligible(self, max_ratio):
-        return self.within_input_limit and self.ratio <= max_ratio and not self.configuration.removed_modules
+    def eligible(self, max_ratio, min_ratio=None):
+        return (self.within_input_limit and self.ratio <= max_ratio and not self.configuration.removed_modules
+                and (min_ratio is None or self.ratio >= min_ratio))
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,7 @@ class Study:
     iac_max_a: float
     unit_dc_use_pct: float
     unit_cold_dc_kw: float
+    superseded: tuple = ()
 
     @property
     def chosen(self):
@@ -95,9 +97,19 @@ def evaluate(configuration, generator, months, days, losses):
                       energy(losses.irradiance_boost))
 
 
-def adopt(evaluations, max_ratio):
+def superseded(evaluations):
+    """Ids of configurations that remove modules the same inverters could take: they compare nothing."""
+    def same(a, b):
+        return (a.configuration.inverter.id, a.configuration.units) == (b.configuration.inverter.id,
+                                                                        b.configuration.units)
+    return tuple(k for k, e in evaluations.items() if e.configuration.removed_modules and any(
+        not other.configuration.removed_modules and other.within_input_limit and same(e, other)
+        for other in evaluations.values()))
+
+
+def adopt(evaluations, max_ratio, min_ratio=None):
     """Eligible configurations first, then most energy, then more units (redundancy)."""
-    admissible = [k for k, e in evaluations.items() if e.eligible(max_ratio)]
+    admissible = [k for k, e in evaluations.items() if e.eligible(max_ratio, min_ratio)]
     candidates = admissible or [k for k, e in evaluations.items() if e.within_input_limit]
     if not candidates:
         raise SelectionError("no inverter configuration accepts the generator; extend the catalogue")
@@ -109,7 +121,9 @@ def adopt(evaluations, max_ratio):
 def run(parameters, plane, months, generator):
     days = [hourly.mean_day(month, plane) for month in months]
     evaluations = {c.id: evaluate(c, generator, months, days, parameters.losses) for c in parameters.configurations}
-    adopted, eligible = adopt(evaluations, parameters.max_dc_ac)
+    dropped = superseded(evaluations)
+    evaluations = {k: e for k, e in evaluations.items() if k not in dropped}
+    adopted, eligible = adopt(evaluations, parameters.max_dc_ac, parameters.min_dc_ac)
     chosen = evaluations[adopted]
     unit, units = chosen.configuration.inverter, chosen.configuration.units
     inputs = strings.Inputs(units, int(unit.value("mppt_used")), int(unit.value("strings_per_mppt")))
@@ -118,4 +132,4 @@ def run(parameters, plane, months, generator):
     return Study(evaluations, adopted, eligible, plan, units * unit.value("iac_nom_a"),
                  units * unit.value("iac_max_a"),
                  largest * generator.pmax_w / 1000 / unit.value("pdc_max_kw") * 100,
-                 largest * generator.cold_peak_w / 1000)
+                 largest * generator.cold_peak_w / 1000, dropped)

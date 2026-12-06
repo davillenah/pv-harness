@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Array layout on the structure (FV-MC-03)",
   "entry_point": "pvharness.modules.array_layout.module:ArrayLayoutModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {"es": ["03_Implantacion_y_Layout", "FV-MC-03_Implantacion_y_Layout"],
                "en": ["03_Layout", "FV-MC-03_Array_Layout"]},
   "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground"]}, "wording": {"mounting": ["existing-structure"]}},

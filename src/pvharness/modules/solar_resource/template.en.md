@@ -28,13 +28,9 @@ The installation under analysis corresponds to:
 * **Province / State:** @@PROVINCE@@
 * **Country:** @@COUNTRY@@
 
-The site is located in a region with climate conditions suitable for photovoltaic distributed generation.
+The site is located in a region with climate conditions suitable for photovoltaic applications.
 
-![](./assets/google-earth.png){ width=50% }
-
-::: {custom-style="Anexo"}
-Figure 1. Project site.
-:::
+@@SITE_FIGURE@@
 
 ## Geographic location
 
@@ -51,17 +47,17 @@ The geometric parameters and surrounding conditions detailed below are adopted t
 
 These values define the orientation and physical configuration considered in all the calculations of this report.
 
-- **Plane tilt $(\beta)$:** $@@TILT@@^\circ \text{ } (\text{adopted by structural / wind criterion})$
+- **Plane tilt $(\beta)$:** $@@TILT@@^\circ \text{ } (\text{adopted design value})$
 - **Plane azimuth $(A)$:** $@@AZIMUTH@@^\circ @@AZIMUTH_CARDINAL@@ (\gamma \text{=} @@AZIMUTH_DUFFIE@@^\circ \text{in the Duffie–Beckman convention})$
-- **Ground albedo $(\rho)$:** $@@ALBEDO@@ \text{ } (\text{standard surface of natural ground / pavement})$
+- **Ground albedo $(\rho)$:** $@@ALBEDO@@ \text{ } (\text{adopted design value})$
 @@CLAUSE_MOUNT_HEIGHT@@
 
 The plan layout of the photovoltaic array and its orientation relative to geographic North are shown in the following figure.
 
-![](./assets/azimut.png){ width=65% }
+![](./assets/azimuth_plane.png){ width=65% }
 
 ::: {custom-style="Anexo"}
-Figure 2. Azimuth of the collector plane relative to geographic North $(A = @@AZIMUTH@@^\circ)$.
+Figure @@FIG_AZIMUTH@@. Azimuth of the collector plane relative to geographic North $(A = @@AZIMUTH@@^\circ)$.
 :::
 
 @@CLAUSE_AZIMUTH_BASIS@@
@@ -96,10 +92,6 @@ The monthly distribution adopted for this report is presented below.
 
 *Note: The annual average ($@@GHI_DAILY@@\text{ kWh/m}^2\cdot\text{day}$) is the mean weighted by the number of days of each month ($@@GHI_ANNUAL_PRECISE@@\text{ kWh/m}^2\cdot\text{year}$).*
 
-<!--
-The horizontal irradiation of @@DATA_SOURCE@@ exceeds that of Annex I by @@GHI_DIFF_ANNEX_PCT@@ % (@@GHI_DAILY@@ against @@GHI_ANNEX@@ kWh/m²·day) and is @@GHI_DIFF_NASA_PCT@@ % lower than that of NASA POWER (@@GHI_NASA@@ kWh/m²·day). The implications for the uncertainty of the resource are analysed in the section «Verification of results».
--->
-
 # General calculation methodology
 
 The energy finally usable by a photovoltaic system is not obtained directly from the available climate data.
@@ -110,10 +102,10 @@ First the apparent motion of the Sun relative to the Earth must be characterized
 
 The calculation sequence adopted is the following:
 
-![](./assets/diagrama-de-secuencia.jpg)
+![](./assets/solar_sequence.png)
 
 ::: {custom-style="Anexo"}
-Figure 3. Sequence diagram for determining the irradiation on the collector plane.
+Figure @@FIG_SEQUENCE@@. Sequence diagram for determining the irradiation on the collector plane.
 :::
 
 The sequence shows the dependence between the variables used in the study.
@@ -354,7 +346,7 @@ This factor corrects the beam component according to the actual geometry of the 
 
 #### Plane with non-zero azimuth
 
-The closed expression above is valid only for planes facing the equator (in the southern hemisphere, North; $A = 0^\circ)$. Since the project plane has an azimuth of $@@AZIMUTH@@^\circ$, applying it directly would overestimate the captured beam component.
+The closed expression above is valid only for planes facing the equator. Since the project plane has an azimuth of $@@AZIMUTH@@^\circ$, applying it directly would overestimate the captured beam component.
 
 For the adopted configuration the factor $\bar{R}_b$ is therefore determined by hourly integration over the mean day of each month:
 
@@ -467,12 +459,12 @@ Where:
 * **$\bar{H}_{T}$:** mean annual global irradiation on the adopted tilted plane, in $\text{kWh/m}^2\cdot\text{day}$.
 * **$\bar{H}_{T,\text{opt}}$:** theoretical maximum mean annual global irradiation for the location, in $\text{kWh/m}^2\cdot\text{day}$.
 
-To identify the optimum and show the sensitivity of the resource to orientation and tilt, a full parametric sweep was made $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ with the same transposition model. The results are shown in the irradiation disc of Figure 4.
+To identify the optimum and show the sensitivity of the resource to orientation and tilt, a full parametric sweep was made $(@@SWEEP_TILT_MIN@@^\circ \le \beta \le @@SWEEP_TILT_MAX@@^\circ;\ @@SWEEP_AZ_MIN@@^\circ \le A < @@SWEEP_AZ_MAX@@^\circ)$ with the same transposition model. The results are shown in the irradiation disc of Figure @@FIG_DISC@@.
 
 ![](./assets/irradiation_disc.png){ width=65% }
 
 ::: {custom-style="Anexo"}
-Figure 4. Irradiation disc calculated with the data of this report. The star marks the adopted configuration.
+Figure @@FIG_DISC@@. Irradiation disc calculated with the data of this report. The star marks the adopted configuration.
 :::
 
 The sweep gives an annual optimum of $\bar{H}_{T,\text{opt}} = @@POA_OPTIMUM@@\text{ kWh/m}^2\cdot\text{day}$ for $\beta \approx @@TILT_OPTIMUM@@^\circ$ and $A = @@AZIMUTH_OPTIMUM@@^\circ$ (due North). The adopted configuration reaches $\bar{H}_T = @@POA_DAILY@@\text{ kWh/m}^2\cdot\text{day}$, a relative utilization of:
@@ -511,37 +503,6 @@ Regarding tilt, annual irradiation shows a wide plateau between $@@PLATEAU_TILT_
 
 Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$, so the influence of this parameter is negligible for this study.
 
-<!--
-### Verification and comparison of results
-
-To validate both the calculation algorithm and the representativeness of the adopted meteorological database, three independent verifications were made:
-
-#### 1. Internal consistency of the transposition algorithm
-For the particular case of due North orientation $(A = 0^\circ)$, the hourly integration used for planes with non-zero azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of only $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$, confirming the mathematical consistency of the numerical procedure.
-
-#### 2. Comparison of the transposition factor $(\bar{R})$ with Annex II of SSERyEE
-The monthly transposition factors $(\bar{R} = \bar{H}_T / \bar{H})$ of this report were compared with the reference tables of *Annex II of the Solar Resource Guide* (SSERyEE, station @@REF_STATION@@, latitude $@@REF_STATION_LATITUDE@@$) for a surface with $\beta = @@REF_TILT@@^\circ$ and $A = @@REF_AZIMUTH@@^\circ$:
-
-| **Source of factor $\bar{R}$ $(\beta = @@REF_TILT@@^\circ,\ A = @@REF_AZIMUTH@@^\circ)$** | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | **Avg.** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Annex II SSERyEE** | @@ROW_REF_R_ANNEX@@ |
-| **This report** | @@ROW_REF_R_MODEL@@ |
-
-The monthly values agree closely, with a maximum single difference of $@@REF_R_MAX_DIFF@@$ and exact coincidence of the annual arithmetic mean $(@@REF_R_MODEL_MEAN@@)$.
-
-#### 3. Sensitivity to alternative meteorological sources
-Finally, the annual irradiation on the design plane $(\beta = @@TILT@@^\circ,\ A = @@AZIMUTH@@^\circ)$ was assessed with different climate databases available for the site and compared with the internal transposition algorithm of PVGIS:
-
-| **Meteorological database and transposition method** | $\bar{H}$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{year}]$ | **Difference vs. adopted $[\%]$** |
-| :--- | :---: | :---: | :---: | :---: |
-| **@@DATA_SOURCE@@ (own model, adopted)** | @@ROW_COMPARE_ADOPTED@@ |
-| @@DATA_SOURCE@@ (PVGIS hourly transposition) | @@ROW_COMPARE_PVGIS@@ |
-| NASA POWER (own model) | @@ROW_COMPARE_NASA@@ |
-| Annex I SSERyEE (own model) | @@ROW_COMPARE_ANNEX@@ |
-
-@@CLAUSE_SOURCE_COMPARISON@@
--->
-
 # Results
 
 Once all the stages of the procedure are completed, the astronomical, meteorological and energy parameters obtained for each month can be brought together in a single presentation.
@@ -571,12 +532,12 @@ Annual averages of daily quantities are weighted by the number of calendar days 
 
 $$ \bar{R}_{b,\text{annual}} = \frac{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}\,\bar{R}_{b,m}}{\sum_{m=1}^{12} d_m\,\bar{H}_{b,m}} $$
 
-The seasonal evolution of global horizontal irradiation $(\bar{H})$ against the effective irradiation on the tilted plane $(\bar{H}_T)$ is shown in Figure 5.
+The seasonal evolution of global horizontal irradiation $(\bar{H})$ against the effective irradiation on the tilted plane $(\bar{H}_T)$ is shown in Figure @@FIG_MONTHLY@@.
 
 ![](./assets/monthly_irradiation.png){ width=80% }
 
 ::: {custom-style="Anexo"}
-Figure 5. Monthly horizontal and collector plane irradiation.
+Figure @@FIG_MONTHLY@@. Monthly horizontal and collector plane irradiation.
 :::
 
 The total irradiation on the collector plane does not come from a single physical mechanism but from the simultaneous contribution of the beam, diffuse and reflected components.
@@ -623,11 +584,11 @@ The critical month is @@CRITICAL_MONTH@@ (**@@CRITICAL_POA_DAILY@@ kWh/m²·day*
 
 The values obtained are the irradiation incident on the collector plane under the adopted assumptions; they are not electricity production, which is determined in report FV-MC-09.
 
-Design assumptions adopted: tilt $\beta = @@TILT@@^\circ$ (wind criterion); albedo $\rho = @@ALBEDO@@$; azimuth $A = @@AZIMUTH@@^\circ$ measured from North towards East; $\bar H$ values from @@DATA_SOURCE@@ (@@DATA_PERIOD@@ average).
+Design assumptions adopted: tilt $\beta = @@TILT@@^\circ$; albedo $\rho = @@ALBEDO@@$; azimuth $A = @@AZIMUTH@@^\circ$ measured from North towards East; $\bar H$ values from @@DATA_SOURCE@@ (@@DATA_PERIOD@@ average).
 
 The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report FV-MC-03 and of the later engineering reports.
 
-Consequently, the site has a solar resource suitable for photovoltaic distributed generation, with a stable energy availability throughout the year and behaviour consistent with the climate of the region.
+Consequently, the site has a solar resource suitable for photovoltaic applications, with a stable energy availability throughout the year and behaviour consistent with the climate of the region.
 
 The irradiation determined in this report is the energy boundary condition used for sizing the photovoltaic system and for the electricity production estimate developed in the later reports of the project.
 
@@ -644,8 +605,6 @@ The irradiation determined in this report is the energy boundary condition used 
 - Klein, S. A. (1977). *Calculation of Monthly Average Insolation on Tilted Surfaces*.
 
 - Liu, B. Y. H., and Jordan, R. C. (1963). *The Long-Term Average Performance of Flat-Plate Solar-Energy Collectors*.
-
-- Under-secretariat of Renewable Energy and Energy Efficiency. *Solar Resource Guide* and its Annexes I to VI.
 
 - NASA POWER Project. *Prediction Of Worldwide Energy Resources, monthly climatology*.
 
@@ -668,11 +627,7 @@ The irradiation determined in this report is the energy boundary condition used 
 
 ## Annex B - Graphic evidence
 
-### Site
-
-![Project site](./assets/google-earth.png)
-
-### Results
+@@SITE_ANNEX@@### Results
 
 ![Monthly irradiation](./assets/monthly_irradiation.png)
 

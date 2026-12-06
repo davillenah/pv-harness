@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Irradiation of surfaces with their own plane (FV-MC-01-S)",
   "entry_point": "pvharness.modules.surface_planes.module:SurfacePlanesModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {
     "es": [
       "01_Planos_de_las_Superficies",

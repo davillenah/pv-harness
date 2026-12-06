@@ -10,7 +10,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from pvharness.core import templating
-from pvharness.core.council import ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief
+from pvharness.core.council import (ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief, problem_of,
+                                    without_problem)
 from pvharness.core.errors import CouncilError
 from pvharness.core.hidden import INTERNAL, ensure_internal
 from pvharness.core.language import DEFAULT
@@ -29,6 +30,12 @@ COUNCIL = {"es": {NOT_HELD: "Falta el debate del consejo de soluciones sobre est
            "en": {NOT_HELD: "The solution council has not debated this design.",
                   PROPOSED: "A proposal of the solution council waits for your decision.",
                   REJECTED: "The latest proposal of the solution council was rejected: an alternative is missing."}}
+NO_PROBLEM = {"es": "El consejo de soluciones no redactó el problema de esta simulación.",
+              "en": "The solution council did not write the problem of this simulation."}
+DECISION = {"es": {PROPOSED: "Propuesta a la espera de su decisión.", ACCEPTED: "Propuesta aceptada.",
+                   REJECTED: "Propuesta rechazada. Motivo: {reason}"},
+            "en": {PROPOSED: "Proposal waiting for your decision.", ACCEPTED: "Proposal accepted.",
+                   REJECTED: "Proposal rejected. Reason: {reason}"}}
 COUNCIL_LABEL = {"es": "Consejo de soluciones", "en": "Solution council"}
 COUNCIL_KEY = "council"
 RECORD = "simulation.json"
@@ -105,9 +112,23 @@ def _deliver(target, build, manifests, language):
             shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)
 
 
+def _numeric(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def _figures(exchange):
-    return {o["name"]: o["value"] for m in exchange["modules"] for o in m["outputs"]
-            if isinstance(o["value"], (int, float)) and not isinstance(o["value"], bool)}
+    """Every numeric result, and the numeric fields of each item of a list of items that have an ``id``."""
+    found = {}
+    for module in exchange["modules"]:
+        for output in module["outputs"]:
+            value = output["value"]
+            if _numeric(value):
+                found[output["name"]] = value
+            elif isinstance(value, list) and value and all(isinstance(i, dict) and "id" in i for i in value):
+                for item in value:
+                    found.update({f"{output['name']}.{item['id']}.{key}": number
+                                  for key, number in item.items() if _numeric(number)})
+    return found
 
 
 def _count(status):
@@ -139,10 +160,14 @@ def _summary(target, number, project, manifests, language, previous, build):
     matters = [f"- **{_delivery(self_, language)[1]}:** {text}" for self_ in manifests
                for text in status["blockers"].get(self_.id, ())]
     matters += [f"- **{COUNCIL_LABEL[language]}:** {text}" for text in status["blockers"].get(COUNCIL_KEY, ())]
-    template = TEMPLATES / ("template.md" if language == DEFAULT else f"template.{language}.md")
+    entry = Council(project.directory).current(project.system_type, number)
+    problem = (problem_of(entry["summary"]) if entry else "") or NO_PROBLEM[language]
+    proposal = (DECISION[language][entry["status"]].format(reason=entry["reason"]) + "\n\n"
+                + without_problem(entry["summary"])) if entry else COUNCIL[language][NOT_HELD]
+    template = TEMPLATES / f"template.{language}.md"
     markers = dict(NUMBER=f"{number:03d}", PROJECT=project.id, DATE=datetime.date.today().isoformat(),
                    SYSTEM=project.system_type, STATE=words[status["state"]], OPEN=_count(status),
-                   ROWS_DOCUMENTS=rows(documents),
+                   PROBLEM=problem, PROPOSAL=proposal, ROWS_DOCUMENTS=rows(documents),
                    ROWS_PROGRESS=rows(_progress(previous, read_json(build / EXCHANGE_FILE), status, words)),
                    LIST_BLOCKERS="\n".join(matters) or words["nothing"])
     write_text(target / SUMMARY[language], templating.render(read_text(template), markers))

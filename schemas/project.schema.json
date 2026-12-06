@@ -8,6 +8,7 @@
     "discipline": {"type": "string"},
     "system_type": {"enum": ["on-grid", "off-grid", "hybrid"]},
     "synthetic_data": {"type": "boolean"},
+    "template_prefix": {"type": "string"},
     "installation": {"type": "object", "additionalProperties": false,
       "required": ["mounting", "connection", "phases", "voltage", "inverter", "country"],
       "properties": {"mounting": {"type": "string"}, "connection": {"type": "string"}, "phases": {"type": "integer"},

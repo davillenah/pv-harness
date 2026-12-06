@@ -1,0 +1,5 @@
+{
+  "ratio_below_one": "The adopted configuration ({id}: {ac} kW AC) is larger than the generator ({kwp} kWp): DC/AC ratio of {ratio}. Part of the AC capacity is not used; confirm the choice or declare a minimum in min_dc_ac.",
+  "better_matched": "Configuration {other} delivers the same energy with a DC/AC ratio of {other_ratio}; {id} was adopted for its larger number of units.",
+  "superseded": "Configurations that serve no purpose for this generator, not compared: {ids}."
+}

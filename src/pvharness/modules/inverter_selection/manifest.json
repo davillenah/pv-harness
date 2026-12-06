@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Inverter selection (FV-MC-06)",
   "entry_point": "pvharness.modules.inverter_selection.module:InverterSelectionModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["06_Seleccion_de_Inversores", "FV-MC-06_Seleccion_de_Inversores"],
                "en": ["06_Inverter_Selection", "FV-MC-06_Inverter_Selection"]},

@@ -4,11 +4,28 @@
   "version": "1.0.0",
   "title": "DC electrical design (FV-MC-07)",
   "entry_point": "pvharness.modules.dc_design.module:DcDesignModule",
-  "template": "template.md",
-  "systems": ["on-grid", "hybrid"],
-  "delivery": {"es": ["07_Diseno_Electrico_DC", "FV-MC-07_Diseno_Electrico_DC"],
-               "en": ["07_DC_Design", "FV-MC-07_DC_Electrical_Design"]},
-  "installation": {"method": {"inverter": ["string"]}},
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "07_Diseno_Electrico_DC",
+      "FV-MC-07_Diseno_Electrico_DC"
+    ],
+    "en": [
+      "07_DC_Design",
+      "FV-MC-07_DC_Electrical_Design"
+    ]
+  },
+  "installation": {
+    "method": {
+      "inverter": [
+        "string"
+      ]
+    }
+  },
   "requires": [
     "pv_module.datasheet",
     "pv_module.electrical",
@@ -21,12 +38,18 @@
     "inverter.unit",
     "array.string_plan"
   ],
-  "publishes": ["dc.drop_max_pct", "dc.checks", 
+  "publishes": [
+    "dc.drop_max_pct",
+    "dc.checks",
     "dc.loss_pct",
-    "dc.inverter_height", "dc.section",
+    "dc.inverter_height",
+    "dc.section",
     "dc.voc_cold_max",
     "dc.string_count",
     "dc.strings",
     "dc.inverter_position"
+  ],
+  "optional": [
+    "layout.areas"
   ]
 }

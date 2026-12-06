@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
-from pvharness.core import synthetic
+from pvharness.core import input_check, synthetic
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
@@ -164,6 +164,7 @@ class Pipeline:
     def _run_module(self, manifest, available):
         module = manifest.create()
         raw = self._inputs(manifest)
+        structure = input_check.mismatches(manifest.id, read_json(self.project.inputs_path(manifest.id)))
         parameters = module.acquire(module.parse(raw), self.services)
         requirements = {name: available[name] for name in manifest.requires}
         requirements.update({name: available[name] for name in manifest.optional if name in available})
@@ -175,7 +176,7 @@ class Pipeline:
         envelope = Envelope.create(self.project.discipline, self.project.id, manifest.id, manifest.version, outputs)
 
         target = self.build / manifest.id
-        template = manifest.template_for(self.language)
+        template = manifest.template_for(self.language, self.project.template_prefix)
         own = module.markers(parameters, results)
         chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own,
                                                               self.project.system_type)
@@ -185,7 +186,7 @@ class Pipeline:
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
-        return RunReport(manifest.id, envelope, warnings=module.warnings(parameters, results),
+        return RunReport(manifest.id, envelope, warnings=[*structure, *module.warnings(parameters, results)],
                          proposals=module.proposals(parameters, results),
                          blockers=[*invented, *self._open_matters(manifest, module, parameters, results, available),
                                    *choice_matters])
@@ -217,6 +218,7 @@ class Pipeline:
 
     def _write_exchange(self, reports):
         """Single exit point read by harnesses of other disciplines."""
+        invented = {"synthetic_data": True} if self.project.synthetic_data else {}
         write_json(self.build / EXCHANGE_FILE, {
-            "discipline": self.project.discipline, "project": self.project.id,
+            "discipline": self.project.discipline, "project": self.project.id, **invented,
             "modules": [r.envelope.to_dict() for r in reports]})

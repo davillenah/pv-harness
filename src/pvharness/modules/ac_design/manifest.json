@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "AC electrical design (FV-MC-08)",
   "entry_point": "pvharness.modules.ac_design.module:AcDesignModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["08_Diseno_Electrico_AC", "FV-MC-08_Diseno_Electrico_AC"],
                "en": ["08_AC_Design", "FV-MC-08_AC_Electrical_Design"]},

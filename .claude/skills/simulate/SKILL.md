@@ -15,7 +15,9 @@ debate of each simulation.
    force and propose new ones; a demand on a published number ends with `[check: production.annual >= 10000]`, so that
    the engine states in the next brief whether it is met. A claim that neither the brief nor the stored knowledge supports is marked as
    unverified or left out.
-3. Write the synthesis to a temporary file in English. Its first line says the recommendation in one sentence; under
+3. Write the synthesis to a temporary file in English. Its first line says the recommendation in one sentence; a
+   `## Problem` section states the problem of this exercise in a few sentences (the summary of the simulation shows
+   it first, then the rest of the proposal); under
    the heading `## New demands` it lists, as bullets, what this debate adds. Record it:
    `python harness.py council projects/<project> propose <file>`. The engine refuses a proposal that adds no demand
    and updates the simulation. Tell it to the user in their language.

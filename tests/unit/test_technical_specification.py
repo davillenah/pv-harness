@@ -34,7 +34,7 @@ class TechnicalSpecificationTest(unittest.TestCase):
         self.assertEqual((study.open_conditions, study.issue_state), ((), domain.ISSUABLE))
 
     def test_the_templates_take_no_decision_of_a_project(self):
-        for name in ("template.md", "template.en.md"):
+        for name in ("template.es.md", "template.en.md"):
             text = (TEMPLATES / name).read_text(encoding="utf-8")
             self.assertEqual(re.findall(PROJECT_CHOICES, text, re.I), [], name)
             used = set(re.findall(r"@@CLAUSE_(\w+)@@", text))

@@ -56,5 +56,33 @@ class InverterSelectionTest(unittest.TestCase):
             parameters.parse(raw)
 
 
+class ComparisonTest(unittest.TestCase):
+    def setUp(self):
+        self.raw = raw_inputs("inverter-selection")
+
+    def run_study(self, modules, **declared):
+        p = parameters.parse(dict(self.raw, **declared))
+        return p, domain.run(p, PLANE, (MONTH,) * 12, domain.Generator(modules, 580, -0.3, 43, 600))
+
+    def test_a_configuration_that_removes_needless_modules_is_not_compared(self):
+        _, small = self.run_study(84)
+        self.assertEqual(small.superseded, ("B",))
+        self.assertNotIn("B", small.evaluations)
+        _, large = self.run_study(114)
+        self.assertEqual(large.superseded, ())
+        self.assertIn("B", large.evaluations)
+
+    def test_a_minimum_ratio_rules_out_the_oversized_configuration(self):
+        p, free = self.run_study(84)
+        self.assertLess(free.chosen.ratio, 1)
+        p, bounded = self.run_study(84, min_dc_ac=0.9)
+        self.assertGreaterEqual(bounded.chosen.ratio, 0.9)
+        self.assertEqual(bounded.adopted, "A")
+
+    def test_the_minimum_ratio_cannot_exceed_the_maximum(self):
+        with self.assertRaises(ParameterError):
+            parameters.parse(dict(self.raw, min_dc_ac=1.9))
+
+
 if __name__ == "__main__":
     unittest.main()

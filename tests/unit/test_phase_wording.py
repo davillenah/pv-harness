@@ -18,7 +18,7 @@ class PhaseWordingTest(unittest.TestCase):
                 with self.subTest(module=module, language=code):
                     words = read_json(MODULES / module / f"phases.{code}.json")
                     self.assertEqual(set(words["1"]), set(words["3"]))
-                    name = "template.md" if code == "es" else "template.en.md"
+                    name = f"template.{code}.md"
                     used = markers_in((MODULES / module / name).read_text(encoding="utf-8"))
                     chosen = MODULES / module / f"installation.{code}.json"
                     if chosen.is_file():  # a word may also be quoted by the clauses of an installation

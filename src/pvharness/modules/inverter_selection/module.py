@@ -1,12 +1,20 @@
 """Plugin facade of the inverter selection."""
 from dataclasses import dataclass
+from pathlib import Path
 
 from pvharness.contracts.envelope import Output
+from pvharness.core import language
 from pvharness.core.errors import ParameterError
+from pvharness.core.formatting import number
 from pvharness.core.module import Module
 from pvharness.modules.inverter_selection import domain, figures, parameters, record
 from pvharness.modules.inverter_selection.presenter import Presenter
+from pvharness.core.storage import read_json
 from pvharness.shared import hourly
+
+
+def _words():
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
 
 
 @dataclass(frozen=True)
@@ -90,6 +98,22 @@ class InverterSelectionModule(Module):
     def figures(self, p, results, directory):
         return figures.draw(p, results.context, results.study, directory)
 
+    def blockers(self, p, results):
+        study, words = results.study, _words()
+        chosen = study.chosen
+        found = []
+        if chosen.ratio < 1:
+            found.append(words["ratio_below_one"].format(id=study.adopted, ac=number(chosen.ac_kw, 0),
+                                                         kwp=number(chosen.dc_kwp), ratio=number(chosen.ratio)))
+        same = [(k, e) for k, e in study.evaluations.items() if k != study.adopted
+                and e.eligible(p.max_dc_ac, p.min_dc_ac) and round(e.nominal.energy_kwh) == round(chosen.nominal.energy_kwh)
+                and abs(e.ratio - 1) < abs(chosen.ratio - 1)]
+        if same and chosen.ratio < 1:
+            other, evaluation = min(same, key=lambda item: abs(item[1].ratio - 1))
+            found.append(words["better_matched"].format(other=other, other_ratio=number(evaluation.ratio),
+                                                        id=study.adopted))
+        return found
+
     def warnings(self, p, results):
         study = results.study
         mode = "zero export mode and " if results.context.connection == "zero-export" else ""
@@ -98,4 +122,6 @@ class InverterSelectionModule(Module):
             messages.append("no inverter configuration meets every criterion; the adopted one is the closest.")
         if study.unit_cold_dc_kw > study.chosen.configuration.inverter.value("pdc_max_kw"):
             messages.append("cold clear-sky DC power exceeds the maximum PV input of the inverter.")
+        if study.superseded:
+            messages.append(_words()["superseded"].format(ids=", ".join(study.superseded)))
         return messages

@@ -151,6 +151,9 @@
      },
      "weight_kg": {
       "type": "number"
+     },
+     "phases": {
+      "type": "number"
      }
     },
     "additionalProperties": false,
@@ -213,9 +216,7 @@
     }
    },
    "required": [
-    "efficiency",
     "name",
-    "power_factor",
     "power_kw",
     "short_name"
    ],
@@ -242,6 +243,9 @@
    "additionalProperties": false
   },
   "max_dc_ac": {
+   "type": "number"
+  },
+  "min_dc_ac": {
    "type": "number"
   },
   "output_text": {

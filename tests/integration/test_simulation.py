@@ -11,7 +11,7 @@ from pvharness.core.hidden import INTERNAL
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from pvharness.core.services import OfflineTransport
-from pvharness.core.simulation import existing, simulate
+from pvharness.core.simulation import _figures, existing, simulate
 from pvharness.core.storage import read_json, write_json
 from tests.support import ROOT, copy_project, require_reference_project
 
@@ -55,10 +55,14 @@ class SimulationTest(unittest.TestCase):
         system = Project.load(self.directory).system_type
         council.propose(system, 1, "keep the design\n\n## New demands\n- verify the anchorage", "2026-01-01")
         council.decide(system, 1, ACCEPTED)
+        self.assertIn("no redactó el problema", (first.directory / "LEEME.md").read_text(encoding="utf-8"))
         updated = refresh(Project.load(self.directory), Registry.discover(), 1)
         self.assertNotIn("council", updated["blockers"])
         self.assertTrue((first.directory / INTERNAL / "council" / "proposal.md").is_file())
-        self.assertNotIn("Consejo de soluciones", (first.directory / "LEEME.md").read_text(encoding="utf-8"))
+        summary = (first.directory / "LEEME.md").read_text(encoding="utf-8")
+        self.assertNotIn("Consejo de soluciones", summary)
+        self.assertIn("Propuesta aceptada.", summary)
+        self.assertIn("keep the design", summary)
         second = self.simulate()
         self.assertIn("council", second.status["blockers"])
         self.assertIn("verify the anchorage",
@@ -81,6 +85,19 @@ class SimulationTest(unittest.TestCase):
     def test_grid_studies_are_refused_off_grid(self):
         with self.assertRaisesRegex(DependencyError, "ac-design"):
             self.simulate(system_type="off-grid")
+
+
+class FiguresTest(unittest.TestCase):
+    def test_progress_follows_the_numbers_of_each_area(self):
+        exchange = {"modules": [{"outputs": [
+            {"name": "layout.module_count", "value": 16},
+            {"name": "layout.areas", "value": [{"id": "S1", "name": "Roof", "modules": 12, "kwp": 5.4},
+                                               {"id": "S2", "name": "Roof 2", "modules": 4, "kwp": 1.8}]},
+            {"name": "dc.strings", "value": [{"string": "S1", "circuit_length_m": 22.3}]},
+            {"name": "flag", "value": True}]}]}
+        self.assertEqual(_figures(exchange), {"layout.module_count": 16, "layout.areas.S1.modules": 12,
+                                              "layout.areas.S1.kwp": 5.4, "layout.areas.S2.modules": 4,
+                                              "layout.areas.S2.kwp": 1.8})
 
 
 if __name__ == "__main__":

@@ -1,12 +1,30 @@
 import tempfile
 import unittest
 
-from pvharness.core.council import ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief
+from pvharness.core.council import (ACCEPTED, NOT_HELD, PROPOSED, REJECTED, Council, brief, problem_of,
+                                    without_problem)
 from pvharness.core.errors import CouncilError
 
 
 def text(idea, demand):
     return f"{idea}\n\n## New demands\n- {demand}"
+
+
+class ProblemSectionTest(unittest.TestCase):
+    PROBLEM = "The roof is unknown.\nThe load is invented."
+    SUMMARY = ("Keep it.\n\n## Problem\n" + PROBLEM + "\n\n## Solution\n- wait\n\n## New demands\n- state the slope")
+
+    def test_the_problem_is_taken_apart_from_the_proposal(self):
+        self.assertEqual(problem_of(self.SUMMARY), self.PROBLEM)
+        rest = without_problem(self.SUMMARY)
+        self.assertNotIn("roof is unknown", rest)
+        self.assertIn("## Solution", rest)
+        self.assertIn("state the slope", rest)
+
+    def test_a_proposal_without_problem_keeps_all_its_text(self):
+        plain = "Keep it.\n\n## New demands\n- a"
+        self.assertEqual(problem_of(plain), "")
+        self.assertEqual(without_problem(plain), plain)
 
 
 class CouncilTest(unittest.TestCase):

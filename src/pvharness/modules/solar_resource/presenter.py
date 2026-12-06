@@ -1,5 +1,9 @@
 """Presenter: study -> text of every template marker. No engineering calculation here."""
+from pathlib import Path
+
+from pvharness.core import clauses, language
 from pvharness.core.formatting import bold, cells, number
+from pvharness.core.storage import read_json
 
 LATEX_PERCENT = r"\;\%"
 
@@ -15,6 +19,11 @@ def signed(value):
     return ("+" if value >= 0 else "-") + number(abs(value), 1)
 
 
+def words():
+    """Generic wording of the study in the language of the report."""
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
+
+
 def compass_point(azimuth, names):
     return names[int((azimuth % 360) / 22.5 + 0.5) % 16]
 
@@ -27,9 +36,20 @@ class Presenter:
 
     def markers(self):
         values = {}
-        for part in (self._monthly, self._summary, self._sensitivity, self._verification, self._inputs):
+        for part in (self._monthly, self._summary, self._sensitivity, self._verification, self._inputs,
+                     self._figures):
             values.update(part())
+        values.update(clauses.render(words()["clauses"], values))  # a project may replace each one in its inputs
         return values
+
+    def _figures(self):
+        """Figure numbers follow the figures that exist: the site image is the project's own, so it is optional."""
+        text, image = words(), self.p.project.get("site_image")
+        first = 2 if image else 1
+        return {"FIG_AZIMUTH": str(first), "FIG_SEQUENCE": str(first + 1), "FIG_DISC": str(first + 2),
+                "FIG_MONTHLY": str(first + 3),
+                "SITE_FIGURE": text["site_figure"].format(IMAGE=image, NUMBER=1) if image else "",
+                "SITE_ANNEX": text["site_annex"].format(IMAGE=image) if image else ""}
 
     def _mean(self, getter):
         return sum(getter(m) * d for m, d in zip(self.study.months, self.days)) / 365.0

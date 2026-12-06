@@ -111,14 +111,29 @@
     "https://github.com/wind-python/windpowerlib"
    ]
   },
-    {
-      "id": "R-011",
-      "date": "2026-12-05",
-      "topic": "CFD solver on Windows, trial run",
-      "question": "Does the native Windows build run a serial 2D steady case without MS-MPI?",
-      "finding": "The v2606 MinGW installer (unsigned; MD5 equal to the one in the download server feed) installs silently per user. Without MS-MPI the solvers do not start until libPstream.dll is replaced by the shipped libPstream.dll-dummy. blockMesh, checkMesh and simpleFoam then run serially.",
-      "status": "verified",
-      "sources": ["https://dl.openfoam.com/source/latest/OpenFOAM-windows-mingw.exe", "https://sourceforge.net/projects/openfoam/rss?path=/v2606"]
-    }
-  ]
+  {
+   "id": "R-011",
+   "date": "2026-12-05",
+   "topic": "CFD solver on Windows, trial run",
+   "question": "Does the native Windows build run a serial 2D steady case without MS-MPI?",
+   "finding": "The v2606 MinGW installer (unsigned; MD5 equal to the one in the download server feed) installs silently per user. Without MS-MPI the solvers do not start until libPstream.dll is replaced by the shipped libPstream.dll-dummy. blockMesh, checkMesh and simpleFoam then run serially.",
+   "status": "verified",
+   "sources": [
+    "https://dl.openfoam.com/source/latest/OpenFOAM-windows-mingw.exe",
+    "https://sourceforge.net/projects/openfoam/rss?path=/v2606"
+   ]
+  },
+  {
+   "id": "R-012",
+   "date": "2026-12-06",
+   "topic": "Economic evaluation measures",
+   "question": "Do the formulas of the economic report match NREL/TP-462-5173?",
+   "finding": "Report checked on its rendered pages (cover, contents, pp. 39, 47-49, 52, 56): Short, Packey and Holt, March 1995. IRR is the rate that sets the net present value to zero (eq. 4-15, p. 52); levelised cost is total life-cycle cost over the discounted energy (eq. 4-6, p. 48); simple payback is the number of years needed to recover the cost (p. 56). The report uses them before tax and without financing. The net present value equation page was not read.",
+   "status": "verified",
+   "sources": [
+    "https://www.osti.gov/biblio/35391",
+    "https://docs.nlr.gov/docs/legosti/old/5173.pdf"
+   ]
+  }
+ ]
 }

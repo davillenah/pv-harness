@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Storage and autonomy of off-grid and hybrid systems (FV-MC-13)",
   "entry_point": "pvharness.modules.energy_storage.module:EnergyStorageModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "systems": ["off-grid", "hybrid"],
   "delivery": {"es": ["15_Almacenamiento_y_Autonomia", "FV-MC-13_Almacenamiento_y_Autonomia"],
                "en": ["15_Storage_and_Autonomy", "FV-MC-13_Storage_and_Autonomy"]},

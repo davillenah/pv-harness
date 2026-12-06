@@ -95,7 +95,8 @@ class PipelineTest(unittest.TestCase):
 
     def test_figures_and_static_assets_are_written(self):
         self.run_project(draw_figures=True)
-        for relative in ("solar-resource/assets/monthly_irradiation.png", "solar-resource/assets/azimut.png",
+        for relative in ("solar-resource/assets/monthly_irradiation.png", "solar-resource/assets/azimuth_plane.png",
+                         "solar-resource/assets/solar_sequence.png",
                          "module-selection/assets/mounting_configurations.png"):
             self.assertGreater((self.directory / ".pvharness" / "build" / relative).stat().st_size, 0, relative)
 
@@ -104,9 +105,9 @@ class PipelineTest(unittest.TestCase):
         addon.mkdir(parents=True)
         (addon / "__init__.py").write_text("", encoding="utf-8")
         (addon / "module.py").write_text(textwrap.dedent(PLUGIN), encoding="utf-8")
-        (addon / "template.md").write_text("Area: @@AREA@@", encoding="utf-8")
+        (addon / "template.es.md").write_text("Area: @@AREA@@", encoding="utf-8")
         write_json(addon / "manifest.json", {
-            "id": "area-addon", "version": "1.0.0", "title": "Area", "template": "template.md",
+            "id": "area-addon", "version": "1.0.0", "title": "Area", "template": "template.es.md",
             "entry_point": "area_addon_plugin.module:AreaModule",
             "requires": ["external.length"], "publishes": ["addon.area"]})
         other = Envelope.create("fire-protection", "p", "survey", "1.0.0", [Output("external.length", 10, "m")])

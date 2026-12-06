@@ -32,6 +32,7 @@ class Project:
     system_type: str = ON_GRID
     installation: object = None  # core.installation.Installation, when the project declares it
     synthetic_data: bool = False  # invented inputs: every report says so and stays open
+    template_prefix: str = ""  # optional set of templates, e.g. "AR-": modules without that set use their default
 
     @classmethod
     def load(cls, directory):
@@ -44,7 +45,8 @@ class Project:
                    tuple(directory / p for p in reader.raw("imports", [])),
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
                    reader.raw("publish", {}), directory, system,
-                   installation.parse(reader.raw("installation", None), system), _flag(reader, "synthetic_data"))
+                   installation.parse(reader.raw("installation", None), system), _flag(reader, "synthetic_data"),
+                   reader.text("template_prefix", ""))
 
     def inputs_path(self, module_id):
         return self.directory / "inputs" / f"{module_id}.json"

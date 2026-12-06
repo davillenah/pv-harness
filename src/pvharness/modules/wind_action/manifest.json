@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "title": "Wind action and fixings (FV-MC-04)",
   "entry_point": "pvharness.modules.wind_action.module:WindActionModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {"es": ["04_Viento_e_Inclinacion", "FV-MC-04_Viento_e_Inclinacion"],
                "en": ["04_Wind_and_Tilt", "FV-MC-04_Wind_and_Tilt"]},
   "installation": {"method": {"mounting": ["existing-structure", "carport"]}, "wording": {"mounting": ["existing-structure"], "country": ["AR"]}},

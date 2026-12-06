@@ -1,4 +1,6 @@
-"""Plan view of the array: module row with its breaks, and cross section with the overhang."""
+"""Plan view of the array: module row with its breaks and cross section, or the areas the user defined."""
+import math
+
 from pvharness.core.formatting import compact, number
 from pvharness.shared import diagrams
 from pvharness.shared.geometry import SpacedLayout, row_depth_and_step, row_starts
@@ -14,7 +16,43 @@ def _sequence(parameters, context, directory):
     return diagrams.flow(steps, directory, "layout_sequence")
 
 
-def draw(parameters, context, study, directory):
+def corners(placement, bearing_deg):
+    """East and north of the four corners of a placed module, for the bearing of its rows."""
+    bearing = math.radians(bearing_deg)
+    along, across = (math.sin(bearing), math.cos(bearing)), (math.cos(bearing), -math.sin(bearing))
+    half_along, half_across = placement["size_along_m"] / 2, placement["size_across_m"] / 2
+    return [tuple(centre + a * half_along * along[i] + c * half_across * across[i]
+                  for i, centre in enumerate((placement["east_m"], placement["north_m"])))
+            for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def _areas_plan(areas, adopted, directory):
+    """Plan of the modules where the user's areas put them, seen from above with north upwards."""
+    plt = diagrams.pyplot()
+    bearings = {a.id: a.row_bearing_deg for a in areas}
+    figure, axis = plt.subplots(figsize=(10, 6))
+    for placement in adopted.placements:
+        axis.add_patch(plt.Polygon(corners(placement, bearings[placement["area"]]), fc=MODULE, ec="white", lw=.3))
+    for zone in adopted.zones:
+        own = [p for p in adopted.placements if p["area"] == zone.id]
+        if own:
+            axis.text(sum(p["east_m"] for p in own) / len(own), max(p["north_m"] for p in own) + 1.0, zone.name,
+                      ha="center", fontsize=9)
+    axis.autoscale_view()
+    axis.set_aspect("equal")
+    axis.set_axisbelow(True)
+    axis.set_title(f"{adopted.count} · {number(adopted.kwp)} kWp", fontsize=10)
+    axis.set_xlabel("E [m]")
+    axis.set_ylabel("N [m]")
+    path = directory / FIGURE_NAME
+    figure.savefig(path, dpi=170, bbox_inches="tight")
+    plt.close(figure)
+    return path
+
+
+def draw(parameters, context, study, directory, adopted=None):
+    if adopted is not None and adopted.user_defined:
+        return [_areas_plan(parameters.areas, adopted, directory), _sequence(parameters, context, directory)]
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

@@ -8,6 +8,14 @@
 | State | **@@STATE@@** |
 | Open matters | @@OPEN@@ |
 
+# Problem
+
+@@PROBLEM@@
+
+# Proposal of the solution council
+
+@@PROPOSAL@@
+
 # Documents
 
 | **Folder** | **Document** | **Open matters** |

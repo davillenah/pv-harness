@@ -17,6 +17,7 @@ RECORD = "council.json"
 NOT_HELD, PROPOSED, ACCEPTED, REJECTED = "not_held", "proposed", "accepted", "rejected"
 DECISIONS = (ACCEPTED, REJECTED)
 DEMANDS_HEADING = "## new demands"
+PROBLEM_HEADING = "## problem"
 IDENTIFYING = "site."  # published values that locate the project never leave it
 CHECK = re.compile(r"\[check:\s*([A-Za-z0-9_.]+)\s*(<=|>=|==|<|>)\s*(-?\d+(?:\.\d+)?)\s*\]")
 OPENING = "[check"
@@ -34,6 +35,27 @@ def demands_of(summary):
         elif inside and line.startswith("- ") and line[2:].strip():
             found.append(line[2:].strip())
     return found
+
+
+def problem_of(summary):
+    """The text under the heading of the problem, or an empty string."""
+    return _block(summary, PROBLEM_HEADING)[0]
+
+
+def without_problem(summary):
+    """The proposal as the user reads it after the problem."""
+    return _block(summary, PROBLEM_HEADING)[1]
+
+
+def _block(summary, heading):
+    inside, block, rest = False, [], []
+    for line in summary.strip().splitlines():
+        if line.startswith("#"):
+            inside = line.strip().lower() == heading
+            if inside:
+                continue
+        (block if inside else rest).append(line)
+    return "\n".join(block).strip(), "\n".join(rest).strip()
 
 
 def _key(demand):

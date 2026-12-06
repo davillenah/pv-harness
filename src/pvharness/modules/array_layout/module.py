@@ -77,7 +77,7 @@ class ArrayLayoutModule(Module):
         return record.build(p, results.context, results.study, results.plan)
 
     def figures(self, p, results, directory):
-        return figures.draw(p, results.context, results.study, directory)
+        return figures.draw(p, results.context, results.study, directory, results.plan)
 
     def blockers(self, p, results):
         others = [z.name for z in results.plan.zones if z.tilt_deg is not None]

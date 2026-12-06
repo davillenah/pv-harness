@@ -31,11 +31,17 @@ class Manifest:
     reference_structure_only: bool = False  # the method ignores areas defined by the user
     may_omit: tuple = ()  # outputs left unpublished when there is no method for them
 
-    def template_for(self, language):
-        """The default template, or its translated sibling ``template.<language>.md``."""
-        if language == DEFAULT:
-            return self.template
-        path = self.template.with_name(f"{self.template.stem}.{language}{self.template.suffix}")
+    def template_for(self, language, prefix=""):
+        """The template of the language.
+
+        Every language has its own file, ``template.<language>.md``. A project may choose a set of
+        templates by prefix (``AR-template.es.md``); a module without that set keeps its default template.
+        """
+        stem = self.template.stem.removesuffix(f".{DEFAULT}")
+        path = self.template.with_name(f"{stem}.{language}{self.template.suffix}")
+        chosen = path.with_name(prefix + path.name)
+        if prefix and chosen.is_file():
+            path = chosen
         if not path.is_file():
             raise ManifestError(f"{self.id}: there is no {language!r} template")
         return path

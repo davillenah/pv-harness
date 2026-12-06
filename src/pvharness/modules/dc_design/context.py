@@ -15,6 +15,7 @@ class Context:
     conditions: dict
     electrical: dict
     module_count: int
+    own_planes: bool = False  # some surface has a tilt or azimuth of its own
 
 
 def build(r):
@@ -34,4 +35,5 @@ def build(r):
         if frame["user_defined"] else ()
     site = domain.Site(module, inverter, plan, r["layout.pitch"], r["structure.geometry"]["length_m"],
                        conditions["current_factor"], positions, frame["row_bearing_deg"])
-    return Context(site, sheet, unit, conditions, electrical, r["layout.module_count"])
+    own_planes = any("tilt_deg" in area for area in r.get("layout.areas", ()))
+    return Context(site, sheet, unit, conditions, electrical, r["layout.module_count"], own_planes)

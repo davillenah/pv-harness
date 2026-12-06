@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "Shading between rows (FV-MC-05-F)",
   "entry_point": "pvharness.modules.row_shading.module:RowShadingModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {
     "es": [
       "05_Sombras_entre_Filas",

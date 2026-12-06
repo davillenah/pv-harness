@@ -358,7 +358,6 @@
     "calculated",
     "coverage_headers",
     "degradation_headers",
-    "demand",
     "exceedance_headers",
     "figure",
     "inverters",
@@ -467,7 +466,6 @@
     }
    },
    "required": [
-    "demand",
     "pr_offsets",
     "usage_hours",
     "windows_h"

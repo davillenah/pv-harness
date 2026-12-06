@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "title": "Solar resource study (FV-MC-01)",
   "entry_point": "pvharness.modules.solar_resource.module:SolarResourceModule",
-  "template": "template.md",
+  "template": "template.es.md",
   "delivery": {"es": ["01_Recurso_Solar", "FV-MC-01_Estudio_del_Recurso_Solar"],
                "en": ["01_Solar_Resource", "FV-MC-01_Solar_Resource_Study"]},
-  "installation": {"wording": {"mounting": ["existing-structure"]}},
   "requires": [],
   "publishes": ["site.project", "site.mount_height", "solar.summary", "array.tilt", "array.azimuth", "array.albedo", "site.latitude", "site.longitude",
                 "solar.ghi_daily", "solar.poa_daily", "solar.poa_annual", "solar.optimum_tilt", "solar.monthly"]

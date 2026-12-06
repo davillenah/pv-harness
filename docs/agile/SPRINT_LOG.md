@@ -53,3 +53,13 @@
   mounting (CHG-027; CHG-063 partly).
 - Second audit of the corrections and fix of its findings (tracker wording, diagrams, earth limit, skip reasons,
   demand checks, undescribed hybrid); open: CHG-064.
+- Record keys in English, input structure warnings, invented data not handed over, DC open for other planes,
+  stricter earth requirement open (CHG-020, CHG-011, CHG-046; CHG-064, CHG-012, CHG-034 partly).
+- Layout plan drawn from user areas and a Poppler page renderer (CHG-014, CHG-021 partly).
+- Reference of the economic report checked against the document (CHG-006). Remaining items need user files,
+  verified methods or sources, a professional, or large new work.
+- Two simulations debated by the council, proposals waiting for the user; open: CHG-065, CHG-066.
+- Inverter comparison: superseded options left out, optional minimum DC/AC ratio, open matter for an oversized adoption (CHG-067); simulation summary shows the problem and the proposal.
+- MC-01: generic solar memo (one wording per language, project wording in its own clauses), azimuth and sequence figures drawn by the harness in both languages, optional site image with figure numbers that follow it (CHG-001, CHG-002, CHG-063 solar part, CHG-005 and CHG-031 solar part).
+- MC-01: neutral solar templates; previous wording kept as the AR- set, chosen by `project.template_prefix` (reference project uses it).
+- Templates: one file per language, `template.es.md` and `template.en.md` (manifests, registry, simulation delivery, tests, docs updated).

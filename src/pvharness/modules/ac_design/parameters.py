@@ -65,6 +65,7 @@ class Parameters:
     supply_cable: object = None  # SupplyCable; None: the bound is taken at the transformer terminals
     fault_voltage_factor: object = None  # of the standard in use; without it the estimate is no bound
     impedance_tolerance_pct: object = None
+    required_earth_ohm: object = None  # a stricter requirement of the owner or the specification
 
 
 def _cable(reader):
@@ -106,4 +107,5 @@ def parse(raw):
                  metering.number("ct_margin", 1, 3)),
         root.text("earthing_system"), root.number("nominal_voltage_v", 100), 
         root.section("output_text").data, _transformers(root), _supply_cable(root),
-        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20))
+        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20),
+        _optional(root, "required_earth_resistance_ohm", 0.1, 10000))

@@ -1,7 +1,11 @@
 """Figures of the study. matplotlib is imported lazily so that calculations do not need it."""
 import re
+from pathlib import Path
 
 import numpy as np
+
+from pvharness.core import language
+from pvharness.core.storage import read_json
 
 PLACEHOLDER = re.compile(r"\{(source|tilt|azimuth|percent)\}")
 DPI = 170
@@ -21,8 +25,81 @@ def _pyplot():
 def draw(parameters, study, directory):
     shown = dict(source=parameters.meteo["source"], tilt=f"{parameters.plane.tilt:.0f}",
                  azimuth=f"{parameters.plane.azimuth:.0f}")
+    labels = read_json(Path(__file__).parent / f"words.{language.current()}.json")["figure"]
     return [_monthly(parameters, study, directory / "monthly_irradiation.png", shown),
-            _disc(parameters, study, directory / "irradiation_disc.png", shown)]
+            _disc(parameters, study, directory / "irradiation_disc.png", shown),
+            _azimuth(parameters.plane.azimuth, directory / "azimuth_plane.png", labels),
+            _sequence(directory / "solar_sequence.png", labels)]
+
+
+def _azimuth(azimuth_deg, path, labels):
+    """Compass with the geographic North and the direction the plane faces, measured clockwise from the North."""
+    plt = _pyplot()
+    from matplotlib.patches import Arc, Rectangle
+    fig, ax = plt.subplots(figsize=(5.2, 5.2))
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_xlim(-1.45, 1.45)
+    ax.set_ylim(-1.35, 1.5)
+    ax.add_patch(plt.Circle((0, 0), 1.0, fill=False, ec="#94a3b8", lw=1.2))
+    heading = np.radians(azimuth_deg)
+    facing = np.array([np.sin(heading), np.cos(heading)])
+    ax.annotate("", xy=(0, 1.18), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color="#1e3a8a", lw=2.2))
+    ax.annotate("", xy=tuple(facing * 1.18), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color="#d9822b", lw=2.6))
+    for text, (x, y) in ((labels["north"], (0, 1.32)), (labels["east"], (1.2, 0)), (labels["south"], (0, -1.2)),
+                         (labels["west"], (-1.2, 0))):
+        ax.text(x, y, text, ha="center", va="center", fontsize=13, fontweight="bold", color="#0f172a")
+    start, end = sorted((90.0, 90.0 - azimuth_deg))
+    ax.add_patch(Arc((0, 0), 0.7, 0.7, theta1=start, theta2=end, color="#475569", lw=1.6))
+    middle = np.radians(90.0 - azimuth_deg / 2)
+    ax.text(0.58 * np.cos(middle), 0.58 * np.sin(middle), labels["azimuth_label"].format(azimuth=f"{azimuth_deg:.0f}"),
+            ha="center", va="center", fontsize=11, color="#475569",
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+    plane = Rectangle((-0.42, -0.04), 0.84, 0.08, fc="#3b82f6", ec="#1e3a8a", lw=1.0,
+                      transform=matplotlib_transform(ax, -azimuth_deg))
+    ax.add_patch(plane)
+    ax.text(0, -0.3, labels["plane_label"], ha="center", va="center", fontsize=10, color="#1e3a8a")
+    ax.set_title(labels["azimuth_title"], fontsize=11, pad=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=DPI)
+    plt.close(fig)
+    return path
+
+
+def matplotlib_transform(ax, angle_deg):
+    from matplotlib.transforms import Affine2D
+    return Affine2D().rotate_deg_around(0, 0, angle_deg) + ax.transData
+
+
+def _sequence(path, labels):
+    """The four stages of the calculation, drawn from the wording of the report."""
+    plt = _pyplot()
+    from matplotlib.patches import FancyBboxPatch
+    stages = labels["sequence_stages"]
+    colours = ("#a9bddb", "#a9bddb", "#8ecfcb", "#8ecfcb")
+    fig, ax = plt.subplots(figsize=(10, 6.2))
+    ax.axis("off")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    height, gap = 20.0, 6.67
+    for index, (title, steps) in enumerate(stages):
+        top = 100 - index * (height + gap)
+        ax.add_patch(FancyBboxPatch((2, top - height), 96, height, boxstyle="round,pad=0.4,rounding_size=2.5",
+                                    fc=colours[index], ec="none"))
+        ax.text(50, top - 4.2, title, ha="center", va="center", fontsize=11, fontweight="bold", color="#1e293b")
+        width = 96 / len(steps) - 2
+        for position, step in enumerate(steps):
+            left = 3 + position * (96 / len(steps))
+            ax.add_patch(FancyBboxPatch((left, top - height + 2.5), width, 8.5,
+                                        boxstyle="round,pad=0.3,rounding_size=2", fc="white", ec="#64748b", lw=1))
+            ax.text(left + width / 2, top - height + 6.75, step, ha="center", va="center", fontsize=8.6,
+                    color="#0f172a")
+        if index < len(stages) - 1:
+            ax.annotate("", xy=(50, top - height - gap + 0.8), xytext=(50, top - height - 0.4),
+                        arrowprops=dict(arrowstyle="-|>", color="#475569", lw=1.6))
+    fig.savefig(path, dpi=DPI, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return path
 
 
 def _monthly(parameters, study, path, shown):
