@@ -2,15 +2,9 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
-from pvharness.core.errors import ParameterError
-from pvharness.core.formatting import number
 from pvharness.core.module import Module
 from pvharness.modules.array_layout import context, domain, figures, parameters, plan, record
 from pvharness.modules.array_layout.presenter import Presenter
-from pvharness.shared import hourly
-from pvharness.shared.geometry import SpacedLayout
-from pvharness.shared.orientation import Landscape, Portrait
-from pvharness.shared.row_shading import annual_loss_pct
 
 
 @dataclass(frozen=True)
@@ -18,17 +12,6 @@ class Results:
     context: context.Context
     study: domain.Study
     plan: plan.Plan
-
-
-def row_loss_pct(results):
-    """Direct irradiation lost between spaced rows of the reference surface, or None when rows are coplanar."""
-    context, chosen = results.context, results.study.chosen
-    if not isinstance(chosen.layout, SpacedLayout) or not context.months:
-        return None
-    plane = hourly.Plane(context.latitude, context.tilt, context.azimuth, context.albedo)
-    slope = Portrait().sides(context.module)[1] if chosen.orientation == Portrait.name \
-        else Landscape().sides(context.module)[1]
-    return annual_loss_pct(context.months, plane, slope, chosen.layout.row_step_m, chosen.layout.rows)
 
 
 def design_data(results):
@@ -51,15 +34,14 @@ class ArrayLayoutModule(Module):
 
     def compute(self, p, requirements):
         c = context.build(requirements)
-        study = domain.compare(c.module, p.reference_module, c.geometry, c.tilt, c.configuration)
-        if c.geometry.spacing and "row_shading" not in p.text["areas"]:
-            raise ParameterError("array-layout.output_text.areas.row_shading: required when rows are spaced")
+        study = domain.compare(c.module, p.reference_module, c.geometry, c.tilt)
         return Results(c, study, plan.build(p.areas, c, study, p.text["areas"]["structure"]))
 
     def outputs(self, p, results):
         study, chosen = results.study, results.study.chosen
         result, adopted = chosen.layout, results.plan
         return [Output("layout.option", study.adopted, "-"),
+                Output("layout.configuration", chosen.orientation, "-"),
                 Output("layout.module_count", adopted.count, "-"),
                 Output("layout.dc_power", adopted.kwp, "kWp"),
                 Output("layout.pitch", chosen.pitch_m, "m"),
@@ -82,9 +64,6 @@ class ArrayLayoutModule(Module):
     def blockers(self, p, results):
         others = [z.name for z in results.plan.zones if z.tilt_deg is not None]
         matters = [p.text["areas"]["other_planes"].format(areas=", ".join(others))] if others else []
-        loss = row_loss_pct(results)
-        if loss is not None:
-            matters.append(p.text["areas"]["row_shading"].format(loss=number(loss)))
         return matters
 
     def warnings(self, p, results):

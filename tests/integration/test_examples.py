@@ -13,14 +13,14 @@ from pvharness.core.storage import read_json
 from tests.support import edit_json
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
-BASE = {"solar-resource", "module-selection", "array-layout"}
+BASE = {"solar-resource", "design-basis", "module-fit", "module-selection", "array-layout"}
 DESIGN = {"site-losses", "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE | DESIGN | {"surface-planes"}, set()),
     "commercial-flat-roof": (BASE | DESIGN | {"row-shading"}, set()),
     "ground-mounted": (BASE | DESIGN | {"row-shading"}, set()),
     "carport": (BASE, {"shading"}),
-    "ground-tracker": ({"solar-resource", "module-selection", "tracker-geometry", "inverter-selection"}, set()),
+    "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry", "inverter-selection"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
 
@@ -53,7 +53,9 @@ class ExampleSimulationTest(unittest.TestCase):
             summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
             self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())
-            self.assertEqual(len(list(done.directory.glob("0*"))), 3)
+            self.assertEqual(len(list(done.directory.glob("0*"))), 5)
+            self.assertTrue((done.directory / "02_Ajuste_Fisico_de_Modulos").exists())
+            self.assertTrue((done.directory / "03_Seleccion_de_Modulos").exists())
             self.assertIn("mounting carport", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
 
@@ -68,11 +70,12 @@ class SurfacesAndRowsTest(unittest.TestCase):
             self.assertGreater(len(rows), 1)
             self.assertGreater(rows[1] - rows[0], depth * 1.3)
 
-    def test_the_shade_between_rows_is_stated(self):
+    def test_the_shade_between_rows_is_stated_by_its_own_study_only(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("ground-mounted", "en", temp)
-            layout = next(r for r in reports if r.module_id == "array-layout")
-            self.assertTrue(any("annual in-plane irradiation" in b for b in layout.blockers))
+            found = {r.module_id: r for r in reports}
+            self.assertFalse([b for b in found["array-layout"].blockers if "annual in-plane irradiation" in b])
+            self.assertTrue(found["row-shading"].blockers)
 
     def test_each_surface_keeps_its_plane_and_stays_open(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -192,7 +192,7 @@ The rails are located at ±@@RAIL_HALF_SPACING@@ m from the structure axis, agai
 
 ## Verification against the module capacity
 
-This is the verification deferred in report FV-MC-02. The adopted module (@@MODULE_MODEL@@) reports a rear test load of @@REAR_TEST_PA@@ Pa and a front one of @@FRONT_TEST_PA@@ Pa. According to IEC 61215, with a safety factor of @@SAFETY_FACTOR@@, they are equivalent to design loads of @@REAR_DESIGN_PA@@ Pa and @@FRONT_DESIGN_PA@@ Pa, with clamping in the zone at 1/4 of the length. This interpretation must be confirmed with the manufacturer datasheet.
+This is the verification deferred in report FV-MC-03. The adopted module (@@MODULE_MODEL@@) reports a rear test load of @@REAR_TEST_PA@@ Pa and a front one of @@FRONT_TEST_PA@@ Pa. According to IEC 61215, with a safety factor of @@SAFETY_FACTOR@@, they are equivalent to design loads of @@REAR_DESIGN_PA@@ Pa and @@FRONT_DESIGN_PA@@ Pa, with clamping in the zone at 1/4 of the length. This interpretation must be confirmed with the manufacturer datasheet.
 
 | **Condition** | **Equivalent service pressure [kPa]** | **Design capacity [kPa]** | **Result** |
 |---|---|---|---|

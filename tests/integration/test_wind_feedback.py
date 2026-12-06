@@ -20,7 +20,7 @@ class WindFeedbackTest(unittest.TestCase):
                     if candidate["id"] == "M-02":
                         candidate.update(rear_test_load_pa=9000, front_test_load_pa=9000)
 
-            edit_json(directory / "inputs" / "module-selection.json", strong_module)
+            edit_json(directory / "inputs" / "module-fit.json", strong_module)
             edit_json(directory / "inputs" / "wind-action.json",
                       lambda d: d["tilt_policy"].update(max_structure_uplift_kn=1000))
             transport = ReplayTransport()

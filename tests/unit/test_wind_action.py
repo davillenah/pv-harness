@@ -8,10 +8,17 @@ from pvharness.modules.wind_action.module import Results, WindActionModule
 from tests.support import raw_inputs
 
 
+SAFETY_FACTOR = 1.5  # of the design basis: the wind inputs no longer carry their own
+
+
+def placed(p, factor=SAFETY_FACTOR):
+    return dataclasses.replace(p, fixing=dataclasses.replace(p.fixing, safety_factor=factor))
+
+
 def parse(**policy):
     raw = raw_inputs("wind-action")
     raw["tilt_policy"].update(policy)
-    return parameters.parse(raw)
+    return placed(parameters.parse(raw))
 
 
 def study_of(p, a):
@@ -20,6 +27,32 @@ def study_of(p, a):
 
 def array(tilt=10.0, rear=2400, front=5400):
     return domain.Array(tilt, 114, 294.5, 2.278, 2.2434, 1.154, 2.583252, 27.5, rear, front)
+
+
+class SafetyFactorTest(unittest.TestCase):
+    def test_the_inputs_have_no_safety_factor_of_their_own(self):
+        self.assertNotIn("safety_factor", raw_inputs("wind-action")["fixing"])
+        self.assertIsNone(parameters.parse(raw_inputs("wind-action")).fixing.safety_factor)
+
+    def test_the_factor_of_the_design_basis_sets_the_required_test_load(self):
+        required = {}
+        for factor in (1.5, 2.0):
+            p = parse()
+            module, requirements = WindActionModule(), self.requirements(factor)
+            results = module.compute(dataclasses.replace(p, fixing=dataclasses.replace(p.fixing, safety_factor=None)),
+                                     requirements)
+            required[factor] = {o.name: o.value for o in module.outputs(p, results)}["wind.required_rear_test_load"]
+        self.assertAlmostEqual(required[2.0] / required[1.5], 2.0 / 1.5)
+
+    @staticmethod
+    def requirements(factor):
+        return {"array.tilt": 10.0, "array.azimuth": 180.0, "layout.configuration": "Portrait",
+                "solar.optimum_tilt": 30.0, "pv_module.model": "X", "pv_module.weight": 27.5,
+                "pv_module.length": 2.278, "pv_module.width": 1.134, "pv_module.mechanical": {},
+                "layout.module_count": 114, "layout.module_area": 294.5, "layout.projected_width": 2.2434,
+                "layout.pitch": 1.154, "layout.overhang_per_side": 0.1,
+                "structure.geometry": {"length_m": 30.0, "width_m": 10.0},
+                "design.conditions": {"load_safety_factor": factor}}
 
 
 class WindTest(unittest.TestCase):
@@ -77,7 +110,7 @@ class WindTest(unittest.TestCase):
         module = WindActionModule.__new__(WindActionModule)
         for acceptance, expected in (("", 1), ("accepted by the professional in charge", 0)):
             raw["figure_limits"]["range_acceptance"] = acceptance
-            p = parameters.parse(raw)
+            p = placed(parameters.parse(raw))
             results = Results(None, study_of(p, array()))
             self.assertEqual(len(module.blockers(p, results)), expected)
 

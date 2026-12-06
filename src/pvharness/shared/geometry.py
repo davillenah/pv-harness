@@ -46,6 +46,11 @@ class SpacedLayout(Layout):
     row_step_m: float = 0.0
 
 
+def layout_from(data):
+    """The layout of one orientation from its published values."""
+    return SpacedLayout(**data) if "row_step_m" in data else Layout(**data)
+
+
 def row_depth_and_step(result, geometry):
     """Horizontal depth of one row and distance between the front edges of two rows."""
     if isinstance(result, SpacedLayout):

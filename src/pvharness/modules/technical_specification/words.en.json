@@ -1,0 +1,6 @@
+{
+  "earth_source_loop": "because the earthing arrangement sets no electrode resistance limit: protection is verified by the fault-loop impedance (Zs × Ia ≤ U0)",
+  "conditions": {
+    "no_wind": "**Wind:** the wind action was not studied: the wind loads and the capacity of the module remain to be established."
+  }
+}

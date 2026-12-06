@@ -1,0 +1,10 @@
+{
+  "dash": "–",
+  "rows_coplanar": "The rows are coplanar: no spacing between tilted rows.",
+  "rows_pitch": "Tilted rows are spaced with a declared pitch of {pitch} m.",
+  "rows_hours": "Tilted rows are spaced so that there is no mutual shade {hours} h either side of solar noon on the winter solstice.",
+  "thermal_model": {
+    "nmot": "NMOT of the datasheet",
+    "sapm": "heat-loss set of the mounting (SAPM)"
+  }
+}

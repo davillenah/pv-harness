@@ -50,7 +50,7 @@ class Fixing:
     continuity_factor: float
     support_spans_modules: tuple
     rails_per_row: int
-    safety_factor: float
+    safety_factor: float = None  # taken from the design basis (load_safety_factor), not from these inputs
 
 
 @dataclass(frozen=True)
@@ -125,8 +125,7 @@ def parse(raw):
     f, s = root.section("fixing"), root.section("site")
     fixing = Fixing(f.number("friction_coefficient", 0, 1), f.number("accessory_load_kpa", 0, 2),
                     f.integer("friction_surfaces", 1, 2), f.number("continuity_factor", 1, 2),
-                    tuple(f.series("support_spans_modules")), f.integer("rails_per_row", 2, 6),
-                    f.number("safety_factor", 1, 3))
+                    tuple(f.series("support_spans_modules")), f.integer("rails_per_row", 2, 6))
     coefficients = root.section("coefficients")
     limit = root.section("tilt_policy").raw("max_structure_uplift_kn", None)
     return Parameters(_climate(root.section("climate")), s.number("structure_height_m", 0, 200),

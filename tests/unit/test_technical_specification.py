@@ -22,6 +22,16 @@ class TechnicalSpecificationTest(unittest.TestCase):
         self.assertEqual(domain.earth_limit(166.7, None), (166.7, False))
         self.assertEqual(domain.earth_limit(5.0, 10), (5.0, False))
 
+    def test_an_arrangement_without_limit_leaves_only_the_owner_requirement(self):
+        self.assertEqual(domain.earth_limit(None, 10), (10, True))
+        self.assertEqual(domain.earth_limit(None, None), (None, False))
+        study = domain.run(parse(short_circuit_confirmed=True), domain.Design(True, None, 0, 0))
+        self.assertEqual((study.earth_limit_ohm, study.open_conditions), (None, ()))
+
+    def test_a_wind_study_that_was_not_made_is_an_open_condition_of_its_own(self):
+        study = domain.run(parse(short_circuit_confirmed=True), domain.Design(None, 166.7, 0, 0))
+        self.assertEqual(study.open_conditions, ("no_wind",))
+
     def test_unresolved_matters_stay_open(self):
         study = domain.run(parse(terms=dict(TERMS, execution_days=None), max_earth_resistance_ohm=10),
                            domain.Design(False, 166.7, 3, 2))

@@ -16,7 +16,7 @@ The project requirements and the characteristics of the candidate equipment are 
 
 | **Requirement** | **Value** |
 |---|---|
-| Array | @@N@@ modules of @@MODULE_POWER@@ Wp = @@KWP@@ kWp (FV-MC-03) |
+| Array | @@N@@ modules of @@MODULE_POWER@@ Wp = @@KWP@@ kWp (FV-MC-03-L) |
 | Grid connection | @@GRID@@ |
 @@CLAUSE_REGIME@@
 | Main load | @@LOAD@@ |

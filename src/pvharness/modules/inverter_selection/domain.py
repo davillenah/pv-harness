@@ -1,4 +1,6 @@
-"""Comparison of inverter configurations and clipping estimate. Pure functions."""
+"""Comparison of inverter configurations and clipping estimate. Pure functions.
+
+Same model as the module selection (FV-MC-03): a catalogue of candidates, eligibility, a ranking and the adopted one."""
 from dataclasses import dataclass
 
 import numpy as np

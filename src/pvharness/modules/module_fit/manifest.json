@@ -1,0 +1,14 @@
+{
+  "id": "module-fit",
+  "version": "1.0.0",
+  "title": "Physical fit of the candidate modules (FV-MC-02)",
+  "question": "How does each candidate module physically fit the structure?",
+  "entry_point": "pvharness.modules.module_fit.module:ModuleFitModule",
+  "template": "template.es.md",
+  "delivery": {"es": ["02_Ajuste_Fisico_de_Modulos", "FV-MC-02_Ajuste_Fisico_de_Modulos"],
+               "en": ["02_Module_Fit", "FV-MC-02_Module_Fit"]},
+  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "tracker"]}, "wording": {"mounting": ["existing-structure"]}},
+  "requires": ["array.tilt", "structure.geometry"],
+  "optional": ["installation.mounting"],
+  "publishes": ["catalogue.modules", "fit.modules"]
+}

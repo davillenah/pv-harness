@@ -1,0 +1,16 @@
+{
+  "geometry": {
+    "mounting_type": "On a flat roof"
+  },
+  "country": "Example country",
+  "grid": {
+    "requirement": "Three-phase 400 V, 50 Hz",
+    "short": "Three-phase 400 V, 50 Hz",
+    "specification": "3Ph+N 400 V, 50 Hz",
+    "board": "3Ph+N 400 V"
+  },
+  "load": {
+    "name": "Site demand",
+    "short_name": "Site"
+  }
+}

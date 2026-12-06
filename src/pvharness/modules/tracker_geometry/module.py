@@ -74,6 +74,10 @@ class TrackerGeometryModule(Module):
                                                 max_rotation_deg=p.max_rotation_deg, gcr=f.gcr,
                                                 backtracking=p.backtracking, cross_slope_deg=p.cross_axis_slope_deg),
                        "-", "input"),
+                # the same names the array layout publishes: a tracker states those it can state truthfully
+                Output("layout.pitch", f.pitch_m, "m"), Output("layout.configuration", results.orientation.name, "-"),
+                Output("layout.frame", dict(origin="start of the tracker field", east="x", north="y",
+                                            row_bearing_deg=p.axis_azimuth_deg, user_defined=False), "-"),
                 Output("planes.loss", (1 - self._yearly(results.tracker_daily, results) / self._yearly(results.base_daily, results)) * 100, "%"),
                 Output("planes.monthly_ratio", [m / b for m, b in zip(results.tracker_daily, results.base_daily)], "-")]
 

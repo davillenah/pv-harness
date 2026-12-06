@@ -24,14 +24,8 @@
   ],
   "dash": "–",
   "clauses": {
-    "row_method_plain": "The rows are coplanar: the distance $s$ between the front edges of two rows is the horizontal projection of the transverse side plus the gap between modules, $s = a_t \\cos\\beta + g$.",
-    "row_method_spaced": "The tilted rows stand on a horizontal surface and are spaced so that one does not shade the next: the distance between the front edges of two rows is $s = p = {SELECTED_ROW_STEP}$ m, {SPACING_BASIS}.",
     "cell_nmot": "$$ T_{{c,max}} = T_{{amb,max}} + \\frac{{NMOT - T_{{NMOT}}}}{{G_{{NMOT}}}} \\cdot G + \\Delta T_{{mont}} $$\n\nwhere the reference temperature and irradiance of the NMOT test are {NMOT_AMBIENT} °C and {NMOT_IRRADIANCE} W/m².",
     "cell_sapm": "$$ T_{{c,max}} = G\\,e^{{a + b\\,v}} + T_{{amb,max}} + \\frac{{G}}{{1000}}\\,\\Delta T + \\Delta T_{{mont}} $$\n\nwhere $a = {THERMAL_A}$, $b = {THERMAL_B}$ and $\\Delta T = {THERMAL_DT}$ °C are the coefficients of the mounting ({THERMAL_SOURCE}) and $v = {WIND_SPEED}$ m/s is the design wind speed over the modules."
-  },
-  "spacing_basis": {
-    "pitch": "the pitch declared in the project",
-    "hours": "calculated so that there is no mutual shade {NO_SHADE_HOURS} h either side of solar noon on the winter solstice"
   },
   "load_basis": {
     "declared": "The design loads of the site declared in the project are {DESIGN_LOAD_FRONT} Pa on the front and {DESIGN_LOAD_REAR} Pa on the rear; the design capacity of the module must cover them to be eligible.",

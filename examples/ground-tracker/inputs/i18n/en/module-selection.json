@@ -1,19 +1,4 @@
 {
-  "geometry": {
-    "mounting_type": "Ground mounted"
-  },
-  "candidates": [
-    {
-      "technology": "N-type, 120 half cells",
-      "cells": "120 half cells",
-      "source": "Synthetic example data"
-    },
-    {
-      "technology": "N-type, 120 half cells",
-      "cells": "120 half cells",
-      "source": "Synthetic example data"
-    }
-  ],
   "output_text": {
     "status": {
       "yes": "Verified",

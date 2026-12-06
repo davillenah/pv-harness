@@ -1,14 +1,4 @@
 {
-  "grid": {
-    "requirement": "Single-phase 230 V, 50 Hz",
-    "short": "Single-phase 230 V, 50 Hz",
-    "specification": "1Ph+N 230 V, 50 Hz",
-    "board": "1Ph+N 230 V"
-  },
-  "load": {
-    "name": "Household demand",
-    "short_name": "House"
-  },
   "output_text": {
     "availability": "Synthetic example data.",
     "common_features": "Both models have a single-phase 230 V output.",
@@ -155,6 +145,5 @@
       "future": "Ready, no bank at this stage",
       "no_export": "net flow\n(surplus to the grid)"
     }
-  },
-  "country": "Example country"
+  }
 }

@@ -10,7 +10,7 @@ El resultado final del estudio es la configuración de los strings, la sección 
 
 # Datos de diseño
 
-El diseño de continua parte de las características eléctricas del módulo adoptado en la memoria FV-MC-02 y de los límites de entrada del inversor seleccionado en la memoria FV-MC-06. Ambos conjuntos de datos se resumen a continuación.
+El diseño de continua parte de las características eléctricas del módulo adoptado en la memoria FV-MC-03 y de los límites de entrada del inversor seleccionado en la memoria FV-MC-06. Ambos conjuntos de datos se resumen a continuación.
 
 ## Módulo
 
@@ -24,7 +24,7 @@ El diseño de continua parte de las características eléctricas del módulo ado
 | Tensión máxima del sistema | @@SYSTEM_V@@ V CC |
 | Temperatura ambiente de diseño, máx. / mín. | @@T_MAX@@ / @@T_MIN@@ °C |
 
-Valores derivados (FV-MC-02): $V_{oc}$ a @@T_MIN@@ °C = @@VOC_COLD@@ V; $V_{mp}$ a @@T_MIN@@ °C = @@VMP_COLD@@ V; $V_{mp}$ con celda a @@T_CELL@@ °C = @@VMP_HOT@@ V.
+Valores derivados (FV-MC-03): $V_{oc}$ a @@T_MIN@@ °C = @@VOC_COLD@@ V; $V_{mp}$ a @@T_MIN@@ °C = @@VMP_COLD@@ V; $V_{mp}$ con celda a @@T_CELL@@ °C = @@VMP_HOT@@ V.
 
 ## Inversor
 

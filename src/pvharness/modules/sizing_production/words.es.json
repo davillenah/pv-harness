@@ -1,5 +1,11 @@
 {
   "obstacles": "La sombra de obstáculos cercanos no está evaluada: las cifras de producción no la descuentan.",
   "rows": "La sombra entre filas no está evaluada: las cifras de producción no la descuentan.",
-  "planes": "La irradiación mensual considera las superficies con otro plano; la pérdida por ángulo de incidencia, las sombras y el recorte del inversor se toman del plano de referencia."
+  "planes": "La irradiación mensual considera las superficies con otro plano; la pérdida por ángulo de incidencia, las sombras y el recorte del inversor se toman del plano de referencia.",
+  "no_load": {
+    "load": "Sin carga principal definida en el proyecto.",
+    "comment": "No hay una carga principal definida: no se estudia la cobertura de la demanda ni el autoconsumo.",
+    "table": "No hay una carga principal definida: este cuadro no se calcula.",
+    "figure": "Sin carga principal definida: este gráfico no se calcula."
+  }
 }

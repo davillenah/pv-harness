@@ -1,0 +1,30 @@
+{
+  "yes": "Sí",
+  "no": "No",
+  "orientation_headers": [
+    "Configuración",
+    "Descripción"
+  ],
+  "orientations": {
+    "Portrait": "Módulo vertical: el lado mayor es transversal a la dirección de la fila.",
+    "Landscape": "Módulo girado 90° respecto de Portrait: el lado mayor sigue la dirección de la fila."
+  },
+  "no_description": "Configuración declarada por el proyecto.",
+  "clauses": {
+    "row_method_plain": "Las filas son coplanares: la distancia $s$ entre los bordes frontales de dos filas es la proyección horizontal del lado transversal más la separación entre módulos, $s = a_t \\cos\\beta + g$.",
+    "row_method_spaced": "Las filas inclinadas se apoyan sobre una superficie horizontal y se separan para que una no sombree a la siguiente: la distancia entre los bordes frontales de dos filas es el paso $p$ de cada candidato y configuración (tabla de resultados), {SPACING_BASIS}."
+  },
+  "spacing_basis": {
+    "pitch": "con el paso declarado en el proyecto",
+    "hours": "calculado para que no haya sombra mutua {NO_SHADE_HOURS} h a cada lado del mediodía solar del solsticio de invierno"
+  },
+  "sentence": {
+    "fits": "{id}, {orientation}: {count} módulos de {length} × {width} mm caben en {rows} filas de {per_row} módulos; ancho proyectado {projected} m, voladizo {overhang} m por lado y holgura {end} m en cada extremo.",
+    "does_not_fit": "{id}, {orientation}: ningún módulo de {length} × {width} mm cabe en esta configuración (ancho proyectado {projected} m)."
+  },
+  "figure": {
+    "title": "Módulos que caben por candidato y configuración",
+    "candidate_axis": "Candidato",
+    "count_axis": "Módulos [-]"
+  }
+}

@@ -37,7 +37,7 @@ def gather(r):
     site = domain.Site(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"],
                        tuple(r["solar.monthly"]), r["layout.module_count"], r["layout.occupied_length"],
                        r["structure.geometry"]["length_m"], _placed(r))
-    return Inputs(site, r["array.configuration"], r["pv_module.length"], r["pv_module.width"],
+    return Inputs(site, r["layout.configuration"], r["pv_module.length"], r["pv_module.width"],
                   r["layout.high_edge_rise"])
 
 

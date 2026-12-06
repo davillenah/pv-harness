@@ -15,7 +15,7 @@ from pvharness.core.simulation import SIMULATIONS_VARIABLE, _figures, existing, 
 from pvharness.core.storage import read_json, write_json
 from tests.support import ROOT, copy_project, require_reference_project
 
-OFF_GRID = ("solar-resource", "module-selection", "array-layout", "wind-action", "shading", "energy-storage")
+OFF_GRID = ("solar-resource", "design-basis", "module-fit", "module-selection", "array-layout", "wind-action", "shading", "energy-storage")
 
 
 class SimulationTest(unittest.TestCase):
@@ -38,7 +38,7 @@ class SimulationTest(unittest.TestCase):
         first, second = self.simulate(), self.simulate()
         self.assertEqual((first.directory.name, second.directory.name), ("sim-001", "sim-002"))
         visible = sorted(p.name for p in second.directory.iterdir() if not p.name.startswith("."))
-        self.assertEqual(visible[0], "01_Recurso_Solar")
+        self.assertEqual(visible[:2], ["00_Bases_de_Diseno", "01_Recurso_Solar"])
         self.assertIn("14_Pliego_de_Especificaciones_Tecnicas", visible)
         self.assertEqual(visible[-1], "LEEME.md")
         for path in second.directory.rglob("*"):

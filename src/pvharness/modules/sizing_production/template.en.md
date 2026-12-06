@@ -33,10 +33,10 @@ The methodology determines the expected production and its uncertainty, projects
 
 The calculation sequence adopted is the following:
 
-![Calculation sequence for final sizing and production](./assets/production_sequence.png){ width=100% }
+![Calculation sequence for energy production](./assets/production_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figure 1. Calculation sequence for final sizing and production.
+Figure 1. Calculation sequence for energy production.
 :::
 
 Each stage uses earlier results: the monthly production feeds the uncertainty and degradation analyses, and the load use profile determines the usable fraction.
@@ -203,7 +203,7 @@ The @@KWP@@ kWp array produces @@E0@@ kWh in the first year (P50), with an actua
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- Reports FV-MC-01, FV-MC-03, FV-MC-05, FV-MC-06, FV-MC-07 and FV-MC-08 of this project.
+- Reports FV-MC-01, FV-MC-03-L, FV-MC-05, FV-MC-06, FV-MC-07 and FV-MC-08 of this project.
 
 # Annexes
 
@@ -238,7 +238,7 @@ The @@KWP@@ kWp array produces @@E0@@ kWh in the first year (P50), with an actua
 
 ### Calculation diagrams
 
-![Calculation sequence for final sizing and production](./assets/production_sequence.png)
+![Calculation sequence for energy production](./assets/production_sequence.png)
 
 ## Annex C - Variable traceability
 

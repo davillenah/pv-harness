@@ -39,21 +39,7 @@ class Losses:
 
 
 @dataclass(frozen=True)
-class Load:
-    name: str
-    short_name: str
-    power_kw: float
-    # conversion efficiency and power factor at the supply; None when the declared power is the supply power
-    efficiency: object = None
-    power_factor: object = None
-    voltage_range_v: object = None  # (lowest, highest) supply voltage the load accepts
-
-
-@dataclass(frozen=True)
 class Parameters:
-    country: str
-    grid: dict
-    load: Load
     losses: Losses
     max_dc_ac: float
     specification: dict
@@ -61,6 +47,9 @@ class Parameters:
     configurations: tuple
     text: dict
     min_dc_ac: float = None
+    country: object = None  # the site data of the design basis, set when the study runs
+    grid: object = None
+    load: object = None
 
 
 def _inverter(reader):
@@ -80,28 +69,15 @@ def _configuration(reader, catalogue):
                          reader.integer("removed_modules", 0))
 
 
-def _load(reader):
-    optional = {name: reader.number(name, 0.5, 1) for name in ("efficiency", "power_factor")
-                if reader.raw(name, None) is not None}
-    if reader.raw("voltage_range_v", None) is not None:
-        low, high = reader.series("voltage_range_v", 2)
-        if not 0 < low < high:
-            raise ParameterError("inverter-selection.load.voltage_range_v: give the lowest and then the highest")
-        optional["voltage_range_v"] = (low, high)
-    return Load(reader.text("name"), reader.text("short_name"), reader.number("power_kw", 0.1), **optional)
-
-
 def parse(raw):
     root = ParameterReader(raw, "inverter-selection")
     inverters = tuple(_inverter(item) for item in root.items("inverters"))
     catalogue = {i.id: i for i in inverters}
     configurations = tuple(_configuration(item, catalogue) for item in root.items("configurations"))
-    load, losses = root.section("load"), root.section("losses")
+    losses = root.section("losses")
     max_ratio = root.number("max_dc_ac", 1, 2)
     min_ratio = root.number("min_dc_ac", 0.3, max_ratio, None) if root.raw("min_dc_ac", None) is not None else None
     return Parameters(
-        root.text("country"), root.section("grid").data,
-        _load(load),
         Losses(losses.number("dc_factor", 0.5, 1), losses.number("cell_rise_k", 0, 20),
                losses.number("irradiance_boost", 1, 1.5)),
         max_ratio, root.section("specification").data, inverters, configurations,

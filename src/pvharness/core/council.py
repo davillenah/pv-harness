@@ -18,7 +18,7 @@ NOT_HELD, PROPOSED, ACCEPTED, REJECTED = "not_held", "proposed", "accepted", "re
 DECISIONS = (ACCEPTED, REJECTED)
 DEMANDS_HEADING = "## new demands"
 PROBLEM_HEADING = "## problem"
-IDENTIFYING = "site."  # published values that locate the project never leave it
+IDENTIFYING = ("site.", "grid.country")  # published values that locate the project never leave it
 CHECK = re.compile(r"\[check:\s*([A-Za-z0-9_.]+)\s*(<=|>=|==|<|>)\s*(-?\d+(?:\.\d+)?)\s*\]")
 OPENING = "[check"
 COMPARISONS = {"<=": operator.le, ">=": operator.ge, "==": operator.eq, "<": operator.lt, ">": operator.gt}

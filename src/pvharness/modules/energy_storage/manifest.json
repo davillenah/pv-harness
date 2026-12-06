@@ -2,6 +2,7 @@
   "id": "energy-storage",
   "version": "1.0.0",
   "title": "Storage and autonomy of off-grid and hybrid systems (FV-MC-13)",
+  "question": "How much storage gives the autonomy asked?",
   "entry_point": "pvharness.modules.energy_storage.module:EnergyStorageModule",
   "template": "template.es.md",
   "systems": ["off-grid", "hybrid"],

@@ -25,6 +25,15 @@ def save(figure, directory, name):
     return path
 
 
+def note(text, directory, name):
+    """A figure that only says why it has no data: the templates link every figure."""
+    plt = pyplot()
+    figure, axis = plt.subplots(figsize=(8.5, 2.2))
+    axis.axis("off")
+    axis.text(0.5, 0.5, text, ha="center", va="center", color=PALETTE["dark"])
+    return save(figure, directory, name)
+
+
 def canvas(width, height, x_max, y_max):
     """Empty drawing area without axes."""
     figure, axis = pyplot().subplots(figsize=(width, height))

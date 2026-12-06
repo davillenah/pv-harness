@@ -1,0 +1,16 @@
+{
+  "geometry": {
+    "mounting_type": "On a pitched roof"
+  },
+  "country": "Example country",
+  "grid": {
+    "requirement": "Single-phase 230 V, 50 Hz",
+    "short": "Single-phase 230 V, 50 Hz",
+    "specification": "1Ph+N 230 V, 50 Hz",
+    "board": "1Ph+N 230 V"
+  },
+  "load": {
+    "name": "Household demand",
+    "short_name": "House"
+  }
+}

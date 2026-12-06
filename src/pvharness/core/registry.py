@@ -30,6 +30,7 @@ class Manifest:
     installation: dict = field(default_factory=dict)  # method and wording constraints
     reference_structure_only: bool = False  # the method ignores areas defined by the user
     may_omit: tuple = ()  # outputs left unpublished when there is no method for them
+    question: str = ""  # the one question of engineering the module answers
 
     def template_for(self, language, prefix=""):
         """The template of the language.
@@ -74,7 +75,8 @@ def load_manifest(path):
                     tuple(data["requires"]), tuple(data["publishes"]), directory,
                     tuple(data.get("optional", ())), tuple(data.get("systems", ())),
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
-                    bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())))
+                    bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())),
+                    data.get("question", ""))
 
 
 class Registry:

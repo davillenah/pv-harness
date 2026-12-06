@@ -621,7 +621,7 @@ The values obtained are the irradiation incident on the collector plane under th
 
 Design assumptions adopted: tilt $\beta = @@TILT@@^\circ$ (wind criterion); albedo $\rho = @@ALBEDO@@$; azimuth $A = @@AZIMUTH@@^\circ$ measured from North towards East; $\bar H$ values from @@DATA_SOURCE@@ (@@DATA_PERIOD@@ average).
 
-The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report FV-MC-03 and of the later engineering reports.
+The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report FV-MC-03-L and of the later engineering reports.
 
 Consequently, the site has a solar resource suitable for photovoltaic distributed generation, with a stable energy availability throughout the year and behaviour consistent with the climate of the region.
 

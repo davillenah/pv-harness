@@ -2,6 +2,7 @@
   "id": "site-losses",
   "version": "1.0.0",
   "title": "Incidence and declared obstacle losses (FV-MC-05-S)",
+  "question": "How much energy is lost to incidence and to declared obstacles?",
   "entry_point": "pvharness.modules.site_losses.module:SiteLossesModule",
   "template": "template.es.md",
   "delivery": {
@@ -17,7 +18,6 @@
   "installation": {
     "method": {
       "mounting": [
-        "existing-structure",
         "pitched-roof",
         "flat-roof",
         "ground",

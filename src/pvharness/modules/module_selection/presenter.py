@@ -112,7 +112,7 @@ class Presenter:
     def _inputs(self):
         g, k = self.p.geometry, self.p.conditions
         return {
-            "AVAILABLE_LENGTH": compact(g.length_m), "AVAILABLE_WIDTH": compact(g.width_m),
+            "CANDIDATE_COUNT": str(len(self.p.candidates)), "AVAILABLE_LENGTH": compact(g.length_m), "AVAILABLE_WIDTH": compact(g.width_m),
             "MOUNTING_TYPE": g.mounting_type, "MODULE_GAP_MM": compact(g.gap_m * 1000), "TILT": compact(self.tilt),
             "MAX_OVERHANG": number(g.max_overhang_m), "MAX_ROWS": str(g.max_rows),
             "MANUAL_REMOVED_MODULES": str(g.modules_removed), "MARKET": self.p.market,
@@ -151,20 +151,12 @@ class Presenter:
             "SELECTED_END_CLEARANCE": number(chosen.end_clearance_m), "TIE_COUNT": str(len(ties)),
             "REMOVED_MODULES": str(chosen.removed), "SELECTED_SEGMENTS": str(chosen.segments),
             "SELECTED_BREAKS": str(chosen.expansion_breaks), "SELECTED_WALKWAYS": str(chosen.walkways),
-            "SELECTED_ROW_STEP": number(getattr(chosen, "row_step_m", 0.0)),
         }
 
     def _wording(self, values):
-        """Sentences that follow from the data of the project: the row spacing and the design loads."""
-        spacing, k = self.p.geometry.spacing, self.p.conditions
-        w = self.words
-        if spacing:
-            basis = (w["spacing_basis"]["pitch"] if spacing.pitch_m is not None
-                     else w["spacing_basis"]["hours"].format(NO_SHADE_HOURS=compact(spacing.no_shade_hours)))
-            values = {**values, "SPACING_BASIS": basis}
-        method = "row_method_spaced" if spacing else "row_method_plain"
-        out = clauses.render({"row_method": w["clauses"][method],
-                              "cell_temperature": w["clauses"]["cell_" + k.thermal_model]}, values)
+        """Sentences that follow from the data of the project: the cell temperature model and the design loads."""
+        k, w = self.p.conditions, self.words
+        out = clauses.render({"cell_temperature": w["clauses"]["cell_" + k.thermal_model]}, values)
         declared = k.design_load_front_pa is not None or k.design_load_rear_pa is not None
         kind = "declared" if declared else "none"
         shown = lambda load: w["dash"] if load is None else number(load, 0)

@@ -1,5 +1,5 @@
 """Plugin facade of the wind study."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.formatting import number
@@ -24,18 +24,19 @@ class Inputs:
 class Results:
     inputs: Inputs
     study: domain.Study
+    placed: object = None  # the parameters with the safety factor of the design basis
 
 
 def gather(r):
     """Translate published values into the vocabulary of this study."""
     length, width = r["pv_module.length"], r["pv_module.width"]
-    chord = length if r["array.configuration"] == "Portrait" else width
+    chord = length if r["layout.configuration"] == "Portrait" else width
     mechanical = r["pv_module.mechanical"]
     array = domain.Array(r["array.tilt"], r["layout.module_count"], r["layout.module_area"], chord,
                          r["layout.projected_width"], r["layout.pitch"], length * width, r["pv_module.weight"],
                          mechanical.get("rear_test_load_pa"), mechanical.get("front_test_load_pa"))
     geometry = r["structure.geometry"]
-    return Inputs(array, r["array.azimuth"], r["array.configuration"], r["pv_module.model"], geometry["length_m"],
+    return Inputs(array, r["array.azimuth"], r["layout.configuration"], r["pv_module.model"], geometry["length_m"],
                   geometry["width_m"], r["layout.overhang_per_side"], r["solar.optimum_tilt"])
 
 
@@ -45,7 +46,9 @@ class WindActionModule(Module):
 
     def compute(self, p, requirements):
         inputs = gather(requirements)
-        return Results(inputs, domain.run(p, inputs.array, inputs.length_m))
+        factor = requirements["design.conditions"]["load_safety_factor"]
+        placed = replace(p, fixing=replace(p.fixing, safety_factor=factor))
+        return Results(inputs, domain.run(placed, inputs.array, inputs.length_m), placed)
 
     def outputs(self, p, results):
         s = results.study
@@ -57,7 +60,7 @@ class WindActionModule(Module):
                 Output("wind.local_suction_max", edge, "kPa"),
                 Output("wind.local_pressure_max", s.capacity.down_max_kpa, "kPa"),
                 Output("wind.module_capacity_ok", s.capacity.all_ok, "-"),
-                Output("wind.required_rear_test_load", edge * p.fixing.safety_factor, "kPa"),
+                Output("wind.required_rear_test_load", edge * results.placed.fixing.safety_factor, "kPa"),
                 Output("wind.design_basis", dict(speed_m_s=p.climate.speed_m_s, exposure=p.exposure.adopted,
                                                  gust=p.climate.gust, height_m=p.structure_height_m,
                                                  risk_category=p.climate.risk_category,
@@ -69,14 +72,14 @@ class WindActionModule(Module):
                 Output("wind.self_weight", s.dead_load_kn, "kN")]
 
     def markers(self, p, results):
-        admissible = tilt_policy.admissible_tilts(p, results.inputs.array, results.study.qh_n_m2)
-        return Presenter(p, results.inputs, results.study, admissible).markers()
+        admissible = tilt_policy.admissible_tilts(results.placed, results.inputs.array, results.study.qh_n_m2)
+        return Presenter(results.placed, results.inputs, results.study, admissible).markers()
 
     def serialize(self, p, results):
-        return record.build(p, results.inputs.array, results.study)
+        return record.build(results.placed, results.inputs.array, results.study)
 
     def figures(self, p, results, directory):
-        return figures.draw(p, results.inputs, results.study, directory)
+        return figures.draw(results.placed, results.inputs, results.study, directory)
 
     def blockers(self, p, results):
         v = results.study.validity
@@ -85,7 +88,7 @@ class WindActionModule(Module):
         return [p.text["range"]["blocker"].format(ratio=number(v.height_ratio))]
 
     def proposals(self, p, results):
-        return tilt_policy.proposals(p, results.inputs.array, results.study.qh_n_m2, results.inputs.optimum_tilt)
+        return tilt_policy.proposals(results.placed, results.inputs.array, results.study.qh_n_m2, results.inputs.optimum_tilt)
 
     def warnings(self, p, results):
         notes = []

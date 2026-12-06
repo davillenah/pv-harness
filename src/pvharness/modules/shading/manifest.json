@@ -2,6 +2,7 @@
   "id": "shading",
   "version": "1.0.0",
   "title": "Shading and geometric losses (FV-MC-05)",
+  "question": "How much energy is lost to shade and incidence on a structure with obstacles?",
   "entry_point": "pvharness.modules.shading.module:ShadingModule",
   "template": "template.es.md",
   "delivery": {"es": ["05_Sombras_y_Perdidas", "FV-MC-05_Sombras_y_Perdidas_Geometricas"],
@@ -10,7 +11,7 @@
   "optional": ["layout.frame", "layout.placements"],
   "reference_structure_only": true,
   "requires": ["site.latitude", "array.tilt", "array.azimuth", "array.albedo", "solar.monthly", "layout.module_count",
-               "layout.occupied_length", "layout.high_edge_rise", "array.configuration", "pv_module.length",
+               "layout.occupied_length", "layout.high_edge_rise", "layout.configuration", "pv_module.length",
                "pv_module.width", "structure.geometry"],
   "publishes": ["shading.incidence_loss", "shading.obstacle_loss_min", "shading.obstacle_loss_max",
                 "shading.affected_modules", "shading.obstacle_loss", "shading.obstacles", "shading.height_losses"]

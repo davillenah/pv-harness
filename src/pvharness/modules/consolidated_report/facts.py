@@ -1,6 +1,7 @@
 """Values of the earlier studies that the wording may quote, as ``{name}`` fields."""
 import math
 
+from pvharness.core.errors import ParameterError
 from pvharness.core.formatting import compact, grouped, number
 
 MINUS = "−"
@@ -39,16 +40,17 @@ def _solar(r, text):
 
 def _modules(r, text):
     sheet, mechanical = r["pv_module.datasheet"], r["pv_module.mechanical"]
-    rating = r["wind.module_rating"]["rear_design_kpa"]
+    rating = r["wind.module_rating"]["rear_design_kpa"] if "wind.module_rating" in r else None
     rear = mechanical.get("rear_test_load_pa")
     return dict(brand=sheet["brand"], model=sheet["model"], pmax=compact(sheet["pmax_w"]), cells=sheet["cells"],
                 size="{} × {} × {}".format(*[compact(round(sheet[k] * 1000, 1))
                                              for k in ("length_m", "width_m", "thickness_m")]),
                 weight=number(sheet["weight_kg"], 1), system_voltage=compact(sheet["max_voltage_v"]),
-                modules=r["layout.module_count"], kwp=number(r["layout.dc_power"]),
+                modules=r["inverter.modules"], kwp=number(r["inverter.dc_power"]),
+                modules_supplied=r["layout.module_count"], kwp_supplied=number(r["layout.dc_power"]),
                 total_mass=grouped(sheet["weight_kg"] * r["layout.module_count"]),
                 rear_test="–" if rear is None else grouped(rear), rear="–" if rating is None else number(rating, 1),
-                option=r["layout.option"], orientation=text["orientations"][r["array.configuration"]],
+                option=r["layout.option"], orientation=text["orientations"][r["layout.configuration"]],
                 overhang=number(r["layout.overhang_per_side"]))
 
 
@@ -56,7 +58,16 @@ def _optional(r, name, decimals=1):
     return number(r[name], decimals) if name in r else "–"
 
 
+WIND_FIELDS = ("suction_a", "suction_b", "suction_c", "speed", "exposure", "qh", "uplift", "uplift_strength",
+               "downforce", "downforce_strength", "self_weight", "suction_max")
+
+
 def _wind(r, text):
+    # a study that was not made leaves a dash in the wording, and the report says it is open
+    loss = dict(loss_min=_optional(r, "shading.obstacle_loss_min"), loss_max=_optional(r, "shading.obstacle_loss_max"),
+                iam=_optional(r, "shading.incidence_loss"))
+    if "wind.design_basis" not in r:
+        return {**dict.fromkeys(WIND_FIELDS, "–"), **loss}
     zones, basis = r["wind.zones"], r["wind.design_basis"]
     values = {f"suction_{name.lower()}": number(zones[name]["suction_kpa"]) for name in ("A", "B", "C")}
     values.update(speed=compact(basis["speed_m_s"]), exposure=basis["exposure"],
@@ -66,21 +77,25 @@ def _wind(r, text):
                   downforce_strength=grouped(r["wind.global_downforce"] * basis["service_divisor"]),
                   self_weight=grouped(r["wind.self_weight"]), suction_max=number(r["wind.local_suction_max"]),
                   # a range exists only where obstacles were studied one by one
-                  loss_min=_optional(r, "shading.obstacle_loss_min"), loss_max=_optional(r, "shading.obstacle_loss_max"),
-                  iam=number(r["shading.incidence_loss"], 1))
+                  **loss)
     return values
+
+
+def _earth_limit(r):
+    """Only a TT arrangement has an electrode resistance limit: elsewhere the loop impedance is the criterion."""
+    return math.floor(r["ac.max_earth_resistance"]) if "ac.max_earth_resistance" in r else "–"
 
 
 def _electrical(r, text):
     unit, feeder, conditions = r["inverter.unit"], r["ac.feeder"], r["design.conditions"]
-    plan = r["array.string_plan"]
+    plan = r["dc.string_plan"]
     lengths = sorted({n for inverter in plan for n in inverter}, reverse=True)
     joined = str(lengths[0]) if len(lengths) == 1 else (
         ", ".join(str(n) for n in lengths[:-1]) + f" {text['and_word']} {lengths[-1]}")
     return dict(
         ambient_max=compact(conditions["ambient_max_c"]),
         ambient_min=compact(conditions["ambient_min_c"]).replace("-", MINUS),
-        grid=r["site.grid"]["short"], earthing=feeder["earthing"], voltage=compact(feeder["voltage_v"]),
+        grid=r["grid.profile"]["short"], earthing=feeder["earthing"], voltage=compact(feeder["voltage_v"]),
         icc=compact(feeder["short_circuit_ka"]), units=r["inverter.units"], inverter_brand=unit["brand"],
         inverter_model=unit["model"], power=compact(unit["pac_nom_kw"]), ac_power=compact(r["inverter.ac_power"]),
         ratio=number(r["inverter.dc_ac_ratio"]), inverter_height=compact(r["dc.inverter_height"]),
@@ -90,7 +105,18 @@ def _electrical(r, text):
         section_dc=compact(r["dc.section"]), drop_dc=number(r["dc.drop_max_pct"]),
         section_ac=compact(feeder["section_mm2"]), feeder_length=compact(feeder["length_m"]),
         breaker=compact(feeder["breaker_a"]), rcd=compact(feeder["rcd_ma"]), drop_ac=number(r["ac.drop_max_pct"]),
-        ct=r["ac.ct_ratio"], ra_max=math.floor(r["ac.max_earth_resistance"]))
+        ct=r["ac.ct_ratio"], ra_max=_earth_limit(r))
+
+
+def _self_use(r, text):
+    """Share of the production a load takes in the window of the wording; a dash when no load was studied."""
+    if "production.self_use" not in r:
+        return "–"
+    shares, window = r["production.self_use"], text["self_use_window"]
+    if window not in shares:
+        raise ParameterError(f"consolidated-report.output_text.self_use_window: {window!r} is not a window of "
+                             f"production.self_use ({', '.join(shares)})")
+    return number(shares[window] * 100, 0)
 
 
 def _production(r, text):
@@ -100,8 +126,7 @@ def _production(r, text):
                 energy=grouped(energy), energy_mwh=number(energy / 1000, 0),
                 specific_yield=grouped(r["production.specific_yield"]), p90=grouped(r["production.p90"]),
                 years=degradation["years"], last_energy=grouped(degradation["last_year_kwh"]),
-                self_use=number(r["production.self_use"][text["self_use_window"]] * 100, 0),
-                window=text["self_use_window"])
+                self_use=_self_use(r, text), window=text["self_use_window"])
 
 
 def build(requirements, text):

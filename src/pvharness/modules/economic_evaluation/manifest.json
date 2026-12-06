@@ -2,6 +2,7 @@
   "id": "economic-evaluation",
   "version": "1.0.0",
   "title": "Economic evaluation, internal use (FV-MC-10)",
+  "question": "Does the installation pay back?",
   "entry_point": "pvharness.modules.economic_evaluation.module:EconomicEvaluationModule",
   "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],

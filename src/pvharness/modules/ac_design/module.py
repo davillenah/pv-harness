@@ -28,12 +28,12 @@ class Results:
 
 
 def gather(r):
-    unit, load, grid, units = r["inverter.unit"], r["load.profile"], r["site.grid"], r["inverter.units"]
+    unit, load, grid, units = r["inverter.unit"], r["load.profile"], r["grid.profile"], r["inverter.units"]
     source = domain.Source(units, unit["iac_nom_a"], unit["iac_max_a"], grid["line_voltage_v"], load["power_kw"],
                            r.get("installation.phases", 3), load.get("efficiency", 1.0), load.get("power_factor", 1.0),
                            r.get("installation.connection", "zero-export") != "zero-export")
-    return Context(source, unit, load, grid, r["inverter.ac_power"], r["layout.module_count"],
-                   r["pv_module.datasheet"]["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["dc.inverter_height"],
+    return Context(source, unit, load, grid, r["inverter.ac_power"], r["inverter.modules"],
+                   r["pv_module.datasheet"]["pmax_w"], sum(len(i) for i in r["dc.string_plan"]), r["dc.inverter_height"],
                    r.get("installation.connection", "zero-export"))
 
 

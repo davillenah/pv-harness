@@ -1,5 +1,15 @@
 """Texts of the specification. Wording that depends on the project comes from the inputs."""
+from pathlib import Path
+
+from pvharness.core import language
 from pvharness.core.formatting import bold, compact, table_row
+from pvharness.core.storage import read_json
+
+DASH = "–"
+
+
+def words():
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
 
 
 class Presenter:
@@ -18,21 +28,31 @@ class Presenter:
             rows.append([label, self.text["undefined"] if value is None else f"{compact(value)} {unit}"])
         return self._table(self.text["term_headers"], rows)
 
+    def _earth_limit(self):
+        limit = self.study.earth_limit_ohm
+        return DASH if limit is None else compact(round(limit))
+
     def conditions(self):
         """Wording of every open condition."""
-        values = dict(self.context.values, EARTH_LIMIT=compact(self.study.earth_limit_ohm),
+        values = dict(self.context.values, EARTH_LIMIT=self._earth_limit(),
                       TERMS=self.study.undefined_terms, LISTS=self.context.design.pending_list_items,
                       REQUIREMENTS=self.context.design.open_requirements)
-        return [self.text["conditions"][key].format(**values) for key in self.study.open_conditions]
+        return [self._condition(key).format(**values) for key in self.study.open_conditions]
+
+    def _condition(self, key):
+        """The wording of the project, or the one of the harness for the matters no project can foresee."""
+        return self.text["conditions"].get(key) or words()["conditions"][key]
 
     def _numbered(self):
         listed = self.conditions()
         return "\n".join(f"{i}. {text}" for i, text in enumerate(listed, start=1)) or self.text["no_conditions"]
 
     def markers(self):
-        source = "owner" if self.study.owner_governs else "arrangement"
+        no_limit = self.study.earth_limit_ohm is None
+        source = words()["earth_source_loop"] if no_limit else self.text["earth_source"][
+            "owner" if self.study.owner_governs else "arrangement"]
         return {**self.context.values,
-                "EARTH_LIMIT": compact(round(self.study.earth_limit_ohm)),
-                "EARTH_SOURCE": self.text["earth_source"][source],
+                "EARTH_LIMIT": self._earth_limit(),
+                "EARTH_SOURCE": source,
                 "ISSUE_STATEMENT": self.text["issue"][self.study.issue_state],
                 "TABLE_TERMS": self._terms(), "LIST_CONDITIONS": self._numbered()}

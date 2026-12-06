@@ -33,9 +33,6 @@
       "structure": {
        "type": "string"
       },
-      "row_shading": {
-       "type": "string"
-      },
       "other_planes": {
        "type": "string"
       }

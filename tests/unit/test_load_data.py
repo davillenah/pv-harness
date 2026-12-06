@@ -6,7 +6,7 @@ from pvharness.modules.ac_design import parameters as ac_parameters
 from pvharness.modules.economic_evaluation import domain as money_domain
 from pvharness.modules.economic_evaluation import parameters as money_parameters
 from pvharness.modules.economic_evaluation.presenter import Presenter as MoneyPresenter
-from pvharness.modules.inverter_selection import parameters as inverter_parameters
+from pvharness.modules.design_basis import parameters as basis_parameters
 from pvharness.modules.sizing_production import domain as sizing_domain
 from pvharness.modules.sizing_production import parameters as sizing_parameters
 from tests.support import raw_inputs
@@ -22,16 +22,16 @@ class LoadSupplyTest(unittest.TestCase):
         self.assertAlmostEqual(self.current(load_efficiency=0.8, load_power_factor=0.9), base / 0.72)
 
     def test_load_may_declare_its_efficiency(self):
-        raw = raw_inputs("inverter-selection")
+        raw = raw_inputs("design-basis")
         raw["load"] = dict(name="x", short_name="x", power_kw=10, efficiency=0.9)
-        load = inverter_parameters.parse(raw).load
+        load = basis_parameters.parse(raw).load
         self.assertEqual((load.efficiency, load.power_factor), (0.9, None))
 
     def test_impossible_efficiency_is_rejected(self):
-        raw = raw_inputs("inverter-selection")
+        raw = raw_inputs("design-basis")
         raw["load"].update(efficiency=1.4)
         with self.assertRaises(ParameterError):
-            inverter_parameters.parse(raw)
+            basis_parameters.parse(raw)
 
 
 class DemandCoverageTest(unittest.TestCase):

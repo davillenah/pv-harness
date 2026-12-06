@@ -10,7 +10,7 @@ The final result of the study is the string configuration, the conductor cross-s
 
 # Design data
 
-The DC design starts from the electrical characteristics of the module adopted in report FV-MC-02 and from the input limits of the inverter selected in report FV-MC-06. Both data sets are summarized below.
+The DC design starts from the electrical characteristics of the module adopted in report FV-MC-03 and from the input limits of the inverter selected in report FV-MC-06. Both data sets are summarized below.
 
 ## Module
 
@@ -24,7 +24,7 @@ The DC design starts from the electrical characteristics of the module adopted i
 | Maximum system voltage | @@SYSTEM_V@@ V DC |
 | Design ambient temperature, max. / min. | @@T_MAX@@ / @@T_MIN@@ °C |
 
-Derived values (FV-MC-02): $V_{oc}$ at @@T_MIN@@ °C = @@VOC_COLD@@ V; $V_{mp}$ at @@T_MIN@@ °C = @@VMP_COLD@@ V; $V_{mp}$ with cell at @@T_CELL@@ °C = @@VMP_HOT@@ V.
+Derived values (FV-MC-03): $V_{oc}$ at @@T_MIN@@ °C = @@VOC_COLD@@ V; $V_{mp}$ at @@T_MIN@@ °C = @@VMP_COLD@@ V; $V_{mp}$ with cell at @@T_CELL@@ °C = @@VMP_HOT@@ V.
 
 ## Inverter
 

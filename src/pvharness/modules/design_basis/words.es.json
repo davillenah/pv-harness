@@ -1,0 +1,10 @@
+{
+  "dash": "–",
+  "rows_coplanar": "Las filas son coplanares: sin separación entre filas inclinadas.",
+  "rows_pitch": "Las filas inclinadas se separan con un paso declarado de {pitch} m.",
+  "rows_hours": "Las filas inclinadas se separan para que no haya sombra mutua {hours} h a cada lado del mediodía solar del solsticio de invierno.",
+  "thermal_model": {
+    "nmot": "NMOT de la ficha técnica",
+    "sapm": "conjunto de pérdidas térmicas del montaje (SAPM)"
+  }
+}

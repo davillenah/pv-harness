@@ -35,6 +35,8 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 
 ## Status
 Migrated: FV-MC-01 to 12 and 05-W. They publish over the legacy documents.
+The module memos are three: FV-MC-02 `module-fit` (how every candidate module physically fits the structure),
+FV-MC-03 `module-selection` (which module is the best one) and FV-MC-03-L `array-layout` (where the selected module is placed).
 Reports in Spanish (default) or English: `python harness.py run projects/reference-project --lang en`.
 Not implemented here: a second discipline. Drawings and BIM belong to another harness.
 

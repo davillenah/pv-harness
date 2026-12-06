@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
 from pvharness.modules.dc_design import domain
+from pvharness.shared import strings
 
 REQUIRED_SHEET = ("voc_v", "vmp_v", "imp_a", "isc_a", "series_fuse_a", "g_pmax_pct", "g_voc_pct", "max_voltage_v")
 
@@ -29,11 +30,12 @@ def build(r):
                                unit["mppt_current_a"], unit["mppt_isc_a"], int(unit["mppt_count"]),
                                int(unit["strings_per_mppt"]))
     conditions = r["design.conditions"]
-    plan = tuple(tuple(lengths) for lengths in r["array.string_plan"])
+    plan = strings.plan(r["inverter.modules"], strings.Inputs(int(r["inverter.units"]), int(unit["mppt_used"]),
+                                                              int(unit["strings_per_mppt"])))
     frame = r["layout.frame"]
     positions = tuple((p["area"], p["east_m"], p["north_m"]) for p in r["layout.placements"]) \
         if frame["user_defined"] else ()
     site = domain.Site(module, inverter, plan, r["layout.pitch"], r["structure.geometry"]["length_m"],
                        conditions["current_factor"], positions, frame["row_bearing_deg"])
     own_planes = any("tilt_deg" in area for area in r.get("layout.areas", ()))
-    return Context(site, sheet, unit, conditions, electrical, r["layout.module_count"], own_planes)
+    return Context(site, sheet, unit, conditions, electrical, r["inverter.modules"], own_planes)

@@ -1,0 +1,16 @@
+{
+  "id": "design-basis",
+  "version": "1.0.0",
+  "title": "Design basis (FV-MC-00)",
+  "question": "What structure is available and which conditions must the design meet?",
+  "entry_point": "pvharness.modules.design_basis.module:DesignBasisModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["00_Bases_de_Diseno", "FV-MC-00_Bases_de_Diseno"],
+    "en": ["00_Design_Basis", "FV-MC-00_Design_Basis"]
+  },
+  "requires": [],
+  "may_omit": ["load.profile", "grid.profile", "grid.country"],
+  "optional": ["site.latitude", "array.azimuth"],
+  "publishes": ["structure.geometry", "design.conditions", "load.profile", "grid.profile", "grid.country"]
+}

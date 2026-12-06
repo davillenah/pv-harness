@@ -1,0 +1,149 @@
+{
+ "title": "Inputs of module-fit",
+ "type": "object",
+ "properties": {
+  "candidates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "type": "string"
+     },
+     "cells": {
+      "type": "string"
+     },
+     "checks": {
+      "type": "object",
+      "properties": {
+       "availability": {
+        "type": "string"
+       },
+       "datasheet": {
+        "type": "string"
+       },
+       "iec61215": {
+        "type": "string"
+       },
+       "iec61730": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "availability",
+       "datasheet",
+       "iec61215",
+       "iec61730"
+      ]
+     },
+     "efficiency_pct": {},
+     "front_test_load_pa": {
+      "type": "number"
+     },
+     "g_isc_pct": {},
+     "g_pmax_pct": {},
+     "g_voc_pct": {},
+     "id": {
+      "type": "string"
+     },
+     "imp_a": {},
+     "isc_a": {},
+     "length_m": {
+      "type": "number"
+     },
+     "max_voltage_v": {
+      "type": "number"
+     },
+     "model": {
+      "type": "string"
+     },
+     "nmot_c": {},
+     "pmax_w": {
+      "type": "number"
+     },
+     "rear_test_load_pa": {
+      "type": "number"
+     },
+     "series_fuse_a": {},
+     "source": {
+      "type": "string"
+     },
+     "technology": {
+      "type": "string"
+     },
+     "test_load_pa": {
+      "type": "string"
+     },
+     "thickness_m": {
+      "type": "number"
+     },
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "vmp_v": {},
+     "voc_v": {},
+     "weight_kg": {
+      "type": "number"
+     },
+     "width_m": {
+      "type": "number"
+     },
+     "iec61730_class": {
+      "type": "string"
+     },
+     "bypass_diodes": {
+      "type": "integer"
+     },
+     "degradation_first_year_pct": {
+      "type": "number"
+     },
+     "degradation_annual_pct": {
+      "type": "number"
+     },
+     "product_warranty_years": {
+      "type": "number"
+     },
+     "performance_warranty_years": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "brand",
+     "cells",
+     "checks",
+     "efficiency_pct",
+     "g_isc_pct",
+     "g_pmax_pct",
+     "g_voc_pct",
+     "id",
+     "imp_a",
+     "isc_a",
+     "length_m",
+     "max_voltage_v",
+     "model",
+     "nmot_c",
+     "pmax_w",
+     "series_fuse_a",
+     "source",
+     "technology",
+     "test_load_pa",
+     "thickness_m",
+     "urls",
+     "vmp_v",
+     "voc_v",
+     "weight_kg",
+     "width_m"
+    ]
+   }
+  }
+ },
+ "required": [
+  "candidates"
+ ],
+ "additionalProperties": false
+}

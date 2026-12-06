@@ -4,7 +4,8 @@ from dataclasses import asdict, dataclass, replace
 from pvharness.contracts.envelope import Output
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
-from pvharness.shared import thermal
+from pvharness.shared import basis, catalogue, thermal
+from pvharness.shared.geometry import layout_from
 from pvharness.modules.module_selection import domain, figures, parameters, presenter, record
 
 
@@ -12,10 +13,7 @@ from pvharness.modules.module_selection import domain, figures, parameters, pres
 class Results:
     tilt_deg: float
     selection: domain.Selection
-    geometry: object = None  # the geometry used, with the site data row spacing needs
-
-
-SPACED_MOUNTINGS = ("flat-roof", "ground")  # tilted rows on a horizontal surface
+    placed: object = None  # the parameters with the design basis and the site data row spacing needs
 
 
 def _with_thermal(p, mounting):
@@ -30,22 +28,18 @@ def _with_thermal(p, mounting):
 
 
 def _placed(p, requirements):
-    """Parameters with the site data completed, refusing tilted rows without a spacing rule."""
-    mounting, spacing = requirements.get("installation.mounting"), p.geometry.spacing
-    p = _with_thermal(p, mounting)
+    """Parameters with the site data completed."""
+    p = _with_thermal(p, requirements.get("installation.mounting"))
+    spacing = p.geometry.spacing
     if not spacing:
-        if mounting in SPACED_MOUNTINGS:
-            raise ParameterError(f"module-selection.geometry.row_spacing: required for {mounting}")
         return p
     spacing = replace(spacing, latitude=requirements.get("site.latitude"), azimuth=requirements.get("array.azimuth"))
     return replace(p, geometry=replace(p.geometry, spacing=spacing))
 
 
-def _geometry(geometry):
-    data = asdict(geometry)
-    if geometry.spacing is None:
-        del data["spacing"]
-    return data
+def _fits(data):
+    """Layouts of every candidate as the module fit published them."""
+    return {key: {name: layout_from(item) for name, item in layouts.items()} for key, layouts in data.items()}
 
 
 def _candidate(p, key):
@@ -72,23 +66,19 @@ class ModuleSelectionModule(Module):
         tilt = float(requirements["array.tilt"])
         if not 0 <= tilt < 90:
             raise ParameterError(f"module-selection: the tilt {tilt:g} must be at least 0 and below 90 degrees")
+        p = replace(p, geometry=basis.geometry_from(requirements["structure.geometry"]),
+                    conditions=basis.conditions_from(requirements["design.conditions"]),
+                    candidates=catalogue.candidates_from(requirements["catalogue.modules"]))
         p = _placed(p, requirements)
-        return Results(tilt, domain.select(p, tilt), p.geometry)
+        return Results(tilt, domain.select(p, _fits(requirements["fit.modules"])), p)
 
     def outputs(self, p, results):
-        candidate = _candidate(p, results.selection.selected)
+        candidate = _candidate(results.placed, results.selection.selected)
         result = results.selection.evaluations[candidate.id]
-        chosen = result.layouts[result.best]
         return [Output("pv_module.id", candidate.id, "-"),
                 Output("pv_module.model", f"{candidate.brand} {candidate.model}", "-", "declared"),
                 Output("pv_module.weight", candidate.weight_kg, "kg", "declared"),
                 Output("pv_module.voc_cold", result.electrical.voc_cold, "V"),
-                Output("array.configuration", result.best, "-"),
-                Output("array.module_count", chosen.count, "-"),
-                Output("array.dc_power", chosen.kwp, "kWp"),
-                Output("array.module_mass", chosen.count * candidate.weight_kg, "kg"),
-                Output("array.overhang_per_side", chosen.overhang_m, "m"),
-                Output("array.end_clearance", chosen.end_clearance_m, "m"),
                 Output("pv_module.test_load", str(candidate.test_load_pa), "-", "declared"),
                 Output("pv_module.mechanical", {"rear_test_load_pa": candidate.rear_test_load_pa,
                                               "front_test_load_pa": candidate.front_test_load_pa}, "Pa", "declared"),
@@ -97,24 +87,23 @@ class ModuleSelectionModule(Module):
                 Output("pv_module.width", candidate.width_m, "m", "declared"),
                 Output("pv_module.datasheet", _datasheet(candidate), "-", "declared"),
                 Output("pv_module.electrical", asdict(result.electrical), "-"),
-                Output("design.conditions", asdict(p.conditions), "-", "input"),
-                Output("pv_module.checks", dict(candidate.checks), "-", "declared"),
-                Output("structure.geometry", _geometry(results.geometry), "-", "input")]
+                Output("pv_module.checks", dict(candidate.checks), "-", "declared")]
 
     def markers(self, p, results):
-        return presenter.Presenter(replace(p, geometry=results.geometry), results.tilt_deg, results.selection).markers()
+        return presenter.Presenter(results.placed, results.tilt_deg, results.selection).markers()
 
     def serialize(self, p, results):
-        return record.build(replace(p, geometry=results.geometry), results.tilt_deg, results.selection)
+        return record.build(results.placed, results.tilt_deg, results.selection)
 
     def figures(self, p, results, directory):
-        return figures.draw(replace(p, geometry=results.geometry), results.tilt_deg, results.selection, directory)
+        return figures.draw(results.placed, results.tilt_deg, results.selection, directory)
 
     def warnings(self, p, results):
-        candidate = _candidate(p, results.selection.selected)
+        candidate = _candidate(results.placed, results.selection.selected)
         text = presenter.words()["warnings"]
         messages = []
-        if p.conditions.design_load_front_pa is None and p.conditions.design_load_rear_pa is None:
+        k = results.placed.conditions
+        if k.design_load_front_pa is None and k.design_load_rear_pa is None:
             messages.append(text["load"].format(id=candidate.id))
         pending = [name for name, state in candidate.checks.items() if state != "yes"]
         if pending:

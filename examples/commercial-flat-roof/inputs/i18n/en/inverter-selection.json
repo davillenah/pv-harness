@@ -1,14 +1,4 @@
 {
-  "grid": {
-    "requirement": "Three-phase 400 V, 50 Hz",
-    "short": "Three-phase 400 V, 50 Hz",
-    "specification": "3Ph+N 400 V, 50 Hz",
-    "board": "3Ph+N 400 V"
-  },
-  "load": {
-    "name": "Site demand",
-    "short_name": "Site"
-  },
   "output_text": {
     "availability": "Synthetic example data.",
     "common_features": "Both models have a three-phase 400 V output.",
@@ -155,6 +145,5 @@
       "future": "Ready, no bank at this stage",
       "no_export": "net flow\n(surplus to the grid)"
     }
-  },
-  "country": "Example country"
+  }
 }

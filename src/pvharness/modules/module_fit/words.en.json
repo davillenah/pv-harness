@@ -1,0 +1,30 @@
+{
+  "yes": "Yes",
+  "no": "No",
+  "orientation_headers": [
+    "Configuration",
+    "Description"
+  ],
+  "orientations": {
+    "Portrait": "Upright module: the longer side is transverse to the direction of the row.",
+    "Landscape": "Module rotated 90° from Portrait: the longer side follows the direction of the row."
+  },
+  "no_description": "Configuration declared by the project.",
+  "clauses": {
+    "row_method_plain": "The rows are coplanar: the distance $s$ between the front edges of two rows is the horizontal projection of the transverse side plus the gap between modules, $s = a_t \\cos\\beta + g$.",
+    "row_method_spaced": "The tilted rows stand on a horizontal surface and are spaced so that one does not shade the next: the distance between the front edges of two rows is the pitch $p$ of each candidate and configuration (table of results), {SPACING_BASIS}."
+  },
+  "spacing_basis": {
+    "pitch": "the pitch declared in the project",
+    "hours": "calculated so that there is no mutual shade {NO_SHADE_HOURS} h either side of solar noon on the winter solstice"
+  },
+  "sentence": {
+    "fits": "{id}, {orientation}: {count} modules of {length} × {width} mm fit in {rows} rows of {per_row} modules; projected width {projected} m, overhang {overhang} m per side and clearance {end} m at each end.",
+    "does_not_fit": "{id}, {orientation}: no module of {length} × {width} mm fits in this configuration (projected width {projected} m)."
+  },
+  "figure": {
+    "title": "Modules that fit by candidate and configuration",
+    "candidate_axis": "Candidate",
+    "count_axis": "Modules [-]"
+  }
+}

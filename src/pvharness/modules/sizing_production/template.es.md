@@ -33,10 +33,10 @@ La metodología determina la producción esperada y su incertidumbre, proyecta l
 
 La secuencia de cálculo adoptada es la siguiente:
 
-![Secuencia de cálculo del dimensionamiento final y la producción](./assets/production_sequence.png){ width=100% }
+![Secuencia de cálculo del producción de energía](./assets/production_sequence.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figura 1. Secuencia de cálculo del dimensionamiento final y la producción.
+Figura 1. Secuencia de cálculo del producción de energía.
 :::
 
 Cada etapa utiliza resultados anteriores: la producción mensual alimenta el análisis de incertidumbre y de degradación, y el perfil de uso de la carga determina la fracción aprovechable.
@@ -203,7 +203,7 @@ El generador de @@KWP@@ kWp produce @@E0@@ kWh en el primer año (P50), con un P
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- Memorias FV-MC-01, FV-MC-03, FV-MC-05, FV-MC-06, FV-MC-07 y FV-MC-08 de este proyecto.
+- Memorias FV-MC-01, FV-MC-03-L, FV-MC-05, FV-MC-06, FV-MC-07 y FV-MC-08 de este proyecto.
 
 # Anexos
 
@@ -238,7 +238,7 @@ El generador de @@KWP@@ kWp produce @@E0@@ kWh en el primer año (P50), con un P
 
 ### Diagramas y esquemas de cálculo
 
-![Secuencia de cálculo del dimensionamiento final y la producción](./assets/production_sequence.png)
+![Secuencia de cálculo del producción de energía](./assets/production_sequence.png)
 
 ## Anexo C - Trazabilidad de variables
 

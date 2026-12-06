@@ -23,6 +23,8 @@ Modules never import each other: they exchange data only through published outpu
 | Module | Content |
 |---|---|
 | `shared/orientation.py` | mounting orientations |
+| `shared/catalogue.py` | catalogue of candidate modules: validated by `module-fit`, rebuilt from `catalogue.modules` by the studies that read it |
+| `shared/geometry.py` | layout of one orientation on a structure; `layout_from` rebuilds it from the values `module-fit` publishes as `fit.modules` |
 | `shared/strings.py` | distribution of modules in strings and inverter inputs |
 | `shared/hourly.py` | hourly irradiance on a plane for the mean day |
 | `shared/diagrams.py`, `charts.py` | drawing helpers and charts used by several reports |
@@ -80,7 +82,16 @@ angles and database name are sent. `--offline` uses the cache only.
 4. Compare with the previous envelope and list changed outputs.
 5. Write `.pvharness/build/exchange.json`.
 
+## Incremental pipeline
+A module is recalculated only when its fingerprint changes. The fingerprint covers: the code of the harness, the
+module directory (also plugins outside `src/pvharness`), the module input schema, the inputs, the values it requires
+or reads optionally, the template, the language, the project settings, the installation, the static assets and, for
+modules that ignore user-defined areas, `layout.frame.user_defined`. Before a recalculation the build folder of the
+module is cleared; a publish removes only the assets that the harness itself published earlier and that the new build
+no longer has (tracked in `.pvharness/published/`). The PVGIS cache is not covered: a refreshed or deleted cache does
+not recalculate anything, use `--all` to force it.
+
 ## Known limitations
 - A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.
 - `eligibility` checks do not yet verify catalogue wind load against site pressures.
-- Presenters of the selection module expect the `Portrait` and `Landscape` orientations by name.
+- Presenters of the fit and selection modules expect the `Portrait` and `Landscape` orientations by name.

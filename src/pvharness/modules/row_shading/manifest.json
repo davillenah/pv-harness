@@ -2,6 +2,7 @@
   "id": "row-shading",
   "version": "1.0.0",
   "title": "Shading between rows (FV-MC-05-F)",
+  "question": "How much energy is lost to the shade between rows?",
   "entry_point": "pvharness.modules.row_shading.module:RowShadingModule",
   "template": "template.es.md",
   "delivery": {
@@ -32,10 +33,10 @@
     "layout.placements"
   ],
   "may_omit": [
-    "shading.rows_loss"
+    "rows.loss"
   ],
   "publishes": [
-    "shading.rows_basis",
-    "shading.rows_loss"
+    "rows.basis",
+    "rows.loss"
   ]
 }

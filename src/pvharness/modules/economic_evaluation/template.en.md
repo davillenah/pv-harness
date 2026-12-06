@@ -6,7 +6,7 @@ This report assesses the economic viability of the photovoltaic system: net pres
 
 ## Relation to other calculation reports
 
-It takes as input FV-MC-03 (array power of @@KWP@@ kWp), FV-MC-04, FV-MC-06, FV-MC-07 and FV-MC-08 (equipment and quantities) and FV-MC-09 (annual production and degradation).
+It takes as input FV-MC-03-L (array power of @@KWP@@ kWp), FV-MC-04, FV-MC-06, FV-MC-07 and FV-MC-08 (equipment and quantities) and FV-MC-09 (annual production and degradation).
 
 # Design data
 

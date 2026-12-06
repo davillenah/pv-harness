@@ -11,6 +11,8 @@
     "country": "XX"
   },
   "modules": [
+    "design-basis",
+    "module-fit",
     "solar-resource",
     "module-selection",
     "array-layout",

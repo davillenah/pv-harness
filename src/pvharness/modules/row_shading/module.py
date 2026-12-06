@@ -27,9 +27,9 @@ class RowShadingModule(Module):
 
     def outputs(self, p, results):
         basis = "not-evaluated" if results.annual_pct is None else "calculated"
-        found = [Output("shading.rows_basis", basis, "-")]
+        found = [Output("rows.basis", basis, "-")]
         if results.annual_pct is not None:
-            found.append(Output("shading.rows_loss", results.annual_pct, "%"))
+            found.append(Output("rows.loss", results.annual_pct, "%"))
         return found
 
     def markers(self, p, results):

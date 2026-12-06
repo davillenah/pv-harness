@@ -10,13 +10,15 @@ La idea principal es seleccionar el conjunto de modulos que generen mayor energi
 
 # Introducción
 
-La presente memoria tiene por finalidad identificar la combinación de módulo fotovoltaico y configuración de montaje que permita maximizar la potencia fotovoltaica instalada sobre la superficie disponible para el proyecto.
+La presente memoria tiene por finalidad seleccionar el módulo fotovoltaico, entre los candidatos cuyo ajuste físico a la estructura se modeló en la memoria FV-MC-02, y la configuración de montaje que permita maximizar la potencia fotovoltaica instalada sobre la superficie disponible para el proyecto.
 
-La geometría disponible determina la configuración de montaje y la potencia instalable. La elección del módulo se completa con la verificación de admisibilidad, eléctrica y mecánica.
+Para las medidas de ajuste de FV-MC-02 se dispone de @@CANDIDATE_COUNT@@ modelos de módulo; de cada uno se toman la cantidad de módulos y la potencia en kWp que admite en cada configuración. La elección se completa con la verificación de admisibilidad, eléctrica y mecánica, y la memoria nombra el módulo seleccionado.
 
 # Datos de diseño
 
 ## Geometría disponible para implantación
+
+La geometría proviene de las bases de diseño (FV-MC-00) y es la misma con la que FV-MC-02 midió el ajuste de cada candidato.
 
 | Parámetro | Valor |
 |------------|---------|
@@ -85,47 +87,13 @@ Un candidato es elegible cuando su disponibilidad comercial está verificada, cu
 
 # Desarrollo del cálculo
 
-## Filas transversales y vuelo lateral
+## Medidas de ajuste físico
 
-El lado transversal $a_t$ es $L_m$ en Portrait y $W_m$ en Landscape; el lado longitudinal $a_l$ es el restante. La cantidad de filas que admite el ancho disponible se determina con la proyección horizontal del lado transversal, permitiendo el vuelo lateral máximo adoptado.
-
-@@CLAUSE_ROW_METHOD@@
-
-$$
-F = \min \left( F_{max},\; \left\lfloor \frac{W_{disp} + 2\,v_{max} + g}{a_t \cos\beta + g} \right\rfloor \right)
-$$
-
-El vuelo lateral resultante por lado es:
-
-$$
-v = \max \left( 0,\; \frac{F\,a_t \cos\beta + (F-1)\,g - W_{disp}}{2} \right)
-$$
-
-Cuando $F = 0$ la configuración no es admisible. Para este proyecto se adopta $F_{max} = @@MAX_ROWS@@$ y $v_{max} = @@MAX_OVERHANG@@$ m.
-
-## Cantidad de módulos y potencia instalable
-
-La fila se divide en tramos de riel separados por cortes de dilatación y pasos de mantenimiento. La longitud ocupada por una fila de $n$ módulos es:
-
-$$
-L_{oc}(n) = n\,a_l + (n-1)\,g + n_c\,(g_c - g) + n_p\,(w_p - g)
-$$
-
-donde $g_c$ es la separación en el corte y $w_p$ el ancho del paso. Los módulos por fila resultan del mayor $n$ que respeta la holgura en ambos extremos, y la cantidad total es:
-
-$$
-N = F \cdot \left( \max \{ n : L_{oc}(n) \le L_{disp} - 2\,h_{min} \} - N_r \right)
-$$
-
-La potencia instalada es:
-
-$$
-P = \frac{N \cdot P_{STC}}{1000}
-$$
+Las filas, el vuelo lateral, los módulos por fila y la potencia de cada candidato y configuración no se calculan en esta memoria: se toman de las medidas de FV-MC-02, que las determina con la geometría disponible y la inclinación del plano de FV-MC-01 (cantidad máxima de filas $F_{max} = @@MAX_ROWS@@$ y vuelo lateral máximo $v_{max} = @@MAX_OVERHANG@@$ m).
 
 ## Configuración óptima
 
-La configuración óptima de cada módulo es la que produce la mayor potencia instalada:
+La configuración óptima de cada módulo, entre las medidas de FV-MC-02, es la que produce la mayor potencia instalada:
 
 $$
 P_{max} = \max \left( P_p,\; P_l \right)
@@ -159,7 +127,7 @@ Entre los candidatos elegibles se selecciona el de mayor potencia máxima instal
 
 # Resultados
 
-## Evaluación geométrica
+## Cantidad de módulos y potencia por candidato (FV-MC-02)
 
 @@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@

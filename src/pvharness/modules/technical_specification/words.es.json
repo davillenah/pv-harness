@@ -1,0 +1,6 @@
+{
+  "earth_source_loop": "ya que el esquema de conexión no fija un límite de resistencia del electrodo: la protección se verifica con la impedancia del lazo de falla (Zs × Ia ≤ U0)",
+  "conditions": {
+    "no_wind": "**Viento:** no se estudió la acción del viento: las cargas de viento y la capacidad del módulo quedan por establecer."
+  }
+}

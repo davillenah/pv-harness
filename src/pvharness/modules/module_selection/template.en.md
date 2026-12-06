@@ -1,12 +1,14 @@
 # Introduction
 
-The purpose of this report is to identify the combination of photovoltaic module and mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
+The purpose of this report is to select the photovoltaic module, among the candidates whose physical fit to the structure was modelled in report FV-MC-02, and the mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
 
-The available geometry determines the mounting configuration and the installable power. The choice of module is completed with the electrical and mechanical admissibility verification.
+For the fit measures of FV-MC-02 there are @@CANDIDATE_COUNT@@ module models; from each one the number of modules and the power in kWp it admits in every configuration are taken. The choice is completed with the electrical and mechanical admissibility verification, and the report names the selected module.
 
 # Design data
 
 ## Geometry available for placement
+
+The geometry comes from the design basis (FV-MC-00) and is the same one with which FV-MC-02 measured the fit of each candidate.
 
 | Parameter | Value |
 |------------|---------|
@@ -75,47 +77,13 @@ A candidate is eligible when its commercial availability is verified, it has com
 
 # Calculation
 
-## Transverse rows and lateral overhang
+## Physical fit measures
 
-The transverse side $a_t$ is $L_m$ in Portrait and $W_m$ in Landscape; the longitudinal side $a_l$ is the other one. The number of rows admitted by the available width is determined with the horizontal projection of the transverse side, allowing the maximum lateral overhang adopted.
-
-@@CLAUSE_ROW_METHOD@@
-
-$$
-F = \min \left( F_{max},\; \left\lfloor \frac{W_{disp} + 2\,v_{max} + g}{a_t \cos\beta + g} \right\rfloor \right)
-$$
-
-The resulting lateral overhang per side is:
-
-$$
-v = \max \left( 0,\; \frac{F\,a_t \cos\beta + (F-1)\,g - W_{disp}}{2} \right)
-$$
-
-When $F = 0$ the configuration is not admissible. For this project $F_{max} = @@MAX_ROWS@@$ and $v_{max} = @@MAX_OVERHANG@@$ m are adopted.
-
-## Number of modules and installable power
-
-The row is divided into rail segments separated by expansion breaks and maintenance passages. The length occupied by a row of $n$ modules is:
-
-$$
-L_{oc}(n) = n\,a_l + (n-1)\,g + n_c\,(g_c - g) + n_p\,(w_p - g)
-$$
-
-where $g_c$ is the gap at the break and $w_p$ the passage width. The modules per row are the largest $n$ that keeps the clearance at both ends, and the total number is:
-
-$$
-N = F \cdot \left( \max \{ n : L_{oc}(n) \le L_{disp} - 2\,h_{min} \} - N_r \right)
-$$
-
-The installed power is:
-
-$$
-P = \frac{N \cdot P_{STC}}{1000}
-$$
+The rows, the lateral overhang, the modules per row and the power of each candidate and configuration are not calculated in this report: they are taken from the measures of FV-MC-02, which determines them with the available geometry and the plane tilt of FV-MC-01 (maximum number of rows $F_{max} = @@MAX_ROWS@@$ and maximum lateral overhang $v_{max} = @@MAX_OVERHANG@@$ m).
 
 ## Optimum configuration
 
-The optimum configuration of each module is the one that produces the highest installed power:
+The optimum configuration of each module, among the measures of FV-MC-02, is the one that produces the highest installed power:
 
 $$
 P_{max} = \max \left( P_p,\; P_l \right)
@@ -149,7 +117,7 @@ Among the eligible candidates the one with the highest maximum installable power
 
 # Results
 
-## Geometric evaluation
+## Number of modules and power per candidate (FV-MC-02)
 
 @@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@

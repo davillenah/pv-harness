@@ -22,9 +22,11 @@ class TechnicalSpecificationModule(Module):
         return Results(gathered, domain.run(p, gathered.design))
 
     def outputs(self, p, results):
-        return [Output("specification.earth_limit", results.study.earth_limit_ohm, "ohm"),
-                Output("specification.open_conditions", list(results.study.open_conditions), "-"),
-                Output("specification.issue_state", results.study.issue_state, "-")]
+        found = [Output("specification.open_conditions", list(results.study.open_conditions), "-"),
+                 Output("specification.issue_state", results.study.issue_state, "-")]
+        if results.study.earth_limit_ohm is not None:  # without a limit of the arrangement or the owner there is none
+            found.insert(0, Output("specification.earth_limit", results.study.earth_limit_ohm, "ohm"))
+        return found
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study).markers()

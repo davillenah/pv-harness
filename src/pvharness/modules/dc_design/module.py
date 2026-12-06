@@ -21,12 +21,13 @@ class Results:
     study: domain.Study
 
 
-def design_data(parameters, study):
+def design_data(parameters, study, parameters_plan):
     """Which modules form every string and where the inverters stand."""
     strings = [dict(string=s.id, inverter=s.inverter, mppt=s.mppt, circuit_length_m=round(s.length_m, 3),
                     modules=[module_id(n) for n in range(s.first, s.last + 1)]) for s in study.strings]
     position = dict(along_m=round(study.inverter_x_m, 3), height_m=parameters.position.height_m)
-    return [Output("dc.strings", strings, "-"), Output("dc.inverter_position", position, "m")]
+    return [Output("dc.strings", strings, "-"), Output("dc.inverter_position", position, "m"),
+            Output("dc.string_plan", [list(i) for i in parameters_plan], "-")]
 
 
 class DcDesignModule(Module):
@@ -48,7 +49,7 @@ class DcDesignModule(Module):
                                          drop_ok=study.drop_ok, ampacity_ok=study.ampacity_ok,
                                          fuses_needed=study.fuses_needed), "-"),
                 Output("dc.string_count", len(study.strings), "-"),
-                *design_data(p, study)]
+                *design_data(p, study, results.context.site.string_plan)]
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study).markers()

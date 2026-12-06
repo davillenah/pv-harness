@@ -79,7 +79,7 @@ open matter. See `examples/`.
 
 ## Rows on a horizontal surface
 
-`flat-roof` and `ground` installations declare in `module-selection.geometry.row_spacing` either the pitch between rows,
+`flat-roof` and `ground` installations declare in `design-basis.geometry.row_spacing` either the pitch between rows,
 `{"pitch_m": 3.5}`, or the hours around solar noon of the winter solstice without shade between rows,
 `{"no_shade_hours": 2}`. The surface is taken as horizontal, with one module per row in depth.
 

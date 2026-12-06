@@ -1,8 +1,8 @@
 {
-  "reference_structure_only": true,
   "id": "dc-design",
   "version": "1.0.0",
   "title": "DC electrical design (FV-MC-07)",
+  "question": "How are the strings and the DC cables designed?",
   "entry_point": "pvharness.modules.dc_design.module:DcDesignModule",
   "template": "template.es.md",
   "systems": [
@@ -21,6 +21,15 @@
   },
   "installation": {
     "method": {
+      "mounting": [
+        "existing-structure",
+        "pitched-roof",
+        "carport",
+        "flat-roof",
+        "ground",
+        "facade",
+        "floating"
+      ],
       "inverter": [
         "string"
       ]
@@ -34,9 +43,9 @@
     "layout.pitch",
     "layout.frame",
     "layout.placements",
-    "layout.module_count",
     "inverter.unit",
-    "array.string_plan"
+    "inverter.units",
+    "inverter.modules"
   ],
   "publishes": [
     "dc.drop_max_pct",
@@ -47,6 +56,7 @@
     "dc.voc_cold_max",
     "dc.string_count",
     "dc.strings",
+    "dc.string_plan",
     "dc.inverter_position"
   ],
   "optional": [

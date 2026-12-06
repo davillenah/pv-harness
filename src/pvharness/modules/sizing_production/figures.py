@@ -1,5 +1,6 @@
 """Figures of the production study."""
 from pvharness.core.formatting import number
+from pvharness.modules.sizing_production import wording
 from pvharness.shared import charts, diagrams
 
 
@@ -27,7 +28,13 @@ def _losses(text, context, study, directory):
     return diagrams.save(figure, directory, "pr_losses")
 
 
+def _not_calculated(name, directory):
+    return diagrams.note(wording.words()["no_load"]["figure"], directory, name)
+
+
 def _coverage(parameters, context, study, directory):
+    if "load.profile" not in context.requirements:
+        return _not_calculated("load_coverage", directory)
     plt, colors = diagrams.pyplot(), diagrams.PALETTE
     text, power = parameters.text["figure"], context.requirements["load.profile"]["power_kw"]
     hours = parameters.use.usage_hours
@@ -90,4 +97,5 @@ def draw(parameters, context, study, directory):
                                   "monthly_production"),
             _losses(text, context, study, directory), _coverage(parameters, context, study, directory),
             _exceedance(text, study, directory), _degradation(text, study, directory),
-            _self_use(text, study, directory)]
+            _self_use(text, study, directory) if "load.profile" in context.requirements
+            else _not_calculated("self_use", directory)]

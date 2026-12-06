@@ -1,5 +1,6 @@
 """Markdown tables of the production report."""
 from pvharness.core.formatting import bold, compact, grouped, number, table_row
+from pvharness.modules.sizing_production import wording
 
 
 def table(headers, rows, alignment=None):
@@ -62,7 +63,12 @@ class Tables:
                          number(offset / base * 100, 1) + " %"])
         return table(self._headers("sensitivity_headers"), rows)
 
+    def _no_load(self):
+        return wording.words()["no_load"]["table"]
+
     def windows(self):
+        if "load.profile" not in self.context.requirements:
+            return self._no_load()
         total = self.study.energy
         rows = [[self.text["window"].format(hours=compact(w)) if w < 24 else self.text["all_day"],
                  number(share * 100, 0), grouped(share * total), grouped((1 - share) * total)]
@@ -70,6 +76,8 @@ class Tables:
         return table(self._headers("window_headers"), rows)
 
     def coverage(self):
+        if "load.profile" not in self.context.requirements:
+            return self._no_load()
         study = self.study
         power = self.context.requirements["load.profile"]["power_kw"]
         daily, worst = study.energy / 365, study.energy_day[study.worst_month]

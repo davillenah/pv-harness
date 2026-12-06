@@ -2,6 +2,7 @@
   "id": "inverter-selection",
   "version": "1.0.0",
   "title": "Inverter selection (FV-MC-06)",
+  "question": "Which inverter is the best one to use?",
   "entry_point": "pvharness.modules.inverter_selection.module:InverterSelectionModule",
   "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
@@ -10,7 +11,8 @@
   "installation": {"method": {"inverter": ["string"]}, "wording": {"phases": [1, 3], "mounting": ["existing-structure", "flat-roof", "pitched-roof", "ground", "carport", "facade", "floating"]}},
   "optional": ["installation.phases", "installation.connection", "tracker.tracking"],
   "requires": ["solar.monthly", "site.latitude", "array.tilt", "array.azimuth", "array.albedo", "layout.module_count",
-               "pv_module.datasheet", "pv_module.electrical", "design.conditions"],
+               "pv_module.datasheet", "pv_module.electrical", "design.conditions", "load.profile", "grid.profile",
+               "grid.country"],
   "publishes": ["inverter.unit", "inverter.units", "inverter.ac_power", "inverter.dc_ac_ratio", "inverter.efficiency",
-                "inverter.clipping", "array.string_plan", "load.profile", "site.grid", "site.country"]
+                "inverter.clipping", "inverter.modules", "inverter.dc_power"]
 }

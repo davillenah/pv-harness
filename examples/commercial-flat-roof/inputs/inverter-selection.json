@@ -1,17 +1,4 @@
 {
-  "country": "País de ejemplo",
-  "grid": {
-    "requirement": "Trifásica 400 V, 50 Hz",
-    "short": "Trifásica 400 V, 50 Hz",
-    "specification": "3F+N 400 V, 50 Hz",
-    "line_voltage_v": 400,
-    "board": "3F+N 400 V"
-  },
-  "load": {
-    "name": "Consumo del establecimiento",
-    "short_name": "Establecimiento",
-    "power_kw": 60
-  },
   "losses": {
     "dc_factor": 0.885,
     "cell_rise_k": 4,

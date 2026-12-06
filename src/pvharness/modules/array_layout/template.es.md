@@ -4,7 +4,7 @@ El presente estudio tiene por objeto definir la implantación del generador foto
 
 @@CLAUSE_SIZING_BASIS@@
 
-La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-02. La inclinación se toma como dato de partida y se valida en la memoria FV-MC-04.
+La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-03. La inclinación se toma como dato de partida y se valida en la memoria FV-MC-04.
 
 El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre la estructura, que constituyen los datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.
 
@@ -25,7 +25,7 @@ Los datos de partida son las dimensiones de la estructura de referencia o de las
 
 ## Módulo adoptado
 
-El módulo es el definido en FV-MC-02: @@MODULE_MODEL@@, de @@MODULE_POWER@@ Wp y @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
+El módulo es el adoptado en FV-MC-03: @@MODULE_MODEL@@, de @@MODULE_POWER@@ Wp y @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
 
 # Metodología general de cálculo
 
@@ -76,7 +76,7 @@ Los módulos se disponen en una sola fila a lo largo de la estructura. Si el lad
 
 $$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
 
-Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en la memoria FV-MC-02.
+Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño FV-MC-00.
 
 El ancho que ocupa cada módulo transversalmente a la estructura, proyectado sobre el plano horizontal, es:
 
@@ -101,7 +101,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 ## Comparación de disposiciones
 
-Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia el acimut de @@AZIMUTH@@°. Las opciones A y B emplean el módulo adoptado en FV-MC-02; la opción C se incluye como referencia con un módulo de menor formato.
+Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia el acimut de @@AZIMUTH@@°. Las opciones A y B emplean el módulo adoptado en FV-MC-03; la opción C se incluye como referencia con un módulo de menor formato.
 
 | **Op.** | **Módulo** | **Disposición** | **N°** | **kWp** | **Ancho proyectado [m]** | **Vuelo por lado [m]** | **Área módulos [m²]** | **Efic. [%]** |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -121,7 +121,7 @@ Figura 2. Planta del campo fotovoltaico y detalle del vuelo de los módulos resp
 
 ## Disposición adoptada
 
-Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la configuración seleccionada en la memoria FV-MC-02: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
+Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-03: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -163,7 +163,8 @@ Queda pendiente la verificación de la inclinación y de la resistencia frente a
 # Referencias
 
 - FV-MC-01 Estudio del Recurso Solar.
-- FV-MC-02 Selección de los Módulos Fotovoltaicos.
+- FV-MC-00 Bases de Diseño.
+- FV-MC-03 Selección de los Módulos Fotovoltaicos.
 
 # Anexos
 

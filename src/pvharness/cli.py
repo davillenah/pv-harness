@@ -71,6 +71,7 @@ def build_parser():
     run.add_argument("project", help="project directory")
     run.add_argument("--no-figures", action="store_true")
     run.add_argument("--offline", action="store_true", help="use only cached external data")
+    run.add_argument("--all", action="store_true", help="calculate every module again, even the unchanged ones")
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
@@ -119,9 +120,10 @@ def _run(arguments):
     registry = Registry.discover(*project.plugin_directories)
     transport = OfflineTransport() if arguments.offline else None
     pipeline = Pipeline(project, registry, draw_figures=not arguments.no_figures, transport=transport,
-                        report_language=arguments.lang)
+                        report_language=arguments.lang, force=arguments.all)
     for report in pipeline.run():
-        print(f"[ok] {report.module_id}: {len(report.envelope.outputs)} outputs")
+        state = "unchanged" if report.module_id in pipeline.reused else "calculated"
+        print(f"[ok] {report.module_id}: {len(report.envelope.outputs)} outputs ({state})")
         if report.changed:
             print("     changed since last run: " + ", ".join(report.changed))
         for warning in report.warnings:

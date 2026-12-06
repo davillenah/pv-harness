@@ -3,6 +3,7 @@
   "id": "equipment-lists",
   "version": "1.0.0",
   "title": "Equipment and cable lists (FV-LM-01)",
+  "question": "What equipment and quantities does the design need?",
   "entry_point": "pvharness.modules.equipment_lists.module:EquipmentListsModule",
   "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],

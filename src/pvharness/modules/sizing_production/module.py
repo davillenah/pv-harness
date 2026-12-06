@@ -1,13 +1,11 @@
 """Plugin facade of the final sizing and energy production."""
 from dataclasses import dataclass
-from pathlib import Path
 
 from pvharness.contracts.envelope import Output
 from pvharness.core import language
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
-from pvharness.core.storage import read_json
-from pvharness.modules.sizing_production import domain, figures, parameters, record
+from pvharness.modules.sizing_production import domain, figures, parameters, record, wording
 from pvharness.modules.sizing_production.presenter import Presenter
 
 MESSAGES = {
@@ -43,22 +41,21 @@ def gather(r):
     months, daily = _irradiation(r)
     sheet, clipping = r["pv_module.datasheet"], r["inverter.clipping"]
     system = domain.System(
-        months, daily, r["layout.module_count"] * sheet["pmax_w"] / 1000, sheet["g_pmax_pct"], sheet["nmot_c"],
+        months, daily, r["inverter.modules"] * sheet["pmax_w"] / 1000, sheet["g_pmax_pct"], sheet["nmot_c"],
         None if unknown else r.get("shading.obstacle_loss"), r["shading.incidence_loss"], r["dc.loss_pct"],
         r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
-        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("shading.rows_loss"))
+        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("rows.loss"))
     return Context(system, dict(r))
 
 
-def _words():
-    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
+_words = wording.words
 
 
 def unstudied(r):
     """What the production figures leave out or take from the reference plane."""
     words = _words()
     cases = (("obstacles", r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r),
-             ("rows", r.get("shading.rows_basis") == "not-evaluated"),
+             ("rows", r.get("rows.basis") == "not-evaluated"),
              ("planes", "planes.monthly_ratio" in r))
     return [words[key] for key, applies in cases if applies]
 
@@ -77,7 +74,7 @@ class SizingProductionModule(Module):
         study, system = results.study, results.context.system
         losses = dict(fixed=[[key, value] for key, value in study.fixed_losses], thermal_pct=study.thermal_yearly_pct,
                       clipping_pct=system.clipping_pct)
-        return [Output("production.annual", study.energy, "kWh/year"),
+        found = [Output("production.annual", study.energy, "kWh/year"),
                 Output("production.p90", study.exceedance["P90"], "kWh/year"),
                 Output("production.performance_ratio", study.pr, "-"),
                 Output("production.specific_yield", study.specific_yield, "kWh/kWp.year"),
@@ -89,8 +86,10 @@ class SizingProductionModule(Module):
                                                       annual_pct=p.degradation.annual_pct,
                                                       years=p.degradation.years,
                                                       last_year_kwh=study.yearly[-1]), "%"),
-                Output("production.losses", losses, "%"),
-                Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-")]
+                Output("production.losses", losses, "%")]
+        if "load.profile" in results.context.requirements:  # self-use is the share of the production a load takes
+            found.append(Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-"))
+        return found
 
     def markers(self, p, results):
         found = Presenter(p, results.context, results.study).markers()

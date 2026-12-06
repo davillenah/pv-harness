@@ -13,21 +13,29 @@ from pvharness.modules.module_selection.module import ModuleSelectionModule
 from pvharness.modules.module_selection.presenter import Presenter
 from pvharness.shared import row_spacing
 from pvharness.shared.orientation import Landscape, Portrait
-from tests.support import ROOT
+from tests.support import ROOT, fits_of, parse_selection, selection_requirements
 
 EXAMPLE = ROOT / "examples" / "ground-mounted" / "inputs" / "module-selection.json"
 TILT = 20.0
 
 
 def raw():
-    return copy.deepcopy(json.loads(EXAMPLE.read_text(encoding="utf-8")))
+    data = copy.deepcopy(json.loads(EXAMPLE.read_text(encoding="utf-8")))
+    for name in ("design-basis", "module-fit"):
+        data.update(json.loads(EXAMPLE.with_name(f"{name}.json").read_text(encoding="utf-8")))
+    return data
+
+
+def basis_of(p):
+    """What the studies before the selection publish, from the parameters of a test."""
+    return selection_requirements(p, TILT)
 
 
 def parse(change=None):
     data = raw()
     if change:
         change(data)
-    p = parameters.parse(data)
+    p = parse_selection(data)
     spacing = p.geometry.spacing
     if spacing and spacing.latitude is None:  # the site data the module adds from its requirements
         spacing = replace(spacing, latitude=-33.0, azimuth=0.0)
@@ -82,7 +90,8 @@ class ColdVoltageTest(unittest.TestCase):
 
 class EligibilityTest(unittest.TestCase):
     def selected(self, change):
-        return domain.select(parse(change), TILT)
+        p = parse(change)
+        return domain.select(p, fits_of(p, TILT))
 
     def test_a_module_that_does_not_fit_a_string_is_ineligible(self):
         def change(data):
@@ -138,12 +147,12 @@ class ValidationTest(unittest.TestCase):
         module, p = ModuleSelectionModule(), parse()
         for tilt in (-1, 90, 120):
             with self.assertRaises(ParameterError):
-                module.compute(p, {"array.tilt": tilt})
+                module.compute(p, {**basis_of(p), "array.tilt": tilt})
 
     def test_flat_surface_and_steep_tilt_are_accepted(self):
         module, p = ModuleSelectionModule(), parse()
         for tilt in (0, 89):
-            module.compute(p, {"array.tilt": tilt, "site.latitude": -33, "array.azimuth": 0})
+            module.compute(p, {**basis_of(p), "array.tilt": tilt, "site.latitude": -33, "array.azimuth": 0})
 
     def test_new_module_fields_are_read(self):
         c = first(parse())
@@ -172,19 +181,12 @@ class RowSpacingTest(unittest.TestCase):
         with self.assertRaises(ParameterError):
             row_spacing.pitch(spacing, 2.0, 20.0, 0.02)
 
-    def test_ground_and_flat_roof_need_a_spacing_rule(self):
-        module, p = ModuleSelectionModule(), parse()
-        p = replace(p, geometry=replace(p.geometry, spacing=None))
-        for mounting in ("ground", "flat-roof"):
-            with self.assertRaises(ParameterError):
-                module.compute(p, {"array.tilt": TILT, "installation.mounting": mounting})
-        module.compute(p, {"array.tilt": TILT, "installation.mounting": "pitched-roof"})
-
 
 class OrientationCountTest(unittest.TestCase):
     def selection(self, orientations):
         p = parse()
-        evaluations = {c.id: domain.evaluate(c, p, TILT, orientations=orientations) for c in p.candidates}
+        fits = fits_of(p, TILT, orientations)
+        evaluations = {c.id: domain.evaluate(c, fits[c.id], p) for c in p.candidates}
         ranking = tuple(sorted(evaluations, key=lambda k: (-evaluations[k].kwp, k)))
         return p, domain.Selection(evaluations, ranking)
 
@@ -206,13 +208,26 @@ class OrientationCountTest(unittest.TestCase):
         self.assertIn("Landscape", markers["ROWS_ORIENTATIONS"])
         self.assertIn("ROWS_SAFETY", markers)
 
-    def test_wording_follows_the_spacing_and_the_declared_loads(self):
+    def test_the_selection_quotes_the_counts_and_the_power_measured_by_the_module_fit(self):
+        p, selection = self.selection((Portrait(), Landscape()))
+        chosen = selection.evaluations[selection.selected]
+        with language.use("en"):
+            markers = Presenter(p, TILT, selection).markers()
+        self.assertEqual(markers["SELECTED_COUNT"], str(chosen.count))
+        self.assertIn(f"| {chosen.count} |", markers["ROWS_RANKING"])
+        self.assertIn(str(chosen.count), markers["ROWS_INDIVIDUAL"])
+
+    def test_fitting_comes_before_the_installable_power_in_the_ranking(self):
+        p = parse()
+        selection = domain.select(p, fits_of(p, TILT))
+        fits = [selection.evaluations[k].best is not None for k in selection.ranking]
+        self.assertEqual(fits, sorted(fits, reverse=True))
+
+    def test_wording_follows_the_declared_loads(self):
         p, selection = self.selection((Portrait(), Landscape()))
         with language.use("en"):
-            spaced = Presenter(p, TILT, selection).markers()
-        self.assertIn("CLAUSE_ROW_METHOD", spaced)
-        self.assertIn("tilted rows", spaced["CLAUSE_ROW_METHOD"])
-        self.assertIn("declared", spaced["LOAD_BASIS"])
+            declared = Presenter(p, TILT, selection).markers()
+        self.assertIn("declared", declared["LOAD_BASIS"])
         bare = replace(p, conditions=replace(p.conditions, design_load_front_pa=None, design_load_rear_pa=None))
         with language.use("en"):
             self.assertIn("declares no design loads", Presenter(bare, TILT, selection).markers()["LOAD_BASIS"])
@@ -257,8 +272,8 @@ class ThermalSetTest(unittest.TestCase):
         module, p = ModuleSelectionModule(), self.sapm()
         site = {"array.tilt": TILT, "site.latitude": -33, "array.azimuth": 0}
         with self.assertRaises(ParameterError):
-            module.compute(p, {**site, "installation.mounting": "existing-structure"})
-        module.compute(p, {**site, "installation.mounting": "ground"})
+            module.compute(p, {**basis_of(p), **site, "installation.mounting": "existing-structure"})
+        module.compute(p, {**basis_of(p), **site, "installation.mounting": "ground"})
 
     def test_default_sets_are_listed_with_their_sources(self):
         from pvharness.shared import thermal
@@ -270,7 +285,8 @@ class ThermalSetTest(unittest.TestCase):
 
     def test_report_names_the_model_in_both_languages(self):
         p = self.sapm(thermal_set="open_rack")
-        evaluations = {c.id: domain.evaluate(c, p, TILT, orientations=(Portrait(),)) for c in p.candidates}
+        fits = fits_of(p, TILT, (Portrait(),))
+        evaluations = {c.id: domain.evaluate(c, fits[c.id], p) for c in p.candidates}
         selection = domain.Selection(evaluations, tuple(evaluations))
         for code, word in (("es", "coeficientes del montaje"), ("en", "coefficients of the mounting")):
             with language.use(code):

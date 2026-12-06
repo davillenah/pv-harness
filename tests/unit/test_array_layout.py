@@ -39,7 +39,7 @@ class ArrayLayoutTest(unittest.TestCase):
     def test_context_is_built_from_published_values(self):
         values = {"array.tilt": 10, "array.azimuth": 28, "site.latitude": -34, "site.longitude": -58,
                   "pv_module.length": 2.278, "pv_module.width": 1.134, "pv_module.power": 580,
-                  "pv_module.model": "m", "array.configuration": "Portrait",
+                  "pv_module.model": "m",
                   "structure.geometry": {"length_m": 134, "width_m": 1.5, "gap_m": 0.02, "max_overhang_m": 0.4,
                                          "max_rows": 1, "modules_removed": 0, "mounting_type": "roof",
                                          "allowance": {"end_clearance_min_m": 0.5, "rail_segment_max_m": 15,

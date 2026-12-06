@@ -1,10 +1,10 @@
-"""Layout, electrical check and selection. Pure functions: no files, no formatting."""
+"""Electrical check, eligibility and selection. Pure functions: no files, no formatting.
+
+The layout of every candidate comes from the module fit study; nothing is laid out here."""
 from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError, SelectionError
-from pvharness.shared.geometry import layout
 from pvharness.shared import thermal
-from pvharness.shared.orientation import ORIENTATIONS
 
 ELECTRICAL_FIELDS = ("voc_v", "vmp_v", "isc_a", "g_pmax_pct", "g_voc_pct", "nmot_c")
 
@@ -123,8 +123,8 @@ def electrical(candidate, conditions):
                       vmp_cold=voltage(c.vmp_v, k.ambient_min_c), n_system=in_system, n_alternative=in_alternative)
 
 
-def evaluate(candidate, parameters, tilt_deg, orientations=ORIENTATIONS, rules=ELIGIBILITY_RULES):
-    layouts = {o.name: layout(candidate, o, parameters.geometry, tilt_deg) for o in orientations}
+def evaluate(candidate, layouts, parameters, rules=ELIGIBILITY_RULES):
+    """Evaluation of one candidate from its layouts (orientation name -> layout) of the module fit."""
     admissible = [name for name, item in layouts.items() if item.admissible]
     best = max(admissible, key=lambda name: layouts[name].kwp) if admissible else None
     electric = electrical(candidate, parameters.conditions)
@@ -132,12 +132,14 @@ def evaluate(candidate, parameters, tilt_deg, orientations=ORIENTATIONS, rules=E
     return Evaluation(layouts, best, layouts[best].kwp if best else 0.0, electric, eligible)
 
 
-def select(parameters, tilt_deg):
-    """Eligible first, then highest installable power, then lowest module weight."""
-    evaluations = {c.id: evaluate(c, parameters, tilt_deg) for c in parameters.candidates}
+def select(parameters, fits):
+    """Eligible first, then fitting, then the highest installable power, then the lowest module weight.
+
+    ``fits`` maps every candidate identifier to its layouts, as the module fit study measured them."""
+    evaluations = {c.id: evaluate(c, fits[c.id], parameters) for c in parameters.candidates}
     weights = {c.id: c.weight_kg for c in parameters.candidates}
-    ranking = tuple(sorted(evaluations, key=lambda k: (not evaluations[k].eligible, -evaluations[k].kwp,
-                                                       weights[k], k)))
+    ranking = tuple(sorted(evaluations, key=lambda k: (not evaluations[k].eligible, evaluations[k].best is None,
+                                                       -evaluations[k].kwp, weights[k], k)))
     if not evaluations[ranking[0]].eligible:
         raise SelectionError("no eligible candidate: check availability, geometry and system voltage")
     return Selection(evaluations, ranking)

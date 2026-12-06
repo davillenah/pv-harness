@@ -15,8 +15,10 @@ The project runs from the determination of the solar resource to the compliance 
 | **Report** | **Content** |
 |---|---|
 | FV-MC-01 | Solar resource study |
-| FV-MC-02 | Module selection |
-| FV-MC-03 | Array placement and layout |
+| FV-MC-00 | Design basis |
+| FV-MC-02 | Physical fit of the modules |
+| FV-MC-03 | Module selection |
+| FV-MC-03-L | Array placement and layout |
 | FV-MC-04 | Wind and tilt |
 | FV-MC-05 | Shading and geometric losses |
 | FV-MC-06 | Inverter selection |
@@ -41,11 +43,11 @@ Figure 1. Sequence of the engineering reports that make up the project.
 
 @@SOLAR@@
 
-## Modules (FV-MC-02)
+## Modules (FV-MC-03)
 
 @@MODULES@@
 
-## Layout (FV-MC-03)
+## Layout (FV-MC-03-L)
 
 @@LAYOUT@@
 
@@ -143,8 +145,10 @@ Figure 5. Expected monthly production of the array.
 | **Variable** | **Description** | **Unit** |
 |---|---|---|
 | FV-MC-01 | Solar resource study | - |
-| FV-MC-02 | Module selection | - |
-| FV-MC-03 | Array placement and layout | - |
+| FV-MC-00 | Design basis | - |
+| FV-MC-02 | Physical fit of the modules | - |
+| FV-MC-03 | Module selection | - |
+| FV-MC-03-L | Array placement and layout | - |
 | FV-MC-04 | Wind and tilt | - |
 | FV-MC-05 | Shading and geometric losses | - |
 | FV-MC-06 | Inverter selection | - |

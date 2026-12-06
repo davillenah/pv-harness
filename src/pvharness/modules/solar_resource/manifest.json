@@ -2,6 +2,7 @@
   "id": "solar-resource",
   "version": "1.0.0",
   "title": "Solar resource study (FV-MC-01)",
+  "question": "What solar resource does the site give and which orientation uses it best?",
   "entry_point": "pvharness.modules.solar_resource.module:SolarResourceModule",
   "template": "template.es.md",
   "delivery": {"es": ["01_Recurso_Solar", "FV-MC-01_Estudio_del_Recurso_Solar"],

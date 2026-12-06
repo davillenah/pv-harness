@@ -1,4 +1,5 @@
 """Figures of the consolidated report, drawn from the published results."""
+from pvharness.modules.consolidated_report import matters
 from pvharness.shared import charts, diagrams, single_line
 
 ZONES = ("G", "A", "B", "C")
@@ -7,7 +8,7 @@ ZONES = ("G", "A", "B", "C")
 def _system(r):
     sheet, feeder = r["pv_module.datasheet"], r["ac.feeder"]
     return single_line.System(
-        r["layout.module_count"], sheet["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["inverter.units"],
+        r["inverter.modules"], sheet["pmax_w"], sum(len(i) for i in r["dc.string_plan"]), r["inverter.units"],
         r["inverter.unit"]["pac_nom_kw"], feeder["breaker_a"], feeder["rcd_ma"], r["load.profile"]["power_kw"],
         feeder["voltage_v"], feeder["earthing"], r["ac.ct_ratio"],
         r.get("installation.connection", "zero-export") == "zero-export",
@@ -23,15 +24,21 @@ def _indicators(items, facts, directory):
     return diagrams.save(figure, directory, "key_indicators")
 
 
+def _zones(text, requirements, directory):
+    if "wind.zones" not in requirements:
+        return diagrams.note(matters.figure_text("figure_wind"), directory, "zone_pressures")
+    zones = requirements["wind.zones"]
+    return charts.zone_pressures([text["zones"][z] for z in ZONES], [zones[z]["pressure_kpa"] for z in ZONES],
+                                 [-zones[z]["suction_kpa"] for z in ZONES], text, directory, "zone_pressures")
+
+
 def draw(parameters, requirements, facts, directory):
     text = parameters.text["figure"]
-    zones = requirements["wind.zones"]
     monthly = dict(title=text["monthly_title"], energy=text["energy"])
     return [
         single_line.draw(text["line"], _system(requirements), directory, "general_scheme"),
         _indicators(text["indicators"], facts, directory),
         charts.monthly_energy(text["months"], requirements["production.monthly"], monthly, directory,
                               "monthly_production"),
-        charts.zone_pressures([text["zones"][z] for z in ZONES], [zones[z]["pressure_kpa"] for z in ZONES],
-                              [-zones[z]["suction_kpa"] for z in ZONES], text, directory, "zone_pressures"),
+        _zones(text, requirements, directory),
         diagrams.flow(parameters.sequence, directory, "engineering_sequence", 4)]

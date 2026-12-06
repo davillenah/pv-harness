@@ -1,1 +1,1 @@
-"""Photovoltaic module selection (FV-MC-02)."""
+"""Photovoltaic module selection (FV-MC-03)."""

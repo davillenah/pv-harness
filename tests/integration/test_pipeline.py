@@ -90,7 +90,7 @@ class PipelineTest(unittest.TestCase):
         edit_json(self.directory / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=25.0))
         changed = {r.module_id: r.changed for r in self.run_project()}
         self.assertIn("array.tilt", changed["solar-resource"])
-        self.assertIn("array.overhang_per_side", changed["module-selection"])
+        self.assertIn("layout.overhang_per_side", changed["array-layout"])
         self.assertTrue([u for u in self.transport.requests if "angle=25.0" in u], "PVGIS must be asked for the new plane")
 
     def test_figures_and_static_assets_are_written(self):

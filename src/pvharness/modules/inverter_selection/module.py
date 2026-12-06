@@ -1,5 +1,5 @@
 """Plugin facade of the inverter selection."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from pvharness.contracts.envelope import Output
@@ -10,7 +10,7 @@ from pvharness.core.module import Module
 from pvharness.modules.inverter_selection import domain, figures, parameters, record
 from pvharness.modules.inverter_selection.presenter import Presenter
 from pvharness.core.storage import read_json
-from pvharness.shared import hourly, tracker
+from pvharness.shared import basis, hourly, tracker
 
 
 def _words():
@@ -33,6 +33,7 @@ class Context:
 class Results:
     context: Context
     study: domain.Study
+    placed: object = None  # the parameters with the site data of the design basis
 
 
 def gather(r):
@@ -44,13 +45,6 @@ def gather(r):
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
                    conditions["peak_irradiance_w_m2"], generator,
                    r.get("installation.phases", 3), r.get("installation.connection", "zero-export"))
-
-
-def _load_profile(load):
-    profile = dict(name=load.name, short_name=load.short_name, power_kw=load.power_kw)
-    declared = dict(efficiency=load.efficiency, power_factor=load.power_factor,
-                    voltage_range_v=list(load.voltage_range_v) if load.voltage_range_v else None)
-    return {**profile, **{name: value for name, value in declared.items() if value is not None}}
 
 
 def _check_phases(p, phases):
@@ -70,7 +64,9 @@ class InverterSelectionModule(Module):
     def compute(self, p, requirements):
         _check_phases(p, requirements.get("installation.phases"))
         context = gather(requirements)
-        return Results(context, domain.run(p, context.plane, context.months, context.generator))
+        p = replace(p, country=requirements["grid.country"], grid=requirements["grid.profile"],
+                    load=basis.load_from(requirements["load.profile"]))
+        return Results(context, domain.run(p, context.plane, context.months, context.generator), p)
 
     def outputs(self, p, results):
         study = results.study
@@ -85,19 +81,17 @@ class InverterSelectionModule(Module):
                 Output("inverter.dc_ac_ratio", chosen.ratio, "-"),
                 Output("inverter.efficiency", unit.value("efficiency_euro_pct") / 100, "-", "declared"),
                 Output("inverter.clipping", clipping, "%"),
-                Output("array.string_plan", [list(i) for i in study.string_plan], "-"),
-                Output("load.profile", _load_profile(p.load), "kW", "input"),
-                Output("site.grid", dict(p.grid), "-", "input"),
-                Output("site.country", p.country, "-", "input")]
+                Output("inverter.modules", chosen.modules, "-"),
+                Output("inverter.dc_power", chosen.dc_kwp, "kWp")]  # of the modules connected, not of those supplied
 
     def markers(self, p, results):
-        return Presenter(p, results.context, results.study).markers()
+        return Presenter(results.placed, results.context, results.study).markers()
 
     def serialize(self, p, results):
-        return record.build(p, results.study)
+        return record.build(results.placed, results.study)
 
     def figures(self, p, results, directory):
-        return figures.draw(p, results.context, results.study, directory)
+        return figures.draw(results.placed, results.context, results.study, directory)
 
     def blockers(self, p, results):
         study, words = results.study, _words()

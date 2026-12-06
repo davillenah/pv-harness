@@ -16,7 +16,7 @@ Los requerimientos del proyecto y las características de los equipos candidatos
 
 | **Requerimiento** | **Valor** |
 |---|---|
-| Generador | @@N@@ módulos de @@MODULE_POWER@@ Wp = @@KWP@@ kWp (FV-MC-03) |
+| Generador | @@N@@ módulos de @@MODULE_POWER@@ Wp = @@KWP@@ kWp (FV-MC-03-L) |
 | Red de conexión | @@GRID@@ |
 @@CLAUSE_REGIME@@
 | Carga principal | @@LOAD@@ |

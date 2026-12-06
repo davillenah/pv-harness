@@ -2,6 +2,7 @@
   "id": "regulatory-compliance",
   "version": "1.0.0",
   "title": "Regulatory compliance (FV-MC-11)",
+  "question": "What does the design still lack to comply with the rules?",
   "entry_point": "pvharness.modules.regulatory_compliance.module:RegulatoryComplianceModule",
   "template": "template.es.md",
   "systems": ["on-grid", "hybrid"],
@@ -13,6 +14,8 @@
     "site.mount_height",
     "layout.dc_power",
     "layout.module_count",
+    "inverter.modules",
+    "inverter.dc_power",
     "pv_module.datasheet",
     "pv_module.checks",
     "design.conditions",
@@ -23,15 +26,10 @@
     "dc.section",
     "dc.voc_cold_max",
     "ac.feeder",
-    "ac.drop_max_pct",
-    "ac.max_earth_resistance",
-    "wind.design_basis",
-    "wind.module_rating",
-    "wind.local_suction_max",
-    "wind.global_uplift",
-    "wind.self_weight",
-    "wind.module_capacity_ok"
+    "ac.drop_max_pct"
   ],
+  "optional": ["ac.max_earth_resistance", "wind.design_basis", "wind.module_rating", "wind.local_suction_max", "wind.global_uplift",
+               "wind.self_weight", "wind.module_capacity_ok"],
   "publishes": [
     "compliance.counts",
     "compliance.open_items"

@@ -1,6 +1,6 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
 from pvharness.core.formatting import compact, grouped, number
-from pvharness.modules.sizing_production import domain, tables
+from pvharness.modules.sizing_production import domain, tables, wording
 
 
 class Presenter:
@@ -12,12 +12,14 @@ class Presenter:
         return self.text[key].format(**values)
 
     def _load(self):
-        load = self.context.requirements["load.profile"]
+        load = self.context.requirements.get("load.profile")
+        if load is None:
+            return wording.words()["no_load"]["load"]
         return self._say("load", name=load["name"].lower(), power=number(load["power_kw"], 0))
 
     def _coverage(self):
         demand = self.p.use.demand
-        if demand is None:
+        if demand is None or "load.profile" not in self.context.requirements:
             return ""
         efficiency = self.context.requirements["load.profile"].get("efficiency", 1.0)
         found = domain.coverage(demand, efficiency, self.study.energy)
@@ -25,6 +27,13 @@ class Presenter:
                          high_kw=compact(demand.consumption_high_kw), efficiency=compact(round(efficiency * 100, 1)),
                          low=grouped(found.demand_low_kwh), high=grouped(found.demand_high_kwh),
                          low_pct=number(found.low_pct, 0), high_pct=number(found.high_pct, 0)) + "\n\n"
+
+    def _load_comment(self, load, system):
+        if load is None:
+            return wording.words()["no_load"]["comment"]
+        above = load["power_kw"] > system.ac_kw
+        return self._coverage() + self._say("load_above" if above else "load_below", load=self._load(),
+                                            ac=number(system.ac_kw, 0))
 
     def _tables(self):
         builder = tables.Tables(self.p, self.context, self.study)
@@ -47,7 +56,7 @@ class Presenter:
         conditions, sheet = r["design.conditions"], r["pv_module.datasheet"]
         boost = compact(round((r["inverter.clipping"]["boost"] - 1) * 100, 1))
         return {
-            "N": str(r["layout.module_count"]), "PMAX": compact(sheet["pmax_w"]), "KWP": number(system.kwp),
+            "N": str(r["inverter.modules"]), "PMAX": compact(sheet["pmax_w"]), "KWP": number(system.kwp),
             "TILT": number(r["array.tilt"], 0), "AZIMUTH": number(r["array.azimuth"], 0),
             "AC_KW": number(system.ac_kw, 0), "RATIO": number(r["inverter.dc_ac_ratio"]),
             "INVERTERS": self._say("inverters", units=r["inverter.units"],
@@ -66,7 +75,7 @@ class Presenter:
 
     def markers(self):
         study, system = self.study, self.context.system
-        above = self.context.requirements["load.profile"]["power_kw"] > system.ac_kw
+        load = self.context.requirements.get("load.profile")
         clipped = system.clipping_boost_pct >= 0.05
         values = {
             "ANNUAL_PLANE": grouped(study.plane_yearly), "E0": grouped(study.energy), "PR": number(study.pr, 3),
@@ -80,8 +89,7 @@ class Presenter:
             "AVERAGE_KWH": grouped(study.accumulated / self.p.degradation.years),
             "LAST_YEAR_KWH": grouped(study.yearly[-1]),
             "CAPACITY_FACTOR": number(study.capacity_factor_pct, 1),
-            "LOAD_COMMENT": self._coverage() + self._say("load_above" if above else "load_below", load=self._load(),
-                                      ac=number(system.ac_kw, 0)),
+            "LOAD_COMMENT": self._load_comment(load, system),
         }
         for part in (self._inputs(), self._months(), self._tables()):
             values.update(part)

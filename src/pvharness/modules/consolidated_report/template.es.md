@@ -15,8 +15,10 @@ El proyecto abarca desde la determinación del recurso solar hasta la verificaci
 | **Memoria** | **Contenido** |
 |---|---|
 | FV-MC-01 | Estudio del recurso solar |
-| FV-MC-02 | Selección de los módulos |
-| FV-MC-03 | Implantación y layout |
+| FV-MC-00 | Bases de diseño |
+| FV-MC-02 | Ajuste físico de los módulos |
+| FV-MC-03 | Selección de los módulos |
+| FV-MC-03-L | Implantación y layout |
 | FV-MC-04 | Viento e inclinación |
 | FV-MC-05 | Sombras y pérdidas geométricas |
 | FV-MC-06 | Selección de los inversores |
@@ -41,11 +43,11 @@ Figura 1. Secuencia de las memorias de ingeniería que componen el proyecto.
 
 @@SOLAR@@
 
-## Módulos (FV-MC-02)
+## Módulos (FV-MC-03)
 
 @@MODULES@@
 
-## Implantación (FV-MC-03)
+## Implantación (FV-MC-03-L)
 
 @@LAYOUT@@
 
@@ -143,8 +145,10 @@ Figura 5. Producción mensual esperada del generador.
 | **Variable** | **Descripción** | **Unidad** |
 |---|---|---|
 | FV-MC-01 | Estudio del recurso solar | - |
-| FV-MC-02 | Selección de los módulos | - |
-| FV-MC-03 | Implantación y layout | - |
+| FV-MC-00 | Bases de diseño | - |
+| FV-MC-02 | Ajuste físico de los módulos | - |
+| FV-MC-03 | Selección de los módulos | - |
+| FV-MC-03-L | Implantación y layout | - |
 | FV-MC-04 | Viento e inclinación | - |
 | FV-MC-05 | Sombras y pérdidas geométricas | - |
 | FV-MC-06 | Selección de los inversores | - |

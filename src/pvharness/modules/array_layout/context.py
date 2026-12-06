@@ -16,9 +16,6 @@ class Context:
     geometry: Geometry
     module: PvModule
     model: str
-    configuration: str
-    months: tuple = ()  # monthly irradiation of the site, for the shade between rows
-    albedo: float = 0.0
 
 
 def build(requirements):
@@ -29,6 +26,4 @@ def build(requirements):
     module = PvModule(requirements["pv_module.length"], requirements["pv_module.width"],
                       requirements["pv_module.power"])
     return Context(requirements["array.tilt"], requirements["array.azimuth"], requirements["site.latitude"],
-                   requirements["site.longitude"], geometry, module, requirements["pv_module.model"],
-                   requirements["array.configuration"], tuple(requirements.get("solar.monthly", ())),
-                   requirements.get("array.albedo", 0.0))
+                   requirements["site.longitude"], geometry, module, requirements["pv_module.model"])

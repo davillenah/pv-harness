@@ -787,9 +787,6 @@
     "rails_per_row": {
      "type": "number"
     },
-    "safety_factor": {
-     "type": "number"
-    },
     "support_spans_modules": {
      "type": "array",
      "items": {
@@ -803,7 +800,6 @@
     "friction_coefficient",
     "friction_surfaces",
     "rails_per_row",
-    "safety_factor",
     "support_spans_modules"
    ],
    "additionalProperties": false

@@ -4,7 +4,7 @@ The purpose of this study is to define the placement of the photovoltaic array: 
 
 @@CLAUSE_SIZING_BASIS@@
 
-The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-02. The tilt is taken as input and validated in report FV-MC-04.
+The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-03. The tilt is taken as input and validated in report FV-MC-04.
 
 The final result of the report is the number of modules, the peak power of the array and its distribution on the structure, which are input data for the wind and shading calculations, inverter selection and electrical design.
 
@@ -25,7 +25,7 @@ The input data are the dimensions of the reference structure or of the areas def
 
 ## Adopted module
 
-The module is the one defined in FV-MC-02: @@MODULE_MODEL@@, @@MODULE_POWER@@ Wp and @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
+The module is the one adopted in FV-MC-03: @@MODULE_MODEL@@, @@MODULE_POWER@@ Wp and @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
 
 # General calculation methodology
 
@@ -76,7 +76,7 @@ The modules are arranged in a single row along the structure. If the module side
 
 $$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
 
-This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in report FV-MC-02 are deducted from it.
+This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report FV-MC-00 are deducted from it.
 
 The width each module occupies transverse to the structure, projected on the horizontal plane, is:
 
@@ -101,7 +101,7 @@ These analyses are developed in specific complementary reports.
 
 ## Comparison of arrangements
 
-Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an azimuth of @@AZIMUTH@@°. Options A and B use the module adopted in FV-MC-02; option C is included as a reference with a smaller module.
+Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an azimuth of @@AZIMUTH@@°. Options A and B use the module adopted in FV-MC-03; option C is included as a reference with a smaller module.
 
 | **Op.** | **Module** | **Arrangement** | **No.** | **kWp** | **Projected width [m]** | **Overhang per side [m]** | **Module area [m²]** | **Eff. [%]** |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -121,7 +121,7 @@ Figure 2. Plan of the photovoltaic array and detail of the module overhang relat
 
 ## Adopted arrangement
 
-**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the configuration selected in report FV-MC-02: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
+**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in FV-MC-03: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
 
 | **Parameter** | **Value** |
 |---|---|
@@ -163,7 +163,8 @@ The verification of the tilt and of the wind resistance is pending (FV-MC-04); i
 # References
 
 - FV-MC-01 Solar Resource Study.
-- FV-MC-02 Photovoltaic Module Selection.
+- FV-MC-00 Design Basis.
+- FV-MC-03 Photovoltaic Module Selection.
 
 # Annexes
 

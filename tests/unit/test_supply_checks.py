@@ -8,10 +8,10 @@ from pvharness.core.council import brief
 from pvharness.core.errors import ParameterError
 from pvharness.modules.ac_design import checks, domain
 from pvharness.modules.ac_design.parameters import SupplyCable, Transformer
-from pvharness.modules.inverter_selection import parameters as inverter_parameters
+from pvharness.modules.design_basis import parameters as basis_parameters
 from tests.support import ROOT
 
-EXAMPLE = ROOT / "examples" / "residential-pitched-roof" / "inputs" / "inverter-selection.json"
+EXAMPLE = ROOT / "examples" / "residential-pitched-roof" / "inputs" / "design-basis.json"
 
 
 class Protection:
@@ -67,17 +67,17 @@ class SupplyChecksTest(unittest.TestCase):
         raw = json.loads(EXAMPLE.read_text(encoding="utf-8"))
         raw["load"]["voltage_range_v"] = [250, 200]
         with self.assertRaises(ParameterError):
-            inverter_parameters.parse(raw)
+            basis_parameters.parse(raw)
 
 
 class BriefAndBlankProjectTest(unittest.TestCase):
     def test_the_brief_carries_text_results_but_not_the_site(self):
-        outputs = [dict(name="layout.orientation", value="portrait"), dict(name="site.country", value="XX"),
+        outputs = [dict(name="layout.orientation", value="portrait"), dict(name="grid.country", value="XX"),
                    dict(name="load.profile", value=dict(short_name="pump", power_kw=1))]
         content = brief("on-grid", 1, dict(blockers={}), dict(modules=[dict(outputs=outputs)]), [], [])
         self.assertIn("layout.orientation: portrait", content)
         self.assertIn("load.profile.short_name: pump", content)
-        self.assertNotIn("site.country", content)
+        self.assertNotIn("grid.country", content)
 
     def test_a_blank_project_asks_for_the_installation(self):
         with tempfile.TemporaryDirectory() as temp:

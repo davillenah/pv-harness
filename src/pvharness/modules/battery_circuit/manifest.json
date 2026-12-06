@@ -2,6 +2,7 @@
   "id": "battery-circuit",
   "version": "1.0.0",
   "title": "Battery circuit and charge controller (FV-MC-14)",
+  "question": "How is the battery circuit protected and cabled?",
   "entry_point": "pvharness.modules.battery_circuit.module:BatteryCircuitModule",
   "template": "template.es.md",
   "systems": [
@@ -21,7 +22,6 @@
   "requires": [
     "storage.inverter_power",
     "storage.demand",
-    "storage.battery",
     "layout.dc_power"
   ],
   "publishes": [

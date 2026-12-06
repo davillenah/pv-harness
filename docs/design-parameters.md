@@ -9,19 +9,38 @@ Wording may quote results with `{name}` fields.
 | Module | Parameters |
 |---|---|
 | `shading-wallace` | `band_declinations_deg`, `reference_table` and `validation.table` (14 columns, 4 bands), `validation.vertices`, `module_groups`, `highlight_heights_m` (two, both studied by `shading`) |
-| `inverter-selection` | `country`, `grid`, `load`, `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
+| `design-basis` | `geometry`, `conditions` (see the tables of `module-fit` and `module-selection` below, which describe them), `country`, `grid`, `load` (the last three optional) |
+| `inverter-selection` | `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
 | `dc-design` | `inverter_position`, `cable` (sections, ampacity, temperature factor, drop limit) |
 | `ac-design` | `feeder`, `protection`, `metering`, `earthing_system`, `nominal_voltage_v` |
 | `sizing-production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
 | `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
-| `inverter-selection` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
+| `design-basis` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
 | `sizing-production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
 | `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
 | `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
 
 `shading.design_height_m` selects the obstacle height that enters the production estimate.
 
+## module-fit
+`inputs/module-fit.json` holds only `candidates[]`: the catalogue of candidate modules, which `module-fit` (FV-MC-02) owns. The module validates it and publishes it as `catalogue.modules`; it lays every candidate out on the structure of `design-basis`, in every orientation, and publishes the measures as `fit.modules`. It selects nothing.
+
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `candidates[]` | | catalogue data; `checks` take `yes`, `declared`, `pending`, `no` |
+| `candidates[].id`, `brand`, `model`, `technology` | text | identification |
+| `candidates[].pmax_w`, `length_m`, `width_m`, `thickness_m`, `weight_kg` | W, m, m, m, kg | rated power and dimensions that decide the fit |
+| `candidates[].voc_v`, `vmp_v`, `isc_a`, `g_pmax_pct`, `g_voc_pct`, `nmot_c`, `max_voltage_v` | | electrical data read by `module-selection` |
+| `candidates[].rear_test_load_pa`, `front_test_load_pa`, `test_load_pa` | Pa | catalogue test loads, read by `module-selection` and the wind study |
+| `candidates[].iec61730_class`, `bypass_diodes` | -, - | safety application class and number of bypass diodes (optional) |
+| `candidates[].degradation_first_year_pct`, `degradation_annual_pct` | % | catalogue degradation (optional) |
+| `candidates[].product_warranty_years`, `performance_warranty_years` | years | catalogue warranties (optional) |
+
+The structure (`geometry`, with its `structure_allowance` and `row_spacing`) is read from `design-basis`; the tilt from `array.tilt`.
+
 ## module-selection
+The `geometry` and `conditions` tables below are inputs of `design-basis` (FV-MC-00); `module-selection` (FV-MC-03) reads them together with `catalogue.modules` and `fit.modules` of `module-fit`. It does not place modules: the fit belongs to `module-fit`, the layout and `layout.configuration` to `array-layout`.
+
 | Parameter | Unit | Meaning |
 |---|---|---|
 | `geometry.available_length_m` | m | usable length of the structure |
@@ -47,16 +66,12 @@ The allowance values are preliminary engineering judgement; confirm them with th
 | `conditions.wind_speed_m_s` | m/s | design wind speed at the modules for the `sapm` model (default 1: low wind is the hot case) |
 | `conditions.thermal_coefficients` | - | own SAPM coefficients `a`, `b`, `dt_c`, `source`, replacing a named set |
 | `conditions.nmot_ambient_c`, `nmot_irradiance_w_m2`, `stc_cell_c` | °C, W/m², °C | reference conditions of the NMOT test and of STC (defaults 20, 800, 25) |
-| `candidates[].iec61730_class`, `bypass_diodes` | -, - | safety application class and number of bypass diodes (optional) |
-| `candidates[].degradation_first_year_pct`, `degradation_annual_pct` | % | catalogue degradation (optional) |
-| `candidates[].product_warranty_years`, `performance_warranty_years` | years | catalogue warranties (optional) |
 | `output_text.check_names`, `output_text.standards` | text | names of the certifications and the reference list, when the market uses other standards than the defaults |
 | `conditions.current_factor` | - | factor on Isc |
 | `conditions.cold_cell_temperature_c` | °C | cell temperature of the cold clear case |
 | `conditions.peak_irradiance_w_m2` | W/m² | peak irradiance |
 | `conditions.system_voltage_v`, `alternative_voltage_v` | V | string limits |
 | `conditions.load_safety_factor` | - | test load / design load |
-| `candidates[]` | | catalogue data; `checks` take `yes`, `declared`, `pending`, `no` |
 | `score_matrix` | | legacy matrix kept for downstream memos; it does not drive the selection |
 
 ## solar-resource
@@ -89,7 +104,7 @@ Structure, module and configuration are received from earlier modules.
 | `fixing.*` | - | friction, accessory load, clamping and safety factor |
 | `tilt_policy.max_structure_uplift_kn` | kN or null | uplift admitted by the structure; null disables automatic tilt changes |
 
-Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` in module-selection.
+Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` in module-fit.
 
 ## shading
 | Parameter | Unit | Meaning |
@@ -124,7 +139,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 |---|---|
 | `ac-design.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
 | `ac-design.supply_cable` | `length_m`, `resistance_ohm_km`, `reactance_ohm_km` from those transformers to the connection point; lowers the bound. |
-| `inverter-selection.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |
+| `design-basis.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |
 
 ## Invented data
 `project.json` may set `synthetic_data: true`: every report then says its data is invented and stays open.
