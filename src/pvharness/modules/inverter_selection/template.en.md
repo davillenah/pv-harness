@@ -4,7 +4,7 @@ The purpose of this study is to define the inverter of the photovoltaic system: 
 
 The inverter is the element that converts the direct current of the modules into alternating current usable by the load switchboard. Its power, input voltage range and ability to integrate storage condition the design of the rest of the system, so it is selected once the characteristics of the array are known.
 
-Two project requirements guide the selection: the system must not export energy to the utility grid and it must be ready to add batteries in the future. Both favour three-phase high-voltage hybrid inverters, which can control the exchange with the grid and accept batteries without replacing the equipment.
+Two project requirements guide the selection: the system must not export energy to the utility grid and it must be ready to add batteries in the future. Both favour @@PHASE_PLURAL@@ high-voltage hybrid inverters, which can control the exchange with the grid and accept batteries without replacing the equipment.
 
 The final result of the study is the inverter selection, the DC to AC power ratio, the estimate of power clipping and the criteria for zero export and storage readiness.
 
@@ -146,7 +146,7 @@ Figure 3. Mean-day DC power in December and June against the inverter capacity.
 
 The array must not export energy to the utility grid. The scheme is the following:
 
-1. A three-phase meter with current transformers (CT) is installed at the utility service entrance, upstream of the inverter connection point, measuring the net power exchanged with the grid.
+1. A @@PHASE_ADJ@@ meter with current transformers (CT) is installed at the utility service entrance, upstream of the inverter connection point, measuring the net power exchanged with the grid.
 2. The inverters, set to zero export mode, reduce their production when the imported power tends to zero, so that the power generated never exceeds the instantaneous demand of the switchboard.
 3. @@LOAD_BALANCE@@
 4. As a backup protection independent of the inverter, a reverse power relay (function 32) is recommended to disconnect the inverters if a flow towards the grid is detected.
@@ -188,7 +188,7 @@ Figure 4. Functional diagram of the hybrid inverter with the array, the grid and
 
 | **Feature** | **Requirement** |
 |---|---|
-| Type | Three-phase hybrid, with high-voltage battery input |
+| Type | @@PHASE_TYPE@@ hybrid, with high-voltage battery input |
 | Total rated AC power | @@SPEC_POWER@@ |
 | Output voltage | @@GRID_SPEC@@ |
 | DC inputs | @@SPEC_DC_INPUTS@@ |
@@ -225,7 +225,7 @@ Pending: confirm with the manufacturer the zero export mode and the approval of 
 | Grid | @@GRID_SHORT@@ |
 | Operating regime | Self-consumption without export |
 | Load | @@LOAD_SHORT@@ |
-| Inverter type | Three-phase high-voltage hybrid |
+| Inverter type | @@PHASE_TYPE@@ high-voltage hybrid |
 | Adopted configuration | @@UNITS_SHORT@@ (@@AC_POWER@@ kW) |
 | DC/AC ratio | @@RATIO@@ |
 | Battery inputs | @@BATTERY_INPUTS@@ per inverter, @@SPEC_BATTERY_RANGE@@ V |

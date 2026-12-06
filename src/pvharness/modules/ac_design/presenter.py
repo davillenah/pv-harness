@@ -2,6 +2,7 @@
 import math
 
 from pvharness.core.formatting import compact, number
+from pvharness.shared import phrases
 
 
 class Presenter:
@@ -31,6 +32,7 @@ class Presenter:
         passed = study.coordinated and study.drop_ok
         load = self._say("load", name=context.load["name"].lower(), power=common["load"])
         return {
+            **phrases.by_phases(__file__, context.source.phases),
             "GRID": context.grid["requirement"], "LOAD": load, "UNITS": str(context.source.units),
             "POWER": compact(context.unit["pac_nom_kw"]), "I_NOM": number(context.source.iac_nom_a, 1),
             "I_MAX": number(context.source.iac_max_a, 1), "L": common["length"], "CONDUCTOR": p.feeder.conductor,

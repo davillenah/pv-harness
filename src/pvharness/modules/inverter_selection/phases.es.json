@@ -1,0 +1,12 @@
+{
+  "1": {
+    "PHASE_ADJ": "monofásico",
+    "PHASE_PLURAL": "monofásicos",
+    "PHASE_TYPE": "monofásico"
+  },
+  "3": {
+    "PHASE_ADJ": "trifásico",
+    "PHASE_PLURAL": "trifásicos",
+    "PHASE_TYPE": "trifásico"
+  }
+}

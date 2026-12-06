@@ -1,0 +1,5 @@
+{
+  "pitch_declared": "Filas separadas: {rows} filas con un paso de {pitch} m, dato del proyecto.",
+  "pitch_hours": "Filas separadas: {rows} filas con un paso de {pitch} m, el necesario para que no haya sombra entre filas hasta {hours} h antes y después del mediodía solar en el solsticio de invierno.",
+  "plane": "Plano propio de {area}: inclinación {tilt}°, acimut {azimuth}°."
+}

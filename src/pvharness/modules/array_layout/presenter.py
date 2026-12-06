@@ -1,5 +1,6 @@
 """Presenter: layout study -> text of every template marker."""
 from pvharness.core.formatting import bold, compact, grouped, number, table_row
+from pvharness.modules.array_layout import notes
 from pvharness.modules.array_layout.domain import LANDSCAPE_OPTION, PORTRAIT_OPTION, REFERENCE_OPTION
 
 MINUS = "−"
@@ -28,7 +29,8 @@ class Presenter:
         headers = text["headers"]
         rows = [table_row(z.id, z.name, text["mode"][z.mode], self.text["orientation_short"][z.orientation], z.count,
                           number(z.kwp), z.excluded) for z in self.plan.zones]
-        return "\n".join([table_row(*[bold(h) for h in headers]), "|" + "---|" * len(headers), *rows])
+        table = "\n".join([table_row(*[bold(h) for h in headers]), "|" + "---|" * len(headers), *rows])
+        return "\n\n".join([table, *notes.lines(self.context, self.study, self.plan)])
 
     def _inputs(self):
         c, g = self.context, self.context.geometry

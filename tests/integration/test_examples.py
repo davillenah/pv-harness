@@ -82,13 +82,31 @@ class SurfacesAndRowsTest(unittest.TestCase):
             self.assertTrue(any("Roof slope 2" in b for b in layout.blockers))
 
 
+class LayoutNotesTest(unittest.TestCase):
+    def report(self, name, language):
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline, _ = run(name, language, temp)
+            return (pipeline.build / "array-layout" / "report.md").read_text(encoding="utf-8")
+
+    def test_the_report_states_how_rows_are_spaced(self):
+        self.assertIn("Spaced rows:", self.report("ground-mounted", "en"))
+        self.assertIn("Filas separadas:", self.report("ground-mounted", "es"))
+
+    def test_the_report_states_the_plane_of_each_surface(self):
+        self.assertIn("azimuth 270", self.report("residential-pitched-roof", "en"))
+
+
 class SinglePhaseTest(unittest.TestCase):
     def test_the_residential_feeder_is_single_phase(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "es", temp)
             ac = next(r for r in reports if r.module_id == "ac-design")
             self.assertEqual(ac.envelope.values()["ac.feeder"]["voltage_v"], 230)
-            self.assertTrue(any("fases «1»" in b for b in ac.blockers))
+            self.assertFalse(any("fases" in b for b in ac.blockers))
+            report = (Path(temp) / "residential-pitched-roof" / ".pvharness" / "build" / "ac-design" / "report.md")
+            text = report.read_text(encoding="utf-8")
+            self.assertIn("Caída de tensión monofásica", text)
+            self.assertNotIn("tetrapolar", text)
 
     def test_an_inverter_of_other_phases_is_refused(self):
         with tempfile.TemporaryDirectory() as temp:

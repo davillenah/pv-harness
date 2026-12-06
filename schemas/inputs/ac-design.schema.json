@@ -281,6 +281,25 @@
     "touch_voltage_v"
    ],
    "additionalProperties": false
+  },
+  "supply_transformers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "impedance_pct": {
+      "type": "number"
+     },
+     "rated_kva": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "impedance_pct",
+     "rated_kva"
+    ],
+    "additionalProperties": false
+   }
   }
  },
  "required": [

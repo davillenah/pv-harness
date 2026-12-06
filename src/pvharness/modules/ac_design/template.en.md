@@ -18,7 +18,7 @@ The AC design input data come from the inverter selection (report FV-MC-06), the
 | Inverters | @@UNITS@@ × @@POWER@@ kW, nominal current @@I_NOM@@ A and maximum @@I_MAX@@ A each |
 | Feeder length from each inverter to the switchboard (max.) | @@L@@ m |
 | Conductor | @@CONDUCTOR@@ |
-| Adopted cross-section | @@SECTION@@ mm² per phase, with neutral and protective conductor |
+| Adopted cross-section | @@SECTION@@ mm² @@SECTION_NOTE@@ |
 | Resistance at @@R_TEMP@@ °C | @@RESISTANCE@@ Ω/km |
 | Current-carrying capacity (with temperature and grouping factors) | @@AMPACITY@@ A |
 
@@ -74,9 +74,9 @@ Design current $I_b$ = maximum AC current of the inverter. Coordination between 
 
 $$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1.45\,I_z $$
 
-Three-phase voltage drop:
+@@DROP_TITLE@@:
 
-$$ \Delta V = \sqrt{3}\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@LINE_VOLTAGE@@}\cdot 100 $$
+$$ \Delta V = @@DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@LINE_VOLTAGE@@}\cdot 100 $$
 
 ## Scope of the methodology
 
@@ -96,7 +96,7 @@ These analyses are developed in specific complementary reports.
 | **Verification** | **Result** |
 |---|---|
 | Design current | @@I_MAX@@ A |
-| Four-pole thermal-magnetic circuit breaker adopted | @@BREAKER@@ A, curve @@CURVE@@ |
+| @@POLES@@ thermal-magnetic circuit breaker adopted | @@BREAKER@@ A, curve @@CURVE@@ |
 | $I_b \leq I_n \leq I_z$ | @@I_MAX@@ ≤ @@BREAKER@@ ≤ @@AMPACITY@@ A: @@COORDINATION@@ |
 | Voltage drop (@@L@@ m) | @@DV_V@@ V = @@DV_PCT@@ % (limit @@DV_LIMIT@@ %): @@DROP_RESULT@@ |
 
@@ -149,10 +149,10 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 
 | **Parameter** | **Value** |
 |---|---|
-| Feeder per inverter | 4 × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protection per inverter | Four-pole circuit breaker @@BREAKER@@ A, curve @@CURVE@@ + residual current device |
+| Feeder per inverter | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
+| Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ + residual current device |
 | Maximum voltage drop | @@DV_PCT@@ % |
-| Metering | 3 CT @@CT@@ A at the service entrance |
+| Metering | @@CT_COUNT@@ CT @@CT@@ A at the service entrance |
 | Export protection | Inverter limitation + reverse power relay |
 
 # Conclusions
@@ -176,7 +176,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 | Inverters | @@UNITS@@ × @@POWER@@ kW, nominal current @@I_NOM@@ A and maximum @@I_MAX@@ A |
 | Feeder length | @@L@@ m at most |
 | Prospective short-circuit current | @@ICC@@ kA (assumption: breaking capacity of the upstream protection; confirm with the utility) |
-| Conductor | Copper XLPE 0.6/1 kV, 4 × @@SECTION@@ mm² + PE |
+| Conductor | Copper XLPE 0.6/1 kV, @@CORES@@ × @@SECTION@@ mm² + PE |
 | Inverter location | +@@INVERTER_HEIGHT@@ m above finished floor level |
 
 ## Annex B - Graphical evidence

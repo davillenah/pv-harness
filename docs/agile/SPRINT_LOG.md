@@ -31,3 +31,6 @@
 - Single phase AC design, residential electrical example and shade between rows (US-024); open: CHG-037 to CHG-039.
 - Supply data of the main load, yearly demand coverage and value of a known tariff (US-025); reference data of
   another harness kept in the private library; open: CHG-040 to CHG-043.
+- Phase wording in the AC and inverter templates, row pitch and surface planes in the layout report, fault bound at the
+  supply transformers, supply voltage range of the load, text results in the council brief and installation choices in a
+  blank project (CHG-026, CHG-032, CHG-035, CHG-037, CHG-043; CHG-042 partly); open: CHG-044.

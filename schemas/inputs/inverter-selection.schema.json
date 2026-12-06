@@ -204,6 +204,12 @@
     },
     "short_name": {
      "type": "string"
+    },
+    "voltage_range_v": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
     }
    },
    "required": [

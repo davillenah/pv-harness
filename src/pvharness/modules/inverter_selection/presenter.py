@@ -1,5 +1,6 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
 from pvharness.core.formatting import compact, grouped, join_and, number, table_row
+from pvharness.shared import phrases
 
 
 class Presenter:
@@ -107,6 +108,7 @@ class Presenter:
         sheet, context = self.context.datasheet, self.context
         load_kw = number(p.load.power_kw, 0)
         values = {
+            **phrases.by_phases(__file__, context.phases),
             "N": str(context.generator.modules),
             "KWP": number(context.generator.modules * sheet["pmax_w"] / 1000),
             "MODULE_NAME": f"{sheet['brand']} {sheet['model']}", "MODULE_POWER": compact(sheet["pmax_w"]),

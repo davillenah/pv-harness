@@ -49,6 +49,12 @@ def voltage_drop(current_a, length_m, resistance_ohm_km, phases=3):
     return phase_factor(phases)[0] * current_a * length_m * resistance_ohm_km / 1000
 
 
+def fault_bound_ka(transformers, line_voltage_v):
+    """Upper bound of the three phase fault current: terminals of parallel transformers on an unlimited network."""
+    amperes = sum(t.rated_kva * 1000 / (math.sqrt(3) * line_voltage_v * t.impedance_pct / 100) for t in transformers)
+    return amperes / 1000
+
+
 def run(parameters, source):
     feeder, protection, metering = parameters.feeder, parameters.protection, parameters.metering
     breaker = rating(protection.breaker_ratings_a, source.iac_max_a * protection.breaker_margin, "feeder breaker")

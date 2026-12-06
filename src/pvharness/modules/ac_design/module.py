@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
-from pvharness.modules.ac_design import domain, figures, parameters, record
+from pvharness.modules.ac_design import checks, domain, figures, parameters, record
 from pvharness.modules.ac_design.presenter import Presenter
 
 
@@ -63,6 +63,9 @@ class AcDesignModule(Module):
 
     def figures(self, p, results, directory):
         return figures.draw(p, results.context, results.study, directory)
+
+    def blockers(self, p, results):
+        return checks.open_matters(p, results.context)
 
     def warnings(self, p, results):
         study = results.study

@@ -4,7 +4,7 @@ El presente estudio tiene por objeto definir el inversor del sistema fotovoltaic
 
 El inversor es el elemento que convierte la energía de corriente continua de los módulos en corriente alterna utilizable por el tablero de la carga. Su potencia, su rango de tensiones de entrada y su capacidad de integrar almacenamiento condicionan el diseño del resto del sistema, de modo que su selección se realiza una vez conocidas las características del generador.
 
-Dos requerimientos del proyecto orientan la selección: el sistema no debe inyectar energía a la red de la distribuidora y debe quedar preparado para incorporar baterías en el futuro. Ambos requerimientos favorecen a los inversores híbridos trifásicos de alta tensión, que permiten controlar el intercambio con la red y admiten la conexión de baterías sin reemplazar el equipo.
+Dos requerimientos del proyecto orientan la selección: el sistema no debe inyectar energía a la red de la distribuidora y debe quedar preparado para incorporar baterías en el futuro. Ambos requerimientos favorecen a los inversores híbridos @@PHASE_PLURAL@@ de alta tensión, que permiten controlar el intercambio con la red y admiten la conexión de baterías sin reemplazar el equipo.
 
 El resultado final del estudio es la selección del inversor, la relación entre potencia continua y alterna, la estimación del recorte de potencia y los criterios de inyección cero y de preparación para el almacenamiento.
 
@@ -146,7 +146,7 @@ Figura 3. Potencia de continua del día medio de diciembre y de junio frente a l
 
 El generador no debe inyectar energía a la red de la distribuidora. El esquema es el siguiente:
 
-1. Se instala un medidor trifásico con transformadores de corriente (CT) en la acometida de la distribuidora, aguas arriba del punto de conexión de los inversores, que mide la potencia neta intercambiada con la red.
+1. Se instala un medidor @@PHASE_ADJ@@ con transformadores de corriente (CT) en la acometida de la distribuidora, aguas arriba del punto de conexión de los inversores, que mide la potencia neta intercambiada con la red.
 2. Los inversores, configurados en modo de inyección cero, reducen su producción cuando la potencia importada tiende a cero, de modo que la potencia generada nunca supere la demanda instantánea del tablero.
 3. @@LOAD_BALANCE@@
 4. Como protección de respaldo independiente del inversor se recomienda un relé de potencia inversa (función 32) que desconecte los inversores si se detecta flujo hacia la red.
@@ -188,7 +188,7 @@ Figura 4. Esquema funcional del inversor híbrido con el generador, la red y la 
 
 | **Característica** | **Requisito** |
 |---|---|
-| Tipo | Híbrido trifásico, con entrada para batería de alta tensión |
+| Tipo | Híbrido @@PHASE_TYPE@@, con entrada para batería de alta tensión |
 | Potencia nominal total de alterna | @@SPEC_POWER@@ |
 | Tensión de salida | @@GRID_SPEC@@ |
 | Entradas de continua | @@SPEC_DC_INPUTS@@ |
@@ -225,7 +225,7 @@ Pendientes: confirmar con el fabricante el modo de inyección cero y la homologa
 | Red | @@GRID_SHORT@@ |
 | Régimen | Autoconsumo sin inyección |
 | Carga | @@LOAD_SHORT@@ |
-| Tipo de inversor | Híbrido trifásico de alta tensión |
+| Tipo de inversor | Híbrido @@PHASE_TYPE@@ de alta tensión |
 | Configuración adoptada | @@UNITS_SHORT@@ (@@AC_POWER@@ kW) |
 | Relación DC/AC | @@RATIO@@ |
 | Entradas de batería | @@BATTERY_INPUTS@@ por inversor, @@SPEC_BATTERY_RANGE@@ V |

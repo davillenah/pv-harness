@@ -18,7 +18,7 @@ Los datos de partida del diseño de alterna provienen de la selección de los in
 | Inversores | @@UNITS@@ × @@POWER@@ kW, corriente nominal @@I_NOM@@ A y máxima @@I_MAX@@ A cada uno |
 | Longitud del alimentador de cada inversor al tablero (máx.) | @@L@@ m |
 | Conductor | @@CONDUCTOR@@ |
-| Sección adoptada | @@SECTION@@ mm² por fase, con neutro y conductor de protección |
+| Sección adoptada | @@SECTION@@ mm² @@SECTION_NOTE@@ |
 | Resistencia a @@R_TEMP@@ °C | @@RESISTANCE@@ Ω/km |
 | Capacidad de corriente (con factores de temperatura y agrupamiento) | @@AMPACITY@@ A |
 
@@ -74,9 +74,9 @@ Corriente de proyecto $I_b$ = corriente máxima de alterna del inversor. Coordin
 
 $$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1{,}45\,I_z $$
 
-Caída de tensión trifásica:
+@@DROP_TITLE@@:
 
-$$ \Delta V = \sqrt{3}\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@LINE_VOLTAGE@@}\cdot 100 $$
+$$ \Delta V = @@DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@LINE_VOLTAGE@@}\cdot 100 $$
 
 ## Alcance de la metodología
 
@@ -96,7 +96,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 | **Verificación** | **Resultado** |
 |---|---|
 | Corriente de proyecto | @@I_MAX@@ A |
-| Interruptor termomagnético tetrapolar adoptado | @@BREAKER@@ A, curva @@CURVE@@ |
+| Interruptor termomagnético @@POLES@@ adoptado | @@BREAKER@@ A, curva @@CURVE@@ |
 | $I_b \leq I_n \leq I_z$ | @@I_MAX@@ ≤ @@BREAKER@@ ≤ @@AMPACITY@@ A: @@COORDINATION@@ |
 | Caída de tensión (@@L@@ m) | @@DV_V@@ V = @@DV_PCT@@ % (límite @@DV_LIMIT@@ %): @@DROP_RESULT@@ |
 
@@ -149,10 +149,10 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 
 | **Parámetro** | **Valor** |
 |---|---|
-| Alimentador por inversor | 4 × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protección por inversor | Interruptor tetrapolar @@BREAKER@@ A, curva @@CURVE@@ + diferencial |
+| Alimentador por inversor | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
+| Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ + diferencial |
 | Caída de tensión máxima | @@DV_PCT@@ % |
-| Medición | 3 CT @@CT@@ A en la acometida |
+| Medición | @@CT_COUNT@@ CT @@CT@@ A en la acometida |
 | Protección contra inyección | Limitación del inversor + relé de potencia inversa |
 
 # Conclusiones
@@ -176,7 +176,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 | Inversores | @@UNITS@@ × @@POWER@@ kW, corriente nominal @@I_NOM@@ A y máxima @@I_MAX@@ A |
 | Longitud del alimentador | @@L@@ m como máximo |
 | Corriente de cortocircuito presunta | @@ICC@@ kA (hipótesis: poder de corte de la protección de cabecera; confirmar con la distribuidora) |
-| Conductor | Cobre XLPE 0,6/1 kV, 4 × @@SECTION@@ mm² + PE |
+| Conductor | Cobre XLPE 0,6/1 kV, @@CORES@@ × @@SECTION@@ mm² + PE |
 | Ubicación de los inversores | +@@INVERTER_HEIGHT@@ m sobre el nivel de piso terminado |
 
 ## Anexo B - Evidencia gráfica

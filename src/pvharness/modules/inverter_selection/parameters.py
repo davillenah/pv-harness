@@ -46,6 +46,7 @@ class Load:
     # conversion efficiency and power factor at the supply; None when the declared power is the supply power
     efficiency: object = None
     power_factor: object = None
+    voltage_range_v: object = None  # (lowest, highest) supply voltage the load accepts
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,11 @@ def _configuration(reader, catalogue):
 def _load(reader):
     optional = {name: reader.number(name, 0.5, 1) for name in ("efficiency", "power_factor")
                 if reader.raw(name, None) is not None}
+    if reader.raw("voltage_range_v", None) is not None:
+        low, high = reader.series("voltage_range_v", 2)
+        if not 0 < low < high:
+            raise ParameterError("inverter-selection.load.voltage_range_v: give the lowest and then the highest")
+        optional["voltage_range_v"] = (low, high)
     return Load(reader.text("name"), reader.text("short_name"), reader.number("power_kw", 0.1), **optional)
 
 

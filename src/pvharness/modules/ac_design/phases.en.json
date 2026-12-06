@@ -1,0 +1,18 @@
+{
+  "1": {
+    "SECTION_NOTE": "per conductor (line and neutral), with protective conductor",
+    "DROP_TITLE": "Single-phase voltage drop",
+    "DROP_FACTOR": "2",
+    "CORES": "2",
+    "CT_COUNT": "1",
+    "POLES": "Two-pole"
+  },
+  "3": {
+    "SECTION_NOTE": "per phase, with neutral and protective conductor",
+    "DROP_TITLE": "Three-phase voltage drop",
+    "DROP_FACTOR": "\\sqrt{3}",
+    "CORES": "4",
+    "CT_COUNT": "3",
+    "POLES": "Four-pole"
+  }
+}

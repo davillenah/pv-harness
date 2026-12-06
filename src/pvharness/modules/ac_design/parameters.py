@@ -39,6 +39,12 @@ class Metering:
 
 
 @dataclass(frozen=True)
+class Transformer:
+    rated_kva: float
+    impedance_pct: float
+
+
+@dataclass(frozen=True)
 class Parameters:
     feeder: Feeder
     protection: Protection
@@ -46,11 +52,19 @@ class Parameters:
     earthing_system: str
     nominal_voltage_v: float
     text: dict
+    supply_transformers: tuple = ()  # transformers feeding the connection point, when known
 
 
 def _cable(reader):
     return Cable(reader.number("section_mm2", 1), reader.number("resistance_ohm_km", 0.01),
                  reader.number("ampacity_a", 1))
+
+
+def _transformers(root):
+    if root.raw("supply_transformers", None) is None:
+        return ()
+    return tuple(Transformer(item.number("rated_kva", 1), item.number("impedance_pct", 1, 25))
+                 for item in root.items("supply_transformers"))
 
 
 def parse(raw):
@@ -66,4 +80,4 @@ def parse(raw):
         Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
                  metering.number("ct_margin", 1, 3)),
         root.text("earthing_system"), root.number("nominal_voltage_v", 100), 
-        root.section("output_text").data)
+        root.section("output_text").data, _transformers(root))

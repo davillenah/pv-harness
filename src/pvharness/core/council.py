@@ -96,6 +96,21 @@ class Council:
         write_json(self.path, dict(proposals=proposals))
 
 
+def _results(exchange):
+    """Published numbers and texts, including the plain fields of a record. Site values are left out."""
+    for module in exchange["modules"]:
+        for output in module["outputs"]:
+            name, value, unit = output["name"], output["value"], output.get("unit", "")
+            if name.startswith(IDENTIFYING):
+                continue
+            if isinstance(value, dict):
+                for field, item in value.items():
+                    if isinstance(item, str) and item:
+                        yield f"- {name}.{field}: {item}"
+            elif isinstance(value, (int, float, str)):
+                yield f"- {name}: {value} {unit}".rstrip(" -")
+
+
 def brief(system_type, simulation, status, exchange, proposals, demands):
     """What the council must debate: demands in force, open matters, results and earlier proposals."""
     lines = ["# Brief for the solution council", "",
@@ -110,9 +125,7 @@ def brief(system_type, simulation, status, exchange, proposals, demands):
     matters = [f"- {module}: {text}" for module, texts in status["blockers"].items() for text in texts]
     lines += matters or ["- none"]
     lines += ["", "## Results", ""]
-    lines += [f"- {o['name']}: {o['value']} {o.get('unit', '')}".rstrip()
-              for module in exchange["modules"] for o in module["outputs"]
-              if isinstance(o["value"], (int, float)) and not o["name"].startswith(IDENTIFYING)]
+    lines += list(_results(exchange))
     lines += ["", "## Earlier proposals", ""]
     lines += [f"- simulation {p['simulation']:03d} [{p['status']}] {p['summary'].splitlines()[0]}"
               + (f" Reason: {p['reason']}" if p["reason"] else "") for p in proposals] or ["- none"]

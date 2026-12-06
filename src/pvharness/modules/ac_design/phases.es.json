@@ -1,0 +1,18 @@
+{
+  "1": {
+    "SECTION_NOTE": "por conductor (fase y neutro), con conductor de protección",
+    "DROP_TITLE": "Caída de tensión monofásica",
+    "DROP_FACTOR": "2",
+    "CORES": "2",
+    "POLES": "bipolar",
+    "CT_COUNT": "1"
+  },
+  "3": {
+    "SECTION_NOTE": "por fase, con neutro y conductor de protección",
+    "DROP_TITLE": "Caída de tensión trifásica",
+    "DROP_FACTOR": "\\sqrt{3}",
+    "CORES": "4",
+    "POLES": "tetrapolar",
+    "CT_COUNT": "3"
+  }
+}

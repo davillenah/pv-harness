@@ -7,7 +7,7 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["08_Diseno_Electrico_AC", "FV-MC-08_Diseno_Electrico_AC"],
                "en": ["08_AC_Design", "FV-MC-08_AC_Electrical_Design"]},
-  "installation": {"method": {"phases": [1, 3], "voltage": ["low"]}, "wording": {"connection": ["zero-export"], "phases": [3]}},
+  "installation": {"method": {"phases": [1, 3], "voltage": ["low"]}, "wording": {"connection": ["zero-export"], "phases": [1, 3]}},
   "optional": ["installation.phases"],
   "requires": [
     "inverter.unit",

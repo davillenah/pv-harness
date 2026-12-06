@@ -85,3 +85,9 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `heights_m`, `estimated_heights_m` | m | obstacle tops studied and the expected range |
 | `incidence_b0`, `min_cos_zenith` | - | ASHRAE coefficient and low-sun cut |
 | `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `winter_declination_deg`, `groups` | m, deg, - | distance table and grouping |
+
+## Supply checks (optional)
+| Parameter | Meaning |
+|---|---|
+| `ac-design.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
+| `inverter-selection.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |

@@ -17,6 +17,7 @@ class Context:
     cold_cell_c: float
     peak_irradiance_w_m2: float
     generator: domain.Generator
+    phases: int = 3
 
 
 @dataclass(frozen=True)
@@ -31,12 +32,14 @@ def gather(r):
                                  electrical["p_pico_modulo"])
     plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
-                   conditions["peak_irradiance_w_m2"], generator)
+                   conditions["peak_irradiance_w_m2"], generator,
+                   r.get("installation.phases", 3))
 
 
 def _load_profile(load):
     profile = dict(name=load.name, short_name=load.short_name, power_kw=load.power_kw)
-    declared = dict(efficiency=load.efficiency, power_factor=load.power_factor)
+    declared = dict(efficiency=load.efficiency, power_factor=load.power_factor,
+                    voltage_range_v=list(load.voltage_range_v) if load.voltage_range_v else None)
     return {**profile, **{name: value for name, value in declared.items() if value is not None}}
 
 

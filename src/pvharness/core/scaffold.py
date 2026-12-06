@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from pvharness.core.errors import ProjectError
+from pvharness.core.installation import DIMENSIONS
 from pvharness.core.project import ON_GRID, PROJECT_FILE
 from pvharness.core.storage import read_json, write_json, write_text
 
@@ -38,6 +39,14 @@ def pending(value, path):
     return [path] if value in (None, "") else []
 
 
+def _installation_lines():
+    """What to declare in the project file so that no method of another installation is applied."""
+    choices = [f"- [ ] `project.installation.{name}`: {', '.join(map(str, allowed))}"
+               for name, allowed in DIMENSIONS.items()]
+    return [f"Describe the installation in `{PROJECT_FILE}`, section `installation`.", "", *choices,
+            "- [ ] `project.installation.country`", ""]
+
+
 def create(directory, project_id, modules, inputs, discipline="photovoltaic", translations=None,
            system_type=ON_GRID):
     """Write the project. ``inputs`` maps module ids to their blank inputs."""
@@ -53,6 +62,7 @@ def create(directory, project_id, modules, inputs, discipline="photovoltaic", tr
     for (language, module_id), overlay in (translations or {}).items():
         write_json(directory / "inputs" / "i18n" / language / f"{module_id}.json", overlay)
     lines = ["# Data to fill in", "", "Review also the wording kept in `output_text`.", ""]
+    lines += _installation_lines()
     write_text(directory / PENDING_FILE, "\n".join(lines + [f"- [ ] `{p}`" for p in missing]) + "\n")
     return len(missing)
 

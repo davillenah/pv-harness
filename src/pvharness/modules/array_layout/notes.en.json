@@ -1,0 +1,5 @@
+{
+  "pitch_declared": "Spaced rows: {rows} rows at a pitch of {pitch} m, given by the project.",
+  "pitch_hours": "Spaced rows: {rows} rows at a pitch of {pitch} m, the one that keeps rows unshaded up to {hours} h before and after solar noon on the winter solstice.",
+  "plane": "Own plane of {area}: tilt {tilt}°, azimuth {azimuth}°."
+}

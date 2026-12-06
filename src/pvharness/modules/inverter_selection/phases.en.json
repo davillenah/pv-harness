@@ -1,0 +1,12 @@
+{
+  "1": {
+    "PHASE_ADJ": "single-phase",
+    "PHASE_PLURAL": "single-phase",
+    "PHASE_TYPE": "Single-phase"
+  },
+  "3": {
+    "PHASE_ADJ": "three-phase",
+    "PHASE_PLURAL": "three-phase",
+    "PHASE_TYPE": "Three-phase"
+  }
+}
