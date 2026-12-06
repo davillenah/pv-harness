@@ -1,0 +1,53 @@
+{
+  "yes": "Sí",
+  "no": "No",
+  "days": {
+    "winter": "Solsticio de invierno",
+    "equinox": "Equinoccio",
+    "summer": "Solsticio de verano"
+  },
+  "orientations": {
+    "portrait": "Portrait (lado mayor transversal al eje)",
+    "landscape": "Landscape (lado mayor paralelo al eje)"
+  },
+  "backtracking": {
+    "true": "El seguidor aplica backtracking: cuando el sol está bajo, gira hacia atrás lo necesario para que una fila no sombree a la siguiente.",
+    "false": "El seguidor no aplica backtracking: con el sol bajo una fila puede sombrear a la siguiente y esa pérdida debe evaluarse en el estudio de sombras."
+  },
+  "stow": {
+    "given": "La posición de protección ante viento, declarada por el proyecto, es de {angle}°; esta memoria no verifica su idoneidad.",
+    "none": "El proyecto no declara posición de protección ante viento: queda como asunto abierto."
+  },
+  "blockers": {
+    "wind": "Seguidores: las cargas de viento (operación y protección) y la fundación no están verificadas; las verifica el fabricante del seguidor y un ingeniero habilitado.",
+    "shading_loads": "Seguidores: las memorias de sombras, viento y producción de este proyecto aún suponen superficies fijas y no leen la rotación del seguidor.",
+    "stow": "Seguidores: falta declarar la posición de protección ante viento.",
+    "empty": "Seguidores: la geometría declarada no admite ningún módulo."
+  },
+  "months": [
+    "Enero",
+    "Febrero",
+    "Marzo",
+    "Abril",
+    "Mayo",
+    "Junio",
+    "Julio",
+    "Agosto",
+    "Septiembre",
+    "Octubre",
+    "Noviembre",
+    "Diciembre"
+  ],
+  "figure": {
+    "x_label": "Hora solar desde el mediodía [h]",
+    "y_label": "Giro aplicado [°]",
+    "title": "Giro del seguidor en los días de diseño"
+  },
+  "wind": {
+    "none": "El proyecto no declara velocidades de viento del seguidor: la comparación con la velocidad de diseño queda abierta.",
+    "given": "Velocidades de viento declaradas por el proyecto: de diseño {design} m/s, nominal en posición de protección {rated} m/s, límite de operación {limit} m/s.",
+    "below": "La velocidad de diseño no supera la nominal de protección declarada; es una comparación de datos, no una verificación estructural.",
+    "above": "La velocidad de diseño supera la nominal de protección declarada: el fabricante del seguidor debe resolverlo."
+  },
+  "dash": "–"
+}

@@ -1,0 +1,168 @@
+{
+  "geometry": {
+    "available_length_m": 60.0,
+    "available_width_m": 12.0,
+    "module_gap_m": 0.02,
+    "max_overhang_per_side_m": 0.0,
+    "max_rows": 4,
+    "modules_removed_for_structure": 0,
+    "mounting_type": "tracker",
+    "structure_allowance": {
+      "end_clearance_min_m": 0.2,
+      "rail_segment_max_m": 15.0,
+      "expansion_break_gap_m": 0.1,
+      "walkway_count": 0,
+      "walkway_width_m": 0.0
+    }
+  },
+  "conditions": {
+    "ambient_max_c": 40,
+    "ambient_min_c": -5,
+    "irradiance_w_m2": 1000,
+    "current_factor": 1.25,
+    "cold_cell_temperature_c": 15,
+    "peak_irradiance_w_m2": 1100,
+    "system_voltage_v": 1000,
+    "alternative_voltage_v": 600,
+    "load_safety_factor": 1.5,
+    "voc_irradiance_margin_pct": 2,
+    "mounting_temperature_rise_c": 0,
+    "design_load_front_pa": 2400,
+    "design_load_rear_pa": 1600
+  },
+  "market": "Ejemplo",
+  "candidates": [
+    {
+      "id": "M-01",
+      "technology": "N-type, 120 half cells",
+      "brand": "Example Solar",
+      "model": "EX-450",
+      "pmax_w": 450,
+      "length_m": 1.9,
+      "width_m": 1.134,
+      "thickness_m": 0.03,
+      "weight_kg": 22.5,
+      "efficiency_pct": 20.89,
+      "voc_v": 41.5,
+      "vmp_v": 34.5,
+      "isc_a": 13.8,
+      "g_pmax_pct": -0.3,
+      "g_voc_pct": -0.25,
+      "nmot_c": 43,
+      "imp_a": 13.05,
+      "g_isc_pct": 0.045,
+      "series_fuse_a": 25,
+      "cells": "120 half cells",
+      "max_voltage_v": 1000,
+      "test_load_pa": "5400 / 2400",
+      "checks": {
+        "availability": "yes",
+        "iec61215": "declared",
+        "iec61730": "declared",
+        "datasheet": "declared"
+      },
+      "source": "Synthetic example data",
+      "urls": [
+        "https://example.com/datasheet"
+      ],
+      "rear_test_load_pa": 2400,
+      "front_test_load_pa": 5400,
+      "iec61730_class": "Class II",
+      "bypass_diodes": 3,
+      "degradation_first_year_pct": 1.0,
+      "degradation_annual_pct": 0.4,
+      "product_warranty_years": 12,
+      "performance_warranty_years": 30
+    },
+    {
+      "id": "M-02",
+      "technology": "N-type, 120 half cells",
+      "brand": "Example Solar",
+      "model": "EX-430",
+      "pmax_w": 430,
+      "length_m": 1.9,
+      "width_m": 1.134,
+      "thickness_m": 0.03,
+      "weight_kg": 22.0,
+      "efficiency_pct": 19.96,
+      "voc_v": 40.8,
+      "vmp_v": 33.8,
+      "isc_a": 13.5,
+      "g_pmax_pct": -0.3,
+      "g_voc_pct": -0.25,
+      "nmot_c": 43,
+      "imp_a": 12.73,
+      "g_isc_pct": 0.045,
+      "series_fuse_a": 25,
+      "cells": "120 half cells",
+      "max_voltage_v": 1000,
+      "test_load_pa": "5400 / 2400",
+      "checks": {
+        "availability": "yes",
+        "iec61215": "declared",
+        "iec61730": "declared",
+        "datasheet": "declared"
+      },
+      "source": "Synthetic example data",
+      "urls": [
+        "https://example.com/datasheet"
+      ],
+      "rear_test_load_pa": 2400,
+      "front_test_load_pa": 5400,
+      "iec61730_class": "Class II",
+      "bypass_diodes": 3,
+      "degradation_first_year_pct": 1.0,
+      "degradation_annual_pct": 0.4,
+      "product_warranty_years": 12,
+      "performance_warranty_years": 30
+    }
+  ],
+  "score_matrix": {
+    "weights": [
+      25,
+      25,
+      10,
+      10,
+      10,
+      5
+    ],
+    "scores": {
+      "M-01": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "M-02": [
+        5,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "output_text": {
+    "status": {
+      "yes": "Verificado",
+      "declared": "Declarado por distribuidor",
+      "pending": "Pendiente",
+      "no": "No cumple"
+    },
+    "yes": "Sí",
+    "no": "No",
+    "complete": "Completos",
+    "incomplete": "Incompletos",
+    "not_admissible": "No admisible",
+    "source_line": "- {id} {brand}: {source} ({url})",
+    "figure": {
+      "title": "Sección transversal – módulo {module}",
+      "structure_label": "Ancho disponible {width} m",
+      "panel_title": "{configuration}: {count} módulos, {kwp} kWp",
+      "x_label": "Ancho [m]"
+    }
+  }
+}

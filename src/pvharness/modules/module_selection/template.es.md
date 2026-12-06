@@ -135,7 +135,7 @@ $$
 
 Temperatura de celda máxima:
 
-$$ T_{c,max} = T_{amb,max} + \frac{NMOT - T_{NMOT}}{G_{NMOT}} \cdot G + \Delta T_{mont} $$
+@@CLAUSE_CELL_TEMPERATURE@@
 
 Tensión de circuito abierto a temperatura mínima:
 
@@ -145,7 +145,7 @@ Tensión de máxima potencia a temperatura de celda máxima, usando como aproxim
 
 $$ V_{mp,caliente} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - T_{STC})\right] $$
 
-Se adoptan $T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{mín} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², una corriente de diseño $I_{sc} \cdot @@CURRENT_FACTOR@@$, una temperatura de celda de referencia de @@STC_CELL@@ °C, condiciones NMOT de @@NMOT_AMBIENT@@ °C y @@NMOT_IRRADIANCE@@ W/m², un margen de @@VOC_MARGIN@@ % sobre $V_{oc}$ por irradiancia y un sobrecalentamiento por el montaje de @@MOUNTING_RISE@@ °C.
+Se adoptan $T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{mín} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², una corriente de diseño $I_{sc} \cdot @@CURRENT_FACTOR@@$, una temperatura de celda de referencia de @@STC_CELL@@ °C, un margen de @@VOC_MARGIN@@ % sobre $V_{oc}$ por irradiancia y un sobrecalentamiento por el montaje de @@MOUNTING_RISE@@ °C.
 
 ## Verificación mecánica de catálogo
 

@@ -1,0 +1,90 @@
+{
+ "title": "Inputs of tracker-geometry",
+ "type": "object",
+ "properties": {
+  "available_length_m": {
+   "type": "number"
+  },
+  "available_width_m": {
+   "type": "number"
+  },
+  "axis_azimuth_deg": {
+   "type": "number"
+  },
+  "backtracking": {
+   "type": "boolean"
+  },
+  "drive_gap_m": {
+   "type": "number"
+  },
+  "end_clearance_m": {
+   "type": "number"
+  },
+  "gcr": {
+   "type": "number"
+  },
+  "hours": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "max_rotation_deg": {
+   "type": "number"
+  },
+  "module_gap_m": {
+   "type": "number"
+  },
+  "modules_across": {
+   "type": "number"
+  },
+  "orientation": {
+   "type": "string"
+  },
+  "stow_angle_deg": {
+   "type": "number"
+  },
+  "tracker_gap_m": {
+   "type": "number"
+  },
+  "tracker_length_m": {
+   "type": "number"
+  },
+  "row_pitch_m": {
+   "type": "number"
+  },
+  "output_text": {
+   "type": "object"
+  },
+  "axis_tilt_deg": {
+   "type": "number"
+  },
+  "cross_axis_slope_deg": {
+   "type": "number"
+  },
+  "design_wind_speed_m_s": {
+   "type": "number"
+  },
+  "stow_rated_wind_speed_m_s": {
+   "type": "number"
+  },
+  "operating_wind_limit_m_s": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "available_length_m",
+  "available_width_m",
+  "axis_azimuth_deg",
+  "backtracking",
+  "drive_gap_m",
+  "end_clearance_m",
+  "max_rotation_deg",
+  "module_gap_m",
+  "modules_across",
+  "orientation",
+  "tracker_gap_m",
+  "tracker_length_m"
+ ],
+ "additionalProperties": false
+}

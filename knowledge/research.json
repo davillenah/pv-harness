@@ -146,6 +146,78 @@
     "https://pvlib-python.readthedocs.io/en/latest/_modules/pvlib/iotools/pvgis.html",
     "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/api-non-interactive-service_en"
    ]
+  },
+  {
+   "id": "R-014",
+   "date": "2026-12-06",
+   "topic": "Single-axis solar trackers: layout, backtracking, loads, gain",
+   "question": "What must a fixed-tilt module selection and row layout change to support trackers?",
+   "finding": "pvlib singleaxis takes axis_tilt, axis_azimuth, max_angle, backtrack and gcr (gcr <= 1); backtracking applies only when GCR*cos(angle) < 1; slope-aware backtracking exists (NREL, equations not read). GCR = collector width / axis pitch. IEC 62817 covers max operating wind, stow wind, snow and stow time (table of contents only). Stow pressures can differ between patches and reverse across the torque tube, which IEC 61215-2 static tests do not capture (industry article). Bifacial gain on single-axis trackers 4-15 % (mean 9 %); tracker gain 15-25 % over fixed tilt (NREL authors); E-W tracking beats fixed bifacial by about 45 % near the equator and is comparable above 45 degrees latitude (preprint). Tracking-angle and GCR formulas are textbook, not checked against a source. ASCE 7 or Eurocode sections for trackers: not found. Dual-axis gain: not found. Only 3 searches, no page fetched.",
+   "status": "secondary",
+   "sources": [
+    "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.tracking.singleaxis.html",
+    "https://www.nrel.gov/docs/fy20osti/76626.pdf",
+    "https://webstore.iec.ch/publication/7442",
+    "https://www.pv-tech.org/beyond-iec-61215-2-rethinking-mechanical-testing-for-tracker-mounted-pv-modules",
+    "https://www.osti.gov/biblio/1514849",
+    "https://arxiv.org/pdf/2011.01276"
+   ]
+  },
+  {
+   "id": "R-015",
+   "date": "2026-12-06",
+   "topic": "Mounting systems beyond fixed tilt: cell temperature by mounting, geometry, standards",
+   "question": "Which thermal coefficients, geometry rules and standard families apply to vertical, east-west, facade, floating and agrivoltaic mountings?",
+   "finding": "Sandia SAPM (King, SAND2004-3535): glass/polymer open rack a=-3.56 b=-0.075 dT=3; glass/polymer insulated back a=-2.81 b=-0.0455 dT=0; glass/glass close roof mount a=-2.98 b=-0.0471 dT=1. Faiman open rack fit U0 25 W/m2K, U1 6.84 W/m3sK (adopted by IEC 61853). PVsyst free-standing Uc=29 Uv=0, insulated Uc=15 Uv=0; semi-integrated not retrieved. Floating PV: no definitive U0/U1; water-cooled and air-cooled must be modelled apart; treat as user input. Facade, BIPV and roof-integrated: insulated-back set. GCR = width / pitch (NREL). Vertical bifacial E-W: 10-20 % over monofacial in one study; NREL says bifacial irradiance models are not validated for vertical systems. BIPV: IEC 63092-1 and 63092-2. Not found: numeric GCR ranges for agrivoltaics and E-W roofs, floating PV standard numbers, IEC 61730 application classes, DIN SPEC 91434 content. Wind, snow, ballast, geotechnical, floating hydrodynamics and facade fire compliance need a licensed engineer.",
+   "status": "secondary",
+   "sources": [
+    "https://pvpmc.sandia.gov/?p=388",
+    "https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/module-temperature/faiman-module-temperature-model/",
+    "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.temperature.pvsyst_cell.html",
+    "https://www.nrel.gov/docs/fy19osti/72039.pdf",
+    "https://nrel.gov/docs/fy22osti/83111.pdf",
+    "https://arxiv.org/pdf/1704.08630v2",
+    "https://webstore.iec.ch/publication/32158",
+    "https://webstore.iec.ch/publication/32329"
+   ]
+  },
+  {
+   "id": "R-016",
+   "date": "2026-12-06",
+   "topic": "Single-axis tracker formulas read from primary sources",
+   "question": "What are the true-tracking angle, the backtracking rule, the rotation limit and the night behaviour in the primary sources?",
+   "finding": "Horizontal axis, Marion and Dobos (NREL/TP-6A20-58891) Eq. 8: R = atan(tan(zenith) * sin(solar azimuth - axis azimuth)); general axis Eq. 7 with a quadrant correction. pvlib computes the same with atan2(sx', sz'), sx' = sin(zenith) sin(az_sun) cos(az_axis) - sin(zenith) cos(az_sun) sin(az_axis) and, for a flat axis, atan2(sin(zenith) sin(az_sun - az_axis), cos(zenith)). pvlib sign: positive rotation toward the west for a south-facing axis, -90 is the vertical plane facing east. Backtracking is NOT in Marion and Dobos; pvlib code (citing Anderson and Mikofski NREL/TP-5K00-76626 Eqs. 14-16, papers not opened): axes_distance = 1/(gcr*cos(cross_axis_tilt)); applies only when |axes_distance*cos(omega - cross_axis_tilt)| < 1; correction -sign(omega)*acos(that value); for a flat site theta = omega - sign(omega)*acos(cos(omega)/gcr) when cos(omega) < gcr. The earlier statement 'GCR*cos(theta) < 1' was wrong. Rotation limit: pvlib clips after backtracking to [-max_angle, max_angle]; Marion and Dobos set R to the limit. Sun below the horizon: pvlib returns NaN, stow is not modelled. GCR = collector width / pitch (standard definition; pvlib masking notes). Shaded fraction without backtracking, own derivation for a flat site: f = max(0, 1 - P cos(omega) / (W cos(R - omega))), not from a source. Numerical check, zenith 60, sun azimuth 90, axis azimuth 180: R = -60 deg.",
+   "status": "verified",
+   "sources": [
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/tracking.py",
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/shading.py",
+    "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.tracking.singleaxis.html",
+    "https://www.osti.gov/servlets/purl/1089596"
+   ]
+  },
+  {
+   "id": "R-017",
+   "date": "2026-12-06",
+   "topic": "Tilted-axis trackers, cross-axis slope and shaded fraction (pvlib code)",
+   "question": "Which equations extend the horizontal single-axis tracker to a tilted axis and a cross-axis slope, and what is the shaded fraction of a row?",
+   "finding": "pvlib tracking.py (read through a summarising fetch, not byte-checked): ideal rotation = atan2(sx', sz') with sx' = sx cosA - sy sinA and sz' = sx sinA sinT + sy sinT cosA + sz cosT (A axis azimuth, T axis tilt, positive downward toward the axis azimuth); surface tilt = acos(cos(theta) cos(axis tilt)); backtracking with cross-axis tilt bc: axes_distance = 1/(gcr cos bc), temp = |axes_distance cos(w - bc)|, theta = w - sign(w) acos(temp) when temp < 1; gcr <= 1. pvlib shading.py shaded_fraction1d implements Eq. 12 of Anderson and Jensen (2024): with the axis at the surface and equal rotation of both rows, shaded fraction = 1 - (p/l) cos(psi - bc) / (|cos(theta - psi)| cos bc), clipped to 0..1 (psi projected solar zenith, l collector width, p pitch); flat ground gives max(0, 1 - cos(psi)/(GCR |cos(theta - psi)|)), zero with backtracking. Hand checks: gcr 0.4, zenith 80, sun east, axis azimuth 180: w = -80, backtracked theta = -15.72; zenith 60: no backtracking; psi = theta = 70 without backtracking: shaded fraction 0.145. Vertical-axis and dual-axis: pvlib has no function; textbook ideal tracking tilt = zenith, azimuth = sun azimuth (secondary); spacing criteria not found.",
+   "status": "secondary",
+   "sources": [
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/tracking.py",
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/shading.py"
+   ]
+  },
+  {
+   "id": "R-018",
+   "date": "2026-12-06",
+   "topic": "Tracker plane-of-array irradiance, diffuse shading, wind and stow inputs",
+   "question": "What do irradiance, shading, wind and production calculations need for trackers?",
+   "finding": "AOI of a tracker uses the surface tilt and azimuth of the rotated normal with the usual angle-of-incidence formula; isotropic transposition Ib cos(AOI)/cos(zenith)... textbook, pvlib irradiance.py not fetched. Residual diffuse shading with backtracking: masking angle phi = atan[G(1-z) sin b / (1 - G(1-z) cos b)] and sky-diffuse derate 1 - cos^2(phi/2) (pvlib shading, isotropic sky), hand check beta 90, G 0.4, z 0: phi 21.8 deg, derate 0.036. Monthly mean-day adaptation to a tracker (per-hour orientation) is an inference without source. Wind: nothing verified; the harness should only report design wind speed, stow-rated wind speed, operating threshold and stow angle as inputs, never as a structural pass/fail; wind-tunnel coefficients, galloping and structure stay with the manufacturer and a licensed engineer. Standards not verified.",
+   "status": "secondary",
+   "sources": [
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/shading.py",
+    "https://raw.githubusercontent.com/pvlib/pvlib-python/main/pvlib/tracking.py"
+   ]
   }
  ]
 }

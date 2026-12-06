@@ -25,7 +25,9 @@
   "dash": "–",
   "clauses": {
     "row_method_plain": "Las filas son coplanares: la distancia $s$ entre los bordes frontales de dos filas es la proyección horizontal del lado transversal más la separación entre módulos, $s = a_t \\cos\\beta + g$.",
-    "row_method_spaced": "Las filas inclinadas se apoyan sobre una superficie horizontal y se separan para que una no sombree a la siguiente: la distancia entre bordes frontales de dos filas es $s = p = {SELECTED_ROW_STEP}$ m, {SPACING_BASIS}."
+    "row_method_spaced": "Las filas inclinadas se apoyan sobre una superficie horizontal y se separan para que una no sombree a la siguiente: la distancia entre bordes frontales de dos filas es $s = p = {SELECTED_ROW_STEP}$ m, {SPACING_BASIS}.",
+    "cell_nmot": "$$ T_{{c,max}} = T_{{amb,max}} + \\frac{{NMOT - T_{{NMOT}}}}{{G_{{NMOT}}}} \\cdot G + \\Delta T_{{mont}} $$\n\ndonde la temperatura y la irradiancia de referencia de la prueba NMOT son {NMOT_AMBIENT} °C y {NMOT_IRRADIANCE} W/m².",
+    "cell_sapm": "$$ T_{{c,max}} = G\\,e^{{a + b\\,v}} + T_{{amb,max}} + \\frac{{G}}{{1000}}\\,\\Delta T + \\Delta T_{{mont}} $$\n\ndonde $a = {THERMAL_A}$, $b = {THERMAL_B}$ y $\\Delta T = {THERMAL_DT}$ °C son los coeficientes del montaje ({THERMAL_SOURCE}) y $v = {WIND_SPEED}$ m/s es la velocidad de viento de diseño sobre los módulos."
   },
   "spacing_basis": {
     "pitch": "paso declarado en el proyecto",

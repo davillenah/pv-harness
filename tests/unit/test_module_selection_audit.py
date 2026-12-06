@@ -220,3 +220,60 @@ class OrientationCountTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ThermalSetTest(unittest.TestCase):
+    def sapm(self, **conditions):
+        conditions.setdefault("thermal_model", "sapm")
+        return parse(lambda d: d["conditions"].update(conditions))
+
+    def test_sapm_open_rack_value_is_the_published_formula(self):
+        import math
+        p = self.sapm(thermal_set="open_rack", wind_speed_m_s=1, irradiance_w_m2=1000, ambient_max_c=40)
+        expected = 1000 * math.exp(-3.56 - 0.075) + 40 + 3.0
+        self.assertAlmostEqual(domain.electrical(first(p), p.conditions).tc_max, expected)
+
+    def test_more_wind_cools_and_a_closer_mount_is_hotter(self):
+        calm = self.sapm(thermal_set="open_rack", wind_speed_m_s=1)
+        windy = self.sapm(thermal_set="open_rack", wind_speed_m_s=8)
+        close = self.sapm(thermal_set="close_mount", wind_speed_m_s=1)
+        insulated = self.sapm(thermal_set="insulated_back", wind_speed_m_s=1)
+        t = lambda p: domain.electrical(first(p), p.conditions).tc_max
+        self.assertLess(t(windy), t(calm))
+        self.assertGreater(t(insulated), t(calm))
+        self.assertNotEqual(t(close), t(calm))
+
+    def test_own_coefficients_replace_a_named_set(self):
+        p = self.sapm(thermal_coefficients={"a": -3.0, "b": -0.05, "dt_c": 2, "source": "measured"})
+        self.assertEqual(p.conditions.thermal.source, "measured")
+
+    def test_unknown_set_and_unknown_model_are_refused(self):
+        with self.assertRaises(ParameterError):
+            self.sapm(thermal_set="nowhere")
+        with self.assertRaises(ParameterError):
+            self.sapm(thermal_model="other")
+
+    def test_set_follows_the_mounting_when_not_named(self):
+        module, p = ModuleSelectionModule(), self.sapm()
+        site = {"array.tilt": TILT, "site.latitude": -33, "array.azimuth": 0}
+        with self.assertRaises(ParameterError):
+            module.compute(p, {**site, "installation.mounting": "existing-structure"})
+        module.compute(p, {**site, "installation.mounting": "ground"})
+
+    def test_default_sets_are_listed_with_their_sources(self):
+        from pvharness.shared import thermal
+        data = thermal.load()
+        self.assertEqual(thermal.default_set("facade"), "insulated_back")
+        self.assertIsNone(thermal.default_set("existing-structure"))
+        for item in data["sapm"].values():
+            self.assertTrue(item["url"].startswith("https://"))
+
+    def test_report_names_the_model_in_both_languages(self):
+        p = self.sapm(thermal_set="open_rack")
+        evaluations = {c.id: domain.evaluate(c, p, TILT, orientations=(Portrait(),)) for c in p.candidates}
+        selection = domain.Selection(evaluations, tuple(evaluations))
+        for code, word in (("es", "coeficientes del montaje"), ("en", "coefficients of the mounting")):
+            with language.use(code):
+                markers = Presenter(p, TILT, selection).markers()
+            self.assertIn(word, markers["CLAUSE_CELL_TEMPERATURE"])
+            self.assertIn("SAND2004-3535", markers["CLAUSE_CELL_TEMPERATURE"])

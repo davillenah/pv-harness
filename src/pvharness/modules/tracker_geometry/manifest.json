@@ -1,0 +1,52 @@
+{
+  "id": "tracker-geometry",
+  "version": "1.0.0",
+  "title": "Single-axis tracker geometry (FV-MC-02-T)",
+  "entry_point": "pvharness.modules.tracker_geometry.module:TrackerGeometryModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": [
+      "02_Seguidores_Solares",
+      "FV-MC-02-T_Geometria_de_Seguidores"
+    ],
+    "en": [
+      "02_Solar_Trackers",
+      "FV-MC-02-T_Tracker_Geometry"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "tracker"
+      ]
+    },
+    "wording": {
+      "mounting": [
+        "tracker"
+      ]
+    }
+  },
+  "requires": [
+    "site.latitude",
+    "pv_module.length",
+    "pv_module.width",
+    "pv_module.power",
+    "solar.monthly",
+    "array.tilt",
+    "array.azimuth",
+    "array.albedo"
+  ],
+  "publishes": [
+    "tracker.pitch",
+    "tracker.gcr",
+    "tracker.max_rotation",
+    "tracker.modules_per_tracker",
+    "tracker.module_count",
+    "tracker.dc_power",
+    "planes.loss",
+    "planes.monthly_ratio",
+    "layout.module_count",
+    "layout.dc_power",
+    "tracker.tracking"
+  ]
+}

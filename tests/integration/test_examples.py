@@ -20,6 +20,7 @@ EXPECTED = {  # example: (modules calculated, modules without a method)
     "commercial-flat-roof": (BASE | DESIGN | {"row-shading"}, set()),
     "ground-mounted": (BASE | DESIGN | {"row-shading"}, set()),
     "carport": (BASE, {"shading"}),
+    "ground-tracker": ({"solar-resource", "module-selection", "tracker-geometry", "inverter-selection"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
 

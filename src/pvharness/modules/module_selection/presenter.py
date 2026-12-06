@@ -126,7 +126,14 @@ class Presenter:
             "SAFETY_FACTOR": compact(k.load_safety_factor), "NMOT_AMBIENT": compact(k.nmot_ambient_c),
             "NMOT_IRRADIANCE": compact(k.nmot_irradiance_w_m2), "STC_CELL": compact(k.stc_cell_c),
             "VOC_MARGIN": compact(k.voc_irradiance_margin_pct), "MOUNTING_RISE": compact(k.mounting_temperature_rise_c),
+            "WIND_SPEED": compact(k.wind_speed_m_s), **self._thermal(k),
         }
+
+    def _thermal(self, k):
+        t = k.thermal
+        return {"THERMAL_A": "-", "THERMAL_B": "-", "THERMAL_DT": "-", "THERMAL_SOURCE": "-"} if t is None else {
+            "THERMAL_A": compact(t.a), "THERMAL_B": compact(t.b), "THERMAL_DT": compact(t.dt_c),
+            "THERMAL_SOURCE": t.source}
 
     def _selected(self):
         key = self.selection.selected
@@ -156,7 +163,8 @@ class Presenter:
                      else w["spacing_basis"]["hours"].format(NO_SHADE_HOURS=compact(spacing.no_shade_hours)))
             values = {**values, "SPACING_BASIS": basis}
         method = "row_method_spaced" if spacing else "row_method_plain"
-        out = clauses.render({"row_method": w["clauses"][method]}, values)
+        out = clauses.render({"row_method": w["clauses"][method],
+                              "cell_temperature": w["clauses"]["cell_" + k.thermal_model]}, values)
         declared = k.design_load_front_pa is not None or k.design_load_rear_pa is not None
         kind = "declared" if declared else "none"
         shown = lambda load: w["dash"] if load is None else number(load, 0)

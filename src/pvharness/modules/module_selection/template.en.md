@@ -125,7 +125,7 @@ $$
 
 Maximum cell temperature:
 
-$$ T_{c,max} = T_{amb,max} + \frac{NMOT - T_{NMOT}}{G_{NMOT}} \cdot G + \Delta T_{mont} $$
+@@CLAUSE_CELL_TEMPERATURE@@
 
 Open-circuit voltage at minimum temperature:
 
@@ -135,7 +135,7 @@ Maximum power voltage at maximum cell temperature, using the $V_{oc}$ coefficien
 
 $$ V_{mp,hot} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - T_{STC})\right] $$
 
-$T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{min} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², a design current $I_{sc} \cdot @@CURRENT_FACTOR@@$, a reference cell temperature of @@STC_CELL@@ °C, NMOT conditions of @@NMOT_AMBIENT@@ °C and @@NMOT_IRRADIANCE@@ W/m², an irradiance margin of @@VOC_MARGIN@@ % on $V_{oc}$ and a mounting temperature rise of @@MOUNTING_RISE@@ °C are adopted.
+$T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{min} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², a design current $I_{sc} \cdot @@CURRENT_FACTOR@@$, a reference cell temperature of @@STC_CELL@@ °C, an irradiance margin of @@VOC_MARGIN@@ % on $V_{oc}$ and a mounting temperature rise of @@MOUNTING_RISE@@ °C are adopted.
 
 ## Catalogue mechanical verification
 

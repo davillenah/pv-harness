@@ -10,7 +10,7 @@ from pvharness.core.module import Module
 from pvharness.modules.inverter_selection import domain, figures, parameters, record
 from pvharness.modules.inverter_selection.presenter import Presenter
 from pvharness.core.storage import read_json
-from pvharness.shared import hourly
+from pvharness.shared import hourly, tracker
 
 
 def _words():
@@ -39,7 +39,8 @@ def gather(r):
     sheet, electrical, conditions = r["pv_module.datasheet"], r["pv_module.electrical"], r["design.conditions"]
     generator = domain.Generator(r["layout.module_count"], sheet["pmax_w"], sheet["g_pmax_pct"], sheet["nmot_c"],
                                  electrical["p_pico_modulo"])
-    plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
+    moving = tracker.orientation_from(r["tracker.tracking"]) if "tracker.tracking" in r else None
+    plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"], moving)
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
                    conditions["peak_irradiance_w_m2"], generator,
                    r.get("installation.phases", 3), r.get("installation.connection", "zero-export"))

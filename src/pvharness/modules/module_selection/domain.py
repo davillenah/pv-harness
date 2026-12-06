@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError, SelectionError
 from pvharness.shared.geometry import layout
+from pvharness.shared import thermal
 from pvharness.shared.orientation import ORIENTATIONS
 
 ELECTRICAL_FIELDS = ("voc_v", "vmp_v", "isc_a", "g_pmax_pct", "g_voc_pct", "nmot_c")
@@ -89,13 +90,21 @@ def loads_covered(candidate, conditions):
     return all(load is None or (capacity[side] is not None and capacity[side] >= load) for side, load in required.items())
 
 
+def cell_temperature(candidate, k):
+    """Maximum cell temperature: from the NMOT of the datasheet or from the heat-loss set of the mounting."""
+    if k.thermal_model == "sapm":
+        if k.thermal is None:
+            raise ParameterError("conditions.thermal_set: the mounting has no default set, name one or give coefficients")
+        return thermal.sapm_cell_c(k.thermal, k.irradiance_w_m2, k.ambient_max_c, k.wind_speed_m_s)
+    return k.ambient_max_c + (candidate.nmot_c - k.nmot_ambient_c) / k.nmot_irradiance_w_m2 * k.irradiance_w_m2
+
+
 def electrical(candidate, conditions):
     """Electrical behaviour at design temperatures, or None when catalogue data is incomplete."""
     if any(getattr(candidate, name) is None for name in ELECTRICAL_FIELDS):
         return None
     c, k = candidate, conditions
-    cell_max = (k.ambient_max_c + (c.nmot_c - k.nmot_ambient_c) / k.nmot_irradiance_w_m2 * k.irradiance_w_m2
-                + k.mounting_temperature_rise_c)
+    cell_max = cell_temperature(c, k) + k.mounting_temperature_rise_c
 
     def voltage(value, cell):
         return value * (1 + c.g_voc_pct / 100 * (cell - k.stc_cell_c))

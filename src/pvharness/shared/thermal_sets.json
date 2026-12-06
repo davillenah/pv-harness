@@ -1,0 +1,33 @@
+{
+  "sapm": {
+    "open_rack": {
+      "a": -3.56,
+      "b": -0.075,
+      "dt_c": 3.0,
+      "source": "SAPM, glass/polymer, open rack (King et al., SAND2004-3535)",
+      "url": "https://pvpmc.sandia.gov/?p=388"
+    },
+    "close_mount": {
+      "a": -2.98,
+      "b": -0.0471,
+      "dt_c": 1.0,
+      "source": "SAPM, glass/glass, close roof mount (King et al., SAND2004-3535)",
+      "url": "https://pvpmc.sandia.gov/?p=388"
+    },
+    "insulated_back": {
+      "a": -2.81,
+      "b": -0.0455,
+      "dt_c": 0.0,
+      "source": "SAPM, glass/polymer, insulated back (King et al., SAND2004-3535)",
+      "url": "https://pvpmc.sandia.gov/?p=388"
+    }
+  },
+  "mounting_sets": {
+    "ground": "open_rack",
+    "flat-roof": "open_rack",
+    "carport": "open_rack",
+    "tracker": "open_rack",
+    "pitched-roof": "close_mount",
+    "facade": "insulated_back"
+  }
+}

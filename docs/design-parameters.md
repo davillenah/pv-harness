@@ -42,6 +42,10 @@ The allowance values are preliminary engineering judgement; confirm them with th
 | `conditions.inverter_vdc_max_v` | V | lowest maximum DC input voltage of the equipment; cold Voc above it makes a module ineligible (optional) |
 | `conditions.design_load_front_pa`, `design_load_rear_pa` | Pa | design loads of the site; a module is eligible only if test load / `load_safety_factor` covers them (optional) |
 | `conditions.mounting_temperature_rise_c` | °C | extra cell temperature of a poorly ventilated mounting (default 0) |
+| `conditions.thermal_model` | - | `nmot` (datasheet NMOT, default) or `sapm` (heat-loss set of the mounting, `shared/thermal_sets.json`) |
+| `conditions.thermal_set` | - | `open_rack`, `close_mount` or `insulated_back`; when empty the set follows the mounting if it has a default |
+| `conditions.wind_speed_m_s` | m/s | design wind speed at the modules for the `sapm` model (default 1: low wind is the hot case) |
+| `conditions.thermal_coefficients` | - | own SAPM coefficients `a`, `b`, `dt_c`, `source`, replacing a named set |
 | `conditions.nmot_ambient_c`, `nmot_irradiance_w_m2`, `stc_cell_c` | °C, W/m², °C | reference conditions of the NMOT test and of STC (defaults 20, 800, 25) |
 | `candidates[].iec61730_class`, `bypass_diodes` | -, - | safety application class and number of bypass diodes (optional) |
 | `candidates[].degradation_first_year_pct`, `degradation_annual_pct` | % | catalogue degradation (optional) |
@@ -130,3 +134,26 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 `solar-resource`: one generic wording per language, with no clauses by installation or country. `project.site_image` (optional) names a project image of the site in the assets of the module; the azimuth figure and the sequence diagram are drawn by the harness. A project may replace any generic sentence in `output_text.clauses` (`azimuth_basis`, `azimuth_scope`, `local_reference`, `mount_height`, `source_basis`, `source_comparison`, `tilt_choice`, `tilt_reason`).
 
 `template_prefix` (project.json, optional): chooses a set of templates by prefix, e.g. `AR-`; a module without that set keeps its default template. `solar-resource` has `AR-template.es.md` and `AR-template.en.md` (the previous wording, kept for adjusting later).
+
+## tracker-geometry
+Horizontal single-axis trackers on flat ground (installation mounting `tracker`). Formulas: Marion and Dobos for the rotation, pvlib (Anderson and Mikofski) for backtracking; see R-014 and R-016 in `knowledge/research.json`.
+
+| Parameter | Unit | Meaning |
+|---|---|---|
+| `axis_azimuth_deg` | ° | azimuth of the axis from north, 0 to 360 (180 and 0 are both a north-south axis) |
+| `max_rotation_deg` | ° | rotation limit to each side, 30 to 90 |
+| `backtracking` | - | true or false |
+| `gcr` or `row_pitch_m` | -, m | exactly one: ground coverage ratio (0.05 to 1) or pitch between axes |
+| `orientation` | - | `portrait` or `landscape`: which side of the module is across the axis |
+| `modules_across` | - | modules side by side across the axis, 1 to 4 |
+| `module_gap_m` | m | gap between modules |
+| `tracker_length_m`, `end_clearance_m`, `drive_gap_m` | m | length of a tracker, clearance at each end, gap for the drive |
+| `tracker_gap_m` | m | gap between trackers in a line |
+| `available_length_m`, `available_width_m` | m | land along and across the axes |
+| `axis_tilt_deg` | ° | tilt of the axis, positive downward toward the axis azimuth, 0 to 30 (default 0) |
+| `cross_axis_slope_deg` | ° | ground slope across the axis for slope-aware backtracking, -20 to 20 (default 0) |
+| `design_wind_speed_m_s`, `stow_rated_wind_speed_m_s`, `operating_wind_limit_m_s` | m/s | wind data of the project, reported and compared as data, never as a structural check (optional) |
+| `stow_angle_deg` | ° | wind stow position, an input only: no wind calculation (optional; open matter when absent) |
+| `hours` | h | solar hours from noon for the rotation table (default -6 to 6) |
+
+Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio of the irradiation on the tracker to that on the reference plane (`planes.loss`, `planes.monthly_ratio`) and the motion record `tracker.tracking`, which the inverter study uses to follow the moving plane. Not covered: vertical-axis and dual-axis trackers (no verified spacing criterion), residual diffuse shade, loads and foundation.

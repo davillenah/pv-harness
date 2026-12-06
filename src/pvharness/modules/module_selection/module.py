@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass, replace
 from pvharness.contracts.envelope import Output
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
+from pvharness.shared import thermal
 from pvharness.modules.module_selection import domain, figures, parameters, presenter, record
 
 
@@ -17,9 +18,21 @@ class Results:
 SPACED_MOUNTINGS = ("flat-roof", "ground")  # tilted rows on a horizontal surface
 
 
+def _with_thermal(p, mounting):
+    """The heat-loss set of the mounting, when the model needs one and the project did not name it."""
+    k = p.conditions
+    if k.thermal_model != "sapm" or k.thermal is not None:
+        return p
+    name = thermal.default_set(mounting)
+    if name is None:
+        raise ParameterError(f"module-selection.conditions.thermal_set: mounting {mounting!r} has no default set")
+    return replace(p, conditions=replace(k, thermal_set=name, thermal=thermal.coefficients(name)))
+
+
 def _placed(p, requirements):
     """Parameters with the site data completed, refusing tilted rows without a spacing rule."""
     mounting, spacing = requirements.get("installation.mounting"), p.geometry.spacing
+    p = _with_thermal(p, mounting)
     if not spacing:
         if mounting in SPACED_MOUNTINGS:
             raise ParameterError(f"module-selection.geometry.row_spacing: required for {mounting}")

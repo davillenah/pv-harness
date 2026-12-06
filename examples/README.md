@@ -9,6 +9,7 @@ installation counts as supported only when its example runs every module of the 
 | `commercial-flat-roof` (rows spaced for the winter sun) | resource, module, layout, plane losses, row shading, inverter, DC, AC, production, economics | - |
 | `ground-mounted` (rows spaced for the winter sun) | resource, module, layout, plane losses, row shading, inverter, DC, AC, production, economics | - |
 | `carport` | resource, module, layout | shading |
+| `ground-tracker` (horizontal single-axis, backtracking) | resource, module, tracker geometry, inverter | layout, plane losses, DC, AC, production, economics, wind (CHG-071) |
 | `rural-off-grid-roof` | resource, module, layout, storage, battery circuit | - |
 
 No example runs the wind study or the document modules (consolidated report, compliance, specification, lists) yet.

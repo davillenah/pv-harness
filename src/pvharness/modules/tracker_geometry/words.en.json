@@ -1,0 +1,53 @@
+{
+  "yes": "Yes",
+  "no": "No",
+  "days": {
+    "winter": "Winter solstice",
+    "equinox": "Equinox",
+    "summer": "Summer solstice"
+  },
+  "orientations": {
+    "portrait": "Portrait (longer side across the axis)",
+    "landscape": "Landscape (longer side along the axis)"
+  },
+  "backtracking": {
+    "true": "The tracker applies backtracking: when the sun is low it rotates back as far as needed so that one row does not shade the next.",
+    "false": "The tracker does not apply backtracking: with the sun low a row may shade the next one and that loss must be assessed in the shading study."
+  },
+  "stow": {
+    "given": "The wind stow position declared by the project is {angle}°; this report does not verify its suitability.",
+    "none": "The project declares no wind stow position: it stays an open matter."
+  },
+  "blockers": {
+    "wind": "Trackers: wind loads (operation and stow) and the foundation are not verified; the tracker manufacturer and a licensed engineer verify them.",
+    "shading_loads": "Trackers: the shading, wind and production reports of this project still assume fixed surfaces and do not read the tracker rotation.",
+    "stow": "Trackers: the wind stow position is not declared.",
+    "empty": "Trackers: the declared geometry admits no module."
+  },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "figure": {
+    "x_label": "Solar hour from noon [h]",
+    "y_label": "Applied rotation [°]",
+    "title": "Tracker rotation on the design days"
+  },
+  "wind": {
+    "none": "The project declares no tracker wind speeds: the comparison with the design speed stays open.",
+    "given": "Wind speeds declared by the project: design {design} m/s, stow rating {rated} m/s, operating limit {limit} m/s.",
+    "below": "The design speed does not exceed the declared stow rating; this compares data and is not a structural check.",
+    "above": "The design speed exceeds the declared stow rating: the tracker manufacturer must resolve it."
+  },
+  "dash": "–"
+}

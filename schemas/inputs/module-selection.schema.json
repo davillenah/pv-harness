@@ -194,6 +194,18 @@
     },
     "stc_cell_c": {
      "type": "number"
+    },
+    "thermal_model": {
+     "type": "string"
+    },
+    "thermal_set": {
+     "type": "string"
+    },
+    "wind_speed_m_s": {
+     "type": "number"
+    },
+    "thermal_coefficients": {
+     "type": "object"
     }
    },
    "required": [

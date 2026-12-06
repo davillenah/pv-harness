@@ -4,11 +4,12 @@ from dataclasses import dataclass
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 from pvharness.shared.allowance import Allowance
-from pvharness.shared import row_spacing
+from pvharness.shared import row_spacing, thermal
 from pvharness.shared.geometry import Geometry
 
 CHECKS = ("availability", "iec61215", "iec61730", "datasheet")
 CHECK_STATES = ("yes", "declared", "pending", "no")
+THERMAL_MODELS = ("nmot", "sapm")
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,11 @@ class Conditions:
     nmot_ambient_c: float = 20.0  # reference conditions of the NMOT test
     nmot_irradiance_w_m2: float = 800.0
     stc_cell_c: float = 25.0
+    thermal_model: str = "nmot"  # nmot: NMOT of the datasheet; sapm: heat-loss set of the mounting
+    thermal_set: str = ""
+    wind_speed_m_s: float = 1.0  # design wind speed at the modules: low wind is the hot case
+    thermal_coefficients: object = None  # own SAPM coefficients (a, b, dt_c, source) replacing a named set
+    thermal: object = None  # the coefficients in force, once the set is known
 
 
 @dataclass(frozen=True)
@@ -101,6 +107,11 @@ def _conditions(reader):
     def optional(key, minimum):
         return None if reader.raw(key, None) is None else reader.number(key, minimum)
 
+    model = reader.text("thermal_model", "nmot")
+    if model not in THERMAL_MODELS:
+        raise ParameterError(f"conditions.thermal_model: must be one of {THERMAL_MODELS}")
+    named, own = reader.text("thermal_set", ""), reader.raw("thermal_coefficients", None)
+    resolved = thermal.coefficients(named, own) if model == "sapm" and (named or own) else None
     return Conditions(ambient_max, ambient_min, reader.number("irradiance_w_m2", 100, 1500),
                       reader.number("current_factor", 1, 2), reader.number("cold_cell_temperature_c", -40, 40),
                       reader.number("peak_irradiance_w_m2", 500, 1500), reader.integer("system_voltage_v", 100),
@@ -111,7 +122,8 @@ def _conditions(reader):
                       reader.number("mounting_temperature_rise_c", 0, 40, default=0.0),
                       reader.number("nmot_ambient_c", 0, 40, default=20.0),
                       reader.number("nmot_irradiance_w_m2", 400, 1000, default=800.0),
-                      reader.number("stc_cell_c", 0, 40, default=25.0))
+                      reader.number("stc_cell_c", 0, 40, default=25.0), model, named,
+                      reader.number("wind_speed_m_s", 0, 30, default=1.0), own, resolved)
 
 
 def _candidate(reader):
