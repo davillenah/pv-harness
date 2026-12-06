@@ -6,7 +6,7 @@ The expected production of a photovoltaic system is not a single value: it depen
 
 @@CLAUSE_CONTEXT@@
 
-The final result of the study is the annual and monthly production, the P50 to P99 values, the evolution of production over 25 years and the energy used in different use scenarios.
+The final result of the study is the annual and monthly production, the P50 to P99 values, the evolution of production over @@YEARS@@ years and the energy used in different use scenarios.
 
 # Design data
 
@@ -59,7 +59,7 @@ Each stage uses earlier results: the monthly production feeds the uncertainty an
 |---|---|
 | IEC 61724-1 | Performance assessment of photovoltaic systems |
 | Quadratic combination of uncertainties | P50, P75, P90 and P99 values |
-| Linear degradation | Production over 25 years |
+| Linear degradation | Production over @@YEARS@@ years |
 | Sinusoidal daily profile | Energy used according to load use |
 
 The uncertainty and degradation values are design assumptions and must be checked against measured data and the manufacturer warranty.

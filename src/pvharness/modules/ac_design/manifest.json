@@ -20,6 +20,7 @@
     "pv_module.datasheet",
     "dc.inverter_height"
   ],
+  "may_omit": ["ac.max_earth_resistance"],
   "publishes": [
     "ac.loss_pct",
     "ac.drop_max_pct",

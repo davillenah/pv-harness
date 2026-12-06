@@ -6,7 +6,7 @@ La producción esperada de un sistema fotovoltaico no es un valor único: depend
 
 @@CLAUSE_CONTEXT@@
 
-El resultado final del estudio es la producción anual y mensual, los valores de P50 a P99, la evolución de la producción a 25 años y la energía aprovechada según distintos escenarios de uso.
+El resultado final del estudio es la producción anual y mensual, los valores de P50 a P99, la evolución de la producción a @@YEARS@@ años y la energía aprovechada según distintos escenarios de uso.
 
 # Datos de diseño
 
@@ -59,7 +59,7 @@ Cada etapa utiliza resultados anteriores: la producción mensual alimenta el an�
 |---|---|
 | IEC 61724-1 | Evaluación de rendimiento de sistemas fotovoltaicos |
 | Combinación cuadrática de incertidumbres | Valores P50, P75, P90 y P99 |
-| Degradación lineal | Producción a 25 años |
+| Degradación lineal | Producción a @@YEARS@@ años |
 | Perfil diario senoidal | Energía aprovechada según el uso de la carga |
 
 Los valores de incertidumbre y de degradación son hipótesis de diseño y deben contrastarse con datos medidos y con la garantía del fabricante.

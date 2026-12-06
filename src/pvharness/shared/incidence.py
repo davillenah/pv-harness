@@ -45,5 +45,5 @@ def incidence_loss(b0, min_cos, days):
         sunny = (data.beam > 0) & (data.cos_zenith > min_cos)
         available += (data.diffuse.sum() + data.beam[sunny].sum()) * count
         cos = np.maximum(data.cos_incidence[sunny], min_cos)
-        lost += (data.beam[sunny] * b0 * (1 / cos - 1)).sum() * count
+        lost += (data.beam[sunny] * np.minimum(b0 * (1 / cos - 1), 1.0)).sum() * count  # never below zero light
     return float(lost / available * 100)

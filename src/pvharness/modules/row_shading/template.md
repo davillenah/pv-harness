@@ -28,7 +28,7 @@ La pérdida anual del campo es **@@ANNUAL_LOSS@@ %** de la irradiación sobre el
 
 # Conclusiones
 
-La pérdida anual por sombra directa entre filas es de @@ANNUAL_LOSS@@ %. El estudio de producción la descuenta.
+La pérdida anual por sombra directa entre filas es de @@ANNUAL_LOSS@@ %. @@DEDUCTION@@
 
 El cálculo es geométrico. No incluye el efecto eléctrico de la sombra parcial, la radiación difusa que ocultan las filas, el terreno en pendiente ni obstáculos del entorno.
 

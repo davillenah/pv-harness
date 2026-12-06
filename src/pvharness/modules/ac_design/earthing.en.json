@@ -4,20 +4,31 @@
     "earth_method": "The methodology verifies that each feeder simultaneously meets the current-carrying capacity, the permissible voltage drop and the coordination with its protection, and defines the safety measures of the TT arrangement.",
     "earth_sequence": "The results of each stage condition the following ones: the inverter current determines the protection, the protection determines the conductor and its voltage drop, and the TT arrangement defines the residual current devices and the earthing.",
     "earth_rcd": "In the {EARTHING} arrangement the residual current device is mandatory: one device per inverter, with a sensitivity of {RCD_MA} mA and a class compatible with the DC leakage current of the equipment, as stated by the manufacturer (the inverters include residual current monitoring).",
-    "earth_fault": "- The earthing arrangement is {EARTHING}. Protection against indirect contact is provided by the residual current devices, so the earth electrode resistance of the exposed conductive parts must satisfy R_A ≤ {TOUCH_V} V / I_Δn = {TOUCH_V} V / {RCD_A} A = {RA_MAX} Ω. Earth continuity and resistance are measured and verified before commissioning."
+    "earth_fault": "- The earthing arrangement is {EARTHING}. Protection against indirect contact is provided by the residual current devices, so the earth electrode resistance of the exposed conductive parts must satisfy R_A ≤ {TOUCH_V} V / I_Δn = {TOUCH_V} V / {RCD_A} A = {RA_MAX} Ω. Earth continuity and resistance are measured and verified before commissioning.",
+    "earth_device": "+ residual current device"
   },
   "TN": {
     "earth_intro": "The system operates with a {EARTHING} earthing arrangement: protection against indirect contact relies on automatic disconnection by the protective devices on a bolted fault.",
     "earth_method": "The methodology verifies that each feeder simultaneously meets the current-carrying capacity, the permissible voltage drop and the coordination with its protection.",
     "earth_sequence": "The results of each stage condition the following ones: the inverter current determines the protection, and this the conductor and its voltage drop.",
     "earth_rcd": "In the {EARTHING} arrangement one residual current device per inverter is provided, with a sensitivity of {RCD_MA} mA and a class compatible with the DC leakage current of the equipment, as additional protection.",
-    "earth_fault": "- The earthing arrangement is {EARTHING}. The fault loop impedance must be verified so that the protection disconnects within the permissible time; this report does not calculate it."
+    "earth_fault": "- The earthing arrangement is {EARTHING}. The fault loop impedance must be verified so that the protection disconnects within the permissible time; this report does not calculate it.",
+    "earth_device": "+ residual current device"
   },
   "IT": {
     "earth_intro": "The system operates with an {EARTHING} earthing arrangement: continuity on a first fault requires insulation monitoring.",
     "earth_method": "The methodology verifies that each feeder simultaneously meets the current-carrying capacity, the permissible voltage drop and the coordination with its protection.",
     "earth_sequence": "The results of each stage condition the following ones: the inverter current determines the protection, and this the conductor and its voltage drop.",
     "earth_rcd": "In the {EARTHING} arrangement an insulation monitoring device is required; residual current devices are defined for the second fault.",
-    "earth_fault": "- The earthing arrangement is {EARTHING}. The first and second fault conditions are not calculated in this report."
+    "earth_fault": "- The earthing arrangement is {EARTHING}. The first and second fault conditions are not calculated in this report.",
+    "earth_device": "+ insulation monitoring"
+  },
+  "TN-C-S": {
+    "earth_intro": "The system operates with a {EARTHING} earthing arrangement: protection against indirect contact relies on automatic disconnection by the protective devices on a bolted fault.",
+    "earth_method": "The methodology verifies that each feeder simultaneously meets the current-carrying capacity, the permissible voltage drop and the coordination with its protection.",
+    "earth_sequence": "The results of each stage condition the following ones: the inverter current determines the protection, and this the conductor and its voltage drop.",
+    "earth_rcd": "In the {EARTHING} arrangement one residual current device per inverter is provided, with a sensitivity of {RCD_MA} mA and a class compatible with the DC leakage current of the equipment, as additional protection. The residual current device is installed downstream of the separation of the PEN conductor into PE and N.",
+    "earth_fault": "- The earthing arrangement is {EARTHING}. The fault loop impedance must be verified so that the protection disconnects within the permissible time; this report does not calculate it.",
+    "earth_device": "+ residual current device"
   }
 }

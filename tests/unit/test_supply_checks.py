@@ -22,6 +22,8 @@ class Parameters:
     protection = Protection()
     nominal_voltage_v = 400
     supply_cable = None
+    fault_voltage_factor = 1.0
+    impedance_tolerance_pct = 0.0
 
     def __init__(self, *transformers):
         self.supply_transformers = transformers

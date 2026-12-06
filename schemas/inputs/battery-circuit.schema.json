@@ -82,6 +82,12 @@
         "resistivity_ohm_mm2_m"
       ],
       "additionalProperties": false
+    },
+    "inverter_surge_kw": {
+      "type": [
+        "number",
+        "null"
+      ]
     }
   },
   "required": [

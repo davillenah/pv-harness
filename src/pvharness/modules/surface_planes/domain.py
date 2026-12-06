@@ -21,24 +21,32 @@ class Surface:
 class Study:
     surfaces: tuple
     loss_pct: float  # negative when the other planes receive more than the reference one
+    monthly_ratio: tuple = ()  # irradiation of the field over that of the reference plane, month by month
 
 
-def yearly(months, plane):
-    total = 0.0
+def monthly(months, plane):
+    found = []
     for month in months:
         day = hourly.mean_day(month, plane)
-        total += float(day.irradiance.sum()) * day.step_h * month["days"]
-    return total
+        found.append(float(day.irradiance.sum()) * day.step_h)
+    return found
 
 
 def run(months, reference, areas):
-    base = yearly(months, reference)
-    found = []
+    base = monthly(months, reference)
+    days = [month["days"] for month in months]
+
+    def yearly(values):
+        return sum(v * n for v, n in zip(values, days))
+
+    found, weighted = [], [0.0] * len(months)
     for area in areas:
         tilt, azimuth = area.get("tilt_deg", reference.tilt_deg), area.get("azimuth_deg", reference.azimuth_deg)
-        plane = hourly.Plane(reference.latitude_deg, tilt, azimuth, reference.albedo)
-        found.append(Surface(area["name"], tilt, azimuth, area["kwp"], yearly(months, plane) / base))
+        own = monthly(months, hourly.Plane(reference.latitude_deg, tilt, azimuth, reference.albedo))
+        weighted = [total + area["kwp"] * value for total, value in zip(weighted, own)]
+        found.append(Surface(area["name"], tilt, azimuth, area["kwp"], yearly(own) / yearly(base)))
     power = sum(s.kwp for s in found)
     if power <= 0:
         raise SelectionError("surface-planes: no surface holds any module")
-    return Study(tuple(found), (1 - sum(s.kwp * s.ratio for s in found) / power) * 100)
+    ratios = tuple(total / power / value for total, value in zip(weighted, base))
+    return Study(tuple(found), (1 - sum(s.kwp * s.ratio for s in found) / power) * 100, ratios)

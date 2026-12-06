@@ -36,7 +36,7 @@
         ],
         [
           "Metering and exchange",
-          "CT + relay 32"
+          "CT + meter"
         ]
       ],
       "limit": "limit {value} %",

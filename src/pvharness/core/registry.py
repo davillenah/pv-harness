@@ -29,6 +29,7 @@ class Manifest:
     delivery: dict = field(default_factory=dict)  # language -> (folder, document) in a simulation
     installation: dict = field(default_factory=dict)  # method and wording constraints
     reference_structure_only: bool = False  # the method ignores areas defined by the user
+    may_omit: tuple = ()  # outputs left unpublished when there is no method for them
 
     def template_for(self, language):
         """The default template, or its translated sibling ``template.<language>.md``."""
@@ -67,7 +68,7 @@ def load_manifest(path):
                     tuple(data["requires"]), tuple(data["publishes"]), directory,
                     tuple(data.get("optional", ())), tuple(data.get("systems", ())),
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
-                    bool(data.get("reference_structure_only", False)))
+                    bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())))
 
 
 class Registry:

@@ -17,5 +17,9 @@
     "November",
     "December"
   ],
-  "limits": "The shade between rows is geometric on direct irradiation only: the electrical effect of partial shade and the diffuse irradiation hidden by the rows remain to be evaluated."
+  "limits": "The shade between rows is geometric on direct irradiation only: the electrical effect of partial shade and the diffuse irradiation hidden by the rows remain to be evaluated.",
+  "deducted": "The production study deducts it.",
+  "not_deducted": "The loss is not evaluated and production does not deduct it.",
+  "not-spaced": "Surface {area}: its rows are not declared as spaced (they may form one plane), so shade between rows is not evaluated.",
+  "bearing": "Surface {area}: its rows are not at right angles to the azimuth of the plane; there is no method for that shade."
 }

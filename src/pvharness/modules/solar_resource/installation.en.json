@@ -1,0 +1,18 @@
+{
+  "country": {
+    "undeclared": "AR",
+    "fallback": "default",
+    "options": {
+      "AR": {
+        "source_basis": "**{DATA_SOURCE}** is adopted as the design database because it is a continuous satellite series of {DATA_YEARS} years, with a native spatial resolution of about ${DATA_RESOLUTION_KM}\\text{{ km}}$ ($\\sim {DATA_RESOLUTION_DEG}^\\circ$) and validated for the region. As a complementary reference and local comparison, *Annex I of the Solar Resource Guide* of the Under-secretariat of Renewable Energy and Energy Efficiency (SSERyEE, based on the *Solar Energy Atlas of the Argentine Republic* by Grossi Gallegos and Righini) and the **NASA POWER** climatology series were also considered.",
+        "source_comparison": "The model developed gives a value of $\\bar{{H}}_T$ ${POA_DIFF_PVGIS_PCT}\\;\\%$ lower than the native hourly calculation of PVGIS $({POA_DAILY}\\text{{ against }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{day}})$, which places the adopted estimate slightly on the conservative side. As for the comparison between databases, the historical ground series of Annex I of SSERyEE (surveys of the {ANNEX_SURVEY_DECADE}s) underestimates the resource by ${POA_DIFF_ANNEX_PCT}\\;\\%$ against modern satellite series ({DATA_SOURCE} and NASA POWER), which are closely consistent with each other. This dispersion band between sources $({SOURCE_SPREAD_MIN_PCT}\\;\\%\\text{{ to }}{SOURCE_SPREAD_MAX_PCT}\\;\\%$, understood as the spread between models and not as a statistical confidence interval) must be considered in the energy sensitivity analysis of report **FV-MC-09**.",
+        "local_reference": "- Grossi Gallegos, H., and Righini, R. (2007). *Atlas de Energía Solar de la República Argentina*."
+      },
+      "default": {
+        "source_basis": "**{DATA_SOURCE}** is adopted as the design database: a series of {DATA_YEARS} years with a declared spatial resolution of about ${DATA_RESOLUTION_KM}\\text{{ km}}$. Its validity for the site must be justified against local sources.",
+        "source_comparison": "The model developed gives a value of $\\bar{{H}}_T$ that differs by ${POA_DIFF_PVGIS_PCT}\\;\\%$ from the native hourly calculation of PVGIS $({POA_DAILY}\\text{{ against }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{day}})$. The comparison with local sources is pending.",
+        "local_reference": "- Local irradiation sources: still to be added."
+      }
+    }
+  }
+}

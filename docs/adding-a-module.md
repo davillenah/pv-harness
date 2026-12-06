@@ -22,6 +22,10 @@ Introduction, design data, general methodology, calculation, results, conclusion
 order; extra sections may sit between them. Captions use the Word style `Anexo`. Both languages. Checked by
 `tests/unit/test_templates.py`.
 
+## Outputs without a method
+List in `may_omit` an output the module leaves unpublished when it has no method for it, instead of publishing a
+placeholder. Modules that require it are skipped with that reason.
+
 ## Wording that follows the installation
 A module may ship `installation.<language>.json`: for a dimension of the installation (`connection`, `country`), the
 clauses of each value, marked in the template as `@@CLAUSE_<NAME>@@`. `undeclared` names the option of a project that

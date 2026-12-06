@@ -1,0 +1,5 @@
+{
+  "one": "El inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero.",
+  "two": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar al otro.",
+  "many": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar a los demás."
+}

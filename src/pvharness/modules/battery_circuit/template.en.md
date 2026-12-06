@@ -36,7 +36,7 @@ $$ I_d = \frac{P_{inv}}{\eta \cdot V_{min}} \qquad I_c = \frac{P_{pv}}{V_n} \cdo
 
 # Conclusions
 
-A protection of @@PROTECTION@@ A and a conductor of @@SECTION@@ mm² are adopted. The result is preliminary: the short circuit of the bank and the compatibility of the equipment are not calculated.
+@@CONCLUSION@@
 
 # References
 

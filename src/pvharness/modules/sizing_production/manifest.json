@@ -7,7 +7,8 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["09_Dimensionamiento_y_Produccion", "FV-MC-09_Dimensionamiento_y_Produccion"],
                "en": ["09_Sizing_and_Production", "FV-MC-09_Sizing_and_Production"]},
-    "optional": ["shading.rows_loss", "shading.obstacle_basis", "planes.loss"],
+    "optional": ["shading.rows_loss", "shading.rows_basis", "shading.obstacle_basis", "shading.obstacle_loss",
+               "planes.loss", "planes.monthly_ratio"],
   "requires": [
     "solar.monthly",
     "solar.poa_daily",
@@ -17,7 +18,7 @@
     "pv_module.datasheet",
     "design.conditions",
     "shading.incidence_loss",
-    "shading.obstacle_loss",
+    
     "inverter.unit",
     "inverter.units",
     "inverter.ac_power",

@@ -181,9 +181,6 @@
         },
         "rows": {
          "type": "string"
-        },
-        "planes": {
-         "type": "string"
         }
        },
        "required": [
@@ -288,9 +285,6 @@
        "type": "string"
       },
       "rows": {
-       "type": "string"
-      },
-      "planes": {
        "type": "string"
       }
      },

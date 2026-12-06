@@ -1,0 +1,5 @@
+{
+  "obstacles": "La sombra de obstáculos cercanos no está evaluada: las cifras de producción no la descuentan.",
+  "rows": "La sombra entre filas no está evaluada: las cifras de producción no la descuentan.",
+  "planes": "La irradiación mensual considera las superficies con otro plano; la pérdida por ángulo de incidencia, las sombras y el recorte del inversor se toman del plano de referencia."
+}

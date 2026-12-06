@@ -31,7 +31,11 @@
     "layout.areas",
     "layout.placements"
   ],
+  "may_omit": [
+    "shading.rows_loss"
+  ],
   "publishes": [
+    "shading.rows_basis",
     "shading.rows_loss"
   ]
 }

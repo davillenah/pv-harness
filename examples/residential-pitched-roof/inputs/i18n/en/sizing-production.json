@@ -41,8 +41,7 @@
       "inverter": "Inverter",
       "ac": "AC cables",
       "other": "Other",
-      "clipping": "Inverter clipping",
-      "planes": "Orientation of the surfaces"
+      "clipping": "Inverter clipping"
     },
     "loss_headers": [
       "Loss",
@@ -130,8 +129,7 @@
         "inverter": "Inverter",
         "ac": "AC cable",
         "other": "Other",
-        "clipping": "Clipping",
-        "planes": "Planes"
+        "clipping": "Clipping"
       },
       "energy": "Energy [MWh]",
       "monthly_title": "Expected monthly production (P50)",

@@ -41,9 +41,11 @@ class SiteLossesModule(Module):
 
     def outputs(self, p, results):
         declared = p.obstacle_loss_pct
-        return [Output("shading.incidence_loss", results.incidence_pct, "%"),
-                Output("shading.obstacle_loss", 0.0 if declared is None else declared, "%", "input"),
-                Output("shading.obstacle_basis", "not-evaluated" if declared is None else "declared", "-", "input")]
+        found = [Output("shading.incidence_loss", results.incidence_pct, "%"),
+                 Output("shading.obstacle_basis", "not-evaluated" if declared is None else "declared", "-", "input")]
+        if declared is not None:
+            found.append(Output("shading.obstacle_loss", declared, "%", "input"))
+        return found
 
     def markers(self, p, results):
         words, declared = _words(), p.obstacle_loss_pct

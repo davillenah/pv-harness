@@ -28,7 +28,7 @@ The yearly loss of the field is **@@ANNUAL_LOSS@@ %** of the irradiation on the 
 
 # Conclusions
 
-The yearly loss to direct shade between rows is @@ANNUAL_LOSS@@ %. The production study deducts it.
+The yearly loss to direct shade between rows is @@ANNUAL_LOSS@@ %. @@DEDUCTION@@
 
 The calculation is geometric. It does not include the electrical effect of partial shade, the diffuse irradiation hidden by the rows, sloping ground or surrounding obstacles.
 

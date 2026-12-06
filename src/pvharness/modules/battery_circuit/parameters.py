@@ -22,6 +22,7 @@ class Parameters:
     resistivity_ohm_mm2_m: float
     max_drop_pct: float
     cables: tuple
+    inverter_surge_kw: object = None  # starting power the inverter withstands
 
 
 def parse(raw):
@@ -33,4 +34,5 @@ def parse(raw):
     return Parameters(nominal, bus.number("minimum_voltage_v", 10, nominal), root.number("inverter_efficiency", 0.5, 1),
                       root.number("controller_margin", 1, 2), protection.number("margin", 1, 2),
                       tuple(sorted(protection.series("ratings_a"))), cable.number("length_m", 0.1),
-                      cable.number("resistivity_ohm_mm2_m", 0.01, 0.05), cable.number("max_drop_pct", 0.1, 10), cables)
+                      cable.number("resistivity_ohm_mm2_m", 0.01, 0.05), cable.number("max_drop_pct", 0.1, 10), cables,
+                      None if root.raw("inverter_surge_kw", None) is None else root.number("inverter_surge_kw", 0.1))

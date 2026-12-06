@@ -105,6 +105,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `protection`, `cable` | Margin and ratings of the protection; length, resistivity, drop limit and conductor options. |
 
 ## Supply checks (optional)
+`ac-design.fault_voltage_factor` and `ac-design.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |
 |---|---|
 | `ac-design.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |

@@ -1,9 +1,17 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
 import math
+from pathlib import Path
 
+from pvharness.core import language
 from pvharness.core.formatting import compact, number
-from pvharness.modules.ac_design import earthing
+from pvharness.core.storage import read_json
+from pvharness.modules.ac_design import checks, earthing
 from pvharness.shared import phrases
+
+
+def _isolation(units):
+    words = read_json(Path(__file__).parent / f"words.{language.current()}.json")
+    return words[{1: "one", 2: "two"}.get(units, "many")]
 
 
 class Presenter:
@@ -47,9 +55,9 @@ class Presenter:
             "BOARD_CONNECTION": self._say("board", **common), "EARTHING": p.earthing_system,
             "RCD_MA": compact(p.protection.rcd_ma), "RCD_A": compact(p.protection.rcd_ma / 1000),
             "TOUCH_V": compact(p.protection.touch_voltage_v),
-            "RA_MAX": str(math.floor(study.max_earth_resistance_ohm)), "ICC": common["icc"],
-            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common),
-            "CT": common["ct"], "LINE_VOLTAGE": compact(context.source.line_voltage_v),
+            "RA_MAX": str(math.floor(study.max_earth_resistance_ohm)) if earthing.family(p.earthing_system) == "TT" else "–", "ICC": common["icc"],
+            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common) + checks.export_metering(context.source),
+            "CT": common["ct"], "ISOLATION": _isolation(context.source.units), "LINE_VOLTAGE": compact(context.source.line_voltage_v),
             "INVERTER_HEIGHT": compact(context.inverter_height_m),
             "CONCLUSION": self._say("conclusion_ok" if passed else "conclusion_fail", **common),
         }

@@ -8,6 +8,7 @@
                "en": ["05_Shading", "FV-MC-05_Shading_and_Losses"]},
   "installation": {"method": {"mounting": ["existing-structure"]}},
   "optional": ["layout.frame", "layout.placements"],
+  "reference_structure_only": true,
   "requires": ["site.latitude", "array.tilt", "array.azimuth", "array.albedo", "solar.monthly", "layout.module_count",
                "layout.occupied_length", "layout.high_edge_rise", "array.configuration", "pv_module.length",
                "pv_module.width", "structure.geometry"],

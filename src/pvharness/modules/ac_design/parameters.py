@@ -63,6 +63,8 @@ class Parameters:
     text: dict
     supply_transformers: tuple = ()  # transformers feeding the connection point, when known
     supply_cable: object = None  # SupplyCable; None: the bound is taken at the transformer terminals
+    fault_voltage_factor: object = None  # of the standard in use; without it the estimate is no bound
+    impedance_tolerance_pct: object = None
 
 
 def _cable(reader):
@@ -85,6 +87,10 @@ def _supply_cable(root):
                        reader.number("reactance_ohm_km", 0))
 
 
+def _optional(root, key, low, high):
+    return None if root.raw(key, None) is None else root.number(key, low, high)
+
+
 def parse(raw):
     root = ParameterReader(raw, "ac-design")
     family(root.text("earthing_system"))  # refuse an arrangement without wording before calculating
@@ -99,4 +105,5 @@ def parse(raw):
         Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
                  metering.number("ct_margin", 1, 3)),
         root.text("earthing_system"), root.number("nominal_voltage_v", 100), 
-        root.section("output_text").data, _transformers(root), _supply_cable(root))
+        root.section("output_text").data, _transformers(root), _supply_cable(root),
+        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20))

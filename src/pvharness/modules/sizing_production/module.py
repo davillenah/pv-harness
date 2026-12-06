@@ -1,10 +1,12 @@
 """Plugin facade of the final sizing and energy production."""
 from dataclasses import dataclass
+from pathlib import Path
 
 from pvharness.contracts.envelope import Output
 from pvharness.core import language
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
+from pvharness.core.storage import read_json
 from pvharness.modules.sizing_production import domain, figures, parameters, record
 from pvharness.modules.sizing_production.presenter import Presenter
 
@@ -25,15 +27,40 @@ class Results:
     study: domain.Study
 
 
+def _irradiation(r):
+    """Monthly and yearly irradiation of the field: surfaces with other planes move it, month by month."""
+    months, daily = tuple(r["solar.monthly"]), r["solar.poa_daily"]
+    ratios = r.get("planes.monthly_ratio")
+    if ratios is None:
+        return months, daily
+    return (tuple(dict(m, HT=m["HT"] * k) for m, k in zip(months, ratios)),
+            daily * (1 - r["planes.loss"] / 100))
+
+
 def gather(r):
-    unknown = r.get("shading.obstacle_basis") == "not-evaluated"  # then no loss row is shown
+    # a loss that no study evaluated gets no row: the report says so and stays open
+    unknown = r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r
+    months, daily = _irradiation(r)
     sheet, clipping = r["pv_module.datasheet"], r["inverter.clipping"]
     system = domain.System(
-        tuple(r["solar.monthly"]), r["solar.poa_daily"], r["layout.module_count"] * sheet["pmax_w"] / 1000,
-        sheet["g_pmax_pct"], sheet["nmot_c"], None if unknown else r["shading.obstacle_loss"], r["shading.incidence_loss"],
-        r["dc.loss_pct"], r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
-        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("shading.rows_loss"), r.get("planes.loss"))
+        months, daily, r["layout.module_count"] * sheet["pmax_w"] / 1000, sheet["g_pmax_pct"], sheet["nmot_c"],
+        None if unknown else r.get("shading.obstacle_loss"), r["shading.incidence_loss"], r["dc.loss_pct"],
+        r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
+        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("shading.rows_loss"))
     return Context(system, dict(r))
+
+
+def _words():
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
+
+
+def unstudied(r):
+    """What the production figures leave out or take from the reference plane."""
+    words = _words()
+    cases = (("obstacles", r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r),
+             ("rows", r.get("shading.rows_basis") == "not-evaluated"),
+             ("planes", "planes.monthly_ratio" in r))
+    return [words[key] for key, applies in cases if applies]
 
 
 class SizingProductionModule(Module):
@@ -42,9 +69,8 @@ class SizingProductionModule(Module):
 
     def compute(self, p, requirements):
         context = gather(requirements)
-        for key, value in (("rows", context.system.rows_loss_pct), ("planes", context.system.planes_loss_pct)):
-            if value is not None and key not in p.text["loss_labels"]:
-                raise ParameterError(f"sizing-production.output_text.loss_labels.{key}: required for this study")
+        if context.system.rows_loss_pct is not None and "rows" not in p.text["loss_labels"]:
+            raise ParameterError("sizing-production.output_text.loss_labels.rows: required when rows shade each other")
         return Results(context, domain.run(p, context.system))
 
     def outputs(self, p, results):
@@ -67,7 +93,11 @@ class SizingProductionModule(Module):
                 Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-")]
 
     def markers(self, p, results):
-        return Presenter(p, results.context, results.study).markers()
+        found = Presenter(p, results.context, results.study).markers()
+        notes = unstudied(results.context.requirements)
+        if notes:
+            found["TABLE_LOSSES"] += "\n\n" + "\n\n".join(f"> {note}" for note in notes)
+        return found
 
     def serialize(self, p, results):
         return record.build(p, results.context.system, results.study)
@@ -76,7 +106,8 @@ class SizingProductionModule(Module):
         return figures.draw(p, results.context, results.study, directory)
 
     def blockers(self, p, results):
-        return [] if p.variability_source else [MESSAGES[language.current()]]
+        found = [] if p.variability_source else [MESSAGES[language.current()]]
+        return found + unstudied(results.context.requirements)
 
     def warnings(self, p, results):
         messages = ["the use profile of the main load is unknown; self-use is shown as scenarios."]

@@ -38,7 +38,8 @@ def design_data(results):
                  row_bearing_deg=adopted.row_bearing_deg, user_defined=adopted.user_defined)
     areas = [dict(id=z.id, name=z.name, mode=z.mode, orientation=z.orientation, modules=z.count,
                   kwp=round(z.kwp, 3), excluded=z.excluded,
-                  **({} if z.tilt_deg is None else dict(tilt_deg=z.tilt_deg, azimuth_deg=z.azimuth_deg)))
+                  **({} if z.tilt_deg is None else dict(tilt_deg=z.tilt_deg, azimuth_deg=z.azimuth_deg)),
+                  **({} if z.row_bearing_deg is None else dict(spaced=True, row_bearing_deg=z.row_bearing_deg)))
              for z in adopted.zones]
     return [Output("layout.frame", frame, "-"), Output("layout.areas", areas, "-"),
             Output("layout.placements", list(adopted.placements), "m")]

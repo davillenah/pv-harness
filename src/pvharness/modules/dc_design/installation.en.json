@@ -12,5 +12,22 @@
         "reference": "- IEC 60364-7-712. *Solar photovoltaic power supply systems*."
       }
     }
+  },
+  "connection": {
+    "undeclared": "zero-export",
+    "options": {
+      "zero-export": {
+        "excluded_storage": "- the sizing of the battery bank."
+      },
+      "export": {
+        "excluded_storage": "- energy storage."
+      },
+      "hybrid": {
+        "excluded_storage": "- the sizing of the battery bank."
+      },
+      "off-grid": {
+        "excluded_storage": "- the sizing of the battery bank."
+      }
+    }
   }
 }

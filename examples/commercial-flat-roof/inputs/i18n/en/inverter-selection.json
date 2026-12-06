@@ -6,7 +6,7 @@
     "board": "3Ph+N 400 V"
   },
   "load": {
-    "name": "Sitehold demand",
+    "name": "Site demand",
     "short_name": "Site"
   },
   "output_text": {

@@ -1,0 +1,5 @@
+{
+  "obstacles": "Shade from nearby obstacles is not evaluated: the production figures do not deduct it.",
+  "rows": "Shade between rows is not evaluated: the production figures do not deduct it.",
+  "planes": "The monthly irradiation considers the surfaces with another plane; the incidence loss, the shade and the inverter clipping are taken from the reference plane."
+}

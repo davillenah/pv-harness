@@ -118,6 +118,7 @@ class Pipeline:
                 continue
             report = self._run_module(manifest, values)
             values.update(report.envelope.values())
+            missing.update({name: manifest.id for name in manifest.may_omit if name not in values})
             reports.append(report)
         return reports
 
@@ -163,7 +164,7 @@ class Pipeline:
         results = module.compute(parameters, requirements)
         outputs = module.outputs(parameters, results)
         published = tuple(sorted(o.name for o in outputs))
-        if published != tuple(sorted(manifest.publishes)):
+        if set(published) - set(manifest.publishes) or set(manifest.publishes) - set(published) - set(manifest.may_omit):
             raise ContractError(f"{manifest.id}: published outputs differ from the manifest: {published}")
         envelope = Envelope.create(self.project.discipline, self.project.id, manifest.id, manifest.version, outputs)
 

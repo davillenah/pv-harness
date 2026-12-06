@@ -117,7 +117,7 @@ La presente memoria define la configuración de continua del generador, desde lo
 - diseño del lado de alterna;
 - selección de inversores;
 - verificación estructural de la fijación del cableado;
-- dimensionamiento del banco de baterías.
+@@CLAUSE_EXCLUDED_STORAGE@@
 
 Los análisis anteriores se desarrollan en memorias complementarias específicas.
 

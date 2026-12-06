@@ -14,7 +14,7 @@ def _losses(text, context, study, directory):
     for index, (key, loss) in enumerate(steps, start=1):
         after = level * (1 - loss / 100)
         axis.bar(index, level - after, bottom=after, color=colors["warn"])
-        axis.text(index, level + 0.8, f"−{number(loss, 1)} %", ha="center", fontsize=8)
+        axis.text(index, level + 0.8, f"{'+' if loss < 0 else '−'}{number(abs(loss), 1)} %", ha="center", fontsize=8)
         level = after
         labels.append(text["short"][key])
     axis.bar(len(steps) + 1, level, color=colors["ok"])

@@ -23,6 +23,6 @@
     "layout.areas"
   ],
   "publishes": [
-    "planes.loss"
+    "planes.loss", "planes.monthly_ratio"
   ]
 }

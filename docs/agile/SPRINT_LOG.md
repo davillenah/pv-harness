@@ -48,3 +48,4 @@
   shading study and P90 open without a source of variability (CHG-048, CHG-008, CHG-041; CHG-005 partly); open: CHG-050.
 - Preliminary battery circuit module for off-grid and hybrid systems (CHG-016 partly).
 - Irradiation of surfaces with their own plane, deducted in production (CHG-034 partly).
+- Audit of the day's changes and correction of its findings (CHG-051 to CHG-062); open: CHG-063.

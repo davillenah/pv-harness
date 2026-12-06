@@ -18,6 +18,7 @@ class Zone:
     excluded: int
     tilt_deg: object = None  # only for a surface with its own plane
     azimuth_deg: object = None
+    row_bearing_deg: object = None  # only for rows placed apart from each other
 
 
 @dataclass(frozen=True)
@@ -49,11 +50,13 @@ def build(areas, context, study, structure_name):
     if not areas:
         chosen = study.chosen
         placed = tuple(dict(p, area=STRUCTURE_AREA) for p in placements(chosen.layout, context.geometry, bearing))
-        zone = Zone(STRUCTURE_AREA, structure_name, AUTO, chosen.orientation, chosen.layout.count, chosen.layout.kwp, 0)
+        zone = Zone(STRUCTURE_AREA, structure_name, AUTO, chosen.orientation, chosen.layout.count, chosen.layout.kwp, 0,
+                    row_bearing_deg=bearing if context.geometry.spacing else None)
         return _plan(False, (zone,), placed, context.module, bearing)
     results = place(areas, context.module, context.configuration, context.geometry, context.tilt)
     zones = tuple(Zone(r.area.id, r.area.name, r.area.mode, r.orientation, len(r.placements),
-                       len(r.placements) * context.module.pmax_w / 1000, r.excluded, *_own_plane(r.area, context))
+                       len(r.placements) * context.module.pmax_w / 1000, r.excluded, *_own_plane(r.area, context),
+                       row_bearing_deg=r.area.row_bearing_deg if context.geometry.spacing and r.area.mode == AUTO else None)
                   for r in results)
     placed = tuple(p for r in results for p in r.placements)
     return _plan(True, zones, placed, context.module, bearing)

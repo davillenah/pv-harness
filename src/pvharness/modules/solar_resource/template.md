@@ -82,7 +82,7 @@ Los valores medios mensuales de irradiación global horizontal ($\bar{H}$) y tem
 
 La herramienta entrega la irradiación acumulada mensual en $\text{kWh/m}^2\cdot\text{mes}$; el valor medio diario de cada mes se obtiene dividiendo dicho acumulado por la cantidad de días calendario correspondientes (considerando @@FEBRUARY_DAYS@@ días para febrero).
 
-Se adopta **@@DATA_SOURCE@@** como base de diseño por tratarse de una serie satelital continua de @@DATA_YEARS@@ años, con una resolución espacial nativa de aproximadamente $@@DATA_RESOLUTION_KM@@\text{ km}$ ($\sim @@DATA_RESOLUTION_DEG@@^\circ$) y validada para la región. Como referencia complementaria y contraste normativo local se consideraron también el *Anexo I de la Guía del Recurso Solar* de la Subsecretaría de Energías Renovables y Eficiencia Energética (SSERyEE, basada en el *Atlas de Energía Solar de la República Argentina* de Grossi Gallegos y Righini) y la serie climatológica de **NASA POWER**.
+@@CLAUSE_SOURCE_BASIS@@
 
 Como resultado del procesamiento de la base @@DATA_SOURCE@@ para las coordenadas del emplazamiento, se obtiene la irradiación global horizontal media diaria representativa de cada mes del año.
 
@@ -539,7 +539,7 @@ Finalmente, se evaluó la irradiación anual sobre el plano de diseño $(\beta =
 | NASA POWER (modelo propio) | @@ROW_COMPARE_NASA@@ |
 | Anexo I SSERyEE (modelo propio) | @@ROW_COMPARE_ANNEX@@ |
 
-El modelo desarrollado arroja un valor de $\bar{H}_T$ un $@@POA_DIFF_PVGIS_PCT@@\;\%$ inferior al cálculo horario nativo de PVGIS $(@@POA_DAILY@@\text{ frente a }@@POA_PVGIS@@\text{ kWh/m}^2\cdot\text{día})$, lo que sitúa la estimación adoptada ligeramente del lado conservador. Respecto del contraste entre bases de datos, la serie histórica terrestre del Anexo I de la SSERyEE (relevamientos de la década de @@ANNEX_SURVEY_DECADE@@) subestima el recurso en un $@@POA_DIFF_ANNEX_PCT@@\;\%$ frente a las series satelitales modernas (@@DATA_SOURCE@@ y NASA POWER), las cuales guardan estrecha coherencia entre sí. Esta banda de dispersión entre fuentes $(@@SOURCE_SPREAD_MIN_PCT@@\;\%\text{ a }@@SOURCE_SPREAD_MAX_PCT@@\;\%$, entendida como amplitud entre modelos y no como intervalo de confianza estadístico) deberá contemplarse en el análisis de sensibilidad energética de la memoria **FV-MC-09**.
+@@CLAUSE_SOURCE_COMPARISON@@
 -->
 
 # Resultados
@@ -639,7 +639,7 @@ La irradiación determinada en la presente memoria constituye la condición de b
 
 - Duffie, J. A., y Beckman, W. A. (2013). *Solar Engineering of Thermal Processes*.
 
-- Grossi Gallegos, H., y Righini, R. (2007). *Atlas de Energía Solar de la República Argentina*.
+@@CLAUSE_LOCAL_REFERENCE@@
 
 - Klein, S. A. (1977). *Calculation of Monthly Average Insolation on Tilted Surfaces*.
 

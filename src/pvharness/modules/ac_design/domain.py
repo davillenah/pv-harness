@@ -15,6 +15,7 @@ class Source:
     phases: int = 3
     load_efficiency: float = 1.0
     load_power_factor: float = 1.0
+    export: bool = False  # the plant may deliver its whole current through the service entrance
 
 
 @dataclass(frozen=True)
@@ -49,18 +50,19 @@ def voltage_drop(current_a, length_m, resistance_ohm_km, phases=3):
     return phase_factor(phases)[0] * current_a * length_m * resistance_ohm_km / 1000
 
 
-def fault_bound_ka(transformers, line_voltage_v, cable=None):
-    """Upper bound of the three phase fault current of parallel transformers on an unlimited network.
+def fault_bound_ka(transformers, line_voltage_v, cable=None, voltage_factor=1.0, tolerance_pct=0.0):
+    """Three phase fault current of parallel transformers on an unlimited network.
 
-    The transformer impedance is taken as pure reactance and its resistance neglected; without a cable the bound is
-    at the transformer terminals.
+    It is an upper bound only with the voltage factor of the standard in use and the lowest impedance tolerance. The
+    magnitudes of transformer and cable are added in quadrature, which never exceeds the magnitude of their sum while
+    both are resistive-inductive.
     """
     admittance = sum(t.rated_kva * 1000 / (line_voltage_v ** 2 * t.impedance_pct / 100) for t in transformers)
-    resistance, reactance = 0.0, 1 / admittance
+    impedance = (1 - tolerance_pct / 100) / admittance
     if cable is not None:
-        resistance = cable.resistance_ohm_km * cable.length_m / 1000
-        reactance += cable.reactance_ohm_km * cable.length_m / 1000
-    return line_voltage_v / (math.sqrt(3) * math.hypot(resistance, reactance)) / 1000
+        impedance = math.hypot(impedance, math.hypot(cable.resistance_ohm_km, cable.reactance_ohm_km)
+                               * cable.length_m / 1000)
+    return voltage_factor * line_voltage_v / (math.sqrt(3) * impedance) / 1000
 
 
 def run(parameters, source):
@@ -78,7 +80,8 @@ def run(parameters, source):
     cable = passing[0] if passing else feeder.cables[-1]
     supply_va = source.load_kw * 1000 / (source.load_efficiency * source.load_power_factor)
     load_current = supply_va / (phase_factor(source.phases)[1] * parameters.nominal_voltage_v)
-    primary = rating(metering.ct_primaries_a, load_current * metering.ct_margin, "current transformer")
+    metered = max(load_current, source.units * source.iac_max_a) if source.export else load_current
+    primary = rating(metering.ct_primaries_a, metered * metering.ct_margin, "current transformer")
     drop_v = voltage_drop(source.iac_max_a, feeder.length_m, cable.resistance_ohm_km, source.phases)
     return Study(breaker, main, cable, drop_v,
                  drop_pct(cable, source.iac_max_a), drop_pct(cable, source.iac_nom_a),

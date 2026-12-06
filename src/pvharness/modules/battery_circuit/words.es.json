@@ -2,5 +2,9 @@
   "yes": "cumple",
   "no": "**no cumple**",
   "cable": "Ningún conductor declarado cumple a la vez la capacidad de corriente y la caída de tensión del circuito de batería.",
-  "scope": "Quedan sin calcular el cortocircuito del banco, el poder de corte, la ventana de tensión del regulador del lado fotovoltaico y la compatibilidad entre batería, regulador e inversor."
+  "scope": "Quedan sin calcular el cortocircuito del banco, el poder de corte, la ventana de tensión del regulador del lado fotovoltaico y la compatibilidad entre batería, regulador e inversor.",
+  "adopted": "Se adopta una protección de {protection} A y un conductor de {section} mm². El resultado es preliminar: no se calculan el cortocircuito del banco ni la compatibilidad de los equipos.",
+  "rejected": "**No se adopta conductor**: ninguno de los declarados cumple; el mayor ({section} mm²) se muestra solo como referencia.",
+  "surge_unknown": "El pico de arranque de las cargas ({surge} kW) supera la potencia continua del inversor y no se declaró la potencia de pico que admite.",
+  "surge_short": "El pico de arranque de las cargas ({surge} kW) supera la potencia de pico declarada del inversor ({rating} kW)."
 }

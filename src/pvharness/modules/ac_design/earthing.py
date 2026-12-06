@@ -6,10 +6,13 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.storage import read_json
 
 # arrangement declared in the inputs -> family of wording and of fault protection
-FAMILIES = {"TT": "TT", "TN": "TN", "TN-S": "TN", "TN-C": "TN", "TN-C-S": "TN", "IT": "IT"}
+FAMILIES = {"TT": "TT", "TN": "TN", "TN-S": "TN", "TN-C-S": "TN-C-S", "IT": "IT"}
 
 
 def family(arrangement):
+    if arrangement == "TN-C":
+        raise ParameterError("ac-design.earthing_system: there is no method for TN-C, where neither a residual current "
+                             "device nor the switching of the PEN conductor applies")
     if arrangement not in FAMILIES:
         raise ParameterError(f"ac-design.earthing_system: use one of {', '.join(FAMILIES)}")
     return FAMILIES[arrangement]

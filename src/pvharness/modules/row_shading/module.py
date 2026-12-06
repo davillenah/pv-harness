@@ -23,26 +23,43 @@ class RowShadingModule(Module):
     def compute(self, p, requirements):
         r = requirements
         plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
-        rows = domain.rows_of(r["layout.placements"], r["layout.areas"][0]["id"], plane.tilt_deg)
-        return domain.run(r["solar.monthly"], plane, rows), plane
+        return domain.run_field(r["solar.monthly"], plane, r["layout.areas"], r["layout.placements"])
 
     def outputs(self, p, results):
-        return [Output("shading.rows_loss", results[0].annual_pct, "%")]
+        basis = "not-evaluated" if results.annual_pct is None else "calculated"
+        found = [Output("shading.rows_basis", basis, "-")]
+        if results.annual_pct is not None:
+            found.append(Output("shading.rows_loss", results.annual_pct, "%"))
+        return found
 
     def markers(self, p, results):
-        study, plane = results
-        words, rows = _words(), study.rows
+        words, surfaces = _words(), results.surfaces
+
+        def each(value):
+            return " / ".join(value(s) for s in surfaces)
+
+        monthly = results.monthly_pct or [None] * len(words["months"])
         table = [table_row(*[bold(h) for h in words["headers"]]), "|:---|:---:|"]
-        table += [table_row(name, number(value)) for name, value in zip(words["months"], study.monthly_pct)]
-        return {"TILT": compact(round(plane.tilt_deg, 2)), "AZIMUTH": compact(round(plane.azimuth_deg, 2)),
-                "ROWS": str(rows.count), "PITCH": number(rows.pitch_m), "DEPTH": number(rows.depth_m),
-                "SLOPE": number(rows.slope_m), "ANNUAL_LOSS": number(study.annual_pct),
-                "TABLE_MONTHS": "\n".join(table)}
+        table += [table_row(name, "–" if value is None else number(value))
+                  for name, value in zip(words["months"], monthly)]
+        studied = results.annual_pct is not None
+        return {"TILT": each(lambda s: compact(round(s.tilt_deg, 2))),
+                "AZIMUTH": each(lambda s: compact(round(s.azimuth_deg, 2))),
+                "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: number(s.rows.pitch_m)),
+                "DEPTH": each(lambda s: number(s.rows.depth_m)), "SLOPE": each(lambda s: number(s.rows.slope_m)),
+                "ANNUAL_LOSS": number(results.annual_pct) if studied else "–",
+                "DEDUCTION": words["deducted" if studied else "not_deducted"], "TABLE_MONTHS": "\n".join(table)}
 
     def serialize(self, p, results):
-        study = results[0]
-        return dict(rows=study.rows.count, pitch_m=study.rows.pitch_m, slope_m=study.rows.slope_m,
-                    monthly_loss_pct=list(study.monthly_pct), annual_loss_pct=study.annual_pct)
+        return dict(surfaces=[dict(name=s.name, modules=s.modules, rows=s.rows.count, pitch_m=s.rows.pitch_m,
+                                   slope_m=s.rows.slope_m, reason=s.reason,
+                                   annual_loss_pct=None if s.study is None else s.study.annual_pct)
+                              for s in results.surfaces],
+                    annual_loss_pct=results.annual_pct)
 
     def blockers(self, p, results):
-        return [_words()["limits"]] if results[0].annual_pct > 0 else []
+        words = _words()
+        found = [words[s.reason].format(area=s.name) for s in results.surfaces if s.reason]
+        if results.annual_pct:
+            found.append(words["limits"])
+        return found

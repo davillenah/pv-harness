@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
-from pvharness.modules.ac_design import checks, domain, figures, parameters, record
+from pvharness.modules.ac_design import checks, domain, earthing, figures, parameters, record
 from pvharness.modules.ac_design.presenter import Presenter
 
 
@@ -30,7 +30,8 @@ class Results:
 def gather(r):
     unit, load, grid, units = r["inverter.unit"], r["load.profile"], r["site.grid"], r["inverter.units"]
     source = domain.Source(units, unit["iac_nom_a"], unit["iac_max_a"], grid["line_voltage_v"], load["power_kw"],
-                           r.get("installation.phases", 3), load.get("efficiency", 1.0), load.get("power_factor", 1.0))
+                           r.get("installation.phases", 3), load.get("efficiency", 1.0), load.get("power_factor", 1.0),
+                           r.get("installation.connection", "zero-export") != "zero-export")
     return Context(source, unit, load, grid, r["inverter.ac_power"], r["layout.module_count"],
                    r["pv_module.datasheet"]["pmax_w"], sum(len(i) for i in r["array.string_plan"]), r["dc.inverter_height"],
                    r.get("installation.connection", "zero-export"))
@@ -51,11 +52,14 @@ class AcDesignModule(Module):
                       short_circuit_ka=p.protection.short_circuit_ka, earthing=p.earthing_system,
                       voltage_v=p.nominal_voltage_v, drop_limit_pct=p.feeder.max_drop_pct,
                       coordinated=study.coordinated and study.drop_ok)
-        return [Output("ac.loss_pct", study.loss_pct, "%"),
+        tt = earthing.family(p.earthing_system) == "TT"  # the resistance criterion belongs to TT only
+        found = [Output("ac.loss_pct", study.loss_pct, "%"),
                 Output("ac.drop_max_pct", study.drop_pct, "%"),
                 Output("ac.feeder", feeder, "-"),
-                Output("ac.max_earth_resistance", study.max_earth_resistance_ohm, "ohm"),
                 Output("ac.ct_ratio", f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}", "A")]
+        if tt:
+            found.insert(3, Output("ac.max_earth_resistance", study.max_earth_resistance_ohm, "ohm"))
+        return found
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study).markers()

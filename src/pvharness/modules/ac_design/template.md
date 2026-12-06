@@ -10,7 +10,7 @@
 
 # Datos de diseño
 
-Los datos de partida del diseño de alterna provienen de la selección de los inversores (memoria FV-MC-06), de la ubicación de los equipos y de las condiciones de la instalación existente informadas por el cliente.
+@@CLAUSE_INPUT_DATA@@
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -97,7 +97,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 | $I_b \leq I_n \leq I_z$ | @@I_MAX@@ ≤ @@BREAKER@@ ≤ @@AMPACITY@@ A: @@COORDINATION@@ |
 | Caída de tensión (@@L@@ m) | @@DV_V@@ V = @@DV_PCT@@ % (límite @@DV_LIMIT@@ %): @@DROP_RESULT@@ |
 
-Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar al otro.
+@@ISOLATION@@
 
 ![Caída de tensión del alimentador de @@SECTION@@ mm² con @@I_MAX@@ A según su longitud](./assets/feeder_voltage_drop.png){ width=75% }
 
@@ -125,7 +125,7 @@ Figura 3. @@CLAUSE_DIAGRAM@@.
 
 ## Cortocircuito
 
-Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder de corte del dispositivo de protección de cabecera del tablero (dato del cliente). Se trata de un valor adoptado como hipótesis conservadora y no de la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida; si resultara mayor, deben revisarse los poderes de corte. Los interruptores de los inversores y el de generación se seleccionan con poder de corte no menor que @@ICC@@ kA. El aporte de los inversores es limitado (del orden de @@ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
+Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder de corte del dispositivo de protección de cabecera del tablero @@CLAUSE_ICC_SOURCE@@. Se trata de un valor adoptado como hipótesis conservadora y no de la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida; si resultara mayor, deben revisarse los poderes de corte. Los interruptores de los inversores y el de generación se seleccionan con poder de corte no menor que @@ICC@@ kA. El aporte de los inversores es limitado (del orden de @@ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
 
 ## @@CLAUSE_FLOW_TITLE@@
 
@@ -133,8 +133,8 @@ Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder 
 
 ## Puesta a tierra
 
-- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la malla existente, con sección mínima de @@SECTION@@ mm².
-- La estructura metálica, los rieles y los marcos de los módulos se unen a la misma malla (ver FV-MC-07).
+@@CLAUSE_EARTH_GRID@@
+@@CLAUSE_EARTH_BONDING@@
 @@CLAUSE_EARTH_FAULT@@
 - Descargadores de sobretensión tipo II en el tablero de generación.
 
@@ -147,7 +147,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 | **Parámetro** | **Valor** |
 |---|---|
 | Alimentador por inversor | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ + diferencial |
+| Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ @@CLAUSE_EARTH_DEVICE@@ |
 | Caída de tensión máxima | @@DV_PCT@@ % |
 | Medición | @@CT_COUNT@@ CT @@CT@@ A en la acometida |
 @@CLAUSE_FLOW@@

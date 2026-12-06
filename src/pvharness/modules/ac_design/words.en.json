@@ -1,0 +1,5 @@
+{
+  "one": "The inverter has its own feeder, circuit breaker and isolation at the switchboard.",
+  "two": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the other.",
+  "many": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the others."
+}

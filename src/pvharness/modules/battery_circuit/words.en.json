@@ -2,5 +2,9 @@
   "yes": "complies",
   "no": "**does not comply**",
   "cable": "No declared conductor meets both the current capacity and the voltage drop of the battery circuit.",
-  "scope": "The short circuit of the bank, the breaking capacity, the photovoltaic voltage window of the controller and the compatibility of battery, controller and inverter are not calculated."
+  "scope": "The short circuit of the bank, the breaking capacity, the photovoltaic voltage window of the controller and the compatibility of battery, controller and inverter are not calculated.",
+  "adopted": "A protection of {protection} A and a conductor of {section} mm² are adopted. The result is preliminary: the short circuit of the bank and the compatibility of the equipment are not calculated.",
+  "rejected": "**No conductor is adopted**: none of those declared complies; the largest ({section} mm²) is shown for reference only.",
+  "surge_unknown": "The starting peak of the loads ({surge} kW) exceeds the continuous power of the inverter and the peak it withstands is not declared.",
+  "surge_short": "The starting peak of the loads ({surge} kW) exceeds the declared peak power of the inverter ({rating} kW)."
 }

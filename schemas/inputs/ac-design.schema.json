@@ -320,6 +320,18 @@
     "resistance_ohm_km"
    ],
    "additionalProperties": false
+  },
+  "fault_voltage_factor": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "transformer_impedance_tolerance_pct": {
+   "type": [
+    "number",
+    "null"
+   ]
   }
  },
  "required": [

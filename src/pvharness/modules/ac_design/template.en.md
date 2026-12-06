@@ -10,7 +10,7 @@
 
 # Design data
 
-The AC design input data come from the inverter selection (report FV-MC-06), the equipment location and the conditions of the existing installation reported by the client.
+@@CLAUSE_INPUT_DATA@@
 
 | **Parameter** | **Value** |
 |---|---|
@@ -97,7 +97,7 @@ These analyses are developed in specific complementary reports.
 | $I_b \leq I_n \leq I_z$ | @@I_MAX@@ ≤ @@BREAKER@@ ≤ @@AMPACITY@@ A: @@COORDINATION@@ |
 | Voltage drop (@@L@@ m) | @@DV_V@@ V = @@DV_PCT@@ % (limit @@DV_LIMIT@@ %): @@DROP_RESULT@@ |
 
-Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the other.
+@@ISOLATION@@
 
 ![Voltage drop of the @@SECTION@@ mm² feeder with @@I_MAX@@ A according to its length](./assets/feeder_voltage_drop.png){ width=75% }
 
@@ -125,7 +125,7 @@ Figure 3. @@CLAUSE_DIAGRAM@@.
 
 ## Short circuit
 
-A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the breaking capacity of the upstream protective device of the switchboard (client data). It is a conservative assumption and not the short-circuit current available at the connection point, which must be requested from the utility or calculated with the service entrance data; if it proved higher, the breaking capacities must be reviewed. The inverter and generation circuit breakers are selected with a breaking capacity of not less than @@ICC@@ kA. The contribution of the inverters is limited (about @@ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
+A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the breaking capacity of the upstream protective device of the switchboard @@CLAUSE_ICC_SOURCE@@. It is a conservative assumption and not the short-circuit current available at the connection point, which must be requested from the utility or calculated with the service entrance data; if it proved higher, the breaking capacities must be reviewed. The inverter and generation circuit breakers are selected with a breaking capacity of not less than @@ICC@@ kA. The contribution of the inverters is limited (about @@ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
 
 ## @@CLAUSE_FLOW_TITLE@@
 
@@ -133,8 +133,8 @@ A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the break
 
 ## Earthing
 
-- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the existing earth grid, with a minimum cross-section of @@SECTION@@ mm².
-- The steel structure, the rails and the module frames are bonded to the same grid (see FV-MC-07).
+@@CLAUSE_EARTH_GRID@@
+@@CLAUSE_EARTH_BONDING@@
 @@CLAUSE_EARTH_FAULT@@
 - Type II surge arresters in the generation switchboard.
 
@@ -147,7 +147,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 | **Parameter** | **Value** |
 |---|---|
 | Feeder per inverter | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ + residual current device |
+| Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ @@CLAUSE_EARTH_DEVICE@@ |
 | Maximum voltage drop | @@DV_PCT@@ % |
 | Metering | @@CT_COUNT@@ CT @@CT@@ A at the service entrance |
 @@CLAUSE_FLOW@@

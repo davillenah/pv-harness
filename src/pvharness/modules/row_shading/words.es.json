@@ -17,5 +17,9 @@
     "Noviembre",
     "Diciembre"
   ],
-  "limits": "La sombra entre filas es solo geométrica sobre la radiación directa: falta evaluar el efecto eléctrico de la sombra parcial y la radiación difusa que ocultan las filas."
+  "limits": "La sombra entre filas es solo geométrica sobre la radiación directa: falta evaluar el efecto eléctrico de la sombra parcial y la radiación difusa que ocultan las filas.",
+  "deducted": "El estudio de producción la descuenta.",
+  "not_deducted": "La pérdida no está evaluada y la producción no la descuenta.",
+  "not-spaced": "Superficie {area}: sus filas no se declaran separadas (pueden formar un único plano), por lo que la sombra entre filas no está evaluada.",
+  "bearing": "Superficie {area}: sus filas no son perpendiculares al acimut del plano; no hay método para esa sombra."
 }

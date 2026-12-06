@@ -18,6 +18,7 @@ class System:
     earthing: str
     ct_ratio: str
     zero_export: bool = True
+    battery: bool = True  # a plant that exports and declares no storage shows none
 
 
 def draw(text, system, directory, name):
@@ -48,8 +49,9 @@ def draw(text, system, directory, name):
     diagrams.box(axis, 15.2, 7.0, 3.0, 1.6, text["load"], text["load_sub"].format(power=f"{system.load_kw:g}"), "muted",
                  "ok")
     diagrams.arrow(axis, (13.2, 7.8), (15.2, 7.8))
-    diagrams.box(axis, 15.2, 4.1, 3.0, 1.6, text["battery"], text["battery_sub"], "muted", "slate")
-    diagrams.arrow(axis, (13.2, 4.9), (15.2, 4.9), "slate", "--")
+    if system.battery:
+        diagrams.box(axis, 15.2, 4.1, 3.0, 1.6, text["battery"], text["battery_sub"], "muted", "slate")
+        diagrams.arrow(axis, (13.2, 4.9), (15.2, 4.9), "slate", "--")
     diagrams.box(axis, 18.9, 0.5, 2.8, 1.5, text["utility"], text["utility_sub"].format(
         voltage=f"{system.voltage_v:g}", earthing=system.earthing), "grid", "slate")
     axis.plot([13.2, 13.2], [bottom, 1.25], color=colors["ink"], lw=2)

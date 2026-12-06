@@ -12,5 +12,22 @@
         "reference": "- IEC 60364-7-712. *Sistemas de alimentación solar fotovoltaica*."
       }
     }
+  },
+  "connection": {
+    "undeclared": "zero-export",
+    "options": {
+      "zero-export": {
+        "excluded_storage": "- dimensionamiento del banco de baterías."
+      },
+      "export": {
+        "excluded_storage": "- el almacenamiento de energía."
+      },
+      "hybrid": {
+        "excluded_storage": "- dimensionamiento del banco de baterías."
+      },
+      "off-grid": {
+        "excluded_storage": "- dimensionamiento del banco de baterías."
+      }
+    }
   }
 }

@@ -92,3 +92,5 @@ Production needs the incidence and obstacle losses, and only the existing struct
 It follows from the plane and the radiation, so it was separated from the obstacle study, which keeps its own method.
 A published output must carry a value, so an obstacle loss nobody evaluated is published as zero together with its
 basis, and production shows no row for it.
+
+FND-020: (the zero obstacle loss of FND-019 is no longer published) passing tests and golden files did not reveal false statements or unsafe selections in new modules and wording; a golden only protects the project it records. A read-only audit of new calculations and rendered example reports did.

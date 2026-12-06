@@ -117,7 +117,7 @@ This report defines the DC configuration of the array, from the modules to the i
 - the design of the AC side;
 - inverter selection;
 - structural verification of the cable fixing;
-- the sizing of the battery bank.
+@@CLAUSE_EXCLUDED_STORAGE@@
 
 These analyses are developed in specific complementary reports.
 

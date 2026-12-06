@@ -34,6 +34,9 @@
     "array.albedo",
     "solar.monthly"
   ],
+  "may_omit": [
+    "shading.obstacle_loss"
+  ],
   "publishes": [
     "shading.incidence_loss",
     "shading.obstacle_loss",

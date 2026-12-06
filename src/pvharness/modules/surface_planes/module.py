@@ -27,7 +27,8 @@ class SurfacePlanesModule(Module):
         return domain.run(r["solar.monthly"], reference, r["layout.areas"])
 
     def outputs(self, p, results):
-        return [Output("planes.loss", results.loss_pct, "%")]
+        return [Output("planes.loss", results.loss_pct, "%"),
+                Output("planes.monthly_ratio", list(results.monthly_ratio), "-")]
 
     def markers(self, p, results):
         words = _words()

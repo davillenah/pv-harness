@@ -17,8 +17,8 @@
         "note": "La energía no consumida en cada ventana se entrega a la red como excedente; su valor depende de las condiciones que autorice la distribuidora."
       },
       "hybrid": {
-        "purpose": "El presente estudio tiene por objeto establecer el dimensionamiento final del generador y evaluar su producción de energía durante la vida útil: la potencia máxima efectiva, el Performance Ratio, la producción mensual y anual esperada, su incertidumbre, la degradación y el aprovechamiento de la energía en autoconsumo con entrega de excedentes.",
-        "context": "En este proyecto la energía que la carga principal ({LOAD}) no consume en el momento de la generación se entrega a la red. La parte autoconsumida depende del perfil de uso y se analiza mediante escenarios.",
+        "purpose": "El presente estudio tiene por objeto establecer el dimensionamiento final del generador y evaluar su producción de energía durante la vida útil: la potencia máxima efectiva, el Performance Ratio, la producción mensual y anual esperada, su incertidumbre, la degradación y el aprovechamiento de la energía en autoconsumo.",
+        "context": "En este proyecto la energía que la carga principal ({LOAD}) no consume en el momento de la generación puede almacenarse o, si se autoriza, entregarse a la red. La parte autoconsumida depende del perfil de uso y se analiza mediante escenarios.",
         "storage": "- el dimensionamiento del banco de baterías;",
         "title": "## Autoconsumo y excedentes",
         "note": "La energía no consumida puede almacenarse o entregarse a la red; el balance con batería requiere conocer el perfil de uso."

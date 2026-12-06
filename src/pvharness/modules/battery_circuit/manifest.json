@@ -20,6 +20,7 @@
   },
   "requires": [
     "storage.inverter_power",
+    "storage.demand",
     "storage.battery",
     "layout.dc_power"
   ],
@@ -28,5 +29,8 @@
     "battery.protection",
     "battery.cable",
     "battery.controller_current"
+  ],
+  "may_omit": [
+    "battery.cable"
   ]
 }

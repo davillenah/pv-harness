@@ -47,5 +47,52 @@
         "references": "- IEC 60364-7-712. *Solar photovoltaic power supply systems*.\n- IEC 60364-5-52. *Selection and erection of wiring systems*."
       }
     }
+  },
+  "mounting": {
+    "undeclared": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06), the equipment location and the conditions of the existing installation reported by the client.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the existing earth grid, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The steel structure, the rails and the module frames are bonded to the same grid (see FV-MC-07).",
+        "icc_source": "(client data)"
+      },
+      "pitched-roof": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      },
+      "flat-roof": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      },
+      "ground": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      },
+      "carport": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      },
+      "facade": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      },
+      "floating": {
+        "input_data": "The AC design input data come from the inverter selection (report FV-MC-06) and the site data declared in the project.",
+        "earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {SECTION} mm².",
+        "earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "icc_source": "(project input)"
+      }
+    }
   }
 }

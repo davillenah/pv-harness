@@ -82,7 +82,7 @@ The monthly mean values of global horizontal irradiation ($\bar{H}$) and ambient
 
 The tool delivers the accumulated monthly irradiation in $\text{kWh/m}^2\cdot\text{month}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking @@FEBRUARY_DAYS@@ days for February).
 
-**@@DATA_SOURCE@@** is adopted as the design database because it is a continuous satellite series of @@DATA_YEARS@@ years, with a native spatial resolution of about $@@DATA_RESOLUTION_KM@@\text{ km}$ ($\sim @@DATA_RESOLUTION_DEG@@^\circ$) and validated for the region. As a complementary reference and local comparison, *Annex I of the Solar Resource Guide* of the Under-secretariat of Renewable Energy and Energy Efficiency (SSERyEE, based on the *Solar Energy Atlas of the Argentine Republic* by Grossi Gallegos and Righini) and the **NASA POWER** climatology series were also considered.
+@@CLAUSE_SOURCE_BASIS@@
 
 Processing the @@DATA_SOURCE@@ database for the site coordinates gives the mean daily global horizontal irradiation representative of each month of the year.
 
@@ -539,7 +539,7 @@ Finally, the annual irradiation on the design plane $(\beta = @@TILT@@^\circ,\ A
 | NASA POWER (own model) | @@ROW_COMPARE_NASA@@ |
 | Annex I SSERyEE (own model) | @@ROW_COMPARE_ANNEX@@ |
 
-The model developed gives a value of $\bar{H}_T$ $@@POA_DIFF_PVGIS_PCT@@\;\%$ lower than the native hourly calculation of PVGIS $(@@POA_DAILY@@\text{ against }@@POA_PVGIS@@\text{ kWh/m}^2\cdot\text{day})$, which places the adopted estimate slightly on the conservative side. As for the comparison between databases, the historical ground series of Annex I of SSERyEE (surveys of the @@ANNEX_SURVEY_DECADE@@s) underestimates the resource by $@@POA_DIFF_ANNEX_PCT@@\;\%$ against modern satellite series (@@DATA_SOURCE@@ and NASA POWER), which are closely consistent with each other. This dispersion band between sources $(@@SOURCE_SPREAD_MIN_PCT@@\;\%\text{ to }@@SOURCE_SPREAD_MAX_PCT@@\;\%$, understood as the spread between models and not as a statistical confidence interval) must be considered in the energy sensitivity analysis of report **FV-MC-09**.
+@@CLAUSE_SOURCE_COMPARISON@@
 -->
 
 # Results
@@ -639,7 +639,7 @@ The irradiation determined in this report is the energy boundary condition used 
 
 - Duffie, J. A., and Beckman, W. A. (2013). *Solar Engineering of Thermal Processes*.
 
-- Grossi Gallegos, H., and Righini, R. (2007). *Atlas de Energía Solar de la República Argentina*.
+@@CLAUSE_LOCAL_REFERENCE@@
 
 - Klein, S. A. (1977). *Calculation of Monthly Average Insolation on Tilted Surfaces*.
 

@@ -98,8 +98,7 @@
       "inverter": "Inversor",
       "ac": "Conductores de alterna",
       "other": "Otras",
-      "clipping": "Recorte del inversor",
-      "planes": "Orientación de las superficies"
+      "clipping": "Recorte del inversor"
     },
     "loss_headers": [
       "Pérdida",
@@ -187,8 +186,7 @@
         "inverter": "Inversor",
         "ac": "Cable CA",
         "other": "Otras",
-        "clipping": "Recorte",
-        "planes": "Planos"
+        "clipping": "Recorte"
       },
       "energy": "Energía [MWh]",
       "monthly_title": "Producción mensual esperada (P50)",
