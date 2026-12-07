@@ -1,0 +1,16 @@
+{
+  "mounting": {
+    "undeclared": "existing-structure",
+    "fallback": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "fit_target": "a la estructura",
+        "removed_label": "Módulos retirados por estructura, dilatación y acceso"
+      },
+      "ground": {
+        "fit_target": "al terreno",
+        "removed_label": "Módulos retirados por soportes, dilatación y acceso"
+      }
+    }
+  }
+}

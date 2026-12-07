@@ -7,7 +7,7 @@ from pvharness.core.errors import CouncilError
 
 
 def text(idea, demand):
-    return f"{idea}\n\n## New demands\n- {demand}"
+    return f"{idea}\n\n## Problem\nThe design is not proven.\n\n## New demands\n- {demand}"
 
 
 class ProblemSectionTest(unittest.TestCase):
@@ -56,7 +56,7 @@ class CouncilTest(unittest.TestCase):
         with self.assertRaisesRegex(CouncilError, "more demanding"):
             self.propose("second idea", "Verify the anchorage.", simulation=2)
         with self.assertRaisesRegex(CouncilError, "more demanding"):
-            self.council.propose("on-grid", 2, "no demands at all", "2026-01-01")
+            self.council.propose("on-grid", 2, "no demands at all\n\n## Problem\nx", "2026-01-01")
         self.propose("second idea", "verify the earthing", simulation=2)
         self.assertEqual(self.council.demands("on-grid"), ["verify the anchorage", "verify the earthing"])
 
@@ -68,6 +68,17 @@ class CouncilTest(unittest.TestCase):
         with self.assertRaisesRegex(CouncilError, "already rejected"):
             self.propose()
         self.assertEqual(self.propose("another idea", "bound the cost")["id"], 2)
+
+    def test_a_proposal_without_problem_is_refused(self):
+        for body in ("idea\n\n## New demands\n- a", "idea\n\n## Problem\n\n## New demands\n- a"):
+            with self.assertRaisesRegex(CouncilError, "Problem"):
+                self.council.propose("on-grid", 1, body, "2026-01-01")
+
+    def test_a_demand_on_a_number_without_check_gets_a_warning_not_a_refusal(self):
+        entry = self.propose(demand="raise P90 production")
+        self.assertEqual(len(entry["warnings"]), 1)
+        self.assertEqual(self.propose("other", "raise P90 [check: production.p90 >= 5]", simulation=2)["warnings"], [])
+        self.assertEqual(self.propose("third", "describe the access", simulation=3)["warnings"], [])
 
     def test_nothing_is_decided_without_a_proposal(self):
         with self.assertRaises(CouncilError):
@@ -86,6 +97,20 @@ class CouncilTest(unittest.TestCase):
                          "[rejected] first idea", "too costly", "more demanding"):
             self.assertIn(expected, content)
         self.assertNotIn("latitude", content)
+
+
+class BriefRowsTest(unittest.TestCase):
+    def test_the_brief_carries_the_rows_and_the_fit_of_the_selected_module(self):
+        outputs = [dict(name="layout.rows", value=4, unit="-"), dict(name="layout.row_pitch", value=3.265, unit="m"),
+                   dict(name="layout.projected_width", value=9.5, unit="m"),
+                   dict(name="pv_module.id", value="M1"), dict(name="layout.configuration", value="Portrait"),
+                   dict(name="fit.modules", value=dict(M1=dict(Portrait=dict(rows=4, count=40, row_step_m=3.265,
+                                                                             admissible=True))))]
+        content = brief("on-grid", 1, dict(blockers={}), dict(modules=[dict(outputs=outputs)]), [], [])
+        for expected in ("layout.rows: 4", "layout.row_pitch: 3.265 m", "layout.projected_width: 9.5 m",
+                         "rows=4, count=40, row_step_m=3.265"):
+            self.assertIn(expected, content)
+        self.assertNotIn("admissible=", content)
 
 
 if __name__ == "__main__":

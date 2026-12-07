@@ -24,5 +24,29 @@
         "note": "The energy not consumed may be stored or delivered to the grid; a balance with batteries needs the use profile."
       }
     }
+  },
+  "module:site-losses": {
+    "options": {
+      "present": {
+        "LOSS_SOURCE_INCIDENCE": "report FV-MC-05-S (incidence angle and declared obstacles)",
+        "REF_INCIDENCE": ", and the losses report FV-MC-05-S"
+      },
+      "absent": {
+        "LOSS_SOURCE_INCIDENCE": "the shading and losses studies of this project",
+        "REF_INCIDENCE": ", and its shading and losses studies"
+      }
+    }
+  },
+  "module:row-shading": {
+    "options": {
+      "present": {
+        "LOSS_SOURCE_ROWS": " and report FV-MC-05-F (shading between rows)",
+        "REF_ROWS": " and the row shading report FV-MC-05-F"
+      },
+      "absent": {
+        "LOSS_SOURCE_ROWS": "",
+        "REF_ROWS": ""
+      }
+    }
   }
 }

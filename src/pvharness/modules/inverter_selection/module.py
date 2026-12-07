@@ -10,7 +10,7 @@ from pvharness.core.module import Module
 from pvharness.modules.inverter_selection import domain, figures, parameters, record
 from pvharness.modules.inverter_selection.presenter import Presenter
 from pvharness.core.storage import read_json
-from pvharness.shared import basis, hourly, tracker
+from pvharness.shared import basis, export_limit, hourly, tracker
 
 
 def _words():
@@ -97,6 +97,7 @@ class InverterSelectionModule(Module):
         study, words = results.study, _words()
         chosen = study.chosen
         found = []
+        found += [m for m in (export_limit.open_matter(results.context.connection, results.placed.grid),) if m]
         if chosen.ratio < 1:
             found.append(words["ratio_below_one"].format(id=study.adopted, ac=number(chosen.ac_kw, 0),
                                                          kwp=number(chosen.dc_kwp), ratio=number(chosen.ratio)))

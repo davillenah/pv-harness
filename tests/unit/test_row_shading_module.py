@@ -14,6 +14,10 @@ class RowsTest(unittest.TestCase):
         self.assertEqual((rows.count, rows.pitch_m), (3, 2.5))
         self.assertAlmostEqual(rows.slope_m, 1.5 / 0.8660254, places=5)
 
+    def test_the_pitch_carries_no_float_noise_from_the_positions(self):
+        rows = domain.rows_of(placed(0.1, 0.1 + 3.265), "A", 30)
+        self.assertEqual(rows.pitch_m, 3.265)
+
     def test_other_surfaces_are_left_out(self):
         modules = placed(0.0, 3.0) + [dict(area="B", across_m=9.0, size_across_m=1.5)]
         self.assertEqual(domain.rows_of(modules, "A", 30).count, 2)

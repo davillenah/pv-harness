@@ -10,7 +10,7 @@ La idea principal es seleccionar el conjunto de modulos que generen mayor energi
 
 # Introducción
 
-La presente memoria tiene por finalidad seleccionar el módulo fotovoltaico, entre los candidatos cuyo ajuste físico a la estructura se modeló en la memoria FV-MC-02, y la configuración de montaje que permita maximizar la potencia fotovoltaica instalada sobre la superficie disponible para el proyecto.
+La presente memoria tiene por finalidad seleccionar el módulo fotovoltaico, entre los candidatos cuyo ajuste físico @@CLAUSE_FIT_TARGET@@ se modeló en la memoria FV-MC-02, y la configuración de montaje que permita maximizar la potencia fotovoltaica instalada sobre la superficie disponible para el proyecto.
 
 Para las medidas de ajuste de FV-MC-02 se dispone de @@CANDIDATE_COUNT@@ modelos de módulo; de cada uno se toman la cantidad de módulos y la potencia en kWp que admite en cada configuración. La elección se completa con la verificación de admisibilidad, eléctrica y mecánica, y la memoria nombra el módulo seleccionado.
 
@@ -196,7 +196,7 @@ Los siguientes valores son los datos de entrada de las memorias posteriores.
 | Aprovechamiento de la longitud disponible [%] | @@SELECTED_USE_PCT@@ |
 | Vuelo lateral por lado [m] | @@SELECTED_OVERHANG@@ |
 | Longitud libre en cada extremo [m] | @@SELECTED_END_CLEARANCE@@ |
-| Módulos retirados por estructura, dilatación y acceso | @@REMOVED_MODULES@@ |
+| @@CLAUSE_REMOVED_LABEL@@ | @@REMOVED_MODULES@@ |
 | Tramos de riel | @@SELECTED_SEGMENTS@@ |
 | Cortes de dilatación | @@SELECTED_BREAKS@@ |
 | Pasos de mantenimiento | @@SELECTED_WALKWAYS@@ |

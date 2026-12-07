@@ -1,10 +1,10 @@
 # Introduction
 
-This report fixes the design basis of the project: the structure available to place the generator and the conditions the later studies must meet. It calculates nothing: it validates the data and makes them available to each report.
+This report fixes the design basis of the project: @@CLAUSE_AVAILABLE_PLACE@@ to place the generator and the conditions the later studies must meet. It calculates nothing: it validates the data and makes them available to each report.
 
 # Design data
 
-## Available structure
+@@CLAUSE_AVAILABLE_HEADING@@
 
 | Parameter | Value |
 |---|---|
@@ -15,9 +15,7 @@ This report fixes the design basis of the project: the structure available to pl
 | Maximum lateral overhang per side | @@MAX_OVERHANG@@ m |
 | Maximum number of transverse rows | @@MAX_ROWS@@ |
 | Modules removed by hand | @@MANUAL_REMOVED_MODULES@@ |
-| Minimum clearance at each end | @@END_CLEARANCE_MIN@@ m |
-| Maximum length of each rail segment | @@RAIL_SEGMENT_MAX@@ m |
-| Gap at an expansion break | @@EXPANSION_GAP_MM@@ mm |
+@@CLAUSE_EXTENT_ROWS@@
 | Maintenance walkways | @@WALKWAY_COUNT@@ of @@WALKWAY_WIDTH@@ m |
 
 @@ROW_SPACING@@
@@ -39,7 +37,7 @@ This report fixes the design basis of the project: the structure available to pl
 | Equipment voltage limit | @@EQUIPMENT_LIMIT@@ V |
 | Front and rear design loads | @@DESIGN_LOAD_FRONT@@ Pa and @@DESIGN_LOAD_REAR@@ Pa |
 | Cell temperature model | @@THERMAL_MODEL@@ |
-| Design wind speed over the modules | @@WIND_SPEED@@ m/s |
+| Wind speed of the thermal model | @@WIND_SPEED@@ m/s |
 | Mounting temperature rise | @@MOUNTING_RISE@@ °C |
 | NMOT test conditions | @@NMOT_AMBIENT@@ °C and @@NMOT_IRRADIANCE@@ W/m² |
 | Reference cell temperature | @@STC_CELL@@ °C |

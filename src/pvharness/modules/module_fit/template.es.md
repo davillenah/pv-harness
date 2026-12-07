@@ -1,6 +1,6 @@
 # Introducción
 
-La presente memoria modela el ajuste físico de cada módulo fotovoltaico candidato sobre la estructura disponible: para cada candidato y cada configuración de montaje determina cuántas filas y cuántos módulos por fila admite, el espacio que ocupa y si la configuración es admisible.
+La presente memoria modela el ajuste físico de cada módulo fotovoltaico candidato sobre @@CLAUSE_AVAILABLE_PLACE@@: para cada candidato y cada configuración de montaje determina cuántas filas y cuántos módulos por fila admite, el espacio que ocupa y si la configuración es admisible.
 
 La memoria no elige ningún módulo. Sus medidas son el dato de entrada de la selección del módulo (FV-MC-03), que las combina con la verificación eléctrica y mecánica y con las reglas de elegibilidad.
 
@@ -139,7 +139,7 @@ La memoria entrega las medidas de ajuste de todos los candidatos y no selecciona
 ![Módulos que caben por candidato y configuración](./assets/modules_fitted.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figura 1. Cantidad de módulos que caben en la estructura disponible, por candidato y configuración de montaje.
+Figura 1. Cantidad de módulos que caben en @@CLAUSE_AVAILABLE_PLACE@@, por candidato y configuración de montaje.
 :::
 
 ## Anexo C - Trazabilidad de variables

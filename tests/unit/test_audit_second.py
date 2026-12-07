@@ -1,3 +1,4 @@
+import collections
 import tempfile
 import unittest
 from pathlib import Path
@@ -46,6 +47,24 @@ class UndeclaredHybridTest(unittest.TestCase):
         with language.use("en"):
             hybrid, _ = installation_clauses.markers(manifest, None, "en", {}, "hybrid")
         self.assertIn("battery", hybrid["CLAUSE_EXCLUDED_STORAGE"])
+
+
+class PlaceholderCountryTest(unittest.TestCase):
+    def matters(self, module_id, country, code="en"):
+        every = collections.defaultdict(str)
+        manifest = Registry.discover().get(module_id)
+        project = installation.Installation("ground", "export", 3, "low", "string", country)
+        with language.use(code):
+            return installation_clauses.markers(manifest, project, code, every, "on-grid")[1]
+
+    def test_the_placeholder_country_raises_no_open_matter(self):
+        for module_id in ("inverter-selection", "dc-design", "ac-design"):
+            for code in ("es", "en"):
+                self.assertEqual(self.matters(module_id, "XX", code), [], module_id)
+
+    def test_a_real_country_without_wording_is_still_an_open_matter(self):
+        for module_id in ("inverter-selection", "dc-design", "ac-design"):
+            self.assertEqual(len(self.matters(module_id, "ZZ")), 1, module_id)
 
 
 if __name__ == "__main__":

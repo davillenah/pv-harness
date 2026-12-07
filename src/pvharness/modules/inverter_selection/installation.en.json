@@ -32,14 +32,14 @@
         "method": "| Utility requirements | Connection and export of the surplus |",
         "scope": "This report determines the type and number of inverters.",
         "scope_storage": "- energy storage;",
-        "data_rows": "| Grid export | Surplus, as authorised by the utility |",
+        "data_rows": "| Grid export | Surplus, as authorised by the utility |\n| Export limit | {EXPORT_LIMIT} |",
         "spec_type": "| Type | {PHASE_TYPE} grid-tied inverter |",
         "spec_flow": "| Grid interface | Protections and settings required by the utility |",
         "conclusion": "Pending: confirm with the utility the connection requirements and the approval of the equipment in {COUNTRY}.",
         "annex_regime": "| Regime | Self-consumption with export of the surplus |",
         "annex_type": "| Inverter type | {PHASE_TYPE} grid-tied |",
         "annex_battery": "| Storage | Not planned |",
-        "flow_section": "## Export of the surplus\n\n{LOAD_BALANCE}\n\nBidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.",
+        "flow_section": "## Export of the surplus\n\n{LOAD_RELATION}\n\nBidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.",
         "figure": ""
       },
       "hybrid": {
@@ -59,7 +59,7 @@
         "annex_regime": "| Regime | Hybrid with storage |",
         "annex_type": "| Inverter type | {PHASE_TYPE} high-voltage hybrid |",
         "annex_battery": "| Battery inputs | {BATTERY_INPUTS} per inverter, {SPEC_BATTERY_RANGE} V |",
-        "flow_section": "## Exchange with the grid\n\n{LOAD_BALANCE}\n\nIf delivering surplus is authorised, bidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.\n\n## Readiness for the battery bank\n\nThe selected inverters accept high-voltage batteries ({BATTERY_RANGE} V) on {BATTERY_INPUTS} inputs per unit, with {BATTERY_CURRENTS} A of charge and discharge. So that the future addition requires no equipment replacement or changes to the installation, the following is provided:\n\n- physical space for the battery cabinet or rack next to the inverters, with ventilation and access;\n- DC conduits and trays for the battery cabling, and a communications provision (CAN/RS485) towards the inverters;\n- power and space reserve in the AC switchboard for the associated protections;\n- in the equipment supplied, firmware and battery inputs enabled, and confirmed compatibility with the battery brand chosen (the manufacturer publishes a list of approved batteries);\n- the sizing of the battery bank (capacity and power) will be covered by a specific report, once the load use profile is known.\n\n{BATTERY_LIMIT}\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.\n:::",
+        "flow_section": "## Exchange with the grid\n\n{LOAD_RELATION}\n\nIf delivering surplus is authorised, bidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.\n\n## Readiness for the battery bank\n\nThe selected inverters accept high-voltage batteries ({BATTERY_RANGE} V) on {BATTERY_INPUTS} inputs per unit, with {BATTERY_CURRENTS} A of charge and discharge. So that the future addition requires no equipment replacement or changes to the installation, the following is provided:\n\n- physical space for the battery cabinet or rack next to the inverters, with ventilation and access;\n- DC conduits and trays for the battery cabling, and a communications provision (CAN/RS485) towards the inverters;\n- power and space reserve in the AC switchboard for the associated protections;\n- in the equipment supplied, firmware and battery inputs enabled, and confirmed compatibility with the battery brand chosen (the manufacturer publishes a list of approved batteries);\n- the sizing of the battery bank (capacity and power) will be covered by a specific report, once the load use profile is known.\n\n{BATTERY_LIMIT}\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.\n:::",
         "figure": "### Functional diagram\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png)"
       }
     }

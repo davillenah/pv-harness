@@ -1,5 +1,7 @@
 {
   "ratio_below_one": "The adopted configuration ({id}: {ac} kW AC) is larger than the generator ({kwp} kWp): DC/AC ratio of {ratio}. Part of the AC capacity is not used; confirm the choice or declare a minimum in min_dc_ac.",
   "better_matched": "Configuration {other} delivers the same energy with a DC/AC ratio of {other_ratio}; {id} was adopted for its larger number of units.",
+  "export_load_above": "With the {load} kW load operating, the demand exceeds the inverter power ({ac} kW) and the array output is consumed on site; the output not consumed on site is handed over to the grid where the utility authorises it.",
+  "export_load_below": "The inverter power ({ac} kW) exceeds the load demand ({load} kW): while the load operates, the output not consumed on site is handed over to the grid where the utility authorises it.",
   "superseded": "Configurations that serve no purpose for this generator, not compared: {ids}."
 }

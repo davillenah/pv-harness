@@ -20,7 +20,7 @@
         "diagram": "Esquema unifilar simplificado del sistema fotovoltaico con entrega de excedentes",
         "note": "",
         "flow_title": "Entrega de excedentes",
-        "flow": "| **Protección contra inyección** | No aplica: los excedentes se entregan a la red |"
+        "flow": "| **Protección contra inyección** | {EXPORT_LIMIT} |"
       },
       "hybrid": {
         "purpose": "El presente estudio tiene por objeto definir el diseño eléctrico en corriente alterna del sistema fotovoltaico con almacenamiento: los alimentadores, las protecciones, la medición del intercambio con la red y la puesta a tierra.",

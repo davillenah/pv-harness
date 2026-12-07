@@ -33,6 +33,7 @@ class Context:
     def __init__(self, load=None, phases=3):
         self.source = domain.Source(1, 10, 12, 400, 5, phases)
         self.load = load or {}
+        self.connection, self.grid = "zero-export", {}
 
 
 class SupplyChecksTest(unittest.TestCase):

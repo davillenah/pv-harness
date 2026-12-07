@@ -1,0 +1,16 @@
+{
+  "mounting": {
+    "undeclared": "existing-structure",
+    "fallback": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "fit_target": "to the structure",
+        "removed_label": "Modules removed for structure, expansion and access"
+      },
+      "ground": {
+        "fit_target": "to the ground",
+        "removed_label": "Modules removed for supports, expansion and access"
+      }
+    }
+  }
+}

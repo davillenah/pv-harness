@@ -36,11 +36,17 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 19. The harness serves any photovoltaic installation. A module declares in its manifest what its method and wording
     cover; it never borrows a method. A kind of installation is supported only when its example in `examples/` runs the
     whole pipeline.
-20. **IMPORTANT. Every simulation lives in one single folder, `simulations/`, with one global number
-    (`sim-001`, `sim-002`, ... whatever the project or language). Every simulation is a simulation of a realistic
-    example project with fictitious data (`examples/` or a copy of it): never a loose scratch folder, never a folder
-    deleted and recreated, never a second place. The record of a simulation names its project; the progress is
-    compared with the previous simulation of the same project.**
+20. **IMPORTANT. Every simulation lives in ONE single folder, `simulations/sim-NNN/`, with one global number
+    (`sim-001`, `sim-002`, ... whatever the project), and BOTH languages INSIDE it: `es/` and `en/`, each with its
+    summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.pvharness/`.
+    Every simulation is a simulation of a realistic example project with fictitious data (`examples/` or a copy of
+    it): never a loose scratch folder, never a folder deleted and recreated, never a second place. A correction or
+    an adjustment of the delivery gate is a REVISION inside the same folder
+    (`python harness.py simulate <project> --revise NNN`): same number, same council, one more round in
+    `.pvharness/rounds.json`. A new number is created only for a new, more demanding cycle, with its own debate. The
+    progress is compared with the previous simulation of the same project, never with the previous round.**
+21. **Nothing is delivered to the user, in a real project or in a simulation, before `delivery-auditor` answers `OK`.**
+    Internal agents adjust what it orders (see the `delivery-gate` skill); the user then receives the result.
 
 ## Commands
 | Purpose | Command |
@@ -54,7 +60,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | List the private documents to be studied | `python harness.py library` |
 | Find data extracted from standards | `python harness.py standards search <words>` |
 | Create a blank project | `python harness.py new <directory> [--from <project>] [--system off-grid]` |
-| Run a numbered simulation for the user | `python harness.py simulate projects/<project> [--offline]` |
+| Run a numbered simulation for the user (both languages) | `python harness.py simulate projects/<project> [--offline]` |
+| Revise a simulation inside its own folder | `python harness.py simulate projects/<project> --revise NNN [--reason "..."]` |
 | Show, record or decide the council proposal | `python harness.py council projects/<project> [propose <file> \| decide accepted]` |
 | Tell whether the documents may be issued | `python harness.py status projects/<project>` |
 

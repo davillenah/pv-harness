@@ -1,6 +1,7 @@
 """Presenter: layout study -> text of every template marker."""
-from pvharness.core.formatting import bold, compact, grouped, number, table_row
+from pvharness.core.formatting import bold, compact, grouped, number, row_pitch, table_row
 from pvharness.modules.array_layout import notes
+from pvharness.shared.geometry import row_depth_and_step
 from pvharness.modules.array_layout.domain import LANDSCAPE_OPTION, PORTRAIT_OPTION, REFERENCE_OPTION
 
 MINUS = "−"
@@ -79,4 +80,6 @@ class Presenter:
             "ADOPTED_AREA": number(chosen.module_area_m2, 0), "ADOPTED_SEGMENTS": str(result.segments),
             "ADOPTED_BREAKS": str(result.expansion_breaks), "ADOPTED_WALKWAYS": str(result.walkways),
             "ADOPTED_END_CLEARANCE": number(result.end_clearance_m),
+            "ADOPTED_ROWS": str(result.rows),
+            "ADOPTED_ROW_PITCH": row_pitch(row_depth_and_step(result, self.context.geometry)[1]),
         }

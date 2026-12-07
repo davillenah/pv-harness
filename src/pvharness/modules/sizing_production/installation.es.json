@@ -24,5 +24,29 @@
         "note": "La energía no consumida puede almacenarse o entregarse a la red; el balance con batería requiere conocer el perfil de uso."
       }
     }
+  },
+  "module:site-losses": {
+    "options": {
+      "present": {
+        "LOSS_SOURCE_INCIDENCE": "la memoria FV-MC-05-S (ángulo de incidencia y obstáculos declarados)",
+        "REF_INCIDENCE": ", y la memoria de pérdidas FV-MC-05-S"
+      },
+      "absent": {
+        "LOSS_SOURCE_INCIDENCE": "los estudios de sombras y pérdidas de este proyecto",
+        "REF_INCIDENCE": ", y sus estudios de sombras y pérdidas"
+      }
+    }
+  },
+  "module:row-shading": {
+    "options": {
+      "present": {
+        "LOSS_SOURCE_ROWS": " y la memoria FV-MC-05-F (sombras entre filas)",
+        "REF_ROWS": " y la memoria de sombras entre filas FV-MC-05-F"
+      },
+      "absent": {
+        "LOSS_SOURCE_ROWS": "",
+        "REF_ROWS": ""
+      }
+    }
   }
 }

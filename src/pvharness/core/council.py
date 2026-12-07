@@ -24,6 +24,10 @@ OPENING = "[check"
 COMPARISONS = {"<=": operator.le, ">=": operator.ge, "==": operator.eq, "<": operator.lt, ">": operator.gt}
 MET, NOT_MET, UNCHECKED = "met", "not met", "left to the debate"
 INVALID = "check not understood"
+FIT_OUTPUT, SELECTED_MODULE, ADOPTED_ORIENTATION = "fit.modules", "pv_module.id", "layout.configuration"
+FIT_MEASURES = ("rows", "per_row", "count", "kwp", "projected_width_m", "row_step_m", "row_depth_m", "overhang_m",
+                "length_use_pct")
+NUMERIC_TOPIC = re.compile(r"P50|P90|DC/AC|production|kWp|kW", re.IGNORECASE)
 
 
 def demands_of(summary):
@@ -58,6 +62,11 @@ def _block(summary, heading):
     return "\n".join(block).strip(), "\n".join(rest).strip()
 
 
+def unchecked_numeric(demands):
+    """Demands that speak of a published number but carry no ``[check: ...]`` marker."""
+    return [d for d in demands if NUMERIC_TOPIC.search(d) and OPENING not in d.lower()]
+
+
 def _key(demand):
     return " ".join(demand.lower().rstrip(".").split())
 
@@ -89,10 +98,22 @@ class Council:
                     found.setdefault(_key(demand), demand)
         return list(found.values())
 
+    def demands_in_force(self, system_type):
+        """The demands of the proposals the user accepted for this kind of system, oldest first."""
+        found = {}
+        for proposal in self.proposals():
+            if proposal["system_type"] == system_type and proposal["status"] == ACCEPTED:
+                for demand in proposal.get("demands", ()):
+                    found.setdefault(_key(demand), demand)
+        return list(found.values())
+
     def propose(self, system_type, simulation, summary, date):
         summary = summary.strip()
         if not summary:
             raise CouncilError("the proposal is empty")
+        if not problem_of(summary):
+            raise CouncilError("the proposal needs a non-empty '## Problem' section stating the problem of this "
+                               "exercise in a few sentences")
         if self.state(system_type, simulation) in (PROPOSED, ACCEPTED):
             raise CouncilError("this simulation already has a proposal waiting or accepted")
         proposals = self.proposals()
@@ -104,7 +125,9 @@ class Council:
             raise CouncilError("a proposal must be more demanding than the previous ones: add a bullet that is "
                                "not yet in force under the heading '## New demands'")
         entry = dict(id=len(proposals) + 1, system_type=system_type, simulation=simulation, date=date,
-                     summary=summary, demands=demands, status=PROPOSED, reason="")
+                     summary=summary, demands=demands, status=PROPOSED, reason="",
+                     warnings=[f"demand on a number without a [check: ...] marker: {d}"
+                               for d in unchecked_numeric(demands)])
         self._save([*proposals, entry])
         return entry
 
@@ -168,6 +191,18 @@ def _results(exchange):
                 yield f"- {name}: {value} {unit}".rstrip(" -")
 
 
+def _selected_fit(exchange):
+    """One short line with the measures of the fit of the selected module, in the orientation adopted."""
+    values = {output["name"]: output["value"] for module in exchange["modules"] for output in module["outputs"]}
+    fit = values.get(FIT_OUTPUT)
+    chosen = (fit or {}).get(values.get(SELECTED_MODULE), {}).get(values.get(ADOPTED_ORIENTATION))
+    if not isinstance(chosen, dict):
+        return []
+    shown = [f"{key}={chosen[key]:.6g}" for key in FIT_MEASURES
+             if isinstance(chosen.get(key), (int, float)) and not isinstance(chosen[key], bool)]
+    return [f"- fit of the selected module, adopted orientation: {', '.join(shown)}"] if shown else []
+
+
 def brief(system_type, simulation, status, exchange, proposals, demands):
     """What the council must debate: demands in force, open matters, results and earlier proposals."""
     lines = ["# Brief for the solution council", "",
@@ -182,7 +217,7 @@ def brief(system_type, simulation, status, exchange, proposals, demands):
     matters = [f"- {module}: {text}" for module, texts in status["blockers"].items() for text in texts]
     lines += matters or ["- none"]
     lines += ["", "## Results", ""]
-    lines += list(_results(exchange))
+    lines += list(_results(exchange)) + _selected_fit(exchange)
     lines += ["", "## Earlier proposals", ""]
     lines += [f"- simulation {p['simulation']:03d} [{p['status']}] {p['summary'].splitlines()[0]}"
               + (f" Reason: {p['reason']}" if p["reason"] else "") for p in proposals] or ["- none"]

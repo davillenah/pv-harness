@@ -89,6 +89,7 @@ class Pipeline:
         self.draw_figures = draw_figures
         self.services = Services(project.cache_path, transport)
         self.skipped = {}  # module id -> why it was not calculated
+        self.present = ()  # ids of the modules this project issues: markers may name a memo only if it is among them
 
     def run(self):
         """The complete pipeline in dependency order: a module is calculated again only when its inputs, the results
@@ -124,6 +125,7 @@ class Pipeline:
         elif self.project.system_type != ON_GRID:
             values[CONNECTION] = self.project.system_type  # the system type already tells it is not zero export
         reports, missing, self.skipped = [], {}, {}
+        self.present = self._planned(values)
         self.recalculated, self.reused = [], []
         for manifest in execution_order(self._manifests(), values):
             reason = installation.skip_reason(manifest, self.project.installation, missing, self.language)
@@ -135,6 +137,16 @@ class Pipeline:
             missing.update({name: manifest.id for name in manifest.may_omit if name not in values})
             reports.append(report)
         return reports
+
+    def _planned(self, available):
+        """Ids of the modules that will run: the ones with a method for the installation whose inputs are published."""
+        planned, absent = [], {}
+        for manifest in execution_order(self._manifests(), available):
+            if installation.skip_reason(manifest, self.project.installation, absent, self.language):
+                absent.update({name: manifest.id for name in manifest.publishes})
+            else:
+                planned.append(manifest.id)
+        return tuple(sorted(planned))
 
     def _skip(self, manifest, reason, missing):
         """A module without a method leaves no document, and neither do those that need its results."""
@@ -183,7 +195,7 @@ class Pipeline:
             code=fingerprint.code_version(), module=manifest.id, version=manifest.version, language=self.language,
             inputs=raw, requirements=requirements, **frame,
             module_code=fingerprint.directory_digest(manifest.directory),
-            schema=_file_digest(schema), template=str(template), draw=self.draw_figures,
+            schema=_file_digest(schema), template=str(template), present=list(self.present), draw=self.draw_figures,
             assets=[fingerprint.directory_digest(self.project.assets_path(manifest.id)),
                     fingerprint.directory_digest(self.project.translated_assets_path(manifest.id, self.language))],
             project=dict(discipline=self.project.discipline, id=self.project.id, system=self.project.system_type,
@@ -239,7 +251,7 @@ class Pipeline:
         template = manifest.template_for(self.language, self.project.template_prefix)
         own = module.markers(parameters, results)
         chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own,
-                                                              self.project.system_type)
+                                                              self.project.system_type, self.present)
         markers = clauses.with_clauses(raw, {**own, **chosen})
         report, invented = synthetic.mark(self.project, templating.render(read_text(template), markers), self.language)
         write_text(target / REPORT_FILE, report)

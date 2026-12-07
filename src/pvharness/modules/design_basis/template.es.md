@@ -1,10 +1,10 @@
 # Introducción
 
-La presente memoria fija las bases de diseño del proyecto: la estructura disponible para implantar el generador y las condiciones que los estudios siguientes deben cumplir. No calcula nada: valida los datos y los pone a disposición de cada memoria.
+La presente memoria fija las bases de diseño del proyecto: @@CLAUSE_AVAILABLE_PLACE@@ para implantar el generador y las condiciones que los estudios siguientes deben cumplir. No calcula nada: valida los datos y los pone a disposición de cada memoria.
 
 # Datos de diseño
 
-## Estructura disponible
+@@CLAUSE_AVAILABLE_HEADING@@
 
 | Parámetro | Valor |
 |---|---|
@@ -15,9 +15,7 @@ La presente memoria fija las bases de diseño del proyecto: la estructura dispon
 | Vuelo lateral máximo admitido por lado | @@MAX_OVERHANG@@ m |
 | Cantidad máxima de filas transversales | @@MAX_ROWS@@ |
 | Módulos retirados manualmente | @@MANUAL_REMOVED_MODULES@@ |
-| Holgura mínima en cada extremo | @@END_CLEARANCE_MIN@@ m |
-| Longitud máxima de cada tramo de riel | @@RAIL_SEGMENT_MAX@@ m |
-| Separación en corte de dilatación | @@EXPANSION_GAP_MM@@ mm |
+@@CLAUSE_EXTENT_ROWS@@
 | Pasos de mantenimiento | @@WALKWAY_COUNT@@ de @@WALKWAY_WIDTH@@ m |
 
 @@ROW_SPACING@@
@@ -39,7 +37,7 @@ La presente memoria fija las bases de diseño del proyecto: la estructura dispon
 | Límite de tensión del equipo | @@EQUIPMENT_LIMIT@@ V |
 | Cargas de diseño frontal y posterior | @@DESIGN_LOAD_FRONT@@ Pa y @@DESIGN_LOAD_REAR@@ Pa |
 | Modelo de temperatura de celda | @@THERMAL_MODEL@@ |
-| Velocidad de viento de diseño sobre los módulos | @@WIND_SPEED@@ m/s |
+| Velocidad de viento del modelo térmico | @@WIND_SPEED@@ m/s |
 | Sobrecalentamiento por el montaje | @@MOUNTING_RISE@@ °C |
 | Condiciones de la prueba NMOT | @@NMOT_AMBIENT@@ °C y @@NMOT_IRRADIANCE@@ W/m² |
 | Temperatura de celda de referencia | @@STC_CELL@@ °C |

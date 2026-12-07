@@ -16,6 +16,7 @@ class Parameters:
 class Context:
     source = None
     load = {}
+    connection, grid = "zero-export", {}
 
 
 class EarthingTest(unittest.TestCase):

@@ -9,6 +9,7 @@
     "es": ["00_Bases_de_Diseno", "FV-MC-00_Bases_de_Diseno"],
     "en": ["00_Design_Basis", "FV-MC-00_Design_Basis"]
   },
+  "installation": {"wording": {"mounting": ["existing-structure", "ground"]}},
   "requires": [],
   "may_omit": ["load.profile", "grid.profile", "grid.country"],
   "optional": ["site.latitude", "array.azimuth"],

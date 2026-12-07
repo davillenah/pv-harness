@@ -51,11 +51,17 @@ protection, cable, list or specification studies, so its documents stay in draft
 not an hourly simulation.
 
 ## Simulations
-`python harness.py simulate <project> [--lang en] [--offline]` writes the next `sim-NNN/` folder of the single
-folder `simulations/` (override: the `PVHARNESS_SIMULATIONS` variable). The number is global: it does not
-depend on the project or the language. Each folder has one folder per discipline and a summary with the state, the open matters and every
-numeric result that changed since the previous one. Inputs, records and exchange files are in its hidden
-`.pvharness/` folder. Simulations are never versioned. `run` remains the development command and publishes where
+`python harness.py simulate <project> [--offline]` runs the whole pipeline in both languages and writes the next
+`sim-NNN/` folder of the single folder `simulations/` (override: the `PVHARNESS_SIMULATIONS` variable). The number is
+global: it does not depend on the project. The folder holds `es/` (`LEEME.md`) and `en/` (`README.md`), each with one
+folder per memo and a summary with the state, the open matters and every numeric result that changed since the previous
+simulation of the project, in its own language. Inputs, records, the build of each language, the council and
+`rounds.json` are in its hidden `.pvharness/` folder.
+`python harness.py simulate <project> --revise NNN [--reason "..."]` runs the pipeline again inside that folder:
+it replaces only the memo folders and summaries it published, rebuilds the hidden build, keeps `.pvharness/council/`
+(brief regenerated) and the number, and appends a round to `.pvharness/rounds.json`. A simulation of the old layout
+(memos at the root) is first moved into `.pvharness/archive-old-layout/`. Both commands build in a staging folder, so a
+failed run leaves nothing half done. Simulations are never versioned. `run` remains the development command and publishes where
 `project.json` says.
 
 The solution council is one of its stages: each simulation writes `.pvharness/council/brief.md` and stays a draft

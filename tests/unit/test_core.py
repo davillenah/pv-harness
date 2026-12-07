@@ -14,6 +14,10 @@ class FormattingTest(unittest.TestCase):
     def test_missing_number_is_a_dash(self):
         self.assertEqual(formatting.number(None), formatting.MISSING)
 
+    def test_a_row_pitch_prints_the_same_whatever_the_float_noise(self):
+        self.assertEqual({formatting.row_pitch(v) for v in (3.265, 3.2649999999999997, 3.2650000000000006)}, {"3,27"})
+        self.assertEqual(formatting.row_pitch(None), formatting.MISSING)
+
     def test_compact_drops_trailing_zeros(self):
         self.assertEqual(formatting.compact(134.0), "134")
         self.assertEqual(formatting.compact(1.5), "1,5")

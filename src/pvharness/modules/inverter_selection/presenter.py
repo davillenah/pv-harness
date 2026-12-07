@@ -1,6 +1,10 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
+from pathlib import Path
+
+from pvharness.core import language
+from pvharness.core.storage import read_json
 from pvharness.core.formatting import compact, grouped, join_and, number, table_row
-from pvharness.shared import phrases
+from pvharness.shared import export_limit, phrases
 
 
 class Presenter:
@@ -12,6 +16,12 @@ class Presenter:
 
     def _say(self, key, **values):
         return self.text[key].format(**values)
+
+    @staticmethod
+    def _relation(key, **values):
+        """The load against the inverter power, in words that assume no limitation of the export."""
+        words = read_json(Path(__file__).parent / f"words.{language.current()}.json")
+        return words[key].format(**values)
 
     def _boost(self):
         return compact(round((self.p.losses.irradiance_boost - 1) * 100, 1))
@@ -95,6 +105,7 @@ class Presenter:
             "COLD_COMMENT": self._say("cold_ok" if cold_ok else "cold_exceeded", **common),
             "PEAK_COMMENT": self._say("clipping_negligible" if negligible else "clipping_relevant", **common),
             "LOAD_BALANCE": self._say("load_above" if covers else "load_below", **common),
+            "LOAD_RELATION": self._relation("export_load_above" if covers else "export_load_below", **common),
             "BATTERY_LIMIT": self._say("battery_limited" if covers else "battery_sufficient", **common),
             "ADOPTED_SENTENCE": self._say("adopted", **common),
             "UNITS_SHORT": self._say("unit_short", **common),
@@ -113,7 +124,7 @@ class Presenter:
             "KWP": number(context.generator.modules * sheet["pmax_w"] / 1000),
             "MODULE_NAME": f"{sheet['brand']} {sheet['model']}", "MODULE_POWER": compact(sheet["pmax_w"]),
             "COUNTRY": p.country, "GRID": p.grid["requirement"], "GRID_SHORT": p.grid["short"],
-            "GRID_SPEC": p.grid["specification"],
+            "GRID_SPEC": p.grid["specification"], "EXPORT_LIMIT": export_limit.statement(p.grid),
             "LOAD": self._say("load", name=p.load.name, power=load_kw),
             "LOAD_SHORT": self._say("load", name=p.load.short_name, power=load_kw),
             "INVERTER_AVAILABILITY": self.text["availability"], "TABLE_INVERTERS": self._table_inverters(),

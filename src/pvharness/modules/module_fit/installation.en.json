@@ -1,0 +1,14 @@
+{
+  "mounting": {
+    "undeclared": "existing-structure",
+    "fallback": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "available_place": "the available structure"
+      },
+      "ground": {
+        "available_place": "the available ground"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 from pvharness.core import language
 from pvharness.core.formatting import compact, number
 from pvharness.modules.ac_design import domain, earthing
+from pvharness.shared import export_limit
 
 MESSAGES = {
     "es": dict(
@@ -86,4 +87,5 @@ def _required(parameters):
 
 def open_matters(parameters, context):
     found = (_required(parameters), _earthing(parameters), _fault(parameters, context.source), _voltage(parameters, context.load))
+    found += (export_limit.open_matter(context.connection, context.grid),)
     return [matter for matter in found if matter]

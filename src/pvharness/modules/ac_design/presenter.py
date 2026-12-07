@@ -6,7 +6,7 @@ from pvharness.core import language
 from pvharness.core.formatting import compact, number
 from pvharness.core.storage import read_json
 from pvharness.modules.ac_design import checks, earthing
-from pvharness.shared import phrases
+from pvharness.shared import export_limit, phrases
 
 
 def _isolation(units):
@@ -42,7 +42,7 @@ class Presenter:
         load = self._say("load", name=context.load["name"].lower(), power=common["load"])
         values = {
             **phrases.by_phases(__file__, context.source.phases),
-            "GRID": context.grid["requirement"], "LOAD": load, "UNITS": str(context.source.units),
+            "GRID": context.grid["requirement"], "EXPORT_LIMIT": export_limit.statement(context.grid), "LOAD": load, "UNITS": str(context.source.units),
             "POWER": compact(context.unit["pac_nom_kw"]), "I_NOM": number(context.source.iac_nom_a, 1),
             "I_MAX": number(context.source.iac_max_a, 1), "L": common["length"], "CONDUCTOR": p.feeder.conductor,
             "SECTION": common["section"], "R_TEMP": compact(p.feeder.resistance_temperature_c),

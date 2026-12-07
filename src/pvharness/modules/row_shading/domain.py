@@ -6,6 +6,7 @@ from pvharness.core.errors import SelectionError
 from pvharness.shared import hourly, row_shading
 
 SAME_ROW_M = 0.01
+PLACEMENT_DIGITS = 6  # placements are stored as differences of positions: drop float noise below a micrometre
 BEARING_TOLERANCE_DEG = 1.0
 COPLANAR, BEARING = "not-spaced", "bearing"  # why a surface with several rows is not studied
 
@@ -36,7 +37,7 @@ def rows_of(placements, reference_area, tilt_deg):
             positions.append(across)
     depth = placed[0]["size_across_m"]
     steps = [b - a for a, b in zip(positions, positions[1:])]
-    return Rows(len(positions), min(steps, default=0.0), depth, depth / math.cos(math.radians(tilt_deg)))
+    return Rows(len(positions), round(min(steps, default=0.0), PLACEMENT_DIGITS), depth, depth / math.cos(math.radians(tilt_deg)))
 
 
 def run(months, plane, rows):

@@ -1,7 +1,10 @@
 """Presentation helpers shared by module presenters. Numbers follow the language of the run."""
+from decimal import ROUND_HALF_UP, Decimal
+
 from pvharness.core import language
 
 MISSING = "–"
+PITCH_NOISE_DIGITS = 6  # a difference of two positions carries float noise far below a micrometre
 
 
 def _localized(text):
@@ -23,6 +26,14 @@ def number(value, decimals=2):
     if value is None:
         return MISSING
     return _localized(f"{value:.{decimals}f}")
+
+
+def row_pitch(value):
+    """A row pitch in metres to two decimals, half up, so a value such as 3.265 prints the same in every report."""
+    if value is None:
+        return MISSING
+    exact = Decimal(repr(round(value, PITCH_NOISE_DIGITS))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return _localized(f"{exact:.2f}")
 
 
 def grouped(value, decimals=0):

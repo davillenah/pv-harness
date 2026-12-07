@@ -5,6 +5,7 @@ from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.modules.array_layout import context, domain, figures, parameters, plan, record
 from pvharness.modules.array_layout.presenter import Presenter
+from pvharness.shared.geometry import row_depth_and_step
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,8 @@ class ArrayLayoutModule(Module):
                 Output("layout.module_count", adopted.count, "-"),
                 Output("layout.dc_power", adopted.kwp, "kWp"),
                 Output("layout.pitch", chosen.pitch_m, "m"),
+                Output("layout.rows", result.rows, "-"),
+                Output("layout.row_pitch", row_depth_and_step(result, results.context.geometry)[1], "m"),
                 Output("layout.occupied_length", result.occupied_length_m, "m"),
                 Output("layout.projected_width", result.projected_width_m, "m"),
                 Output("layout.overhang_per_side", result.overhang_m, "m"),

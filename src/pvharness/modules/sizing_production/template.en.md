@@ -74,7 +74,7 @@ $$ E_m = P_{pico} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{
 
 The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C.
 
-Shading and incidence angle losses come from FV-MC-05; DC and AC conductor losses from FV-MC-07 and FV-MC-08; efficiency and power limit clipping from FV-MC-06. Soiling and mismatch losses are project criteria.
+Shading and incidence angle losses come from @@CLAUSE_LOSS_SOURCE_INCIDENCE@@@@CLAUSE_LOSS_SOURCE_ROWS@@; DC and AC conductor losses from FV-MC-07 and FV-MC-08; efficiency and power limit clipping from FV-MC-06. Soiling and mismatch losses are project criteria.
 
 ### Uncertainty
 
@@ -94,7 +94,7 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 
 This report assesses the energy production of the array and its use. It does not include:
 
-- the economic evaluation (FV-MC-10);
+- the economic evaluation;
 @@CLAUSE_STORAGE@@
 - detailed hourly simulations;
 - the determination of the solar resource.
@@ -203,7 +203,7 @@ The @@KWP@@ kWp array produces @@E0@@ kWh in the first year (P50), with an actua
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- Reports FV-MC-01, FV-MC-03-L, FV-MC-05, FV-MC-06, FV-MC-07 and FV-MC-08 of this project.
+- Reports FV-MC-01, FV-MC-03-L, FV-MC-06, FV-MC-07 and FV-MC-08 of this project@@CLAUSE_REF_INCIDENCE@@@@CLAUSE_REF_ROWS@@.
 
 # Annexes
 

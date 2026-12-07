@@ -168,6 +168,18 @@
         "board": {
           "type": "string"
         },
+        "export_limit_kw": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "export_response_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "line_voltage_v": {
           "type": "number"
         },

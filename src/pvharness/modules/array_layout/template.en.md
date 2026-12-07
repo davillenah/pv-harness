@@ -4,21 +4,19 @@ The purpose of this study is to define the placement of the photovoltaic array: 
 
 @@CLAUSE_SIZING_BASIS@@
 
-The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-03. The tilt is taken as input and validated in report FV-MC-04.
+The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
 
-The final result of the report is the number of modules, the peak power of the array and its distribution on the structure, which are input data for the wind and shading calculations, inverter selection and electrical design.
+@@CLAUSE_RESULT_INTRO@@
 
 # Design data
 
-The input data are the dimensions of the reference structure or of the areas defined for the project, the orientation of the array and the dimensions of the adopted module.
+@@CLAUSE_DATA_INTRO@@
 
-## Available structure
+@@CLAUSE_AVAILABLE_HEADING@@
 
 | **Parameter** | **Value** | **Source** |
 |---|---|---|
-| Structure length | @@AVAILABLE_LENGTH@@ m | Client |
-| Structure width | @@AVAILABLE_WIDTH@@ m | Client |
-| Strip area | @@STRIP_AREA@@ m² | Calculation |
+@@CLAUSE_AVAILABLE_ROWS@@
 | Array azimuth | @@AZIMUTH@@° (N→E) | FV-MC-01 |
 | Initial tilt | @@TILT@@° | FV-MC-01 |
 | Gap between modules | @@MODULE_GAP_MM@@ mm | Project criterion |
@@ -29,11 +27,11 @@ The module is the one adopted in FV-MC-03: @@MODULE_MODEL@@, @@MODULE_POWER@@ Wp
 
 # General calculation methodology
 
-The placement determines how many modules fit along the structure and how far they overhang its width, according to the chosen arrangement.
+@@CLAUSE_METHOD_GOAL@@
 
 ## Purpose of the methodology
 
-The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available structure.
+@@CLAUSE_METHOD_OBJECTIVE@@
 
 ## General sequence
 
@@ -51,9 +49,7 @@ Each stage uses the results of the previous one: the geometry of each arrangemen
 
 | **Symbol** | **Description** | **Unit** |
 |---|---|---|
-| $L$ | Structure length | m |
-| $W$ | Structure width | m |
-| $a$, $b$ | Module sides parallel and transverse to the structure | m |
+@@CLAUSE_VARIABLE_SIZES@@
 | $g$ | Gap between modules | m |
 | $\beta$ | Array tilt | ° |
 | $N$ | Number of modules | - |
@@ -63,26 +59,26 @@ Each stage uses the results of the previous one: the geometry of each arrangemen
 
 | **Model / criterion** | **Application** |
 |---|---|
-| Single-row arrangement | Number of modules along the structure |
+@@CLAUSE_MODEL_ROW@@
 | Horizontal projection | Transverse width occupied and overhang |
 
-The gap between modules and the tilt are project data; the tilt is validated against wind in report FV-MC-04.
+The gap between modules and the tilt are project data@@CLAUSE_WIND_TILT_CHECK@@
 
 ## Formulation
 
 ### Module arrangement
 
-The modules are arranged in a single row along the structure. If the module side parallel to the structure is $a$ (in m) and the gap between modules is $g$, the number that fits in the length $L$ is:
+@@CLAUSE_ARRANGEMENT@@
 
 $$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
 
-This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report FV-MC-00 are deducted from it.
+@@CLAUSE_ARRANGEMENT_LIMIT@@
 
-The width each module occupies transverse to the structure, projected on the horizontal plane, is:
+@@CLAUSE_TRANSVERSE@@
 
 $$ b_{proy} = b \cdot \cos\beta $$
 
-where $b$ is the module side transverse to the structure and $\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:
+@@CLAUSE_OVERHANG@@
 
 $$ v = \max\left(0, \frac{b_{proy} - W}{2}\right) $$
 
@@ -111,13 +107,13 @@ Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an a
 - **Option B (portrait):** has an overhang of @@PORTRAIT_OVERHANG@@ m per side.
 - **Option C (portrait, smaller module):** overhang of @@REFERENCE_OVERHANG@@ m per side and @@REFERENCE_KWP@@ kWp.
 
-![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/pv_field_plan.png){ width=90% }
+![@@CLAUSE_PLAN_CAPTION@@](./assets/pv_field_plan.png){ width=90% }
 
 ::: {custom-style="Anexo"}
-Figure 2. Plan of the photovoltaic array and detail of the module overhang relative to the structure.
+Figure 2. @@CLAUSE_PLAN_CAPTION@@.
 :::
 
-> **Note.** The side overhang corresponds to the module in @@ADOPTED_ORIENTATION@@ position on a structure @@AVAILABLE_WIDTH@@ m wide. Its fixing and the effect of wind on the edges are analysed in report FV-MC-04.
+> **Note.** The side overhang corresponds to the module in @@ADOPTED_ORIENTATION@@ position on @@CLAUSE_WIDTH_BASIS@@. @@CLAUSE_WIND_EDGES@@
 
 ## Adopted arrangement
 
@@ -138,7 +134,7 @@ Figure 2. Plan of the photovoltaic array and detail of the module overhang relat
 | Rise of the high edge over the low edge | @@ADOPTED_RISE@@ m |
 | Module area | @@ADOPTED_AREA@@ m² |
 
-The overhang of @@ADOPTED_OVERHANG@@ m per side of the adopted arrangement conditions the wind action on the array, which is verified in FV-MC-04 together with the tilt.
+@@CLAUSE_WIND_OVERHANG@@
 
 ## Implantation areas
 
@@ -158,7 +154,7 @@ The overhang of @@ADOPTED_OVERHANG@@ m per side of the adopted arrangement condi
 
 The adopted implantation holds @@TOTAL_COUNT@@ modules of @@MODULE_POWER@@ Wp, with a peak power of **@@TOTAL_KWP@@ kWp**, distributed as shown in the table of areas. This power is the input of the following reports.
 
-The verification of the tilt and of the wind resistance is pending (FV-MC-04); if it is not met, the placement must be reviewed starting from this report.
+@@CLAUSE_WIND_PENDING@@
 
 # References
 
@@ -174,7 +170,7 @@ The verification of the tilt and of the wind resistance is pending (FV-MC-04); i
 |---|---|
 | Latitude / longitude | @@LATITUDE@@° / @@LONGITUDE@@° |
 | Tilt / azimuth | @@TILT@@° / @@AZIMUTH@@° from North towards East |
-| Structure area | @@AVAILABLE_LENGTH@@ m × @@AVAILABLE_WIDTH@@ m (@@STRIP_AREA@@ m²) |
+@@CLAUSE_ANNEX_AREA@@
 | Module | @@MODULE_POWER@@ Wp, @@MODULE_SIZE_MM@@ mm |
 | Adopted arrangement | @@ADOPTED_OPTION@@: @@ADOPTED_COUNT@@ modules in @@ADOPTED_ORIENTATION@@ arrangement, @@ADOPTED_KWP@@ kWp |
 
@@ -182,7 +178,7 @@ The verification of the tilt and of the wind resistance is pending (FV-MC-04); i
 
 ### Array layout
 
-![Plan of the photovoltaic array and detail of the module overhang relative to the structure](./assets/pv_field_plan.png)
+![@@CLAUSE_PLAN_CAPTION@@](./assets/pv_field_plan.png)
 
 ### Calculation diagrams
 
@@ -192,8 +188,7 @@ The verification of the tilt and of the wind resistance is pending (FV-MC-04); i
 
 | **Variable** | **Description** | **Unit** |
 |---|---|---|
-| $L$ | Structure length | m |
-| $W$ | Structure width | m |
+@@CLAUSE_ANNEX_VARIABLES@@
 | $N$ | Number of modules | - |
 | $P_{pico}$ | Peak power | kWp |
 | $\beta$ | Tilt | ° |

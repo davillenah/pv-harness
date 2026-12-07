@@ -1,6 +1,6 @@
 # Introduction
 
-This report models the physical fit of each candidate photovoltaic module on the available structure: for each candidate and each mounting configuration it determines how many rows and how many modules per row fit, the space they occupy and whether the configuration is admissible.
+This report models the physical fit of each candidate photovoltaic module on @@CLAUSE_AVAILABLE_PLACE@@: for each candidate and each mounting configuration it determines how many rows and how many modules per row fit, the space they occupy and whether the configuration is admissible.
 
 The report selects no module. Its measures are the input of the module selection (FV-MC-03), which combines them with the electrical and mechanical verification and with the eligibility rules.
 
@@ -139,7 +139,7 @@ The report delivers the fit measures of every candidate and selects none: the ch
 ![Modules that fit by candidate and configuration](./assets/modules_fitted.png){ width=100% }
 
 ::: {custom-style="Anexo"}
-Figure 1. Number of modules that fit on the available structure, by candidate and mounting configuration.
+Figure 1. Number of modules that fit on @@CLAUSE_AVAILABLE_PLACE@@, by candidate and mounting configuration.
 :::
 
 ## Annex C - Variable traceability

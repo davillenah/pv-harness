@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pvharness.contracts.envelope import Output
 from pvharness.core import language
-from pvharness.core.formatting import bold, compact, number, table_row
+from pvharness.core.formatting import bold, compact, number, row_pitch, table_row
 from pvharness.core.module import Module
 from pvharness.core.storage import read_json
 from pvharness.modules.row_shading import domain
@@ -45,7 +45,7 @@ class RowShadingModule(Module):
         studied = results.annual_pct is not None
         return {"TILT": each(lambda s: compact(round(s.tilt_deg, 2))),
                 "AZIMUTH": each(lambda s: compact(round(s.azimuth_deg, 2))),
-                "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: number(s.rows.pitch_m)),
+                "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: row_pitch(s.rows.pitch_m)),
                 "DEPTH": each(lambda s: number(s.rows.depth_m)), "SLOPE": each(lambda s: number(s.rows.slope_m)),
                 "ANNUAL_LOSS": number(results.annual_pct) if studied else "–",
                 "RESULT_SENTENCE": words["result"].format(loss=number(results.annual_pct)) if studied else words["no_result"],

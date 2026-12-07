@@ -2,9 +2,18 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core import language
 from pvharness.core.module import Module
 from pvharness.modules.economic_evaluation import domain, parameters, record
 from pvharness.modules.economic_evaluation.presenter import Presenter
+
+
+NAMES = {"es": dict(capex="costo de inversión", opex_annual="costo anual de operación y mantenimiento",
+                    tariff="tarifa", discount_rate="tasa de descuento"),
+         "en": dict(capex="investment cost", opex_annual="annual operation and maintenance cost", tariff="tariff",
+                    discount_rate="discount rate")}
+UNDEFINED = {"es": "VAN, TIR, período de repago y LCOE quedan «A definir» porque faltan: {missing}.",
+             "en": "NPV, IRR, payback and LCOE are left undefined because these are missing: {missing}."}
 
 
 @dataclass(frozen=True)
@@ -49,3 +58,9 @@ class EconomicEvaluationModule(Module):
         if p.missing:
             return [f"economic data missing ({', '.join(p.missing)}); indicators are not evaluated."]
         return []
+
+    def blockers(self, p, results):
+        if not p.missing:
+            return []
+        names = NAMES[language.current()]
+        return [UNDEFINED[language.current()].format(missing=", ".join(names[name] for name in p.missing))]

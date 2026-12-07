@@ -14,6 +14,7 @@ Definitions in `.claude/agents/`, usable by Claude Code when it is opened in `pv
 | platform | `developer` | code, tests, documentation | yes |
 | platform | `auditor` | independent review | no |
 | platform | `verifier` | runs tests, pipelines and privacy check | no |
+| platform | `delivery-auditor` | quality gate of every delivery, real project or simulation: documents against internal documentation, problem and accepted proposal; Opus, medium effort | no |
 
 Rules for all of them: `CLAUDE.md`. They are started only on demand; running a module starts none.
 

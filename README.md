@@ -52,7 +52,8 @@ of installation.
 
 ## Simulations and system types
 `python harness.py simulate <project>` creates numbered, unversioned folders, all in `simulations/` with one global
-number, as the final user receives them.
+number, with both languages inside (`es/`, `en/`), as the final user receives them. `--revise NNN` re-runs inside the
+same folder and keeps its council.
 Each simulation writes a brief for the solution council, has its own debate, which must add a demand to those in
 force, and stays a draft until the user accepts the proposal (`python harness.py council <project>`).
 Projects may be on-grid, off-grid or hybrid: see `docs/project-setup.md` for what each covers.

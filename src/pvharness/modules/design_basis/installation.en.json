@@ -1,0 +1,18 @@
+{
+  "mounting": {
+    "undeclared": "existing-structure",
+    "fallback": "existing-structure",
+    "options": {
+      "existing-structure": {
+        "AVAILABLE_PLACE": "the available structure",
+        "AVAILABLE_HEADING": "## Available structure",
+        "EXTENT_ROWS": "| Minimum clearance at each end | {END_CLEARANCE_MIN} m |\n| Maximum length of each rail segment | {RAIL_SEGMENT_MAX} m |\n| Gap at an expansion break | {EXPANSION_GAP_MM} mm |"
+      },
+      "ground": {
+        "AVAILABLE_PLACE": "the available ground",
+        "AVAILABLE_HEADING": "## Available ground",
+        "EXTENT_ROWS": "| Minimum clearance at each end | {END_CLEARANCE_MIN} m |\n| Gap at an expansion break | {EXPANSION_GAP_MM} mm |"
+      }
+    }
+  }
+}

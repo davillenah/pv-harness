@@ -1,6 +1,6 @@
 # Introduction
 
-The purpose of this report is to select the photovoltaic module, among the candidates whose physical fit to the structure was modelled in report FV-MC-02, and the mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
+The purpose of this report is to select the photovoltaic module, among the candidates whose physical fit @@CLAUSE_FIT_TARGET@@ was modelled in report FV-MC-02, and the mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
 
 For the fit measures of FV-MC-02 there are @@CANDIDATE_COUNT@@ module models; from each one the number of modules and the power in kWp it admits in every configuration are taken. The choice is completed with the electrical and mechanical admissibility verification, and the report names the selected module.
 
@@ -186,7 +186,7 @@ The following values are the input data of the later reports.
 | Use of the available length [%] | @@SELECTED_USE_PCT@@ |
 | Lateral overhang per side [m] | @@SELECTED_OVERHANG@@ |
 | Free length at each end [m] | @@SELECTED_END_CLEARANCE@@ |
-| Modules removed for structure, expansion and access | @@REMOVED_MODULES@@ |
+| @@CLAUSE_REMOVED_LABEL@@ | @@REMOVED_MODULES@@ |
 | Rail segments | @@SELECTED_SEGMENTS@@ |
 | Expansion breaks | @@SELECTED_BREAKS@@ |
 | Maintenance passages | @@SELECTED_WALKWAYS@@ |

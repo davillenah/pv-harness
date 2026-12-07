@@ -20,6 +20,7 @@ class Parameters:
 
 class Context:
     source, load = None, {}
+    connection, grid = "zero-export", {}
 
 
 class RequiredEarthTest(unittest.TestCase):

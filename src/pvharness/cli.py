@@ -16,7 +16,7 @@ from pvharness.core.project import ON_GRID, SYSTEM_TYPES, Project
 from pvharness.core.registry import Registry
 from pvharness.core.schema import infer
 from pvharness.core.services import OfflineTransport
-from pvharness.core.simulation import latest_number, refresh, simulate
+from pvharness.core.simulation import latest_number, refresh, revise, simulate
 from pvharness.core.storage import read_json, read_text, write_json
 from pvharness.knowledge.library import FOLDER as LIBRARY_FOLDER
 from pvharness.knowledge.library import BLOCK_PAGES, Library
@@ -80,11 +80,13 @@ def build_parser():
     new.add_argument("directory")
     new.add_argument("--from", dest="source", help="existing project whose modules and wording are kept")
     new.add_argument("--system", default=ON_GRID, choices=SYSTEM_TYPES, help="without --from")
-    simulation = commands.add_parser("simulate", help="run the design into the next numbered simulation folder")
+    simulation = commands.add_parser("simulate", help="run the design, in every language, into the next numbered simulation folder")
     simulation.add_argument("project", help="project directory")
     simulation.add_argument("--no-figures", action="store_true")
     simulation.add_argument("--offline", action="store_true", help="use only cached external data")
-    simulation.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
+    simulation.add_argument("--revise", type=int, metavar="NNN",
+                            help="run the design again inside this existing simulation instead of creating a new one")
+    simulation.add_argument("--reason", default="", help="why the simulation is revised (with --revise)")
     status = commands.add_parser("status", help="tell whether the documents of a project may be issued")
     status.add_argument("project", help="project directory, already run")
     schemas = commands.add_parser("schemas", help="regenerate the input schemas from a project")
@@ -155,7 +157,12 @@ def _simulate(arguments):
     project = Project.load(arguments.project)
     registry = Registry.discover(*project.plugin_directories)
     transport = OfflineTransport() if arguments.offline else None
-    done = simulate(project, registry, arguments.lang, not arguments.no_figures, transport)
+    if arguments.revise:
+        done = revise(project, registry, arguments.revise, arguments.reason, not arguments.no_figures, transport)
+    else:
+        if arguments.reason:
+            raise ProjectError("--reason is only used with --revise")
+        done = simulate(project, registry, not arguments.no_figures, transport)
     for report in done.reports:
         for warning in report.warnings:
             print(f"WARNING {report.module_id}: {warning}")
@@ -167,6 +174,8 @@ def _record_council(arguments, project, council, number):
         entry = council.propose(project.system_type, number, read_text(Path(arguments.file)),
                                 datetime.date.today().isoformat())
         print(f"proposal {entry['id']} of simulation {number:03d} recorded: waiting for the decision of the user")
+        for warning in entry["warnings"]:
+            print(f"WARNING: {warning}")
     else:
         entry = council.decide(project.system_type, number, arguments.decision, arguments.reason)
         print(f"proposal {entry['id']} {entry['status']}")

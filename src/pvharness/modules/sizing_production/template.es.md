@@ -74,7 +74,7 @@ $$ E_m = P_{pico} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{
 
 La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NOCT = @@NOCT@@ °C.
 
-Las pérdidas por sombras y por ángulo de incidencia provienen de FV-MC-05; las de conductores de continua y de alterna, de FV-MC-07 y FV-MC-08; el rendimiento y el recorte por límite de potencia, de FV-MC-06. Las pérdidas por suciedad y desajuste son criterios de proyecto.
+Las pérdidas por sombras y por ángulo de incidencia provienen @@CLAUSE_LOSS_SOURCE_INCIDENCE@@@@CLAUSE_LOSS_SOURCE_ROWS@@; las de conductores de continua y de alterna, de FV-MC-07 y FV-MC-08; el rendimiento y el recorte por límite de potencia, de FV-MC-06. Las pérdidas por suciedad y desajuste son criterios de proyecto.
 
 ### Incertidumbre
 
@@ -94,7 +94,7 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 
 La presente memoria evalúa la producción de energía del generador y su aprovechamiento.
 
-- la evaluación económica (FV-MC-10);
+- la evaluación económica;
 @@CLAUSE_STORAGE@@
 - las simulaciones horarias de detalle;
 - la determinación del recurso solar.
@@ -203,7 +203,7 @@ El generador de @@KWP@@ kWp produce @@E0@@ kWh en el primer año (P50), con un P
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- Memorias FV-MC-01, FV-MC-03-L, FV-MC-05, FV-MC-06, FV-MC-07 y FV-MC-08 de este proyecto.
+- Memorias FV-MC-01, FV-MC-03-L, FV-MC-06, FV-MC-07 y FV-MC-08 de este proyecto@@CLAUSE_REF_INCIDENCE@@@@CLAUSE_REF_ROWS@@.
 
 # Anexos
 

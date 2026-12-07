@@ -7,7 +7,7 @@
   "template": "template.es.md",
   "delivery": {"es": ["03_Seleccion_de_Modulos", "FV-MC-03_Seleccion_de_Modulos_Fotovoltaicos"],
                "en": ["03_Module_Selection", "FV-MC-03_PV_Module_Selection"]},
-  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "tracker"]}, "wording": {"mounting": ["existing-structure"]}},
+  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "tracker"]}, "wording": {"mounting": ["existing-structure", "ground"]}},
   "requires": ["array.tilt", "structure.geometry", "design.conditions", "catalogue.modules", "fit.modules"],
   "optional": ["array.azimuth", "site.latitude", "installation.mounting"],
   "publishes": ["pv_module.checks", "pv_module.id", "pv_module.model", "pv_module.weight", "pv_module.voc_cold",

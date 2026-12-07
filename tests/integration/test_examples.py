@@ -50,12 +50,12 @@ class ExampleSimulationTest(unittest.TestCase):
             shutil.copytree(EXAMPLES / "carport", target)
             done = simulate(Project.load(target), Registry.discover(), draw_figures=False,
                             transport=SyntheticTransport(), root=Path(temp) / "simulations")
-            summary = (done.directory / "LEEME.md").read_text(encoding="utf-8")
+            summary = (done.directory / "es" / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
-            self.assertTrue((done.directory / "03_Implantacion_y_Layout").exists())
-            self.assertEqual(len(list(done.directory.glob("0*"))), 5)
-            self.assertTrue((done.directory / "02_Ajuste_Fisico_de_Modulos").exists())
-            self.assertTrue((done.directory / "03_Seleccion_de_Modulos").exists())
+            self.assertTrue((done.directory / "es" / "03_Implantacion_y_Layout").exists())
+            self.assertEqual(len(list((done.directory / "es").glob("0*"))), 5)
+            self.assertTrue((done.directory / "es" / "02_Ajuste_Fisico_de_Modulos").exists())
+            self.assertTrue((done.directory / "es" / "03_Seleccion_de_Modulos").exists())
             self.assertIn("mounting carport", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
 
@@ -141,9 +141,20 @@ class GenericWordingTest(unittest.TestCase):
         self.assertNotIn("zero export", text.lower())
 
     def test_a_country_without_wording_is_stated(self):
-        text, blockers = self.report("en")
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "project"
+            shutil.copytree(EXAMPLES / "residential-pitched-roof", target, ignore=shutil.ignore_patterns(".pvharness"))
+            edit_json(target / "project.json", lambda d: d["installation"].update(country="ZZ"))
+            pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
+                                transport=SyntheticTransport(), report_language="en")
+            ac = next(r for r in pipeline.run() if r.module_id == "ac-design")
+            text = (pipeline.build / "ac-design" / "report.md").read_text(encoding="utf-8")
         self.assertIn("IEC 60364-7-712", text)
-        self.assertTrue(any("generic" in b for b in blockers))
+        self.assertTrue(any("generic" in b for b in ac.blockers))
+
+    def test_the_placeholder_country_of_the_examples_raises_no_such_matter(self):
+        _, blockers = self.report("en")
+        self.assertFalse(any("generic" in b for b in blockers))
 
 
 class PlanesInDcTest(unittest.TestCase):

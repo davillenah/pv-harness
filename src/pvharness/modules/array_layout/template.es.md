@@ -4,21 +4,19 @@ El presente estudio tiene por objeto definir la implantación del generador foto
 
 @@CLAUSE_SIZING_BASIS@@
 
-La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-03. La inclinación se toma como dato de partida y se valida en la memoria FV-MC-04.
+La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
 
-El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre la estructura, que constituyen los datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.
+@@CLAUSE_RESULT_INTRO@@
 
 # Datos de diseño
 
-Los datos de partida son las dimensiones de la estructura de referencia o de las áreas definidas para el proyecto, la orientación del generador y las medidas del módulo adoptado.
+@@CLAUSE_DATA_INTRO@@
 
-## Estructura disponible
+@@CLAUSE_AVAILABLE_HEADING@@
 
 | **Parámetro** | **Valor** | **Origen** |
 |---|---|---|
-| Longitud de la estructura | @@AVAILABLE_LENGTH@@ m | Cliente |
-| Ancho de la estructura | @@AVAILABLE_WIDTH@@ m | Cliente |
-| Superficie de la franja | @@STRIP_AREA@@ m² | Cálculo |
+@@CLAUSE_AVAILABLE_ROWS@@
 | Acimut del generador | @@AZIMUTH@@° (N→E) | FV-MC-01 |
 | Inclinación de partida | @@TILT@@° | FV-MC-01 |
 | Separación entre módulos | @@MODULE_GAP_MM@@ mm | Criterio de proyecto |
@@ -29,11 +27,11 @@ El módulo es el adoptado en FV-MC-03: @@MODULE_MODEL@@, de @@MODULE_POWER@@ Wp 
 
 # Metodología general de cálculo
 
-La implantación determina cuántos módulos caben en la longitud de la estructura y cuánto sobresalen respecto de su ancho, según la disposición elegida.
+@@CLAUSE_METHOD_GOAL@@
 
 ## Objetivo de la metodología
 
-La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la estructura disponible.
+@@CLAUSE_METHOD_OBJECTIVE@@
 
 ## Secuencia general
 
@@ -51,9 +49,7 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 
 | **Símbolo** | **Descripción** | **Unidad** |
 |---|---|---|
-| $L$ | Longitud de la estructura | m |
-| $W$ | Ancho de la estructura | m |
-| $a$, $b$ | Lados del módulo paralelo y transversal a la estructura | m |
+@@CLAUSE_VARIABLE_SIZES@@
 | $g$ | Separación entre módulos | m |
 | $\beta$ | Inclinación del generador | ° |
 | $N$ | Cantidad de módulos | - |
@@ -63,26 +59,26 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
-| Disposición en una fila | Cantidad de módulos a lo largo de la estructura |
+@@CLAUSE_MODEL_ROW@@
 | Proyección horizontal | Ancho ocupado transversalmente y voladizo |
 
-La separación entre módulos y la inclinación son datos de proyecto; la inclinación se valida frente al viento en la memoria FV-MC-04.
+La separación entre módulos y la inclinación son datos de proyecto@@CLAUSE_WIND_TILT_CHECK@@
 
 ## Formulación de los cálculos
 
 ### Disposición de los módulos
 
-Los módulos se disponen en una sola fila a lo largo de la estructura. Si el lado del módulo paralelo a la estructura es $a$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en la longitud $L$ es:
+@@CLAUSE_ARRANGEMENT@@
 
 $$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
 
-Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño FV-MC-00.
+@@CLAUSE_ARRANGEMENT_LIMIT@@
 
-El ancho que ocupa cada módulo transversalmente a la estructura, proyectado sobre el plano horizontal, es:
+@@CLAUSE_TRANSVERSE@@
 
 $$ b_{proy} = b \cdot \cos\beta $$
 
-donde $b$ es el lado del módulo transversal a la estructura y $\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la estructura, es:
+@@CLAUSE_OVERHANG@@
 
 $$ v = \max\left(0, \frac{b_{proy} - W}{2}\right) $$
 
@@ -111,13 +107,13 @@ Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia 
 - **Opción B (vertical):** presenta un voladizo de @@PORTRAIT_OVERHANG@@ m por lado.
 - **Opción C (vertical, módulo menor):** voladizo de @@REFERENCE_OVERHANG@@ m por lado y @@REFERENCE_KWP@@ kWp.
 
-![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/pv_field_plan.png){ width=90% }
+![@@CLAUSE_PLAN_CAPTION@@](./assets/pv_field_plan.png){ width=90% }
 
 ::: {custom-style="Anexo"}
-Figura 2. Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura.
+Figura 2. @@CLAUSE_PLAN_CAPTION@@.
 :::
 
-> **Nota.** El vuelo lateral corresponde al módulo en posición @@ADOPTED_ORIENTATION@@ sobre una estructura de @@AVAILABLE_WIDTH@@ m. Su fijación y el efecto del viento sobre los bordes se analizan en la memoria FV-MC-04.
+> **Nota.** El vuelo lateral corresponde al módulo en posición @@ADOPTED_ORIENTATION@@ sobre @@CLAUSE_WIDTH_BASIS@@. @@CLAUSE_WIND_EDGES@@
 
 ## Disposición adoptada
 
@@ -138,7 +134,7 @@ Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición q
 | Elevación del borde alto sobre el bajo | @@ADOPTED_RISE@@ m |
 | Superficie de módulos | @@ADOPTED_AREA@@ m² |
 
-El voladizo de @@ADOPTED_OVERHANG@@ m por lado de la disposición adoptada condiciona la acción del viento sobre el generador, que se verifica en FV-MC-04 junto con la inclinación.
+@@CLAUSE_WIND_OVERHANG@@
 
 ## Áreas de implantación
 
@@ -158,7 +154,7 @@ El voladizo de @@ADOPTED_OVERHANG@@ m por lado de la disposición adoptada condi
 
 La implantación adoptada aloja @@TOTAL_COUNT@@ módulos de @@MODULE_POWER@@ Wp, con una potencia pico de **@@TOTAL_KWP@@ kWp**, distribuidos según la tabla de áreas. Esta potencia es el dato de partida de las memorias siguientes.
 
-Queda pendiente la verificación de la inclinación y de la resistencia frente al viento (FV-MC-04); si no se cumpliera, la implantación deberá revisarse a partir de esta memoria.
+@@CLAUSE_WIND_PENDING@@
 
 # Referencias
 
@@ -174,7 +170,7 @@ Queda pendiente la verificación de la inclinación y de la resistencia frente a
 |---|---|
 | Latitud / longitud | @@LATITUDE@@° / @@LONGITUDE@@° |
 | Inclinación / acimut | @@TILT@@° / @@AZIMUTH@@° desde el Norte hacia el Este |
-| Superficie de la estructura | @@AVAILABLE_LENGTH@@ m × @@AVAILABLE_WIDTH@@ m (@@STRIP_AREA@@ m²) |
+@@CLAUSE_ANNEX_AREA@@
 | Módulo | @@MODULE_POWER@@ Wp, @@MODULE_SIZE_MM@@ mm |
 | Disposición adoptada | @@ADOPTED_OPTION@@: @@ADOPTED_COUNT@@ módulos en disposición @@ADOPTED_ORIENTATION@@, @@ADOPTED_KWP@@ kWp |
 
@@ -182,7 +178,7 @@ Queda pendiente la verificación de la inclinación y de la resistencia frente a
 
 ### Disposición del campo
 
-![Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura](./assets/pv_field_plan.png)
+![@@CLAUSE_PLAN_CAPTION@@](./assets/pv_field_plan.png)
 
 ### Diagramas y esquemas de cálculo
 
@@ -192,8 +188,7 @@ Queda pendiente la verificación de la inclinación y de la resistencia frente a
 
 | **Variable** | **Descripción** | **Unidad** |
 |---|---|---|
-| $L$ | Longitud de la estructura | m |
-| $W$ | Ancho de la estructura | m |
+@@CLAUSE_ANNEX_VARIABLES@@
 | $N$ | Cantidad de módulos | - |
 | $P_{pico}$ | Potencia pico | kWp |
 | $\beta$ | Inclinación | ° |
