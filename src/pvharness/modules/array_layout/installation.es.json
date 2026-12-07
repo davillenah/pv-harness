@@ -4,10 +4,10 @@
     "fallback": "existing-structure",
     "options": {
       "existing-structure": {
-        "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre la estructura, que constituyen los datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.",
+        "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre la estructura.",
         "DATA_INTRO": "Los datos de partida son las dimensiones de la estructura de referencia o de las áreas definidas para el proyecto, la orientación del generador y las medidas del módulo adoptado.",
         "AVAILABLE_HEADING": "## Estructura disponible",
-        "AVAILABLE_ROWS": "| Longitud de la estructura | {AVAILABLE_LENGTH} m | Cliente |\n| Ancho de la estructura | {AVAILABLE_WIDTH} m | Cliente |\n| Superficie de la franja | {STRIP_AREA} m² | Cálculo |",
+        "AVAILABLE_ROWS": "| Longitud de la estructura | {AVAILABLE_LENGTH} m | Cliente |\n| Ancho de la estructura | {AVAILABLE_WIDTH} m | Cliente |\n| Superficie de la franja | {STRIP_AREA} m² | Cálculo |\n| Tipo de montaje | {MOUNTING_TYPE} | Bases de diseño |",
         "METHOD_GOAL": "La implantación determina cuántos módulos caben en la longitud de la estructura y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
         "METHOD_OBJECTIVE": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la estructura disponible.",
         "VARIABLE_SIZES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |\n| $a$, $b$ | Lados del módulo paralelo y transversal a la estructura | m |",
@@ -22,10 +22,10 @@
         "ANNEX_VARIABLES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |"
       },
       "ground": {
-        "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre el área disponible, que constituyen los datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.",
+        "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre el área disponible.",
         "DATA_INTRO": "Los datos de partida son las dimensiones del área de referencia o de las áreas definidas para el proyecto, la orientación del generador y las medidas del módulo adoptado.",
         "AVAILABLE_HEADING": "## Área disponible",
-        "AVAILABLE_ROWS": "| Longitud del área | {AVAILABLE_LENGTH} m | Bases de diseño |\n| Ancho del área | {AVAILABLE_WIDTH} m | Bases de diseño |\n| Superficie del área | {STRIP_AREA} m² | Cálculo |",
+        "AVAILABLE_ROWS": "| Longitud del área | {AVAILABLE_LENGTH} m | Bases de diseño |\n| Ancho del área | {AVAILABLE_WIDTH} m | Bases de diseño |\n| Superficie del área | {STRIP_AREA} m² | Cálculo |\n| Tipo de montaje | {MOUNTING_TYPE} | Bases de diseño |",
         "METHOD_GOAL": "La implantación determina cuántas filas caben en el área, cuántos módulos caben a lo largo de cada fila y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
         "METHOD_OBJECTIVE": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha el área disponible.",
         "VARIABLE_SIZES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |\n| $a$, $b$ | Lados del módulo paralelo y transversal a las filas | m |",
@@ -44,6 +44,7 @@
   "module:wind-action": {
     "options": {
       "present": {
+        "RESULT_CONSUMERS": "Estos resultados son datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.",
         "WIND_TILT_INPUT": "La inclinación se toma como dato de partida y se valida en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_TILT_CHECK": "; la inclinación se valida frente al viento en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_EDGES": "Su fijación y el efecto del viento sobre los bordes se analizan en el estudio de la acción del viento (memoria FV-MC-04).",
@@ -51,6 +52,7 @@
         "WIND_PENDING": "Queda pendiente la verificación de la inclinación y de la resistencia frente al viento (memoria FV-MC-04); si no se cumpliera, la implantación deberá revisarse a partir de esta memoria."
       },
       "absent": {
+        "RESULT_CONSUMERS": "Estos resultados son datos de entrada del cálculo de las sombras, de la selección de inversores y del diseño eléctrico.",
         "WIND_TILT_INPUT": "La inclinación se toma como dato de partida: el estudio de la acción del viento no se emite en este proyecto.",
         "WIND_TILT_CHECK": "; la inclinación no se valida frente al viento, porque el estudio de la acción del viento no se emite en este proyecto.",
         "WIND_EDGES": "La fijación y el efecto del viento sobre los bordes no se analizan: el estudio de la acción del viento no se emite en este proyecto.",

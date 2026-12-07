@@ -74,13 +74,13 @@ The value of $@@SOLAR_CONSTANT_W@@\;W/m^2$ (Duffie and Beckman, 2013) is adopted
 
 ## Source of meteorological information
 
-The monthly mean values of global horizontal irradiation ($\bar{H}$) and ambient temperature ($T_{amb}$) are obtained from the **@@DATA_SOURCE@@** satellite database of the _Joint Research Centre_ of the European Commission (@@DATA_TOOL@@, *Monthly radiation* tool / MRcalc), corresponding to the average of the period **@@DATA_PERIOD@@** for the exact site coordinates.
+@@CLAUSE_SOURCE_ORIGIN@@
 
 The tool delivers the accumulated monthly irradiation in $\text{kWh/m}^2\cdot\text{month}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking @@FEBRUARY_DAYS@@ days for February).
 
 @@CLAUSE_SOURCE_BASIS@@
 
-Processing the @@DATA_SOURCE@@ database for the site coordinates gives the mean daily global horizontal irradiation representative of each month of the year.
+@@CLAUSE_SOURCE_PROCESSING@@
 
 These values are the starting meteorological information used in the later calculations of atmospheric characterization and transposition to the tilted plane.
 
@@ -156,7 +156,7 @@ Each formulation is used for a specific stage of the calculation, as summarized 
 |-----------|-----------|
 | **Klein (1977)** | Determination of the representative mean days of each month. |
 | **Cooper (1969)** | Calculation of the solar declination. |
-| **@@DATA_SOURCE@@ (JRC)** | Monthly mean global horizontal irradiation. |
+| **@@CLAUSE_MODEL_SOURCE_LABEL@@** | Monthly mean global horizontal irradiation. |
 | **Collares-Pereira and Rabl (1979)** | Diffuse fraction and hourly distribution of global irradiation. |
 | **Liu and Jordan (1963)** | Diffuse decomposition and isotropic model of transposition to the tilted plane. |
 | **Own hourly integration** | Geometric transposition factor for non-zero azimuths. |
@@ -629,7 +629,7 @@ The irradiation determined in this report is the energy boundary condition used 
 
 - NASA POWER Project. *Prediction Of Worldwide Energy Resources, monthly climatology*.
 
-- Joint Research Centre (EC). *@@DATA_TOOL@@, @@DATA_SOURCE@@ database*.
+@@CLAUSE_SOURCE_REFERENCE@@
 
 # Annexes
 
@@ -644,7 +644,7 @@ The irradiation determined in this report is the energy boundary condition used 
 | Plane tilt | @@TILT@@° |
 | Plane azimuth | @@AZIMUTH@@° |
 | Albedo | @@ALBEDO@@ |
-| Data source | @@DATA_SOURCE@@ (@@DATA_PERIOD@@) |
+| Data source | @@CLAUSE_SOURCE_ANNEX@@ |
 
 ## Annex B - Graphic evidence
 

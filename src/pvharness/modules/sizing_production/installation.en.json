@@ -14,7 +14,7 @@
         "context": "In this project the energy the main load ({LOAD}) does not consume at the time of generation is delivered to the grid. The self-consumed share depends on the use profile and is analysed by scenarios.",
         "storage": "- energy storage;",
         "title": "## Self-consumption and surplus",
-        "note": "The energy not consumed within each window is delivered to the grid as surplus; its value depends on the conditions the utility authorises."
+        "note": "The energy not consumed within each window is delivered to the grid as surplus{SURPLUS_LIMIT}; its value depends on the conditions the utility authorises."
       },
       "hybrid": {
         "purpose": "The purpose of this study is to establish the final sizing of the array and to assess its energy production over its service life: the maximum effective power, the Performance Ratio, the expected monthly and annual production, its uncertainty, the degradation and the use of the energy in self-consumption.",
@@ -28,7 +28,7 @@
   "module:site-losses": {
     "options": {
       "present": {
-        "LOSS_SOURCE_INCIDENCE": "report FV-MC-05-S (incidence angle and declared obstacles)",
+        "LOSS_SOURCE_INCIDENCE": "report FV-MC-05-S (incidence angle{OBSTACLES_DECLARED})",
         "REF_INCIDENCE": ", and the losses report FV-MC-05-S"
       },
       "absent": {

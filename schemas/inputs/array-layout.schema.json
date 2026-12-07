@@ -2,156 +2,6 @@
  "title": "Inputs of array-layout",
  "type": "object",
  "properties": {
-  "output_text": {
-   "type": "object",
-   "properties": {
-    "areas": {
-     "type": "object",
-     "properties": {
-      "headers": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "mode": {
-       "type": "object",
-       "properties": {
-        "auto": {
-         "type": "string"
-        },
-        "manual": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "auto",
-        "manual"
-       ],
-       "additionalProperties": false
-      },
-      "structure": {
-       "type": "string"
-      },
-      "other_planes": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "headers",
-      "mode",
-      "structure"
-     ],
-     "additionalProperties": false
-    },
-    "clauses": {
-     "type": "object",
-     "properties": {
-      "sizing_basis": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "sizing_basis"
-     ],
-     "additionalProperties": false
-    },
-    "figure": {
-     "type": "object",
-     "properties": {
-      "plan_title": {
-       "type": "string"
-      },
-      "section_title": {
-       "type": "string"
-      },
-      "sequence": {
-       "type": "array",
-       "items": {
-        "type": "array",
-        "items": {
-         "type": "string"
-        }
-       }
-      },
-      "x_label": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "plan_title",
-      "section_title",
-      "sequence",
-      "x_label"
-     ],
-     "additionalProperties": false
-    },
-    "module_name": {
-     "type": "string"
-    },
-    "orientation_long": {
-     "type": "object",
-     "properties": {
-      "Landscape": {
-       "type": "string"
-      },
-      "Portrait": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "Landscape",
-      "Portrait"
-     ],
-     "additionalProperties": false
-    },
-    "orientation_short": {
-     "type": "object",
-     "properties": {
-      "Landscape": {
-       "type": "string"
-      },
-      "Portrait": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "Landscape",
-      "Portrait"
-     ],
-     "additionalProperties": false
-    }
-   },
-   "required": [
-    "areas",
-    "clauses",
-    "figure",
-    "module_name",
-    "orientation_long",
-    "orientation_short"
-   ],
-   "additionalProperties": false
-  },
-  "reference_module": {
-   "type": "object",
-   "properties": {
-    "length_m": {
-     "type": "number"
-    },
-    "power_w": {
-     "type": "number"
-    },
-    "width_m": {
-     "type": "number"
-    }
-   },
-   "required": [
-    "length_m",
-    "power_w",
-    "width_m"
-   ],
-   "additionalProperties": false
-  },
   "implantation": {
    "type": "object",
    "properties": {
@@ -207,15 +57,185 @@
      }
     }
    },
+   "additionalProperties": false,
    "required": [
     "areas"
-   ],
-   "additionalProperties": false
+   ]
+  },
+  "inverter_position": {
+   "type": "object",
+   "properties": {
+    "description": {
+     "type": "string"
+    },
+    "height_m": {
+     "type": "number"
+    },
+    "ratio_of_length": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "description",
+    "height_m",
+    "ratio_of_length"
+   ]
+  },
+  "output_text": {
+   "type": "object",
+   "properties": {
+    "areas": {
+     "type": "object",
+     "properties": {
+      "headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mode": {
+       "type": "object",
+       "properties": {
+        "auto": {
+         "type": "string"
+        },
+        "manual": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "auto",
+        "manual"
+       ]
+      },
+      "other_planes": {
+       "type": "string"
+      },
+      "structure": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "headers",
+      "mode",
+      "structure"
+     ]
+    },
+    "clauses": {
+     "type": "object",
+     "properties": {
+      "sizing_basis": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "sizing_basis"
+     ]
+    },
+    "figure": {
+     "type": "object",
+     "properties": {
+      "plan_title": {
+       "type": "string"
+      },
+      "section_title": {
+       "type": "string"
+      },
+      "sequence": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "x_label": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "plan_title",
+      "section_title",
+      "sequence",
+      "x_label"
+     ]
+    },
+    "module_name": {
+     "type": "string"
+    },
+    "orientation_long": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "Landscape",
+      "Portrait"
+     ]
+    },
+    "orientation_short": {
+     "type": "object",
+     "properties": {
+      "Landscape": {
+       "type": "string"
+      },
+      "Portrait": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "Landscape",
+      "Portrait"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "areas",
+    "clauses",
+    "figure",
+    "module_name",
+    "orientation_long",
+    "orientation_short"
+   ]
+  },
+  "reference_module": {
+   "type": "object",
+   "properties": {
+    "length_m": {
+     "type": "number"
+    },
+    "power_w": {
+     "type": "number"
+    },
+    "width_m": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "length_m",
+    "power_w",
+    "width_m"
+   ]
   }
  },
+ "additionalProperties": false,
  "required": [
   "output_text",
   "reference_module"
- ],
- "additionalProperties": false
+ ]
 }

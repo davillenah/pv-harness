@@ -12,7 +12,7 @@ REFERENCE_PROJECT = ROOT / "projects" / "reference-project"
 GOLDEN = ROOT / "tests" / "golden" / "files"
 GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
 MODULES = ("solar-resource", "design-basis", "module-fit", "module-selection", "array-layout", "wind-action", "shading", "shading-wallace",
-           "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation",
+           "inverter-selection", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation",
            "regulatory-compliance", "consolidated-report",
            "equipment-lists", "technical-specification")
 

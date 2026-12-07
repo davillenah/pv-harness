@@ -1,4 +1,7 @@
 {
+  "inverter_position": {
+    "description": "the centre of the surface"
+  },
   "output_text": {
     "orientation_short": {
       "Portrait": "portrait",

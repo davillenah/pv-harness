@@ -1,0 +1,184 @@
+{
+ "title": "Inputs of site-loads-foundations",
+ "type": "object",
+ "properties": {
+  "corrosion": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string"
+    },
+    "materials": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "material": {
+        "type": "string"
+       },
+       "part": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "material",
+       "part"
+      ]
+     }
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "category",
+    "materials",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "dynamic": {
+   "type": "object",
+   "properties": {
+    "lowest_frequency_hz": {
+     "type": "number"
+    },
+    "response_name": {
+     "type": "string"
+    },
+    "response_source": {
+     "type": "string"
+    },
+    "response_value": {
+     "type": "number"
+    },
+    "threshold_hz": {
+     "type": "number"
+    },
+    "threshold_source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lowest_frequency_hz",
+    "response_name",
+    "response_source",
+    "response_value",
+    "threshold_hz",
+    "threshold_source"
+   ],
+   "additionalProperties": false
+  },
+  "foundation": {
+   "type": "object",
+   "properties": {
+    "action_factor": {
+     "type": "number"
+    },
+    "action_factor_source": {
+     "type": "string"
+    },
+    "design_actions_source": {
+     "type": "string"
+    },
+    "design_lateral_kn": {
+     "type": "number"
+    },
+    "design_uplift_kn": {
+     "type": "number"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "installed": {
+        "type": "number"
+       },
+       "lateral_test_kn": {
+        "type": "number"
+       },
+       "name": {
+        "type": "string"
+       },
+       "tension_test_kn": {
+        "type": "number"
+       },
+       "tested": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "installed",
+       "lateral_test_kn",
+       "name",
+       "tension_test_kn",
+       "tested"
+      ]
+     }
+    }
+   },
+   "required": [
+    "action_factor",
+    "action_factor_source",
+    "design_actions_source",
+    "design_lateral_kn",
+    "design_uplift_kn",
+    "kind",
+    "zones"
+   ],
+   "additionalProperties": false
+  },
+  "snow": {
+   "type": "object",
+   "properties": {
+    "design_load_pa": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "design_load_pa",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "water": {
+   "type": "object",
+   "properties": {
+    "drainage": {
+     "type": "string"
+    },
+    "flood_level_m": {
+     "type": "number"
+    },
+    "flood_level_source": {
+     "type": "string"
+    },
+    "freeboard_m": {
+     "type": "number"
+    },
+    "live_height_m": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "drainage",
+    "flood_level_m",
+    "flood_level_source",
+    "freeboard_m",
+    "live_height_m"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false,
+ "required": []
+}

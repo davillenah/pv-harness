@@ -1,4 +1,9 @@
 {
+  "inverter_position": {
+    "ratio_of_length": 0.5,
+    "description": "el centro de la superficie",
+    "height_m": 1.5
+  },
   "reference_module": {
     "length_m": 1.722,
     "width_m": 1.134,

@@ -91,6 +91,28 @@ module is cleared; a publish removes only the assets that the harness itself pub
 no longer has (tracked in `.pvharness/published/`). The PVGIS cache is not covered: a refreshed or deleted cache does
 not recalculate anything, use `--all` to force it.
 
+## One question per module: layout and electrical design
+- The layout owns where the inverters stand: `array-layout` takes the optional input `inverter_position` (in the layout
+  frame, validated by `shared/inverter_position.py`) and publishes `layout.inverter_position`; `dc-design` reads it
+  (optional) for the DC cable length. Its own `inverter_position` input remains only as a fallback for projects that
+  predate the layout value. Tracker fields do not publish it (`dc-design` does not cover trackers).
+- Earthing and protection against indirect contact are FV-MC-08-P `earthing-protection` (delivery folder
+  `08_Puesta_a_Tierra_y_Protecciones` / `08_Earthing_and_Protection`, the prefix 08 is shared with `ac-design`, see
+  CHG-086). It requires `inverter.units` and publishes `earthing.*` and `protection.*`; `ac-design` requires
+  `earthing.system` and `protection.rcd_ma`. The earth resistance limit (`earthing.max_resistance`) exists for TT only.
+
+## Site loads and foundations
+- FV-MC-04-S `site-loads-foundations` (delivery folder `04_Cargas_del_Sitio_y_Fundaciones` / `04_Site_Loads_and_Foundations`,
+  the prefix 04 is shared with `wind-action`, as in CHG-086) answers whether the site loads and the soil and corrosion
+  conditions allow the frame. It requires `pv_module.model`, `pv_module.mechanical` and `design.conditions`, reads
+  `wind.global_uplift` when a wind study publishes it, and publishes `snow.check`, `corrosion.declared`,
+  `foundation.checks`, `water.check` and `dynamic.check` (each `status` pass, fail or open, the `missing` items and the values).
+- It compares declared values only. The stored standards hold no corrosion pairing table, no number of tests per zone
+  and no snow data, so those stay open matters naming what is missing; the rigid or flexible threshold is an input with
+  its stored source (record R-028 of `knowledge/experts/cirsoc-102-25.json`). The dynamic response of a flexible frame
+  is not calculated. Method and wording cover `ground`, `existing-structure`, `flat-roof` and `pitched-roof`.
+- The consolidated report and the technical specification do not list it yet (CHG-087).
+
 ## Known limitations
 - A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.
 - `eligibility` checks do not yet verify catalogue wind load against site pressures.

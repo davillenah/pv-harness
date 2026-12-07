@@ -1,4 +1,9 @@
 {
+  "curtailment": "El límite de inyección declarado es de {limit} kW. Sin el límite, la producción anual antes de la degradación es de {without} kWh; con el límite es de {with_limit} kWh, por lo que se recortan {curtailed} kWh ({pct} %). La parte recortada se calcula con los perfiles horarios del día medio de cada mes, multiplicados por los días del mes (la base del recorte del inversor), aplicando el límite a la salida de alterna de los inversores sin acreditar autoconsumo de la carga. Es una estimación sobre el día medio: los picos de irradiancia, que el día medio no contiene, añadirían recorte, por lo que la energía recortada es una estimación por defecto en los picos y la producción con el límite una estimación por exceso, mientras que no acreditar el autoconsumo actúa en sentido contrario.",
+  "boost_peak_limited": "con la potencia de alterna de los inversores como límite en el pico; el recorte anual, calculado con perfiles del día medio, no lo cuantifica.",
+  "degradation_note": "El cuadro aplica la degradación a la producción P50 de {energy} kWh, antes de la degradación: {first} % el primer año y {annual} % anual desde el segundo, por lo que el año 1 resulta de {year1} kWh.",
+  "surplus_limited": ", hasta el límite de inyección declarado de {limit} kW (parte recortada: {curtailed} kWh por año, {pct} %)",
+  "obstacles_declared": " y obstáculos declarados",
   "obstacles": "La sombra de obstáculos cercanos no está evaluada: las cifras de producción no la descuentan.",
   "rows": "La sombra entre filas no está evaluada: las cifras de producción no la descuentan.",
   "planes": "La irradiación mensual considera las superficies con otro plano; la pérdida por ángulo de incidencia, las sombras y el recorte del inversor se toman del plano de referencia.",

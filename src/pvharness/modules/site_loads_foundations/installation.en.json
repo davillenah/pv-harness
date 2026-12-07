@@ -1,0 +1,28 @@
+{
+  "mounting": {
+    "undeclared": "ground",
+    "fallback": "ground",
+    "options": {
+      "ground": {
+        "PURPOSE": "The purpose of this study is to compare the site loads and the ground conditions declared for the project with the capacity of the adopted module and of the foundations: snow, corrosion, foundation tension and lateral tests, drainage, flood level and the natural frequency of the frame.",
+        "SUPPORT": "foundation",
+        "SUPPORT_TESTS": "Foundation tension and lateral tests"
+      },
+      "existing-structure": {
+        "PURPOSE": "The purpose of this study is to compare the site loads declared for the project with the capacity of the adopted module and of the anchorage to the existing structure: snow, corrosion, anchorage pull-out and shear tests, drainage, flood level and the natural frequency of the frame.",
+        "SUPPORT": "anchorage",
+        "SUPPORT_TESTS": "Anchorage pull-out and shear tests"
+      },
+      "flat-roof": {
+        "PURPOSE": "The purpose of this study is to compare the site loads declared for the project with the capacity of the adopted module and of the anchorage or ballast on the roof: snow, corrosion, anchorage pull-out and shear tests, roof drainage, flood level and the natural frequency of the frame.",
+        "SUPPORT": "anchorage or ballast",
+        "SUPPORT_TESTS": "Anchorage pull-out and shear tests"
+      },
+      "pitched-roof": {
+        "PURPOSE": "The purpose of this study is to compare the site loads declared for the project with the capacity of the adopted module and of the roof fixings: snow, corrosion, fixing pull-out and shear tests, roof drainage, flood level and the natural frequency of the frame.",
+        "SUPPORT": "roof fixing",
+        "SUPPORT_TESTS": "Fixing pull-out and shear tests"
+      }
+    }
+  }
+}

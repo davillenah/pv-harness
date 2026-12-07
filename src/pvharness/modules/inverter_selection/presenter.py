@@ -4,6 +4,7 @@ from pathlib import Path
 from pvharness.core import language
 from pvharness.core.storage import read_json
 from pvharness.core.formatting import compact, grouped, join_and, number, table_row
+from pvharness.modules.inverter_selection import domain
 from pvharness.shared import export_limit, phrases
 
 
@@ -25,6 +26,12 @@ class Presenter:
 
     def _boost(self):
         return compact(round((self.p.losses.irradiance_boost - 1) * 100, 1))
+
+    def _protection_rows(self):
+        """Table rows of the references the data sheet of the adopted inverter gives; none when it gives none."""
+        labels = self._words()["protection_labels"]
+        declared = (("anti_islanding", self.unit.anti_islanding), ("dc_rcd", self.unit.dc_rcd_type))
+        return "".join("\n" + table_row(labels[key], value) for key, value in declared if value)
 
     def _table_inverters(self):
         inverters = self.p.inverters
@@ -93,9 +100,50 @@ class Presenter:
             "SPEC_BATTERY_RANGE": f"{compact(unit.value('battery_min_v'))} a {compact(unit.value('battery_max_v'))}",
         }
 
+    def _limit_sentence(self):
+        """The declared export limit, when the project declares one: the surplus is not exported without bound."""
+        limit = export_limit.declared_limit_kw(self.context.connection, self.p.grid)
+        return "" if limit is None else self._relation("export_limit_declared", limit=compact(limit))
+
+    def _peak_dc_kw(self):
+        return domain.peak_condition_dc_kw(self.chosen, self.context.generator)
+
+    def _clipping_comment(self, common):
+        """Negligible only when the mean-day clipping is small and the peak does not exceed the AC power."""
+        if self._peak_dc_kw() > self.chosen.ac_kw:
+            return self._relation("clipping_peak_open", **common)
+        small = self.chosen.nominal.clipping_pct < self.text["negligible_clipping_pct"]
+        return self._say("clipping_negligible" if small else "clipping_relevant", **common)
+
+    def _peak_condition(self):
+        """The design peak (cold cell, peak irradiance) against the AC power and the DC input limit."""
+        chosen, context = self.chosen, self.context
+        peak = self._peak_dc_kw()
+        key = "peak_condition_above" if peak > chosen.ac_kw else "peak_condition_within"
+        return self._relation(key, peak=number(peak, 1), ac=number(chosen.ac_kw, 1), dc_max=number(chosen.dc_max_kw, 0),
+                              cell=compact(context.cold_cell_c), irradiance=grouped(context.peak_irradiance_w_m2),
+                              clipping=number(chosen.nominal.clipping_pct, 1))
+
+    def _table_sensitivity(self):
+        """Annual yield and clipping loss of the adopted model at the unit counts that approach each target ratio."""
+        words = self._words()
+        head = [f"**{h}**" for h in words["sensitivity_headers"]]
+        rows = [table_row(*head), "|" + "|".join([":---:"] * len(head)) + "|"]
+        for row in self.study.sensitivity:
+            e = row.evaluation
+            rows.append(table_row(
+                ", ".join(number(r, 2) for r in row.targets) or words["sensitivity_none"], str(e.configuration.units),
+                number(e.ac_kw, 0), number(e.ratio), words["sensitivity_yes" if e.within_input_limit else "sensitivity_no"],
+                grouped(e.nominal.energy_kwh), number(e.nominal.clipping_pct, 1),
+                words["sensitivity_adopted"] if row.adopted else words["sensitivity_none"]))
+        return "\n".join(rows)
+
+    @staticmethod
+    def _words():
+        return read_json(Path(__file__).parent / f"words.{language.current()}.json")
+
     def _comments(self):
         common = self._common()
-        negligible = self.chosen.nominal.clipping_pct < self.text["negligible_clipping_pct"]
         covers = self.p.load.power_kw > self.chosen.ac_kw
         cold_ok = self.study.unit_cold_dc_kw <= self.unit.value("pdc_max_kw")
         others = "; ".join(self._say("alternative", id=k, assessment=self._assessment(e))
@@ -103,9 +151,12 @@ class Presenter:
         return {
             "COLD_RELATION": self.text["below"] if cold_ok else self.text["above"],
             "COLD_COMMENT": self._say("cold_ok" if cold_ok else "cold_exceeded", **common),
-            "PEAK_COMMENT": self._say("clipping_negligible" if negligible else "clipping_relevant", **common),
+            "PEAK_CONDITION": self._peak_condition(),
+            "PEAK_COMMENT": self._clipping_comment(common),
             "LOAD_BALANCE": self._say("load_above" if covers else "load_below", **common),
-            "LOAD_RELATION": self._relation("export_load_above" if covers else "export_load_below", **common),
+            "LOAD_RELATION": self._relation("export_load_above" if covers else "export_load_below", **common)
+                             + self._limit_sentence(),
+            "BOOST_CAVEAT": self._relation("boost_caveat") if self._peak_dc_kw() > self.chosen.ac_kw else "",
             "BATTERY_LIMIT": self._say("battery_limited" if covers else "battery_sufficient", **common),
             "ADOPTED_SENTENCE": self._say("adopted", **common),
             "UNITS_SHORT": self._say("unit_short", **common),
@@ -135,6 +186,7 @@ class Presenter:
             "AZIMUTH": compact(context.plane.azimuth_deg), "K_DC": number(p.losses.dc_factor, 3),
             "EFFICIENCY": number(unit.value("efficiency_euro_pct"), 0),
             "TABLE_CONFIGURATIONS": self._table_configurations(),
+            "TABLE_SENSITIVITY": self._table_sensitivity(),
             "LIST_CONFIGURATIONS": "\n".join(self._say("bullet", id=k, assessment=self._assessment(e))
                                              for k, e in study.evaluations.items()),
             "PLAN": self._plan(), "RATIO": number(chosen.ratio), "IAC_NOM": number(study.iac_nom_a, 1),
@@ -149,6 +201,7 @@ class Presenter:
             "BATTERY_CURRENTS": f"{compact(unit.value('battery_charge_a'))} + "
                                 f"{compact(unit.value('battery_discharge_a'))}",
         }
+        values["PROTECTION_ROWS"] = self._protection_rows()
         values.update(self._specification())
         values.update(self._comments())
         return values

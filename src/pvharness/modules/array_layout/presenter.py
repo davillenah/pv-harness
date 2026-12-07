@@ -38,7 +38,8 @@ class Presenter:
         return {
             "AVAILABLE_LENGTH": compact(g.length_m), "AVAILABLE_WIDTH": compact(g.width_m),
             "STRIP_AREA": number(g.length_m * g.width_m, 0), "AZIMUTH": compact(c.azimuth), "TILT": compact(c.tilt),
-            "MODULE_GAP_MM": compact(g.gap_m * 1000), "MODULE_MODEL": c.model,
+            "MODULE_GAP_MM": compact(g.gap_m * 1000), "MOUNTING_TYPE": g.mounting_type,
+            "MODULE_MODEL": c.model,
             "MODULE_POWER": number(c.module.pmax_w, 0), "MODULE_LENGTH_MM": grouped(c.module.length_m * 1000, 0),
             "MODULE_WIDTH_MM": grouped(c.module.width_m * 1000, 0),
             "MODULE_SIZE_MM": f"{c.module.length_m * 1000:.0f} × {c.module.width_m * 1000:.0f}",

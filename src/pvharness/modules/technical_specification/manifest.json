@@ -12,7 +12,7 @@
                "structure.geometry", "inverter.modules", "inverter.dc_power", "pv_module.datasheet",
                "inverter.unit", "inverter.units", "inverter.ac_power", "design.conditions", "dc.section",
                "dc.voc_cold_max", "dc.string_count", "ac.feeder", "ac.ct_ratio"],
-  "optional": ["bom.pending_count", "compliance.open_items", "ac.max_earth_resistance", "wind.design_basis",
+  "optional": ["bom.pending_count", "compliance.open_items", "earthing.max_resistance", "wind.design_basis",
                "wind.local_suction_max", "wind.global_uplift", "wind.global_downforce", "wind.required_rear_test_load",
                "wind.module_capacity_ok"],
   "may_omit": ["specification.earth_limit"],

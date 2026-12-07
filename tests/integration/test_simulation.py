@@ -237,7 +237,9 @@ class RevisionTest(SimulationTest):
         self.assertEqual((archive / "LEEME.md").read_text(encoding="utf-8"), "old summary")
         self.assertTrue((archive / "build" / "status.json").is_file())
         self.assertEqual(sorted(p.name for p in target.iterdir() if p.name != INTERNAL), ["en", "es"])
-        self.assertEqual([r["round"] for r in read_json(internal / "rounds.json")], [1])
+        rounds = read_json(internal / "rounds.json")
+        self.assertEqual([r["round"] for r in rounds], [1, 2])
+        self.assertEqual(rounds[0]["reason"], "original run (old layout)")
 
     def test_a_previous_simulation_in_the_old_layout_still_gives_the_progress(self):
         first = self.simulate()

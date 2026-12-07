@@ -47,3 +47,7 @@ class SelectionError(HarnessError):
 
 class ProjectError(HarnessError):
     """A project directory cannot be used or created."""
+
+
+class QuestionnaireError(HarnessError):
+    """A question of the council or an answer of the user is invalid."""

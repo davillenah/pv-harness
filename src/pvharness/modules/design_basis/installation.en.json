@@ -14,5 +14,11 @@
         "EXTENT_ROWS": "| Minimum clearance at each end | {END_CLEARANCE_MIN} m |\n| Gap at an expansion break | {EXPANSION_GAP_MM} mm |"
       }
     }
+  },
+  "module:wind-action": {
+    "options": {
+      "present": {"WIND_STUDY": "wind, "},
+      "absent": {"WIND_STUDY": ""}
+    }
   }
 }

@@ -7,8 +7,8 @@ versioned contract to talk to harnesses of other disciplines.
 No installation needed:
 ```
 python harness.py modules
-python harness.py run projects/reference-project
-python harness.py validate projects/reference-project/build/exchange.json
+python harness.py run ../00-projects/<project>/<language>/photovoltaic
+python harness.py validate ../00-projects/<project>/<language>/photovoltaic/build/exchange.json
 python harness.py knowledge search "IEC 61215"
 python -m unittest discover -s tests -t .
 ```
@@ -21,7 +21,7 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 | `src/pvharness/contracts` | Communication contract |
 | `src/pvharness/modules` | One self-contained plugin per memo |
 | `src/pvharness/knowledge` | Research repository |
-| `projects/` | Data of each job; `build/` is generated |
+| `../00-projects/` | Data of each job, outside the harness (one sub-folder per discipline); `build/` is generated |
 | `knowledge/research.json` | Research already done |
 | `.claude/agents/` | Engineering and platform agents |
 | `tests/` | Unit, integration, golden and agent tests |
@@ -36,8 +36,11 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 ## Status
 Migrated: FV-MC-01 to 12 and 05-W. They publish over the legacy documents.
 The module memos are three: FV-MC-02 `module-fit` (how every candidate module physically fits the structure),
-FV-MC-03 `module-selection` (which module is the best one) and FV-MC-03-L `array-layout` (where the selected module is placed).
-Reports in Spanish (default) or English: `python harness.py run projects/reference-project --lang en`.
+FV-MC-03 `module-selection` (which module is the best one) and FV-MC-03-L `array-layout` (where the selected module and the inverters are placed).
+FV-MC-04-S `site-loads-foundations` compares the declared snow load, foundation tests, flood level and natural frequency with the module and support capacities; what the stored standards cannot decide stays an open matter.
+
+The AC memos are two: FV-MC-08 `ac-design` (feeders, breakers, metering) and FV-MC-08-P `earthing-protection` (earthing arrangement, residual current devices, earth resistance).
+Reports in Spanish (default) or English: `python harness.py run ../00-projects/<project>/<language>/photovoltaic --lang en`.
 Not implemented here: a second discipline. Drawings and BIM belong to another harness.
 
 Results are preliminary until a licensed professional reviews and signs them.
@@ -59,7 +62,7 @@ force, and stays a draft until the user accepts the proposal (`python harness.py
 Projects may be on-grid, off-grid or hybrid: see `docs/project-setup.md` for what each covers.
 
 ## Design handover and lists
-The pipeline also writes equipment and cable lists. `python harness.py handoff projects/<project> --profile cad-bim`
+The pipeline also writes equipment and cable lists. `python harness.py handoff ../00-projects/<project>/<language>/photovoltaic --profile cad-bim`
 exports the design for the independent drawing and BIM harness: see `docs/handover.md`.
 
 ## What is not in this repository

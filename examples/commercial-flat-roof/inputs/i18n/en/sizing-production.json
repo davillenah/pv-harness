@@ -72,7 +72,7 @@
       "Daily consumption window",
       "Energy used [%]",
       "Energy used [kWh/year]",
-      "Outside the window [kWh/year]"
+      "Not used on site [kWh/year]"
     ],
     "window": "{hours} h",
     "all_day": "All day",
@@ -91,8 +91,8 @@
     "calculated": " (calculated)",
     "boost_none": "with no clipping in the inverter.",
     "boost_clipped": "with a yearly clipping of {clipping} %.",
-    "load_above": "The main load ({load}) is above the inverter power ({ac} kW). The windows below assume all energy inside them is used:",
-    "load_below": "The main load ({load}) is below the inverter power ({ac} kW). The windows below are an upper bound:",
+    "load_above": "The main load ({load}) is above the inverter power ({ac} kW). The windows below limit the energy used to what the load can take in them (mean-day estimate):",
+    "load_below": "The main load ({load}) is below the inverter power ({ac} kW). The windows below limit the energy used to what the load can take in them (mean-day estimate):",
     "figure": {
       "sequence": [
         [

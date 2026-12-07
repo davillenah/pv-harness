@@ -12,9 +12,10 @@ def _evaluation(item):
 def build(parameters, tilt_deg, selection):
     g = parameters.geometry
     evaluations = selection.evaluations
+    scores = ({"scores": parameters.score_matrix["scores"], "total": weighted_scores(parameters.score_matrix)}
+              if parameters.score_matrix else {})
     return {
-        "scores": parameters.score_matrix["scores"],
-        "total": weighted_scores(parameters.score_matrix),
+        **scores,
         "electrical": {k: asdict(v.electrical) for k, v in evaluations.items() if v.electrical},
         "geometry": dict(length_m=float(g.length_m), width_m=float(g.width_m), gap_m=float(g.gap_m),
                          tilt_deg=tilt_deg, max_overhang_m=float(g.max_overhang_m), max_rows=g.max_rows,

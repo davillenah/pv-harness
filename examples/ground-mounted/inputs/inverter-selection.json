@@ -44,7 +44,9 @@
       "temperature_max_c": 60,
       "derating_from_c": 45,
       "weight_kg": 45,
-      "phases": 3
+      "phases": 3,
+      "anti_islanding_reference": "IEC 62116",
+      "dc_rcd_type": "Tipo B (RCMU)"
     },
     {
       "id": "50K",
@@ -76,7 +78,9 @@
       "temperature_max_c": 60,
       "derating_from_c": 45,
       "weight_kg": 55,
-      "phases": 3
+      "phases": 3,
+      "anti_islanding_reference": "IEC 62116",
+      "dc_rcd_type": "Tipo B (RCMU)"
     }
   ],
   "configurations": [
@@ -166,8 +170,8 @@
     "yes": "Sí",
     "no": "No",
     "bullet": "- **Opción {id}:** {assessment}.",
-    "alternative": "en la opción {id}, {assessment}",
-    "exceeds_input": "el generador de {kwp} kWp excede el máximo de entrada de {dc_max} kW",
+    "alternative": "la opción {id}, que {assessment}",
+    "exceeds_input": "no admite el generador de {kwp} kWp, que excede el máximo de entrada de {dc_max} kW",
     "removes_modules": "respeta el máximo de entrada, pero obliga a retirar {removed} módulos del campo ({kwp} kWp)",
     "uses_all": "utiliza los {modules} módulos con una relación DC/AC de {ratio}, un recorte anual de {clipping} % y una potencia de alterna total de {ac} kW (máx. {ac_max} kW)",
     "exceeds_ratio": "supera la relación DC/AC de {limit} recomendada",
@@ -190,7 +194,7 @@
     "battery_sufficient": "Los inversores entregan hasta {ac} kW en alterna, suficientes para la carga de {load} kW, según la capacidad de las baterías que se elijan.",
     "spec_power": "≥ {ac} kW ({units} unidades de {power} kW o equivalente)",
     "spec_dc": "Tensión máxima ≥ {vdc} V; rango MPPT que incluya {low}–{high} V; al menos {mppt} MPPT por unidad con {strings} strings cada uno; corriente por MPPT ≥ {current} A y Isc ≥ {isc} A",
-    "conclusion": "Se adopta la opción {id} ({units} × {model}), con una potencia de alterna de {ac} kW y una relación DC/AC de {ratio}, que utiliza {modules} módulos. Entre las alternativas, {alternatives}.",
+    "conclusion": "Se adopta la opción {id} ({units} × {model}), con una potencia de alterna de {ac} kW y una relación DC/AC de {ratio}, que utiliza {modules} módulos. Alternativas consideradas: {alternatives}.",
     "figure": {
       "sequence": [
         [

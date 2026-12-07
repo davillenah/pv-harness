@@ -28,7 +28,7 @@ def _electrical(r):
         VOC_COLD=number(r["dc.voc_cold_max"], 0), AC_SECTION=compact(feeder["section_mm2"]),
         BREAKER=compact(feeder["breaker_a"]), MAIN_BREAKER=compact(feeder["main_breaker_a"]),
         RCD=compact(feeder["rcd_ma"]), SHORT_CIRCUIT=compact(feeder["short_circuit_ka"]),
-        EARTHING=feeder["earthing"], CT=r["ac.ct_ratio"], TT_EARTH=number(r["ac.max_earth_resistance"], 0) if "ac.max_earth_resistance" in r else "–")
+        EARTHING=feeder["earthing"], CT=r["ac.ct_ratio"], TT_EARTH=number(r["earthing.max_resistance"], 0) if "earthing.max_resistance" in r else "–")
 
 
 WIND_VALUES = ("WIND_SPEED", "EXPOSURE", "SUCTION", "UPLIFT", "DOWNFORCE", "SUCTION_STRENGTH", "UPLIFT_STRENGTH",
@@ -62,6 +62,6 @@ def _site(r):
 
 def build(r):
     open_items = r.get("compliance.open_items")
-    design = domain.Design(r.get("wind.module_capacity_ok"), r.get("ac.max_earth_resistance"), r.get("bom.pending_count"),
+    design = domain.Design(r.get("wind.module_capacity_ok"), r.get("earthing.max_resistance"), r.get("bom.pending_count"),
                            None if open_items is None else len(open_items))
     return Context(design, {**_site(r), **_wind(r), **_equipment(r), **_electrical(r)})

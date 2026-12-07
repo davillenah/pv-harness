@@ -14,7 +14,7 @@ class Parameters:
     conditions: object  # the design conditions of the design basis, set when the study runs
     market: str
     candidates: tuple  # the catalogue of the module fit, set when the study runs
-    score_matrix: dict
+    score_matrix: dict  # empty when the project gives no score matrix: the selection does not need it
     text: dict
 
 
@@ -29,6 +29,7 @@ def _check_matrix(matrix):
 
 def parse(raw):
     root = ParameterReader(raw, "module-selection")
-    matrix = root.section("score_matrix").data
-    _check_matrix(matrix)
+    matrix = root.section("score_matrix").data if "score_matrix" in raw else {}
+    if matrix:
+        _check_matrix(matrix)
     return Parameters(None, None, root.text("market"), (), matrix, root.section("output_text").data)

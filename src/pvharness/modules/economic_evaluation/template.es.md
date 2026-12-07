@@ -13,15 +13,17 @@ Utiliza como información de entrada FV-MC-03-L (potencia del generador de @@KWP
 | **Dato** | **Valor** |
 |---|---|
 | Potencia del generador | @@KWP@@ kWp |
-| Producción del año 1 (P50) | @@E1@@ kWh |
+| Producción antes de la degradación (P50) | @@E1@@ kWh |
 | Producción acumulada en @@YEARS@@ años | @@ACCUMULATED@@ kWh |
 | Costo de inversión, costo de O&M, tarifa y tasa de descuento | @@DATA_STATUS@@ |
 
+@@PRODUCTION_BASIS@@
+
 # Metodología general de cálculo
 
-La evaluación compara la inversión inicial con los flujos anuales que produce la energía generada, descontados a la tasa adoptada. La producción de cada año $t$ resulta de la producción del primer año, la degradación inicial $d_1$ y la degradación anual $d_a$:
+La evaluación compara la inversión inicial con los flujos anuales que produce la energía generada, descontados a la tasa adoptada. La producción de cada año $t$ resulta de la producción P50 antes de la degradación $E_{P50}$, la degradación inicial $d_1$ y la degradación anual $d_a$:
 
-$$ E_t = E_1 \left[1 - \frac{d_1 + d_a\,(t-1)}{100}\right] $$
+$$ E_t = E_{P50} \left[1 - \frac{d_1 + d_a\,(t-1)}{100}\right] $$
 
 El flujo de cada año es el valor de la energía, con la tarifa $c$ y su escalamiento $e$, menos el costo de operación y mantenimiento:
 
@@ -56,7 +58,7 @@ $$ LCOE = \frac{I_0 + \sum_{t=1}^{n} C_{OM}\,(1+i)^{-t}}{\sum_{t=1}^{n} E_t\,(1+
 | **Parámetro** | **Valor** |
 |---|---|
 | Potencia del generador | @@KWP@@ kWp |
-| Producción del año 1 (P50) | @@E1@@ kWh |
+| Producción antes de la degradación (P50) | @@E1@@ kWh |
 | Período de evaluación | @@YEARS@@ años |
 | Datos económicos | @@DATA_STATUS@@ |
 

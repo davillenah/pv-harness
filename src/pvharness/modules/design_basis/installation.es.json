@@ -14,5 +14,11 @@
         "EXTENT_ROWS": "| Holgura mínima en cada extremo | {END_CLEARANCE_MIN} m |\n| Separación en corte de dilatación | {EXPANSION_GAP_MM} mm |"
       }
     }
+  },
+  "module:wind-action": {
+    "options": {
+      "present": {"WIND_STUDY": "viento, "},
+      "absent": {"WIND_STUDY": ""}
+    }
   }
 }

@@ -92,7 +92,7 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 
 ## Alcance de la metodología
 
-La presente memoria evalúa la producción de energía del generador y su aprovechamiento.
+La presente memoria evalúa la producción de energía del generador y su aprovechamiento. No comprende:
 
 - la evaluación económica;
 @@CLAUSE_STORAGE@@
@@ -123,7 +123,9 @@ En condiciones frías y despejadas (celda a @@COLD_CELL@@ °C y @@PEAK_IRRADIANC
 
 @@TABLE_PRODUCTION@@
 
-El generador entrega entre @@WORST_DAY_KWH@@ kWh/día (@@WORST_MONTH@@) y @@BEST_DAY_KWH@@ kWh/día (@@BEST_MONTH@@).
+El generador entrega entre @@WORST_DAY_KWH@@ kWh/día (@@WORST_MONTH@@) y @@BEST_DAY_KWH@@ kWh/día (@@BEST_MONTH@@).@@CURTAILMENT@@
+
+Esta producción resulta del modelo mensual de Performance Ratio con cada pérdida listada antes. La energía anual del informe de selección de inversores (FV-MC-06) proviene de perfiles horarios del día medio con un único factor de continua, solo para comparar configuraciones de inversores: ambas cifras tienen bases distintas y no se espera que coincidan.
 
 ![Producción mensual esperada del generador (P50)](./assets/monthly_production.png){ width=80% }
 
@@ -138,6 +140,8 @@ Figura 3. Producción mensual esperada del generador (P50).
 ## Degradación a @@YEARS@@ años
 
 @@TABLE_DEGRADATION@@
+
+@@DEGRADATION_NOTE@@
 
 La energía acumulada a @@YEARS@@ años es de @@ACCUMULATED_KWH@@ kWh, con un promedio de @@AVERAGE_KWH@@ kWh/año.
 
@@ -181,7 +185,7 @@ Figura 6. Energía aprovechada según las horas diarias de operación de la carg
 |---|---|
 | Potencia máxima efectiva en alterna | @@EFFECTIVE_KW@@ kW |
 | Performance Ratio real (con recorte) | @@PR@@ |
-| Producción anual P50 (año 1) | @@E0@@ kWh |
+| Producción anual P50 (antes de la degradación) | @@E0@@ kWh |
 | Producción específica | @@YIELD@@ kWh/kWp·año |
 | Factor de capacidad (CA, @@AC_KW@@ kW) | @@CAPACITY_FACTOR@@ % |
 | Producción anual P90 | @@P90@@ kWh |
@@ -197,7 +201,7 @@ Figura 7. Producción anual según la probabilidad de excedencia.
 
 # Conclusiones
 
-El generador de @@KWP@@ kWp produce @@E0@@ kWh en el primer año (P50), con un Performance Ratio real de @@PR@@ y una producción específica de @@YIELD@@ kWh/kWp·año; el valor de P90 es @@P90@@ kWh. La producción mensual varía entre @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) y @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@). La energía aprovechada depende del perfil de uso de la carga, que es el dato pendiente para cerrar esta evaluación.
+El generador de @@KWP@@ kWp produce @@E0@@ kWh por año antes de la degradación de los módulos (P50), con un Performance Ratio real de @@PR@@ y una producción específica de @@YIELD@@ kWh/kWp·año; el valor de P90 es @@P90@@ kWh. La producción mensual varía entre @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) y @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@). La energía aprovechada depende del perfil de uso de la carga, que es el dato pendiente para cerrar esta evaluación.
 
 # Referencias
 

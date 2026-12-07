@@ -14,11 +14,12 @@ from tests.support import edit_json
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "design-basis", "module-fit", "module-selection", "array-layout"}
-DESIGN = {"site-losses", "inverter-selection", "dc-design", "ac-design", "sizing-production", "economic-evaluation"}
+SITE = "site-loads-foundations"
+DESIGN = {"site-losses", "inverter-selection", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
-    "residential-pitched-roof": (BASE | DESIGN | {"surface-planes"}, set()),
-    "commercial-flat-roof": (BASE | DESIGN | {"row-shading"}, set()),
-    "ground-mounted": (BASE | DESIGN | {"row-shading"}, set()),
+    "residential-pitched-roof": (BASE | DESIGN | {SITE, "surface-planes"}, set()),
+    "commercial-flat-roof": (BASE | DESIGN | {SITE, "row-shading"}, set()),
+    "ground-mounted": (BASE | DESIGN | {SITE, "row-shading"}, set()),
     "carport": (BASE, {"shading"}),
     "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry", "inverter-selection"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),

@@ -3,5 +3,28 @@
   "better_matched": "La configuración {other} entrega la misma energía con una relación DC/AC de {other_ratio}; se adoptó {id} por mayor número de unidades.",
   "export_load_above": "Con la carga de {load} kW en operación, la demanda supera la potencia de los inversores ({ac} kW) y se consume en sitio la producción del generador; lo que no se consume en sitio se entrega a la red donde la distribuidora lo autorice.",
   "export_load_below": "La potencia de los inversores ({ac} kW) supera la demanda de la carga ({load} kW): mientras la carga opera, lo que no se consume en sitio se entrega a la red donde la distribuidora lo autorice.",
-  "superseded": "Configuraciones sin utilidad para este generador, no comparadas: {ids}."
+  "export_limit_declared": " El límite de inyección declarado es de {limit} kW: lo entregado a la red no puede superarlo, y el controlador de inyección que lo hace cumplir no está especificado.",
+  "boost_caveat": " (sensibilidad sobre el perfil del día medio: no es una garantía, el pico de diseño supera la potencia de alterna y el recorte en los picos no está cuantificado)",
+  "superseded": "Configuraciones sin utilidad para este generador, no comparadas: {ids}.",
+  "peak_condition_above": "En la condición de pico de diseño (celda a {cell} °C y {irradiance} W/m², sin pérdidas) el generador entrega {peak} kW en continua, por encima de los {ac} kW de potencia de alterna; el límite de entrada de continua de los inversores es de {dc_max} kW. El recorte anual de {clipping} % procede de perfiles horarios del día medio de cada mes, que no contienen los picos, y por tanto subestima el recorte en los picos: este no está cuantificado.",
+  "peak_condition_within": "En la condición de pico de diseño (celda a {cell} °C y {irradiance} W/m², sin pérdidas) el generador entrega {peak} kW en continua, sin superar los {ac} kW de potencia de alterna; el límite de entrada de continua de los inversores es de {dc_max} kW. El recorte anual de {clipping} % procede de perfiles horarios del día medio de cada mes, que no contienen los picos.",
+  "clipping_peak_open": "El recorte anual de energía con la configuración adoptada es de {clipping} % sobre el perfil del día medio; como el pico de diseño supera la potencia de alterna, el recorte en los picos no está cuantificado y no se afirma que sea despreciable.",
+  "peak_clipping_open": "Recorte anual calculado con perfiles del día medio; la potencia de continua en el pico ({peak} kW) supera la potencia de alterna ({ac} kW): el recorte en los picos no está cuantificado.",
+  "sensitivity_headers": [
+    "Relación DC/AC objetivo",
+    "Inversores",
+    "Potencia AC (kW)",
+    "Relación DC/AC resultante",
+    "Dentro del límite de entrada DC",
+    "Energía AC anual, base del día medio (kWh)",
+    "Pérdida por recorte (%)",
+    "Adoptada"
+  ],
+  "sensitivity_yes": "Sí",
+  "sensitivity_no": "No",
+  "sensitivity_adopted": "Adoptada",
+  "sensitivity_none": "-",
+  "protection_labels": {"anti_islanding": "Referencia de ensayo antiisla", "dc_rcd": "Tipo de dispositivo de corriente diferencial en CC"},
+  "anti_islanding_open": "No se declara la referencia de ensayo antiisla del inversor adoptado ({model}): debe tomarse de su hoja de datos, y hasta entonces la redacción de la protección se apoya en el texto genérico.",
+  "dc_rcd_open": "No se declara el tipo de dispositivo de corriente diferencial en CC del inversor adoptado ({model}): debe tomarse de su hoja de datos."
 }

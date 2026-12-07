@@ -25,7 +25,8 @@ class Results:
 def gather(r):
     degradation = r["production.degradation"]
     return domain.Plant(r["layout.dc_power"], r["production.annual"], degradation["first_year_pct"],
-                        degradation["annual_pct"], degradation["years"])
+                        degradation["annual_pct"], degradation["years"],
+                        r.get("energy.curtailed", {}).get("kwh"))
 
 
 class EconomicEvaluationModule(Module):

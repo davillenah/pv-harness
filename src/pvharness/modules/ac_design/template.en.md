@@ -4,8 +4,6 @@
 
 @@CLAUSE_BOARD@@
 
-@@CLAUSE_EARTH_INTRO@@
-
 @@CLAUSE_RESULT@@
 
 # Design data
@@ -26,10 +24,6 @@
 
 The design of an AC feeder is based on the current it must carry, the installation conditions and the behaviour of the protections under overload and short circuit.
 
-## Purpose of the methodology
-
-@@CLAUSE_EARTH_METHOD@@
-
 ## General sequence
 
 The calculation sequence adopted is the following:
@@ -39,8 +33,6 @@ The calculation sequence adopted is the following:
 ::: {custom-style="Anexo"}
 Figure 1. Calculation sequence of the AC electrical design.
 :::
-
-@@CLAUSE_EARTH_SEQUENCE@@
 
 ## Variables used
 
@@ -53,8 +45,6 @@ Figure 1. Calculation sequence of the AC electrical design.
 | $R$ | Conductor resistance at 90 °C | Ω/km |
 | $L$ | Feeder length | m |
 | $\Delta V$ | Voltage drop | V, % |
-| $R_A$ | Earth electrode resistance of exposed conductive parts | Ω |
-| $I_{\Delta n}$ | Rated residual operating current | A |
 | $I_{cc}$ | Prospective short-circuit current | kA |
 
 ## Models and criteria adopted
@@ -80,7 +70,7 @@ $$ \Delta V = @@DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \
 This report defines the AC design between the inverters and the load switchboard. It does not include:
 
 - the main load (@@LOAD@@);
-- the utility service entrance and metering;
+- the metering equipment and service line of the utility (the current transformers at the service entrance that measure the exchange are sized in this report);
 @@CLAUSE_STORAGE@@
 - the DC side.
 
@@ -119,10 +109,6 @@ Figure 3. @@CLAUSE_DIAGRAM@@.
 
 @@CLAUSE_NOTE@@
 
-## Residual current protection
-
-@@CLAUSE_EARTH_RCD@@
-
 ## Short circuit
 
 A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the breaking capacity of the upstream protective device of the switchboard @@CLAUSE_ICC_SOURCE@@. It is a conservative assumption and not the short-circuit current available at the connection point, which must be requested from the utility or calculated with the service entrance data; if it proved higher, the breaking capacities must be reviewed. The inverter and generation circuit breakers are selected with a breaking capacity of not less than @@ICC@@ kA. The contribution of the inverters is limited (about @@ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
@@ -131,12 +117,13 @@ A prospective short-circuit current of @@ICC@@ kA is adopted, equal to the break
 
 @@METERING@@
 
-## Earthing
+## Protective conductors and surge protection
 
 @@CLAUSE_EARTH_GRID@@
 @@CLAUSE_EARTH_BONDING@@
-@@CLAUSE_EARTH_FAULT@@
 - Type II surge arresters in the generation switchboard.
+
+@@CLAUSE_EARTH_REF@@
 
 ## Cable routing
 
@@ -147,7 +134,7 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 | **Parameter** | **Value** |
 |---|---|
 | Feeder per inverter | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ @@CLAUSE_EARTH_DEVICE@@ |
+| Protection per inverter | @@POLES@@ circuit breaker @@BREAKER@@ A, curve @@CURVE@@ |
 | Maximum voltage drop | @@DV_PCT@@ % |
 | Metering | @@CT_COUNT@@ CT @@CT@@ A at the service entrance |
 @@CLAUSE_FLOW@@
@@ -198,5 +185,3 @@ The feeders run in metal cable tray from the inverters at +@@INVERTER_HEIGHT@@ m
 | $R$ | Conductor resistance | Ω/km |
 | $L$ | Feeder length | m |
 | $\Delta V$ | Voltage drop | % |
-| $R_A$ | Earth electrode resistance | Ω |
-| $I_{\Delta n}$ | Rated residual operating current | A |

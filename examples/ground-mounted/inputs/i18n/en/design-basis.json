@@ -7,7 +7,8 @@
     "requirement": "Three-phase 400 V, 50 Hz",
     "short": "Three-phase 400 V, 50 Hz",
     "specification": "3Ph+N 400 V, 50 Hz",
-    "board": "3Ph+N 400 V"
+    "board": "3Ph+N 400 V",
+    "export_limit_source": "utility connection-conditions letter (fictitious example data)"
   },
   "load": {
     "name": "Site demand",

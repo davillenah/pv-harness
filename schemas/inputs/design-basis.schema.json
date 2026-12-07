@@ -1,243 +1,236 @@
 {
-  "title": "design-basis inputs",
-  "type": "object",
-  "properties": {
-    "geometry": {
-      "type": "object",
-      "properties": {
-        "available_length_m": {
-          "type": "number"
-        },
-        "available_width_m": {
-          "type": "number"
-        },
-        "max_overhang_per_side_m": {
-          "type": "number"
-        },
-        "max_rows": {
-          "type": "number"
-        },
-        "module_gap_m": {
-          "type": "number"
-        },
-        "modules_removed_for_structure": {
-          "type": "number"
-        },
-        "mounting_type": {
-          "type": "string"
-        },
-        "structure_allowance": {
-          "type": "object",
-          "properties": {
-            "end_clearance_min_m": {
-              "type": "number"
-            },
-            "expansion_break_gap_m": {
-              "type": "number"
-            },
-            "rail_segment_max_m": {
-              "type": "number"
-            },
-            "walkway_count": {
-              "type": "number"
-            },
-            "walkway_width_m": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "end_clearance_min_m",
-            "expansion_break_gap_m",
-            "rail_segment_max_m",
-            "walkway_count",
-            "walkway_width_m"
-          ],
-          "additionalProperties": false
-        },
-        "row_spacing": {
-          "type": "object",
-          "properties": {
-            "no_shade_hours": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "no_shade_hours"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "available_length_m",
-        "available_width_m",
-        "max_overhang_per_side_m",
-        "max_rows",
-        "module_gap_m",
-        "modules_removed_for_structure",
-        "mounting_type",
-        "structure_allowance"
-      ],
-      "additionalProperties": false
+ "title": "Inputs of design-basis",
+ "type": "object",
+ "properties": {
+  "conditions": {
+   "type": "object",
+   "properties": {
+    "alternative_voltage_v": {
+     "type": "number"
     },
-    "conditions": {
-      "type": "object",
-      "properties": {
-        "alternative_voltage_v": {
-          "type": "number"
-        },
-        "ambient_max_c": {
-          "type": "number"
-        },
-        "ambient_min_c": {
-          "type": "number"
-        },
-        "cold_cell_temperature_c": {
-          "type": "number"
-        },
-        "current_factor": {
-          "type": "number"
-        },
-        "irradiance_w_m2": {
-          "type": "number"
-        },
-        "load_safety_factor": {
-          "type": "number"
-        },
-        "peak_irradiance_w_m2": {
-          "type": "number"
-        },
-        "system_voltage_v": {
-          "type": "number"
-        },
-        "voc_irradiance_margin_pct": {
-          "type": "number"
-        },
-        "inverter_vdc_max_v": {
-          "type": "number"
-        },
-        "design_load_front_pa": {
-          "type": "number"
-        },
-        "design_load_rear_pa": {
-          "type": "number"
-        },
-        "mounting_temperature_rise_c": {
-          "type": "number"
-        },
-        "nmot_ambient_c": {
-          "type": "number"
-        },
-        "nmot_irradiance_w_m2": {
-          "type": "number"
-        },
-        "stc_cell_c": {
-          "type": "number"
-        },
-        "thermal_model": {
-          "type": "string"
-        },
-        "thermal_set": {
-          "type": "string"
-        },
-        "wind_speed_m_s": {
-          "type": "number"
-        },
-        "thermal_coefficients": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "alternative_voltage_v",
-        "ambient_max_c",
-        "ambient_min_c",
-        "cold_cell_temperature_c",
-        "current_factor",
-        "irradiance_w_m2",
-        "load_safety_factor",
-        "peak_irradiance_w_m2",
-        "system_voltage_v"
-      ],
-      "additionalProperties": false
+    "ambient_max_c": {
+     "type": "number"
     },
-    "country": {
-      "type": "string"
+    "ambient_min_c": {
+     "type": "number"
     },
-    "grid": {
-      "type": "object",
-      "properties": {
-        "board": {
-          "type": "string"
-        },
-        "export_limit_kw": {
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "export_response_s": {
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "line_voltage_v": {
-          "type": "number"
-        },
-        "requirement": {
-          "type": "string"
-        },
-        "short": {
-          "type": "string"
-        },
-        "specification": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "board",
-        "line_voltage_v",
-        "requirement",
-        "short",
-        "specification"
-      ],
-      "additionalProperties": false
+    "cold_cell_temperature_c": {
+     "type": "number"
     },
-    "load": {
-      "type": "object",
-      "properties": {
-        "efficiency": {
-          "type": "number"
-        },
-        "name": {
-          "type": "string"
-        },
-        "power_factor": {
-          "type": "number"
-        },
-        "power_kw": {
-          "type": "number"
-        },
-        "short_name": {
-          "type": "string"
-        },
-        "voltage_range_v": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
-        }
-      },
-      "required": [
-        "name",
-        "power_kw",
-        "short_name"
-      ],
-      "additionalProperties": false
+    "current_factor": {
+     "type": "number"
+    },
+    "design_load_front_pa": {
+     "type": "number"
+    },
+    "design_load_rear_pa": {
+     "type": "number"
+    },
+    "inverter_vdc_max_v": {
+     "type": "number"
+    },
+    "irradiance_w_m2": {
+     "type": "number"
+    },
+    "load_safety_factor": {
+     "type": "number"
+    },
+    "mounting_temperature_rise_c": {
+     "type": "number"
+    },
+    "nmot_ambient_c": {
+     "type": "number"
+    },
+    "nmot_irradiance_w_m2": {
+     "type": "number"
+    },
+    "peak_irradiance_w_m2": {
+     "type": "number"
+    },
+    "stc_cell_c": {
+     "type": "number"
+    },
+    "system_voltage_v": {
+     "type": "number"
+    },
+    "thermal_coefficients": {
+     "type": "object"
+    },
+    "thermal_model": {
+     "type": "string"
+    },
+    "thermal_set": {
+     "type": "string"
+    },
+    "voc_irradiance_margin_pct": {
+     "type": "number"
+    },
+    "wind_speed_m_s": {
+     "type": "number"
     }
+   },
+   "additionalProperties": false,
+   "required": [
+    "alternative_voltage_v",
+    "ambient_max_c",
+    "ambient_min_c",
+    "cold_cell_temperature_c",
+    "current_factor",
+    "irradiance_w_m2",
+    "load_safety_factor",
+    "peak_irradiance_w_m2",
+    "system_voltage_v"
+   ]
   },
-  "required": [
-    "conditions",
-    "geometry"
-  ],
-  "additionalProperties": false
+  "country": {
+   "type": "string"
+  },
+  "geometry": {
+   "type": "object",
+   "properties": {
+    "available_length_m": {
+     "type": "number"
+    },
+    "available_width_m": {
+     "type": "number"
+    },
+    "max_overhang_per_side_m": {
+     "type": "number"
+    },
+    "max_rows": {
+     "type": "number"
+    },
+    "module_gap_m": {
+     "type": "number"
+    },
+    "modules_removed_for_structure": {
+     "type": "number"
+    },
+    "mounting_type": {
+     "type": "string"
+    },
+    "row_spacing": {
+     "type": "object",
+     "properties": {
+      "no_shade_hours": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "no_shade_hours"
+     ]
+    },
+    "structure_allowance": {
+     "type": "object",
+     "properties": {
+      "end_clearance_min_m": {
+       "type": "number"
+      },
+      "expansion_break_gap_m": {
+       "type": "number"
+      },
+      "rail_segment_max_m": {
+       "type": "number"
+      },
+      "walkway_count": {
+       "type": "number"
+      },
+      "walkway_width_m": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "end_clearance_min_m",
+      "expansion_break_gap_m",
+      "rail_segment_max_m",
+      "walkway_count",
+      "walkway_width_m"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "available_length_m",
+    "available_width_m",
+    "max_overhang_per_side_m",
+    "max_rows",
+    "module_gap_m",
+    "modules_removed_for_structure",
+    "mounting_type",
+    "structure_allowance"
+   ]
+  },
+  "grid": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string"
+    },
+    "export_limit_kw": {},
+    "export_limit_source": {
+     "type": "string"
+    },
+    "export_response_s": {},
+    "line_voltage_v": {
+     "type": "number"
+    },
+    "requirement": {
+     "type": "string"
+    },
+    "short": {
+     "type": "string"
+    },
+    "specification": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "board",
+    "line_voltage_v",
+    "requirement",
+    "short",
+    "specification"
+   ]
+  },
+  "load": {
+   "type": "object",
+   "properties": {
+    "efficiency": {
+     "type": "number"
+    },
+    "name": {
+     "type": "string"
+    },
+    "power_factor": {
+     "type": "number"
+    },
+    "power_kw": {
+     "type": "number"
+    },
+    "short_name": {
+     "type": "string"
+    },
+    "voltage_range_v": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "power_kw",
+    "short_name"
+   ]
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "conditions",
+  "geometry"
+ ]
 }

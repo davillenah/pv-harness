@@ -51,19 +51,19 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 ## Commands
 | Purpose | Command |
 |---|---|
-| Run a project | `python harness.py run projects/<project> [--lang en] [--offline]` |
+| Run a project | `python harness.py run ../00-projects/<project>/<language>/photovoltaic [--lang en] [--offline]` |
 | Tests | `python -m unittest discover -s tests -t .` |
 | Update golden files, on purpose | `python -m tests.golden.update` |
 | Check that nothing private would be published | `python tools/check_privacy.py` |
-| Export the design for another harness | `python harness.py handoff projects/<project> --profile cad-bim` |
-| Regenerate input schemas | `python harness.py schemas projects/<project>` |
+| Export the design for another harness | `python harness.py handoff ../00-projects/<project>/<language>/photovoltaic --profile cad-bim` |
+| Regenerate input schemas | `python harness.py schemas ../00-projects/<project>/<language>/photovoltaic` |
 | List the private documents to be studied | `python harness.py library` |
 | Find data extracted from standards | `python harness.py standards search <words>` |
 | Create a blank project | `python harness.py new <directory> [--from <project>] [--system off-grid]` |
-| Run a numbered simulation for the user (both languages) | `python harness.py simulate projects/<project> [--offline]` |
-| Revise a simulation inside its own folder | `python harness.py simulate projects/<project> --revise NNN [--reason "..."]` |
-| Show, record or decide the council proposal | `python harness.py council projects/<project> [propose <file> \| decide accepted]` |
-| Tell whether the documents may be issued | `python harness.py status projects/<project>` |
+| Run a numbered simulation for the user (both languages) | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic [--offline]` |
+| Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic --revise NNN [--reason "..."]` |
+| Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/<language>/photovoltaic [propose <file> \| decide accepted]` |
+| Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/<language>/photovoltaic` |
 
 ## Languages
 Spanish is the default. Every language has its own `template.<language>.md` (`template.es.md`, `template.en.md`) and `inputs/i18n/en/`. See `docs/architecture.md`.

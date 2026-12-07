@@ -5,6 +5,7 @@ from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.modules.array_layout import context, domain, figures, parameters, plan, record
 from pvharness.modules.array_layout.presenter import Presenter
+from pvharness.shared import inverter_position
 from pvharness.shared.geometry import row_depth_and_step
 
 
@@ -53,7 +54,12 @@ class ArrayLayoutModule(Module):
                 Output("layout.overhang_per_side", result.overhang_m, "m"),
                 Output("layout.high_edge_rise", study.high_edge_rise_m, "m"),
                 Output("layout.module_area", adopted.module_area_m2, "m2"),
-                *design_data(results)]
+                *design_data(results), *self._inverter(p)]
+
+    @staticmethod
+    def _inverter(p):
+        position = p.inverter_position
+        return [] if position is None else [Output("layout.inverter_position", inverter_position.publish(position), "-", "input")]
 
     def markers(self, p, results):
         return Presenter(p, results.context, results.study, results.plan).markers()

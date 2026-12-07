@@ -25,9 +25,31 @@ class System:
     ac_kw: float
     clipping_pct: float
     clipping_boost_pct: float
-    peak_dc_kw: float
+    peak_dc_kw: float  # array at the design peak condition (cold cell, peak irradiance), not a mean-day profile peak
     peak_dc_boost_kw: float
     rows_loss_pct: object = None  # shade between rows, when a study of it exists
+    export_limit_kw: object = None  # declared export limit, when the project exports and declares one
+    curtailed_pct: object = None  # share of the inverter output an export limit cuts, from the mean-day profiles
+
+
+@dataclass(frozen=True)
+class Curtailment:
+    """Energy an export limit cuts off. The share comes from the mean-day hourly profiles of the inverter study."""
+    limit_kw: float
+    without_kwh: float
+    curtailed_kwh: float
+    curtailed_pct: float
+
+    @property
+    def with_kwh(self):
+        return self.without_kwh - self.curtailed_kwh
+
+
+def curtailment(system, energy):
+    """The annual production before degradation, with and without the export limit, or None when no limit applies."""
+    if system.export_limit_kw is None or system.curtailed_pct is None:
+        return None
+    return Curtailment(system.export_limit_kw, energy, energy * system.curtailed_pct / 100, system.curtailed_pct)
 
 
 @dataclass(frozen=True)
@@ -52,6 +74,7 @@ class Study:
     accumulated: float
     self_use: dict
     capacity_factor_pct: float
+    curtailment: object = None
 
     @property
     def best_month(self):
@@ -80,10 +103,21 @@ def fixed_losses(parameters, system):
     return tuple((name, value) for name, value in found if value is not None)
 
 
-def used_fraction(window_h, months, energy):
-    """Share of the energy produced inside a window centred on noon, with a sinusoidal day."""
-    used = sum(e * min(1.0, math.sin(math.pi * min(window_h, m["N"]) / (2 * m["N"])))
-               for e, m in zip(energy, months))
+def peak_limited(system):
+    """True when the array at the boosted peak delivers more AC power than the inverters can hand over."""
+    return system.peak_dc_boost_kw * system.inverter_efficiency * (1 - system.ac_loss_pct / 100) > system.ac_kw
+
+
+def used_fraction(window_h, months, energy, load_kw=None):
+    """Share of the energy produced that a load takes inside a window centred on noon, with a sinusoidal day.
+
+    The energy produced inside the window is capped, month by month, by what the load can take in it: its power
+    times the hours of the window times the days of the month. Without a load power the cap does not apply.
+    """
+    used = 0.0
+    for e, m in zip(energy, months):
+        inside = e * min(1.0, math.sin(math.pi * min(window_h, m["N"]) / (2 * m["N"])))
+        used += inside if load_kw is None else min(inside, load_kw * window_h * m["days"])
     return used / sum(energy)
 
 
@@ -103,7 +137,7 @@ def coverage(demand, efficiency, energy_kwh):
     return Coverage(low, high, min(1.0, energy_kwh / high) * 100, min(1.0, energy_kwh / low) * 100)
 
 
-def run(parameters, system):
+def run(parameters, system, load_kw=None):
     months = system.months
     fixed = fixed_losses(parameters, system)
     constant = math.prod(1 - value / 100 for _, value in fixed)
@@ -129,5 +163,5 @@ def run(parameters, system):
         energy, sum(before) / ideal, energy / ideal, sum(m["HT"] * m["days"] for m in months),
         energy / system.kwp, thermal_yearly * 100, effective(system.peak_dc_kw), effective(system.peak_dc_boost_kw),
         sigma, {name: energy * (1 - z * sigma / 100) for name, z in parameters.exceedance}, yearly, sum(yearly),
-        {w: used_fraction(w, months, energy_months) for w in parameters.use.windows_h},
-        energy / (system.ac_kw * HOURS_PER_YEAR) * 100)
+        {w: used_fraction(w, months, energy_months, load_kw) for w in parameters.use.windows_h},
+        energy / (system.ac_kw * HOURS_PER_YEAR) * 100, curtailment(system, energy))

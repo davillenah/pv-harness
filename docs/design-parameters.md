@@ -11,12 +11,15 @@ Wording may quote results with `{name}` fields.
 | `shading-wallace` | `band_declinations_deg`, `reference_table` and `validation.table` (14 columns, 4 bands), `validation.vertices`, `module_groups`, `highlight_heights_m` (two, both studied by `shading`) |
 | `design-basis` | `geometry`, `conditions` (see the tables of `module-fit` and `module-selection` below, which describe them), `country`, `grid`, `load` (the last three optional) |
 | `inverter-selection` | `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
-| `dc-design` | `inverter_position`, `cable` (sections, ampacity, temperature factor, drop limit) |
-| `ac-design` | `feeder`, `protection`, `metering`, `earthing_system`, `nominal_voltage_v` |
+| `dc-design` | `cable` (sections, ampacity, temperature factor, drop limit); `inverter_position` only as a fallback when the layout does not declare one |
+| `site-loads-foundations` | all sections optional; each declared design value carries its source: `snow` (`design_load_pa`, `source`), `corrosion` (`category`, `source`, `materials[]` of `part` and `material`), `foundation` (`kind`, `zones[]` with `name`, `installed`, `tested`, optional `tension_test_kn`, `lateral_test_kn`; optional `design_uplift_kn`, `design_lateral_kn` with `design_actions_source`; optional `action_factor` with `action_factor_source`), `water` (`drainage`, optional `flood_level_m` with `flood_level_source`, `live_height_m`, `freeboard_m`), `dynamic` (optional `lowest_frequency_hz`, `threshold_hz` with `threshold_source`, `response_name` and `response_value` with `response_source`; no response value without its source). The module capacity comes from `pv_module.mechanical` and `design.conditions.load_safety_factor`; nothing is assumed, a missing value is an open matter |
+| `inverter-selection` (optional, per inverter) | `anti_islanding_reference` and `dc_rcd_type`: short texts copied from the data sheet (1 to 120 characters); printed in the memo when declared, an open matter for the adopted inverter when not |
+| `earthing-protection` | `earthing_system`, `rcd_ma`, `touch_voltage_v`, `required_earth_resistance_ohm` (optional) |
+| `ac-design` | `feeder`, `protection` (breakers, curve, short circuit), `metering`, `nominal_voltage_v` |
 | `sizing-production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
 | `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
 | `design-basis` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
-| `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
+| `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared; optional `grid.export_limit_source` (text of 1 to 200 characters, the document the limit comes from) is printed with the limit, and without it the report says the source is not declared and the export-limit open matter says so. An exporting project always keeps an open matter in `ac-design` for the export controller with fail-safe limit, which no input specifies. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
 | `sizing-production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
 | `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
 | `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
@@ -93,6 +96,8 @@ The allowance values are preliminary engineering judgement; confirm them with th
 |---|---|---|
 | `reference_module.length_m`, `width_m`, `power_w` | m, m, Wp | smaller module of option C |
 
+`inverter_position` (optional): `ratio_of_length` (0 to 1 along the reference structure from its start), `description`, `height_m`. The layout owns where the inverters stand and publishes `layout.inverter_position`; `dc-design` reads it for the DC cable length.
+
 Structure, module and configuration are received from earlier modules.
 
 ## wind-action
@@ -134,7 +139,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `protection`, `cable` | Margin and ratings of the protection; length, resistivity, drop limit and conductor options. |
 
 ## Supply checks (optional)
-`ac-design.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
+`earthing-protection.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
 `ac-design.fault_voltage_factor` and `ac-design.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |
 |---|---|
@@ -146,6 +151,8 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 `project.json` may set `synthetic_data: true`: every report then says its data is invented and stays open.
 
 `inverter-selection.min_dc_ac` (optional): a configuration below this DC/AC ratio is not eligible. Without it, an adopted configuration with a ratio below 1 stays an open matter. A configuration that removes modules the same inverters could take is left out of the comparison and named in a warning.
+
+`inverter-selection.sensitivity_ratios` (optional): increasing DC/AC ratios (0.5 to 2) of the sensitivity table; default 1.10, 1.15, 1.20, 1.25, 1.30. Each ratio is met with a whole number of the adopted inverter model.
 
 `solar-resource`: one generic wording per language, with no clauses by installation or country. `project.site_image` (optional) names a project image of the site in the assets of the module; the azimuth figure and the sequence diagram are drawn by the harness. A project may replace any generic sentence in `output_text.clauses` (`azimuth_basis`, `azimuth_scope`, `local_reference`, `mount_height`, `source_basis`, `source_comparison`, `tilt_choice`, `tilt_reason`).
 

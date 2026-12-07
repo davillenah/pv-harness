@@ -73,6 +73,42 @@ class Presenter:
             "SIG_YEAR": number(p.uncertainty_pct["variability_pct"], 1),
         }
 
+    def _boost_comment(self, clipped, system):
+        """The annual clipping comes from mean-day profiles: at the peak the AC power may still be the limit."""
+        if domain.peak_limited(system):
+            return wording.words()["boost_peak_limited"]
+        return self._say("boost_clipped" if clipped else "boost_none", clipping=number(system.clipping_boost_pct, 1))
+
+    def _obstacles_declared(self):
+        """Names the declared obstacles only when the shading study had some to evaluate."""
+        r = self.context.requirements
+        declared = r.get("shading.obstacle_basis") != "not-evaluated" and "shading.obstacle_loss" in r
+        return wording.words()["obstacles_declared"] if declared else ""
+
+    def _curtailment(self):
+        """With and without the export limit; nothing is said when the project declares no limit."""
+        found = self.study.curtailment
+        if found is None:
+            return ""
+        return "\n\n" + wording.words()["curtailment"].format(
+            limit=compact(found.limit_kw), without=grouped(found.without_kwh), with_limit=grouped(found.with_kwh),
+            curtailed=grouped(found.curtailed_kwh), pct=number(found.curtailed_pct, 1))
+
+    def _surplus_limit(self):
+        """Clause of the surplus text: the export limit and the curtailed share, when the project declares a limit."""
+        found = self.study.curtailment
+        if found is None:
+            return ""
+        return wording.words()["surplus_limited"].format(
+            limit=compact(found.limit_kw), curtailed=grouped(found.curtailed_kwh), pct=number(found.curtailed_pct, 1))
+
+    def _degradation_note(self):
+        """Says what year 1 of the degradation table is: the P50 production with the first-year degradation applied."""
+        degradation, study = self.p.degradation, self.study
+        return wording.words()["degradation_note"].format(
+            energy=grouped(study.energy), first=compact(degradation.first_year_pct),
+            annual=compact(degradation.annual_pct), year1=grouped(study.yearly[0]))
+
     def markers(self):
         study, system = self.study, self.context.system
         load = self.context.requirements.get("load.profile")
@@ -83,13 +119,15 @@ class Presenter:
             "SIGMA": number(study.sigma_pct, 1), "PEAK_DC_KW": number(system.peak_dc_kw, 1),
             "EFFECTIVE_KW": number(study.effective_ac_kw, 1),
             "EFFECTIVE_BOOST_KW": number(study.effective_boost_kw, 1),
-            "BOOST_COMMENT": self._say("boost_clipped" if clipped else "boost_none",
-                                       clipping=number(system.clipping_boost_pct, 1)),
+            "OBSTACLES_DECLARED": self._obstacles_declared(),
+            "BOOST_COMMENT": self._boost_comment(clipped, system),
             "ACCUMULATED_KWH": grouped(study.accumulated),
             "AVERAGE_KWH": grouped(study.accumulated / self.p.degradation.years),
             "LAST_YEAR_KWH": grouped(study.yearly[-1]),
             "CAPACITY_FACTOR": number(study.capacity_factor_pct, 1),
             "LOAD_COMMENT": self._load_comment(load, system),
+            "CURTAILMENT": self._curtailment(), "SURPLUS_LIMIT": self._surplus_limit(),
+            "DEGRADATION_NOTE": self._degradation_note(),
         }
         for part in (self._inputs(), self._months(), self._tables()):
             values.update(part)

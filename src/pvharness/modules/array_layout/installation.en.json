@@ -4,10 +4,10 @@
     "fallback": "existing-structure",
     "options": {
       "existing-structure": {
-        "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the structure, which are input data for the wind and shading calculations, inverter selection and electrical design.",
+        "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the structure.",
         "DATA_INTRO": "The input data are the dimensions of the reference structure or of the areas defined for the project, the orientation of the array and the dimensions of the adopted module.",
         "AVAILABLE_HEADING": "## Available structure",
-        "AVAILABLE_ROWS": "| Structure length | {AVAILABLE_LENGTH} m | Client |\n| Structure width | {AVAILABLE_WIDTH} m | Client |\n| Strip area | {STRIP_AREA} m² | Calculation |",
+        "AVAILABLE_ROWS": "| Structure length | {AVAILABLE_LENGTH} m | Client |\n| Structure width | {AVAILABLE_WIDTH} m | Client |\n| Strip area | {STRIP_AREA} m² | Calculation |\n| Mounting type | {MOUNTING_TYPE} | Design basis |",
         "METHOD_GOAL": "The placement determines how many modules fit along the structure and how far they overhang its width, according to the chosen arrangement.",
         "METHOD_OBJECTIVE": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available structure.",
         "VARIABLE_SIZES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |\n| $a$, $b$ | Module sides parallel and transverse to the structure | m |",
@@ -22,10 +22,10 @@
         "ANNEX_VARIABLES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |"
       },
       "ground": {
-        "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the available area, which are input data for the wind and shading calculations, inverter selection and electrical design.",
+        "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the available area.",
         "DATA_INTRO": "The input data are the dimensions of the reference area or of the areas defined for the project, the orientation of the array and the dimensions of the adopted module.",
         "AVAILABLE_HEADING": "## Available area",
-        "AVAILABLE_ROWS": "| Area length | {AVAILABLE_LENGTH} m | Design basis |\n| Area width | {AVAILABLE_WIDTH} m | Design basis |\n| Area | {STRIP_AREA} m² | Calculation |",
+        "AVAILABLE_ROWS": "| Area length | {AVAILABLE_LENGTH} m | Design basis |\n| Area width | {AVAILABLE_WIDTH} m | Design basis |\n| Area | {STRIP_AREA} m² | Calculation |\n| Mounting type | {MOUNTING_TYPE} | Design basis |",
         "METHOD_GOAL": "The placement determines how many rows fit in the area, how many modules fit along each row and how far they overhang its width, according to the chosen arrangement.",
         "METHOD_OBJECTIVE": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available area.",
         "VARIABLE_SIZES": "| $L$ | Area length | m |\n| $W$ | Area width | m |\n| $a$, $b$ | Module sides parallel and transverse to the rows | m |",
@@ -44,6 +44,7 @@
   "module:wind-action": {
     "options": {
       "present": {
+        "RESULT_CONSUMERS": "These results are input data for the wind and shading calculations, inverter selection and electrical design.",
         "WIND_TILT_INPUT": "The tilt is taken as input and is validated in the wind action study (report FV-MC-04).",
         "WIND_TILT_CHECK": "; the tilt is validated against wind in the wind action study (report FV-MC-04).",
         "WIND_EDGES": "Its fixing and the effect of wind on the edges are analysed in the wind action study (report FV-MC-04).",
@@ -51,6 +52,7 @@
         "WIND_PENDING": "The verification of the tilt and of the wind resistance is pending (report FV-MC-04); if it is not met, the placement must be reviewed starting from this report."
       },
       "absent": {
+        "RESULT_CONSUMERS": "These results are input data for the shading calculation, inverter selection and electrical design.",
         "WIND_TILT_INPUT": "The tilt is taken as input: the wind action study is not issued in this project.",
         "WIND_TILT_CHECK": "; the tilt is not validated against wind, because the wind action study is not issued in this project.",
         "WIND_EDGES": "Its fixing and the effect of wind on the edges are not analysed: the wind action study is not issued in this project.",

@@ -58,7 +58,7 @@ Figura 1. Secuencia de cálculo de la selección de los inversores.
 | $P_{DC}$ | Potencia del generador en STC | kWp |
 | $P_{AC}$ | Potencia nominal de alterna | kW |
 | $r$ | Relación DC/AC | - |
-| $G_T$ | Irradiancia en el plano del generador | kW/m² |
+| $G_T$ | Irradiancia en el plano del generador | W/m² |
 | $T_c$ | Temperatura de celda | °C |
 | $k_{DC}$ | Factor de pérdidas de continua | - |
 | $\eta$ | Rendimiento europeo del inversor | - |
@@ -89,7 +89,7 @@ Se estima el perfil horario medio de cada mes con el modelo de FV-MC-01 (inclina
 
 $$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
 
-con $k_{DC} = @@K_DC@@$ (suciedad, desajuste, cables de continua y otras pérdidas, de acuerdo con el criterio de proyecto) y un rendimiento del inversor de @@EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que se presenta también un caso con irradiancia instantánea @@BOOST_PCT@@ % mayor como cota superior del recorte.
+con $k_{DC} = @@K_DC@@$ (suciedad, desajuste, cables de continua y otras pérdidas, de acuerdo con el criterio de proyecto) y un rendimiento del inversor de @@EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que se presenta también un caso con irradiancia instantánea @@BOOST_PCT@@ % mayor como sensibilidad sobre el perfil del día medio: no es una cota superior del recorte en los picos.
 
 ## Alcance de la metodología
 
@@ -116,6 +116,14 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 Figura 2. Comparación entre las configuraciones de inversores analizadas.
 :::
 
+## Sensibilidad a la relación DC/AC
+
+La tabla evalúa el modelo de inversor adoptado con la cantidad de unidades que acerca la relación DC/AC a cada valor objetivo, con los mismos perfiles horarios del día medio de cada mes, multiplicados por los días del mes, que el recorte de la comparación. Se marca la configuración adoptada. Una cantidad entera de inversores no alcanza todas las relaciones objetivo, por lo que los objetivos que llevan a la misma cantidad de unidades comparten una fila.
+
+@@TABLE_SENSITIVITY@@
+
+La pérdida anual por recorte proviene de perfiles del día medio, que no contienen los picos de irradiancia: subestima el recorte en los picos y no debe leerse como la pérdida en el pico.
+
 ## Configuración adoptada
 
 @@ADOPTED_SENTENCE@@
@@ -125,10 +133,12 @@ Figura 2. Comparación entre las configuraciones de inversores analizadas.
 | Strings por inversor (módulos en serie) | @@PLAN@@ |
 | Relación DC/AC | @@RATIO@@ |
 | Corriente nominal de alterna, total | @@IAC_NOM@@ A (máx. @@IAC_MAX@@ A) |
-| Potencia máxima de entrada FV | @@UNIT_PDC_MAX@@ kW por inversor, utilizado al @@DC_USE_PCT@@ % |
+| Potencia máxima de entrada FV | @@UNIT_PDC_MAX@@ kW por inversor, utilizada al @@DC_USE_PCT@@ % |
 | Potencia de continua en frío y despejado | @@COLD_DC@@ kW por inversor (a @@COLD_CELL@@ °C y @@PEAK_IRRADIANCE@@ W/m², sin pérdidas), @@COLD_RELATION@@ de @@UNIT_PDC_MAX@@ kW |
 
 @@COLD_COMMENT@@
+
+@@PEAK_CONDITION@@
 
 ![Potencia de continua del día medio de diciembre y de junio frente a la capacidad de los inversores](./assets/daily_power_curve.png){ width=80% }
 
@@ -149,7 +159,7 @@ Figura 3. Potencia de continua del día medio de diciembre y de junio frente a l
 | Inversores | @@ADOPTED_INVERTERS@@ |
 | Potencia de alterna | @@AC_POWER@@ kW nominales (@@AC_POWER_MAX@@ kW máximos) |
 | Relación DC/AC | @@RATIO@@ |
-| Recorte anual de energía | @@CLIPPING@@ % (perfil medio); @@CLIPPING_BOOST@@ % (con irradiancia +@@BOOST_PCT@@ %) |
+| Recorte anual de energía | @@CLIPPING@@ % (perfil medio); @@CLIPPING_BOOST@@ % (con irradiancia +@@BOOST_PCT@@ %)@@BOOST_CAVEAT@@ |
 | Corriente nominal de alterna total | @@IAC_NOM@@ A |
 @@CLAUSE_DATA_ROWS@@
 
@@ -217,6 +227,6 @@ Figura 3. Potencia de continua del día medio de diciembre y de junio frente a l
 | $P_{DC}$ | Potencia del generador en STC | kWp |
 | $P_{AC}$ | Potencia nominal de alterna | kW |
 | $r$ | Relación DC/AC | - |
-| $G_T$ | Irradiancia en el plano | kW/m² |
+| $G_T$ | Irradiancia en el plano | W/m² |
 | $T_c$ | Temperatura de celda | °C |
 | $k_{DC}$ | Factor de pérdidas de continua | - |

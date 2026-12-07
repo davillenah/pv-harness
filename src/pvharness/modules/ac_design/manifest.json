@@ -19,14 +19,14 @@
     "dc.string_plan",
     "inverter.modules",
     "pv_module.datasheet",
-    "dc.inverter_height"
+    "dc.inverter_height",
+    "earthing.system",
+    "protection.rcd_ma"
   ],
-  "may_omit": ["ac.max_earth_resistance"],
   "publishes": [
     "ac.loss_pct",
     "ac.drop_max_pct",
     "ac.feeder",
-    "ac.max_earth_resistance",
     "ac.ct_ratio"
   ]
 }

@@ -39,7 +39,10 @@
     "short": "Trifásica 400 V, 50 Hz",
     "specification": "3F+N 400 V, 50 Hz",
     "line_voltage_v": 400,
-    "board": "3F+N 400 V"
+    "board": "3F+N 400 V",
+    "export_limit_kw": 40,
+    "export_response_s": 2,
+    "export_limit_source": "carta de condiciones de conexión de la distribuidora (dato ficticio de ejemplo)"
   },
   "load": {
     "name": "Consumo del establecimiento",

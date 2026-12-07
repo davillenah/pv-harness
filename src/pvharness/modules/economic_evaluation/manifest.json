@@ -13,6 +13,7 @@
     "production.annual",
     "production.degradation"
   ],
+  "optional": ["energy.curtailed"],
   "publishes": [
     "economics.evaluated",
     "economics.indicators"

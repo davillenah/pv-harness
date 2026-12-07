@@ -1,13 +1,18 @@
 {
   "project": {
     "site": "Example site",
-    "locality": "Example locality"
+    "locality": "Example locality",
+    "client": "Example client",
+    "province": "Example province",
+    "country": "Example country"
   },
   "location": {
     "time_zone_note": "UTC-4, example value"
   },
   "meteo": {
-    "ambient_temperature_source": "Synthetic example data"
+    "ambient_temperature_source": "Synthetic example data",
+    "source": "Synthetic example data",
+    "tool": "Synthetic data"
   },
   "output_text": {
     "month_short": [
@@ -68,5 +73,8 @@
       "adopted_label": "Adopted\nβ={tilt}°, A={azimuth}°\n{percent}%",
       "colorbar_label": "% of annual maximum"
     }
+  },
+  "reference_case": {
+    "station": "Example station"
   }
 }

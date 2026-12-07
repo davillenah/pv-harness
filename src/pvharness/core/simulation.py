@@ -46,9 +46,9 @@ COUNCIL_LABEL = {"es": "Consejo de soluciones", "en": "Solution council"}
 COUNCIL_KEY = "council"
 DEMANDS_KEY = "demands"
 DEMANDS_LABEL = {"es": "Exigencias vigentes", "en": "Demands in force"}
-UNMET_DEMAND = {"es": "Exigencia vigente no cumplida: {demand}{ids}",
+UNMET_DEMAND = {"es": "Exigencia vigente no cumplida (texto del consejo, en inglés): {demand}{ids}",
                 "en": "Demand in force, not met: {demand}{ids}"}
-UNVERIFIED_DEMAND = {"es": "Exigencia vigente, no verificada por el motor: {demand}{ids}",
+UNVERIFIED_DEMAND = {"es": "Exigencia vigente, no verificada por el motor (texto del consejo, en inglés): {demand}{ids}",
                      "en": "Demand in force, not verified by the engine: {demand}{ids}"}
 CHANGE_ID = re.compile(r"CHG-\d+")
 RECORD = "simulation.json"
@@ -307,9 +307,16 @@ def _simulation(number, target, reports, statuses):
     return Simulation(number, target, reports, statuses[DEFAULT], statuses)
 
 
-def _round(target, reason, statuses, number=None):
+ORIGINAL_RUN = "original run (old layout)"
+
+
+def _round(target, reason, statuses, revising=False):
+    """Append one round. A revision of a simulation that has no record yet (old layout) keeps round 1 for its
+    original run, so the numbers always grow."""
     path = target / INTERNAL / ROUNDS
     rounds = read_json(path) if path.is_file() else []
+    if revising and not rounds:
+        rounds.append(dict(round=1, date=None, reason=ORIGINAL_RUN))
     rounds.append(dict(round=len(rounds) + 1, date=datetime.date.today().isoformat(), reason=reason,
                        **_counts(statuses)))
     write_json(path, rounds)
@@ -388,7 +395,7 @@ def revise(project, registry, number, reason="", draw_figures=True, transport=No
                                       draw_figures, transport)
         (target / INTERNAL / COUNCIL_KEY).mkdir(exist_ok=True)
         _install(stage, target, record)
-        _round(target, reason, statuses)
+        _round(target, reason, statuses, revising=True)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     return _simulation(number, target, reports, statuses)

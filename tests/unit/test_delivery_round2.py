@@ -43,6 +43,12 @@ def reports(example, code, edit=None, modules=()):
         return pipeline, {r.module_id: r.blockers for r in done}, texts
 
 
+def undeclared(data):
+    """The ground example declares a fictitious export limit; this removes it to test the open matter."""
+    data["grid"].pop("export_limit_kw", None)
+    data["grid"].pop("export_response_s", None)
+
+
 def grid(**values):
     def change(data):
         data["grid"].update(values)
@@ -106,7 +112,7 @@ class ExportLimitTest(unittest.TestCase):
     def test_an_exporting_project_without_a_limit_makes_no_compliance_statement(self):
         for code, matter, claim in (("en", "export limit and the response time are not declared", "Not applicable"),
                                     ("es", "No se declaran el límite de inyección ni el tiempo de respuesta", "No aplica")):
-            _, blockers, texts = reports("ground-mounted", code)
+            _, blockers, texts = reports("ground-mounted", code, {"inputs/design-basis.json": undeclared})
             for module in ("inverter-selection", "ac-design"):
                 self.assertTrue([b for b in blockers[module] if matter in b], f"{code} {module}")
             self.assertNotIn(claim, texts["ac-design"])
@@ -120,7 +126,11 @@ class ExportLimitTest(unittest.TestCase):
             self.assertIn("2 s", texts[module])
 
     def test_a_limit_without_its_response_time_stays_open_and_names_it(self):
-        _, blockers, _ = reports("ground-mounted", "en", grid(export_limit_kw=40))
+        def limit_only(data):
+            undeclared(data)
+            data["grid"]["export_limit_kw"] = 40
+
+        _, blockers, _ = reports("ground-mounted", "en", {"inputs/design-basis.json": limit_only})
         self.assertTrue([b for b in blockers["ac-design"] if "response time" in b and "not declared" in b])
 
     def test_a_zero_export_project_is_unaffected(self):
@@ -138,6 +148,7 @@ class ExportLimitTest(unittest.TestCase):
 
     def test_the_limit_is_validated_and_published_only_when_declared(self):
         base = read_json(EXAMPLES / "ground-mounted" / "inputs" / "design-basis.json")
+        undeclared(base)
         self.assertNotIn("export_limit_kw", basis_parameters.parse(base).grid)
         declared = dict(base, grid=dict(base["grid"], export_limit_kw=25.5, export_response_s=2))
         self.assertEqual(basis_parameters.parse(declared).grid["export_limit_kw"], 25.5)

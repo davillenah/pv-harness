@@ -12,6 +12,7 @@ class Plant:
     first_year_pct: float
     annual_pct: float
     years: int
+    curtailed_kwh: float = None  # energy an export limit cuts per year, when the project declares one
 
 
 @dataclass(frozen=True)

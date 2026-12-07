@@ -1,0 +1,28 @@
+{
+  "mounting": {
+    "undeclared": "ground",
+    "fallback": "ground",
+    "options": {
+      "ground": {
+        "PURPOSE": "El objeto de este estudio es comparar las cargas del sitio y las condiciones del suelo declaradas para el proyecto con la capacidad del módulo adoptado y de las fundaciones: nieve, corrosión, ensayos de tracción y laterales de las fundaciones, drenaje, nivel de inundación y frecuencia natural de la estructura.",
+        "SUPPORT": "fundación",
+        "SUPPORT_TESTS": "Ensayos de tracción y laterales de las fundaciones"
+      },
+      "existing-structure": {
+        "PURPOSE": "El objeto de este estudio es comparar las cargas del sitio declaradas para el proyecto con la capacidad del módulo adoptado y del anclaje a la estructura existente: nieve, corrosión, ensayos de arrancamiento y corte del anclaje, drenaje, nivel de inundación y frecuencia natural de la estructura.",
+        "SUPPORT": "anclaje",
+        "SUPPORT_TESTS": "Ensayos de arrancamiento y corte del anclaje"
+      },
+      "flat-roof": {
+        "PURPOSE": "El objeto de este estudio es comparar las cargas del sitio declaradas para el proyecto con la capacidad del módulo adoptado y del anclaje o lastre sobre la cubierta: nieve, corrosión, ensayos de arrancamiento y corte del anclaje, drenaje de la cubierta, nivel de inundación y frecuencia natural de la estructura.",
+        "SUPPORT": "anclaje o lastre",
+        "SUPPORT_TESTS": "Ensayos de arrancamiento y corte del anclaje"
+      },
+      "pitched-roof": {
+        "PURPOSE": "El objeto de este estudio es comparar las cargas del sitio declaradas para el proyecto con la capacidad del módulo adoptado y de las fijaciones a la cubierta: nieve, corrosión, ensayos de arrancamiento y corte de la fijación, drenaje de la cubierta, nivel de inundación y frecuencia natural de la estructura.",
+        "SUPPORT": "fijación a la cubierta",
+        "SUPPORT_TESTS": "Ensayos de arrancamiento y corte de la fijación"
+      }
+    }
+  }
+}

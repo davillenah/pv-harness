@@ -39,9 +39,9 @@ def _drop_curve(parameters, context, study, directory):
 def system(parameters, context, study):
     return single_line.System(
         context.modules, context.module_power_w, context.strings, context.source.units, context.unit["pac_nom_kw"],
-        study.breaker_a, parameters.protection.rcd_ma, context.source.load_kw, parameters.nominal_voltage_v,
-        parameters.earthing_system, f"{study.ct_primary_a:g}/{parameters.metering.ct_secondary_a:g}",
-        context.connection == "zero-export", parameters.earthing_system != "IT", context.connection != "export")
+        study.breaker_a, context.rcd_ma, context.source.load_kw, parameters.nominal_voltage_v,
+        context.earthing_system, f"{study.ct_primary_a:g}/{parameters.metering.ct_secondary_a:g}",
+        context.connection == "zero-export", context.earthing_system != "IT", context.connection != "export")
 
 
 def draw(parameters, context, study, directory):

@@ -1,11 +1,10 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
-import math
 from pathlib import Path
 
 from pvharness.core import language
 from pvharness.core.formatting import compact, number
 from pvharness.core.storage import read_json
-from pvharness.modules.ac_design import checks, earthing
+from pvharness.modules.ac_design import checks
 from pvharness.shared import export_limit, phrases
 
 
@@ -29,11 +28,12 @@ class Presenter:
                     breaker=compact(study.breaker_a), main=compact(study.main_breaker_a),
                     units=context.source.units, ac=number(context.ac_power_kw, 0),
                     load=number(context.source.load_kw, 0), icc=compact(p.protection.short_circuit_ka),
-                    earthing=p.earthing_system, voltage=compact(p.nominal_voltage_v),
+                    earthing=context.earthing_system, voltage=compact(p.nominal_voltage_v),
                     current=number(study.load_current_a, 0),
                     efficiency=compact(round(context.source.load_efficiency * 100, 1)),
                     pf=number(context.source.load_power_factor),
-                    ct=f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}")
+                    ct=f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}",
+                    ct_count=phrases.by_phases(__file__, context.source.phases)["CT_COUNT"])  # same count as the table
 
     def markers(self):
         p, study, context = self.p, self.study, self.context
@@ -52,13 +52,11 @@ class Presenter:
             "DV_V": number(study.drop_v), "DV_PCT": number(study.drop_pct), "DV_LIMIT": common["limit"],
             "DROP_RESULT": self.text["yes" if study.drop_ok else "no"],
             "FEEDER_COMMENT": self._say("feeder_ok" if study.drop_ok else "feeder_fail", **common),
-            "BOARD_CONNECTION": self._say("board", **common), "EARTHING": p.earthing_system,
-            "RCD_MA": compact(p.protection.rcd_ma), "RCD_A": compact(p.protection.rcd_ma / 1000),
-            "TOUCH_V": compact(p.protection.touch_voltage_v),
-            "RA_MAX": str(math.floor(study.max_earth_resistance_ohm)) if earthing.family(p.earthing_system) == "TT" else "–", "ICC": common["icc"],
+            "BOARD_CONNECTION": self._say("board", **common), "EARTHING": context.earthing_system,
+            "ICC": common["icc"],
             "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common) + checks.export_metering(context.source, study.load_current_a),
             "CT": common["ct"], "ISOLATION": _isolation(context.source.units), "LINE_VOLTAGE": compact(context.source.line_voltage_v),
             "INVERTER_HEIGHT": compact(context.inverter_height_m),
             "CONCLUSION": self._say("conclusion_ok" if passed else "conclusion_fail", **common),
         }
-        return {**values, **earthing.markers(p.earthing_system, values)}
+        return values

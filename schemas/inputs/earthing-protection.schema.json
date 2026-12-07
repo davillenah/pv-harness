@@ -1,0 +1,21 @@
+{
+ "title": "Inputs of earthing-protection",
+ "type": "object",
+ "properties": {
+  "earthing_system": {
+   "type": "string"
+  },
+  "rcd_ma": {
+   "type": "number"
+  },
+  "touch_voltage_v": {
+   "type": "number"
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "earthing_system",
+  "rcd_ma",
+  "touch_voltage_v"
+ ]
+}

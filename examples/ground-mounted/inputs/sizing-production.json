@@ -129,7 +129,7 @@
       "Ventana diaria de consumo",
       "Energía aprovechada [%]",
       "Energía aprovechada [kWh/año]",
-      "Fuera de la ventana [kWh/año]"
+      "No aprovechada en sitio [kWh/año]"
     ],
     "window": "{hours} h",
     "all_day": "Todo el día",
@@ -148,8 +148,8 @@
     "calculated": " (calculado)",
     "boost_none": "sin recorte en el inversor.",
     "boost_clipped": "con un recorte anual de {clipping} %.",
-    "load_above": "El consumo principal ({load}) supera la potencia de los inversores ({ac} kW). Las ventanas siguientes suponen consumo total dentro de ellas:",
-    "load_below": "El consumo principal ({load}) es menor que la potencia de los inversores ({ac} kW). Las ventanas siguientes son una cota superior:",
+    "load_above": "El consumo principal ({load}) supera la potencia de los inversores ({ac} kW). Las ventanas siguientes limitan la energía aprovechada a la que la carga puede consumir en ellas (estimación sobre el día medio):",
+    "load_below": "El consumo principal ({load}) es menor que la potencia de los inversores ({ac} kW). Las ventanas siguientes limitan la energía aprovechada a la que la carga puede consumir en ellas (estimación sobre el día medio):",
     "figure": {
       "sequence": [
         [

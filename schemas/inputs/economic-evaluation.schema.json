@@ -8,24 +8,19 @@
     "capex": {},
     "discount_rate": {},
     "opex_annual": {},
-    "tariff": {
-     "type": [
-      "number",
-      "null"
-     ]
-    },
+    "tariff": {},
     "tariff_escalation": {
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "capex",
     "discount_rate",
     "opex_annual",
     "tariff",
     "tariff_escalation"
-   ],
-   "additionalProperties": false
+   ]
   },
   "output_text": {
    "type": "object",
@@ -40,11 +35,11 @@
        "type": "string"
       }
      },
+     "additionalProperties": false,
      "required": [
       "loaded",
       "pending"
-     ],
-     "additionalProperties": false
+     ]
     },
     "headers": {
      "type": "array",
@@ -74,11 +69,11 @@
        "type": "string"
       }
      },
+     "additionalProperties": false,
      "required": [
       "loaded",
       "pending"
-     ],
-     "additionalProperties": false
+     ]
     },
     "tariff_known": {
      "type": "string"
@@ -90,6 +85,7 @@
      "type": "string"
     }
    },
+   "additionalProperties": false,
    "required": [
     "conclusion",
     "headers",
@@ -100,13 +96,12 @@
     "tariff_known",
     "undefined",
     "years"
-   ],
-   "additionalProperties": false
+   ]
   }
  },
+ "additionalProperties": false,
  "required": [
   "money",
   "output_text"
- ],
- "additionalProperties": false
+ ]
 }

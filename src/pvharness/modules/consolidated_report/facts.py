@@ -83,7 +83,7 @@ def _wind(r, text):
 
 def _earth_limit(r):
     """Only a TT arrangement has an electrode resistance limit: elsewhere the loop impedance is the criterion."""
-    return math.floor(r["ac.max_earth_resistance"]) if "ac.max_earth_resistance" in r else "–"
+    return math.floor(r["earthing.max_resistance"]) if "earthing.max_resistance" in r else "–"
 
 
 def _electrical(r, text):

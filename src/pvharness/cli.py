@@ -10,7 +10,7 @@ from pvharness.core.council import DECISIONS, Council
 from pvharness.core.errors import HarnessError, ProjectError
 from pvharness.core.handover import write_handover
 from pvharness.core.language import DEFAULT, LANGUAGES
-from pvharness.core import scaffold
+from pvharness.core import questionnaire, scaffold
 from pvharness.core.pipeline import STATUS_FILE, Pipeline
 from pvharness.core.project import ON_GRID, SYSTEM_TYPES, Project
 from pvharness.core.registry import Registry
@@ -63,6 +63,26 @@ def _add_council(commands):
     decide.add_argument("--reason", default="")
 
 
+def _add_questionnaire(commands):
+    form = commands.add_parser("questionnaire", help="questions of the council, answered in a form inside the project")
+    form.add_argument("project", help="project directory")
+    steps = form.add_subparsers(dest="action", required=True)
+    steps.add_parser("add", help="record the questions of the council").add_argument("file")
+    steps.add_parser("build", help="write the HTML form").add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES))
+    steps.add_parser("apply", help="copy the saved answers into the inputs")
+    steps.add_parser("status", help="count the questions still open")
+
+
+def _add_project_files(commands):
+    handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
+    handoff.add_argument("project", help="project directory, already run")
+    handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
+    new = commands.add_parser("new", help="create a blank project with every datum to be filled in")
+    new.add_argument("directory")
+    new.add_argument("--from", dest="source", help="existing project whose modules and wording are kept")
+    new.add_argument("--system", default=ON_GRID, choices=SYSTEM_TYPES, help="without --from")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="pvharness", description="PV engineering harness")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -73,13 +93,7 @@ def build_parser():
     run.add_argument("--offline", action="store_true", help="use only cached external data")
     run.add_argument("--all", action="store_true", help="calculate every module again, even the unchanged ones")
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
-    handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
-    handoff.add_argument("project", help="project directory, already run")
-    handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
-    new = commands.add_parser("new", help="create a blank project with every datum to be filled in")
-    new.add_argument("directory")
-    new.add_argument("--from", dest="source", help="existing project whose modules and wording are kept")
-    new.add_argument("--system", default=ON_GRID, choices=SYSTEM_TYPES, help="without --from")
+    _add_project_files(commands)
     simulation = commands.add_parser("simulate", help="run the design, in every language, into the next numbered simulation folder")
     simulation.add_argument("project", help="project directory")
     simulation.add_argument("--no-figures", action="store_true")
@@ -95,7 +109,8 @@ def build_parser():
     check.add_argument("file")
     _add_library(commands)
     _add_standards(commands)
-    _add_council(commands)
+    for add_commands in (_add_council, _add_questionnaire):
+        add_commands(commands)
     knowledge = commands.add_parser("knowledge", help="research knowledge base")
     knowledge.add_argument("--file", default=str(DEFAULT_KNOWLEDGE))
     actions = knowledge.add_subparsers(dest="action", required=True)
@@ -196,6 +211,20 @@ def _council(arguments):
         print(f"  {entry['id']} [{entry['status']}] {entry['system_type']}, sim-{entry['simulation']:03d}")
 
 
+def _questionnaire(arguments):
+    project = Project.load(arguments.project)
+    folder = project.directory
+    if arguments.action == "add":
+        print("recorded: " + ", ".join(questionnaire.add(folder, read_json(arguments.file))))
+    elif arguments.action == "build":
+        print(f"form: {questionnaire.build(folder, arguments.lang, project.id)}")
+    elif arguments.action == "apply":
+        print(f"applied {len(questionnaire.apply(folder))} answers; run the project again")
+    else:
+        counts = questionnaire.counts(folder)
+        print(f"open {counts[questionnaire.OPEN]}, applied {counts[questionnaire.APPLIED_STATUS]}")
+
+
 def _status(arguments):
     path = Project.load(arguments.project).build_path / STATUS_FILE
     if not path.is_file():
@@ -280,7 +309,7 @@ def _knowledge(arguments):
 
 HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "new": _new, "simulate": _simulate, "status": _status,
             "schemas": _schemas, "validate": _validate, "library": _library, "standards": _standards, "knowledge": _knowledge,
-            "council": _council}
+            "council": _council, "questionnaire": _questionnaire}
 
 
 def main(argv=None):

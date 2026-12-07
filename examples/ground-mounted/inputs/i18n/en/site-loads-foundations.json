@@ -1,0 +1,26 @@
+{
+  "snow": {"source": "Fictitious value of the example project"},
+  "corrosion": {
+    "source": "Fictitious value of the example project",
+    "materials": [
+      {"part": "Posts and rails", "material": "Hot-dip galvanised steel"},
+      {"part": "Fasteners", "material": "Stainless steel A2"},
+      {"part": "Earthing conductor", "material": "Copper"}
+    ]
+  },
+  "foundation": {
+    "kind": "Driven pile",
+    "design_actions_source": "Fictitious value of the example project",
+    "action_factor_source": "Fictitious value of the example project",
+    "zones": [{"name": "Zone A"}, {"name": "Zone B"}]
+  },
+  "water": {
+    "drainage": "Natural slope of the ground towards a perimeter ditch; no water collects under the rows",
+    "flood_level_source": "Fictitious value of the example project"
+  },
+  "dynamic": {
+    "threshold_source": "Record R-028 of knowledge/experts/cirsoc-102-25.json (CIRSOC 102-25, pp. 26 and 28)",
+    "response_name": "Gust effect factor",
+    "response_source": "Fictitious value of the example project"
+  }
+}

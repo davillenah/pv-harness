@@ -33,8 +33,7 @@ La presente memoria fija las bases de diseño del proyecto: @@CLAUSE_AVAILABLE_P
 | Tensión de sistema | @@SYSTEM_VOLTAGE@@ V CC |
 | Tensión alternativa | @@ALT_VOLTAGE@@ V CC |
 | Factor de seguridad de cargas | @@SAFETY_FACTOR@@ |
-| Margen de $V_{oc}$ por irradiancia | @@VOC_MARGIN@@ % |
-| Límite de tensión del equipo | @@EQUIPMENT_LIMIT@@ V |
+| Margen de $V_{oc}$ por irradiancia | @@VOC_MARGIN@@ % |@@EQUIPMENT_LIMIT@@
 | Cargas de diseño frontal y posterior | @@DESIGN_LOAD_FRONT@@ Pa y @@DESIGN_LOAD_REAR@@ Pa |
 | Modelo de temperatura de celda | @@THERMAL_MODEL@@ |
 | Velocidad de viento del modelo térmico | @@WIND_SPEED@@ m/s |
@@ -54,7 +53,7 @@ Requisito de conexión: @@GRID_REQUIREMENT@@. Especificación: @@GRID_SPEC@@.
 
 # Metodología general de cálculo
 
-Esta memoria no aplica un método de cálculo. Cada dato se valida contra su rango admisible y se publica sin modificar; los estudios que lo usan (selección de módulo, implantación, viento, sombras, diseño eléctrico) lo leen de aquí y no lo repiten.
+Esta memoria no aplica un método de cálculo. Cada dato se valida contra su rango admisible y se publica sin modificar; los estudios que lo usan (selección de módulo, implantación, @@CLAUSE_WIND_STUDY@@sombras, diseño eléctrico) lo leen de aquí y no lo repiten.
 
 # Desarrollo del cálculo
 

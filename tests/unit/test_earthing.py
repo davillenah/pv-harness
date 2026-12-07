@@ -2,21 +2,15 @@ import unittest
 
 from pvharness.core import language
 from pvharness.core.errors import ParameterError
-from pvharness.modules.ac_design import checks, earthing
+from pvharness.modules.earthing_protection import checks, families as earthing
 
 VALUES = dict(EARTHING="TN-S", RCD_MA="30", RCD_A="0.03", TOUCH_V="50", RA_MAX="1666", SECTION="6")
 
 
 class Parameters:
-    supply_transformers = ()
-    nominal_voltage_v = 400
     earthing_system = "TN-S"
-
-
-class Context:
-    source = None
-    load = {}
-    connection, grid = "zero-export", {}
+    touch_voltage_v, rcd_ma = 50, 30
+    required_earth_ohm = None
 
 
 class EarthingTest(unittest.TestCase):
@@ -34,7 +28,7 @@ class EarthingTest(unittest.TestCase):
 
     def test_other_arrangements_stay_open(self):
         with language.use("en"):
-            self.assertTrue(any("TN-S" in m for m in checks.open_matters(Parameters(), Context())))
+            self.assertTrue(any("TN-S" in m for m in checks.open_matters(Parameters())))
 
     def test_an_unknown_arrangement_is_refused(self):
         with self.assertRaises(ParameterError):

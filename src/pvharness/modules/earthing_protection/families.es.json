@@ -1,0 +1,26 @@
+{
+  "TT": {
+    "earth_intro": "El sistema opera con esquema de conexión a tierra {EARTHING}, lo que condiciona la protección contra contactos indirectos: en este esquema, la seguridad depende de los dispositivos diferenciales y del valor de la resistencia de puesta a tierra de las masas.",
+    "earth_rcd": "En el esquema {EARTHING} el diferencial es obligatorio: un dispositivo por inversor, de sensibilidad {RCD_MA} mA y clase compatible con la corriente de fuga continua del equipo{DC_RCD}, según lo indique el fabricante (los inversores integran monitoreo de corriente residual).",
+    "earth_fault": "- El esquema de conexión a tierra es {EARTHING}. La protección contra contactos indirectos se realiza con los dispositivos diferenciales, por lo que la resistencia de la puesta a tierra de las masas debe cumplir R_A ≤ {TOUCH_V} V / I_Δn = {TOUCH_V} V / {RCD_A} A = {RA_MAX} Ω. Se mide y verifica la continuidad y la resistencia de puesta a tierra antes de la puesta en servicio.",
+    "earth_device": "Interruptor diferencial, {RCD_MA} mA"
+  },
+  "TN": {
+    "earth_intro": "El sistema opera con esquema de conexión a tierra {EARTHING}: la protección contra contactos indirectos depende de la desconexión automática por los dispositivos de protección ante una falla franca.",
+    "earth_rcd": "En el esquema {EARTHING} se prevé un dispositivo diferencial por inversor, de sensibilidad {RCD_MA} mA y clase compatible con la corriente de fuga continua del equipo{DC_RCD}, como protección complementaria.",
+    "earth_fault": "- El esquema de conexión a tierra es {EARTHING}. Debe verificarse la impedancia del lazo de falla para que la protección desconecte en el tiempo admisible; esta memoria no la calcula.",
+    "earth_device": "Interruptor diferencial, {RCD_MA} mA"
+  },
+  "IT": {
+    "earth_intro": "El sistema opera con esquema de conexión a tierra {EARTHING}: la continuidad ante una primera falla requiere vigilar el aislamiento.",
+    "earth_rcd": "En el esquema {EARTHING} se requiere un dispositivo de vigilancia de aislamiento; los diferenciales se definen según la segunda falla.",
+    "earth_fault": "- El esquema de conexión a tierra es {EARTHING}. Las condiciones ante primera y segunda falla no se calculan en esta memoria.",
+    "earth_device": "Vigilancia de aislamiento; diferencial de {RCD_MA} mA para el segundo defecto"
+  },
+  "TN-C-S": {
+    "earth_intro": "El sistema opera con esquema de conexión a tierra {EARTHING}: la protección contra contactos indirectos depende de la desconexión automática por los dispositivos de protección ante una falla franca.",
+    "earth_rcd": "En el esquema {EARTHING} se prevé un dispositivo diferencial por inversor, de sensibilidad {RCD_MA} mA y clase compatible con la corriente de fuga continua del equipo{DC_RCD}, como protección complementaria. El diferencial se instala aguas abajo de la separación del conductor PEN en PE y N.",
+    "earth_fault": "- El esquema de conexión a tierra es {EARTHING}. Debe verificarse la impedancia del lazo de falla para que la protección desconecte en el tiempo admisible; esta memoria no la calcula.",
+    "earth_device": "Interruptor diferencial, {RCD_MA} mA"
+  }
+}

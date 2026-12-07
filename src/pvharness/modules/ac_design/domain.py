@@ -1,4 +1,4 @@
-"""Inverter feeders, protections, metering and earthing. Pure functions."""
+"""Inverter feeders, protections, metering. Pure functions."""
 import math
 from dataclasses import dataclass
 
@@ -30,7 +30,6 @@ class Study:
     drop_ok: bool
     load_current_a: float
     ct_primary_a: float
-    max_earth_resistance_ohm: float
 
 
 def rating(ratings, required, what):
@@ -86,5 +85,4 @@ def run(parameters, source):
     return Study(breaker, main, cable, drop_v,
                  drop_pct(cable, source.iac_max_a), drop_pct(cable, source.iac_nom_a),
                  source.iac_max_a <= breaker <= cable.ampacity_a,
-                 drop_pct(cable, source.iac_max_a) <= feeder.max_drop_pct, load_current, primary,
-                 protection.touch_voltage_v / (protection.rcd_ma / 1000))
+                 drop_pct(cable, source.iac_max_a) <= feeder.max_drop_pct, load_current, primary)

@@ -251,7 +251,8 @@ class Pipeline:
         template = manifest.template_for(self.language, self.project.template_prefix)
         own = module.markers(parameters, results)
         chosen, choice_matters = installation_clauses.markers(manifest, self.project.installation, self.language, own,
-                                                              self.project.system_type, self.present)
+                                                              self.project.system_type, self.present,
+                                                              self.project.synthetic_data)
         markers = clauses.with_clauses(raw, {**own, **chosen})
         report, invented = synthetic.mark(self.project, templating.render(read_text(template), markers), self.language)
         write_text(target / REPORT_FILE, report)

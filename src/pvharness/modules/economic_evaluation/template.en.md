@@ -13,15 +13,17 @@ It takes as input FV-MC-03-L (array power of @@KWP@@ kWp), FV-MC-06, FV-MC-07 an
 | **Item** | **Value** |
 |---|---|
 | Array power | @@KWP@@ kWp |
-| Year 1 production (P50) | @@E1@@ kWh |
+| Production before degradation (P50) | @@E1@@ kWh |
 | Accumulated production over @@YEARS@@ years | @@ACCUMULATED@@ kWh |
 | Capital cost, O&M cost, tariff and discount rate | @@DATA_STATUS@@ |
 
+@@PRODUCTION_BASIS@@
+
 # General calculation methodology
 
-The evaluation compares the initial investment with the annual cash flows produced by the generated energy, discounted at the adopted rate. The production of each year $t$ follows from the first-year production, the initial degradation $d_1$ and the annual degradation $d_a$:
+The evaluation compares the initial investment with the annual cash flows produced by the generated energy, discounted at the adopted rate. The production of each year $t$ follows from the P50 production before degradation $E_{P50}$, the initial degradation $d_1$ and the annual degradation $d_a$:
 
-$$ E_t = E_1 \left[1 - \frac{d_1 + d_a\,(t-1)}{100}\right] $$
+$$ E_t = E_{P50} \left[1 - \frac{d_1 + d_a\,(t-1)}{100}\right] $$
 
 The flow of each year is the value of the energy, with tariff $c$ and its escalation $e$, less the operation and maintenance cost:
 
@@ -56,7 +58,7 @@ $$ LCOE = \frac{I_0 + \sum_{t=1}^{n} C_{OM}\,(1+i)^{-t}}{\sum_{t=1}^{n} E_t\,(1+
 | **Parameter** | **Value** |
 |---|---|
 | Array power | @@KWP@@ kWp |
-| Year 1 production (P50) | @@E1@@ kWh |
+| Production before degradation (P50) | @@E1@@ kWh |
 | Evaluation period | @@YEARS@@ years |
 | Economic data | @@DATA_STATUS@@ |
 

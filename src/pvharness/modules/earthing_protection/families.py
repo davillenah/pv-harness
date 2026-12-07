@@ -11,13 +11,13 @@ FAMILIES = {"TT": "TT", "TN": "TN", "TN-S": "TN", "TN-C-S": "TN-C-S", "IT": "IT"
 
 def family(arrangement):
     if arrangement == "TN-C":
-        raise ParameterError("ac-design.earthing_system: there is no method for TN-C, where neither a residual current "
+        raise ParameterError("earthing-protection.earthing_system: there is no method for TN-C, where neither a residual current "
                              "device nor the switching of the PEN conductor applies")
     if arrangement not in FAMILIES:
-        raise ParameterError(f"ac-design.earthing_system: use one of {', '.join(FAMILIES)}")
+        raise ParameterError(f"earthing-protection.earthing_system: use one of {', '.join(FAMILIES)}")
     return FAMILIES[arrangement]
 
 
 def markers(arrangement, values):
-    wording = read_json(Path(__file__).parent / f"earthing.{language.current()}.json")
-    return clauses.render(wording[family(arrangement)], values)
+    wording = read_json(Path(__file__).parent / f"families.{language.current()}.json")
+    return clauses.render(wording[family(arrangement)], {"DC_RCD": "", **values})

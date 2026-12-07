@@ -37,8 +37,6 @@
     ],
     "breaker_margin": 1.25,
     "curve": "C",
-    "rcd_ma": 30,
-    "touch_voltage_v": 50,
     "short_circuit_ka": 6,
     "inverter_fault_factor": 1.2
   },
@@ -51,7 +49,6 @@
     "ct_secondary_a": 5,
     "ct_margin": 1.25
   },
-  "earthing_system": "TT",
   "nominal_voltage_v": 230,
   "output_text": {
     "load": "{name} de {power} kW",
@@ -60,8 +57,8 @@
     "feeder_ok": "Con la longitud máxima de {length} m, la caída de tensión ({drop} %) cumple el límite del {limit} %.",
     "feeder_fail": "**Con {length} m, la caída de tensión ({drop} %) supera el límite del {limit} %.**",
     "board": "Los alimentadores se conectan en el tablero de la instalación mediante un interruptor general de {main} A ({units} × {breaker} A). La potencia de generación es de {ac} kW y el consumo considerado de {load} kW.",
-    "metering": "Un medidor con un transformador de corriente de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
-    "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A cumplen con {length} m, {icc} kA y esquema {earthing}.",
+    "metering": "Un medidor con {ct_count} CT de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
+    "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A deben verificarse frente a {length} m, {icc} kA y el esquema {earthing}.",
     "conclusion_fail": "**El alimentador de {section} mm² con protección de {breaker} A no cumple todas las verificaciones**; debe ampliarse el catálogo de conductores o protecciones.",
     "figure": {
       "sequence": [

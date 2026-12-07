@@ -74,13 +74,13 @@ Se adopta el valor de $@@SOLAR_CONSTANT_W@@\;W/m^2$ (Duffie y Beckman, 2013), co
 
 ## Fuente de información meteorológica
 
-Los valores medios mensuales de irradiación global horizontal ($\bar{H}$) y temperatura ambiente ($T_{amb}$) se obtienen de la base satelital **@@DATA_SOURCE@@** del _Joint Research Centre_ de la Comisión Europea (@@DATA_TOOL@@, herramienta *Monthly radiation* / MRcalc), correspondientes al promedio del período **@@DATA_PERIOD@@** para las coordenadas exactas del emplazamiento.
+@@CLAUSE_SOURCE_ORIGIN@@
 
 La herramienta entrega la irradiación acumulada mensual en $\text{kWh/m}^2\cdot\text{mes}$; el valor medio diario de cada mes se obtiene dividiendo dicho acumulado por la cantidad de días calendario correspondientes (considerando @@FEBRUARY_DAYS@@ días para febrero).
 
 @@CLAUSE_SOURCE_BASIS@@
 
-Como resultado del procesamiento de la base @@DATA_SOURCE@@ para las coordenadas del emplazamiento, se obtiene la irradiación global horizontal media diaria representativa de cada mes del año.
+@@CLAUSE_SOURCE_PROCESSING@@
 
 Estos valores constituyen la información meteorológica de partida empleada en los cálculos posteriores de caracterización atmosférica y transposición al plano inclinado.
 
@@ -160,7 +160,7 @@ Cada formulación se emplea para una etapa específica del cálculo, según se r
 |-----------|-----------|
 | **Klein (1977)** | Determinación de los días medios representativos de cada mes. |
 | **Cooper (1969)** | Cálculo de la declinación solar. |
-| **@@DATA_SOURCE@@ (JRC)** | Obtención de la irradiación global horizontal media mensual. |
+| **@@CLAUSE_MODEL_SOURCE_LABEL@@** | Obtención de la irradiación global horizontal media mensual. |
 | **Collares-Pereira y Rabl (1979)** | Determinación de la fracción difusa y de la distribución horaria de la irradiación global. |
 | **Liu y Jordan (1963)** | Descomposición difusa y modelo isotrópico de transposición al plano inclinado. |
 | **Integración horaria propia** | Determinación del factor geométrico de transposición para acimuts distintos de cero. |
@@ -645,7 +645,7 @@ La irradiación determinada en la presente memoria constituye la condición de b
 
 - NASA POWER Project. *Prediction Of Worldwide Energy Resources, climatología mensual*.
 
-- Joint Research Centre (CE). *@@DATA_TOOL@@, base @@DATA_SOURCE@@*.
+@@CLAUSE_SOURCE_REFERENCE@@
 
 # Anexos
 
@@ -660,7 +660,7 @@ La irradiación determinada en la presente memoria constituye la condición de b
 | Inclinación del plano | @@TILT@@° |
 | Acimut del plano | @@AZIMUTH@@° |
 | Albedo | @@ALBEDO@@ |
-| Fuente de datos | @@DATA_SOURCE@@ (@@DATA_PERIOD@@) |
+| Fuente de datos | @@CLAUSE_SOURCE_ANNEX@@ |
 
 ## Anexo B - Evidencia gráfica
 

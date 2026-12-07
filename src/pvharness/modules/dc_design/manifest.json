@@ -60,6 +60,7 @@
     "dc.inverter_position"
   ],
   "optional": [
-    "layout.areas"
+    "layout.areas",
+    "layout.inverter_position"
   ]
 }

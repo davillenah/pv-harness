@@ -39,7 +39,7 @@ class ReferenceVariantTest(unittest.TestCase):
 
 class EarthingTest(ReferenceVariantTest):
     def test_a_tn_system_has_no_electrode_resistance_limit_and_the_documents_are_still_produced(self):
-        self.edit("ac-design", lambda d: d.update(earthing_system="TN-S"))
+        self.edit("earthing-protection", lambda d: d.update(earthing_system="TN-S"))
         self.edit("technical-specification", lambda d: d["owner_requirements"].update(max_earth_resistance_ohm=None))
         self.run_project()
         for module in ("regulatory-compliance", "consolidated-report", "technical-specification"):
@@ -50,7 +50,7 @@ class EarthingTest(ReferenceVariantTest):
         self.assertIn("Zs", self.report("technical-specification"))
 
     def test_an_owner_requirement_still_applies_under_tn(self):
-        self.edit("ac-design", lambda d: d.update(earthing_system="TN-S"))
+        self.edit("earthing-protection", lambda d: d.update(earthing_system="TN-S"))
         self.run_project()
         outputs = {o.name: o.value for o in self.reports["technical-specification"].envelope.outputs}
         self.assertEqual(outputs["specification.earth_limit"], 10)
@@ -177,15 +177,16 @@ class TrackerProjectTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
             shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns(".pvharness"))
+            shutil.copy(EXAMPLES / "ground-mounted" / "inputs" / "earthing-protection.json", target / "inputs")
             edit_json(target / "project.json", lambda d: d["modules"].extend(
-                ["site-losses", "row-shading", "dc-design", "ac-design", "sizing-production", "economic-evaluation",
+                ["site-losses", "row-shading", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation",
                  "wind-action", "regulatory-compliance", "consolidated-report", "equipment-lists",
                  "technical-specification"]))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport())
             ran = [r.module_id for r in pipeline.run()]
         self.assertEqual(ran, ["solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry",
-                               "inverter-selection"])
+                               "inverter-selection", "earthing-protection"])
         self.assertIn("tracker", pipeline.skipped["dc-design"])
         self.assertIn("dc-design", pipeline.skipped["ac-design"])
         self.assertEqual(len(pipeline.skipped), 11)

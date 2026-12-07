@@ -33,8 +33,7 @@ This report fixes the design basis of the project: @@CLAUSE_AVAILABLE_PLACE@@ to
 | System voltage | @@SYSTEM_VOLTAGE@@ V DC |
 | Alternative voltage | @@ALT_VOLTAGE@@ V DC |
 | Load safety factor | @@SAFETY_FACTOR@@ |
-| Irradiance margin on $V_{oc}$ | @@VOC_MARGIN@@ % |
-| Equipment voltage limit | @@EQUIPMENT_LIMIT@@ V |
+| Irradiance margin on $V_{oc}$ | @@VOC_MARGIN@@ % |@@EQUIPMENT_LIMIT@@
 | Front and rear design loads | @@DESIGN_LOAD_FRONT@@ Pa and @@DESIGN_LOAD_REAR@@ Pa |
 | Cell temperature model | @@THERMAL_MODEL@@ |
 | Wind speed of the thermal model | @@WIND_SPEED@@ m/s |
@@ -54,7 +53,7 @@ Connection requirement: @@GRID_REQUIREMENT@@. Specification: @@GRID_SPEC@@.
 
 # General calculation methodology
 
-This report applies no calculation method. Each datum is validated against its admissible range and published unchanged; the studies that use it (module selection, layout, wind, shading, electrical design) read it from here and do not repeat it.
+This report applies no calculation method. Each datum is validated against its admissible range and published unchanged; the studies that use it (module selection, layout, @@CLAUSE_WIND_STUDY@@shading, electrical design) read it from here and do not repeat it.
 
 # Calculation
 

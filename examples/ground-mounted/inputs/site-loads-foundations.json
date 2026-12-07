@@ -1,0 +1,42 @@
+{
+  "snow": {
+    "design_load_pa": 1200,
+    "source": "Valor ficticio del proyecto de ejemplo"
+  },
+  "corrosion": {
+    "category": "C3",
+    "source": "Valor ficticio del proyecto de ejemplo",
+    "materials": [
+      {"part": "Postes y perfiles", "material": "Acero galvanizado en caliente"},
+      {"part": "Bulonería", "material": "Acero inoxidable A2"},
+      {"part": "Conductor de puesta a tierra", "material": "Cobre"}
+    ]
+  },
+  "foundation": {
+    "kind": "Pilote hincado",
+    "design_uplift_kn": 180,
+    "design_lateral_kn": 90,
+    "design_actions_source": "Valor ficticio del proyecto de ejemplo",
+    "action_factor": 1.5,
+    "action_factor_source": "Valor ficticio del proyecto de ejemplo",
+    "zones": [
+      {"name": "Zona A", "installed": 24, "tested": 3, "tension_test_kn": 18, "lateral_test_kn": 9},
+      {"name": "Zona B", "installed": 16, "tested": 2, "tension_test_kn": 14, "lateral_test_kn": 7}
+    ]
+  },
+  "water": {
+    "drainage": "Pendiente natural del terreno hacia una cuneta perimetral; sin acumulación de agua bajo las filas",
+    "flood_level_m": 0.3,
+    "flood_level_source": "Valor ficticio del proyecto de ejemplo",
+    "live_height_m": 0.8,
+    "freeboard_m": 0.3
+  },
+  "dynamic": {
+    "lowest_frequency_hz": 2.4,
+    "threshold_hz": 1,
+    "threshold_source": "Registro R-028 de knowledge/experts/cirsoc-102-25.json (CIRSOC 102-25, págs. 26 y 28)",
+    "response_name": "Factor de efecto de ráfaga",
+    "response_value": 0.85,
+    "response_source": "Valor ficticio del proyecto de ejemplo"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "earthing-protection",
+  "version": "1.0.0",
+  "title": "Earthing and protection against indirect contact (FV-MC-08-P)",
+  "question": "How are the installation earthed and protected against indirect contact?",
+  "entry_point": "pvharness.modules.earthing_protection.module:EarthingProtectionModule",
+  "template": "template.es.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["08_Puesta_a_Tierra_y_Protecciones", "FV-MC-08-P_Puesta_a_Tierra_y_Protecciones"],
+               "en": ["08_Earthing_and_Protection", "FV-MC-08-P_Earthing_and_Protection"]},
+  "installation": {"method": {"voltage": ["low"]}},
+  "requires": ["inverter.units"],
+  "optional": ["inverter.unit"],
+  "may_omit": ["earthing.max_resistance"],
+  "publishes": ["earthing.system", "earthing.family", "earthing.max_resistance", "protection.rcd_ma",
+                "protection.touch_voltage"]
+}

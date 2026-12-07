@@ -1,4 +1,9 @@
 {
+  "curtailment": "The declared export limit is {limit} kW. Without the limit the annual production before degradation is {without} kWh; with the limit it is {with_limit} kWh, so {curtailed} kWh ({pct} %) are curtailed. The curtailed share is computed from the hourly profiles of the mean day of each month, multiplied by the days of the month (the basis of the clipping), applying the limit to the AC output of the inverters without crediting any self-consumption of the load. It is an estimate on the mean day: the irradiance peaks, which the mean day does not contain, would add curtailment, so the curtailed energy is a lower estimate for the peaks and the production with the limit an upper estimate, while not crediting self-consumption works the other way.",
+  "boost_peak_limited": "with the AC power of the inverters as the limit at the peak; the annual clipping, computed from mean-day profiles, does not quantify it.",
+  "degradation_note": "The table applies the degradation to the P50 production of {energy} kWh, before degradation: {first} % in the first year and {annual} % per year from the second, so year 1 is {year1} kWh.",
+  "surplus_limited": ", up to the declared export limit of {limit} kW (curtailed share: {curtailed} kWh per year, {pct} %)",
+  "obstacles_declared": " and declared obstacles",
   "obstacles": "Shade from nearby obstacles is not evaluated: the production figures do not deduct it.",
   "rows": "Shade between rows is not evaluated: the production figures do not deduct it.",
   "planes": "The monthly irradiation considers the surfaces with another plane; the incidence loss, the shade and the inverter clipping are taken from the reference plane.",

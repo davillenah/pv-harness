@@ -1,11 +1,13 @@
 """Plugin facade of the DC electrical design."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core import language
+from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.dc_design import context, domain, figures, parameters, record
 from pvharness.modules.dc_design.presenter import Presenter
+from pvharness.shared import inverter_position
 from pvharness.shared.geometry import module_id
 
 PLANES = {
@@ -19,6 +21,7 @@ PLANES = {
 class Results:
     context: context.Context
     study: domain.Study
+    parameters: object = None  # with the inverter position resolved
 
 
 def design_data(parameters, study, parameters_plan):
@@ -30,16 +33,27 @@ def design_data(parameters, study, parameters_plan):
             Output("dc.string_plan", [list(i) for i in parameters_plan], "-")]
 
 
+def positioned(p, requirements):
+    """Parameters with the inverter position of the layout; the legacy value of the DC design only as a fallback."""
+    if "layout.inverter_position" in requirements:
+        return replace(p, position=inverter_position.read(requirements["layout.inverter_position"]))
+    if p.position is None:
+        raise ParameterError("dc-design: the inverter position is not declared: give `inverter_position` in the "
+                             "array layout inputs")
+    return p
+
+
 class DcDesignModule(Module):
     def parse(self, raw):
         return parameters.parse(raw)
 
     def compute(self, p, requirements):
         gathered = context.build(requirements)
-        return Results(gathered, domain.run(p, gathered.site))
+        resolved = positioned(p, requirements)
+        return Results(gathered, domain.run(resolved, gathered.site), resolved)
 
     def outputs(self, p, results):
-        study = results.study
+        p, study = results.parameters, results.study
         return [Output("dc.loss_pct", study.loss_pct, "%"),
                 Output("dc.inverter_height", p.position.height_m, "m", "input"),
                 Output("dc.section", study.section_mm2, "mm2"),
@@ -52,13 +66,13 @@ class DcDesignModule(Module):
                 *design_data(p, study, results.context.site.string_plan)]
 
     def markers(self, p, results):
-        return Presenter(p, results.context, results.study).markers()
+        return Presenter(results.parameters, results.context, results.study).markers()
 
     def serialize(self, p, results):
-        return record.build(p, results.study)
+        return record.build(results.parameters, results.study)
 
     def figures(self, p, results, directory):
-        return figures.draw(p, results.context, results.study, directory)
+        return figures.draw(results.parameters, results.context, results.study, directory)
 
     def blockers(self, p, results):
         if not results.context.own_planes:

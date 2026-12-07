@@ -6,7 +6,7 @@ El presente estudio tiene por objeto definir la implantación del generador foto
 
 La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
 
-@@CLAUSE_RESULT_INTRO@@
+@@CLAUSE_RESULT_INTRO@@ @@CLAUSE_RESULT_CONSUMERS@@
 
 # Datos de diseño
 
@@ -84,7 +84,7 @@ $$ v = \max\left(0, \frac{b_{proy} - W}{2}\right) $$
 
 ## Alcance de la metodología
 
-La presente memoria define la implantación y la potencia pico del generador.
+La presente memoria define la implantación y la potencia pico del generador. No comprende:
 
 - la verificación del viento y de la inclinación;
 - el cálculo de sombras;

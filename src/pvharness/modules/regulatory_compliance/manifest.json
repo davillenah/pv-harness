@@ -28,7 +28,7 @@
     "ac.feeder",
     "ac.drop_max_pct"
   ],
-  "optional": ["ac.max_earth_resistance", "wind.design_basis", "wind.module_rating", "wind.local_suction_max", "wind.global_uplift",
+  "optional": ["earthing.max_resistance", "wind.design_basis", "wind.module_rating", "wind.local_suction_max", "wind.global_uplift",
                "wind.self_weight", "wind.module_capacity_ok"],
   "publishes": [
     "compliance.counts",

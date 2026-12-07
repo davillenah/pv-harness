@@ -34,6 +34,7 @@ class Results:
     context: Context
     study: domain.Study
     placed: object = None  # the parameters with the site data of the design basis
+    limit_kw: object = None  # the declared export limit, when the project exports and declares one
 
 
 def gather(r):
@@ -45,6 +46,18 @@ def gather(r):
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],
                    conditions["peak_irradiance_w_m2"], generator,
                    r.get("installation.phases", 3), r.get("installation.connection", "zero-export"))
+
+
+def _references(unit):
+    """The references of the data sheet that the inverter declares, under the names the contract publishes."""
+    declared = dict(anti_islanding_reference=unit.anti_islanding, dc_rcd_type=unit.dc_rcd_type)
+    return {name: value for name, value in declared.items() if value}
+
+
+def _undeclared(unit, words):
+    """Open matters for the references of the data sheet that the adopted inverter does not declare."""
+    missing = (("anti_islanding_open", unit.anti_islanding), ("dc_rcd_open", unit.dc_rcd_type))
+    return [words[key].format(model=unit.model) for key, value in missing if not value]
 
 
 def _check_phases(p, phases):
@@ -66,16 +79,20 @@ class InverterSelectionModule(Module):
         context = gather(requirements)
         p = replace(p, country=requirements["grid.country"], grid=requirements["grid.profile"],
                     load=basis.load_from(requirements["load.profile"]))
-        return Results(context, domain.run(p, context.plane, context.months, context.generator), p)
+        limit = export_limit.declared_limit_kw(context.connection, p.grid)
+        return Results(context, domain.run(p, context.plane, context.months, context.generator, limit), p, limit)
 
     def outputs(self, p, results):
         study = results.study
         chosen = study.chosen
         unit = chosen.configuration.inverter
+        peak = domain.peak_condition_dc_kw(chosen, results.context.generator)
         clipping = dict(nominal_pct=chosen.nominal.clipping_pct, boosted_pct=chosen.boosted.clipping_pct,
                         boost=p.losses.irradiance_boost, peak_dc_kw=chosen.nominal.peak_dc_kw,
-                        peak_dc_boost_kw=chosen.boosted.peak_dc_kw)
-        return [Output("inverter.unit", dict(unit.data, brand=unit.brand, model=unit.model), "-", "declared"),
+                        peak_dc_boost_kw=chosen.boosted.peak_dc_kw,
+                        peak_condition_dc_kw=peak, peak_condition_boost_dc_kw=peak * p.losses.irradiance_boost)
+        found = [Output("inverter.unit", dict(unit.data, brand=unit.brand, model=unit.model, **_references(unit)), "-",
+                        "declared"),
                 Output("inverter.units", chosen.configuration.units, "-"),
                 Output("inverter.ac_power", chosen.ac_kw, "kW"),
                 Output("inverter.dc_ac_ratio", chosen.ratio, "-"),
@@ -83,6 +100,11 @@ class InverterSelectionModule(Module):
                 Output("inverter.clipping", clipping, "%"),
                 Output("inverter.modules", chosen.modules, "-"),
                 Output("inverter.dc_power", chosen.dc_kwp, "kWp")]  # of the modules connected, not of those supplied
+        if results.limit_kw is not None:
+            found.append(Output("inverter.export_curtailment", dict(
+                limit_kw=results.limit_kw, curtailed_kwh=chosen.nominal.curtailed_kwh,
+                curtailed_pct=chosen.nominal.curtailed_kwh / chosen.nominal.energy_kwh * 100), "%"))
+        return found
 
     def markers(self, p, results):
         return Presenter(results.placed, results.context, results.study).markers()
@@ -98,9 +120,13 @@ class InverterSelectionModule(Module):
         chosen = study.chosen
         found = []
         found += [m for m in (export_limit.open_matter(results.context.connection, results.placed.grid),) if m]
+        found += _undeclared(chosen.configuration.inverter, words)
         if chosen.ratio < 1:
             found.append(words["ratio_below_one"].format(id=study.adopted, ac=number(chosen.ac_kw, 0),
                                                          kwp=number(chosen.dc_kwp), ratio=number(chosen.ratio)))
+        peak = domain.peak_condition_dc_kw(chosen, results.context.generator)
+        if peak > chosen.ac_kw:
+            found.append(words["peak_clipping_open"].format(peak=number(peak, 1), ac=number(chosen.ac_kw, 1)))
         same = [(k, e) for k, e in study.evaluations.items() if k != study.adopted
                 and e.eligible(p.max_dc_ac, p.min_dc_ac) and round(e.nominal.energy_kwh) == round(chosen.nominal.energy_kwh)
                 and abs(e.ratio - 1) < abs(chosen.ratio - 1)]

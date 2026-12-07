@@ -1,9 +1,4 @@
 {
-  "inverter_position": {
-    "ratio_of_length": 0.5,
-    "description": "el centro de la superficie",
-    "height_m": 1.5
-  },
   "cable": {
     "extra_length_m": 16,
     "max_drop_pct": 1.5,

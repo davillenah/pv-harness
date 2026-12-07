@@ -14,7 +14,7 @@
         "context": "En este proyecto la energía que la carga principal ({LOAD}) no consume en el momento de la generación se entrega a la red. La parte autoconsumida depende del perfil de uso y se analiza mediante escenarios.",
         "storage": "- el almacenamiento de energía;",
         "title": "## Autoconsumo y excedentes",
-        "note": "La energía no consumida en cada ventana se entrega a la red como excedente; su valor depende de las condiciones que autorice la distribuidora."
+        "note": "La energía no consumida en cada ventana se entrega a la red como excedente{SURPLUS_LIMIT}; su valor depende de las condiciones que autorice la distribuidora."
       },
       "hybrid": {
         "purpose": "El presente estudio tiene por objeto establecer el dimensionamiento final del generador y evaluar su producción de energía durante la vida útil: la potencia máxima efectiva, el Performance Ratio, la producción mensual y anual esperada, su incertidumbre, la degradación y el aprovechamiento de la energía en autoconsumo.",
@@ -28,11 +28,11 @@
   "module:site-losses": {
     "options": {
       "present": {
-        "LOSS_SOURCE_INCIDENCE": "la memoria FV-MC-05-S (ángulo de incidencia y obstáculos declarados)",
+        "LOSS_SOURCE_INCIDENCE": "de la memoria FV-MC-05-S (ángulo de incidencia{OBSTACLES_DECLARED})",
         "REF_INCIDENCE": ", y la memoria de pérdidas FV-MC-05-S"
       },
       "absent": {
-        "LOSS_SOURCE_INCIDENCE": "los estudios de sombras y pérdidas de este proyecto",
+        "LOSS_SOURCE_INCIDENCE": "de los estudios de sombras y pérdidas de este proyecto",
         "REF_INCIDENCE": ", y sus estudios de sombras y pérdidas"
       }
     }

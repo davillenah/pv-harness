@@ -9,8 +9,8 @@
     "feeder_ok": "With the maximum length of {length} m, the voltage drop ({drop} %) meets the {limit} % limit.",
     "feeder_fail": "**With {length} m, the voltage drop ({drop} %) exceeds the {limit} % limit.**",
     "board": "The feeders connect at the switchboard of the installation through a {main} A main breaker ({units} × {breaker} A). The generation power is {ac} kW and the demand considered {load} kW.",
-    "metering": "A meter with one current transformer of ratio {ct} A at the service entrance measures the {load} kW demand at {voltage} V ({current} A).",
-    "conclusion_ok": "The {section} mm² feeder and {breaker} A protection comply with {length} m, {icc} kA and an {earthing} system.",
+    "metering": "A meter with {ct_count} CT of ratio {ct} A at the service entrance measures the {load} kW demand at {voltage} V ({current} A).",
+    "conclusion_ok": "The {section} mm² feeder and {breaker} A protection are to be verified against {length} m, {icc} kA and the {earthing} earthing arrangement.",
     "conclusion_fail": "**The {section} mm² feeder with a {breaker} A protection does not meet all the verifications**; the catalogue of conductors or protections must be extended.",
     "figure": {
       "sequence": [

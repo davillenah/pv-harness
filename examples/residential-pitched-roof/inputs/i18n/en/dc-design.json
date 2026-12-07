@@ -1,7 +1,4 @@
 {
-  "inverter_position": {
-    "description": "the centre of the surface"
-  },
   "output_text": {
     "inverter_sentence": "{units} inverter {brand} {model} is adopted (FV-MC-06).",
     "inverter_plan": "inverter {index}: {lengths}",

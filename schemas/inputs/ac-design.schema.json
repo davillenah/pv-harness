@@ -5,6 +5,12 @@
   "earthing_system": {
    "type": "string"
   },
+  "fault_voltage_factor": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
   "feeder": {
    "type": "object",
    "properties": {
@@ -23,12 +29,12 @@
         "type": "number"
        }
       },
+      "additionalProperties": false,
       "required": [
        "ampacity_a",
        "resistance_ohm_km",
        "section_mm2"
-      ],
-      "additionalProperties": false
+      ]
      }
     },
     "conductor": {
@@ -44,14 +50,14 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "cables",
     "conductor",
     "length_m",
     "max_drop_pct",
     "resistance_temperature_c"
-   ],
-   "additionalProperties": false
+   ]
   },
   "metering": {
    "type": "object",
@@ -69,12 +75,12 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "ct_margin",
     "ct_primaries_a",
     "ct_secondary_a"
-   ],
-   "additionalProperties": false
+   ]
   },
   "nominal_voltage_v": {
    "type": "number"
@@ -170,6 +176,7 @@
          "type": "string"
         }
        },
+       "additionalProperties": false,
        "required": [
         "battery",
         "battery_sub",
@@ -189,8 +196,7 @@
         "title",
         "utility",
         "utility_sub"
-       ],
-       "additionalProperties": false
+       ]
       },
       "point": {
        "type": "string"
@@ -205,6 +211,7 @@
        }
       }
      },
+     "additionalProperties": false,
      "required": [
       "drop",
       "drop_title",
@@ -213,8 +220,7 @@
       "line",
       "point",
       "sequence"
-     ],
-     "additionalProperties": false
+     ]
     },
     "load": {
      "type": "string"
@@ -229,6 +235,7 @@
      "type": "string"
     }
    },
+   "additionalProperties": false,
    "required": [
     "board",
     "conclusion_fail",
@@ -240,8 +247,7 @@
     "metering",
     "no",
     "yes"
-   ],
-   "additionalProperties": false
+   ]
   },
   "protection": {
    "type": "object",
@@ -271,14 +277,38 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "breaker_margin",
     "breaker_ratings_a",
     "curve",
     "inverter_fault_factor",
-    "rcd_ma",
-    "short_circuit_ka",
-    "touch_voltage_v"
+    "short_circuit_ka"
+   ]
+  },
+  "required_earth_resistance_ohm": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "supply_cable": {
+   "type": "object",
+   "properties": {
+    "length_m": {
+     "type": "number"
+    },
+    "reactance_ohm_km": {
+     "type": "number"
+    },
+    "resistance_ohm_km": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "length_m",
+    "reactance_ohm_km",
+    "resistance_ohm_km"
    ],
    "additionalProperties": false
   },
@@ -301,52 +331,19 @@
     "additionalProperties": false
    }
   },
-  "supply_cable": {
-   "type": "object",
-   "properties": {
-    "length_m": {
-     "type": "number"
-    },
-    "reactance_ohm_km": {
-     "type": "number"
-    },
-    "resistance_ohm_km": {
-     "type": "number"
-    }
-   },
-   "required": [
-    "length_m",
-    "reactance_ohm_km",
-    "resistance_ohm_km"
-   ],
-   "additionalProperties": false
-  },
-  "fault_voltage_factor": {
-   "type": [
-    "number",
-    "null"
-   ]
-  },
   "transformer_impedance_tolerance_pct": {
-   "type": [
-    "number",
-    "null"
-   ]
-  },
-  "required_earth_resistance_ohm": {
    "type": [
     "number",
     "null"
    ]
   }
  },
+ "additionalProperties": false,
  "required": [
-  "earthing_system",
   "feeder",
   "metering",
   "nominal_voltage_v",
   "output_text",
   "protection"
- ],
- "additionalProperties": false
+ ]
 }

@@ -123,7 +123,9 @@ In cold and clear conditions (cell at @@COLD_CELL@@ °C and @@PEAK_IRRADIANCE@@ 
 
 @@TABLE_PRODUCTION@@
 
-The array delivers between @@WORST_DAY_KWH@@ kWh/day (@@WORST_MONTH@@) and @@BEST_DAY_KWH@@ kWh/day (@@BEST_MONTH@@).
+The array delivers between @@WORST_DAY_KWH@@ kWh/day (@@WORST_MONTH@@) and @@BEST_DAY_KWH@@ kWh/day (@@BEST_MONTH@@).@@CURTAILMENT@@
+
+This production follows from the monthly Performance Ratio model with each loss listed above. The annual energy of the inverter selection report (FV-MC-06) comes from hourly profiles of the mean day with one DC factor, only to compare inverter configurations: the two figures rest on different bases and are not expected to coincide.
 
 ![Expected monthly production of the array (P50)](./assets/monthly_production.png){ width=80% }
 
@@ -138,6 +140,8 @@ Figure 3. Expected monthly production of the array (P50).
 ## Degradation over @@YEARS@@ years
 
 @@TABLE_DEGRADATION@@
+
+@@DEGRADATION_NOTE@@
 
 The accumulated energy over @@YEARS@@ years is @@ACCUMULATED_KWH@@ kWh, with an average of @@AVERAGE_KWH@@ kWh/year.
 
@@ -181,7 +185,7 @@ Figure 6. Energy used according to the daily operating hours of the load.
 |---|---|
 | Maximum effective AC power | @@EFFECTIVE_KW@@ kW |
 | Actual Performance Ratio (with clipping) | @@PR@@ |
-| Annual production P50 (year 1) | @@E0@@ kWh |
+| Annual production P50 (before degradation) | @@E0@@ kWh |
 | Specific yield | @@YIELD@@ kWh/kWp·year |
 | Capacity factor (AC, @@AC_KW@@ kW) | @@CAPACITY_FACTOR@@ % |
 | Annual production P90 | @@P90@@ kWh |
@@ -197,7 +201,7 @@ Figure 7. Annual production according to the exceedance probability.
 
 # Conclusions
 
-The @@KWP@@ kWp array produces @@E0@@ kWh in the first year (P50), with an actual Performance Ratio of @@PR@@ and a specific yield of @@YIELD@@ kWh/kWp·year; the P90 value is @@P90@@ kWh. Monthly production ranges between @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) and @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@). The energy used depends on the load use profile, which is the data item still needed to close this assessment.
+The @@KWP@@ kWp array produces @@E0@@ kWh per year before module degradation (P50), with an actual Performance Ratio of @@PR@@ and a specific yield of @@YIELD@@ kWh/kWp·year; the P90 value is @@P90@@ kWh. Monthly production ranges between @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) and @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@). The energy used depends on the load use profile, which is the data item still needed to close this assessment.
 
 # References
 

@@ -143,6 +143,10 @@ class ValidationTest(unittest.TestCase):
         with self.assertRaises(ParameterError):
             parse(change)
 
+    def test_the_score_matrix_is_optional(self):
+        p = parse(lambda d: d.pop("score_matrix"))
+        self.assertFalse(p.score_matrix)
+
     def test_tilt_outside_the_range_is_refused(self):
         module, p = ModuleSelectionModule(), parse()
         for tilt in (-1, 90, 120):

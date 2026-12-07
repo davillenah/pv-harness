@@ -1,4 +1,12 @@
 {
+  "inverters": [
+    {
+      "dc_rcd_type": "Type B (RCMU)"
+    },
+    {
+      "dc_rcd_type": "Type B (RCMU)"
+    }
+  ],
   "output_text": {
     "availability": "Synthetic example data.",
     "common_features": "Both models have a three-phase 400 V output.",
@@ -72,8 +80,8 @@
     "yes": "Yes",
     "no": "No",
     "bullet": "- **Option {id}:** {assessment}.",
-    "alternative": "in option {id}, {assessment}",
-    "exceeds_input": "the {kwp} kWp array exceeds the maximum input of {dc_max} kW",
+    "alternative": "option {id}: {assessment}",
+    "exceeds_input": "it does not accept the {kwp} kWp array, which exceeds the maximum input of {dc_max} kW",
     "removes_modules": "it stays within the maximum input but requires removing {removed} modules from the array ({kwp} kWp)",
     "uses_all": "it uses the {modules} modules with a DC/AC ratio of {ratio}, an annual clipping of {clipping} % and a total AC power of {ac} kW (max. {ac_max} kW)",
     "exceeds_ratio": "it exceeds the recommended DC/AC ratio of {limit}",
@@ -94,7 +102,7 @@
     "battery_sufficient": "The inverters deliver up to {ac} kW AC, enough for the {load} kW load, depending on the capacity of the batteries chosen.",
     "spec_power": "≥ {ac} kW ({units} units of {power} kW or equivalent)",
     "spec_dc": "Maximum voltage ≥ {vdc} V; MPPT range including {low}–{high} V; at least {mppt} MPPT per unit with {strings} strings each; current per MPPT ≥ {current} A and Isc ≥ {isc} A",
-    "conclusion": "Option {id} ({units} × {model}) is adopted, with an AC power of {ac} kW and a DC/AC ratio of {ratio}, using {modules} modules. Among the alternatives, {alternatives}.",
+    "conclusion": "Option {id} ({units} × {model}) is adopted, with an AC power of {ac} kW and a DC/AC ratio of {ratio}, using {modules} modules. Alternatives considered: {alternatives}.",
     "figure": {
       "sequence": [
         [

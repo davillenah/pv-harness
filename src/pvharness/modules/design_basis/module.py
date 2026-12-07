@@ -71,7 +71,7 @@ class DesignBasisModule(Module):
             row = w["rows_pitch"].format(pitch=number(spacing.pitch_m))
         else:
             row = w["rows_hours"].format(hours=compact(spacing.no_shade_hours))
-        limit = "–" if k.inverter_vdc_max_v is None else compact(k.inverter_vdc_max_v)
+        limit = "" if k.inverter_vdc_max_v is None else w["equipment_limit_row"].format(limit=compact(k.inverter_vdc_max_v))
         loads = [w["dash"] if v is None else compact(v) for v in (k.design_load_front_pa, k.design_load_rear_pa)]
         return {
             "AVAILABLE_LENGTH": compact(g.length_m), "AVAILABLE_WIDTH": compact(g.width_m),

@@ -35,6 +35,17 @@ def _irradiation(r):
             daily * (1 - r["planes.loss"] / 100))
 
 
+def _export(r):
+    """Export limit in kW and the share of the output it cuts, when the inverter study applied a declared limit."""
+    found = r.get("inverter.export_curtailment")
+    return (None, None) if found is None else (found["limit_kw"], found["curtailed_pct"])
+
+
+def _load_kw(r):
+    """Power of the main load in kW, or None when the project defines none."""
+    return r["load.profile"]["power_kw"] if "load.profile" in r else None
+
+
 def gather(r):
     # a loss that no study evaluated gets no row: the report says so and stays open
     unknown = r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r
@@ -44,7 +55,9 @@ def gather(r):
         months, daily, r["inverter.modules"] * sheet["pmax_w"] / 1000, sheet["g_pmax_pct"], sheet["nmot_c"],
         None if unknown else r.get("shading.obstacle_loss"), r["shading.incidence_loss"], r["dc.loss_pct"],
         r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
-        clipping["boosted_pct"], clipping["peak_dc_kw"], clipping["peak_dc_boost_kw"], r.get("rows.loss"))
+        clipping["boosted_pct"], clipping["peak_condition_dc_kw"],
+        clipping["peak_condition_boost_dc_kw"], r.get("rows.loss"),
+        *_export(r))
     return Context(system, dict(r))
 
 
@@ -68,7 +81,7 @@ class SizingProductionModule(Module):
         context = gather(requirements)
         if context.system.rows_loss_pct is not None and "rows" not in p.text["loss_labels"]:
             raise ParameterError("sizing-production.output_text.loss_labels.rows: required when rows shade each other")
-        return Results(context, domain.run(p, context.system))
+        return Results(context, domain.run(p, context.system, _load_kw(requirements)))
 
     def outputs(self, p, results):
         study, system = results.study, results.context.system
@@ -87,6 +100,11 @@ class SizingProductionModule(Module):
                                                       years=p.degradation.years,
                                                       last_year_kwh=study.yearly[-1]), "%"),
                 Output("production.losses", losses, "%")]
+        if study.curtailment is not None:
+            found.append(Output("energy.curtailed", dict(
+                kwh=study.curtailment.curtailed_kwh, pct=study.curtailment.curtailed_pct,
+                limit_kw=study.curtailment.limit_kw, with_limit_kwh=study.curtailment.with_kwh,
+                without_limit_kwh=study.curtailment.without_kwh), "kWh/year"))
         if "load.profile" in results.context.requirements:  # self-use is the share of the production a load takes
             found.append(Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-"))
         return found

@@ -39,6 +39,7 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "ambient_under_modules_c",
     "ampacity_30c_a",
@@ -50,8 +51,7 @@
     "resistivity_ohm_mm2_m",
     "sections_mm2",
     "temperature_factor"
-   ],
-   "additionalProperties": false
+   ]
   },
   "inverter_position": {
    "type": "object",
@@ -149,6 +149,7 @@
        "type": "string"
       }
      },
+     "additionalProperties": false,
      "required": [
       "adopted",
       "drop",
@@ -167,8 +168,7 @@
       "voc",
       "voltage",
       "window_title"
-     ],
-     "additionalProperties": false
+     ]
     },
     "fuse_needed": {
      "type": "string"
@@ -264,6 +264,7 @@
      "type": "string"
     }
    },
+   "additionalProperties": false,
    "required": [
     "ampacity",
     "and_word",
@@ -298,14 +299,12 @@
     "window_fail",
     "window_ok",
     "yes"
-   ],
-   "additionalProperties": false
+   ]
   }
  },
+ "additionalProperties": false,
  "required": [
   "cable",
-  "inverter_position",
   "output_text"
- ],
- "additionalProperties": false
+ ]
 }

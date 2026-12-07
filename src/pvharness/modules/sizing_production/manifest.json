@@ -8,7 +8,7 @@
   "systems": ["on-grid", "hybrid"],
   "delivery": {"es": ["09_Produccion_de_Energia", "FV-MC-09_Produccion_de_Energia"],
                "en": ["09_Energy_Production", "FV-MC-09_Energy_Production"]},
-    "optional": ["load.profile", "rows.loss", "rows.basis", "shading.obstacle_basis", "shading.obstacle_loss",
+    "optional": ["load.profile", "rows.loss", "inverter.export_curtailment", "rows.basis", "shading.obstacle_basis", "shading.obstacle_loss",
                "planes.loss", "planes.monthly_ratio"],
   "requires": [
     "solar.monthly",
@@ -29,7 +29,7 @@
     "dc.loss_pct",
     "ac.loss_pct"
   ],
-  "may_omit": ["production.self_use"],
+  "may_omit": ["production.self_use", "energy.curtailed"],
   "publishes": [
     "production.annual",
     "production.p90",
@@ -41,6 +41,7 @@
     "production.accumulated",
     "production.degradation",
     "production.losses",
-    "production.self_use"
+    "production.self_use",
+    "energy.curtailed"
   ]
 }

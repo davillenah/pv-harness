@@ -77,7 +77,7 @@
   "optional": [
     "installation.connection",
     "production.self_use",
-    "ac.max_earth_resistance",
+    "earthing.max_resistance",
     "economics.evaluated",
     "shading.obstacle_loss_min",
     "shading.obstacle_loss_max",

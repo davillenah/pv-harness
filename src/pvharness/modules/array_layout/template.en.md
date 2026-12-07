@@ -6,7 +6,7 @@ The purpose of this study is to define the placement of the photovoltaic array: 
 
 The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
 
-@@CLAUSE_RESULT_INTRO@@
+@@CLAUSE_RESULT_INTRO@@ @@CLAUSE_RESULT_CONSUMERS@@
 
 # Design data
 

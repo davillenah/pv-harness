@@ -4,8 +4,6 @@
 
 @@CLAUSE_BOARD@@
 
-@@CLAUSE_EARTH_INTRO@@
-
 @@CLAUSE_RESULT@@
 
 # Datos de diseño
@@ -26,10 +24,6 @@
 
 El diseño de un alimentador de alterna se basa en la corriente que debe transportar, en las condiciones de instalación y en el comportamiento de las protecciones ante sobrecargas y cortocircuitos.
 
-## Objetivo de la metodología
-
-@@CLAUSE_EARTH_METHOD@@
-
 ## Secuencia general
 
 La secuencia de cálculo adoptada es la siguiente:
@@ -39,8 +33,6 @@ La secuencia de cálculo adoptada es la siguiente:
 ::: {custom-style="Anexo"}
 Figura 1. Secuencia de cálculo del diseño eléctrico de corriente alterna.
 :::
-
-@@CLAUSE_EARTH_SEQUENCE@@
 
 ## Variables empleadas
 
@@ -53,8 +45,6 @@ Figura 1. Secuencia de cálculo del diseño eléctrico de corriente alterna.
 | $R$ | Resistencia del conductor a 90 °C | Ω/km |
 | $L$ | Longitud del alimentador | m |
 | $\Delta V$ | Caída de tensión | V, % |
-| $R_A$ | Resistencia de puesta a tierra de las masas | Ω |
-| $I_{\Delta n}$ | Corriente diferencial nominal | A |
 | $I_{cc}$ | Corriente de cortocircuito presunta | kA |
 
 ## Modelos y criterios adoptados
@@ -80,7 +70,7 @@ $$ \Delta V = @@DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \
 La presente memoria define el diseño de alterna entre los inversores y el tablero de la carga.
 
 - la carga principal (@@LOAD@@);
-- la acometida y la medición de la distribuidora;
+- el equipo de medición y la acometida de la distribuidora (los transformadores de corriente de la acometida que miden el intercambio se dimensionan en esta memoria);
 @@CLAUSE_STORAGE@@
 - el lado de continua.
 
@@ -119,10 +109,6 @@ Figura 3. @@CLAUSE_DIAGRAM@@.
 
 @@CLAUSE_NOTE@@
 
-## Protección diferencial
-
-@@CLAUSE_EARTH_RCD@@
-
 ## Cortocircuito
 
 Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder de corte del dispositivo de protección de cabecera del tablero @@CLAUSE_ICC_SOURCE@@. Se trata de un valor adoptado como hipótesis conservadora y no de la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida; si resultara mayor, deben revisarse los poderes de corte. Los interruptores de los inversores y el de generación se seleccionan con poder de corte no menor que @@ICC@@ kA. El aporte de los inversores es limitado (del orden de @@ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
@@ -131,12 +117,13 @@ Se adopta una corriente de cortocircuito presunta de @@ICC@@ kA, igual al poder 
 
 @@METERING@@
 
-## Puesta a tierra
+## Conductores de protección y sobretensiones
 
 @@CLAUSE_EARTH_GRID@@
 @@CLAUSE_EARTH_BONDING@@
-@@CLAUSE_EARTH_FAULT@@
 - Descargadores de sobretensión tipo II en el tablero de generación.
+
+@@CLAUSE_EARTH_REF@@
 
 ## Tendido
 
@@ -147,7 +134,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 | **Parámetro** | **Valor** |
 |---|---|
 | Alimentador por inversor | @@CORES@@ × @@SECTION@@ mm² Cu XLPE + PE @@SECTION@@ mm² |
-| Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ @@CLAUSE_EARTH_DEVICE@@ |
+| Protección por inversor | Interruptor @@POLES@@ @@BREAKER@@ A, curva @@CURVE@@ |
 | Caída de tensión máxima | @@DV_PCT@@ % |
 | Medición | @@CT_COUNT@@ CT @@CT@@ A en la acometida |
 @@CLAUSE_FLOW@@
@@ -198,5 +185,3 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@INVERTER_HE
 | $R$ | Resistencia del conductor | Ω/km |
 | $L$ | Longitud del alimentador | m |
 | $\Delta V$ | Caída de tensión | % |
-| $R_A$ | Resistencia de puesta a tierra | Ω |
-| $I_{\Delta n}$ | Corriente diferencial nominal | A |

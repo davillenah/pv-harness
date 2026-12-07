@@ -21,13 +21,13 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "annual_pct",
     "first_year_pct",
     "report_years",
     "years"
-   ],
-   "additionalProperties": false
+   ]
   },
   "exceedance": {
    "type": "array",
@@ -52,12 +52,12 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "mismatch_pct",
     "other_pct",
     "soiling_pct"
-   ],
-   "additionalProperties": false
+   ]
   },
   "output_text": {
    "type": "object",
@@ -173,16 +173,17 @@
         "other": {
          "type": "string"
         },
+        "rows": {
+         "type": "string"
+        },
         "soiling": {
          "type": "string"
         },
         "thermal": {
          "type": "string"
-        },
-        "rows": {
-         "type": "string"
         }
        },
+       "additionalProperties": false,
        "required": [
         "ac",
         "clipping",
@@ -194,8 +195,7 @@
         "other",
         "soiling",
         "thermal"
-       ],
-       "additionalProperties": false
+       ]
       },
       "used": {
        "type": "string"
@@ -210,6 +210,7 @@
        "type": "string"
       }
      },
+     "additionalProperties": false,
      "required": [
       "base",
       "coverage_title",
@@ -230,8 +231,7 @@
       "used_title",
       "year",
       "yearly"
-     ],
-     "additionalProperties": false
+     ]
     },
     "inverters": {
      "type": "string"
@@ -278,16 +278,17 @@
       "other": {
        "type": "string"
       },
+      "rows": {
+       "type": "string"
+      },
       "soiling": {
        "type": "string"
       },
       "thermal": {
        "type": "string"
-      },
-      "rows": {
-       "type": "string"
       }
      },
+     "additionalProperties": false,
      "required": [
       "ac",
       "clipping",
@@ -299,8 +300,7 @@
       "other",
       "soiling",
       "thermal"
-     ],
-     "additionalProperties": false
+     ]
     },
     "month": {
      "type": "string"
@@ -351,6 +351,7 @@
      "type": "string"
     }
    },
+   "additionalProperties": false,
    "required": [
     "all_day",
     "boost_clipped",
@@ -377,8 +378,7 @@
     "window",
     "window_headers",
     "year"
-   ],
-   "additionalProperties": false
+   ]
   },
   "thermal": {
    "type": "object",
@@ -390,11 +390,11 @@
      "type": "number"
     }
    },
+   "additionalProperties": false,
    "required": [
     "day_temperature_rise_k",
     "operating_irradiance_factor"
-   ],
-   "additionalProperties": false
+   ]
   },
   "uncertainty": {
    "type": "object",
@@ -415,13 +415,13 @@
      "type": "string"
     }
    },
+   "additionalProperties": false,
    "required": [
     "irradiance_pct",
     "losses_pct",
     "model_pct",
     "variability_pct"
-   ],
-   "additionalProperties": false
+   ]
   },
   "use": {
    "type": "object",
@@ -465,14 +465,15 @@
      }
     }
    },
+   "additionalProperties": false,
    "required": [
     "pr_offsets",
     "usage_hours",
     "windows_h"
-   ],
-   "additionalProperties": false
+   ]
   }
  },
+ "additionalProperties": false,
  "required": [
   "degradation",
   "exceedance",
@@ -482,6 +483,5 @@
   "thermal",
   "uncertainty",
   "use"
- ],
- "additionalProperties": false
+ ]
 }

@@ -16,10 +16,12 @@
     "solar-resource",
     "module-selection",
     "array-layout",
+    "site-loads-foundations",
     "site-losses",
     "row-shading",
     "inverter-selection",
     "dc-design",
+    "earthing-protection",
     "ac-design",
     "sizing-production",
     "economic-evaluation"

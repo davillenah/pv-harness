@@ -1,9 +1,11 @@
 """Design parameters of the design basis. See docs/design-parameters.md."""
 from dataclasses import dataclass
 
+from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 from pvharness.shared import basis
 
+SOURCE_KEY, MAX_SOURCE = "export_limit_source", 200  # where the limit comes from (utility letter, norm)
 OPTIONAL_EXPORT = ("export_limit_kw", "export_response_s")  # the limit of the injection and how fast it acts
 
 
@@ -24,7 +26,17 @@ def grid_profile(reader):
     for key in OPTIONAL_EXPORT:
         if key in profile:
             reader.number(key, minimum=0)
-    return profile
+    return {**profile, **_source(reader)}
+
+
+def _source(reader):
+    """The declared source of the export limit: a short text without the markers of a template, or nothing."""
+    if reader.raw(SOURCE_KEY, None) is None:
+        return {}
+    value = reader.text(SOURCE_KEY).strip()
+    if not value or len(value) > MAX_SOURCE or "@@" in value:
+        raise ParameterError(f"design-basis.grid.{SOURCE_KEY} must be a text of 1 to {MAX_SOURCE} characters")
+    return {SOURCE_KEY: value}
 
 
 def parse(raw):

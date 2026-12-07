@@ -58,7 +58,7 @@ Figure 1. Calculation sequence of the inverter selection.
 | $P_{DC}$ | Array power at STC | kWp |
 | $P_{AC}$ | Rated AC power | kW |
 | $r$ | DC/AC ratio | - |
-| $G_T$ | Irradiance on the array plane | kW/m² |
+| $G_T$ | Irradiance on the array plane | W/m² |
 | $T_c$ | Cell temperature | °C |
 | $k_{DC}$ | DC loss factor | - |
 | $\eta$ | European efficiency of the inverter | - |
@@ -89,7 +89,7 @@ The mean hourly profile of each month is estimated with the model of FV-MC-01 (t
 
 $$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
 
-with $k_{DC} = @@K_DC@@$ (soiling, mismatch, DC cables and other losses, according to the project criterion) and an inverter efficiency of @@EFFICIENCY@@ %. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so a case with instantaneous irradiance @@BOOST_PCT@@ % higher is also presented as an upper bound of clipping.
+with $k_{DC} = @@K_DC@@$ (soiling, mismatch, DC cables and other losses, according to the project criterion) and an inverter efficiency of @@EFFICIENCY@@ %. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so a case with instantaneous irradiance @@BOOST_PCT@@ % higher is also presented as a sensitivity on the mean-day profile: it is not an upper bound of the clipping at the peaks.
 
 ## Scope of the methodology
 
@@ -116,6 +116,14 @@ These analyses are developed in specific complementary reports.
 Figure 2. Comparison between the inverter configurations analysed.
 :::
 
+## Sensitivity to the DC/AC ratio
+
+The table evaluates the adopted inverter model with the number of units that brings the DC/AC ratio closest to each target, using the same hourly profiles of the mean day of each month, multiplied by the days of the month, as the clipping of the comparison. The adopted configuration is marked. A whole number of inverters cannot reach every target ratio, so targets that lead to the same number of units share a row.
+
+@@TABLE_SENSITIVITY@@
+
+The annual clipping loss comes from mean-day profiles, which do not contain the peaks of irradiance: it underestimates the clipping at the peaks and must not be read as the peak loss.
+
 ## Adopted configuration
 
 @@ADOPTED_SENTENCE@@
@@ -129,6 +137,8 @@ Figure 2. Comparison between the inverter configurations analysed.
 | DC power when cold and clear | @@COLD_DC@@ kW per inverter (at @@COLD_CELL@@ °C and @@PEAK_IRRADIANCE@@ W/m², without losses), @@COLD_RELATION@@ @@UNIT_PDC_MAX@@ kW |
 
 @@COLD_COMMENT@@
+
+@@PEAK_CONDITION@@
 
 ![Mean-day DC power in December and June against the inverter capacity](./assets/daily_power_curve.png){ width=80% }
 
@@ -149,7 +159,7 @@ Figure 3. Mean-day DC power in December and June against the inverter capacity.
 | Inverters | @@ADOPTED_INVERTERS@@ |
 | AC power | @@AC_POWER@@ kW rated (@@AC_POWER_MAX@@ kW maximum) |
 | DC/AC ratio | @@RATIO@@ |
-| Annual energy clipping | @@CLIPPING@@ % (mean profile); @@CLIPPING_BOOST@@ % (with irradiance +@@BOOST_PCT@@ %) |
+| Annual energy clipping | @@CLIPPING@@ % (mean profile); @@CLIPPING_BOOST@@ % (with irradiance +@@BOOST_PCT@@ %)@@BOOST_CAVEAT@@ |
 | Total rated AC current | @@IAC_NOM@@ A |
 @@CLAUSE_DATA_ROWS@@
 
@@ -217,6 +227,6 @@ Figure 3. Mean-day DC power in December and June against the inverter capacity.
 | $P_{DC}$ | Array power at STC | kWp |
 | $P_{AC}$ | Rated AC power | kW |
 | $r$ | DC/AC ratio | - |
-| $G_T$ | Irradiance on the plane | kW/m² |
+| $G_T$ | Irradiance on the plane | W/m² |
 | $T_c$ | Cell temperature | °C |
 | $k_{DC}$ | DC loss factor | - |
