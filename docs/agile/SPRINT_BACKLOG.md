@@ -30,3 +30,15 @@ States: `[ ]` pending, `[~]` in progress, `[x]` done.
 - [x] CHG-133 equivalent questions are found
 - [x] CHG-134 pv-works-expert as a constructability reviewer
 - [x] CHG-135 works notes split by theme
+
+## Sprint: recommendations for brainstorm
+- [x] CHG-136 council as a cross-cutting capability
+- [x] CHG-137 responsibilities of the experts
+- [x] CHG-138 common evaluation matrix
+- [x] CHG-139 uncertainties and traceability
+- [x] CHG-140 classified disagreements
+- [x] CHG-141 memory before search
+- [x] CHG-142 alternatives compared
+- [x] CHG-143 when a new round is justified
+- [x] CHG-144 sensitivity
+- [x] CHG-145 council knowledge

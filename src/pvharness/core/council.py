@@ -27,6 +27,8 @@ INVALID = "check not understood"
 FIT_OUTPUT, SELECTED_MODULE, ADOPTED_ORIENTATION = "fit.modules", "pv_module.id", "layout.configuration"
 FIT_MEASURES = ("rows", "per_row", "count", "kwp", "projected_width_m", "row_step_m", "row_depth_m", "overhang_m",
                 "length_use_pct")
+SYNTHESIS_HEADINGS = ("known", "assumed", "missing data", "risks", "alternatives", "disagreements", "decision asked")
+DISAGREEMENT_TAGS = ("[closed]", "[open]", "[strategic]")
 NUMERIC_TOPIC = re.compile(r"P50|P90|DC/AC|production|kWp|kW", re.IGNORECASE)
 
 
@@ -62,9 +64,29 @@ def _block(summary, heading):
     return "\n".join(block).strip(), "\n".join(rest).strip()
 
 
+def missing_sections(summary):
+    """The headings of the synthesis (``docs/council.md``) that a proposal does not carry."""
+    present = {line.lstrip("#").strip().lower() for line in summary.splitlines() if line.startswith("#")}
+    return [heading for heading in SYNTHESIS_HEADINGS if heading not in present]
+
+
+def untagged_disagreements(summary):
+    """Bullets under ``## Disagreements`` that are not tagged closed, open or strategic."""
+    lines = _block(summary, "## disagreements")[0].splitlines()
+    return [line[2:].strip() for line in map(str.strip, lines)
+            if line.startswith("- ") and not line[2:].strip().lower().startswith(DISAGREEMENT_TAGS)]
+
+
 def unchecked_numeric(demands):
     """Demands that speak of a published number but carry no ``[check: ...]`` marker."""
     return [d for d in demands if NUMERIC_TOPIC.search(d) and OPENING not in d.lower()]
+
+
+def synthesis_warnings(summary):
+    """Advice on the traceability of a proposal: it never blocks, the user reads it with the proposal."""
+    return ([f"the synthesis lacks the section '{name}' (docs/council.md)" for name in missing_sections(summary)]
+            + [f"disagreement without [closed], [open] or [strategic]: {text}"
+               for text in untagged_disagreements(summary)])
 
 
 def _key(demand):
@@ -127,7 +149,7 @@ class Council:
         entry = dict(id=len(proposals) + 1, system_type=system_type, simulation=simulation, date=date,
                      summary=summary, demands=demands, status=PROPOSED, reason="",
                      warnings=[f"demand on a number without a [check: ...] marker: {d}"
-                               for d in unchecked_numeric(demands)])
+                               for d in unchecked_numeric(demands)] + synthesis_warnings(summary))
         self._save([*proposals, entry])
         return entry
 

@@ -115,6 +115,9 @@ fictitious-example), and `document` and `page` when the source is a document. A 
 in draft. The origin is part of the fingerprint. A manifest may declare `maturity` (`draft`, `validated`, `production`);
 only `production` modules may take part in a delivery, and a manifest without the key counts as production.
 
+## The council
+A standard mechanism for relevant decisions, described in `docs/council.md`. `core/council.py` records the proposal and the decision of the user per simulation and warns (never blocks) when the synthesis lacks a heading or a disagreement is not tagged. The council recommends; it never changes a project. Generic lessons live in `knowledge/council/`.
+
 ## Incremental pipeline
 A module is recalculated only when its fingerprint changes. The fingerprint covers: the code of the harness, the
 module directory (also plugins outside `src/pvharness`), the module input schema, the inputs, the values it requires

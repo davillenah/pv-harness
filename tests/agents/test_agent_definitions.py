@@ -108,6 +108,21 @@ class AgentDefinitionTest(unittest.TestCase):
         self.assertTrue((ROOT / "knowledge" / "experts" / "works").is_dir())
         self.assertFalse((ROOT / "knowledge" / "experts" / "works.json").exists())
 
+    def test_the_council_is_a_common_capability_with_defined_roles(self):
+        doc = (ROOT / "docs" / "council.md").read_text(encoding="utf-8")
+        for required in ("recommends", "never decides", "Common evaluation matrix", "[closed]", "[open]", "[strategic]",
+                         "conservative", "lowest-cost", "Sensitivity", "relevant objection", "knowledge/council/"):
+            self.assertIn(required, doc)
+        for name in ("pv-ongrid-expert", "pv-offgrid-expert", "pv-works-expert"):
+            body = self.agents[name]["body"]
+            for required in ("docs/council.md", "common matrix", "you never decide", "`knowledge/council/`"):
+                self.assertIn(required, body.replace("You recommend; you", "you"))
+        skill = (ROOT / ".claude" / "skills" / "brainstorm" / "SKILL.md").read_text(encoding="utf-8")
+        for required in ("docs/council.md", "knowledge gaps", "`## Known`", "[strategic]", "never for a marginal"):
+            self.assertIn(required, skill)
+        for theme in ("decision-patterns", "tradeoffs", "historical-lessons"):
+            self.assertTrue((ROOT / "knowledge" / "council" / f"{theme}.json").is_file())
+
     def test_agents_that_search_protect_private_data(self):
         council = [n for n, a in self.agents.items() if a["team"] == "solutions"]
         for name in ("discipline-expert", "researcher", *council):
