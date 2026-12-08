@@ -2,6 +2,8 @@
 import math
 from dataclasses import dataclass
 
+import numpy as np
+
 STC_CELL_C = 25
 NOCT_AMBIENT_C = 20
 NOCT_IRRADIANCE = 800
@@ -30,6 +32,7 @@ class System:
     rows_loss_pct: object = None  # shade between rows, when a study of it exists
     export_limit_kw: object = None  # declared export limit, when the project exports and declares one
     curtailed_pct: object = None  # share of the inverter output an export limit cuts, from the mean-day profiles
+    profiles: object = None  # per month, hourly irradiance of the mean day on the plane in W/m2; None: sinusoidal day
 
 
 @dataclass(frozen=True)
@@ -85,12 +88,28 @@ class Study:
         return self.energy_day.index(min(self.energy_day))
 
 
-def thermal_loss(month, system, thermal):
-    """Fraction lost to cell temperature in one month. ``month['N']`` is the day length in hours."""
-    ambient = month["ta"] + thermal.day_temperature_rise_k
-    irradiance = thermal.operating_irradiance_factor * month["HT"] * 1000 / month["N"]
-    cell = ambient + (system.nmot_c - NOCT_AMBIENT_C) / NOCT_IRRADIANCE * irradiance
-    return max(0.0, abs(system.g_pmax_pct) / 100 * (cell - STC_CELL_C))
+SINUSOID_STEPS = 96
+
+
+def day_profile(month, profile=None):
+    """Hourly irradiance of the mean day in W/m2: the one given, or a sinusoidal day of the length of the month's day."""
+    if profile is not None:
+        return np.asarray(profile, dtype=float)
+    length = month["N"]
+    hours = (np.arange(SINUSOID_STEPS) + 0.5) * length / SINUSOID_STEPS
+    return math.pi * month["HT"] * 1000 / (2 * length) * np.sin(math.pi * hours / length)
+
+
+def thermal_loss(month, system, thermal, profile=None):
+    """Fraction of the energy lost to cell temperature in one month, weighted by the irradiance of every hour.
+
+    The cell is hottest when the sun is strongest, which is when most energy is made: a loss taken at the mean
+    irradiance of the day understates it. Below the reference cell temperature there is no gain.
+    """
+    irradiance = day_profile(month, profile) * thermal.operating_irradiance_factor
+    cell = month["ta"] + thermal.day_temperature_rise_k + (system.nmot_c - NOCT_AMBIENT_C) / NOCT_IRRADIANCE * irradiance
+    lost = abs(system.g_pmax_pct) / 100 * np.maximum(cell - STC_CELL_C, 0.0)
+    return float((irradiance * lost).sum() / irradiance.sum())
 
 
 def fixed_losses(parameters, system):
@@ -141,7 +160,8 @@ def run(parameters, system, load_kw=None):
     months = system.months
     fixed = fixed_losses(parameters, system)
     constant = math.prod(1 - value / 100 for _, value in fixed)
-    thermal = tuple(thermal_loss(m, system, parameters.thermal) for m in months)
+    profiles = system.profiles or (None,) * len(months)
+    thermal = tuple(thermal_loss(m, system, parameters.thermal, profile) for m, profile in zip(months, profiles))
     pr = tuple((1 - t) * constant for t in thermal)
     reference = tuple(system.kwp * m["HT"] * m["days"] for m in months)
     before = tuple(r * p for r, p in zip(reference, pr))

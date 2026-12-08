@@ -94,3 +94,6 @@ A published output must carry a value, so an obstacle loss nobody evaluated is p
 basis, and production shows no row for it.
 
 FND-020: (the zero obstacle loss of FND-019 is no longer published) passing tests and golden files did not reveal false statements or unsafe selections in new modules and wording; a golden only protects the project it records. A read-only audit of new calculations and rendered example reports did.
+
+## FND-021 The harness agrees with pvlib in the year, not month by month
+On three examples the annual energy is within 3.3 % of pvlib and within 0.9 % on the same irradiation. The months differ by up to 6.6 % because the sky is isotropic, the clipping of the mean day cannot see peaks, and the thermal loss was taken at a mean irradiance (corrected, CHG-147). Details and figures in `docs/validation.md`; open items CHG-148 to CHG-152.

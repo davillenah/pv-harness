@@ -42,3 +42,12 @@ States: `[ ]` pending, `[~]` in progress, `[x]` done.
 - [x] CHG-143 when a new round is justified
 - [x] CHG-144 sensitivity
 - [x] CHG-145 council knowledge
+
+## Sprint: validation against pvlib
+- [x] CHG-146 validation tool
+- [x] CHG-147 hourly thermal loss
+- [ ] CHG-148 transposition model (needs a decision)
+- [ ] CHG-149 clipping from day-to-day variability (needs data)
+- [ ] CHG-150 inverter efficiency curve
+- [ ] CHG-151 diffuse fraction
+- [ ] CHG-152 regenerate golden files with the reference project

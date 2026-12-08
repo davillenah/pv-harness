@@ -7,6 +7,7 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.sizing_production import domain, figures, parameters, record, wording
 from pvharness.modules.sizing_production.presenter import Presenter
+from pvharness.shared import hourly
 
 MESSAGES = {
     "es": "La variabilidad interanual de la irradiancia no tiene fuente declarada: el P90 no debe usarse sin justificarla.",
@@ -46,6 +47,16 @@ def _load_kw(r):
     return r["load.profile"]["power_kw"] if "load.profile" in r else None
 
 
+def _profiles(r, months):
+    """Hourly irradiance of the mean day of each month on the plane of the field, scaled to the monthly irradiation."""
+    plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"])
+    found = []
+    for month in months:
+        day = hourly.mean_day(month, plane)
+        found.append(day.irradiance * 1000 * month["HT"] / (float(day.irradiance.sum()) * day.step_h))
+    return tuple(found)
+
+
 def gather(r):
     # a loss that no study evaluated gets no row: the report says so and stays open
     unknown = r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r
@@ -57,7 +68,7 @@ def gather(r):
         r["ac.loss_pct"], r["inverter.efficiency"], r["inverter.ac_power"], clipping["nominal_pct"],
         clipping["boosted_pct"], clipping["peak_condition_dc_kw"],
         clipping["peak_condition_boost_dc_kw"], r.get("rows.loss"),
-        *_export(r))
+        *_export(r), _profiles(r, months))
     return Context(system, dict(r))
 
 

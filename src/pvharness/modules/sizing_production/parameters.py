@@ -77,7 +77,7 @@ def parse(raw):
     return Parameters(
         Losses(losses.number("soiling_pct", 0, 50), losses.number("mismatch_pct", 0, 50),
                losses.number("other_pct", 0, 50)),
-        Thermal(thermal.number("day_temperature_rise_k", 0, 30), thermal.number("operating_irradiance_factor", 0.5, 3)),
+        Thermal(thermal.number("day_temperature_rise_k", 0, 30), thermal.number("operating_irradiance_factor", 0.5, 3, default=1.0)),
         {name: uncertainty.number(name, 0, 50)
          for name in ("irradiance_pct", "model_pct", "losses_pct", "variability_pct")},
         exceedance,

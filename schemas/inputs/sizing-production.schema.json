@@ -392,8 +392,7 @@
    },
    "additionalProperties": false,
    "required": [
-    "day_temperature_rise_k",
-    "operating_irradiance_factor"
+    "day_temperature_rise_k"
    ]
   },
   "uncertainty": {

@@ -1,8 +1,14 @@
 import unittest
+from pathlib import Path
+
+import numpy as np
 
 from pvharness.core.errors import ParameterError
 from pvharness.modules.sizing_production import domain, parameters
+from pvharness.core.storage import read_json
 from tests.support import raw_inputs
+
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "sizing-production.json"
 
 MONTH = {"HT": 5.0, "N": 12.0, "days": 30, "ta": 18.0}
 
@@ -43,6 +49,47 @@ class SizingTest(unittest.TestCase):
         raw["degradation"]["report_years"] = [99]
         with self.assertRaises(ParameterError):
             parameters.parse(raw)
+
+
+class ThermalWeightingTest(unittest.TestCase):
+    """The thermal loss is weighted by the irradiance of every hour, not taken at the mean irradiance of the day."""
+
+    def setUp(self):
+        self.p = parameters.parse(read_json(EXAMPLE))
+        self.system = system()
+
+    def test_the_default_operating_factor_leaves_the_hourly_irradiance_as_it_is(self):
+        raw = read_json(EXAMPLE)
+        raw["thermal"].pop("operating_irradiance_factor", None)
+        self.assertEqual(parameters.parse(raw).thermal.operating_irradiance_factor, 1.0)
+
+    def test_a_peaked_day_loses_more_than_a_flat_day_with_the_same_irradiation(self):
+        flat = np.full(10, MONTH["HT"] * 1000 / 10)
+        peaked = np.array([0, 0, 100, 400, 1000, 1000, 400, 100, 0, 0], dtype=float)
+        peaked *= MONTH["HT"] * 1000 / peaked.sum()
+        thermal = self.p.thermal
+        self.assertGreater(domain.thermal_loss(MONTH, self.system, thermal, peaked),
+                           domain.thermal_loss(MONTH, self.system, thermal, flat))
+
+    def test_the_loss_follows_the_formula_for_one_hour(self):
+        month = dict(MONTH, ta=20.0)
+        thermal = self.p.thermal
+        cell = 20.0 + thermal.day_temperature_rise_k + (43 - 20) / 800 * 800.0
+        self.assertAlmostEqual(domain.thermal_loss(month, self.system, thermal, [800.0]), 0.003 * (cell - 25))
+
+    def test_a_cell_below_the_reference_temperature_gains_nothing(self):
+        cold = dict(MONTH, ta=-10.0)
+        self.assertEqual(domain.thermal_loss(cold, self.system, self.p.thermal, [100.0]), 0.0)
+
+    def test_without_a_profile_the_day_is_sinusoidal_and_carries_the_irradiation(self):
+        profile = domain.day_profile(MONTH)
+        step = MONTH["N"] / domain.SINUSOID_STEPS
+        self.assertAlmostEqual(float(profile.sum()) * step / 1000, MONTH["HT"], places=3)
+
+    def test_the_study_uses_the_profiles_when_the_system_has_them(self):
+        peaked = tuple(np.array([0, 100, 1000, 100, 0], dtype=float) * MONTH["HT"] * 1000 / 1200 for _ in range(12))
+        base, given = domain.run(self.p, self.system), domain.run(self.p, system(profiles=peaked))
+        self.assertNotEqual(base.thermal, given.thermal)
 
 
 if __name__ == "__main__":
