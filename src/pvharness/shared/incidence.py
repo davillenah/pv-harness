@@ -7,6 +7,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from pvharness.shared import solar_geometry
+
 
 @dataclass(frozen=True)
 class Day:
@@ -19,17 +21,14 @@ class Day:
 
 def day(site, month, min_cos):
     """Hourly irradiation on the plane for the mean day of a month, with the sun direction."""
-    delta, sunset = math.radians(month["delta"]), month["ws"]
+    sunset = month["ws"]
     angle = np.arange(-sunset + 7.5, sunset, 15.0)
     omega, ws = np.radians(angle), math.radians(sunset)
     a, b = 0.409 + 0.5016 * math.sin(math.radians(sunset - 60)), 0.6609 - 0.4767 * math.sin(math.radians(sunset - 60))
     diffuse_ratio = (math.pi / 24) * (np.cos(omega) - math.cos(ws)) / (math.sin(ws) - ws * math.cos(ws))
     total = diffuse_ratio * (a + b * np.cos(omega)) * month["H"]
     diffuse = diffuse_ratio * month["Hd"]
-    phi = math.radians(site.latitude)
-    up = np.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * np.cos(omega)
-    north = math.sin(delta) * math.cos(phi) - math.cos(delta) * math.sin(phi) * np.cos(omega)
-    east = -math.cos(delta) * np.sin(omega)
+    east, north, up = solar_geometry.sun_components(site.latitude, month["delta"], angle)
     tilt, azimuth = math.radians(site.tilt), math.radians(site.azimuth)
     incidence = math.sin(tilt) * (math.cos(azimuth) * north + math.sin(azimuth) * east) + math.cos(tilt) * up
     valid = (up > min_cos) & (incidence > 0)

@@ -2,11 +2,10 @@
 
 Angles are in degrees; azimuth is measured from the equator-facing North, positive towards East.
 """
-import math
-
 import numpy as np
 
 from pvharness.modules.shading_wallace.parameters import BANDS, COLUMNS
+from pvharness.shared import solar_geometry
 
 AZIMUTHS = np.arange(-150, 150, 0.25)
 ELEVATIONS = np.arange(0, 90, 0.25)
@@ -17,10 +16,7 @@ QUARTERS = 4
 
 def sun_position(latitude, declination, hour_angles):
     """Azimuth and elevation of the sun. Positive hour angles are in the afternoon."""
-    phi, delta, omega = math.radians(latitude), math.radians(declination), np.radians(hour_angles)
-    cos_zenith = np.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * np.cos(omega)
-    north = math.sin(delta) * math.cos(phi) - math.cos(delta) * math.sin(phi) * np.cos(omega)
-    east = -math.cos(delta) * np.sin(omega)
+    east, north, cos_zenith = solar_geometry.sun_components(latitude, declination, np.asarray(hour_angles))
     return np.degrees(np.arctan2(east, north)), np.degrees(np.arcsin(np.clip(cos_zenith, -1, 1)))
 
 
@@ -69,6 +65,24 @@ class Sky:
                 within = inside(outline, points_az, points_el)
                 self.outlines[band, column] = outline
                 self.samples[band, column] = (points_az[within], points_el[within])
+
+    def to_arrays(self):
+        """The cells as plain arrays, to be stored."""
+        arrays = {}
+        for (band, column), outline in self.outlines.items():
+            arrays[f"outline-{band}-{column}"] = outline
+            arrays[f"az-{band}-{column}"], arrays[f"el-{band}-{column}"] = self.samples[band, column]
+        return arrays
+
+    @classmethod
+    def from_arrays(cls, arrays):
+        cells = cls.__new__(cls)
+        cells.outlines, cells.samples = {}, {}
+        for band in range(BANDS):
+            for column in range(1, COLUMNS + 1):
+                cells.outlines[band, column] = arrays[f"outline-{band}-{column}"]
+                cells.samples[band, column] = (arrays[f"az-{band}-{column}"], arrays[f"el-{band}-{column}"])
+        return cells
 
     def loss(self, profile_elevation, table):
         """Irradiation lost (percent) with the covered share of each cell rounded to quarters."""

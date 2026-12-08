@@ -11,6 +11,7 @@ from pvharness.core.module import Module
 from pvharness.core.storage import read_json
 
 BUILTIN_MODULES = Path(__file__).resolve().parents[1] / "modules"
+MATURITY = ("draft", "validated", "production")  # a delivery uses only modules in production
 REQUIRED_KEYS = ("id", "version", "title", "entry_point", "template", "requires", "publishes")
 
 
@@ -31,6 +32,8 @@ class Manifest:
     reference_structure_only: bool = False  # the method ignores areas defined by the user
     may_omit: tuple = ()  # outputs left unpublished when there is no method for them
     question: str = ""  # the one question of engineering the module answers
+    maturity: str = "production"  # a module without the key predates it and counts as production
+    critical_inputs: tuple = ()  # dotted paths of inputs that must carry a documented origin (provenance)
 
     def template_for(self, language, prefix=""):
         """The template of the language.
@@ -68,6 +71,8 @@ def load_manifest(path):
     template = directory / data["template"]
     if not template.is_file():
         raise ManifestError(f"{data['id']}: template not found: {template}")
+    if data.get("maturity", "production") not in MATURITY:
+        raise ManifestError(f"{data['id']}: maturity must be one of {', '.join(MATURITY)}")
     problem = check_constraints(data.get("installation", {}))
     if problem:
         raise ManifestError(f"{data['id']}: {problem}")
@@ -76,7 +81,8 @@ def load_manifest(path):
                     tuple(data.get("optional", ())), tuple(data.get("systems", ())),
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
                     bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())),
-                    data.get("question", ""))
+                    data.get("question", ""), data.get("maturity", "production"),
+                    tuple(data.get("critical_inputs", ())))
 
 
 class Registry:

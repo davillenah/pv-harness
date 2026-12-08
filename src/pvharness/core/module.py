@@ -18,6 +18,14 @@ class Module(ABC):
         """Complete the parameters with external data. The only step allowed to reach outside."""
         return parameters
 
+    def derive(self, parameters, requirements, derived):
+        """Complete the parameters with derived results that depend only on declared inputs.
+
+        ``derived`` is a ``core.derived_cache.DerivedCache``: a result is calculated once and reused until its
+        inputs change. The calculation itself stays pure; only this step may read or write the cache.
+        """
+        return parameters
+
     @abstractmethod
     def compute(self, parameters, requirements):
         """Pure calculation. ``requirements`` maps required output names to their values."""

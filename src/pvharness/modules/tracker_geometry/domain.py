@@ -1,6 +1,6 @@
 """Geometry of horizontal single-axis trackers. Pure functions: no files, no formatting.
 
-Sources (knowledge/research.json, R-014 and R-016): the true-tracking angle of a horizontal axis is the one of
+Sources (knowledge/research/, R-014 and R-016): the true-tracking angle of a horizontal axis is the one of
 Marion and Dobos (NREL/TP-6A20-58891, Eq. 8); backtracking follows the rule of the pvlib implementation of Anderson
 and Mikofski (NREL/TP-5K00-76626). The axis is horizontal and the ground is flat: no cross-axis slope.
 """
@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
-from pvharness.shared import tracker as axis
+from pvharness.shared import solar_geometry, tracker as axis
 
 SOLSTICE_DECLINATION_DEG = 23.45  # same value as the row spacing of fixed rows
 DAY_DECLINATIONS = (("winter", None), ("equinox", 0.0), ("summer", None))
@@ -69,10 +69,7 @@ class Field:
 
 def sun_position(latitude_deg, declination_deg, hour):
     """Solar zenith and azimuth at a solar hour from noon (positive in the afternoon)."""
-    phi, delta, angle = (math.radians(v) for v in (latitude_deg, declination_deg, hour * HOUR_DEGREES))
-    up = math.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * math.cos(angle)
-    east = -math.cos(delta) * math.sin(angle)
-    north = math.cos(phi) * math.sin(delta) - math.sin(phi) * math.cos(delta) * math.cos(angle)
+    east, north, up = solar_geometry.sun_components(latitude_deg, declination_deg, hour * HOUR_DEGREES)
     return Sun(math.degrees(math.acos(max(-1.0, min(1.0, up)))), math.degrees(math.atan2(east, north)) % 360)
 
 

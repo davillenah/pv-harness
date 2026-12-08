@@ -36,6 +36,19 @@ class WallaceTest(unittest.TestCase):
         cells = sky.Sky(-35.0, self.p.declinations)
         self.assertAlmostEqual(cells.loss(np.full_like(sky.AZIMUTHS, 90.0), self.p.table), 100, delta=0.5)
 
+    def test_prepared_skies_give_the_same_study_as_building_them(self):
+        import tempfile
+        from pathlib import Path
+
+        from pvharness.core.derived_cache import DerivedCache
+        from pvharness.modules.shading_wallace.module import ShadingWallaceModule
+        with tempfile.TemporaryDirectory() as folder:
+            cache = DerivedCache(Path(folder))
+            for _ in range(2):
+                prepared = ShadingWallaceModule().derive(self.p, {"site.latitude": -35.0}, cache)
+                self.assertEqual(domain.run(prepared, site()).heights[5.0].loss_pct, self.study.heights[5.0].loss_pct)
+            self.assertEqual((cache.hits, cache.misses), (2, 2))
+
     def test_published_example_is_reproduced_closely(self):
         self.assertAlmostEqual(self.study.validation_pct, self.p.validation.published_pct, delta=3.5)
 

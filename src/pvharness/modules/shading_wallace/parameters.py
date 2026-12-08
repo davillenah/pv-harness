@@ -1,5 +1,5 @@
 """Design parameters of the sky-cell (Wallace) shading method. See docs/design-parameters.md."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
@@ -37,6 +37,7 @@ class Parameters:
     highlight_heights_m: tuple
     validation: Validation
     text: dict
+    skies: dict = field(default_factory=dict)  # latitude -> Sky, filled by ``derive`` from the cache
 
 
 def _table(reader, where):

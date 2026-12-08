@@ -9,7 +9,7 @@ def _chart(parameters, site, study, directory):
     from matplotlib.patches import Polygon
     plt, colors = diagrams.pyplot(), diagrams.PALETTE
     text = parameters.text["figure"]
-    cells = sky.Sky(site.latitude_deg, parameters.declinations)
+    cells = domain.sky_of(parameters, site.latitude_deg)
     figure, axis = plt.subplots(figsize=(10, 5.2))
     for (band, column), outline in cells.outlines.items():
         axis.add_patch(Polygon(outline, closed=True, fc=BAND_COLORS[band], ec=colors["slate"], lw=0.6, alpha=0.9))

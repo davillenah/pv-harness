@@ -72,12 +72,17 @@ def height_result(parameters, site, cells, groups, height):
 def validate(parameters):
     """Reproduces the published worked example, as evidence of the implementation."""
     check = parameters.validation
-    cells = sky.Sky(check.latitude_deg, parameters.declinations)
+    cells = sky_of(parameters, check.latitude_deg)
     return cells.loss(sky.polyline_profile(check.vertices), check.table)
 
 
+def sky_of(parameters, latitude):
+    """The cells of a latitude: the ones prepared in the parameters, or calculated here."""
+    return parameters.skies.get(latitude) or sky.Sky(latitude, parameters.declinations)
+
+
 def run(parameters, site):
-    cells = sky.Sky(site.latitude_deg, parameters.declinations)
+    cells = sky_of(parameters, site.latitude_deg)
     groups = module_groups(site, parameters.groups)
     heights = {h: height_result(parameters, site, cells, groups, h) for h in sorted(site.ray_tracing_pct)}
     return Study(groups, heights, parameters.table.total, validate(parameters))

@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from pvharness.shared import solar_geometry
+
 SAMPLES = 241
 MINIMUM_COSINE = 0.05
 
@@ -56,10 +58,7 @@ def mean_day(month, plane, orient=None):
     diffuse_ratio = (math.pi / 24) * (np.cos(np.radians(omega)) - math.cos(math.radians(sunset))) / denominator
     total = diffuse_ratio * (a + b * np.cos(np.radians(omega))) * month["H"]
     diffuse = diffuse_ratio * month["Hd"]
-    phi, delta, w = math.radians(plane.latitude_deg), math.radians(declination), np.radians(omega)
-    zenith = np.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * np.cos(w)
-    north = math.sin(delta) * math.cos(phi) - math.cos(delta) * math.sin(phi) * np.cos(w)
-    east = -math.cos(delta) * np.sin(w)
+    east, north, zenith = solar_geometry.sun_components(plane.latitude_deg, declination, omega)
     cos_tilt, incidence, facing = _orientation(plane, east, north, zenith, orient)
     lit = (zenith > MINIMUM_COSINE) & (incidence > 0)
     beam_ratio = np.where(lit, incidence / np.maximum(zenith, MINIMUM_COSINE), 0)

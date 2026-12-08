@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from pvharness.core.derived_cache import DerivedCache
 from pvharness.core.errors import DataSourceError
 from pvharness.core.storage import read_json, write_json
 
@@ -73,3 +74,4 @@ class Services:
 
     def __init__(self, cache_directory, transport=None):
         self.source = CachedSource(cache_directory, transport or HttpTransport())
+        self.derived = DerivedCache(Path(cache_directory) / "derived")

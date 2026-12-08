@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
-from pvharness.core import fingerprint, input_check, synthetic
+from pvharness.core import fingerprint, input_check, provenance, synthetic
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError, HarnessError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
@@ -177,7 +177,11 @@ class Pipeline:
     def _open_matters(self, manifest, module, parameters, results, available):
         found = (installation.wording_matter(manifest, self.project.installation, self.language),
                  installation.areas_matter(manifest, available, self.language))
-        return [*module.blockers(parameters, results), *(matter for matter in found if matter)]
+        origin = provenance.open_matters(manifest.critical_inputs, self._provenance(manifest),
+                                         read_json(self.project.inputs_path(manifest.id)))
+        immature = ([f"module {manifest.id} is {manifest.maturity}: a delivery uses only modules in production"]
+                    if manifest.maturity != "production" else [])
+        return [*module.blockers(parameters, results), *(matter for matter in found if matter), *origin, *immature]
 
     def _finish(self, reports, before):
         """Only a settled design is compared, published and exported."""
@@ -206,7 +210,7 @@ class Pipeline:
             frame = dict(frame=(available.get(installation.LAYOUT_FRAME) or {}).get("user_defined"))
         return fingerprint.of(
             code=fingerprint.code_version(), module=manifest.id, version=manifest.version, language=self.language,
-            inputs=raw, requirements=requirements, **frame,
+            inputs=raw, requirements=requirements, provenance=self._provenance(manifest), **frame,
             module_code=fingerprint.directory_digest(manifest.directory),
             schema=_file_digest(schema), template=str(template), present=list(self.present), draw=self.draw_figures,
             assets=[fingerprint.directory_digest(self.project.assets_path(manifest.id)),
@@ -252,7 +256,7 @@ class Pipeline:
     def _calculate(self, manifest, raw, requirements, available):
         module = manifest.create()
         structure = input_check.mismatches(manifest.id, read_json(self.project.inputs_path(manifest.id)))
-        parameters = module.acquire(module.parse(raw), self.services)
+        parameters = module.derive(module.acquire(module.parse(raw), self.services), requirements, self.services.derived)
         results = module.compute(parameters, requirements)
         outputs = module.outputs(parameters, results)
         published = tuple(sorted(o.name for o in outputs))
@@ -272,10 +276,16 @@ class Pipeline:
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
-        return RunReport(manifest.id, envelope, warnings=[*structure, *module.warnings(parameters, results)],
+        return RunReport(manifest.id, envelope,
+                         warnings=[*structure, *provenance.problems(self._provenance(manifest), raw),
+                                   *module.warnings(parameters, results)],
                          proposals=module.proposals(parameters, results),
                          blockers=[*invented, *self._open_matters(manifest, module, parameters, results, available),
                                    *choice_matters])
+
+    def _provenance(self, manifest):
+        path = self.project.provenance_path(manifest.id)
+        return read_json(path) if path.is_file() else {}
 
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""

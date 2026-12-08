@@ -1,6 +1,6 @@
 """Rotation of a single-axis tracker, its surface normal and the shade between its rows. Pure, array-friendly.
 
-Equations follow the pvlib implementation (R-016, R-017 in knowledge/research.json): Marion and Dobos for the ideal
+Equations follow the pvlib implementation (R-016, R-017 in knowledge/research/): Marion and Dobos for the ideal
 rotation of an axis with any tilt, Anderson and Mikofski for backtracking with a cross-axis slope, Anderson and
 Jensen (Eq. 12) for the shaded fraction. The axis azimuth is from north, the axis tilt is positive downward toward
 that azimuth, and a positive rotation is right-handed about the axis (with an axis azimuth of 180 degrees and no

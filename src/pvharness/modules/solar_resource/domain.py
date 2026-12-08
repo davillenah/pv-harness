@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from pvharness.core.errors import ParameterError
+from pvharness.shared.solar_geometry import declination
 
 MONTHS = 12
 DAYS_PER_YEAR = 365
@@ -54,11 +55,6 @@ def surface_azimuth(azimuth):
     """Duffie and Beckman surface azimuth (zero due south, east negative, west positive) from the azimuth from North."""
     gamma = (azimuth - 180) % 360
     return gamma - 360 if gamma > 180 else gamma
-
-
-def declination(day_number):
-    """Cooper (1969), degrees."""
-    return 23.45 * math.sin(np.radians(360.0 * (284 + day_number) / 365.0))
 
 
 def sunset_angle(latitude, dec):

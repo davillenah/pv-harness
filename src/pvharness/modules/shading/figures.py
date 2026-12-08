@@ -1,7 +1,7 @@
 """Figures of the shading study."""
 import math
 
-from pvharness.shared import diagrams
+from pvharness.shared import diagrams, solar_geometry
 
 BLUE, AMBER, SLATE = "#1e3a8a", "#d97706", "#64748b"
 
@@ -15,14 +15,10 @@ def _save(plt, figure, directory, name):
 
 
 def _trajectory(latitude, declination):
-    phi, delta = math.radians(latitude), math.radians(declination)
     points = []
     for hour in range(-120, 121, 3):
-        omega = math.radians(hour)
-        up = math.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * math.cos(omega)
+        east, north, up = solar_geometry.sun_components(latitude, declination, hour)
         if up > 0:
-            north = math.sin(delta) * math.cos(phi) - math.cos(delta) * math.sin(phi) * math.cos(omega)
-            east = -math.cos(delta) * math.sin(omega)
             points.append((math.degrees(math.atan2(east, north)) % 360, math.degrees(math.asin(up))))
     return sorted(points)
 

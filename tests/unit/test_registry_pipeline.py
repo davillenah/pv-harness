@@ -66,3 +66,21 @@ class RegistryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DependencyGraphTest(unittest.TestCase):
+    def test_dependencies_are_the_modules_that_publish_what_is_required(self):
+        from pvharness.core import graph
+        found = graph.depends_on([manifest("b", requires=["a.x", "z.y"]), manifest("a", publishes=["a.x"])])
+        self.assertEqual(found, {"b": ["a"], "a": []})
+
+    def test_the_listing_follows_the_execution_order_and_shows_maturity(self):
+        from pvharness.core import graph
+        listing = graph.lines([manifest("b", requires=["a.x"]), manifest("a", publishes=["a.x"])])
+        self.assertEqual(listing, ["a [production] <- nothing", "b [production] <- a"])
+
+    def test_every_real_module_is_listed(self):
+        from pvharness.core import graph
+        registry = Registry.discover()
+        listing = graph.lines([registry.get(i) for i in registry.ids()])
+        self.assertEqual(len(listing), len(registry.ids()))

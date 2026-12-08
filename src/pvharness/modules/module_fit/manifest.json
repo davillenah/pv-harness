@@ -1,5 +1,6 @@
 {
   "id": "module-fit",
+  "critical_inputs": ["candidates.*.pmax_w"],
   "version": "1.0.0",
   "title": "Physical fit of the candidate modules (FV-MC-02)",
   "question": "How does each candidate module physically fit the structure?",

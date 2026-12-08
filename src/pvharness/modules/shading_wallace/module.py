@@ -1,10 +1,10 @@
 """Plugin facade of the sky-cell shading method."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
-from pvharness.modules.shading_wallace import domain, figures, parameters, record
+from pvharness.modules.shading_wallace import domain, figures, parameters, record, sky
 from pvharness.modules.shading_wallace.presenter import Presenter
 
 TILT_TOLERANCE = 10
@@ -27,6 +27,15 @@ def gather(r):
 class ShadingWallaceModule(Module):
     def parse(self, raw):
         return parameters.parse(raw)
+
+    def derive(self, p, requirements, derived):
+        """The sky cells depend only on the latitude and the declinations: calculated once, reused until they change."""
+        skies = {}
+        for slot, latitude in (("validation", p.validation.latitude_deg), ("site", requirements["site.latitude"])):
+            arrays = derived.arrays(f"wallace-sky-{slot}", dict(latitude=latitude, declinations=p.declinations),
+                                    lambda latitude=latitude: sky.Sky(latitude, p.declinations).to_arrays())
+            skies[latitude] = sky.Sky.from_arrays(arrays)
+        return replace(p, skies=skies)
 
     def compute(self, p, requirements):
         site = gather(requirements)

@@ -7,6 +7,7 @@ import math
 from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
+from pvharness.shared import solar_geometry
 
 SOLSTICE_DECLINATION_DEG = 23.45
 DEGREES_PER_HOUR = 15
@@ -31,14 +32,10 @@ def parse(reader):
 
 def shadow_reach(latitude, azimuth, hour):
     """Length of shadow behind a row, per metre of height, at a solar hour from noon of the winter solstice."""
-    phi = math.radians(latitude)
-    delta = math.radians(-SOLSTICE_DECLINATION_DEG if latitude >= 0 else SOLSTICE_DECLINATION_DEG)
-    angle = math.radians(hour * DEGREES_PER_HOUR)
-    up = math.sin(phi) * math.sin(delta) + math.cos(phi) * math.cos(delta) * math.cos(angle)
+    declination = -SOLSTICE_DECLINATION_DEG if latitude >= 0 else SOLSTICE_DECLINATION_DEG
+    east, north, up = solar_geometry.sun_components(latitude, declination, hour * DEGREES_PER_HOUR)
     if up <= 0:
         raise ParameterError(f"row_spacing.no_shade_hours: the sun is below the horizon {abs(hour)} h from noon")
-    east = -math.cos(delta) * math.sin(angle)
-    north = math.cos(phi) * math.sin(delta) - math.sin(phi) * math.cos(delta) * math.cos(angle)
     facing = math.radians(azimuth)
     return max(0.0, (east * math.sin(facing) + north * math.cos(facing)) / up)
 

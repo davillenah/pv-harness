@@ -63,6 +63,10 @@ class Project:
     def inputs_path(self, module_id):
         return self.home / "inputs" / f"{module_id}.json"
 
+    def provenance_path(self, module_id):
+        """Origin of the critical inputs of one module (optional file)."""
+        return self.home / "inputs" / "provenance" / f"{module_id}.json"
+
     def assets_path(self, module_id):
         """Static files (photos, drawings) that the module report references."""
         return self.directory / "assets" / module_id
