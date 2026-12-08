@@ -26,6 +26,7 @@ Modules never import each other: they exchange data only through published outpu
 | `shared/catalogue.py` | catalogue of candidate modules: validated by `module-fit`, rebuilt from `catalogue.modules` by the studies that read it |
 | `shared/geometry.py` | layout of one orientation on a structure; `layout_from` rebuilds it from the values `module-fit` publishes as `fit.modules` |
 | `shared/strings.py` | distribution of modules in strings and inverter inputs |
+| `shared/solar_geometry.py` | declination and the sun direction (east, north, up); `tracker-geometry`, `shading`, `shading-wallace` and row spacing read it, none keeps its own copy |
 | `shared/hourly.py` | hourly irradiance on a plane for the mean day |
 | `shared/diagrams.py`, `charts.py` | drawing helpers and charts used by several reports |
 | `shared/single_line.py` | simplified single-line diagram |
@@ -77,10 +78,42 @@ angles and database name are sent. `--offline` uses the cache only.
 
 ## Execution
 1. Load `project.json`; discover manifests.
-2. Order modules from `requires` / `publishes`; imported envelopes can satisfy requirements.
+2. Order modules from `requires` / `publishes`; imported envelopes can satisfy requirements. A module depends on
+   whoever publishes what it requires: nothing else is declared. `python harness.py modules --graph` shows the order.
 3. For each: parse, compute, publish, render, write.
 4. Compare with the previous envelope and list changed outputs.
 5. Write `.pvharness/build/exchange.json`.
+
+## Research knowledge
+`knowledge/research/` holds the research already done, one file per theme (`cables`, `wind-and-cfd`, `trackers`,
+`equipment`, `general`) with a single numbering `R-NNN` across them (`ResearchFolder` in `knowledge/repository.py`).
+`harness.py knowledge search|list|add|import` read every theme; `add --theme <name>` chooses the file, `general` when
+none. A question answered in any theme is answered, and a failed search is recorded like any other result.
+`search` filters by `--scope` (research, experts, all), `--status` and `--theme`; `knowledge gaps` lists the questions
+still `not_found`. The notes of an expert are a file or, like `experts/works/`, a folder with one file per theme and one numbering; every
+command reads both. `knowledge check` finds an equivalent question by its declared concepts or by its content words. The meaning of the
+statuses, the kinds of source and the kinds of statement is in `docs/evidence.md`.
+
+## Derived results
+`core/derived_cache.py` keeps, under `.pvharness/cache/derived/`, results that depend only on declared inputs and can
+always be regenerated. The file name carries a fingerprint of the inputs and of the harness code, so a change of either
+calculates again and deletes the stale file; a damaged file is calculated again. A module uses it only in `derive`
+(after `acquire`, before `compute`), which keeps the calculation pure. `shading-wallace` caches its sky cells. The
+result of a whole module is already reused by its fingerprint (see the incremental pipeline).
+
+## Methods and memos
+Engineering methods are common code in `shared/` and are tested once; a memo (module) chooses which to use, interprets
+the result, writes the report and sets its acceptance criteria. Decisions, conclusions, selections and wording are never
+shared between modules. A simulation is the complete, reproducible run of the harness: nothing in it is edited by hand
+and any correction runs the whole pipeline again.
+
+## Provenance and maturity of modules
+An input keeps its plain value; where it comes from is written beside it in `.pvharness/inputs/provenance/<module>.json`
+(`core/provenance.py`): `source` (datasheet, standard, survey, measurement, regulation, user-choice,
+fictitious-example), and `document` and `page` when the source is a document. A manifest lists its `critical_inputs`
+(`*` stands for every item of a list); a critical input without a valid origin is an open matter, so the documents stay
+in draft. The origin is part of the fingerprint. A manifest may declare `maturity` (`draft`, `validated`, `production`);
+only `production` modules may take part in a delivery, and a manifest without the key counts as production.
 
 ## Incremental pipeline
 A module is recalculated only when its fingerprint changes. The fingerprint covers: the code of the harness, the

@@ -7,7 +7,7 @@ import json
 import re
 import unittest
 
-from pvharness.knowledge.repository import KnowledgeBase
+from pvharness.knowledge.repository import open_base
 from tests.support import GOLDEN, ROOT
 
 AGENTS = ROOT / ".claude" / "agents"
@@ -67,7 +67,7 @@ class AgentDefinitionTest(unittest.TestCase):
             self.assertEqual((agent["meta"]["model"], agent["meta"]["effort"]), ("haiku", "low"))
             self.assertFalse(WRITE_TOOLS & set(agent["meta"]["tools"]))
             for path in re.findall(r"`(knowledge/[\w./-]+)`", agent["body"]):
-                KnowledgeBase(ROOT / path)
+                open_base(ROOT / path)
 
     def test_documents_are_read_cheaply_and_verified_by_a_stronger_model(self):
         reader = self.agents["document-reader"]["meta"]
@@ -78,6 +78,35 @@ class AgentDefinitionTest(unittest.TestCase):
         self.assertFalse({"Bash", "Agent", "WebSearch", "WebFetch"} & set(verifier["tools"]))
         skill = (ROOT / ".claude" / "skills" / "study-library" / "SKILL.md").read_text(encoding="utf-8")
         self.assertLess(skill.index("two `document-reader`"), skill.index("two `document-verifier`"))
+
+    def test_the_expert_follows_the_evidence_flow(self):
+        body = self.agents["discipline-expert"]["body"]
+        for required in ("docs/evidence.md", "knowledge gaps", "Verified facts", "Engineering judgement",
+                         "Preliminary estimates", "confidence", "prevails over expert criteria", "Never invent site data",
+                         "Geotechnics".lower(), "You do not approve engineering"):
+            self.assertIn(required, body)
+        self.assertLess(body.index("knowledge search"), body.index("`researcher`"))
+        self.assertTrue((ROOT / "docs" / "evidence.md").is_file())
+
+    def test_the_researcher_only_collects_evidence(self):
+        body = self.agents["researcher"]["body"]
+        for required in ("docs/evidence.md", "Conflicting sources found", "Do not interpolate", "`not_found`",
+                         "never the main technical evidence", "no engineering recommendation", "source_type", "reviewed"):
+            self.assertIn(required, body)
+        self.assertLess(body.index("standards,"), body.index("general summaries"))
+        self.assertIn("knowledge check", self.agents["discipline-expert"]["body"])
+
+    def test_the_works_expert_reviews_constructability(self):
+        body = self.agents["pv-works-expert"]["body"]
+        for required in ("docs/works-review.md", "constructability reviewer", "critical, high, medium or low",
+                         "assumptions", "cannot be validated", "professional judgement", "cost drivers", "never approve"):
+            self.assertIn(required, body)
+        review = (ROOT / "docs" / "works-review.md").read_text(encoding="utf-8")
+        for area in ("Site layout", "Structure", "Installation", "Permits", "Safety", "Operation and maintenance", "Costs",
+                     "Life cycle"):
+            self.assertIn(area, review)
+        self.assertTrue((ROOT / "knowledge" / "experts" / "works").is_dir())
+        self.assertFalse((ROOT / "knowledge" / "experts" / "works.json").exists())
 
     def test_agents_that_search_protect_private_data(self):
         council = [n for n, a in self.agents.items() if a["team"] == "solutions"]

@@ -22,7 +22,7 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 | `src/pvharness/modules` | One self-contained plugin per memo |
 | `src/pvharness/knowledge` | Research repository |
 | `../00-projects/` | Data of each job, outside the harness (one sub-folder per discipline); `build/` is generated |
-| `knowledge/research.json` | Research already done |
+| `knowledge/research/` | Research already done |
 | `.claude/agents/` | Engineering and platform agents |
 | `tests/` | Unit, integration, golden and agent tests |
 | `docs/` | Documentation |

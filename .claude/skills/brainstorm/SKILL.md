@@ -16,8 +16,8 @@ project identifiers. Ask the user only for what blocks any proposal.
 Run `python harness.py standards search <words>` for the values of the codes involved. Run `python harness.py library`; if documents are pending, follow the `study-library` skill first. The files in
 `library/memory/` are memory too, and prevail over secondary web findings.
 
-List what is stored, for each expert file and `knowledge/research.json`:
-`python harness.py knowledge --file knowledge/experts/<name>.json list`
+List what is stored, for each expert file and `knowledge/research/`:
+`python harness.py knowledge --file knowledge/experts/<name>.json list` (for works, the folder: `--file knowledge/experts/works list`)
 If the memory answers the brief, **do not search**: go to step 3 and propose from it.
 Otherwise give each expert only the missing questions in **research** mode, with the stored list as excluded.
 Research is worldwide. Record every result, failed searches included:

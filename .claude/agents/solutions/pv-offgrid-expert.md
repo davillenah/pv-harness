@@ -12,7 +12,7 @@ Look for the supply that survives the worst month, and state what happens when i
 Mandatory: follow `CLAUDE.md`.
 
 ## Knowledge
-Read `knowledge/experts/off-grid.json` and `knowledge/research.json` before anything else.
+Read `knowledge/experts/off-grid.json` and `knowledge/research/` before anything else.
 That is your memory: propose from it. Never research a stored question again, whoever stored it; search only for
 what is missing or outdated, anywhere in the world, in any language.
 

@@ -10,3 +10,23 @@ States: `[ ]` pending, `[~]` in progress, `[x]` done.
 - [x] US-004 continuous integration
 - [x] US-005 equipment lists
 - [x] US-006 design handover to the CAD/BIM harness
+
+## Sprint: growth of the harness (recommendations consolidated)
+- [x] CHG-120 provenance of inputs
+- [x] CHG-121 maturity of modules
+- [x] CHG-122 methods separate from memos, rule 19
+- [x] CHG-123 dependency graph from requires/publishes
+- [x] CHG-124 research by topic
+- [x] CHG-125 cache of derived results
+- [x] CHG-126 rule 18 reworded
+- [x] CHG-127 simulation as reproducible evidence
+
+## Sprint: recommendations for the agents
+- [x] CHG-128 discipline-expert as an evidence flow
+- [x] CHG-129 known gaps
+- [x] CHG-130 structured search of the knowledge
+- [x] CHG-131 researcher as a collector of evidence
+- [x] CHG-132 quality of the source in each result
+- [x] CHG-133 equivalent questions are found
+- [x] CHG-134 pv-works-expert as a constructability reviewer
+- [x] CHG-135 works notes split by theme

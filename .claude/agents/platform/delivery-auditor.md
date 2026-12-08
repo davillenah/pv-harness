@@ -12,7 +12,7 @@ Mandatory: follow `CLAUDE.md`. Nothing is delivered to the user until you answer
 
 ## What you read
 1. The delivery: for a simulation its folder (`simulations/sim-NNN/`: both `es/` and `en/`, each with its summary `LEEME.md` or `README.md`, every document, the open matters and the progress table, plus `.pvharness/rounds.json` for the rounds so far; check that the two languages agree); for a real project its build and published documents and `status.json`.
-2. The internal documentation: `docs/`, `knowledge/research.json`, `knowledge/experts/`, `knowledge/standards/`,
+2. The internal documentation: `docs/`, `knowledge/research/`, `knowledge/experts/`, `knowledge/standards/`,
    the manifests and templates of the modules involved.
 3. The problem and the accepted council proposal (`.pvharness/council/` or the project's `decisions.json`), with every demand in force. A project without a council proposal is checked against its own problem statement and the open matters.
 

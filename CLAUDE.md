@@ -17,7 +17,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 7. Every change ships with tests. All tests pass before the work is called done.
 8. Golden files change only on purpose, with the diff explained to the user.
 9. Harnesses of other disciplines are reached only through the communication contract.
-10. Research: consult `knowledge/research.json` first; record every result, including failed searches.
+10. Research: consult `knowledge/research/` first; record every result, including failed searches.
 11. Never put names of people, companies, clients, sites or project identifiers in web searches.
 12. No agent approves engineering. A licensed professional signs.
 13. The repository holds the harness only: never project data, reports, images, documents or drawings.
@@ -34,11 +34,14 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 17. A simulation is 100 % production of the harness: every file, figure and statement in it comes from the engine and
     the modules, fed by the project inputs and the stored knowledge. Nothing in a simulation folder is written or
     edited by hand and nothing is invented: a missing value stays an open matter.
-18. Every simulation runs the complete pipeline up to the debate of the council, and each simulation is more demanding
-    than the previous one: earlier demands stay in force and each debate adds at least one.
+18. Every simulation runs the complete pipeline up to the debate of the council. A new simulation keeps every demand
+    already in force and adds new ones when there is a technical reason; progress is never forced with artificial
+    complexity.
 19. The harness serves any photovoltaic installation. A module declares in its manifest what its method and wording
-    cover; it never borrows a method. A kind of installation is supported only when its example in `examples/` runs the
-    whole pipeline.
+    cover. Common engineering methods (solar geometry, irradiance, thermal models, energy conversion, ampacity, maths
+    utilities) live once in `src/pvharness/shared/` and any module may use them; decision criteria, conclusions, final
+    selection and the wording of a report stay in each module, which never borrows them from another. A kind of
+    installation is supported only when its example in `examples/` runs the whole pipeline.
 20. **IMPORTANT. Every simulation lives in ONE single folder, `simulations/sim-NNN/`, with one global number
     (`sim-001`, `sim-002`, ... whatever the project), and BOTH languages INSIDE it: `es/` and `en/`, each with its
     summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.pvharness/`.
@@ -53,7 +56,9 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 22. Nothing is calculated by hand. An input is a fact (a survey, a catalogue value, a choice) and never a result the
     pipeline can derive (a module count, an ampacity, a section). Every simulation or project change runs the complete
     pipeline again; a value that was worked out by hand for an earlier design is removed, not corrected.
-23. A delivery is issued in this order, never skipping a stage (skill `delivery-gate`): (1) the user tries the form and the
+23. A simulation is the complete, reproducible run of the harness and the evidence of it: no file is edited by hand, no
+    result corrected by hand, no conclusion written outside the pipeline; any correction runs the whole pipeline again.
+24. A delivery is issued in this order, never skipping a stage (skill `delivery-gate`): (1) the user tries the form and the
     documents; (2) the complete pipeline runs; (3) `delivery-auditor` passes over it three times, each pass followed by the internal fixes it orders and a new
     pipeline run, and the third answers `OK`;
     (4) the user approves again; (5) the council verifies the result and says `OK` or orders adjustments, which go back

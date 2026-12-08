@@ -159,7 +159,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 `template_prefix` (project.json, optional): chooses a set of templates by prefix, e.g. `AR-`; a module without that set keeps its default template. `solar-resource` has `AR-template.es.md` and `AR-template.en.md` (the previous wording, kept for adjusting later).
 
 ## tracker-geometry
-Horizontal single-axis trackers on flat ground (installation mounting `tracker`). Formulas: Marion and Dobos for the rotation, pvlib (Anderson and Mikofski) for backtracking; see R-014 and R-016 in `knowledge/research.json`.
+Horizontal single-axis trackers on flat ground (installation mounting `tracker`). Formulas: Marion and Dobos for the rotation, pvlib (Anderson and Mikofski) for backtracking; see R-014 and R-016 in `knowledge/research/`.
 
 | Parameter | Unit | Meaning |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Findings
 
-Internal technical findings. External facts with sources go to `knowledge/research.json` instead.
+Internal technical findings. External facts with sources go to `knowledge/research/` instead.
 
 ## FND-001 Wind suction against module capacity
 - Context: wind module. Impact: a selected PV module may not cover edge suction with its catalogue rear load.

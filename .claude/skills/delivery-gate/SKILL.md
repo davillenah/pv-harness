@@ -13,7 +13,7 @@ Applies to every project, real or simulated. The user receives a delivery only a
    - `developer` (Sonnet, medium): code, templates, wording, tests. Golden files only with
      `python -B -m tests.golden.update`, with the diff explained. A real project's data is never edited by an agent:
      inputs change only on a decision of the user.
-   - `researcher` (Haiku, low, at most two): a missing fact, recorded in `knowledge/research.json`.
+   - `researcher` (Haiku, low, at most two): a missing fact, recorded in `knowledge/research/`.
    - A decision only the user can take stays a question for the user.
    - Gaps with no module are logged in `docs/agile/` (`CHG-`/`FND-`).
 3. Run the full tests and `python tools/check_privacy.py`. If documents changed, run the project again (a simulation
