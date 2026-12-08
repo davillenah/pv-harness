@@ -1,0 +1,286 @@
+{
+  "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: cables.",
+  "entries": [
+    {
+      "id": "R-023",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: ampacity_iec",
+      "question": "Ampacity of 4, 6, 10, 16, 25 mm2 copper XLPE cable per IEC 60364-5-52 at 30 C ambient",
+      "finding": "Two loaded conductors (DC pair), XLPE/EPR, 90 C, 30 C air. Method C (on surface): 45, 58, 80, 107, 138 A (Table B.52.3 col 6). Method B1 (in conduit on wall): 42, 54, 75, 100, 133 A (col 4). Method E (multi-core in free air): 49, 63, 86, 115, 149 A (Table B.52.12 col 3). Three-loaded values (B.52.5, method C): 40, 52, 71, 96, 119 A. Single-core in free air (F/G) is tabulated only from 25 mm2 (F touching 161 A).",
+      "status": "verified",
+      "sources": [
+        "IEC 60364-5-52:2009 Tables B.52.3, B.52.5, B.52.12 - read in a full-text copy hosted at paintfacilities.com/pete/001_PMPF/iec60364-5-52{ed3.0}b.pdf (licensed copy of third party; edition 3.0 2009; AMD1:2024 not checked)"
+      ]
+    },
+    {
+      "id": "R-024",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: ampacity_iec_60c",
+      "question": "Ampacity at 60 C ambient from IEC tables",
+      "finding": "IEC tables are for 30 C reference. For 90 C XLPE cable at 60 C the factor is 0.71, so method C gives about 32, 41, 57, 76, 98 A (computed, not tabulated). The IEC table has no 120 C conductor column, so a 120 C-rated PV cable cannot be rated from IEC tables directly.",
+      "status": "verified",
+      "sources": [
+        "IEC 60364-5-52:2009 Table B.52.14 and B.52.3 (computed product)"
+      ]
+    },
+    {
+      "id": "R-025",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: ampacity_pv_cable",
+      "question": "Ampacity of PV (EN 50618 / PV1-F type, 120 C) cables in free air, on surface, at 60 C ambient",
+      "finding": "At 60 C ambient, 120 C conductor: single cable free in air 55, 70, 98, 132, 176 A for 4, 6, 10, 16, 25 mm2. Single cable on surface 52, 67, 93, 125, 167 A. Two cables adjacent on surface 44, 57, 79, 107, 142 A. These come from the test-house certification document of the PV1-F predecessor of EN 50618, not from EN 50618 itself. Values at 30 C ambient for these cables were not published in this table (the 60 C basis with factor 1.00 'up to 60 C' means the same values apply for any ambient up to 60 C). In conduit: no PV-specific value found; use IEC method B1/B2 with the 90 C columns or manufacturer data.",
+      "status": "secondary",
+      "sources": [
+        "TUV Rheinland 2 PfG 1169/08.2007 Table 1 p.9, as reproduced at lappaustralia.com.au/downloads/solar/CurrentRating_PV_Cables.pdf",
+        "Eland Cables H1Z2Z2-K technical specification p.3 (same free-air values, 'based on a 60 C ambient')",
+        "caledonian-cables.com PHOTOFLEX (via search snippet, not opened)"
+      ]
+    },
+    {
+      "id": "R-026",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: temperature_factors_90c",
+      "question": "Temperature correction factors ambient 40-80 C, 90 C conductor",
+      "finding": "XLPE/EPR air, ref 30 C: 40 C 0.91; 45 C 0.87; 50 C 0.82; 55 C 0.76; 60 C 0.71; 65 C 0.65; 70 C 0.58; 75 C 0.50; 80 C 0.41. PVC (70 C) falls to 0.50 at 60 C and has no value above 60 C.",
+      "status": "verified",
+      "sources": [
+        "IEC 60364-5-52:2009 Table B.52.14 (p.53)"
+      ]
+    },
+    {
+      "id": "R-027",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: temperature_factors_120c",
+      "question": "Temperature correction factors for 120 C PV cables",
+      "finding": "Referenced to 60 C: up to 60 C 1.00; 70 C 0.91; 80 C 0.82; 90 C 0.71; 100 C 0.58; 110 C 0.41. These match sqrt((120 - Tamb)/(120 - 60)), i.e. the same shape as Table B.52.14 shifted by 30 C. No IEC table exists for 120 C.",
+      "status": "secondary",
+      "sources": [
+        "TUV 2 PfG 1169/08.2007 Table 2 (via Lapp Australia PDF)",
+        "Eland H1Z2Z2-K datasheet p.3"
+      ]
+    },
+    {
+      "id": "R-028",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: grouping_factors",
+      "question": "Grouping factors when strings are bundled",
+      "finding": "Bunched in air/on surface/enclosed (touching), circuits 1,2,3,4,5,6,7,8,9,12,16,20: 1.00, 0.80, 0.70, 0.65, 0.60, 0.57, 0.54, 0.52, 0.50, 0.45, 0.41, 0.38. Single layer on a surface (method C): 1.00, 0.85, 0.79, 0.75, 0.73, 0.72, 0.72, 0.71, 0.70 (1-9). If clearance between cables exceeds twice their diameter no reduction is needed. The PV datasheet only refers to this table; its two-adjacent-cables column corresponds to about 0.85.",
+      "status": "verified",
+      "sources": [
+        "IEC 60364-5-52:2009 Table B.52.17 items 1-2 and notes 2, 3, 5",
+        "TUV 2 PfG 1169/08.2007 Table 1 (adjacent pair)"
+      ]
+    },
+    {
+      "id": "R-029",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: resistance",
+      "question": "Conductor resistance by section, class 5 copper",
+      "finding": "IEC 60228 class 5 max at 20 C, plain copper / tinned (ohm/km): 4 mm2 4.95/5.09; 6 mm2 3.30/3.39; 10 mm2 1.91/1.95; 16 mm2 1.21/1.24; 25 mm2 0.78/0.795. Formula R(T)=R20[1+0.00393(T-20)]: factor 1.2751 at 90 C, 1.3930 at 120 C (e.g. 4 mm2 tinned 6.49 ohm/km at 90 C, 7.09 at 120 C; computed). Table values are as printed by secondary republishers of IEC 60228, standard text not opened.",
+      "status": "secondary",
+      "sources": [
+        "bayka.de/en/service/technical-information/conductor-resistance",
+        "Eland H1Z2Z2-K datasheet p.2 (tinned values, 'in accordance with BS EN 60228')",
+        "Prysmian PV1-F datasheet (4 mm2 5.09, 6 mm2 3.39)",
+        "cirris.com/temperature-coefficient-of-copper (alpha 0.00393)"
+      ]
+    },
+    {
+      "id": "R-030",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: sizing_rule_62548",
+      "question": "Sizing rule from IEC 62548 for PV string cables",
+      "finding": "Minimum current for cable sizing: single-string array 1.25 x Isc; otherwise In + 1.25 x Isc x (N_PO - 1) (Table 5). Then apply IEC 60364-5-52 derating for location and installation. Cables near or touching modules: assume maximum ambient + 40 C. Cable size = largest of overcurrent rating, Table 5 current, voltage drop and fault current. The 'second 1.25' (1.25 x 1.25 = 1.56) seen in blogs is NEC style; in IEC the 1.25 is applied once to Isc (Isc already at STC; a further 1.25 for irradiance is not in this text). String overcurrent device: 1.5 x Isc < In (not a cable rule).",
+      "status": "secondary",
+      "sources": [
+        "IEC FDIS 62548:2016 7.3.7.1.1-7.3.7.1.2, Table 5 and note a, 7.3.7.2 (draft copy at pdfcoffee.com/iec-62548-pv-array-design-requirements-final-draft-pdf-free.html); final IEC 62548-1:2023 not read"
+      ]
+    },
+    {
+      "id": "R-031",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: voltage_drop_limit",
+      "question": "Permitted voltage drop for DC PV cables in IEC 62548 / 60364-7-712",
+      "finding": "IEC FDIS 62548 only requires voltage drop to be a sizing criterion and notes cable losses matter; no numeric limit found. Secondary sources: below 1 % desirable, max 2 % (pv magazine) or max 3 % DC (chinacablefactory blog). IEC 60364-7-712 text not accessible (preview only).",
+      "status": "not_found",
+      "sources": [
+        "tried: IEC FDIS 62548 full text; iteh preview of IEC 60364-7-712:2025 (TOC only); pv-magazine.com/2022/12/06/pv-and-the-cable-guide; chinacablefactory.com blog"
+      ]
+    },
+    {
+      "id": "R-032",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: iec_60364_7_712_cable_rule",
+      "question": "Sizing rule in IEC 60364-7-712",
+      "finding": "Clauses 712.523 (current-carrying capacities) and 712.524 (cross-sectional areas) exist per the table of contents of the 2025 edition, but their text was not available (sample is TOC only). Nothing verified.",
+      "status": "not_found",
+      "sources": [
+        "tried: cdn.standards.iteh.ai sample of IEC 60364-7-712:2025; vde-verlag preview; search for 712.433/712.52 text"
+      ]
+    },
+    {
+      "id": "R-033",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: en_50618_iec_62930_values",
+      "question": "Ampacity tables inside EN 50618 / IEC 62930",
+      "finding": "Not available free. EN 50618 / IEC 62930 give construction and test requirements; ampacity values published by manufacturers derive from the older TUV 2 PfG 1169 table. IEC 62930 preview PDF at vde-verlag could not be downloaded.",
+      "status": "not_found",
+      "sources": [
+        "tried: vde-verlag preview info_iec62930{ed1.0}en.pdf (download failed); web search for H1Z2Z2-K ampacity"
+      ]
+    },
+    {
+      "id": "R-034",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: max_conductor_temperature",
+      "question": "Maximum conductor temperature",
+      "finding": "Eland H1Z2Z2-K: fixed installation -40 to +90 C, maximum conductor temperature +120 C (for 20000 h). Prysmian PV1-F: max conductor +120 C, temperature range to +125 C. So use 120 C as the short-term/short-life limit and 90 C as the continuous rating basis (matches the 90 C XLPE tables).",
+      "status": "secondary",
+      "sources": [
+        "Eland H1Z2Z2-K datasheet p.1",
+        "Prysmian Slim Solar Twin PV1-F datasheet p.2 (nz.prysmian.com PG_SolarCables_slim_2018021.pdf)"
+      ]
+    },
+    {
+      "id": "R-035",
+      "date": "2026-12-07",
+      "topic": "DC PV cables: ac_edition_note",
+      "question": "Edition differences",
+      "finding": "IEC 60364-5-52 values read are edition 3.0 (2009); edition 3.1 consolidated (2024-11) has the same table list, values not re-checked. 'Table B.52.17' is cited as 'B.52-17' in the 2007 TUV document.",
+      "status": "secondary",
+      "sources": [
+        "IEC 60364-5-52:2009 TOC; iteh preview of 2009+AMD1:2024"
+      ]
+    },
+    {
+      "id": "R-036",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: standards",
+      "question": "Which AEA 90364 parts/editions apply to a PV plant?",
+      "finding": "AEA 90364-7-712 (approved Nov 2015, printed Jan 2016) is the PV section; it sits on AEA 90364 (first published 2006), parts 4 (protection), 5 (selection, Chapter 52 ampacity). Edition numbers of 4-41, 4-43, 5-52 and any update to IEC 7-712 Ed.3 2025 not found. AEA 770 (dwellings, 2016) refers to Chapter 52 Annex B tables B52-2, B52-4, B52-17.",
+      "status": "secondary",
+      "sources": [
+        "https://energiaestrategica.com/energiaestrategica/es/notes/nueva-reglamentacion-para-la-conexion-de-un-sistema-solar-fotovoltaico",
+        "AEA 90364-7-770 (2016 draft) clauses 770.12",
+        "editores-srl AEA 90364 overview article"
+      ]
+    },
+    {
+      "id": "R-037",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: 7-712 requirements",
+      "question": "What does 90364-7-712/IEC 7-712 require for cable sizing, voltage drop and marking?",
+      "finding": "Read in IEC 60364-7-712 Ed.1 2002 (the basis, free copy): DC string/array/main cables selected to minimise earth-fault and short-circuit risk (712.522.8.1); overload protection of DC cables may be omitted if ampacity >= 1.25 x Isc STC (712.433); AC-side PV supply cable protected by overcurrent device at AC mains connection (712.434.1). No voltage-drop numeric limit and no marking requirement found in that text. AEA 7-712 text itself not accessible (sold).",
+      "status": "secondary",
+      "sources": [
+        "https://ntnu.no/wiki/download/attachments/40800085/iec60364-7-712%7Bed1%200%7Db.pdf?api=v2 clauses 712.433, 712.434, 712.522"
+      ]
+    },
+    {
+      "id": "R-038",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: 5-52 requirements",
+      "question": "What does 90364-5-52 require about sizing, voltage drop, marking?",
+      "finding": "AEA 90364-5-52 text not found. AEA 770 (dwellings) states section is sized for max admissible current and voltage drop, with thermal short-circuit check, conductor 70 C for PVC; minimum sections 4 mm2 main lines, 2.5 mm2 branch circuits (Tabla 770.11.I). Cable marking requirement not found.",
+      "status": "not_found",
+      "sources": [
+        "searched AEA 90364-5-52 text, aea.org.ar: nothing free found; AEA 770 clauses 770.11, 770.12.1"
+      ]
+    },
+    {
+      "id": "R-039",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: free or for sale",
+      "question": "Does AEA publish current-carrying tables free or only for sale? Which IEC tables are copied?",
+      "finding": "AEA sells the technical sheets of each part of 90364; no free AEA 5-52 table found. AEA 770 (a public-discussion draft copy) cites 'Tabla B52-2 B1', 'B52-4 B1', 'B52-17 item 1' i.e. the IEC 60364-5-52 Annex B tables (B.52.2 PVC two loaded, B.52.4 PVC three loaded, B.52.17 grouping), and adds a 40 C reference ambient (30 C in IEC). Its Table 770.12.I (B1, 40 C, copper, 3 loaded cond.+N: 4:25, 6:32, 10:44, 16:59, 25:77, 35:96, 50:117, 70:149, 95:180 A) equals IEC B.52.4 B1 x 0.87.",
+      "status": "secondary",
+      "sources": [
+        "https://editores-srl.com.ar/sites/default/files/aea_20240923_todo_sobre_instalaciones_electricas_todo_sobre_aea_90364.pdf",
+        "AEA 90364-7-770 Tabla 770.12.I"
+      ]
+    },
+    {
+      "id": "R-040",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: ampacity",
+      "question": "Ampacity of 4-95 mm2 Cu PVC and XLPE, methods B1,B2,C,E,F at 30 C",
+      "finding": "Full tables in cables-ac-tables.json. Examples (3 loaded, A): PVC C 4/6/10/16/25/35/50/70/95 = 32/41/57/76/96/119/144/184/223; XLPE C = 40/52/71/96/119/147/179/229/278; PVC E (multicore) = 34/43/60/80/101/126/153/196/238; XLPE E = 42/54/75/100/127/158/192/246/298. Read from page images of a manufacturer reproduction of IEC 60364-5-52 Annex B (B.52.4, B.52.5, B.52.10, B.52.12), cross-checked: PVC C 16 mm2 = 76 A matches TiSoft listing and AEA 770 B1 ratio. IEC original tables only previewed (TOC).",
+      "status": "secondary",
+      "sources": [
+        "https://www.topcable.com/topmatic/data/en.pdf pages 13,14,19,21",
+        "IEC 60364-5-52 ed3 (not readable, only TOC in iteh sample)"
+      ]
+    },
+    {
+      "id": "R-041",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: correction factors",
+      "question": "Temperature and grouping factors",
+      "finding": "Air ambient factors 10-60 C PVC: 1.22,1.17,1.12,1.06,1.00,0.94,0.87,0.79,0.71,0.61,0.50; XLPE: 1.15,1.12,1.08,1.04,1.00,0.96,0.91,0.87,0.82,0.76,0.71 (step 5 C; table B.52.14). Grouping, bunched: 1..9 circuits 1.00,0.80,0.70,0.65,0.60,0.57,0.54,0.52,0.50; 12/16/20: 0.45/0.41/0.38 (B.52.17). Single layer on tray etc. in JSON. AEA 770.12.II uses 0.80/0.70 for 2/3 circuits in a conduit (based on B52-17).",
+      "status": "secondary",
+      "sources": [
+        "Top Cable reproduction pages 23, 25",
+        "AEA 770 Tabla 770.12.II"
+      ]
+    },
+    {
+      "id": "R-042",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: resistance reactance",
+      "question": "R and X per km at operating temperature for 4-95 mm2",
+      "finding": "Manufacturer data (not a standard) for three-core Cu: PVC 70 C (Sintenax VV-K): R 5.92,3.95,2.29,1.45,0.933,0.663,0.464,0.321,0.232 ohm/km; X 0.0991,0.0901,0.0860,0.0813,0.0780,0.0760,0.0777,0.0736,0.0733. XLPE 90 C (Retenax RV-K): R 6.30,4.20,2.44,1.54,0.995,0.707,0.493,0.341,0.246; X 0.0894,0.085,0.0797,0.075,0.074,0.072,0.0726,0.0707,0.0685. Values are for flexible-class conductors (higher than class 2 rigid); IEC 60228 class 2 table not opened. AEA 770 gives only an approximate V/(A km) table and the formula dU = k I L (R cos phi + X sin phi), k=2 single-phase, 3 for three-phase.",
+      "status": "secondary",
+      "sources": [
+        "https://ar.prysmian.com/sites/ar.prysmian.com/files/media/documents/PRY2026_Sintenax%20Valio_v2.pdf p.4",
+        "https://ar.prysmian.com/sites/ar.prysmian.com/files/media/documents/PRY2026_Retenax%20Valio_v2.pdf p.4",
+        "AEA 770 clause 770.15.6"
+      ]
+    },
+    {
+      "id": "R-043",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: voltage drop",
+      "question": "Voltage drop limits Argentine practice",
+      "finding": "Verified in AEA 90364-7-770 (2016 draft, dwellings): 3 % lighting terminal circuits, 5 % motor-only circuits (15 % at start), measured from main board outputs. No AEA figure found for PV DC or AC circuits; secondary design targets: DC <=1 % (max 2 %), AC about 2 %.",
+      "status": "secondary",
+      "sources": [
+        "AEA 770 clause 770.15.6",
+        "https://www.pv-tech.org/industry-updates/connect-to-long-term-success-with-the-right-dc-cables-for-pv-plants"
+      ]
+    },
+    {
+      "id": "R-044",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: coordination",
+      "question": "Protective device coordination Ib<=In<=Iz, I2<=1.45 Iz",
+      "finding": "Rule confirmed by secondary sources (IEC 60364-4-43): Ib<=In<=Iz and I2<=1.45 Iz; for IEC 60898 breakers I2=1.45 In so second condition follows from In<=Iz. AEA 4-43 text and clauses not found; IEC standard text not opened.",
+      "status": "secondary",
+      "sources": [
+        "https://www.voltimum.co.uk/articles/overload-protection-requirements (search snippet)"
+      ]
+    },
+    {
+      "id": "R-045",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: distributed generation",
+      "question": "National technical regulation for distributed generation",
+      "finding": "Ley 27.424, Decreto 986/2018 (art. 5: authority sets technical requirements), Res. SGE 314/2018 implementation norms, updated by Res. SE 306/2023; annexes not read, no cable-specific requirement found.",
+      "status": "secondary",
+      "sources": [
+        "https://www.argentina.gob.ar/normativa/nacional/norma-315993/texto",
+        "https://argentina.gob.ar/normativa/317996_res314_pdf/archivo"
+      ]
+    },
+    {
+      "id": "R-046",
+      "date": "2026-12-07",
+      "topic": "AC cables and Argentine norms: not found",
+      "question": "AEA 90364-5-52 and 7-712 full texts; IEC 60364-5-52 original table pages; IEC 60228 resistance table; AEA 4-41/4-43",
+      "finding": "Searches tried: AEA 90364-5-52 edition/price, AEA 7-771 ampacity tables, IEC 60364-5-52 B.52.4 numeric values, IEC 60228 class 2 values (only 10 mm2=1.83 in a snippet), electrical-installation.org and TiSoft pages returned 403/empty, iteh preview has TOC only.",
+      "status": "not_found",
+      "sources": [
+        "multiple web searches"
+      ]
+    }
+  ]
+}

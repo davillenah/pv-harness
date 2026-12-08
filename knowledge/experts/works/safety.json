@@ -1,0 +1,19 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: safety.",
+  "entries": [
+    {
+      "id": "R-021",
+      "date": "2026-12-05",
+      "topic": "13 Work at height and electrical safety during installation",
+      "question": "What work-at-height and electrical isolation rules apply to PV installers in Australia and Canada?",
+      "finding": "Victoria (Australia) guidance calls falls from height the most serious risk in PV installation; NSW findings rank edge protection or scaffolding above harnesses, which should be used only when a fall prevention device is not practicable. Victoria requires isolation, lock-out and tag-out before work, and PV installation counts as electrical installation work for licensed electricians. Ontario (Canada) requires guardrails or fall arrest with trained supervision and warns that electric shock can cause a fall. AS/NZS 3000 and AS/NZS 4836 are cited.",
+      "status": "secondary",
+      "sources": [
+        "https://www.safework.nsw.gov.au/__data/assets/pdf_file/0008/965861/Guide-to-solar-safe-installation.pdf",
+        "https://esv.vic.gov.au/industry-guidance/electrical/electrical-technical-information/safely-installing-photovoltaic-pv",
+        "https://www.ontario.ca/page/alert-photovoltaic-systems",
+        "https://www.solar.vic.gov.au/sites/default/files/2023-03/SOL212_Tech-Solutions_S1_Heights_Sheet1.pdf"
+      ]
+    }
+  ]
+}

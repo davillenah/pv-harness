@@ -1,0 +1,38 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: quality.",
+  "entries": [
+    {
+      "id": "R-036",
+      "date": "2026-12-05",
+      "topic": "25 Quality assurance at factory and site, typical defects",
+      "question": "Which defects does factory electroluminescence (EL) inspection detect in PV modules?",
+      "finding": "EL inspection is the main factory check because visual inspection misses subtle defects; it detects cracks, broken pieces, false welds, short circuits, inactive areas, weak cells and grid-line interruptions. One vendor system inspects before lamination so cells can be reworked. A 2025 ISES study found defects mostly related to cell quality and construction processes. Brazil's ABNT NBR 17258 gives EL criteria for c-Si modules but is not mandatory. Site-acceptance EL defect data was not found.",
+      "status": "secondary",
+      "sources": [
+        "https://proceedings.ises.org/conference/swc2025/papers/swc2025-0213-Oliveira.pdf",
+        "https://www.pv-tech.org/electroluminescence_inspection_system_from_vitronic_provides_solar_cell_def"
+      ]
+    },
+    {
+      "id": "R-037",
+      "date": "2026-12-05",
+      "topic": "26 Transport, storage and handling damage (microcracks)",
+      "question": "What breakage or microcrack rates are reported for PV modules during transport, storage and handling?",
+      "finding": "No quantitative breakage or microcrack rate for transport, storage or handling was found in the searches performed. Handling-load studies (ISFH and Hanwha Q CELLS) and a transport study (ISFH and TUV Rheinland) exist, but their figures were not retrieved.",
+      "status": "not_found",
+      "sources": []
+    },
+    {
+      "id": "R-038",
+      "date": "2026-12-05",
+      "topic": "26 Transport, storage and handling damage (microcracks)",
+      "question": "What causes microcracks in PV modules during handling, installation and transport?",
+      "finding": "Cell damage can occur at manufacturing, shipping and storage, installation and operation, and many cracks are invisible without electroluminescence. An ISFH and Hanwha Q CELLS study observed installations and tested handling sequences such as dropping a module from carrying height to quantify cell cracking. Some cracks begin during manufacturing and are present when modules leave the factory.",
+      "status": "secondary",
+      "sources": [
+        "https://www.pv-tech.org/wp-content/uploads/legacy-publication-pdfs/d425f064d1-impact-of-installation-handling-on-cell-cracks-and-power-loss-of-pv-modules.pdf",
+        "https://www.pv-magazine.com/2020/12/29/looking-into-the-cracks/"
+      ]
+    }
+  ]
+}

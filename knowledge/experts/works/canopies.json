@@ -1,0 +1,18 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: canopies.",
+  "entries": [
+    {
+      "id": "R-007",
+      "date": "2026-12-05",
+      "topic": "03 Wind on solar canopies and carports",
+      "question": "Which wind design rules apply to solar canopies and carports by jurisdiction?",
+      "finding": "In the UK, wind on a canopy follows BS EN 1991-1-4 treated as a roof without permanent walls, and several blockage cases (full and empty bays) usually need checking. In the US, ASCE 7 is the reference and California DSA interpretation IR 16-8 requires wind per CBC Section 1609A and ASCE 7 Chapter 29. Canopy patents cite ASCE 7-10 coefficients for non-parallel panel planes and argue code loads may be conservative. No dedicated canopy wind standard was found.",
+      "status": "secondary",
+      "sources": [
+        "https://www.designingbuildings.co.uk/wiki/Structural_design_of_solar_carports",
+        "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/interpretations_of_regs/IR_16-8_2025-CBC.pdf",
+        "https://structuremag.org/?p=22726"
+      ]
+    }
+  ]
+}

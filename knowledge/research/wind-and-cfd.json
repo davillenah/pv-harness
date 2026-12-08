@@ -1,0 +1,107 @@
+{
+  "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: wind-and-cfd.",
+  "entries": [
+    {
+      "id": "R-003",
+      "date": "2026-12-04",
+      "topic": "Wind code edition (Argentina)",
+      "question": "Which CIRSOC 102 edition is in force?",
+      "finding": "A secondary note states that Resolution 11/2026 enforces CIRSOC 102-2025 for national public works and that the 2005 edition remains in non-adhering jurisdictions.",
+      "status": "secondary",
+      "sources": [
+        "https://edici.com.ar/blog/cargas-de-viento-cirsoc-102",
+        "https://icomunicacion.inti.gob.ar/2025/cirsoc/Reglamento-CIRSOC-102-25.pdf"
+      ]
+    },
+    {
+      "id": "R-004",
+      "date": "2026-12-04",
+      "topic": "Free-roof wind coefficients",
+      "question": "Validity range of free monoslope roof coefficients (h/L)",
+      "finding": "A search summary on ASCE 7-22 components and cladding reports 0.25 <= h/L <= 1.0. The CIRSOC equivalent was not found.",
+      "status": "secondary",
+      "sources": [
+        "https://www.iccsafe.org/wp-content/uploads/DemystifyingLoads_24IBC_ASCE7-22_EC-85122-Part2.pdf"
+      ]
+    },
+    {
+      "id": "R-005",
+      "date": "2026-12-04",
+      "topic": "Basic wind speed",
+      "question": "Official basic wind speed and load factor for the site region",
+      "finding": "Not confirmed from an official source.",
+      "status": "not_found",
+      "sources": []
+    },
+    {
+      "id": "R-006",
+      "date": "2026-12-05",
+      "topic": "CFD solver on Windows",
+      "question": "How can OpenFOAM run on a Windows computer?",
+      "finding": "OpenFOAM v2606 (June 2026) offers WSL, a native MinGW installer (MS-MPI for parallel runs, no ParaView) and Docker.",
+      "status": "secondary",
+      "sources": [
+        "https://www.openfoam.com/openfoam-mingw-cross-compilation",
+        "https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/windows"
+      ]
+    },
+    {
+      "id": "R-007",
+      "date": "2026-12-05",
+      "topic": "CFD Python libraries",
+      "question": "Which Python CFD libraries could serve wind loads, and under which licence?",
+      "finding": "XLB (lattice Boltzmann) is Apache-2.0; Windows support was not confirmed. FluidX3D is listed by aggregators as free for non-commercial use only; its licence file was not read. PhiFlow was not covered by the search. No pip library dedicated to wind loads on structures was found.",
+      "status": "secondary",
+      "sources": [
+        "https://github.com/Autodesk/XLB",
+        "https://repos.ecosyste.ms/hosts/GitHub/repositories/ProjectPhysX/FluidX3D"
+      ]
+    },
+    {
+      "id": "R-008",
+      "date": "2026-12-05",
+      "topic": "CFD accuracy for PV panels",
+      "question": "How well do CFD pressure coefficients on panel arrays match wind tunnel data?",
+      "finding": "Studies report matching patterns with magnitudes generally underestimated by RANS. No quantitative error band for peak suction on elevated panels was found.",
+      "status": "secondary",
+      "sources": [
+        "https://mdpi.com/2076-3417/11/6/2496",
+        "https://research.tue.nl/en/publications/wind-tunnel-and-cfd-modelling-of-wind-pressures-on-solar-energy-s/"
+      ]
+    },
+    {
+      "id": "R-009",
+      "date": "2026-12-05",
+      "topic": "CFD visualisation",
+      "question": "Can PyVista be used with Python 3.15?",
+      "finding": "Recent project threads say VTK 9.7.2 ships Python 3.15 wheels and PyVista 0.49 supports it; not checked on PyPI.",
+      "status": "secondary",
+      "sources": [
+        "https://github.com/pyvista/pyvista/pull/9541"
+      ]
+    },
+    {
+      "id": "R-010",
+      "date": "2026-12-05",
+      "topic": "Wind Python libraries",
+      "question": "Is windpowerlib useful for wind loads or CFD?",
+      "finding": "windpowerlib (MIT) computes power output of wind turbines and farms from weather series and turbine curves; no CFD, wind pressure or structural load function was found. Repository page and setup files read; documentation not read.",
+      "status": "secondary",
+      "sources": [
+        "https://github.com/wind-python/windpowerlib"
+      ]
+    },
+    {
+      "id": "R-011",
+      "date": "2026-12-05",
+      "topic": "CFD solver on Windows, trial run",
+      "question": "Does the native Windows build run a serial 2D steady case without MS-MPI?",
+      "finding": "The v2606 MinGW installer (unsigned; MD5 equal to the one in the download server feed) installs silently per user. Without MS-MPI the solvers do not start until libPstream.dll is replaced by the shipped libPstream.dll-dummy. blockMesh, checkMesh and simpleFoam then run serially.",
+      "status": "verified",
+      "sources": [
+        "https://dl.openfoam.com/source/latest/OpenFOAM-windows-mingw.exe",
+        "https://sourceforge.net/projects/openfoam/rss?path=/v2606"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: permits.",
+  "entries": [
+    {
+      "id": "R-019",
+      "date": "2026-12-05",
+      "topic": "12 Setbacks, walkways and fire access by country",
+      "question": "What fire access, pathway and vegetation clearance rules apply to PV arrays in the US (IFC/IRC-based codes and local amendments)?",
+      "finding": "The 2018/2020 IFC solar section (numbered 1204, later 1205 in California) requires a clear, brush-free area of 10 feet around ground-mounted arrays, with California counties adding stricter rules (Kings County: 30 feet in SRA, grass under 4 inches). Local rooftop rules often require a 36-inch pathway from eave to ridge (Bloomington, MN) and 18 to 36 inch ridge setbacks depending on array coverage (Leon County, FL). Roofs at or below 2:12 pitch are often exempt. Setback rules differ by county, and wording was taken from secondary sources.",
+      "status": "secondary",
+      "sources": [
+        "https://www.countyofkingsca.gov/home/showpublisheddocument/31623/638239953464670000",
+        "https://sbcfire.com/ground-mounted-solar-array-guidelines",
+        "https://www.bloomingtonmn.gov/sites/default/files/2023-08/Commerical%20Solar%20PV%20Rooftop%20Access%20and%20Pathway%20Requiements.pdf",
+        "https://cms.leoncountyfl.gov/Portals/0/DeptFiles/DSEM/Building/Residential Roof Access Requirements.pdf",
+        "https://www.law.cornell.edu/regulations/minnesota/Minn-R-7511-1204"
+      ]
+    },
+    {
+      "id": "R-020",
+      "date": "2026-12-05",
+      "topic": "12 Setbacks, walkways and fire access by country",
+      "question": "What setback and fire access rules apply to PV arrays outside the US (EU, UK, Australia, Latin America, Asia, Africa)?",
+      "finding": "No source giving non-US setback or fire access values was found in this search. The only non-US fire item is Brazil's ABNT NBR 17193 (2025) on fire-fighting systems for PV installations, which was seen as a listing without its clauses.",
+      "status": "not_found",
+      "sources": []
+    },
+    {
+      "id": "R-022",
+      "date": "2026-12-05",
+      "topic": "14 Permitting and interconnection timelines",
+      "question": "How long do PV permitting and interconnection take in the United States?",
+      "finding": "An NREL sample of residential and small commercial systems found a median full interconnection process of 53 business days (mean 63), with application review and approval averaging 27 business days. A later NREL analysis of 24 states reports approval phases of 10 to 40 business days. A 2026 pv magazine report gives a median of 45 months for 1 to 5 MW projects from permission to operate. Berkeley Lab found local permit decision times differing by a factor of 3 among states for large projects.",
+      "status": "secondary",
+      "sources": [
+        "https://www.eurekalert.org/news-releases/530790",
+        "https://www.nrel.gov:443/docs/fy22osti/81459.pdf",
+        "https://pv-magazine-usa.com/2026/10/05/distributed-solar-interconnection-timelines-stretch-to-nearly-four-years-for-larger-projects/",
+        "https://emp.lbl.gov/news/do-local-authorities-make-faster-large-scale-wind-and-solar-permitting-decisions-state"
+      ]
+    },
+    {
+      "id": "R-023",
+      "date": "2026-12-05",
+      "topic": "14 Permitting and interconnection timelines",
+      "question": "What are the connection timelines for rooftop PV in India and Brazil?",
+      "finding": "India's 2024 national amendments cut the distribution licensee commissioning timeline for rooftop PV from 30 to 15 days; Delhi's 2026 guidelines set 25 days for systems above 10 kW and 10 days up to 10 kW. A Bridge to India survey (older) reports average connection times of 90 to 100 days in some states. In Brazil, ANEEL material says micro-generator injection starts at the later of the connection budget deadline and 120 days after budget issue (2023 presentation). Current REN ANEEL 1.000/2021 values were not confirmed.",
+      "status": "secondary",
+      "sources": [
+        "https://solarquarter.com/2024/02/23/india-enhances-consumer-power-rights-swift-electricity-connections-and-simplified-rooftop-solar-installations/",
+        "https://solarquarter.com/2026/07/20/delhi-unveils-derc-net-metering-guidelines-2026-to-fast-track-rooftop-solar-connections-in-delhi/",
+        "https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-permanentes/cdc/apresentacoes-em-eventos/apresentacoes-de-convidados-em-eventos-em-2023/descumprimento-de-prazos-na-conexao-de-micro-e-minigeracao-de-energia/apresentacao-aneel/view"
+      ]
+    },
+    {
+      "id": "R-024",
+      "date": "2026-12-05",
+      "topic": "14 Permitting and interconnection timelines",
+      "question": "What are the grid connection timelines and approval procedures for PV in Japan and the EU?",
+      "finding": "No official day-based timeline for residential rooftop PV grid connection in Japan was found; 2026 Japanese rules require site-rights documents within two months for approved projects or the reservation lapses. A 2026 vendor blog lists Quebec at 60 to 120 days, unverified. No sourced cross-country average was found for the EU.",
+      "status": "secondary",
+      "sources": [
+        "https://www.orrick.com/en/insights/2026/05/japan-renewables-alert-72",
+        "https://www.pv-magazine.com/2026/10/02/japan-tightens-grid-access-as-battery-queue-reaches-172-gw/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: structure.",
+  "entries": [
+    {
+      "id": "R-008",
+      "date": "2026-12-05",
+      "topic": "04 Snow and hail resistance",
+      "question": "What hail impact test sizes and speeds does IEC 61215 require for PV modules?",
+      "finding": "Sources disagree: a Swiss research group says traditional IEC 61215-2 tests use 25 mm ice balls at about 80 km/h, while a PV-Tech article on a certification describes 35 mm stones at 27.2 m/s. PVEL states 25 mm is the baseline and that a 50 mm lab ice ball at about 32 m/s can deliver more energy than natural hail of the same size. The official text was not opened, so the diameter should be checked in IEC 61215-2.",
+      "status": "secondary",
+      "sources": [
+        "https://www.pv-magazine.com/2023/10/13/new-hail-test-to-assess-impact-of-large-high-velocity-ice-balls-on-solar-panels",
+        "https://www.pv-tech.org/winaico_pv_module_passes_stringent_iec_61215_hail_impact_test/",
+        "https://www.pvel.com/wp-content/uploads/PVEL_White-Paper_Hail-Stress-Sequence-for-PV-Modules.pdf"
+      ]
+    },
+    {
+      "id": "R-009",
+      "date": "2026-12-05",
+      "topic": "04 Snow and hail resistance",
+      "question": "What snow load values apply to rooftop PV arrays in US jurisdictions?",
+      "finding": "Portland (Oregon, US) requires snow load on PV panels not less than 20 psf times the importance factor and requires snow drift created by the array to be considered. Chicago's span tables assume a 25 psf snow live load on a flat roof with a 14 psf panel dead load. Washington's state exception applies only where ground snow load does not exceed 70 psf. Panel load rating should take priority over the ability to shed snow, according to DOE guidance.",
+      "status": "secondary",
+      "sources": [
+        "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+        "https://www.Chicago.gov/content/dam/city/depts/bldgs/general/Solar/Span_Tables.pdf",
+        "https://lawfilesext.leg.wa.gov/law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2051%20%20CHAPTER/WAC%20%2051%20-%2051%20-03240.htm"
+      ]
+    },
+    {
+      "id": "R-010",
+      "date": "2026-12-05",
+      "topic": "05 Seismic requirements for PV mounting",
+      "question": "How are seismic forces on rooftop PV mounts specified in US jurisdictions (ASCE 7 Chapter 13)?",
+      "finding": "The City of Portland requires rooftop PV arrays and attachments to be designed for seismic forces and displacements per ASCE 7 Section 13.3. California DSA requires anchorage to meet ASCE 7 Chapter 13 and requires direct positive connection for non-ballasted systems per ASCE 7 Section 13.4. Portland allows ballasted arrays without positive attachment under ASCE 7 Section 13.6.12, limited to Risk Category I to III structures of six stories or less. SEAOC PV1 is cited as a compliance route.",
+      "status": "secondary",
+      "sources": [
+        "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+        "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/interpretations_of_regs/IR_16-8_2025-CBC.pdf",
+        "https://sanjoseca.gov/home/showpublisheddocument/27473/636691590172570000"
+      ]
+    },
+    {
+      "id": "R-011",
+      "date": "2026-12-05",
+      "topic": "06 Corrosion categories and coating",
+      "question": "What are the ISO 9223 corrosivity categories and zinc and carbon steel corrosion rates in the first year?",
+      "finding": "ISO 9223:2012 defines categories C1 (very low) to CX (extreme) by first-year corrosion of standard specimens. Reproduced EN ISO 9223 values give zinc first-year loss of 0.1 um or less for C1 and more than 8.4 to 25 um for CX. A galvanizing source gives zinc at 0.7 to 2.1 um per year for C3. Carbon steel values for CX (200 to 700 um per year) come from a secondary summary, and C2 and C4 values were not confirmed.",
+      "status": "secondary",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467660/table/materials-14-05219-t001",
+        "https://galvanizeit.org/knowledgebase/article/hdg-corrosion-rates-for-iso-categories-c1-c5-x",
+        "https://standards.iteh.ai/catalog/standards/iso/68645285-f78e-4245-9a7f-09bdb7c19dab/iso-9223-2012"
+      ]
+    },
+    {
+      "id": "R-012",
+      "date": "2026-12-05",
+      "topic": "06 Corrosion categories and coating",
+      "question": "What coating and material choices does guidance give for PV mounting structures in corrosive atmospheres?",
+      "finding": "The US DOE FEMP guidance says PV systems often pair stainless fasteners with aluminium frames on steel or aluminium purlins, that fasteners are especially vulnerable to crevice corrosion, and that zinc coatings protect the fastener metal as a sacrificial layer. PVDF is cited by a vendor as one of the most UV- and chemical-resistant plastics. Stainless steel is also recommended where UV exposure is high. Chlorides in marine and SO2 in industrial air raise risk.",
+      "status": "secondary",
+      "sources": [
+        "https://www.energy.gov/femp/managing-and-mitigating-solar-pv-corrosion",
+        "https://www.greentechrenewables.com/article/galvanic-corrosion-and-protection-solar-pv-installations"
+      ]
+    },
+    {
+      "id": "R-013",
+      "date": "2026-12-05",
+      "topic": "07 Galvanic corrosion aluminium and steel",
+      "question": "How serious is galvanic corrosion between aluminium frames and steel or stainless fasteners in PV mounts, and how is it mitigated?",
+      "finding": "A Stuttgart MPA paper on rooftop PV supports reports bimetallic corrosion between aluminium and stainless steel in mixed mounting structures. Greentech notes that steel is anodic next to stainless steel and aluminium, and advises keeping metals close in the galvanic series and making fasteners the more noble metal. FEMP warns that corrosion of a bonding path through anodised aluminium increases resistance and can create safety hazards. Isolating the metals with an insulator stops galvanic current.",
+      "status": "secondary",
+      "sources": [
+        "https://www.mpa.uni-stuttgart.de/institut/publikationen/otto-graf-journal/new_downloadgallery/18_Nuernberger.pdf",
+        "https://www.energy.gov/femp/managing-and-mitigating-solar-pv-corrosion",
+        "https://canalsolar.com.br/en/galvanic-corrosion-in-metallic-structures/"
+      ]
+    },
+    {
+      "id": "R-014",
+      "date": "2026-12-05",
+      "topic": "08 Module clamping zones and mechanical load tests",
+      "question": "What static mechanical load levels and mounting rules do ASTM E1830 and IEC TS 62782 set for PV modules?",
+      "finding": "ASTM E1830 (2001 edition, clauses 1.1.1 and 1.1.2, as quoted in a search snippet) gives static load levels of 2400 Pa for wind and 5400 Pa for snow; for slotted or multi-hole modules the worst-case mounting positions must be tested, and unframed modules are mounted per the manufacturer's clips and torque. IEC TS 62782 describes cyclic uniform load tests applied at the design support points. Module clamping zones are not published in the search results and must come from the module manual.",
+      "status": "secondary",
+      "sources": [
+        "https://store.astm.org/e1830-15.html",
+        "https://webstore.iec.ch/publication/24310",
+        "https://canalsolar.com.br/en/mechanical-load-tests-of-photovoltaic-modules/"
+      ]
+    }
+  ]
+}

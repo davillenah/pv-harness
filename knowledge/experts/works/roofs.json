@@ -1,0 +1,93 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: roofs.",
+  "entries": [
+    {
+      "id": "R-001",
+      "date": "2026-12-05",
+      "topic": "01 Wind loads rooftop PV",
+      "question": "How does ASCE 7 (chapter 29, sections 29.4.3 and 29.4.4) treat wind loads on rooftop PV panels?",
+      "finding": "ASCE 7-16 added sections 29.4.3 and 29.4.4 for solar panels attached to the roof; one method is specific to buildings with roof slope of 7 degrees or less. Before 7-16, designers borrowed components-and-cladding or main-wind-force-resisting tables, which could be unconservative. Portland (Oregon, US) accepts ASCE 7 29.4.3/29.4.4 or 30.13, or wind tunnel testing per ASCE 49 and ASCE 7 Chapter 31. ICC-ES AC428 requires component and cladding pressures per ASCE 7-10 for rooftop PV elements.",
+      "status": "secondary",
+      "sources": [
+        "https://basc.pnnl.gov/library/icc-evaluation-report-ac-428-acceptance-criteria-modular-framing-systems-used-support",
+        "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+        "https://collaborate.asce.org/standards-exchange/discussion/wind-loads-on-pv-arrays-as-per-asce-7-16-and-7-22"
+      ]
+    },
+    {
+      "id": "R-002",
+      "date": "2026-12-05",
+      "topic": "01 Wind loads rooftop PV",
+      "question": "Does EN 1991-1-4 (with its UK National Annex) give specific pressure rules for roof-mounted PV?",
+      "finding": "EN 1991-1-4 has no PV-specific annex according to BRE, so practitioners use the general roof pressure method. The UK BRE Digest DG 489 (built on BS EN 1991-1-4 and the UK National Annex) gives wind guidance and worked examples for roof-mounted PV and solar thermal. A Chalmers thesis reports that panels parallel to the roof do not change roof wind pressure, while tilted panels need interpretation (free-standing wall, signboard or multi-span roof models).",
+      "status": "secondary",
+      "sources": [
+        "https://www.designingbuildings.co.uk/wiki/Wind_loads_on_roof-mounted_photovoltaic_and_solar_thermal_systems_DG_489",
+        "https://odr.chalmers.se/server/api/core/bitstreams/c9af8b85-9060-45d4-82a7-e6fe43ce9005/content"
+      ]
+    },
+    {
+      "id": "R-003",
+      "date": "2026-12-05",
+      "topic": "01 Wind loads rooftop PV",
+      "question": "What does AS/NZS 1170.2 (2021) require for wind on rooftop PV in Australia and New Zealand?",
+      "finding": "AS/NZS 1170.2:2021 supersedes the 2011 edition and defines roof zones and edge zones where modules cannot be installed or need extra fixings, using edge measure a. Appendix B covers added roof pressures from panels, and Clause B.6.1 is cited by engineers as a commonly overlooked source of roof loads. AS/NZS 5033 requires installations within scope to withstand site wind pressures; in practice the mounting manufacturer's installation guide is relied on. The Cyclone Testing Station treats panels parallel to the roof as roof cladding.",
+      "status": "secondary",
+      "sources": [
+        "https://www.jcu.edu.au/cyclone-testing-station/documents/Tech-Note-5-Wind-Load-Testing-of-Solar-Panels.pdf",
+        "https://www.eng-tips.com/threads/the-new-as-nzs1170-2-2021-solar-panel-pv-loads-on-roof-structure.517519",
+        "https://www.gses.com.au/new-version-of-the-wind-actions-standard-as-nzs-1170-2/",
+        "https://www.building.govt.nz/projects-and-consents/planning-a-successful-build/scope-and-design/check-if-you-need-consents/building-work-that-doesnt-need-a-building-consent/technical-requirements-for-exempt-building-work/14-other-structures/notes-for-ground-mounted-solar-panel-arrays-14-1-14-2"
+      ]
+    },
+    {
+      "id": "R-004",
+      "date": "2026-12-05",
+      "topic": "01 Wind loads rooftop PV",
+      "question": "What is SEAOC PV2 and which versions and jurisdictions use it for rooftop PV wind loads?",
+      "finding": "SEAOC PV2 (Wind Design for Solar Arrays) is the main industry method for wind on rooftop PV: the 2012 white paper became the reference, PV2-2017 is the update, and ASCE 7-16 incorporated the SEAOC method with modifications. Its scope is low-profile tilted arrays on flat or low-slope roofs, plus parallel-to-roof arrays on roofs of any slope. Portland (Oregon, US) directs engineers to PV2-2017; a Chicago order limited the 2012 version to flat roofs. The full pressure coefficients were not retrieved.",
+      "status": "secondary",
+      "sources": [
+        "https://www.seaoc.org/products/wind-design-for-solor-arrays-pv-2",
+        "https://shop.iccsafe.org/wind-design-for-solar-photovoltaic-arrays-2.html",
+        "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations",
+        "https://www.Chicago.gov/content/dam/city/depts/bldgs/general/Solar/Admin_Order_Comm_Merchant.pdf"
+      ]
+    },
+    {
+      "id": "R-015",
+      "date": "2026-12-05",
+      "topic": "09 Roof structural assessment and ballast limits",
+      "question": "What do US municipal rules require for roof live load, dead load and fixing of rooftop PV arrays and ballast?",
+      "finding": "Portland (Oregon, US) treats module self-weight and ballast as dead load and requires the structure to be checked with and without the array; roof live load need not be applied under panels where clearance is 24 inches or less. Panels must be bolted, welded or otherwise positively fastened, without credit for friction from gravity, so ballast friction cannot be relied on for stability.",
+      "status": "secondary",
+      "sources": [
+        "https://www.portland.gov/ppd/solar-development/structural-engineering/structural-design-requirements-solar-installations"
+      ]
+    },
+    {
+      "id": "R-016",
+      "date": "2026-12-05",
+      "topic": "09 Roof structural assessment and ballast limits",
+      "question": "What ballast and structural checks apply to ballasted PV on flat roofs in the UK?",
+      "finding": "A UK guide notes ballast, not the modules, usually governs the roof assessment, and that ballast sits at perimeters and corners where wind uplift is highest. It cites a 0.3 static friction coefficient where the roof surface is unknown and a 1.35 partial factor for roof-mounted solar, and states that under MCS MIS 3002 Version 6.0 ballasted flat-roof systems need structural engineer verification. BRE Digest 489 requires a structural check where added load exceeds 15 percent.",
+      "status": "secondary",
+      "sources": [
+        "https://www.designingbuildings.co.uk/wiki/Ballasted_solar_PV_on_flat_roofs",
+        "https://www.designingbuildings.co.uk/wiki/Structural_assessment_for_rooftop_solar_PV"
+      ]
+    },
+    {
+      "id": "R-017",
+      "date": "2026-12-05",
+      "topic": "10 Waterproofing of roof penetrations",
+      "question": "What guidance exists for sealing and flashing roof penetrations made by PV mounts?",
+      "finding": "A PNNL resource guide recommends that every new roof penetration for a solar bracket receives proper flashing (boot or collar type) as standard practice, and treats penetrations as weak points for water entry. Patent background sections describe sealant that can crack or deteriorate, and lag-bolt holes that must be sealed around threads. No formal code clause was found; the racking manufacturer's manual and local roofing code govern.",
+      "status": "secondary",
+      "sources": [
+        "https://basc.pnnl.gov/resource-guides/flashing-penetrations-existing-roofs",
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10801209"
+      ]
+    }
+  ]
+}

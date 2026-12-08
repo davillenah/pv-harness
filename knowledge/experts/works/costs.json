@@ -1,0 +1,65 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: costs.",
+  "entries": [
+    {
+      "id": "R-031",
+      "date": "2026-12-05",
+      "topic": "21 Capital cost ranges per kWp by segment and region",
+      "question": "What are current installed cost ranges for utility-scale and commercial PV by region, with year?",
+      "finding": "IRENA's 2024 summary puts the global total installed cost of solar PV at USD 691/kW; a secondary article quotes country figures of about 525 USD/kW (India), 591 USD/kW (China) and 1,058 USD/kW (US) which were not checked against IRENA. In the US, SEIA/Wood Mackenzie reports commercial systems at 1.77 USD/Wdc in Q2 2026 and utility-scale fixed-tilt at 0.95 USD/Wdc. Vendor estimates for the US commercial segment range from 1.60 to 2.80 USD/W. No per-kWp figure for Latin America, Africa or Asia was found.",
+      "status": "secondary",
+      "sources": [
+        "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+        "https://pv-magazine-usa.com/2026/09/24/u-s-solar-system-pricing-rises-for-utility-and-commercial-projects-as-residential-costs-decline/",
+        "https://www.energy.gov/cmei/systems/solar-photovoltaic-system-cost-benchmarks?ref=ampmyhome.com"
+      ]
+    },
+    {
+      "id": "R-032",
+      "date": "2026-12-05",
+      "topic": "22 Operation and maintenance cost per kWp-year",
+      "question": "What is the operation and maintenance cost per kW-year for PV plants?",
+      "finding": "NREL benchmarks (2017 to 2018) gave utility-scale O&M of 14 to 20 USD/kW-year for single-axis trackers and 13 to 17 USD/kW-year for fixed tilt, including inverter replacement. NREL cites 10 USD/kW-year as an achievable target. These values are dated; the current DOE SETO benchmark workbook was not retrieved.",
+      "status": "secondary",
+      "sources": [
+        "https://nrel.gov/docs/fy20osti/74840.pdf",
+        "https://www.energy.gov/eere/solar/solar-photovoltaic-system-cost-benchmarks"
+      ]
+    },
+    {
+      "id": "R-033",
+      "date": "2026-12-05",
+      "topic": "23 Warranties and insurance practice",
+      "question": "What are typical PV module product and performance warranty terms?",
+      "finding": "Module warranties usually have a product warranty covering manufacturing faults and a performance warranty guaranteeing output over time. Typical terms cited: first-year degradation of about 1 to 2.5 percent, then 0.25 to 0.5 percent per year; one manufacturer offers 25-year product and 30-year performance warranties for European rooftop modules; another guarantees 92 percent of power at year 25 (0.25 percent per year). Installation defects fall under the installer's workmanship warranty.",
+      "status": "secondary",
+      "sources": [
+        "https://www.pv-tech.org/pv-module-warranties-separating-fact-from-fiction",
+        "https://blog.heatspring.com/whats-the-difference-between-a-product-and-performance-pv-module-warranty/",
+        "https://www.suntech-power.com/wp-content/uploads/download/Product-Warranty/2026-Special-for-Global-Market-EN.pdf"
+      ]
+    },
+    {
+      "id": "R-034",
+      "date": "2026-12-05",
+      "topic": "23 Warranties and insurance practice",
+      "question": "What are the insurance practices and premium levels for utility or rooftop PV plants?",
+      "finding": "No source on PV plant insurance practice, coverage or premium levels was found in the searches performed.",
+      "status": "not_found",
+      "sources": []
+    },
+    {
+      "id": "R-035",
+      "date": "2026-12-05",
+      "topic": "24 End of life and recycling rules",
+      "question": "What recovery and recycling targets apply to PV panels under the EU WEEE Directive?",
+      "finding": "The EEA page states that the WEEE Directive (2012/19/EU) sets targets for recovery and recycling or preparing for reuse of PV panels, recovering 85 percent of collected PV panel waste. It also states there is a lack of recycling capacity for green energy technologies. The Commission 2025 evaluation found about 40 percent of all WEEE recycled, not PV-specific, and a 2026 Lund thesis reports weak municipal collection for heavy, fragile panels.",
+      "status": "secondary",
+      "sources": [
+        "https://www.eea.europa.eu/en/european-zero-pollution-dashboards/indicators/recycling-from-green-technology",
+        "https://environment.ec.europa.eu/news/new-evaluation-looks-how-improve-weee-directive-2025-07-02_en",
+        "https://lup.lub.lu.se/student-papers/record/9247861/file/9247862.pdf"
+      ]
+    }
+  ]
+}

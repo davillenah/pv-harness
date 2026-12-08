@@ -1,0 +1,41 @@
+{
+  "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: general.",
+  "entries": [
+    {
+      "id": "R-012",
+      "date": "2026-12-06",
+      "topic": "Economic evaluation measures",
+      "question": "Do the formulas of the economic report match NREL/TP-462-5173?",
+      "finding": "Report checked on its rendered pages (cover, contents, pp. 39, 47-49, 52, 56): Short, Packey and Holt, March 1995. IRR is the rate that sets the net present value to zero (eq. 4-15, p. 52); levelised cost is total life-cycle cost over the discounted energy (eq. 4-6, p. 48); simple payback is the number of years needed to recover the cost (p. 56). The report uses them before tax and without financing. The net present value equation page was not read.",
+      "status": "verified",
+      "sources": [
+        "https://www.osti.gov/biblio/35391",
+        "https://docs.nlr.gov/docs/legosti/old/5173.pdf"
+      ]
+    },
+    {
+      "id": "R-019",
+      "date": "2026-12-06",
+      "topic": "Earthing TN: disconnection criterion",
+      "question": "What replaces the earth-resistance limit of TT systems in a TN system?",
+      "finding": "TN: automatic disconnection is verified by fault-loop impedance, Zs x Ia <= U0 (Ia: current that trips the device within the required time, U0: nominal voltage to earth). Maximum times quoted: 0.4 s for final circuits up to 32 A at 230 V, 5 s for distribution circuits (the 32 A split is from a blog only). No fixed maximum electrode resistance is needed for the TN disconnection function; the fault path is the PE/PEN conductor. Clause numbers not verified against IEC 60364-4-41 itself.",
+      "status": "secondary",
+      "sources": [
+        "https://www.electrical-installation.org/enwiki/TN_system_-_Principle",
+        "https://productinfo.se.com/galaxyvs_iec/990-95151-galaxy-vs-earthing-principles/English/990-95151%20Galaxy%20VS%20IEC%20Earthing%20Principles_0000936982.xml/$/TNSystemsREF_0000005376"
+      ]
+    },
+    {
+      "id": "R-020",
+      "date": "2026-12-06",
+      "topic": "Installed capacity declared when modules stay disconnected",
+      "question": "Which power is declared for grid connection: modules supplied, connected DC, or inverter AC?",
+      "finding": "Usual convention is the DC nameplate peak power of the modules supplied (kWp); operators also track inverter AC rating and some regimes limit AC to a share of DC peak. Whether disconnected modules count depends on the local interconnection or incentive rule. IEC 61727 and IEC 62548-1 definitions not found on the web: read clause 3 in the private library.",
+      "status": "secondary",
+      "sources": [
+        "https://www.eia.gov/TODAYinEnergy/detail.php?id=35372",
+        "https://kb.solargis.com/docs/dcac-ratio-in-pv-systems"
+      ]
+    }
+  ]
+}

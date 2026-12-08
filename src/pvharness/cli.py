@@ -10,7 +10,7 @@ from pvharness.core.council import DECISIONS, Council
 from pvharness.core.errors import HarnessError, ProjectError
 from pvharness.core.handover import write_handover
 from pvharness.core.language import DEFAULT, LANGUAGES
-from pvharness.core import migration, questionnaire, scaffold
+from pvharness.core import graph, migration, questionnaire, scaffold
 from pvharness.core.pipeline import STATUS_FILE, Pipeline
 from pvharness.core.project import ON_GRID, SYSTEM_TYPES, Project
 from pvharness.core.registry import Registry
@@ -21,10 +21,11 @@ from pvharness.core.storage import read_json, read_text, write_json
 from pvharness.knowledge.library import FOLDER as LIBRARY_FOLDER
 from pvharness.knowledge.library import BLOCK_PAGES, Library
 from pvharness.knowledge.standards import Standards
-from pvharness.knowledge.repository import STATUSES, KnowledgeBase
+from pvharness.knowledge.repository import (DEFAULT_THEME, SCOPES, SOURCE_TYPES, STATUSES, ResearchFolder, expert_notes, find,
+                                            open_base, scoped)
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research.json"
+DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research"  # a folder: one file per theme
 PROFILES = ROOT / "handoffs"
 INPUT_SCHEMAS = ROOT / "schemas" / "inputs"
 LIBRARY = ROOT / LIBRARY_FOLDER
@@ -83,10 +84,39 @@ def _add_project_files(commands):
     new.add_argument("--system", default=ON_GRID, choices=SYSTEM_TYPES, help="without --from")
 
 
+def _add_knowledge(commands):
+    knowledge = commands.add_parser("knowledge", help="research knowledge base")
+    knowledge.add_argument("--file", default=str(DEFAULT_KNOWLEDGE))
+    actions = knowledge.add_subparsers(dest="action", required=True)
+    search = actions.add_parser("search", help="entries that contain every word, optionally filtered")
+    search.add_argument("query")
+    search.add_argument("--scope", choices=SCOPES, default="research", help="the research, the experts' notes or both")
+    search.add_argument("--status", choices=STATUSES)
+    search.add_argument("--theme", help="file of the research folder, or of the experts' notes")
+    gaps = actions.add_parser("gaps", help="questions without a verified answer (not_found), by theme")
+    gaps.add_argument("--scope", choices=SCOPES, default="research")
+    check = actions.add_parser("check", help="is this question already answered, in these or other words?")
+    check.add_argument("question")
+    check.add_argument("--concept", action="append", default=[], help="key concept of the question (repeat)")
+    actions.add_parser("list", help="every stored question: read it before researching")
+    actions.add_parser("import", help="add a JSON list of research results").add_argument("results")
+    add = actions.add_parser("add")
+    for name in ("topic", "question", "finding"):
+        add.add_argument(f"--{name}", required=True)
+    add.add_argument("--status", required=True, choices=STATUSES)
+    add.add_argument("--source", action="append", default=[])
+    add.add_argument("--theme", default=DEFAULT_THEME, help="file of the research folder that keeps the result")
+    add.add_argument("--source-type", choices=SOURCE_TYPES, default="", help="kind of the main source")
+    add.add_argument("--concept", action="append", default=[], help="key concept of the question (repeat)")
+    add.add_argument("--query", default="", help="the search that was made")
+    add.add_argument("--reviewed", type=int, default=0, help="how many sources were reviewed")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="pvharness", description="PV engineering harness")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("modules", help="list the available modules")
+    listing = commands.add_parser("modules", help="list the available modules")
+    listing.add_argument("--graph", action="store_true", help="in execution order, with maturity and dependencies")
     run = commands.add_parser("run", help="run every module of a project")
     run.add_argument("project", help="project directory")
     run.add_argument("--no-figures", action="store_true")
@@ -111,22 +141,15 @@ def build_parser():
     _add_standards(commands)
     for add_commands in (_add_council, _add_questionnaire):
         add_commands(commands)
-    knowledge = commands.add_parser("knowledge", help="research knowledge base")
-    knowledge.add_argument("--file", default=str(DEFAULT_KNOWLEDGE))
-    actions = knowledge.add_subparsers(dest="action", required=True)
-    actions.add_parser("search").add_argument("query")
-    actions.add_parser("list", help="every stored question: read it before researching")
-    actions.add_parser("import", help="add a JSON list of research results").add_argument("results")
-    add = actions.add_parser("add")
-    for name in ("topic", "question", "finding"):
-        add.add_argument(f"--{name}", required=True)
-    add.add_argument("--status", required=True, choices=STATUSES)
-    add.add_argument("--source", action="append", default=[])
+    _add_knowledge(commands)
     return parser
 
 
-def _modules(_arguments):
+def _modules(arguments):
     registry = Registry.discover()
+    if arguments.graph:
+        print("\n".join(graph.lines([registry.get(module_id) for module_id in registry.ids()])))
+        return
     for module_id in registry.ids():
         manifest = registry.get(module_id)
         print(f"{manifest.id} {manifest.version} - {manifest.title}")
@@ -289,10 +312,21 @@ def _standards(arguments):
 
 
 def _knowledge(arguments):
-    base = KnowledgeBase(arguments.file)
-    if arguments.action == "search":
-        for entry in base.search(arguments.query):
-            print(f"{entry.id} [{entry.status}] {entry.question}\n    {entry.finding}")
+    base = open_base(arguments.file)
+    if arguments.action == "check":
+        similar = base.similar(arguments.question, arguments.concept)
+        for entry in similar:
+            print(f"answered: {entry.id} [{entry.status}] {entry.question}")
+        print("" if similar else "not answered: research it")
+        return
+    if arguments.action in ("search", "gaps"):
+        pairs = scoped(arguments.scope, arguments.file, DEFAULT_KNOWLEDGE.parent / "experts")
+        if arguments.action == "gaps":
+            for theme, entry in find(pairs, status="not_found"):
+                print(f"{theme}: {entry.id} {entry.topic}: {entry.question}")
+            return
+        for theme, entry in find(pairs, arguments.query, arguments.status, arguments.theme):
+            print(f"{entry.id} [{entry.status}] ({theme}) {entry.question}\n    {entry.finding}")
             for source in entry.sources:
                 print(f"    {source}")
     elif arguments.action == "list":
@@ -301,16 +335,19 @@ def _knowledge(arguments):
         print(f"{len(base.entries)} stored")
     elif arguments.action == "import":
         target = Path(arguments.file).resolve()
-        shared = [DEFAULT_KNOWLEDGE, *DEFAULT_KNOWLEDGE.parent.glob("experts/*.json")]
+        shared = [DEFAULT_KNOWLEDGE, *expert_notes(DEFAULT_KNOWLEDGE.parent / "experts")]
         shared += Library(LIBRARY).memory_files()
-        others = [KnowledgeBase(p) for p in shared if p.resolve() != target]
+        others = [open_base(p) for p in shared if p.resolve() != target]
         added, rejected = base.add_many(datetime.date.today().isoformat(), read_json(arguments.results), others)
         for question, reason in rejected:
             print(f"rejected: {question} ({reason})")
         print(f"added {len(added)}, rejected {len(rejected)}")
     else:
+        theme = {"theme": arguments.theme} if isinstance(base, ResearchFolder) else {}
+        optional = dict(source_type=arguments.source_type, concepts=tuple(arguments.concept), query=arguments.query,
+                        reviewed=arguments.reviewed)
         entry = base.add(datetime.date.today().isoformat(), arguments.topic, arguments.question,
-                         arguments.finding, arguments.status, arguments.source)
+                         arguments.finding, arguments.status, arguments.source, **theme, **optional)
         print(f"saved {entry.id}")
 
 

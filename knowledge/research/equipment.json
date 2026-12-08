@@ -1,0 +1,50 @@
+{
+  "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: equipment.",
+  "entries": [
+    {
+      "id": "R-001",
+      "date": "2026-12-04",
+      "topic": "PV module mechanical load",
+      "question": "How do IEC 61215 test loads relate to design loads?",
+      "finding": "Test load = safety factor (at least 1.5) x design load; minimum 2400 Pa test equals 1600 Pa design.",
+      "status": "secondary",
+      "sources": [
+        "https://sinovoltaics.com/learning-center/testing/iec-61215-mqt-16-static-mechanical-load-test-for-solar-modules/"
+      ]
+    },
+    {
+      "id": "R-002",
+      "date": "2026-12-04",
+      "topic": "PV module mounting manual",
+      "question": "Clamp positions and certified loads for a 2278 x 1134 mm module",
+      "finding": "No verifiable manufacturer manual was obtained.",
+      "status": "not_found",
+      "sources": []
+    },
+    {
+      "id": "R-021",
+      "date": "2026-12-07",
+      "topic": "Utility-scale module candidates, current datasheets",
+      "question": "Which Tier 1 bifacial TOPCon modules of about 600 W or more have a verifiable manufacturer datasheet?",
+      "finding": "Two datasheets read in full (625 W class, 2172x1303 mm and 2382x1134 mm, coefficients -0.29/-0.24/+0.04 %/C, 1500 V). A Canadian Solar 610 W datasheet was found but its dimensions and weight did not extract from the text. Mechanical test loads and bypass diode counts did not extract either. Searches for other makers returned no datasheet.",
+      "status": "secondary",
+      "sources": [
+        "https://www-cdn.trinasolar.com/wwwstorage/sites/5/DT-M-0041-AUS-EN-G-Datasheet_Vertex_NEG20C.20_620-625-2025_B_S.pdf",
+        "https://www-cdn.trinasolar.com/wwwstorage/sites/5/DT-M-0045-AUS-EN-K-Datasheet_Vertex_NEG19RC.20_625-650-2025_D-web.pdf",
+        "https://ussolarsupplier.com/cdn/shop/files/SPEC_CS6.2-66TB-610HR_USSS.pdf"
+      ]
+    },
+    {
+      "id": "R-022",
+      "date": "2026-12-07",
+      "topic": "String inverters of about 30 kW, 380-400 V, from manufacturer datasheets",
+      "question": "Which three-phase 30 kW string inverters have a datasheet that states every value the inverter selection needs?",
+      "finding": "A Sungrow 30 kW datasheet (2025 edition) states recommended maximum PV power 42 kWp, full-power voltage above 630 V, 1100 V maximum, 160-1000 V MPPT, 3 MPPT with 2 strings, 30 A per MPPT, 33 kVA maximum, 50.2 A, 98.5 / 98.3 % efficiency, rated power given at 50 C. A Huawei 30 kW datasheet states most values but not the maximum DC power, the full-power voltage window or the derating temperature (they are in the user manual, a web page that could not be fetched). The older Sungrow 30 kW datasheet lacks the same three values.",
+      "status": "secondary",
+      "sources": [
+        "https://info-support.sungrowpower.com/application/pdf/2025/05/14/DS_20250418_SG25_30_33CX-P2_Datasheet_V16_EN%EF%BC%88India%EF%BC%89.pdf",
+        "https://gycxsolar.com/wp-content/uploads/2023/11/SUN2000-20303640KTL-M3.pdf"
+      ]
+    }
+  ]
+}

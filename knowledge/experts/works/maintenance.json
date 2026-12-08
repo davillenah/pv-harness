@@ -1,0 +1,70 @@
+{
+  "description": "Knowledge of the pv-works-expert: generic external facts with sources. Never project data. Theme: maintenance.",
+  "entries": [
+    {
+      "id": "R-025",
+      "date": "2026-12-05",
+      "topic": "15 Cable management failures and good practice",
+      "question": "How often do cable management problems cause DC failures in PV systems and what good practice is recommended?",
+      "finding": "A DOE-hosted report cites a Heliovolta dataset of 60,000 field inspections in which 26 percent of DC distribution system failures were due to poor cable management. Standard non-UV-rated plastic ties become brittle; a Panduit lab test reported a tie failing after 3000 hours of UV exposure. Good practice is strain relief and slack for daily thermal movement, protective conduit or UV-resistant trays, and regular inspection. IEC 61914 covers cable cleats including UV resistance.",
+      "status": "secondary",
+      "sources": [
+        "https://www.energy.gov/sites/default/files/2024-07/pv-cable-management-best-practices.pdf",
+        "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/frcb38-sa-eng-build-solar-better/build-solar-better-web-frcb38-sa-eng.pdf",
+        "https://www.hellermanntyton.co.uk/competence-hubs/solar/white-paper-effect-of-uv-radiation-on-cable-ties"
+      ]
+    },
+    {
+      "id": "R-026",
+      "date": "2026-12-05",
+      "topic": "16 MC4 connector mixing and failures",
+      "question": "Are mixed-brand MC4 connectors a documented cause of failure in PV installations?",
+      "finding": "An Australian regulator bulletin reports that national investigations found many PV failures were caused by mating DC connectors of different brands. Sources describe poor mating contact, intermittent locking and higher contact resistance from dimensional mismatch, leading to hot spots and arcing. A manufacturer (Staubli) states its MC4 and MC4-EVO2 are compatible only when its mating instructions are followed, and Multi-Contact does not warrant cross connections. Evidence is mainly industry and vendor material.",
+      "status": "secondary",
+      "sources": [
+        "https://worksafe.nt.gov.au/forms-and-resources/bulletins/electrical-safety-identifying-mismatched-d.c.-connectors-in-solar-pv-installations",
+        "https://www.advancedenergy.org/news/mismatched-connectors-are-a-common-cause-of-safety-and-reliability-issues-in-solar-installations",
+        "https://staubli.com/content/dam/spot/SOL-Bankability-11014310-en.pdf",
+        "https://www.solarquotes.com.au/blog/solar-panel-mc4-plugs-failure/"
+      ]
+    },
+    {
+      "id": "R-028",
+      "date": "2026-12-05",
+      "topic": "18 Module cleaning methods and water use",
+      "question": "How do cleaning methods compare for soiling losses and water use in PV plants?",
+      "finding": "A controlled test in Kampala (Uganda) found all cleaning methods beat no cleaning, with robotic cleaning giving the highest efficiency; economics depend on scale and local costs. A desert study by a university and an energy company found robots effective for soiling in dry dust. A Rajasthan (India) case reports water use of 600,000 m3 for module cleaning with tariffs doubling in three to four years. A Saudi carport testbed found low-pressure water jets raised output by over 27 percent. Soiling losses in deserts can reach about 1 percent per day (PI Berlin, via pv magazine).",
+      "status": "secondary",
+      "sources": [
+        "https://www.pv-magazine-australia.com/2019/02/16/long-read-sweet-sweep-module-cleaning-tech-matures/",
+        "https://www.pv-tech.org/wp-content/uploads/legacy-publication-pdfs/8d0330c11f-keeping-it-clean.pdf",
+        "https://elmi.hbku.edu.qa/en/publications/real-world-performance-and-module-degradation-impacts-of-robotic-/",
+        "https://www.slideshare.net/slideshow/energies-1202923v2/250222820"
+      ]
+    },
+    {
+      "id": "R-029",
+      "date": "2026-12-05",
+      "topic": "19 Preventive maintenance intervals IEC 62446-2",
+      "question": "What preventive maintenance intervals does IEC 62446-2 set for grid-connected PV?",
+      "finding": "IEC 62446-2:2020 covers preventive, corrective and performance-related maintenance for grid-connected PV, with visual inspection (11.2, separate rooftop and ground-mount subsections), component inspection (11.3) and preventive procedures (13.4). Annex F gives an example preventive maintenance schedule, which is the likely source of frequencies. The numeric intervals were not visible in any retrieved source; the full text is needed.",
+      "status": "secondary",
+      "sources": [
+        "https://standards.iteh.ai/catalog/standards/iec/5abb59ea-24ff-4b77-9fce-89df24cbb3d4/iec-62446-2-2020",
+        "https://webstore.iec.ch/publication/27382"
+      ]
+    },
+    {
+      "id": "R-030",
+      "date": "2026-12-05",
+      "topic": "20 Thermography inspection IEC TS 62446-3",
+      "question": "What requirements does IEC TS 62446-3 set for infrared inspection of PV modules and plants?",
+      "finding": "IEC TS 62446-3:2017 defines outdoor infrared thermography of PV modules and plants in operation, with minimum camera requirements (Table 1), required inspection conditions (Table 3) and abnormality classes (Table 4). The BSI summary says it can cover cables, contacts, fuses, switches, inverters and batteries, and that it supports fire protection and availability. Numeric camera and irradiance values were not seen; a 2017 edition was found and a newer one was not checked.",
+      "status": "secondary",
+      "sources": [
+        "https://webstore.iec.ch/publication/28628",
+        "https://knowledge.bsigroup.com/products/photovoltaic-pv-systems-requirements-for-testing-documentation-and-maintenance-photovoltaic-modules-and-plants-outdoor-infrared-thermography"
+      ]
+    }
+  ]
+}
