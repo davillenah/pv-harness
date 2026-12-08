@@ -8,12 +8,12 @@ from pathlib import Path
 from pvharness.core.project import home
 from pvharness.core.council import ACCEPTED, Council
 from pvharness.core.simulation import refresh
-from pvharness.core.errors import DependencyError
+from pvharness.core.errors import CouncilError, DependencyError
 from pvharness.core.hidden import INTERNAL
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from pvharness.core.services import OfflineTransport
-from pvharness.core.simulation import (SIMULATIONS_VARIABLE, WORDS, _figures, _progress, existing, revise, simulate)
+from pvharness.core.simulation import (SIM_LANGUAGES, SIMULATIONS_VARIABLE, WORDS, _figures, _progress, existing, revise, simulate)
 from pvharness.core.storage import read_json, write_json
 from tests.support import ROOT, copy_project, require_reference_project
 
@@ -32,9 +32,27 @@ class SimulationTest(unittest.TestCase):
         self.addCleanup(lambda: os.environ.pop(SIMULATIONS_VARIABLE, None) if saved is None
                         else os.environ.__setitem__(SIMULATIONS_VARIABLE, saved))
 
-    def simulate(self, **changes):
+    def simulate(self, languages=SIM_LANGUAGES, **changes):
+        changes_languages = languages
         project = dataclasses.replace(Project.load(self.directory), **changes)
-        return simulate(project, Registry.discover(), draw_figures=False, transport=OfflineTransport())
+        return simulate(project, Registry.discover(), draw_figures=False, transport=OfflineTransport(),
+                        languages=changes_languages)
+
+    def test_only_the_language_the_user_chose_is_produced(self):
+        done = self.simulate(languages=None)
+        self.assertEqual(sorted(p.name for p in done.directory.iterdir() if not p.name.startswith(".")), ["es"])
+        self.assertEqual(sorted(p.name for p in (done.directory / INTERNAL / "build").iterdir() if p.is_dir()), ["es"])
+        english = self.simulate(languages=None, language="en")
+        self.assertEqual(sorted(p.name for p in english.directory.iterdir() if not p.name.startswith(".")), ["en"])
+        self.assertTrue((english.directory / "en" / "README.md").is_file())
+        with self.assertRaises(CouncilError):
+            self.simulate(languages=("fr",))
+
+    def test_a_revision_keeps_the_languages_of_its_simulation(self):
+        first = self.simulate(languages=None)
+        revise(Project.load(self.directory), Registry.discover(), first.number, "again", draw_figures=False,
+               transport=OfflineTransport())
+        self.assertEqual(sorted(p.name for p in first.directory.iterdir() if not p.name.startswith(".")), ["es"])
 
     def test_simulations_are_numbered_and_show_only_what_the_user_receives(self):
         first, second = self.simulate(), self.simulate()

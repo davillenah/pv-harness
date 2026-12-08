@@ -58,7 +58,7 @@ protection, cable, list or specification studies, so its documents stay in draft
 not an hourly simulation.
 
 ## Simulations
-`python harness.py simulate <project> [--offline]` runs the whole pipeline in both languages and writes the next
+`python harness.py simulate <project> [--offline]` runs the whole pipeline in the language the user chose (`language` in `project.json`, Spanish by default; `--lang` overrides it, and `--lang es en` makes both) and writes the next
 `sim-NNN/` folder of the single folder `simulations/` (override: the `PVHARNESS_SIMULATIONS` variable). The number is
 global: it does not depend on the project. The folder holds `es/` (`LEEME.md`) and `en/` (`README.md`), each with one
 folder per memo and a summary with the state, the open matters and every numeric result that changed since the previous

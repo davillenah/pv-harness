@@ -91,3 +91,6 @@
 - Recommendations for `brainstorm` (CHG-136 to CHG-145): `docs/council.md` (the council as a standard mechanism, roles, ten-criteria matrix, rounds, synthesis with traceability, tagged disagreements, alternatives, sensitivity); skill `brainstorm` and the three experts rewritten around it; `core/council.py` warns when a synthesis heading is missing or a disagreement is untagged (never blocks); `knowledge/council/` created empty. The council still recommends only: the user decides.
 
 - Validation against pvlib (CHG-146 to CHG-152): `tools/validate_pvlib.py` compares an example hour by hour with pvlib (irradiation, shade between rows, incidence, cell temperature, energy); result in `docs/validation.md`. The thermal loss of `sizing-production` is now weighted by the hourly irradiance (it was 0.16 to 0.29 points below pvlib, now 0.02 to 0.09). Open: transposition model, clipping from variability, inverter curve, diffuse fraction, and the golden files, which need the reference project.
+
+## 2026-12-08 (one language per simulation)
+The simulation runs the pipeline once, in the language of the project, instead of twice. File and folder names were already neutral ASCII in the three repositories (checked on every tracked path); the wording of the templates keeps its correct grammar. Old simulations with both languages are still read. CHG-153.

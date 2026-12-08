@@ -41,6 +41,7 @@ class Project:
     synthetic_data: bool = False  # invented inputs: every report says so and stays open
     deliver: bool = False  # every report is also written in view, in its delivery folder (the memoria de cálculo)
     template_prefix: str = ""  # optional set of templates, e.g. "AR-": modules without that set use their default
+    language: str = "es"  # the language the user chose for what is delivered
 
     @classmethod
     def load(cls, directory):
@@ -54,7 +55,7 @@ class Project:
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
                    reader.raw("publish", {}), directory, system,
                    installation.parse(reader.raw("installation", None), system), _flag(reader, "synthetic_data"),
-                   _flag(reader, "deliver"), reader.text("template_prefix", ""))
+                   _flag(reader, "deliver"), reader.text("template_prefix", ""), reader.text("language", "es"))
 
     @property
     def home(self):

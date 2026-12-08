@@ -43,8 +43,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
     selection and the wording of a report stay in each module, which never borrows them from another. A kind of
     installation is supported only when its example in `examples/` runs the whole pipeline.
 20. **IMPORTANT. Every simulation lives in ONE single folder, `simulations/sim-NNN/`, with one global number
-    (`sim-001`, `sim-002`, ... whatever the project), and BOTH languages INSIDE it: `es/` and `en/`, each with its
-    summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.pvharness/`.
+    (`sim-001`, `sim-002`, ... whatever the project), and the language the user chose INSIDE it (`es/` or `en/`; `language` in
+    `project.json`, or `--lang`), with its summary (`LEEME.md`, `README.md`) and one folder per memo; everything internal in the hidden `.pvharness/`.
     Every simulation is a simulation of a realistic example project with fictitious data (`examples/` or a copy of
     it): never a loose scratch folder, never a folder deleted and recreated, never a second place. A correction or
     an adjustment of the delivery gate is a REVISION inside the same folder
@@ -76,7 +76,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | List the private documents to be studied | `python harness.py library` |
 | Find data extracted from standards | `python harness.py standards search <words>` |
 | Create a blank project | `python harness.py new <directory> [--from <project>] [--system off-grid]` |
-| Run a numbered simulation for the user (both languages) | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic [--offline]` |
+| Run a numbered simulation for the user, in the chosen language (`--lang es en` for several) | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic [--offline]` |
 | Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic --revise NNN [--reason "..."]` |
 | Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/<language>/photovoltaic [propose <file> \| decide accepted]` |
 | Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/<language>/photovoltaic` |

@@ -124,12 +124,14 @@ def build_parser():
     run.add_argument("--all", action="store_true", help="calculate every module again, even the unchanged ones")
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
     _add_project_files(commands)
-    simulation = commands.add_parser("simulate", help="run the design, in every language, into the next numbered simulation folder")
+    simulation = commands.add_parser("simulate", help="run the design, in the language the user chose, into the next numbered simulation folder")
     simulation.add_argument("project", help="project directory")
     simulation.add_argument("--no-figures", action="store_true")
     simulation.add_argument("--offline", action="store_true", help="use only cached external data")
     simulation.add_argument("--revise", type=int, metavar="NNN",
                             help="run the design again inside this existing simulation instead of creating a new one")
+    simulation.add_argument("--lang", nargs="+", choices=sorted(LANGUAGES), default=None,
+                            help="language(s) to produce; default: the project language (project.json \"language\", else es)")
     simulation.add_argument("--reason", default="", help="why the simulation is revised (with --revise)")
     status = commands.add_parser("status", help="tell whether the documents of a project may be issued")
     status.add_argument("project", help="project directory, already run")
@@ -205,11 +207,12 @@ def _simulate(arguments):
     registry = Registry.discover(*project.plugin_directories)
     transport = OfflineTransport() if arguments.offline else None
     if arguments.revise:
-        done = revise(project, registry, arguments.revise, arguments.reason, not arguments.no_figures, transport)
+        done = revise(project, registry, arguments.revise, arguments.reason, not arguments.no_figures, transport,
+                       languages=arguments.lang)
     else:
         if arguments.reason:
             raise ProjectError("--reason is only used with --revise")
-        done = simulate(project, registry, not arguments.no_figures, transport)
+        done = simulate(project, registry, not arguments.no_figures, transport, languages=arguments.lang)
     for report in done.reports:
         for warning in report.warnings:
             print(f"WARNING {report.module_id}: {warning}")
