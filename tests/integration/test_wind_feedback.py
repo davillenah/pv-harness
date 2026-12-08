@@ -1,3 +1,4 @@
+from pvharness.core.project import home
 import tempfile
 import unittest
 
@@ -20,8 +21,8 @@ class WindFeedbackTest(unittest.TestCase):
                     if candidate["id"] == "M-02":
                         candidate.update(rear_test_load_pa=9000, front_test_load_pa=9000)
 
-            edit_json(directory / "inputs" / "module-fit.json", strong_module)
-            edit_json(directory / "inputs" / "wind-action.json",
+            edit_json(home(directory) / "inputs" / "module-fit.json", strong_module)
+            edit_json(home(directory) / "inputs" / "wind-action.json",
                       lambda d: d["tilt_policy"].update(max_structure_uplift_kn=1000))
             transport = ReplayTransport()
             reports = {r.module_id: r for r in Pipeline(Project.load(directory), Registry.discover(),

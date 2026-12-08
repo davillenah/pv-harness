@@ -20,7 +20,7 @@ from pvharness.shared.orientation import Landscape, Portrait
 from tests.support import ROOT, fits_of, parse_selection, raw_selection
 
 TILT = 10.0
-EXAMPLE = ROOT / "examples" / "ground-mounted" / "inputs"
+EXAMPLE = ROOT / "examples" / "ground-mounted" / ".pvharness" / "inputs"
 
 
 def parse(**geometry):

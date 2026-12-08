@@ -9,7 +9,10 @@
      "type": "number"
     },
     "ampacity_30c_a": {
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "bonding_section_mm2": {
      "type": "number"
@@ -18,7 +21,13 @@
      "type": "number"
     },
     "extra_length_m": {
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "installation": {
+     "type": "string"
     },
     "max_drop_pct": {
      "type": "number"
@@ -36,7 +45,10 @@
      }
     },
     "temperature_factor": {
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     }
    },
    "additionalProperties": false,
@@ -77,6 +89,9 @@
    "type": "object",
    "properties": {
     "ampacity": {
+     "type": "string"
+    },
+    "ampacity_derived": {
      "type": "string"
     },
     "and_word": {
@@ -183,6 +198,15 @@
      "type": "string"
     },
     "greater": {
+     "type": "string"
+    },
+    "installation_adjacent_surface": {
+     "type": "string"
+    },
+    "installation_free_air": {
+     "type": "string"
+    },
+    "installation_surface": {
      "type": "string"
     },
     "inverter_name": {

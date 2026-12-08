@@ -15,7 +15,7 @@ from pvharness.shared import row_spacing
 from pvharness.shared.orientation import Landscape, Portrait
 from tests.support import ROOT, fits_of, parse_selection, selection_requirements
 
-EXAMPLE = ROOT / "examples" / "ground-mounted" / "inputs" / "module-selection.json"
+EXAMPLE = ROOT / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "module-selection.json"
 TILT = 20.0
 
 

@@ -34,12 +34,18 @@ class Entry:
             raise KnowledgeError(f"{self.id}: a finding needs at least one source")
 
 
+def _entry(record):
+    """An entry from its record; a file of notes may carry extra fields (a table header, rows) that are not an entry's."""
+    known = {field: record[field] for field in Entry.__dataclass_fields__ if field in record}
+    return Entry(**dict(known, sources=tuple(record.get("sources", ()))))
+
+
 class KnowledgeBase:
     def __init__(self, path):
         self.path = Path(path)
         data = read_json(path) if self.path.is_file() else {"entries": []}  # created on the first record
         self.description = data.get("description", "")
-        self.entries = [Entry(**dict(e, sources=tuple(e.get("sources", ())))) for e in data["entries"]]
+        self.entries = [_entry(e) for e in data["entries"]]
 
     def search(self, query):
         """Entries containing every word of the query."""

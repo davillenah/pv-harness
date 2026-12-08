@@ -1,0 +1,58 @@
+{
+ "id": "sizing-rules",
+ "title": "Sizing rules of DC PV cables",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "draft of the standard; the final IEC 62548-1:2023 was not read",
+ "keywords": [
+  "sizing",
+  "rule",
+  "1.25",
+  "isc",
+  "pv",
+  "dc cable"
+ ],
+ "grids": [
+  {
+   "name": "Rules",
+   "columns": [
+    "rule",
+    "source"
+   ],
+   "rows": [
+    [
+     "String cable minimum current for a single-string array: 1.25 x Isc_mod. With string overcurrent protection not provided and parallel strings: In + 1.25 x Isc_mod x (N_PO - 1) (In = rating of nearest downstream overcurrent device, N_PO = parallel strings protected). Sub-array/array: 1.25 x Isc_s-array / 1.25 x Isc_array; cable derating factors for location and installation method per IEC 60364-5-52 to be applied on top of this current.",
+     "IEC FDIS 62548:2016, 7.3.7.1.2 and Table 5 (read in draft copy at pdfcoffee.com; final IEC 62548-1:2023 not read - confirm numbering)"
+    ],
+    [
+     "Temperature to assume for cables near or touching modules: maximum expected ambient + 40 C (modules run ~40 C above ambient). Cable insulation near modules must be rated accordingly.",
+     "IEC FDIS 62548:2016 Table 5 note a and 7.3.7.2"
+    ],
+    [
+     "Cable size is the largest obtained from: (a) overcurrent protection ratings, (b) minimum current rating (Table 5), (c) voltage drop and prospective fault current. No numeric voltage-drop limit was found in the text read.",
+     "IEC FDIS 62548:2016 7.3.7.1.1"
+    ],
+    [
+     "Cables must be DC rated, voltage rating >= array max voltage, flexible class 5 where movement expected (strings), reinforced or double-insulated above DVC-A, UV and water resistant; flexible cables should comply with EN 50618 (or UL 4703).",
+     "IEC FDIS 62548:2016 7.3.7.2"
+    ],
+    [
+     "Voltage drop target (secondary only): < 1 % desirable, max 2 % (one source) or max 3 % total DC (other sources). Not confirmed in IEC text.",
+     "pv-magazine.com/2022/12/06/pv-and-the-cable-guide ; chinacablefactory.com blog (secondary)"
+    ],
+    [
+     "Resistance at temperature: R(T) = R20 x [1 + alpha20 x (T - 20)], alpha20 copper = 0.00393 /K (secondary source for the coefficient).",
+     "cirris.com/temperature-coefficient-of-copper (secondary)"
+    ],
+    [
+     "Voltage drop DC two-wire: dV = 2 x L x I x R(T) / 1000 (L one-way in m, R in ohm/km).",
+     "chinacablefactory.com blog (secondary; plain physics)"
+    ]
+   ]
+  }
+ ],
+ "note": "The 1.25 factor is applied once. No numeric voltage-drop limit was found in the text read: the 1 to 3 percent figures are design targets from secondary sources.",
+ "origin": "IEC 62548 FDIS (2016) clauses 7.3.7.1 and 7.3.7.2 and Table 5"
+}

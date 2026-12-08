@@ -41,6 +41,12 @@ class KnowledgeBaseTest(unittest.TestCase):
         with self.assertRaisesRegex(KnowledgeError, "source"):
             self.add(sources=())
 
+    def test_a_note_with_extra_fields_is_still_read(self):
+        record = dict(id="R-001", date="2026-12-04", topic="t", question="q", finding="f", status="secondary",
+                      sources=["s"], header=["a", "b"], rows=[[1, 2]])
+        write_json(self.path, {"description": "d", "entries": [record]})
+        self.assertEqual(KnowledgeBase(self.path).entries[0].question, "q")
+
     def test_search_requires_every_word(self):
         self.add()
         self.assertEqual(len(self.base.search("topic answer")), 1)

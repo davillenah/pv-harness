@@ -2,6 +2,7 @@ import math
 import unittest
 from collections import namedtuple
 
+from pvharness.core.project import home
 from pvharness.core.errors import ParameterError
 from pvharness.modules.ac_design import domain
 from pvharness.modules.earthing_protection import families as earthing
@@ -48,8 +49,8 @@ class OutsideTtAuditTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "p"
-            shutil.copytree(EXAMPLES / "ground-mounted", target, ignore=shutil.ignore_patterns(".pvharness"))
-            file = target / "inputs" / "earthing-protection.json"
+            shutil.copytree(EXAMPLES / "ground-mounted", target, ignore=shutil.ignore_patterns("build", "cache"))
+            file = home(target) / "inputs" / "earthing-protection.json"
             data = json.loads(file.read_text(encoding="utf-8"))
             data["earthing_system"] = "TN-S"
             file.write_text(json.dumps(data), encoding="utf-8")

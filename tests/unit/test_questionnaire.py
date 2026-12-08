@@ -19,20 +19,26 @@ class QuestionnaireTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.project = Path(self.tmp.name)
-        (self.project / "inputs").mkdir()
+        self.home = self.project / ".pvharness"
+        (self.home / "inputs").mkdir(parents=True)
         data = {"feeder": {"length_m": None, "cables": [{"section_mm2": None}]}, "other": 1}
-        (self.project / "inputs" / "ac-design.json").write_text(json.dumps(data), encoding="utf-8")
+        (self.home / "inputs" / "ac-design.json").write_text(json.dumps(data), encoding="utf-8")
 
     def answer(self, values):
-        (self.project / q.FOLDER / q.ANSWERS).write_text(json.dumps(values), encoding="utf-8")
+        (self.home / q.FOLDER / q.ANSWERS).write_text(json.dumps(values), encoding="utf-8")
 
     def inputs(self):
-        return json.loads((self.project / "inputs" / "ac-design.json").read_text(encoding="utf-8"))
+        return json.loads((self.home / "inputs" / "ac-design.json").read_text(encoding="utf-8"))
 
     def test_questions_are_recorded_and_the_folder_ignores_itself(self):
         q.add(self.project, [question()])
         self.assertEqual(q.counts(self.project), {"open": 1, "applied": 0})
-        self.assertEqual((self.project / q.FOLDER / ".gitignore").read_text(), "*\n")
+        self.assertEqual((self.home / q.FOLDER / ".gitignore").read_text(), "*\n")
+
+    def test_the_data_is_hidden_and_this_harness_draws_no_form(self):
+        q.add(self.project, [question()])
+        self.assertEqual(sorted(p.name for p in self.project.iterdir()), [".pvharness"])
+        self.assertTrue((self.home / q.FOLDER / q.QUESTIONS).is_file())
 
     def test_a_path_outside_the_inputs_is_refused(self):
         with self.assertRaises(QuestionnaireError):
@@ -44,15 +50,6 @@ class QuestionnaireTest(unittest.TestCase):
         for bad in (question(type="date"), question(id="Bad Id"), question(path=None), question(type="choice")):
             with self.subTest(bad=bad), self.assertRaises(QuestionnaireError):
                 q.add(self.project, [bad])
-
-    def test_the_form_holds_both_questions_and_saved_answers(self):
-        q.add(self.project, [question()])
-        self.answer({"feeder-length": 25})
-        for language in ("es", "en"):
-            page = q.build(self.project, language, "demo").read_text(encoding="utf-8")
-            self.assertIn('"feeder-length"', page)
-            self.assertNotIn("@@", page)
-        self.assertIn("Largo", (self.project / q.FOLDER / "cuestionario.html").read_text(encoding="utf-8"))
 
     def test_answers_reach_the_inputs_once_checked(self):
         q.add(self.project, [question(), question(id="section", path="ac-design.feeder.cables.0.section_mm2",
@@ -79,7 +76,7 @@ class QuestionnaireTest(unittest.TestCase):
         self.answer({"system": "TT", "note-one": " the tower is 20 m west "})
         q.apply(self.project)
         self.assertEqual(self.inputs()["other"], "TT")
-        notes = json.loads((self.project / q.FOLDER / q.NOTES).read_text(encoding="utf-8"))
+        notes = json.loads((self.home / q.FOLDER / q.NOTES).read_text(encoding="utf-8"))
         self.assertEqual(notes, {"note-one": "the tower is 20 m west"})
 
     def test_an_answer_without_a_question_is_refused(self):

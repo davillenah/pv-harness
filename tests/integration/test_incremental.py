@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
@@ -37,21 +38,21 @@ class IncrementalRunTest(unittest.TestCase):
 
     def test_a_change_reaches_exactly_the_studies_that_read_what_changed(self):
         run(self.target)
-        edit_json(self.target / "inputs" / "solar-resource.json", lambda d: d["array"].update(albedo=0.3))
+        edit_json(home(self.target) / "inputs" / "solar-resource.json", lambda d: d["array"].update(albedo=0.3))
         pipeline, _ = run(self.target)  # neither the module fit nor the selection reads the albedo
         self.assertEqual(pipeline.recalculated, ["solar-resource", "tracker-geometry", "inverter-selection"])
         self.assertEqual(pipeline.reused, ["design-basis", "module-fit", "module-selection"])
 
     def test_a_change_of_the_catalogue_reaches_the_fit_and_what_reads_it_but_not_the_site(self):
         run(self.target)
-        edit_json(self.target / "inputs" / "module-fit.json", lambda d: d["candidates"][0].update(weight_kg=30.0))
+        edit_json(home(self.target) / "inputs" / "module-fit.json", lambda d: d["candidates"][0].update(weight_kg=30.0))
         pipeline, _ = run(self.target)
         self.assertEqual(pipeline.reused[:2], ["solar-resource", "design-basis"])
         self.assertEqual(pipeline.recalculated[:2], ["module-fit", "module-selection"])
 
     def test_a_change_of_the_tilt_reaches_every_study_that_reads_it(self):
         run(self.target)
-        edit_json(self.target / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=5.0))
+        edit_json(home(self.target) / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=5.0))
         pipeline, _ = run(self.target)
         self.assertEqual(pipeline.recalculated, ["solar-resource", "module-fit", "module-selection", "tracker-geometry",
                                                  "inverter-selection"])
@@ -59,7 +60,7 @@ class IncrementalRunTest(unittest.TestCase):
 
     def test_a_change_late_in_the_chain_leaves_the_earlier_studies_alone(self):
         run(self.target)
-        edit_json(self.target / "inputs" / "tracker-geometry.json", lambda d: d.update(max_rotation_deg=50))
+        edit_json(home(self.target) / "inputs" / "tracker-geometry.json", lambda d: d.update(max_rotation_deg=50))
         pipeline, _ = run(self.target)
         self.assertEqual(pipeline.reused, ["solar-resource", "design-basis", "module-fit", "module-selection"])
         self.assertEqual(pipeline.recalculated, ["tracker-geometry", "inverter-selection"])
@@ -80,10 +81,10 @@ class IncrementalRunTest(unittest.TestCase):
 
     def test_a_failed_calculation_leaves_no_stale_fingerprint(self):
         run(self.target)
-        edit_json(self.target / "inputs" / "tracker-geometry.json", lambda d: d.update(gcr=2.0))
+        edit_json(home(self.target) / "inputs" / "tracker-geometry.json", lambda d: d.update(gcr=2.0))
         with self.assertRaises(Exception):
             run(self.target)
-        edit_json(self.target / "inputs" / "tracker-geometry.json", lambda d: d.update(gcr=0.35))
+        edit_json(home(self.target) / "inputs" / "tracker-geometry.json", lambda d: d.update(gcr=0.35))
         pipeline, _ = run(self.target)
         self.assertIn("tracker-geometry", pipeline.recalculated)
 
@@ -94,7 +95,7 @@ class IncrementalRunTest(unittest.TestCase):
         self.assertEqual(read_json(second.build / "status.json")["blockers"], blockers)
 
     def test_a_project_without_an_installation_block_runs(self):
-        edit_json(self.target / "project.json", lambda d: d.pop("installation", None))
+        edit_json(home(self.target) / "project.json", lambda d: d.pop("installation", None))
         pipeline, _ = run(self.target)
         self.assertEqual(pipeline.recalculated, list(TRACKER))
 
@@ -103,7 +104,7 @@ class IncrementalRunTest(unittest.TestCase):
         build = Project.load(self.target).build_path / "solar-resource"
         old = build / "assets" / "old-figure.png"
         old.write_bytes(b"x")
-        edit_json(self.target / "inputs" / "solar-resource.json", lambda d: d["array"].update(albedo=0.31))
+        edit_json(home(self.target) / "inputs" / "solar-resource.json", lambda d: d["array"].update(albedo=0.31))
         run(self.target)
         self.assertFalse(old.exists())
 

@@ -7,6 +7,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.cli import main
 from pvharness.contracts.envelope import Envelope, Output, load_envelope
 from pvharness.core.pipeline import Pipeline
@@ -87,7 +88,7 @@ class PipelineTest(unittest.TestCase):
 
     def test_change_in_one_module_is_reported_downstream(self):
         self.run_project()
-        edit_json(self.directory / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=25.0))
+        edit_json(home(self.directory) / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=25.0))
         changed = {r.module_id: r.changed for r in self.run_project()}
         self.assertIn("array.tilt", changed["solar-resource"])
         self.assertIn("layout.overhang_per_side", changed["array-layout"])
@@ -112,8 +113,8 @@ class PipelineTest(unittest.TestCase):
             "requires": ["external.length"], "publishes": ["addon.area"]})
         other = Envelope.create("fire-protection", "p", "survey", "1.0.0", [Output("external.length", 10, "m")])
         write_json(self.directory / "other.json", other.to_dict())
-        write_json(self.directory / "inputs" / "area-addon.json", {"width": 2})
-        edit_json(self.directory / "project.json", lambda d: d.update(
+        write_json(home(self.directory) / "inputs" / "area-addon.json", {"width": 2})
+        edit_json(home(self.directory) / "project.json", lambda d: d.update(
             modules=["area-addon"], imports=["other.json"], plugin_directories=["../addons"]))
         report = self.run_project()[0]
         self.assertEqual(report.envelope.values(), {"addon.area": 20})

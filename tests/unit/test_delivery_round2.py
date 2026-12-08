@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core import installation, installation_clauses
 from pvharness.core.council import ACCEPTED, Council
 from pvharness.core.errors import ParameterError
@@ -24,11 +25,11 @@ EXCHANGE = {"modules": [{"outputs": [{"name": "inverter.dc_ac_ratio", "value": 1
 def run_edited(example, code, temp, edit=None, modules=()):
     """The example with some inputs changed: ``edit`` maps an input file name to a function that changes it."""
     target = Path(temp) / example
-    shutil.copytree(EXAMPLES / example, target, ignore=shutil.ignore_patterns(".pvharness", "simulations"))
+    shutil.copytree(EXAMPLES / example, target, ignore=shutil.ignore_patterns("build", "cache", "simulations"))
     for name, change in (edit or {}).items():
-        edit_json(target / name, change)
+        edit_json(home(target) / name, change)
     if modules:
-        edit_json(target / "project.json", lambda d: d["modules"].extend(modules))
+        edit_json(home(target) / "project.json", lambda d: d["modules"].extend(modules))
     pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                         transport=SyntheticTransport(), report_language=code)
     return pipeline, pipeline.run()
@@ -139,7 +140,7 @@ class ExportLimitTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "p"
             shutil.copytree(EXAMPLES / "ground-mounted", target)
-            edit_json(target / "project.json", zero)
+            edit_json(home(target) / "project.json", zero)
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport(), report_language="en")
             done = pipeline.run()
@@ -147,7 +148,7 @@ class ExportLimitTest(unittest.TestCase):
             self.assertFalse([b for b in report.blockers if "export limit" in b.lower()], report.module_id)
 
     def test_the_limit_is_validated_and_published_only_when_declared(self):
-        base = read_json(EXAMPLES / "ground-mounted" / "inputs" / "design-basis.json")
+        base = read_json(home(EXAMPLES / "ground-mounted") / "inputs" / "design-basis.json")
         undeclared(base)
         self.assertNotIn("export_limit_kw", basis_parameters.parse(base).grid)
         declared = dict(base, grid=dict(base["grid"], export_limit_kw=25.5, export_response_s=2))

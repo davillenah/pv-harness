@@ -7,6 +7,7 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.dc_design import context, domain, figures, parameters, record
 from pvharness.modules.dc_design.presenter import Presenter
+from pvharness.knowledge import cable_tables
 from pvharness.shared import inverter_position
 from pvharness.shared.geometry import module_id
 
@@ -49,6 +50,7 @@ class DcDesignModule(Module):
 
     def compute(self, p, requirements):
         gathered = context.build(requirements)
+        gathered = replace(gathered, site=replace(gathered.site, cable_tables=cable_tables.load()))
         resolved = positioned(p, requirements)
         return Results(gathered, domain.run(resolved, gathered.site), resolved)
 

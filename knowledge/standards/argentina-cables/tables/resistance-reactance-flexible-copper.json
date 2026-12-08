@@ -1,0 +1,160 @@
+{
+ "id": "resistance-reactance-flexible-copper",
+ "title": "Resistance and reactance per km of three-core copper cables, PVC 70 C and XLPE 90 C",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "manufacturer data, secondary; flexible conductors, slightly above class 2",
+ "keywords": [
+  "resistance",
+  "reactance",
+  "pvc",
+  "xlpe",
+  "ac",
+  "feeder",
+  "ohm/km"
+ ],
+ "grids": [
+  {
+   "name": "Per km at operating temperature, 50 Hz",
+   "columns": [
+    "section mm2",
+    "insulation",
+    "temperature C",
+    "R ohm/km",
+    "X ohm/km"
+   ],
+   "rows": [
+    [
+     4,
+     "PVC",
+     70,
+     5.92,
+     0.0991
+    ],
+    [
+     4,
+     "XLPE",
+     90,
+     6.3,
+     0.0894
+    ],
+    [
+     6,
+     "PVC",
+     70,
+     3.95,
+     0.0901
+    ],
+    [
+     6,
+     "XLPE",
+     90,
+     4.2,
+     0.085
+    ],
+    [
+     10,
+     "PVC",
+     70,
+     2.29,
+     0.086
+    ],
+    [
+     10,
+     "XLPE",
+     90,
+     2.44,
+     0.0797
+    ],
+    [
+     16,
+     "PVC",
+     70,
+     1.45,
+     0.0813
+    ],
+    [
+     16,
+     "XLPE",
+     90,
+     1.54,
+     0.075
+    ],
+    [
+     25,
+     "PVC",
+     70,
+     0.933,
+     0.078
+    ],
+    [
+     25,
+     "XLPE",
+     90,
+     0.995,
+     0.074
+    ],
+    [
+     35,
+     "PVC",
+     70,
+     0.663,
+     0.076
+    ],
+    [
+     35,
+     "XLPE",
+     90,
+     0.707,
+     0.072
+    ],
+    [
+     50,
+     "PVC",
+     70,
+     0.464,
+     0.0777
+    ],
+    [
+     50,
+     "XLPE",
+     90,
+     0.493,
+     0.0726
+    ],
+    [
+     70,
+     "PVC",
+     70,
+     0.321,
+     0.0736
+    ],
+    [
+     70,
+     "XLPE",
+     90,
+     0.341,
+     0.0707
+    ],
+    [
+     95,
+     "PVC",
+     70,
+     0.232,
+     0.0733
+    ],
+    [
+     95,
+     "XLPE",
+     90,
+     0.246,
+     0.0685
+    ]
+   ]
+  }
+ ],
+ "note": "X of the XLPE rows is calculated for three single-core cables in flat formation.",
+ "origin": "Argentine cable maker catalogue 2026 (public), tripolar tables"
+}

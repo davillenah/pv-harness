@@ -289,8 +289,8 @@ def _assemble(project, registry, number, stage, previous, draw_figures, transpor
         _deliver(stage / language, build, manifests, language)
         if language == "en":
             _write_brief(project, number, internal, build)
-    shutil.copytree(project.directory / "inputs", internal / "inputs")
-    write_json(internal / "project.json", read_json(project.directory / "project.json"))
+    shutil.copytree(project.home / "inputs", internal / "inputs")
+    write_json(internal / "project.json", read_json(project.home / "project.json"))
     for language in SIM_LANGUAGES:
         build = internal / "build" / language
         _hold_council(project, number, internal, build, language)

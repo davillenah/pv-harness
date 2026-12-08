@@ -13,7 +13,7 @@ from pvharness.shared import hourly, tracker as axis
 from pvharness.shared.orientation import Landscape, Portrait
 from tests.support import ROOT
 
-INPUTS = ROOT / "examples" / "ground-tracker" / "inputs" / "tracker-geometry.json"
+INPUTS = ROOT / "examples" / "ground-tracker" / ".pvharness" / "inputs" / "tracker-geometry.json"
 SIZE = domain.ModuleSize(2.0, 1.0, 500.0)
 
 

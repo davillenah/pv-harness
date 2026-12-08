@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core.errors import ParameterError
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
@@ -38,7 +39,7 @@ class SyntheticTransport:
 
 def run(name, language, directory):
     target = Path(directory) / name
-    shutil.copytree(EXAMPLES / name, target, ignore=shutil.ignore_patterns(".pvharness", "simulaciones", "simulations"))
+    shutil.copytree(EXAMPLES / name, target, ignore=shutil.ignore_patterns("build", "cache", "simulaciones", "simulations"))
     pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                         transport=SyntheticTransport(), report_language=language)
     return pipeline, pipeline.run()
@@ -144,8 +145,8 @@ class GenericWordingTest(unittest.TestCase):
     def test_a_country_without_wording_is_stated(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
-            shutil.copytree(EXAMPLES / "residential-pitched-roof", target, ignore=shutil.ignore_patterns(".pvharness"))
-            edit_json(target / "project.json", lambda d: d["installation"].update(country="ZZ"))
+            shutil.copytree(EXAMPLES / "residential-pitched-roof", target, ignore=shutil.ignore_patterns("build", "cache"))
+            edit_json(home(target) / "project.json", lambda d: d["installation"].update(country="ZZ"))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport(), report_language="en")
             ac = next(r for r in pipeline.run() if r.module_id == "ac-design")
@@ -190,7 +191,7 @@ class SinglePhaseTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
             shutil.copytree(EXAMPLES / "residential-pitched-roof", target)
-            edit_json(target / "inputs" / "inverter-selection.json", lambda d: d["inverters"][0].update(phases=3))
+            edit_json(home(target) / "inputs" / "inverter-selection.json", lambda d: d["inverters"][0].update(phases=3))
             with self.assertRaisesRegex(ParameterError, "phases differ"):
                 Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                          transport=SyntheticTransport()).run()

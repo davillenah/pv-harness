@@ -6,7 +6,7 @@ from pathlib import Path
 from pvharness.core.errors import ParameterError
 from pvharness.modules.inverter_selection import parameters
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / "inputs" / "inverter-selection.json"
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "inverter-selection.json"
 
 
 def raw():

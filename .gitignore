@@ -23,8 +23,10 @@ __pycache__/
 *.tmp
 *.egg-info/
 build/
-# internal files and simulations of projects kept elsewhere in the tree
-.pvharness/
+# internal files of a project: only the project file and the inputs of the examples are versioned
+.pvharness/*
+!.pvharness/project.json
+!.pvharness/inputs/
 simulaciones/
 simulations/
 # private standards and documents for the experts, and what they learn from them

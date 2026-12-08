@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core.council import ACCEPTED, Council
 from pvharness.core.simulation import refresh
 from pvharness.core.errors import DependencyError
@@ -84,15 +85,15 @@ class SimulationTest(unittest.TestCase):
                       (second.directory / INTERNAL / "council" / "brief.md").read_text(encoding="utf-8"))
 
     def test_a_failed_run_leaves_no_folder(self):
-        (self.directory / "inputs" / "wind-action.json").unlink()
+        (home(self.directory) / "inputs" / "wind-action.json").unlink()
         with self.assertRaises(Exception):
             self.simulate()
         self.assertEqual(existing(self.root), [])
 
     def test_an_off_grid_project_runs_its_own_chain(self):
-        write_json(self.directory / "inputs" / "energy-storage.json",
+        write_json(home(self.directory) / "inputs" / "energy-storage.json",
                    read_json(ROOT / "src" / "pvharness" / "modules" / "energy_storage" / "example.es.json"))
-        write_json(self.directory / "inputs" / "i18n" / "en" / "energy-storage.json",
+        write_json(home(self.directory) / "inputs" / "i18n" / "en" / "energy-storage.json",
                    read_json(ROOT / "src" / "pvharness" / "modules" / "energy_storage" / "example.en.json"))
         done = self.simulate(modules=OFF_GRID, system_type="off-grid")
         self.assertTrue((done.directory / "es" / "15_Almacenamiento_y_Autonomia").is_dir())
@@ -147,7 +148,7 @@ class GlobalNumberingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "simulations"
             one, other = copy_project(Path(temp) / "a"), copy_project(Path(temp) / "b")
-            write_json(other / "project.json", {**read_json(other / "project.json"), "id": "another-project"})
+            write_json(home(other) / "project.json", {**read_json(home(other) / "project.json"), "id": "another-project"})
             run = lambda directory, _language: simulate(Project.load(directory), Registry.discover(),
                                                         draw_figures=False, transport=OfflineTransport(), root=root)
             first, second, third = run(one, "es"), run(other, "es"), run(one, "en")
@@ -257,7 +258,7 @@ class RevisionTest(SimulationTest):
     def test_a_failed_revision_leaves_the_simulation_as_it_was(self):
         first = self.simulate()
         before = sorted(str(p.relative_to(first.directory)) for p in first.directory.rglob("*"))
-        (self.directory / "inputs" / "wind-action.json").unlink()
+        (home(self.directory) / "inputs" / "wind-action.json").unlink()
         with self.assertRaises(Exception):
             self.revise(1)
         self.assertEqual(before, sorted(str(p.relative_to(first.directory)) for p in first.directory.rglob("*")))

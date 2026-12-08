@@ -10,7 +10,7 @@ from pvharness.core.council import DECISIONS, Council
 from pvharness.core.errors import HarnessError, ProjectError
 from pvharness.core.handover import write_handover
 from pvharness.core.language import DEFAULT, LANGUAGES
-from pvharness.core import questionnaire, scaffold
+from pvharness.core import migration, questionnaire, scaffold
 from pvharness.core.pipeline import STATUS_FILE, Pipeline
 from pvharness.core.project import ON_GRID, SYSTEM_TYPES, Project
 from pvharness.core.registry import Registry
@@ -68,12 +68,12 @@ def _add_questionnaire(commands):
     form.add_argument("project", help="project directory")
     steps = form.add_subparsers(dest="action", required=True)
     steps.add_parser("add", help="record the questions of the council").add_argument("file")
-    steps.add_parser("build", help="write the HTML form").add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES))
     steps.add_parser("apply", help="copy the saved answers into the inputs")
     steps.add_parser("status", help="count the questions still open")
 
 
 def _add_project_files(commands):
+    commands.add_parser("migrate", help="hide the project file, inputs and questionnaire data of an old project")         .add_argument("project", help="project directory")
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
     handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
@@ -138,7 +138,11 @@ def _run(arguments):
     transport = OfflineTransport() if arguments.offline else None
     pipeline = Pipeline(project, registry, draw_figures=not arguments.no_figures, transport=transport,
                         report_language=arguments.lang, force=arguments.all)
-    for report in pipeline.run():
+    _show(project, pipeline, pipeline.run())
+
+
+def _show(project, pipeline, reports):
+    for report in reports:
         state = "unchanged" if report.module_id in pipeline.reused else "calculated"
         print(f"[ok] {report.module_id}: {len(report.envelope.outputs)} outputs ({state})")
         if report.changed:
@@ -150,6 +154,11 @@ def _run(arguments):
     for module_id, reason in pipeline.skipped.items():
         print(f"[skipped] {module_id}: {reason}")
     print(f"Build directory: {project.build_path}")
+
+
+def _migrate(arguments):
+    moved = migration.migrate(arguments.project)
+    print("moved into the hidden folder: " + ", ".join(moved))
 
 
 def _handoff(arguments):
@@ -216,8 +225,6 @@ def _questionnaire(arguments):
     folder = project.directory
     if arguments.action == "add":
         print("recorded: " + ", ".join(questionnaire.add(folder, read_json(arguments.file))))
-    elif arguments.action == "build":
-        print(f"form: {questionnaire.build(folder, arguments.lang, project.id)}")
     elif arguments.action == "apply":
         print(f"applied {len(questionnaire.apply(folder))} answers; run the project again")
     else:
@@ -309,7 +316,7 @@ def _knowledge(arguments):
 
 HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "new": _new, "simulate": _simulate, "status": _status,
             "schemas": _schemas, "validate": _validate, "library": _library, "standards": _standards, "knowledge": _knowledge,
-            "council": _council, "questionnaire": _questionnaire}
+            "council": _council, "questionnaire": _questionnaire, "migrate": _migrate}
 
 
 def main(argv=None):

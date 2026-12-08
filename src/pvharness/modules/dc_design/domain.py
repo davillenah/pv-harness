@@ -2,6 +2,9 @@
 import math
 from dataclasses import dataclass
 
+from pvharness.core.errors import ParameterError
+from pvharness.shared import cable_ampacity as ampacity_tables
+
 
 @dataclass(frozen=True)
 class Module:
@@ -37,6 +40,8 @@ class Site:
     current_factor: float
     positions: tuple = ()  # (area, east, north) of every module when the user defines the areas
     row_bearing_deg: float = 0.0
+    mount_height_m: float = 0.0  # of the modules above the ground: the cable comes down from here to the inverter
+    cable_tables: object = None  # stored ampacity tables (`shared.cable_ampacity.CableTables`), set by the module
 
 
 @dataclass(frozen=True)
@@ -95,6 +100,8 @@ class Study:
     drop_ok: bool
     ampacity_ok: bool
     fuses_needed: bool
+    ampacity_base_a: float = 0.0  # at the base ambient of the table or at 30 C when declared
+    ampacity_factor: float = 1.0  # for the ambient under the modules
 
 
 def limits(module, inverter):
@@ -126,14 +133,22 @@ def spanning(site, strings):
                  if len({p[0] for p in site.positions[s.first - 1:s.last]}) > 1)
 
 
-def build_strings(site, cable, inverter_x):
+def extra_length(site, cable, inverter_height_m):
+    """Cable beyond the runs along the layout, for each string. The user's value when declared; otherwise the vertical
+    run of the two conductors from the height of the modules down to the inverter, which the geometry gives."""
+    if cable.extra_length_m is not None:
+        return cable.extra_length_m
+    return 2 * max(0.0, site.mount_height_m - inverter_height_m)
+
+
+def build_strings(site, cable, inverter_x, extra=0.0):
     """Strings numbered along the row; circuit length runs from both ends of the string to the inverters."""
     module, strings, first = site.module, [], 1
     per_mppt = site.inverter.strings_per_mppt
     for inverter, lengths in enumerate(site.string_plan, start=1):
         for index, count in enumerate(lengths):
             last = first + count - 1
-            length = sum(string_ends(site, inverter_x, first, last)) + cable.extra_length_m
+            length = sum(string_ends(site, inverter_x, first, last)) + extra
             vmp = count * module.vmp_v
             drops = {s: (module.imp_a * cable.resistivity * length / s) / vmp * 100 for s in cable.sections_mm2}
             strings.append(String(f"S{len(strings) + 1}", inverter, index // per_mppt + 1, count, first, last, length,
@@ -153,22 +168,36 @@ def channels(strings, module):
                  for (inverter, mppt), items in grouped.items())
 
 
-def choose_section(worst, cable):
-    """Smallest section, not below the minimum, that meets the voltage drop; otherwise the largest."""
+def capacity(cable, tables, section):
+    """(ampacity at its base, factor, ampacity) of a section: the declared pair, or read from the stored tables."""
+    if cable.ampacity_30c_a is not None:
+        return cable.ampacity_30c_a, cable.temperature_factor, cable.ampacity_30c_a * cable.temperature_factor
+    if tables is None:
+        raise ParameterError("dc-design: the ampacity is not declared and no cable table was given")
+    base = ampacity_tables.base_ampacity(tables, cable.installation, section)
+    factor = ampacity_tables.temperature_factor(tables, cable.ambient_under_modules_c)
+    return base, factor, base * factor
+
+
+def choose_section(worst, cable, ampacities, design):
+    """Smallest section, not below the minimum, that carries the design current and meets the voltage drop;
+    otherwise the largest that carries it (or the largest, when none does)."""
     usable = [s for s in cable.sections_mm2 if s >= cable.minimum_section_mm2]
-    return next((s for s in usable if worst[s] <= cable.max_drop_pct), usable[-1])
+    capable = [s for s in usable if ampacities[s] >= design]
+    return next((s for s in capable if worst[s] <= cable.max_drop_pct), (capable or usable)[-1])
 
 
 def run(parameters, site):
     cable, module, inverter = parameters.cable, site.module, site.inverter
     inverter_x = parameters.position.ratio_of_length * site.structure_length_m
     bounds = limits(module, inverter)
-    strings = build_strings(site, cable, inverter_x)
+    strings = build_strings(site, cable, inverter_x, extra_length(site, cable, parameters.position.height_m))
     paired = channels(strings, module)
     worst = {s: max(item.drops[s] for item in strings) for s in cable.sections_mm2}
-    section = choose_section(worst, cable)
     design = module.isc_a * site.current_factor
-    ampacity = cable.ampacity_30c_a * cable.temperature_factor
+    found = {s: capacity(cable, site.cable_tables, s) for s in cable.sections_mm2}
+    section = choose_section(worst, cable, {s: c[2] for s, c in found.items()}, design)
+    base, factor, ampacity = found[section]
     power = sum(s.kwp for s in strings)
     loss = sum(s.drops[section] * s.kwp for s in strings) / power
     reverse = (inverter.strings_per_mppt - 1) * module.isc_a
@@ -176,4 +205,4 @@ def run(parameters, site):
         bounds, strings, paired, section, worst, design, ampacity, loss, inverter_x, reverse,
         all(bounds.min_full_load <= s.modules <= bounds.maximum for s in strings),
         all(c.imp_a <= inverter.mppt_current_a and c.isc_a <= inverter.mppt_isc_a for c in paired),
-        worst[section] <= cable.max_drop_pct, ampacity >= design, reverse > module.series_fuse_a)
+        worst[section] <= cable.max_drop_pct, ampacity >= design, reverse > module.series_fuse_a, base, factor)

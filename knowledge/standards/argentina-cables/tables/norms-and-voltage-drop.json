@@ -1,0 +1,127 @@
+{
+ "id": "norms-and-voltage-drop",
+ "title": "Argentine documents on cables of PV installations and voltage drop limits",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "documents found by search; the AEA texts for 5-52 and 7-712 were not accessible",
+ "keywords": [
+  "aea",
+  "argentina",
+  "voltage drop",
+  "norm",
+  "90364",
+  "7-712",
+  "iram"
+ ],
+ "grids": [
+  {
+   "name": "Documents",
+   "columns": [
+    "document",
+    "edition",
+    "scope",
+    "source"
+   ],
+   "rows": [
+    [
+     "AEA 90364-7-712 Sistemas de suministro de energia mediante paneles solares fotovoltaicos",
+     "Approved Nov 2015, printed from Jan 2016; edition number not stated",
+     "Design, erection, verification, maintenance of grid-connected PV supply systems in LV installations; based on IEC 60364-7-712",
+     "https://energiaestrategica.com/energiaestrategica/es/notes/nueva-reglamentacion-para-la-conexion-de-un-sistema-solar-fotovoltaico"
+    ],
+    [
+     "IEC 60364-7-712 (basis of AEA 7-712)",
+     "Ed.1 2002 (opened, free copy), Ed.2 2017, Ed.3 2025",
+     "712.433 overload protection of PV string/array/main cables may be omitted if continuous ampacity >= 1.25 x Isc STC; 712.434.1 AC-side PV supply cable protected by overcurrent device at AC mains connection; 712.522.8.1 DC cables selected/erected to minimise earth-fault and short-circuit risk",
+     "https://ntnu.no/wiki/download/attachments/40800085/iec60364-7-712%7Bed1%200%7Db.pdf?api=v2 clauses 712.433, 712.434, 712.522 (Ed.1 2002 text; later editions not read)"
+    ],
+    [
+     "AEA 90364-5-52 (Capitulo 52, selection and erection of wiring systems, ampacity)",
+     "not determined",
+     "Ampacity tables referenced by AEA 90364-7-770 as 'Tabla B52-2/B52-4/B52-17' of Chapter 52, i.e. IEC 60364-5-52 Annex B numbering; AEA 770 refers to 'Anexo B de AEA 90364-5-52' for ambient correction",
+     "AEA 90364-7-770 (2016 draft) clauses 770.12.2.1.3, Tabla 770.12.II note 2"
+    ],
+    [
+     "AEA 90364-7-770 Viviendas (dwellings up to 125 A)",
+     "2016 (copy opened was marked draft for public discussion, 'Viviendas 4.0')",
+     "Section 770.12 ampacity at 40 C reference ambient for IRAM NM 247-3/62267 and IRAM 2178/62266 cables; 770.15.6 voltage drop 3 % lighting, 5 % motors; reference ambient 40 C (ENRE area)",
+     "https://frrq.cvg.utn.edu.ar/pluginfile.php/6787/mod_resource/content/1/770_2016_Viviendas_4.0_para_Discusi%C3%B3n_P%C3%BAblica.pdf"
+    ],
+    [
+     "AEA 90364 general (Parts 1-8; 4 = protection incl. overcurrent; 5 = selection; 7-712 PV)",
+     "first published 2006",
+     "Based on IEC 60364; AEA sells the technical sheets ('fichas tecnicas') of each part; no free download found",
+     "https://editores-srl.com.ar/sites/default/files/aea_20240923_todo_sobre_instalaciones_electricas_todo_sobre_aea_90364.pdf (via fetched text)"
+    ],
+    [
+     "AEA 90364-4-43 / 4-41",
+     "not determined",
+     "overload protection Ib<=In<=Iz, I2<=1.45 Iz is the IEC 60364-4-43 rule; AEA edition and clause not found",
+     "secondary: https://www.voltimum.co.uk/articles/overload-protection-requirements (search snippet)"
+    ],
+    [
+     "Ley 27.424 and Decreto 986/2018; Res. SGE 314/2018 (implementation rules); updated by Res. SE 306/2023",
+     "2018, 2023",
+     "Distributed renewable generation regime; technical requirements fixed by the application authority; connection technical annexes",
+     "https://www.argentina.gob.ar/normativa/nacional/norma-315993/texto ; https://argentina.gob.ar/normativa/317996_res314_pdf/archivo (search results, annex content not read)"
+    ],
+    [
+     "IRAM NM 247-3, IRAM 62267 (single-core, non-sheathed), IRAM 2178, IRAM 62266 (sheathed multicore 0.6/1 kV)",
+     "not determined",
+     "PVC/LS0H copper cable families cited by AEA 770; Prysmian VV-K cites IRAM 2178-1 and IEC 60502-1",
+     "AEA 90364-7-770 (2016 draft) 770.12.2.2-770.12.2.3; Prysmian catalogue 2026"
+    ],
+    [
+     "IEC 60364-5-52 (AEA basis)",
+     "Ed.3.0 2009, consolidated Ed.3.1 2024",
+     "Tables B.52.2-B.52.19; the Top Cable reproduction uses the same Annex B numbering",
+     "https://cdn.standards.iteh.ai/samples/15924/1cb8366945334a5382b74a4b56732b77/IEC-60364-5-52-2009.pdf (preview: table of contents only)"
+    ]
+   ]
+  },
+  {
+   "name": "Voltage drop limits",
+   "columns": [
+    "circuit",
+    "limit percent",
+    "source"
+   ],
+   "rows": [
+    [
+     "Lighting terminal circuits, from main board output to any use point (dwellings)",
+     3,
+     "AEA 90364-7-770 Edition 2016 (public discussion draft, UTN-FRRQ copy) clause 770.15.6 item 1"
+    ],
+    [
+     "Motor-only specific-use circuits, steady state (dwellings)",
+     5,
+     "AEA 90364-7-770 (2016 draft) clause 770.15.6 item 2; 15 % during starting"
+    ],
+    [
+     "Motor-only circuits during starting",
+     15,
+     "AEA 90364-7-770 (2016 draft) clause 770.15.6 item 2"
+    ],
+    [
+     "Power circuits in general, non-dwelling (AEA 90364-7-771/other sections)",
+     null,
+     "not_found: only secondary Argentine calculator claims 5 % for power; not recorded as a value"
+    ],
+    [
+     "PV DC side total (design target, not normative number found)",
+     1,
+     "secondary: lecture slides attributing 1 % to IEC 60364-7-712 (https://www.scribd.com/document/632968708/2-2-4-PV-Array-Cables-pdf, not opened); PV Tech article: below 1 % desirable, max 2 % (https://www.pv-tech.org/industry-updates/connect-to-long-term-success-with-the-right-dc-cables-for-pv-plants). Not verified in standard text"
+    ],
+    [
+     "PV AC side inverter to board (design target)",
+     2,
+     "secondary only (lecture slides via search snippet); not verified"
+    ]
+   ]
+  }
+ ],
+ "note": "AEA sells the technical sheets of each part; no free tables were found. The 3 and 5 percent limits belong to dwellings (7-770). A limit for PV circuits was not found in an Argentine text.",
+ "origin": "AEA 90364 series; AEA 90364-7-770 (2016 public draft); Ley 27.424 and its regulations"
+}

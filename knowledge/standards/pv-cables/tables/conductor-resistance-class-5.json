@@ -1,0 +1,68 @@
+{
+ "id": "conductor-resistance-class-5",
+ "title": "Resistance of class 5 copper conductors, 4 to 25 mm2",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "secondary",
+ "keywords": [
+  "resistance",
+  "class 5",
+  "copper",
+  "tinned",
+  "dc",
+  "cable"
+ ],
+ "grids": [
+  {
+   "name": "Maximum resistance at 20 C, ohm/km; computed at conductor temperature with R20 x (1 + 0.00393 (T - 20))",
+   "columns": [
+    "section mm2",
+    "plain copper at 20 C",
+    "tinned copper at 20 C",
+    "plain, computed at 90 C",
+    "plain, computed at 120 C"
+   ],
+   "rows": [
+    [
+     4,
+     4.95,
+     5.09,
+     6.31,
+     6.9
+    ],
+    [
+     6,
+     3.3,
+     3.39,
+     4.21,
+     4.6
+    ],
+    [
+     10,
+     1.91,
+     1.95,
+     2.44,
+     2.66
+    ],
+    [
+     16,
+     1.21,
+     1.24,
+     1.54,
+     1.69
+    ],
+    [
+     25,
+     0.78,
+     0.795,
+     0.99,
+     1.09
+    ]
+   ]
+  }
+ ],
+ "note": "The copper coefficient 0.00393 per K is from a secondary source. Use tinned values for tinned PV cable.",
+ "origin": "IEC 60228 class 5, through a maker datasheet and a conductor-resistance listing"
+}

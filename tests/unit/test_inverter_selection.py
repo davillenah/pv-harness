@@ -40,6 +40,13 @@ class InverterSelectionTest(unittest.TestCase):
         self.assertTrue(study.chosen.eligible(self.p.max_dc_ac))
         self.assertEqual(sum(map(sum, study.string_plan)), 114)
 
+    def test_a_count_that_does_not_split_leaves_out_the_modules_that_keep_the_strings_identical(self):
+        study = self.study(domain.Generator(115, 580, -0.3, 43, 600))
+        pair = int(study.chosen.configuration.inverter.value("strings_per_mppt"))
+        self.assertEqual(sum(map(sum, study.string_plan)) % pair, 0)
+        self.assertEqual(study.chosen.removed, 115 - study.chosen.modules)
+        self.assertGreaterEqual(study.chosen.removed, study.chosen.configuration.removed_modules)
+
     def test_clipping_is_never_negative_and_grows_with_irradiance(self):
         for e in self.study().evaluations.values():
             self.assertGreaterEqual(e.nominal.clipping_pct, 0)

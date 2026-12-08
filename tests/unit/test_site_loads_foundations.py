@@ -10,7 +10,7 @@ from pvharness.core.registry import Registry
 from pvharness.modules.site_loads_foundations import domain, parameters, presenter
 from pvharness.modules.site_loads_foundations.module import SiteLoadsFoundationsModule
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / "inputs" / "site-loads-foundations.json"
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "site-loads-foundations.json"
 REQUIREMENTS = {"pv_module.model": "Maker M1", "pv_module.mechanical": {"front_test_load_pa": 5400,
                                                                          "rear_test_load_pa": 2400},
                 "design.conditions": {"load_safety_factor": 1.5}}

@@ -45,7 +45,8 @@
     "layout.placements",
     "inverter.unit",
     "inverter.units",
-    "inverter.modules"
+    "inverter.modules",
+    "site.mount_height"
   ],
   "publishes": [
     "dc.drop_max_pct",

@@ -1,0 +1,16 @@
+{
+ "id": "pv-cables",
+ "title": "Photovoltaic DC cables: ampacity, resistance and sizing rules",
+ "issuer": "TUV, IEC",
+ "jurisdiction": "international",
+ "source_file": "none held: data read from public documents",
+ "sha256": null,
+ "pages": null,
+ "note": "Extracted data only. Ampacity of EN 50618 / IEC 62930 cable was not found in the standards themselves.",
+ "pending": [
+  {
+   "content": "EN 50618 / IEC 62930 ampacity tables, final IEC 62548-1:2023, IEC 60364-7-712 clauses 712.523 and 712.524",
+   "pages": []
+  }
+ ]
+}

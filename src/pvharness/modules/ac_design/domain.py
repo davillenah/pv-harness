@@ -1,8 +1,9 @@
 """Inverter feeders, protections, metering. Pure functions."""
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from pvharness.core.errors import SelectionError
+from pvharness.core.errors import ParameterError, SelectionError
+from pvharness.shared import cable_ampacity
 
 
 @dataclass(frozen=True)
@@ -64,8 +65,21 @@ def fault_bound_ka(transformers, line_voltage_v, cable=None, voltage_factor=1.0,
     return voltage_factor * line_voltage_v / (math.sqrt(3) * impedance) / 1000
 
 
+def resolved_cables(parameters):
+    """The feeder cables with their ampacity: the declared one, or the one the stored tables give."""
+    feeder, tables = parameters.feeder, parameters.tables
+    if feeder.install is None:
+        return feeder.cables
+    if tables is None:
+        raise ParameterError("ac-design: the ampacity is not declared and no cable table was given")
+    how = feeder.install
+    return tuple(c if c.ampacity_a is not None else replace(c, ampacity_a=cable_ampacity.feeder_ampacity(
+        tables, how.insulation, how.method, c.section_mm2, how.ambient_c, how.circuits)) for c in feeder.cables)
+
+
 def run(parameters, source):
     feeder, protection, metering = parameters.feeder, parameters.protection, parameters.metering
+    cables = resolved_cables(parameters)
     breaker = rating(protection.breaker_ratings_a, source.iac_max_a * protection.breaker_margin, "feeder breaker")
     main = rating(protection.breaker_ratings_a, source.units * source.iac_max_a * protection.breaker_margin,
                   "main breaker")
@@ -74,9 +88,9 @@ def run(parameters, source):
         drop = voltage_drop(current, feeder.length_m, cable.resistance_ohm_km, source.phases)
         return drop / source.line_voltage_v * 100
 
-    passing = [c for c in feeder.cables
+    passing = [c for c in cables
                if c.ampacity_a >= breaker and drop_pct(c, source.iac_max_a) <= feeder.max_drop_pct]
-    cable = passing[0] if passing else feeder.cables[-1]
+    cable = passing[0] if passing else cables[-1]
     supply_va = source.load_kw * 1000 / (source.load_efficiency * source.load_power_factor)
     load_current = supply_va / (phase_factor(source.phases)[1] * parameters.nominal_voltage_v)
     metered = max(load_current, source.units * source.iac_max_a) if source.export else load_current

@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core import scaffold
 from pvharness.core.errors import ProjectError
 from pvharness.core.project import Project
@@ -18,10 +19,10 @@ class ScaffoldTest(unittest.TestCase):
             write_json(source / "inputs" / "m.json", dict(client="Someone", sizes=[1, 2], items=[{"a": 1}, {"a": 2}],
                                                           output_text=dict(title="Title")))
             scaffold.from_project(target, source)
-            self.assertEqual(read_json(target / "inputs" / "m.json"),
+            self.assertEqual(read_json(home(target) / "inputs" / "m.json"),
                              dict(client=None, sizes=[], items=[{"a": None}], output_text=dict(title="Title")))
-            self.assertEqual(read_json(target / "project.json")["publish"], {})
-            self.assertIn("m.client", (target / "pending-data.md").read_text(encoding="utf-8"))
+            self.assertEqual(read_json(home(target) / "project.json")["publish"], {})
+            self.assertIn("m.client", (home(target) / "pending-data.md").read_text(encoding="utf-8"))
             with self.assertRaises(ProjectError):
                 scaffold.from_project(target, source)
 

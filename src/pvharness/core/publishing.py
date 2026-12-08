@@ -38,8 +38,23 @@ def _remove_stale(destination, manifest_path, current):
     manifest_path.write_text(json.dumps(sorted(current)), encoding="utf-8")
 
 
-def publish(project, module_id, build_directory, template, language=DEFAULT):
+def deliver(project, build_directory, delivery):
+    """Write the report and its figures in view, in the delivery folder of the module (``deliver`` in project.json)."""
+    folder, name = delivery
+    destination = project.directory / folder
+    destination.mkdir(parents=True, exist_ok=True)
+    report = destination / f"{name}.md"
+    shutil.copyfile(build_directory / "report.md", report)
+    assets = build_directory / "assets"
+    if assets.is_dir() and any(assets.iterdir()):
+        shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)
+    return [report]
+
+
+def publish(project, module_id, build_directory, template, language=DEFAULT, delivery=None):
     """Copy report, record and figures to the paths listed under ``publish`` in project.json."""
+    if project.deliver and delivery:
+        return deliver(project, build_directory, delivery)
     targets = project.publish.get(module_id)
     if not targets:
         return []

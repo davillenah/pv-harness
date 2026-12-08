@@ -58,12 +58,12 @@ class Presenter:
     def _assessment(self, e):
         c = e.configuration
         values = dict(kwp=number(e.dc_kwp), dc_max=number(e.dc_max_kw, 0), ratio=number(e.ratio),
-                      limit=number(self.p.max_dc_ac, 1), removed=c.removed_modules, modules=e.modules,
+                      limit=number(self.p.max_dc_ac, 1), removed=e.removed, modules=e.modules,
                       ac=number(e.ac_kw, 0), ac_max=number(c.units * c.inverter.value("pac_max_kw"), 0),
                       clipping=number(e.nominal.clipping_pct, 1))
         if not e.within_input_limit:
             parts = [self._say("exceeds_input", **values)]
-        elif c.removed_modules:
+        elif e.removed:
             parts = [self._say("removes_modules", **values)]
         else:
             parts = [self._say("uses_all", **values)]

@@ -26,8 +26,11 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 15. `library/` is private: documents are never versioned or stored elsewhere, and never quoted in searches. Data
     extracted from a published standard is kept, in English and with its file and page, in `knowledge/standards/` and
     `knowledge/experts/`. What is learnt from any other document stays in `library/memory/`.
-16. Internal files of a project or simulation go in the hidden `.pvharness/` folder. A requested simulation is run with
-    the `simulate` skill: the debate of the solution council is one of its stages and the user decides.
+16. Internal files of a project or simulation go in the hidden `.pvharness/` folder: the project file (`project.json`),
+    `inputs/`, `questionnaire/` data, `pending-data.md` (the checklist of blank values, for the agents), cache and build.
+    In view stay only what the user reads or fills in: the reports and the one multidisciplinary form. Each language folder has its own hidden folder; it is never a link. A
+    requested simulation is run with the `simulate` skill: the debate of the solution council is one of its stages and
+    the user decides.
 17. A simulation is 100 % production of the harness: every file, figure and statement in it comes from the engine and
     the modules, fed by the project inputs and the stored knowledge. Nothing in a simulation folder is written or
     edited by hand and nothing is invented: a missing value stays an open matter.
@@ -47,6 +50,14 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
     progress is compared with the previous simulation of the same project, never with the previous round.**
 21. **Nothing is delivered to the user, in a real project or in a simulation, before `delivery-auditor` answers `OK`.**
     Internal agents adjust what it orders (see the `delivery-gate` skill); the user then receives the result.
+22. Nothing is calculated by hand. An input is a fact (a survey, a catalogue value, a choice) and never a result the
+    pipeline can derive (a module count, an ampacity, a section). Every simulation or project change runs the complete
+    pipeline again; a value that was worked out by hand for an earlier design is removed, not corrected.
+23. A delivery is issued in this order, never skipping a stage (skill `delivery-gate`): (1) the user tries the form and the
+    documents; (2) the complete pipeline runs; (3) `delivery-auditor` passes over it three times, each pass followed by the internal fixes it orders and a new
+    pipeline run, and the third answers `OK`;
+    (4) the user approves again; (5) the council verifies the result and says `OK` or orders adjustments, which go back
+    to stage 2; (6) only when the council AND the user are both `OK` is the deliverable issued.
 
 ## Commands
 | Purpose | Command |
@@ -75,4 +86,4 @@ Spanish is the default. Every language has its own `template.<language>.md` (`te
 `docs/agile/`: product backlog, sprint backlog, findings, definition of done. See `.claude/rules/change-tracking.md`.
 
 ## Simulations and projects
-Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented.
+Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented. Before delivering, the result is checked in every format the user will open (each tool's own view), not in one.

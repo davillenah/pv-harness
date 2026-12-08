@@ -7,11 +7,11 @@ from tests.support import ROOT
 
 class InputCheckTest(unittest.TestCase):
     def test_every_example_matches_the_schemas(self):
-        for path in (ROOT / "examples").glob("*/inputs/*.json"):
+        for path in (ROOT / "examples").glob("*/.pvharness/inputs/*.json"):
             self.assertEqual(input_check.mismatches(path.stem, read_json(path)), [], str(path.relative_to(ROOT)))
 
     def test_an_unknown_key_is_named(self):
-        raw = read_json(ROOT / "examples" / "ground-mounted" / "inputs" / "ac-design.json")
+        raw = read_json(ROOT / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "ac-design.json")
         found = input_check.mismatches("ac-design", dict(raw, earthing_sistem="TT"))
         self.assertTrue(any("earthing_sistem" in message for message in found))
 

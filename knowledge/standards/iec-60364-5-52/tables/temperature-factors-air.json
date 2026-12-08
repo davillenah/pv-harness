@@ -1,0 +1,106 @@
+{
+ "id": "temperature-factors-air",
+ "title": "Correction factors for ambient air temperature other than 30 C",
+ "source": {
+  "file": "none held: data read from public copies",
+  "pages": []
+ },
+ "read_from": "text of a third-party copy of the standard (XLPE 40 to 80 C); PVC and the 10 to 35 C rows from a maker's reproduction",
+ "keywords": [
+  "temperature",
+  "correction factor",
+  "ambient",
+  "pvc",
+  "xlpe",
+  "iec 60364-5-52"
+ ],
+ "grids": [
+  {
+   "name": "Air ambient temperature",
+   "columns": [
+    "ambient C",
+    "PVC 70 C",
+    "XLPE/EPR 90 C"
+   ],
+   "rows": [
+    [
+     10,
+     1.22,
+     1.15
+    ],
+    [
+     15,
+     1.17,
+     1.12
+    ],
+    [
+     20,
+     1.12,
+     1.08
+    ],
+    [
+     25,
+     1.06,
+     1.04
+    ],
+    [
+     30,
+     1.0,
+     1.0
+    ],
+    [
+     35,
+     0.94,
+     0.96
+    ],
+    [
+     40,
+     0.87,
+     0.91
+    ],
+    [
+     45,
+     0.79,
+     0.87
+    ],
+    [
+     50,
+     0.71,
+     0.82
+    ],
+    [
+     55,
+     0.61,
+     0.76
+    ],
+    [
+     60,
+     0.5,
+     0.71
+    ],
+    [
+     65,
+     null,
+     0.65
+    ],
+    [
+     70,
+     null,
+     0.58
+    ],
+    [
+     75,
+     null,
+     0.5
+    ],
+    [
+     80,
+     null,
+     0.41
+    ]
+   ]
+  }
+ ],
+ "note": "The XLPE column for 65 to 80 C comes from the DC research; PVC has no values above 60 C.",
+ "origin": "IEC 60364-5-52:2009 Table B.52.14"
+}

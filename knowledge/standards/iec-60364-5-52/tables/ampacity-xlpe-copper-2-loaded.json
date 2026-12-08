@@ -1,0 +1,63 @@
+{
+ "id": "ampacity-xlpe-copper-2-loaded",
+ "title": "Current-carrying capacity of XLPE copper cables, two loaded conductors, 30 C ambient, 4 to 25 mm2 (DC string pairs)",
+ "source": {
+  "file": "none held: data read from public copies",
+  "pages": []
+ },
+ "read_from": "text of a third-party copy of the standard",
+ "keywords": [
+  "ampacity",
+  "copper",
+  "xlpe",
+  "2 loaded",
+  "dc",
+  "string",
+  "iec 60364-5-52"
+ ],
+ "grids": [
+  {
+   "name": "XLPE copper, two loaded conductors, 30 C ambient",
+   "columns": [
+    "section mm2",
+    "B1 (conduit on wall)",
+    "C (on surface)",
+    "E (multi-core in free air)"
+   ],
+   "rows": [
+    [
+     4,
+     42,
+     45,
+     49
+    ],
+    [
+     6,
+     54,
+     58,
+     63
+    ],
+    [
+     10,
+     75,
+     80,
+     86
+    ],
+    [
+     16,
+     100,
+     107,
+     115
+    ],
+    [
+     25,
+     133,
+     138,
+     149
+    ]
+   ]
+  }
+ ],
+ "note": "Single-core cables in free air are tabulated only from 25 mm2. Not valid for 120 C PV cable: see pv-cables.",
+ "origin": "IEC 60364-5-52:2009 Table B.52.3 (methods B1, C) and Table B.52.12 (method E), read in a full-text third-party copy"
+}

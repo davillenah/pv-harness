@@ -1,0 +1,62 @@
+{
+ "id": "ampacity-120c-at-60c",
+ "title": "Current-carrying capacity of a 120 C PV cable at 60 C ambient, 4 to 25 mm2",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "secondary: maker datasheets quoting the test specification, not EN 50618 or IEC 62930",
+ "keywords": [
+  "pv cable",
+  "ampacity",
+  "120 c",
+  "60 c",
+  "h1z2z2-k",
+  "dc"
+ ],
+ "grids": [
+  {
+   "name": "Copper, 60 C ambient, 120 C conductor",
+   "columns": [
+    "section mm2",
+    "single cable free in air",
+    "single cable on surface",
+    "two cables adjacent on surface"
+   ],
+   "rows": [
+    [
+     4,
+     55,
+     52,
+     44
+    ],
+    [
+     6,
+     70,
+     67,
+     57
+    ],
+    [
+     10,
+     98,
+     93,
+     79
+    ],
+    [
+     16,
+     132,
+     125,
+     107
+    ],
+    [
+     25,
+     176,
+     167,
+     142
+    ]
+   ]
+  }
+ ],
+ "note": "The values for 90 C XLPE at 60 C that appear in the research are computed (30 C table times 0.71) and are not stored here.",
+ "origin": "TUV 2 PfG 1169/08.2007 Tables 1 and 2, through public datasheets of two PV cable makers"
+}

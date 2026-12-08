@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
 from pvharness.core import fingerprint, input_check, synthetic
-from pvharness.core.errors import ContractError, DependencyError, FeedbackError
+from pvharness.core.errors import ContractError, DependencyError, FeedbackError, HarnessError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
 from pvharness.core.localization import translate
@@ -90,6 +90,7 @@ class Pipeline:
         self.services = Services(project.cache_path, transport)
         self.skipped = {}  # module id -> why it was not calculated
         self.present = ()  # ids of the modules this project issues: markers may name a memo only if it is among them
+        self.completed = []  # reports of the pass in progress: what exists when a later module cannot run
 
     def run(self):
         """The complete pipeline in dependency order: a module is calculated again only when its inputs, the results
@@ -97,7 +98,18 @@ class Pipeline:
         Repeats while a module asks to change an earlier decision."""
         ensure_internal(self.project.directory)
         with language.use(self.language):
-            return self._settle()
+            try:
+                return self._settle()
+            except HarnessError:
+                self._deliver_completed()  # the memos already calculated are still worth reading, whatever stops the next
+                raise
+
+    def _deliver_completed(self):
+        """Write in view the memos of the modules that did run in the pass that stopped; nothing is compared or exported."""
+        for report in self.completed:
+            manifest = self.registry.get(report.module_id)
+            publish(self.project, report.module_id, self.build / report.module_id, manifest.template, self.language,
+                    manifest.delivery.get(self.language))
 
     def _settle(self):
         ledger = DesignLedger(self.project)
@@ -125,6 +137,7 @@ class Pipeline:
         elif self.project.system_type != ON_GRID:
             values[CONNECTION] = self.project.system_type  # the system type already tells it is not zero export
         reports, missing, self.skipped = [], {}, {}
+        self.completed = reports
         self.present = self._planned(values)
         self.recalculated, self.reused = [], []
         for manifest in execution_order(self._manifests(), values):
@@ -172,7 +185,7 @@ class Pipeline:
             manifest = self.registry.get(report.module_id)
             report.changed = changed_outputs(before.get(report.module_id), report.envelope)
             report.published = publish(self.project, report.module_id, self.build / report.module_id,
-                                       manifest.template, self.language)
+                                       manifest.template, self.language, manifest.delivery.get(self.language))
         self._write_exchange(reports)
         self._write_status(reports)
         return reports

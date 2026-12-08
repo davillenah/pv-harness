@@ -19,7 +19,12 @@ Applies to every project, real or simulated. The user receives a delivery only a
 3. Run the full tests and `python tools/check_privacy.py`. If documents changed, run the project again (a simulation
    is run again with `python harness.py simulate <project> --revise NNN --reason "round N: ..."`: same folder, same
    number, same council, a new round in `.pvharness/rounds.json`; never a new number).
-4. The auditor reviews again. At most three rounds: then tell the user what blocks.
-5. `OK`: report to the user what was found, what was adjusted, what stays open and the auditor's `OK`.
+4. The auditor passes three times in all: pass, adjust, run again, three times, and the third pass answers `OK`. A
+   pass that finds nothing still counts. If the third is not `OK`, tell the user what blocks.
+5. `OK`: report to the user what was found, what was adjusted, what stays open and the auditor's `OK`, and ask for the
+   user's approval.
+6. With the user's approval the council verifies the result: `OK`, or adjustments that go back to step 2 (pipeline run,
+   auditor, user again).
+7. The deliverable is issued only when the council is `OK` and the user is `OK`. Neither one alone is enough.
 
 An accepted proposal and an `OK` are not an approval of the engineering: a licensed professional signs.

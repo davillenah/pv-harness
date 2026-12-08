@@ -1,0 +1,16 @@
+{
+ "id": "argentina-cables",
+ "title": "Argentine frame for cables in PV installations (AEA 90364, IRAM)",
+ "issuer": "AEA, IRAM",
+ "jurisdiction": "Argentina",
+ "source_file": "none held: data read from public documents",
+ "sha256": null,
+ "pages": null,
+ "note": "Extracted data only. Legal applicability of each edition is not confirmed.",
+ "pending": [
+  {
+   "content": "AEA 90364-7-712 and 5-52 texts, AEA marking requirement, voltage drop limit for PV circuits",
+   "pages": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "temperature-factors-120c",
+ "title": "Correction factors of a 120 C PV cable above 60 C ambient",
+ "source": {
+  "file": "none held: data read from public documents",
+  "pages": []
+ },
+ "read_from": "secondary",
+ "keywords": [
+  "pv cable",
+  "temperature factor",
+  "120 c"
+ ],
+ "grids": [
+  {
+   "name": "Factor relative to the 60 C ampacity",
+   "columns": [
+    "ambient C",
+    "factor"
+   ],
+   "rows": [
+    [
+     60,
+     1.0
+    ],
+    [
+     70,
+     0.91
+    ],
+    [
+     80,
+     0.82
+    ],
+    [
+     90,
+     0.71
+    ],
+    [
+     100,
+     0.58
+    ],
+    [
+     110,
+     0.41
+    ]
+   ]
+  }
+ ],
+ "note": "These factors apply to the 60 C base. Do not apply them to the 30 C values of IEC 60364-5-52.",
+ "origin": "TUV 2 PfG 1169/08.2007 Table 2, through maker datasheets"
+}

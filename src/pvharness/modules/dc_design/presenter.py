@@ -18,6 +18,19 @@ class Presenter:
     def _say(self, key, **values):
         return self.text[key].format(**values)
 
+    def _ampacity_sentence(self):
+        """The ampacity of the adopted section: from the stored table, or the declared pair of the inputs."""
+        study, cable = self.study, self.p.cable
+        values = dict(under=compact(cable.ambient_under_modules_c), factor=number(study.ampacity_factor),
+                      iz=number(study.ampacity_a, 1), relation=self.text["greater" if study.ampacity_ok else "lower"],
+                      isc=number(study.design_current_a))
+        if cable.ampacity_30c_a is not None:
+            return self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
+                             ampacity=number(cable.ampacity_30c_a, 0), **values)
+        return self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
+                         method=self.text[f"installation_{cable.installation}"], temp=compact(cable.conductor_temperature_c),
+                         **values)
+
     def _table(self, headers, rows):
         return "\n".join([table_row(*[f"**{h}**" for h in headers]),
                           "|" + "|".join([":---:"] * len(headers)) + "|"] + [table_row(*row) for row in rows])
@@ -58,11 +71,7 @@ class Presenter:
         free = inverter.mppt_count - max(c.mppt for c in study.channels)
         mppt = self._say("mppt_ok" if study.currents_ok else "mppt_fail", count=per_mppt,
                          imp=number(per_mppt * module.imp_a), isc=number(per_mppt * module.isc_a))
-        ampacity = self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
-                             ampacity=number(cable.ampacity_30c_a, 0), factor=number(cable.temperature_factor),
-                             under=compact(cable.ambient_under_modules_c), iz=number(study.ampacity_a, 1),
-                             relation=self.text["greater" if study.ampacity_ok else "lower"],
-                             isc=number(study.design_current_a))
+        ampacity = self._ampacity_sentence()
         sized = self._say("section_ok" if study.drop_ok else "section_fail", section=section,
                           limit=number(cable.max_drop_pct, 1), drop=drop)
         fuse = dict(count=per_mppt, reverse=number(study.reverse_current_a), fuse=number(module.series_fuse_a, 0))

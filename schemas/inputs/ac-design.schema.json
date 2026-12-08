@@ -14,13 +14,19 @@
   "feeder": {
    "type": "object",
    "properties": {
+    "ambient_c": {
+     "type": "number"
+    },
     "cables": {
      "type": "array",
      "items": {
       "type": "object",
       "properties": {
        "ampacity_a": {
-        "type": "number"
+        "type": [
+         "number",
+         "null"
+        ]
        },
        "resistance_ohm_km": {
         "type": "number"
@@ -37,7 +43,13 @@
       ]
      }
     },
+    "circuits": {
+     "type": "integer"
+    },
     "conductor": {
+     "type": "string"
+    },
+    "insulation": {
      "type": "string"
     },
     "length_m": {
@@ -45,6 +57,9 @@
     },
     "max_drop_pct": {
      "type": "number"
+    },
+    "method": {
+     "type": "string"
     },
     "resistance_temperature_c": {
      "type": "number"

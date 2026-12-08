@@ -1,0 +1,16 @@
+{
+ "id": "iec-60364-5-52",
+ "title": "IEC 60364-5-52, selection and erection of electrical equipment: wiring systems (current-carrying capacities)",
+ "issuer": "IEC",
+ "jurisdiction": "international",
+ "source_file": "none held: data read from public copies",
+ "sha256": null,
+ "pages": null,
+ "note": "Extracted data only, every table is marked with how it was read. Edition 3.0 (2009); the amendment of 2024 was not read.",
+ "pending": [
+  {
+   "content": "tables for methods A1, A2, D, aluminium conductors, single-core cables in free air below 25 mm2, and the original page numbers",
+   "pages": []
+  }
+ ]
+}

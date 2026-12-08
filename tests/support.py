@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from pvharness.core.errors import DataSourceError
+from pvharness.core.project import home
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_PROJECT = ROOT / "projects" / "reference-project"
@@ -19,14 +20,14 @@ MODULES = ("solar-resource", "design-basis", "module-fit", "module-selection", "
 
 def require_reference_project():
     """Project data is private and not versioned: tests that need it are skipped without it."""
-    if not (REFERENCE_PROJECT / "project.json").is_file():
+    if not (home(REFERENCE_PROJECT) / "project.json").is_file():
         raise unittest.SkipTest("reference project not available")
 
 
 def raw_inputs(module_id):
     """A private copy of the reference inputs, safe to modify in a test."""
     require_reference_project()
-    path = REFERENCE_PROJECT / "inputs" / f"{module_id}.json"
+    path = home(REFERENCE_PROJECT) / "inputs" / f"{module_id}.json"
     return copy.deepcopy(json.loads(path.read_text(encoding="utf-8")))
 
 
@@ -56,7 +57,7 @@ def copy_project(destination):
     require_reference_project()
     target = Path(destination) / "project"
     shutil.copytree(REFERENCE_PROJECT, target, ignore=shutil.ignore_patterns("build", "simulaciones", "simulations"))
-    edit_json(target / "project.json", lambda d: d.update(publish={}))
+    edit_json(home(target) / "project.json", lambda d: d.update(publish={}))
     return target
 
 

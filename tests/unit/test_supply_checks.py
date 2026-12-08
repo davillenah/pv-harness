@@ -6,12 +6,13 @@ from pathlib import Path
 from pvharness.core import scaffold
 from pvharness.core.council import brief
 from pvharness.core.errors import ParameterError
+from pvharness.core.project import home
 from pvharness.modules.ac_design import checks, domain
 from pvharness.modules.ac_design.parameters import SupplyCable, Transformer
 from pvharness.modules.design_basis import parameters as basis_parameters
 from tests.support import ROOT
 
-EXAMPLE = ROOT / "examples" / "residential-pitched-roof" / "inputs" / "design-basis.json"
+EXAMPLE = ROOT / "examples" / "residential-pitched-roof" / ".pvharness" / "inputs" / "design-basis.json"
 
 
 class Protection:
@@ -84,7 +85,7 @@ class BriefAndBlankProjectTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "blank"
             scaffold.from_schemas(target, ROOT / "schemas" / "inputs", ("solar-resource",))
-            self.assertIn("project.installation.mounting", (target / "pending-data.md").read_text(encoding="utf-8"))
+            self.assertIn("project.installation.mounting", (home(target) / "pending-data.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

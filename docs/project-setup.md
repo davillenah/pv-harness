@@ -3,7 +3,7 @@
 ## Start
 `python harness.py new <directory> --from <existing project>` keeps the modules and the wording and empties every
 design value. Without `--from` the skeleton comes from `schemas/inputs`, so the wording must be written too.
-Either way `pending-data.md` lists what is missing. Wording copied from another project must be reviewed: it can
+Either way `.pvharness/pending-data.md` lists what is missing. Wording copied from another project must be reviewed: it can
 mention that project.
 
 ## Implantation (`inputs/array-layout.json`)
@@ -41,6 +41,13 @@ Library wording is a starting point and needs professional review.
 ## Choosing modules
 `project.json` lists the modules to run. Optional: `economic-evaluation`, `shading-wallace`, `regulatory-compliance`,
 `equipment-lists`, `technical-specification`, `consolidated-report`. The design chain they read is required.
+
+## What is in view
+`project.json` and `inputs/` live in the hidden `.pvharness/` folder of the project (`python harness.py migrate <project>`
+moves an older project there). The user sees only the one multidisciplinary form of the coordinator (at the language root)
+and the memos; the checklist `pending-data.md` is internal, in `.pvharness/`. `"deliver": true` in the project file writes every memo and its figures in its delivery folder
+(`05_Plane_Losses/FV-MC-05-S_Plane_Losses.md`) on every run; when a later module cannot run, the memos of those already
+calculated are still written. They are working copies for the user to read, not an issued delivery (rule 21). Without `deliver`, only the paths under `publish` receive documents.
 
 ## System type
 `project.json` declares `system_type`: `on-grid` (default), `off-grid` or `hybrid`. Modules that do not apply are

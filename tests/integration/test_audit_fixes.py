@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core.errors import ParameterError
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
@@ -22,7 +23,7 @@ class ReferenceVariantTest(unittest.TestCase):
         self.directory = copy_project(Path(directory.name))
 
     def edit(self, module, change):
-        edit_json(self.directory / "inputs" / f"{module}.json", change)
+        edit_json(home(self.directory) / "inputs" / f"{module}.json", change)
 
     def run_project(self, language="es"):
         project = Project.load(self.directory)
@@ -84,7 +85,7 @@ class WithoutWindTest(ReferenceVariantTest):
     """The document modules still run when the project has no wind action study."""
 
     def test_the_documents_are_produced_and_say_the_wind_was_not_studied(self):
-        edit_json(self.directory / "project.json", lambda d: d.update(modules=[m for m in d["modules"] if m != "wind-action"]))
+        edit_json(home(self.directory) / "project.json", lambda d: d.update(modules=[m for m in d["modules"] if m != "wind-action"]))
         self.run_project()
         for module in ("regulatory-compliance", "consolidated-report", "technical-specification"):
             self.assertIn(module, self.reports, module)
@@ -99,7 +100,7 @@ class WithoutWindTest(ReferenceVariantTest):
         from pvharness.modules.consolidated_report import facts
         self.run_project()
         values = {o.name: o.value for r in self.reports.values() for o in r.envelope.outputs}
-        text = json.loads((self.directory / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
+        text = json.loads((home(self.directory) / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
         for name in ("shading.incidence_loss", "shading.obstacle_loss_min", "shading.obstacle_loss_max"):
             values.pop(name, None)
         self.assertEqual(facts.build(values, text)["iam"], "–")
@@ -141,7 +142,7 @@ class WithoutLoadTest(ReferenceVariantTest):
 
     def test_the_report_quotes_a_dash_without_self_use_and_refuses_an_unknown_window(self):
         from pvharness.modules.consolidated_report import facts
-        text = json.loads((self.directory / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
+        text = json.loads((home(self.directory) / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
         values = {k: v for k, v in self.values.items() if k != "production.self_use"}
         self.assertEqual(facts.build(values, text)["self_use"], "–")
         text = dict(text, self_use_window="99")
@@ -176,9 +177,9 @@ class TrackerProjectTest(unittest.TestCase):
     def test_modules_without_a_method_for_trackers_are_skipped_with_a_reason_not_refused(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
-            shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns(".pvharness"))
-            shutil.copy(EXAMPLES / "ground-mounted" / "inputs" / "earthing-protection.json", target / "inputs")
-            edit_json(target / "project.json", lambda d: d["modules"].extend(
+            shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns("build", "cache"))
+            shutil.copy(home(EXAMPLES / "ground-mounted") / "inputs" / "earthing-protection.json", home(target) / "inputs")
+            edit_json(home(target) / "project.json", lambda d: d["modules"].extend(
                 ["site-losses", "row-shading", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation",
                  "wind-action", "regulatory-compliance", "consolidated-report", "equipment-lists",
                  "technical-specification"]))
@@ -194,7 +195,7 @@ class TrackerProjectTest(unittest.TestCase):
     def test_the_tracker_states_the_layout_values_it_can_state(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
-            shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns(".pvharness"))
+            shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns("build", "cache"))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport())
             reports = {r.module_id: r for r in pipeline.run()}

@@ -1,26 +1,22 @@
 """The questionnaire of a project: what the council needs from the user, answered in a form inside the project.
 
 The experts of the council name the facts they cannot invent (a cable length, an earthing system) as questions.
-The engine records them in ``<project>/questionnaire/questions.json``, writes a self-contained HTML form next to
-it, and later copies the saved answers into the inputs of the project, checking each one. The folder belongs to the
-end user: it is never versioned, and it holds no template, only data generated for that project.
+The engine records them in ``<project>/.pvharness/questionnaire/questions.json`` and later copies the saved answers
+into the inputs of the project, checking each one. The data is internal and hidden. This harness draws no form: the
+only form of a project is the multidisciplinary one, built by the coordinator from these questions.
 """
-import json
 import re
 from datetime import date
-from pathlib import Path
 
 from pvharness.core.errors import QuestionnaireError
+from pvharness.core.project import home
 from pvharness.core.storage import read_json, write_json, write_text
-from pvharness.core.templating import render
 
 FOLDER = "questionnaire"
 QUESTIONS, ANSWERS, APPLIED, NOTES = "questions.json", "answers.json", "applied.json", "notes.json"
-FORM_NAMES = {"es": "cuestionario.html", "en": "questionnaire.html"}
 TYPES = ("number", "text", "choice", "list", "note")
 OPEN, APPLIED_STATUS = "open", "applied"
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
-FORMS = Path(__file__).parent / "forms"
 KEEP_OUT = "*\n"  # the folder ignores itself, wherever the project lives
 
 
@@ -66,7 +62,7 @@ def _clean(raw):
 
 
 def _directory(project_directory):
-    return Path(project_directory) / FOLDER
+    return home(project_directory) / FOLDER
 
 
 def _load_questions(project_directory):
@@ -87,7 +83,7 @@ def _walk(node, keys, path):
 def _locate(project_directory, path):
     """Input file, its content, the container of the value and its key, for ``module.section.name``."""
     module, *keys = path.split(".")
-    file = Path(project_directory) / "inputs" / f"{module}.json"
+    file = home(project_directory) / "inputs" / f"{module}.json"
     if not keys or not file.is_file():
         raise QuestionnaireError(f"{path}: use <module>.<value path> of an input file of the project")
     data = read_json(file)
@@ -114,35 +110,9 @@ def add(project_directory, raw_questions):
     return [q["id"] for q in cleaned]
 
 
-def _localized(question, language):
-    shown = {key: question[key] for key in ("id", "type", "expert", "path", "unit", "min", "max", "status")
-             if key in question}
-    for key in ("label", "help", "why", "proposed", "source"):
-        if key in question:
-            shown[key] = _text(question[key], language) if key != "proposed" else question[key]
-    if question.get("options"):
-        shown["options"] = [{"value": o["value"], "label": _text(o["label"], language)} for o in question["options"]]
-    return shown
-
-
 def _saved_answers(project_directory):
     path = _directory(project_directory) / ANSWERS
     return read_json(path) if path.is_file() else {}
-
-
-def build(project_directory, language, project_name):
-    """Write the HTML form with the questions and the answers already saved. Returns its path."""
-    if language not in FORM_NAMES:
-        raise QuestionnaireError(f"unsupported language {language!r}; available: {sorted(FORM_NAMES)}")
-    questions = _load_questions(project_directory)
-    if not questions:
-        raise QuestionnaireError("there are no questions: the council records them first")
-    data = {"project": project_name, "language": language, "answers": _saved_answers(project_directory),
-            "questions": [_localized(q, language) for q in questions]}
-    template = (FORMS / f"questionnaire.{language}.html").read_text(encoding="utf-8")
-    script = (FORMS / "form.js").read_text(encoding="utf-8")
-    page = render(template, {"DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), "SCRIPT": script})
-    return write_text(_directory(project_directory) / FORM_NAMES[language], page)
 
 
 def _value(question, answer):

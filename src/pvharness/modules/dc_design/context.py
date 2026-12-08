@@ -36,6 +36,6 @@ def build(r):
     positions = tuple((p["area"], p["east_m"], p["north_m"]) for p in r["layout.placements"]) \
         if frame["user_defined"] else ()
     site = domain.Site(module, inverter, plan, r["layout.pitch"], r["structure.geometry"]["length_m"],
-                       conditions["current_factor"], positions, frame["row_bearing_deg"])
+                       conditions["current_factor"], positions, frame["row_bearing_deg"], r["site.mount_height"])
     own_planes = any("tilt_deg" in area for area in r.get("layout.areas", ()))
     return Context(site, sheet, unit, conditions, electrical, r["inverter.modules"], own_planes)

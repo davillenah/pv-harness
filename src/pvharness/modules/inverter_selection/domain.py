@@ -40,6 +40,7 @@ class Evaluation:
     ratio: float
     nominal: Energy
     boosted: Energy
+    removed: int = 0  # modules left out in all: the declared ones and those that keep the strings identical
 
     @property
     def within_input_limit(self):
@@ -99,6 +100,7 @@ def annual_energy(days, months, generator, modules, losses, efficiency, ac_kw, d
 def evaluate(configuration, generator, months, days, losses, limit_kw=None):
     unit = configuration.inverter
     modules = generator.modules - configuration.removed_modules
+    modules -= modules % int(unit.value("strings_per_mppt"))  # strings that share an MPPT are identical
     ac_kw = configuration.units * unit.value("pac_nom_kw")
     dc_max = configuration.units * unit.value("pdc_max_kw")
     efficiency = unit.value("efficiency_euro_pct") / 100
@@ -108,7 +110,7 @@ def evaluate(configuration, generator, months, days, losses, limit_kw=None):
         return annual_energy(days, months, generator, modules, losses, efficiency, ac_kw, dc_max, boost, limit_kw)
 
     return Evaluation(configuration, modules, dc_kwp, ac_kw, dc_max, dc_kwp / ac_kw, energy(1.0),
-                      energy(losses.irradiance_boost))
+                      energy(losses.irradiance_boost), generator.modules - modules)
 
 
 def peak_condition_dc_kw(evaluation, generator):

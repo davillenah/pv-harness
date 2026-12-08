@@ -1,8 +1,9 @@
 """Plugin facade of the AC electrical design."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
+from pvharness.knowledge import cable_tables
 from pvharness.modules.ac_design import checks, domain, figures, parameters, record
 from pvharness.modules.ac_design.presenter import Presenter
 
@@ -46,6 +47,7 @@ class AcDesignModule(Module):
 
     def compute(self, p, requirements):
         context = gather(requirements)
+        p = replace(p, tables=cable_tables.load_feeder())
         return Results(context, domain.run(p, context.source))
 
     def outputs(self, p, results):

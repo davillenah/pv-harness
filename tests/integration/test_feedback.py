@@ -3,6 +3,7 @@ import textwrap
 import unittest
 from pathlib import Path
 
+from pvharness.core.project import home
 from pvharness.core.errors import FeedbackError, HarnessError
 from pvharness.core.feedback import DesignLedger, Proposal
 from pvharness.core.pipeline import Pipeline
@@ -56,11 +57,11 @@ class FeedbackTest(unittest.TestCase):
             "id": "review-addon", "version": "1.0.0", "title": "Review", "template": "template.es.md",
             "entry_point": "review_addon_plugin.module:Reviewer", "requires": ["array.tilt"],
             "publishes": ["review.tilt"]})
-        edit_json(self.directory / "project.json", lambda d: d.update(
+        edit_json(home(self.directory) / "project.json", lambda d: d.update(
             modules=d["modules"] + ["review-addon"], plugin_directories=["../addons"]))
 
     def run_with(self, **review):
-        write_json(self.directory / "inputs" / "review-addon.json", review)
+        write_json(home(self.directory) / "inputs" / "review-addon.json", review)
         project = Project.load(self.directory)
         return Pipeline(project, Registry.discover(*project.plugin_directories), draw_figures=False,
                         transport=ReplayTransport()).run()
@@ -69,7 +70,7 @@ class FeedbackTest(unittest.TestCase):
         reports = {r.module_id: r for r in self.run_with(wanted_tilt=30)}
         self.assertEqual(reports["solar-resource"].envelope.values()["array.tilt"], 30)
         self.assertEqual(reports["review-addon"].envelope.values()["review.tilt"], 30)
-        self.assertEqual(read_json(self.directory / "inputs" / "solar-resource.json")["array"]["tilt"], 30)
+        self.assertEqual(read_json(home(self.directory) / "inputs" / "solar-resource.json")["array"]["tilt"], 30)
         history = read_json(self.directory / "decisions.json")
         self.assertEqual((history[0]["previous"], history[0]["value"], history[0]["requested_by"]),
                          (10.0, 30, "review-addon"))
@@ -101,7 +102,7 @@ class PublishingTest(unittest.TestCase):
         self.directory = copy_project(directory.name)
 
     def run_publishing(self, target):
-        edit_json(self.directory / "project.json",
+        edit_json(home(self.directory) / "project.json",
                   lambda d: d.update(publish={"solar-resource": {"report": target}}))
         project = Project.load(self.directory)
         Pipeline(project, Registry.discover(), draw_figures=False, transport=ReplayTransport()).run()

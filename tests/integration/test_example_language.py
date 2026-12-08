@@ -3,6 +3,7 @@ import re
 import tempfile
 import unittest
 
+from pvharness.core.project import home
 from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
@@ -20,7 +21,7 @@ def reports(name, language, temp):
 
 class EnglishExamplesTest(unittest.TestCase):
     def test_no_example_leaves_spanish_in_its_english_reports(self):
-        for name in sorted(p.name for p in EXAMPLES.iterdir() if (p / "project.json").exists()):
+        for name in sorted(p.name for p in EXAMPLES.iterdir() if (home(p) / "project.json").exists()):
             with tempfile.TemporaryDirectory() as temp:
                 for module_id, text in reports(name, "en", temp).items():
                     prose = re.sub(r"\$[^$]*\$", "", text)
@@ -45,9 +46,9 @@ class SyntheticSourceTest(unittest.TestCase):
             from pvharness.core.storage import read_json, write_json
             target = Path(temp) / "p"
             shutil.copytree(EXAMPLES / "carport", target)
-            project = read_json(target / "project.json")
+            project = read_json(home(target) / "project.json")
             project["synthetic_data"] = False
-            write_json(target / "project.json", project)
+            write_json(home(target) / "project.json", project)
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport(), report_language="en")
             pipeline.run()

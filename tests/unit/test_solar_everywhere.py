@@ -9,7 +9,7 @@ from pvharness.core.errors import ParameterError
 from pvharness.modules.solar_resource import domain, optimum, parameters
 from pvharness.modules.solar_resource.presenter import Presenter
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / "inputs" / "solar-resource.json"
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "solar-resource.json"
 LIMITS = dict(tilt_min=0, tilt_max=90, azimuth_min=0, azimuth_max=360)
 DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 MEAN_DAYS = (17, 47, 75, 105, 135, 162, 198, 228, 258, 288, 318, 344)
