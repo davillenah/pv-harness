@@ -94,3 +94,71 @@
 
 ## 2026-12-08 (one language per simulation)
 The simulation runs the pipeline once, in the language of the project, instead of twice. File and folder names were already neutral ASCII in the three repositories (checked on every tracked path); the wording of the templates keeps its correct grammar. Old simulations with both languages are still read. CHG-153.
+
+## 2026-12-08 (ten sites against pvlib)
+Ten invented projects at different sites and scales were run with real PVGIS data and compared with pvlib. Found and fixed: retired radiation database in the examples (CHG-154), inverter configurations that cannot be strung (CHG-155), the checking tool (CHG-157). Open: oversized inverter without a minimum DC/AC (CHG-156). FND-022. Another session now runs the ten projects through the coordinator and extends `arrangeable` for the string voltage window.
+
+## 2026-12-08 Ten invented sites through pv-harness, modeler3d-harness and the coordinator
+Done: CHG-158, CHG-159 (pv), CHG-036 to CHG-038 (modeler3d), CHG-007 and CHG-008 (coordinator). Annual energy against pvlib on the same irradiation: -3.4 % to +1.0 %. Open items: pv CHG-160 to CHG-164 and CHG-168 to CHG-172, modeler3d CHG-039 to CHG-041, coordinator CHG-009 and CHG-010. Uncommitted in the three repositories; nothing pushed.
+
+## 2026-12-08: ownership, steps 1 and 2
+Three commands let whoever coordinates avoid touching this harness's files: `import` (lists an envelope under this project's
+own imports), `questionnaire apply --answers` (saves the given answers as this project's own, then applies them) and `show`
+(project, questions, answers, requests, read-only JSON). Existing commands and outputs are unchanged.
+
+## 2026-12-08: H-04, one place for the project paths
+`Project` now builds every path used to read `project.json`, the inputs, their translations and the provenance and assets of a
+project: new `document_file`, `read_document`, `inputs_file`, `translation_files` and `copy_inputs`. The sites that built those
+paths by themselves now call them. Nothing else changed: same layout, same files, same output. `tests/unit/test_project_facade.py`
+lists every line outside `core/project.py` that still builds such a path, with the reason it is not a read of project data.
+
+## 2026-12-08: H-02, the layout decision lives in Project
+Scaffold, the questionnaire and migration no longer decide where a project lives: `Project` answers (`has_visible_document`, `new_home`, `translation_file`, `pending_file`, `questionnaire_directory`). `home()` and the two layouts (hidden and in view) are unchanged, and no project was moved. `migration` only delegates the detection. The hidden folder itself (H-03) was not touched. `tests/unit/test_layout.py` fixes both layouts in every combination.
+
+## 2026-12-08: the data of a project is written only through Project
+The design loop, the questionnaire and scaffold no longer write project data themselves: `Project` has `write_document`, `write_inputs`, `write_translation`, `write_pending`, `record_decision`, `write_questionnaire` and `write_questionnaire_text`. Same layout, files and output. `tests/unit/test_project_writes_audit.py` lists every file that still writes, with the matrix row it belongs to; `test_project_writers.py` fixes the writers.
+
+## 2026-12-08: permanent tests for the writes and the simulation snapshot
+Two test files: `test_data_flows.py` runs the design loop (`pending`, `apply`, the history of decisions) and the creation of a project (`create`, `from_project`) on real projects, and `test_simulation_snapshot.py` runs a whole `simulate` on a project with no modules and checks the copy of the inputs and of the project file. Before them, line coverage showed that no executed test reached those lines in most harnesses. Tests only; no source changed.
+
+## 2026-12-08: a new project with a declared installation runs
+`new` lists every module and the run stopped on two modules that publish the same output for different mountings. `leave_out_conflicts` keeps the method that fits the declared installation (CHG-186). 4 new tests; suite 873 tests, 146 skipped.
+
+## 2026-12-08: `missing` lists the empty inputs of a project
+New read-only command (CHG-187). 2 new tests; suite 875 tests, 146 skipped.
+
+## 2026-12-08: structure.posts is published when the project declares it
+`design-basis.posts` (CHG-101, CHG-164): optional input with its source, validated, published as declared and sent by the `cad-bim` profile as optional. 6 new tests; suite 881 tests, 146 skipped.
+
+## 2026-12-08: the electrical design is optional in the `cad-bim` profile
+CHG-188. Handover of flat roof, pitched roof and ground byte-identical; carport and rural off-grid reach modeler3d; ground tracker still fails on its missing placements. 3 new tests; pv suite 884 tests (146 skipped), modeler3d 308, coordinator 97.
+
+## 2026-12-08: `stow_direction` of a tracker
+CHG-189 (partly): optional input `stow_direction` (east or west), validated, in the input schema and in `design-parameters.md`. No default, no deduction, no new output: the tracker still publishes no placements. 8 new tests.
+
+## 2026-12-08: CHG-189 frozen
+Partly, by decision of the user: no more tracker parameters until a real project needs a detailed tracker model; investigation closed.
+
+## 2026-12-08: functional audit
+`handoff` names the available profiles when the given one does not exist (CHG-190).
+
+## 2026-12-08: functional audit, second pass
+One message for a folder that is no project (CHG-191) and smoke tests of the commands that had none.
+
+## 2026-12-08: functional audit, third pass
+Smoke tests of simulate, new, import, schemas, council and migrate; three defects fixed; the behaviour of `schemas` is registered as open.
+
+## 2026-12-08: functional audit, third pass
+Smoke tests of simulate, new, import, schemas, council and migrate; three defects fixed; the behaviour of `schemas` is registered as open.
+
+## 2026-12-08: functional audit, fourth pass
+One message for a project that was never run; `show`, `questionnaire`, `handoff`, `export` and `migrate` exercised through the command line.
+
+## 2026-12-08: functional audit, fifth pass
+Five defects of the CLI fixed (library, knowledge import, council count) with tests; `library` speed registered as open.
+
+## 2026-12-08: functional audit, sixth pass
+Sweep with damaged files over every command; all tracebacks and internal messages found are fixed and covered by `test_cli_errors.py`. `cli.py` coverage of modeler3d and lv went from 58 % to 97 and 98 %.
+
+## 2026-12-09: functional audit, seventh pass
+The sweep with damaged inputs over seven pv examples ends with 0 tracebacks after three more fixes.

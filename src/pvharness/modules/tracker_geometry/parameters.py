@@ -1,4 +1,5 @@
 """Design parameters of the tracker geometry. See docs/design-parameters.md."""
+import math
 from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
@@ -6,6 +7,7 @@ from pvharness.core.parameters import ParameterReader
 from pvharness.shared.orientation import ORIENTATIONS
 
 DAYS = ("winter", "equinox", "summer")
+STOW_DIRECTIONS = ("east", "west")  # the side a stowed tracker faces; never assumed, never deduced from the angle
 
 
 @dataclass(frozen=True)
@@ -32,10 +34,14 @@ class Parameters:
     operating_wind_limit_m_s: object
     hours: tuple
     text: dict
+    stow_direction: object = None  # "east" or "west": declared by the project, with the stow angle it belongs to
 
 
 def _hours(reader):
-    hours = tuple(float(h) for h in reader.raw("hours", [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]))
+    try:
+        hours = tuple(float(h) for h in reader.raw("hours", [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]))
+    except (TypeError, ValueError) as error:
+        raise ParameterError("tracker-geometry.hours: a list of solar hours from noon") from error
     if not hours or any(not -12 <= h <= 12 for h in hours):
         raise ParameterError("tracker-geometry.hours: solar hours from noon between -12 and 12")
     return hours
@@ -43,6 +49,21 @@ def _hours(reader):
 
 def _optional(root, key):
     return None if root.raw(key, None) is None else root.number(key, 0, 100)
+
+
+def _stow_direction(root, stow, axis_azimuth_deg):
+    """The declared side of the stow position, or None. It is data of the project: it is not assumed or deduced."""
+    if root.raw("stow_direction", None) is None:
+        return None
+    if stow is None:
+        raise ParameterError("tracker-geometry.stow_direction: a direction needs the stow_angle_deg it belongs to")
+    direction = root.text("stow_direction")
+    if direction not in STOW_DIRECTIONS:
+        raise ParameterError(f"tracker-geometry.stow_direction: use one of {', '.join(STOW_DIRECTIONS)}")
+    if abs(math.cos(math.radians(axis_azimuth_deg))) < 1e-6:
+        raise ParameterError("tracker-geometry.stow_direction: a tracker with an east-west axis faces north or south, "
+                             "so east or west names no side")
+    return direction
 
 
 def parse(raw):
@@ -66,4 +87,5 @@ def parse(raw):
         None if stow is None else root.number("stow_angle_deg", 0, 90),
         root.number("axis_tilt_deg", 0, 30, default=0.0), root.number("cross_axis_slope_deg", -20, 20, default=0.0),
         _optional(root, "design_wind_speed_m_s"), _optional(root, "stow_rated_wind_speed_m_s"),
-        _optional(root, "operating_wind_limit_m_s"), _hours(root), root.raw("output_text", {}))
+        _optional(root, "operating_wind_limit_m_s"), _hours(root), root.raw("output_text", {}),
+        _stow_direction(root, stow, root.number("axis_azimuth_deg", 0, 360) % 360))

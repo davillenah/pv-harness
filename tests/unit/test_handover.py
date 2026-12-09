@@ -35,6 +35,36 @@ class HandoverTest(unittest.TestCase):
             envelope = load_envelope(json.loads(target.read_text(encoding="utf-8")))
             self.assertEqual((envelope.module, envelope.values()), ("design-handover", {"a.c": 2}))
 
+    def test_invented_data_is_refused_unless_the_exercise_is_declared_fictitious(self):
+        invented = dict(exchange(), synthetic_data=True)
+        with self.assertRaisesRegex(ContractError, "invented"):
+            select(invented, ["a.b"])
+        self.assertEqual(["a.b"], [o.name for o in select(invented, ["a.b"], allow_synthetic=True)])
+
+    def test_an_optional_output_goes_out_only_when_published(self):
+        names = [o.name for o in select(exchange(), ["a.b"], optional=["a.c", "a.absent"])]
+        self.assertEqual(["a.b", "a.c"], names)
+
+    def test_an_output_that_may_be_omitted_keeps_its_place_and_its_absence_is_no_error(self):
+        wanted = ["a.c", "a.z", "a.b"]
+        self.assertEqual(["a.c", "a.b"], [o.name for o in select(exchange(), wanted, may_omit=["a.z"])])
+        with self.assertRaisesRegex(ContractError, "a.z"):
+            select(exchange(), wanted)
+
+    def test_a_datum_that_may_not_be_omitted_is_still_named_when_another_may(self):
+        with self.assertRaisesRegex(ContractError, "a.y") as raised:
+            select(exchange(), ["a.b", "a.y", "a.z"], may_omit=["a.z"])
+        self.assertNotIn("a.z", str(raised.exception))
+
+    def test_the_cad_bim_profile_leaves_the_electrical_design_optional_and_the_geometry_required(self):
+        profile = json.loads((ROOT / "handoffs" / "cad-bim.json").read_text(encoding="utf-8"))
+        omit = set(profile["may_omit"])
+        self.assertLessEqual(omit, set(profile["outputs"]))
+        self.assertTrue(all(n.split(".")[0] in ("inverter", "dc", "ac", "grid", "load") for n in omit))
+        for name in ("layout.placements", "layout.frame", "pv_module.datasheet", "array.tilt", "array.azimuth", "site.mount_height"):
+            self.assertIn(name, profile["outputs"])
+            self.assertNotIn(name, omit)
+
     def test_a_missing_datum_is_named(self):
         with self.assertRaisesRegex(ContractError, "a.z"):
             select(exchange(), ["a.b", "a.z"])
@@ -43,7 +73,7 @@ class HandoverTest(unittest.TestCase):
         registry = Registry.discover()
         published = {name for module in registry.ids() for name in registry.get(module).publishes}
         profile = json.loads((ROOT / "handoffs" / "cad-bim.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(profile["outputs"]) - published, set())
+        self.assertEqual(set(profile["outputs"] + profile.get("optional", [])) - published, set())
         self.assertLessEqual({"layout.placements", "dc.strings"}, set(profile["outputs"]))
 
 

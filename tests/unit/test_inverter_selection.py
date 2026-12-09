@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from pvharness.core.errors import ParameterError, SelectionError
 from pvharness.modules.inverter_selection import domain, parameters
@@ -25,6 +27,50 @@ class HourlyTest(unittest.TestCase):
     def test_horizontal_plane_recovers_the_daily_irradiation(self):
         day = hourly.mean_day(MONTH, hourly.Plane(-35.0, 0, 0, 0.2))
         self.assertAlmostEqual(float(day.irradiance.sum() * day.step_h), MONTH["H"], delta=0.15)
+
+
+class UnfeedableConfigurationTest(unittest.TestCase):
+    """Runs on the invented inputs of an example, so that it needs no private project."""
+
+    def raw(self, units):
+        path = Path(__file__).resolve().parents[2] / "examples/ground-mounted/.pvharness/inputs/inverter-selection.json"
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw["configurations"] = [dict(raw["configurations"][0])] + [
+            dict(id="too-many", inverter=raw["configurations"][0]["inverter"], units=units, removed_modules=0)]
+        return raw
+
+    def test_a_configuration_with_more_inputs_than_modules_is_left_out_not_fatal(self):
+        study = domain.run(parameters.parse(self.raw(500)), PLANE, (MONTH,) * 12, GENERATOR)
+        self.assertNotIn("too-many", study.evaluations)
+        self.assertTrue(study.eligible)
+
+    def test_when_no_configuration_can_be_arranged_the_reasons_are_given(self):
+        raw = self.raw(500)
+        raw["configurations"] = raw["configurations"][1:]
+        with self.assertRaisesRegex(SelectionError, "too-many: .*too few"):
+            domain.run(parameters.parse(raw), PLANE, (MONTH,) * 12, GENERATOR)
+
+
+class StringWindowTest(unittest.TestCase):
+    """A string of 13 to 21 modules fits a 200-850 V MPPT range with full power from 450 V (Voc cold 45.5 V)."""
+    UNIT = {"vdc_max_v": 1000, "mppt_max_v": 850, "mppt_min_v": 200, "vfull_min_v": 450}
+    GENERATOR = domain.Generator(204, 450, -0.3, 43, 500, 45.5, 37.9, 31.2)
+
+    def evaluation(self):
+        unit = type("Unit", (), {"value": lambda self, key: StringWindowTest.UNIT[key]})()
+        return type("Evaluation", (), {"configuration": type("Configuration", (), {"inverter": unit})()})()
+
+    def test_strings_inside_the_window_fit(self):
+        self.assertTrue(domain.fits_window(self.evaluation(), ((17, 17),), self.GENERATOR))
+
+    def test_strings_too_short_for_full_power_do_not_fit(self):
+        self.assertFalse(domain.fits_window(self.evaluation(), ((12, 12),), self.GENERATOR))
+
+    def test_strings_too_long_for_the_maximum_voltage_do_not_fit(self):
+        self.assertFalse(domain.fits_window(self.evaluation(), ((22, 22),), self.GENERATOR))
+
+    def test_without_module_voltages_the_window_is_not_checked(self):
+        self.assertTrue(domain.fits_window(self.evaluation(), ((3, 3),), GENERATOR))
 
 
 class InverterSelectionTest(unittest.TestCase):

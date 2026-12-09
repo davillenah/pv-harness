@@ -44,6 +44,10 @@
   "stow_angle_deg": {
    "type": "number"
   },
+  "stow_direction": {
+   "type": "string",
+   "enum": ["east", "west"]
+  },
   "tracker_gap_m": {
    "type": "number"
   },

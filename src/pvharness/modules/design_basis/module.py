@@ -49,6 +49,8 @@ class DesignBasisModule(Module):
             found.append(Output("grid.profile", dict(p.grid), "-", "input"))
         if p.country is not None:
             found.append(Output("grid.country", p.country, "-", "input"))
+        if p.posts is not None:
+            found.append(Output("structure.posts", dict(p.posts), "-", "input"))
         return found
 
     @staticmethod

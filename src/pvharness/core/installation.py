@@ -93,6 +93,36 @@ def _cases(unmet, language):
     return "; ".join(f"{NAMES[language][name]} «{value}»" for name, value in unmet)
 
 
+def leave_out_conflicts(manifests, declared):
+    """The modules to order when a project lists methods that exclude each other.
+
+    Two modules may publish the same output because each one is the method of another installation (the shading of an existing
+    structure and the plane losses of a roof). A project that lists them all and declares its installation keeps only the ones
+    whose method fits; two that both fit are still a conflict and are reported when the order is made,; when none fits, all are left out and the modules that need them are skipped with the usual reason Without a declared
+    installation nothing is left out."""
+    if not declared:
+        return list(manifests)
+    holders = {}
+    for manifest in manifests:
+        for name in manifest.publishes:
+            holders.setdefault(name, []).append(manifest)
+    fits = {m.id: not declared.unmet(m.installation.get(METHOD, {})) for m in manifests}
+    out = set()
+    for sharing in holders.values():
+        if len(sharing) > 1:
+            out.update(m.id for m in sharing if not fits[m.id])
+    grown = True
+    while grown:  # a module without a method that needs only what was left out would be skipped anyway
+        grown = False
+        for manifest in manifests:
+            if manifest.id in out or fits[manifest.id]:
+                continue
+            if any(holders.get(name) and all(h.id in out for h in holders[name]) for name in manifest.requires):
+                out.add(manifest.id)
+                grown = True
+    return [m for m in manifests if m.id not in out]
+
+
 def skip_reason(manifest, installation, missing, language):
     """Why a module cannot run: no method for the installation, or a result nobody could calculate."""
     if installation:

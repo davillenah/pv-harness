@@ -40,7 +40,8 @@ class Results:
 def gather(r):
     sheet, electrical, conditions = r["pv_module.datasheet"], r["pv_module.electrical"], r["design.conditions"]
     generator = domain.Generator(r["layout.module_count"], sheet["pmax_w"], sheet["g_pmax_pct"], sheet["nmot_c"],
-                                 electrical["p_pico_modulo"])
+                                 electrical["p_pico_modulo"], electrical["voc_cold"], electrical["vmp_cold"],
+                                 electrical["vmp_hot"])
     moving = tracker.orientation_from(r["tracker.tracking"]) if "tracker.tracking" in r else None
     plane = hourly.Plane(r["site.latitude"], r["array.tilt"], r["array.azimuth"], r["array.albedo"], moving)
     return Context(plane, tuple(r["solar.monthly"]), sheet, conditions["cold_cell_c"],

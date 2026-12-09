@@ -13,5 +13,6 @@
   "publishes": ["layout.option", "layout.configuration", "layout.module_count", "layout.dc_power", "layout.pitch", "layout.rows", "layout.row_pitch", "layout.occupied_length",
                 "layout.projected_width", "layout.overhang_per_side", "layout.high_edge_rise", "layout.module_area",
                 "layout.frame", "layout.areas", "layout.placements", "layout.inverter_position"],
+  "optional": ["support.panel_count", "support.panel_tilt"],
   "may_omit": ["layout.inverter_position"]
 }

@@ -47,6 +47,17 @@ class ArrayLayoutTest(unittest.TestCase):
                                                        "walkway_width_m": 0.7}}}
         self.assertEqual(context.build(values).geometry.allowance.walkway_count, 1)
 
+    def test_a_layout_that_differs_from_the_3d_support_is_an_open_matter(self):
+        from types import SimpleNamespace as N
+        from pvharness.modules.array_layout.module import ArrayLayoutModule
+        text = N(text={"areas": {"support_mismatch": "{what}: {support} vs {layout}"}})
+        same = N(context=N(support_count=60, support_tilt=10.0, tilt=10.0), plan=N(count=60))
+        other = N(context=N(support_count=115, support_tilt=10.0, tilt=10.0), plan=N(count=60))
+        self.assertEqual(ArrayLayoutModule._support_matters(text, same), [])
+        self.assertEqual(ArrayLayoutModule._support_matters(text, other), ["count: 115 vs 60"])
+        self.assertEqual(ArrayLayoutModule._support_matters(text, N(context=N(support_count=None, support_tilt=None, tilt=10.0),
+                                                                     plan=N(count=60))), [])
+
     def test_reference_module_parameters(self):
         self.assertEqual(parameters.parse(raw_inputs("array-layout")).reference_module, REFERENCE)
 

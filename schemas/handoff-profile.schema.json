@@ -7,6 +7,8 @@
   "properties": {
     "consumer": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
     "description": {"type": "string"},
-    "outputs": {"type": "array", "items": {"type": "string"}}
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "optional": {"type": "array", "items": {"type": "string"}},
+    "may_omit": {"type": "array", "items": {"type": "string"}}
   }
 }

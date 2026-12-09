@@ -58,10 +58,15 @@ class Synthetic:
 
 def harness_values(example):
     """Every published value of the complete pipeline run on a copy of the example."""
+    source = EXAMPLES / example
+    own = not source.is_dir()  # not an example: a project folder, whose radiation is asked of the real service
+    if own:
+        source = Path(example)
     with tempfile.TemporaryDirectory() as temp:
-        target = Path(temp) / example
-        shutil.copytree(EXAMPLES / example, target, ignore=shutil.ignore_patterns("build", "cache", "simulations"))
-        pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False, transport=Synthetic())
+        target = Path(temp) / source.name
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns("build", "cache", "simulations"))
+        pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
+                            transport=None if own else Synthetic())
         return {key: value for report in pipeline.run() for key, value in report.envelope.values().items()}
 
 
@@ -188,10 +193,13 @@ def transposition(months, site, mid, pos, ghi, extra, splits):
 def validate(example):
     """Every comparison of one example, as plain numbers."""
     values = harness_values(example)
+    if "production.losses" not in values:
+        return dict(example=Path(example).parent.parent.name if Path(example).is_dir() else example,
+                    skipped="the project has no production study to compare")
     months, site = values["solar.monthly"], geometry(values)
     mid, pos, ghi, day_of_year, extra = sky(months, site)
     erbs, own = split(ghi, pos, day_of_year, months, mid)
-    shade = row_share(site["planes"][0], pos, site)
+    shade = row_share(site["planes"][0], pos, site) if "rows.loss" in values else 0.0  # no rows studied: no shade
     ratio = np.array(values.get("planes.monthly_ratio") or [1.0] * 12)
     target = np.array([m["HT"] for m in months]) * ratio
     weights = [wp for *_, wp in site["planes"]]
@@ -204,7 +212,7 @@ def validate(example):
                   for p in site["planes"]]
         runs[label] = dict(first=planes[0][0], energy=annual_energy(planes, values))
     found = transposition(months, site, mid, pos, ghi, extra, (erbs, own))
-    return dict(example=example, irradiation=found, runs=runs, harness=dict(
+    return dict(example=Path(example).parent.parent.name if Path(example).is_dir() else example, irradiation=found, runs=runs, harness=dict(
         energy=values["production.annual"], incidence=values["shading.incidence_loss"], rows=values.get("rows.loss") or 0.0,
         thermal=values["production.losses"]["thermal_pct"], clipping=values["inverter.clipping"]["nominal_pct"],
         boosted_clipping=values["inverter.clipping"]["boosted_pct"]))
@@ -216,6 +224,8 @@ def annual(series):
 
 def lines(result):
     """The comparison of one example as Markdown lines."""
+    if "skipped" in result:
+        return [f"### {result['example']}", "", f"Not compared: {result['skipped']}.", ""]
     harness, found = result["harness"], result["irradiation"]
     out = [f"### {result['example']}", "", "| Irradiation on the plane | kWh/m2.day | harness against it | worst month |", "|---|---|---|---|"]
     for label, series in found.items():

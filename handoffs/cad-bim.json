@@ -1,12 +1,14 @@
 {
   "consumer": "cad-bim",
-  "description": "Design data for the independent harness that draws diagrams and plans and builds 3D or BIM models.",
+  "description": "Design data for the independent harness that draws diagrams and plans and builds 3D or BIM models. The optional outputs go out when the project publishes them (shading obstacles and the wind study exist only for some installations).",
   "outputs": [
     "site.project", "site.latitude", "site.longitude", "site.mount_height", "grid.profile",
-    "array.tilt", "array.azimuth", "layout.configuration", "structure.geometry", "shading.obstacles",
+    "array.tilt", "array.azimuth", "layout.configuration", "structure.geometry",
     "layout.frame", "layout.placements", "layout.module_count", "layout.dc_power", "layout.high_edge_rise",
     "pv_module.datasheet", "inverter.unit", "inverter.units", "load.profile",
-    "dc.strings", "dc.inverter_position", "dc.section", "ac.feeder", "ac.ct_ratio",
-    "wind.zones", "wind.global_uplift", "wind.self_weight"
-  ]
+    "dc.strings", "dc.inverter_position", "dc.section", "ac.feeder", "ac.ct_ratio"
+  ],
+  "may_omit": ["grid.profile", "load.profile", "inverter.unit", "inverter.units", "dc.strings", "dc.inverter_position",
+               "dc.section", "ac.feeder", "ac.ct_ratio"],
+  "optional": ["layout.areas", "shading.obstacles", "wind.zones", "wind.global_uplift", "wind.self_weight", "structure.posts"]
 }

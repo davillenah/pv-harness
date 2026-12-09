@@ -24,3 +24,6 @@ The result is `.pvharness/build/handoff/cad-bim.json` inside the project. The re
 - Positions follow the layout rules of FV-MC-03. The shading and DC studies still use their own simplified
   spacing, so cable lengths are estimates.
 - The file holds project data: it stays with the project and is never committed.
+
+## Profile keys
+`consumer`, `outputs` (all required), `optional` (extra names sent only when the project publishes them) and `may_omit` (names of `outputs` that keep their place and may be absent). In `cad-bim` the geometry is required and the electrical design (`grid.profile`, `load.profile`, `inverter.*`, `dc.*`, `ac.*`) may be absent: an installation without that design still hands over its geometry.

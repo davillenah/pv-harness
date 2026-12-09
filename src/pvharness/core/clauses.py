@@ -29,5 +29,8 @@ def render(clauses, markers):
 
 def with_clauses(raw_inputs, markers):
     """The markers of a module plus those of the clauses declared in its inputs."""
-    clauses = raw_inputs.get("output_text", {}).get("clauses", {})
+    text = raw_inputs.get("output_text", {})
+    if not isinstance(text, dict):
+        raise ParameterError("output_text: give an object of wording")
+    clauses = text.get("clauses", {})
     return {**markers, **render(clauses, markers)}

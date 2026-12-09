@@ -20,6 +20,7 @@ Wording may quote results with `{name}` fields.
 | `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
 | `design-basis` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
 | `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared; optional `grid.export_limit_source` (text of 1 to 200 characters, the document the limit comes from) is printed with the limit, and without it the report says the source is not declared and the export-limit open matter says so. An exporting project always keeps an open matter in `ac-design` for the export controller with fail-safe limit, which no input specifies. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
+| `design-basis` (optional) | `posts`: `along_offsets_m` (list of metres from the centre of each table along its rows), `embedment_m` (not negative), `section` (`circular`, `square` or `rectangular`) with its measures (`diameter_m`, `side_m`, or `width_m` and `height_m`), optional `wall_m`, and the `source` of the declaration (text of 1 to 200 characters). Published as `structure.posts` only when declared, without the source; nothing is calculated from it |
 | `sizing-production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
 | `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
 | `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
@@ -177,6 +178,7 @@ Horizontal single-axis trackers on flat ground (installation mounting `tracker`)
 | `cross_axis_slope_deg` | ° | ground slope across the axis for slope-aware backtracking, -20 to 20 (default 0) |
 | `design_wind_speed_m_s`, `stow_rated_wind_speed_m_s`, `operating_wind_limit_m_s` | m/s | wind data of the project, reported and compared as data, never as a structural check (optional) |
 | `stow_angle_deg` | ° | wind stow position, an input only: no wind calculation (optional; open matter when absent) |
+| `stow_direction` | `east` or `west` | the side the tracker faces in its stow position (optional). A project declares it; it is never assumed or deduced from the angle, and it needs `stow_angle_deg`. Without it the tracker publishes no `layout.placements` or `layout.high_edge_rise`. Refused for an east-west axis (it faces north or south) |
 | `hours` | h | solar hours from noon for the rotation table (default -6 to 6) |
 
 Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio of the irradiation on the tracker to that on the reference plane (`planes.loss`, `planes.monthly_ratio`) and the motion record `tracker.tracking`, which the inverter study uses to follow the moving plane. Not covered: vertical-axis and dual-axis trackers (no verified spacing criterion), residual diffuse shade, loads and foundation.

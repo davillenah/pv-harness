@@ -1,3 +1,13 @@
+<!--
+Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
+
+- Enfoque único: Cada sección debe responder a una sola pregunta o cumplir una única función dentro del texto.
+- Estilo y tono: Mantener una redacción técnica en tercera persona.
+- Cohesión y recursos visuales: Incluir transiciones fluidas entre secciones e integrar de forma orgánica tablas, esquemas, figuras e imágenes.
+- Legibilidad: Lograr una lectura natural y continua sin perder el rigor técnico.
+- Formato de salida: Entregar el resultado en sintaxis Markdown listo para Zettlr, conservando intactos todos los marcadores, etiquetas y referencias originales.
+-->
+
 # Introducción
 
 La presente memoria determina la geometría de los seguidores solares de un eje horizontal: el paso entre filas, la relación de cobertura del terreno, los módulos por seguidor, el campo que cabe en el terreno disponible y el ángulo de giro a lo largo de los días de diseño.

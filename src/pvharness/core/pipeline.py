@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
 from pvharness.core import fingerprint, input_check, provenance, synthetic
-from pvharness.core.errors import ContractError, DependencyError, FeedbackError, HarnessError
+from pvharness.core.errors import ContractError, DependencyError, FeedbackError, HarnessError, ParameterError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
 from pvharness.core.localization import translate
@@ -49,7 +49,8 @@ def execution_order(manifests, available=()):
     for manifest in manifests:
         for name in manifest.publishes:
             if name in publishers:
-                raise DependencyError(f"output {name!r} is published by two modules")
+                raise DependencyError(f"output {name!r} is published by two modules ({publishers[name]} and {manifest.id}): list only one of them, "
+                                  "or declare in project.installation a mounting for which only one applies")
             publishers[name] = manifest.id
     by_id = {m.id: m for m in manifests}
     ordered, visiting, done = [], set(), set()
@@ -127,7 +128,7 @@ class Pipeline:
         unsuited = [m.id for m in manifests if m.systems and self.project.system_type not in m.systems]
         if unsuited:
             raise DependencyError(f"not applicable to a {self.project.system_type} system: {', '.join(unsuited)}")
-        return manifests
+        return installation.leave_out_conflicts(manifests, self.project.installation)
 
     def _pass(self):
         values = {SYSTEM_TYPE: self.project.system_type, **self._imported_values()}
@@ -290,6 +291,8 @@ class Pipeline:
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""
         raw = read_json(self.project.inputs_path(manifest.id))
+        if not isinstance(raw, dict):
+            raise ParameterError(f"{manifest.id}: the inputs file must hold a JSON object")
         if self.language != language.DEFAULT:
             overlay = self.project.translation_path(manifest.id, self.language)
             raw = translate(raw, read_json(overlay), manifest.id)

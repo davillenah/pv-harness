@@ -20,6 +20,14 @@ def _normalize(text):
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
+def _rejection(record, error):
+    """(question, reason) of a result that was not added, in words that do not leak the language's own errors."""
+    if not isinstance(record, dict):
+        return "?", "not a result: give an object with topic, question, finding and status"
+    reason = f"missing field {error}" if isinstance(error, KeyError) else str(error)
+    return record.get("question", "?"), reason
+
+
 @dataclass(frozen=True)
 class Entry:
     id: str
@@ -117,8 +125,7 @@ class KnowledgeBase:
                                       record["status"], record.get("sources", ()),
                                       **{key: record[key] for key in OPTIONAL if key in record}))
             except (KnowledgeError, KeyError, TypeError) as error:
-                question = record.get("question", "?") if isinstance(record, dict) else "?"
-                rejected.append((question, str(error)))
+                rejected.append(_rejection(record, error))
         return added, rejected
 
     def next_id(self):
@@ -199,8 +206,7 @@ class ResearchFolder:
                                       record["status"], record.get("sources", ()), record.get("theme", DEFAULT_THEME),
                                       **{key: record[key] for key in OPTIONAL if key in record}))
             except (KnowledgeError, KeyError, TypeError) as error:
-                question = record.get("question", "?") if isinstance(record, dict) else "?"
-                rejected.append((question, str(error)))
+                rejected.append(_rejection(record, error))
         return added, rejected
 
 

@@ -1,22 +1,30 @@
+<!--
+Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
+
+- Enfoque único: Cada sección debe responder a una sola pregunta o cumplir una única función dentro del texto.
+- Estilo y tono: Mantener una redacción técnica en tercera persona.
+- Cohesión y recursos visuales: Incluir transiciones fluidas entre secciones e integrar de forma orgánica tablas, esquemas, figuras e imágenes.
+- Legibilidad: Lograr una lectura natural y continua sin perder el rigor técnico.
+- Formato de salida: Entregar el resultado en sintaxis Markdown listo para Zettlr, conservando intactos todos los marcadores, etiquetas y referencias originales.
+-->
+
 # Introducción
 
-El presente estudio tiene por objeto determinar la cantidad de energía solar disponible sobre la superficie destinada a la instalación de los módulos fotovoltaicos del proyecto.
+El presente estudio tiene por objeto determinar la irradiación solar disponible sobre el plano de captación fotovoltaico del proyecto, entendida como la cantidad de energía solar que incide sobre la superficie destinada a la instalación de los módulos.
 
-Si bien la energía solar suele asociarse directamente con la presencia del Sol, el recurso energético disponible depende simultáneamente de múltiples variables. Entre ellas se encuentran la ubicación geográfica del emplazamiento, la época del año, la duración de los días, las condiciones atmosféricas y la orientación e inclinación de los módulos fotovoltaicos.
+La energía disponible para generación fotovoltaica no depende únicamente de la presencia del Sol. Su magnitud varía en función de la ubicación geográfica del emplazamiento, la época del año, las condiciones atmosféricas y la geometría del sistema de captación, particularmente la orientación y la inclinación de los módulos fotovoltaicos.
 
-Por esta razón, la energía aprovechable para generación fotovoltaica no puede definirse mediante un único parámetro ni mediante una medición aislada. Resulta necesario desarrollar una secuencia ordenada de cálculos que permita transformar la información climática disponible en una estimación confiable de la irradiación incidente sobre el plano de captación.
+Por este motivo, la información meteorológica disponible debe ser procesada mediante una secuencia de cálculos astronómicos, atmosféricos y geométricos que permitan estimar la energía efectivamente incidente sobre el plano de captación. Este procedimiento transforma los datos climáticos de partida en una magnitud energética representativa de las condiciones reales de funcionamiento del sistema.
 
-El resultado final del presente estudio corresponde a la irradiación total disponible sobre el plano de captación fotovoltaico, expresada en kilovatios-hora por metro cuadrado por día. Este parámetro constituye posteriormente la base para el dimensionamiento energético del sistema y para la estimación de la producción eléctrica esperada.
+El resultado del estudio corresponde a la irradiación total media diaria sobre el plano de captación fotovoltaico, expresada en kilovatios-hora por metro cuadrado por día. Este parámetro constituye la condición de borde energética utilizada posteriormente para el dimensionamiento del sistema y para la estimación de la producción eléctrica desarrollada en las memorias posteriores del proyecto.
 
 # Datos de diseño
 
-La ubicación geográfica del proyecto constituye el punto de partida de todo el análisis.
+La determinación de la irradiación disponible sobre el plano de captación requiere definir previamente las condiciones geográficas, geométricas y ambientales del proyecto.
 
-La posición del emplazamiento sobre la superficie terrestre determina la trayectoria aparente del Sol a lo largo del año y, en consecuencia, la cantidad de energía disponible para una instalación fotovoltaica.
+La ubicación del emplazamiento establece las condiciones astronómicas que gobiernan la trayectoria aparente del Sol a lo largo del año, mientras que la orientación y la inclinación de los módulos determinan la fracción de radiación que finalmente incide sobre la superficie de captación.
 
-Asimismo, la orientación y la inclinación de los módulos influyen directamente sobre la cantidad de radiación que finalmente puede ser captada y convertida en energía eléctrica.
-
-Para el desarrollo de la presente memoria de cálculo se adoptan los parámetros de diseño y ubicación indicados a continuación.
+Los parámetros presentados en este apartado constituyen los datos de entrada adoptados para todos los cálculos desarrollados en la presente memoria.
 
 ## Emplazamiento
 
@@ -28,31 +36,40 @@ La instalación objeto de análisis corresponde a:
 * **Provincia / Estado:** @@PROVINCE@@
 * **País:** @@COUNTRY@@
 
-El emplazamiento se encuentra localizado en una región con condiciones climáticas aptas para aplicaciones fotovoltaicas de generación distribuida.
+El emplazamiento se encuentra localizado en una región con condiciones aptas para el aprovechamiento del recurso solar mediante sistemas fotovoltaicos.
 
 @@SITE_FIGURE@@
 
+La ubicación general del proyecto permite contextualizar el entorno geográfico considerado en los análisis desarrollados en los apartados siguientes.
+
 ## Ubicación geográfica
 
-La ubicación geográfica constituye el conjunto de coordenadas de referencia utilizado para todos los cálculos astronómicos y energéticos desarrollados en la presente memoria. A continuación, se detallan los parámetros del emplazamiento:
+La ubicación geográfica del emplazamiento define el sistema de referencia utilizado para los cálculos astronómicos y energéticos desarrollados en esta memoria. A partir de estas coordenadas se determinan parámetros fundamentales como la declinación solar, la duración del día, los ángulos horarios y la irradiación extraterrestre.
+
+Los parámetros adoptados para el emplazamiento son los siguientes:
 
 * **Latitud $(\phi)$:** $@@LATITUDE@@^\circ (\text{@@LATITUDE_DMS@@})$
 * **Longitud $(L_{loc})$:** $@@LONGITUDE@@^\circ \text{ } (\text{@@LONGITUDE_DMS@@})$
 * **Meridiano estándar $(L_{ref})$:** $@@STANDARD_MERIDIAN@@^\circ \text{ } (\text{@@TIME_ZONE@@})$
 * **Altitud sobre el nivel del mar:** $\approx @@ALTITUDE@@\;m$
 
+Estos parámetros permanecen constantes durante todo el desarrollo del cálculo y constituyen la base geométrica del modelo adoptado.
+
 ## Configuración del campo fotovoltaico
 
-Para el cálculo de la irradiación sobre el plano inclinado se adoptan los parámetros geométricos y condiciones de entorno que se detallan a continuación.
+Además de las condiciones geográficas del emplazamiento, la irradiación captada depende de la geometría del plano receptor y de las características del entorno inmediato.
 
-Estos valores definen la orientación y la configuración física consideradas en todos los cálculos desarrollados en la presente memoria.
+Para el cálculo de la irradiación sobre el plano inclinado se adoptan los siguientes parámetros de diseño:
 
 - **Inclinación del plano $(\beta)$:** $@@TILT@@^\circ \text{ } (\text{adoptada por criterio estructural / viento})$
 - **Acimut del plano $(A)$:** $@@AZIMUTH@@^\circ @@AZIMUTH_CARDINAL@@ (\gamma \text{=} @@AZIMUTH_DUFFIE@@^\circ \text{en convención Duffie–Beckman})$
 - **Albedo del terreno $(\rho)$:** $@@ALBEDO@@ \text{ } (\text{superficie estándar de suelo natural / pavimento})$
+
 @@CLAUSE_MOUNT_HEIGHT@@
 
-La disposición en planta del campo fotovoltaico y su orientación respecto del Norte geográfico se ilustran en la siguiente Figura.
+La orientación adoptada define la dirección de observación del plano de captación respecto del Norte geográfico y condiciona la cantidad de radiación directa interceptada a lo largo del año.
+
+La disposición en planta del campo fotovoltaico y la referencia angular utilizada en esta memoria se ilustran en la siguiente figura.
 
 ![](./assets/azimuth_plane.png){ width=65% }
 
@@ -66,15 +83,19 @@ Figura @@FIG_AZIMUTH@@. Acimut del plano de captación respecto del Norte geogr�
 
 ## Parámetros físicos
 
-La constante solar representa el flujo energético medio procedente del Sol medido fuera de la atmósfera terrestre y constituye uno de los parámetros fundamentales de los modelos de cálculo adoptados.
+La constante solar representa el flujo energético medio procedente del Sol medido fuera de la atmósfera terrestre y constituye uno de los parámetros fundamentales de los modelos de cálculo empleados en la presente memoria.
 
 - **Constante solar $(G_{sc})$:** $@@SOLAR_CONSTANT_W@@\;W/m^2$ $(@@SOLAR_CONSTANT_KW@@\;kW/m^2)$
 
-Se adopta el valor de $@@SOLAR_CONSTANT_W@@\;W/m^2$ (Duffie y Beckman, 2013), coherente con el empleado en la formulación de las correlaciones de Collares-Pereira y Rabl y de Liu y Jordan utilizadas en la presente memoria. En la ecuación de irradiación extraterrestre se emplea en la forma $G_{sc} = @@SOLAR_CONSTANT_KW@@\;kW/m^2$, de modo que el resultado se obtiene directamente en $kWh/m^2\cdot\text{día}$.
+Se adopta el valor de $@@SOLAR_CONSTANT_W@@\;W/m^2$ (Duffie y Beckman, 2013), en concordancia con las correlaciones y modelos utilizados en los cálculos posteriores. En las ecuaciones energéticas se emplea la expresión equivalente $G_{sc} = @@SOLAR_CONSTANT_KW@@\;kW/m^2$, lo que permite obtener directamente los resultados en $\text{kWh/m}^2\cdot\text{día}$.
+
+Este parámetro interviene exclusivamente en la determinación de la irradiación extraterrestre, que constituye la referencia física para la caracterización atmosférica posterior.
 
 ## Fuente de información meteorológica
 
 @@CLAUSE_SOURCE_ORIGIN@@
+
+La caracterización energética del emplazamiento requiere disponer de información representativa del recurso solar disponible a largo plazo. Para ello se adopta una base meteorológica que proporciona valores medios mensuales de irradiación global horizontal obtenidos a partir de registros históricos y modelos climáticos validados.
 
 La herramienta entrega la irradiación acumulada mensual en $\text{kWh/m}^2\cdot\text{mes}$; el valor medio diario de cada mes se obtiene dividiendo dicho acumulado por la cantidad de días calendario correspondientes (considerando @@FEBRUARY_DAYS@@ días para febrero).
 
@@ -82,7 +103,7 @@ La herramienta entrega la irradiación acumulada mensual en $\text{kWh/m}^2\cdot
 
 @@CLAUSE_SOURCE_PROCESSING@@
 
-Estos valores constituyen la información meteorológica de partida empleada en los cálculos posteriores de caracterización atmosférica y transposición al plano inclinado.
+Los valores resultantes constituyen la condición meteorológica de partida para todos los cálculos posteriores de caracterización atmosférica y transposición al plano inclinado.
 
 La distribución mensual adoptada para la presente memoria se presenta a continuación.
 
@@ -98,9 +119,11 @@ La irradiación horizontal de @@DATA_SOURCE@@ supera en @@GHI_DIFF_ANNEX_PCT@@ %
 
 # Metodología general de cálculo
 
-La energía finalmente aprovechable por un sistema fotovoltaico no se obtiene directamente a partir de los datos climáticos disponibles.
+La irradiación disponible sobre el plano de captación no puede obtenerse directamente a partir de los datos meteorológicos de entrada.
 
-En primer lugar debe caracterizarse el movimiento aparente del Sol respecto de la Tierra. Posteriormente se determina la energía disponible fuera de la atmósfera, se evalúa la energía que efectivamente atraviesa la atmósfera terrestre y finalmente se corrigen los resultados de acuerdo con la orientación e inclinación reales de los módulos fotovoltaicos.
+La determinación del recurso requiere integrar sucesivamente modelos astronómicos, atmosféricos y geométricos que permitan transformar la irradiación global horizontal suministrada por la fuente climática en irradiación efectiva sobre el plano real de los módulos fotovoltaicos.
+
+El procedimiento adoptado reproduce la secuencia física seguida por la radiación solar desde su ingreso a la atmósfera terrestre hasta su incidencia sobre la superficie de captación.
 
 ## Secuencia general
 
@@ -112,15 +135,15 @@ La secuencia de cálculo adoptada es la siguiente:
 Figura @@FIG_SEQUENCE@@. Diagrama de secuencia para la determinación de la irradiación en el plano de captación.
 :::
 
-La secuencia anterior muestra la dependencia existente entre las variables empleadas durante el estudio.
+La secuencia anterior muestra la relación existente entre las principales variables del modelo y el orden en que cada una interviene durante el cálculo.
 
-Cada parámetro se obtiene a partir de los resultados anteriormente calculados hasta alcanzar finalmente la determinación de la irradiación total disponible sobre el plano de captación fotovoltaico.
+A partir de los datos geográficos y meteorológicos iniciales se determinan progresivamente los parámetros astronómicos, la caracterización atmosférica y los factores de transposición necesarios para obtener la irradiación total sobre el plano de captación fotovoltaico.
 
 ## Variables empleadas
 
-A lo largo de los cálculos desarrollados en los apartados siguientes se emplean diversas variables astronómicas, atmosféricas y geométricas.
+Los apartados siguientes utilizan variables astronómicas, meteorológicas y geométricas ampliamente empleadas en ingeniería solar.
 
-Con el fin de facilitar la lectura del documento y la interpretación de las ecuaciones, se resumen a continuación los símbolos utilizados, su significado físico y las unidades correspondientes.
+Con el fin de facilitar la lectura de las ecuaciones y la interpretación de los resultados, se resumen a continuación los símbolos utilizados, su significado físico y las unidades correspondientes.
 
 | **Símbolo** | **Descripción** | **Unidad** |
 |----------|----------|----------|
@@ -150,11 +173,13 @@ Con el fin de facilitar la lectura del documento y la interpretación de las ecu
 | $\bar R$ | Factor global de transposición | - |
 | $\bar{H}_{T}$ | Irradiación sobre plano inclinado | kWh/m²·día |
 
+La nomenclatura anterior se mantiene de forma consistente a lo largo de toda la memoria con el objeto de facilitar la trazabilidad entre ecuaciones, tablas y resultados.
+
 ## Modelos matemáticos adoptados
 
-El procedimiento de cálculo desarrollado en la presente memoria combina modelos astronómicos, meteorológicos y geométricos ampliamente aceptados en la literatura especializada.
+La determinación de la irradiación sobre el plano de captación combina modelos astronómicos, meteorológicos y geométricos ampliamente aceptados en la literatura especializada.
 
-Cada formulación se emplea para una etapa específica del cálculo, según se resume a continuación.
+Cada formulación cumple una función específica dentro de la secuencia de cálculo y se emplea exclusivamente en la etapa para la cual fue desarrollada y validada.
 
 | **Modelo** | **Aplicación en la presente memoria** |
 |-----------|-----------|
@@ -165,42 +190,38 @@ Cada formulación se emplea para una etapa específica del cálculo, según se r
 | **Liu y Jordan (1963)** | Descomposición difusa y modelo isotrópico de transposición al plano inclinado. |
 | **Integración horaria propia** | Determinación del factor geométrico de transposición para acimuts distintos de cero. |
 
-Cada uno de los modelos anteriores ha sido ampliamente validado en la bibliografía especializada y constituye parte de las metodologías tradicionalmente utilizadas en ingeniería fotovoltaica.
+Los modelos anteriores constituyen metodologías de referencia en ingeniería solar y permiten desarrollar una evaluación coherente del recurso energético disponible sobre el plano de captación fotovoltaico.
 
 # Desarrollo del cálculo
 
 ## Geometría solar y movimiento aparente del Sol
 
-La geometría solar constituye la base física sobre la cual se desarrolla todo el análisis energético del recurso solar.
+La geometría solar constituye la base física de todos los cálculos desarrollados en la presente memoria.
 
-La Tierra no mantiene una posición constante respecto al Sol durante el año. Como consecuencia de su movimiento de traslación y de la inclinación de su eje de rotación, la posición aparente del Sol varía continuamente, modificando la duración de los días, la altura solar y la cantidad de energía disponible sobre la superficie terrestre.
+La posición aparente del Sol respecto de un punto determinado de la superficie terrestre varía continuamente como consecuencia de la combinación entre la rotación de la Tierra sobre su eje y su movimiento de traslación alrededor del Sol. Estos fenómenos modifican la altura solar, la duración del día y la energía disponible en cada época del año.
 
-Este fenómeno es el responsable de las estaciones del año y explica las variaciones estacionales observadas en la disponibilidad del recurso solar.
-
-La correcta caracterización de estos fenómenos permite estimar con precisión la energía disponible para aplicaciones fotovoltaicas.
+La correcta descripción de estas variaciones permite cuantificar las condiciones de irradiación que posteriormente serán utilizadas en la caracterización atmosférica y en la transposición hacia el plano de captación fotovoltaico.
 
 ### Días medios representativos
 
-La evaluación mensual del recurso solar no requiere el análisis individual de todos los días del año.
+La evaluación mensual del recurso solar se realiza mediante días medios representativos, evitando la necesidad de calcular individualmente cada uno de los días del año.
 
-Para representar adecuadamente el comportamiento medio de cada mes se utilizan los días medios representativos propuestos por Klein (1977), los cuales permiten reproducir con precisión suficiente las condiciones promedio de cada período mensual.
+Para ello se adoptan los días medios propuestos por Klein (1977), los cuales permiten representar adecuadamente las condiciones promedio de cada mes mediante un único día equivalente.
 
-La aplicación de este criterio conduce a la selección de un día representativo para cada mes calendario, expresado tanto como fecha convencional como mediante su correspondiente número juliano.
-
-Los valores adoptados para el presente estudio se presentan a continuación.
+Los valores empleados en la presente memoria se presentan a continuación.
 
 | **Concepto** | **Ene** | **Feb** | **Mar** | **Abr** | **May** | **Jun** | **Jul** | **Ago** | **Sep** | **Oct** | **Nov** | **Dic** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Día medio** | @@ROW_MEAN_DAY@@ |
 | **$n$** | @@ROW_DAY_NUMBER@@ |
 
-Los valores anteriores representan los días julianos equivalentes utilizados para todos los cálculos astronómicos posteriores.
+Los valores anteriores corresponden a los días julianos representativos utilizados en todos los cálculos astronómicos desarrollados en los apartados siguientes.
 
 ### Declinación solar
 
-La declinación solar representa el desplazamiento angular aparente del Sol respecto al plano ecuatorial terrestre.
+La declinación solar representa la posición angular aparente del Sol respecto del plano ecuatorial terrestre.
 
-Este parámetro describe la posición relativa de la Tierra respecto al Sol durante el año y constituye una de las variables fundamentales para el cálculo de la geometría solar.
+Este parámetro describe la variación estacional de la geometría Sol-Tierra y constituye una de las variables fundamentales para la determinación de la trayectoria solar.
 
 Se calcula mediante la expresión propuesta por Cooper (1969):
 
@@ -213,9 +234,11 @@ Donde:
 
 ### Ángulo horario de puesta del Sol
 
-El ángulo horario de puesta del Sol representa el desplazamiento angular existente entre el mediodía solar y el instante de ocaso.
+La duración del período diurno depende del instante en que el Sol cruza el horizonte al final de cada día.
 
-A partir de este parámetro es posible determinar la duración efectiva del día y la energía extraterrestre disponible.
+Dicha condición se expresa mediante el ángulo horario de puesta del Sol, definido como el desplazamiento angular existente entre el mediodía solar y el instante de ocaso.
+
+Su valor se obtiene mediante:
 
 $$ \omega_{s} = \arccos ( -\tan\phi \cdot \tan\delta ) \quad [^\circ] $$
 
@@ -224,6 +247,8 @@ Donde:
 - **$\omega_{s}$:** ángulo horario de puesta del Sol.
 - **$\phi$:** latitud geográfica.
 - **$\delta$:** declinación solar.
+
+Este parámetro interviene posteriormente en el cálculo de la duración del día y de la irradiación extraterrestre.
 
 ### Duración teórica del día
 

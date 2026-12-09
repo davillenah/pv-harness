@@ -17,6 +17,7 @@ class Parameters:
     grid: object
     load: object
     text: dict
+    posts: object = None  # the posts under the tables, only when the user declares them
 
 
 def grid_profile(reader):
@@ -39,10 +40,35 @@ def _source(reader):
     return {SOURCE_KEY: value}
 
 
+SECTION_KINDS = {"circular": ("diameter_m",), "square": ("side_m",), "rectangular": ("width_m", "height_m")}
+
+
+def posts_declaration(reader):
+    """The declared posts as published: where they stand along a table, how deep they are buried and their section.
+
+    Nothing is calculated or completed: a post that is not declared is not drawn, and the declaration carries its source."""
+    offsets = reader.raw("along_offsets_m")
+    if not isinstance(offsets, list) or not offsets or not all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) for v in offsets):
+        raise ParameterError("design-basis.posts.along_offsets_m: expected a list of numbers (metres from the centre of the table)")
+    kind = reader.text("section")
+    if kind not in SECTION_KINDS:
+        raise ParameterError(f"design-basis.posts.section: use one of {', '.join(SECTION_KINDS)}")
+    source = reader.text("source").strip()
+    if not source or len(source) > MAX_SOURCE or "@@" in source:
+        raise ParameterError(f"design-basis.posts.source must be a text of 1 to {MAX_SOURCE} characters")
+    data = {"along_offsets_m": [float(v) for v in offsets], "embedment_m": reader.number("embedment_m", 0), "section": kind,
+            **{name: reader.number(name, 0.001) for name in SECTION_KINDS[kind]}}
+    if reader.raw("wall_m", None) is not None:
+        data["wall_m"] = reader.number("wall_m", 0.0005)
+    return data
+
+
 def parse(raw):
     root = ParameterReader(raw, "design-basis")
     return Parameters(basis.geometry(root.section("geometry")), basis.conditions(root.section("conditions")),
                       root.text("country") if root.raw("country", None) else None,
                       grid_profile(root.section("grid")) if root.raw("grid", None) else None,
                       basis.load(root.section("load")) if root.raw("load", None) else None,
-                      root.raw("output_text", {}))
+                      root.raw("output_text", {}),
+                      posts_declaration(root.section("posts")) if root.raw("posts", None) else None)

@@ -307,3 +307,49 @@ class FollowingModulesTest(unittest.TestCase):
         p = module.parse(raw())
         published = {o.name: o.value for o in module.outputs(p, module.compute(p, ModuleTest.requirements))}
         self.assertAlmostEqual(published["layout.dc_power"], published["layout.module_count"] * 0.5)
+
+
+class StowDirectionTest(unittest.TestCase):
+    """The side a stowed tracker faces is data of the project: declared, never assumed nor deduced."""
+
+    def test_it_is_not_declared_by_default_and_nothing_is_assumed(self):
+        self.assertIsNone(parameters.parse(raw()).stow_direction)
+        self.assertIsNone(parameters.parse(raw(stow_direction=None)).stow_direction)
+
+    def test_east_and_west_are_accepted_as_declared(self):
+        for side in ("east", "west"):
+            self.assertEqual(parameters.parse(raw(stow_direction=side)).stow_direction, side)
+
+    def test_the_same_angle_with_either_side_is_two_declarations(self):
+        self.assertNotEqual(parameters.parse(raw(stow_direction="east")).stow_direction,
+                            parameters.parse(raw(stow_direction="west")).stow_direction)
+
+    def test_other_values_are_refused(self):
+        for value in ("north", "South", "", 1, True):
+            with self.subTest(value=value), self.assertRaises(ParameterError):
+                parameters.parse(raw(stow_direction=value))
+
+    def test_a_direction_without_its_angle_is_refused(self):
+        data = raw(stow_direction="east")
+        del data["stow_angle_deg"]
+        with self.assertRaisesRegex(ParameterError, "stow_angle_deg"):
+            parameters.parse(data)
+
+    def test_an_east_west_axis_has_no_east_or_west_side(self):
+        for azimuth in (90, 270):
+            with self.subTest(azimuth=azimuth), self.assertRaisesRegex(ParameterError, "east-west"):
+                parameters.parse(raw(stow_direction="east", axis_azimuth_deg=azimuth))
+        self.assertIsNone(parameters.parse(raw(axis_azimuth_deg=90)).stow_direction)
+
+    def test_declaring_it_does_not_publish_geometry_yet(self):
+        # the placements need more than the side (where the drive stands along a tracker); nothing is published without it
+        def names(**changes):
+            module, p, results = ModuleTest().run_module(**changes)
+            return [o.name for o in module.outputs(p, results)]
+        self.assertEqual(names(), names(stow_direction="east"))
+        self.assertNotIn("layout.placements", names(stow_direction="east"))
+        self.assertNotIn("layout.high_edge_rise", names(stow_direction="west"))
+
+    def test_the_input_schema_knows_the_property(self):
+        schema = json.loads((ROOT / "schemas" / "inputs" / "tracker-geometry.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["stow_direction"]["enum"], ["east", "west"])

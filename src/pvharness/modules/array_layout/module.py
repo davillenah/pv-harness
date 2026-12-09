@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from pvharness.contracts.envelope import Output
+from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.array_layout import context, domain, figures, parameters, plan, record
 from pvharness.modules.array_layout.presenter import Presenter
@@ -73,7 +74,20 @@ class ArrayLayoutModule(Module):
     def blockers(self, p, results):
         others = [z.name for z in results.plan.zones if z.tilt_deg is not None]
         matters = [p.text["areas"]["other_planes"].format(areas=", ".join(others))] if others else []
-        return matters
+        return matters + self._support_matters(p, results)
+
+    @staticmethod
+    def _support_matters(p, results):
+        """The support drawn in the 3D model governs: a layout that does not reproduce it is an open matter."""
+        c, count = results.context, results.plan.count
+        found = []
+        for key, wanted, got in (("count", c.support_count, count), ("tilt", c.support_tilt, c.tilt)):
+            if wanted is not None and abs(wanted - got) > 1e-6 * max(1, abs(wanted)) + (0.01 if key == "tilt" else 0):
+                wording = p.text["areas"].get("support_mismatch")
+                if wording is None:
+                    raise ParameterError("array-layout.output_text.areas.support_mismatch: wording of the open matter is missing")
+                found.append(wording.format(what=key, support=wanted, layout=got))
+        return found
 
     def warnings(self, p, results):
         if not results.plan.user_defined:

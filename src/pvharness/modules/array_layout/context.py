@@ -16,6 +16,8 @@ class Context:
     geometry: Geometry
     module: PvModule
     model: str
+    support_count: object = None  # panels of the support the 3D model closed, when it is published
+    support_tilt: object = None
 
 
 def build(requirements):
@@ -26,4 +28,5 @@ def build(requirements):
     module = PvModule(requirements["pv_module.length"], requirements["pv_module.width"],
                       requirements["pv_module.power"])
     return Context(requirements["array.tilt"], requirements["array.azimuth"], requirements["site.latitude"],
-                   requirements["site.longitude"], geometry, module, requirements["pv_module.model"])
+                   requirements["site.longitude"], geometry, module, requirements["pv_module.model"],
+                   requirements.get("support.panel_count"), requirements.get("support.panel_tilt"))

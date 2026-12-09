@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pvharness.core.errors import ProjectError
 from pvharness.core.hidden import ensure_internal
-from pvharness.core.project import PROJECT_FILE
+from pvharness.core.project import PROJECT_FILE, Project
 from pvharness.core.questionnaire import FOLDER
 
 MOVED = (PROJECT_FILE, "inputs", "pending-data.md")
@@ -21,7 +21,7 @@ def _move(source, target):
 def migrate(directory):
     """Returns what was moved, as paths relative to the project. Nothing is overwritten and nothing is lost."""
     directory = Path(directory)
-    if not (directory / PROJECT_FILE).is_file():
+    if not Project.has_visible_document(directory):
         raise ProjectError(f"{directory}: no {PROJECT_FILE} in view; there is nothing to migrate")
     hidden, moved = ensure_internal(directory), []
     for name in MOVED:

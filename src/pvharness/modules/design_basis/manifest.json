@@ -11,7 +11,7 @@
   },
   "installation": {"wording": {"mounting": ["existing-structure", "ground"]}},
   "requires": [],
-  "may_omit": ["load.profile", "grid.profile", "grid.country"],
+  "may_omit": ["load.profile", "grid.profile", "grid.country", "structure.posts"],
   "optional": ["site.latitude", "array.azimuth"],
-  "publishes": ["structure.geometry", "design.conditions", "load.profile", "grid.profile", "grid.country"]
+  "publishes": ["structure.geometry", "design.conditions", "load.profile", "grid.profile", "grid.country", "structure.posts"]
 }

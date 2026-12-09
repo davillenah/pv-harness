@@ -1,3 +1,13 @@
+<!--
+Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
+
+- Enfoque único: Cada sección debe responder a una sola pregunta o cumplir una única función dentro del texto.
+- Estilo y tono: Mantener una redacción técnica en tercera persona.
+- Cohesión y recursos visuales: Incluir transiciones fluidas entre secciones e integrar de forma orgánica tablas, esquemas, figuras e imágenes.
+- Legibilidad: Lograr una lectura natural y continua sin perder el rigor técnico.
+- Formato de salida: Entregar el resultado en sintaxis Markdown listo para Zettlr, conservando intactos todos los marcadores, etiquetas y referencias originales.
+-->
+
 # Introducción
 
 El presente documento reúne los equipos, materiales y cables del sistema fotovoltaico definido en las memorias de cálculo, como base para la cotización y la compra.

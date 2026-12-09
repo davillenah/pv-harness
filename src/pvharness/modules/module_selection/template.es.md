@@ -1,11 +1,11 @@
 <!--
-Analiza lo siguiente buscando contraindicaciones, contradicciones, duplicados, redundancias.
+Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
 
-Optimalizo para que cada item/seccion, responda exactamente una funcionalidad.
-
-El documento es para Seleccionar Modulos Fotovoltaicos
-
-La idea principal es seleccionar el conjunto de modulos que generen mayor energia colectiva, para esto se debe evaluar la configuracion fisica sea en configuracion longitudinal (Portrait) o transversal (Landscape).
+- Enfoque único: Cada sección debe responder a una sola pregunta o cumplir una única función dentro del texto.
+- Estilo y tono: Mantener una redacción técnica en tercera persona.
+- Cohesión y recursos visuales: Incluir transiciones fluidas entre secciones e integrar de forma orgánica tablas, esquemas, figuras e imágenes.
+- Legibilidad: Lograr una lectura natural y continua sin perder el rigor técnico.
+- Formato de salida: Entregar el resultado en sintaxis Markdown listo para Zettlr, conservando intactos todos los marcadores, etiquetas y referencias originales.
 -->
 
 # Introducción

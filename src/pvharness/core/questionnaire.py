@@ -9,10 +9,10 @@ import re
 from datetime import date
 
 from pvharness.core.errors import QuestionnaireError
-from pvharness.core.project import home
-from pvharness.core.storage import read_json, write_json, write_text
+from pvharness.core.project import QUESTIONNAIRE_FOLDER, Project
+from pvharness.core.storage import read_json
 
-FOLDER = "questionnaire"
+FOLDER = QUESTIONNAIRE_FOLDER  # kept for those who import it; Project owns the name
 QUESTIONS, ANSWERS, APPLIED, NOTES = "questions.json", "answers.json", "applied.json", "notes.json"
 TYPES = ("number", "text", "choice", "list", "note")
 OPEN, APPLIED_STATUS = "open", "applied"
@@ -62,7 +62,13 @@ def _clean(raw):
 
 
 def _directory(project_directory):
-    return home(project_directory) / FOLDER
+    return Project.questionnaire_directory(project_directory)
+
+
+def recorded(project_directory):
+    """The questions recorded for a project (None when it has none) and its saved answers: what ``show`` reports."""
+    path = _directory(project_directory) / QUESTIONS
+    return (read_json(path) if path.is_file() else None), _saved_answers(project_directory)
 
 
 def _load_questions(project_directory):
@@ -83,7 +89,7 @@ def _walk(node, keys, path):
 def _locate(project_directory, path):
     """Input file, its content, the container of the value and its key, for ``module.section.name``."""
     module, *keys = path.split(".")
-    file = home(project_directory) / "inputs" / f"{module}.json"
+    file = Project.inputs_file(project_directory, module)
     if not keys or not file.is_file():
         raise QuestionnaireError(f"{path}: use <module>.<value path> of an input file of the project")
     data = read_json(file)
@@ -104,9 +110,8 @@ def add(project_directory, raw_questions):
     known = {q["id"]: q for q in _load_questions(project_directory)}
     for question in cleaned:
         known[question["id"]] = question
-    folder = _directory(project_directory)
-    write_json(folder / QUESTIONS, list(known.values()))
-    write_text(folder / ".gitignore", KEEP_OUT)
+    Project.write_questionnaire(project_directory, QUESTIONS, list(known.values()))
+    Project.write_questionnaire_text(project_directory, ".gitignore", KEEP_OUT)
     return [q["id"] for q in cleaned]
 
 
@@ -146,8 +151,15 @@ def _assign(data, path, value):
     container[int(keys[-1]) if isinstance(container, list) else keys[-1]] = value
 
 
-def apply(project_directory):
-    """Copy the saved answers into the inputs, after checking all of them. Returns the ids applied."""
+def apply(project_directory, given_answers=None):
+    """Copy the saved answers into the inputs, after checking all of them. Returns the ids applied.
+
+    ``given_answers`` are the answers of whoever collected them: they are saved first as this project's answers, so the
+    collector never writes inside the hidden folder."""
+    if given_answers is not None:
+        if not isinstance(given_answers, dict):
+            raise QuestionnaireError("the answers must be an object of question id and answer")
+        Project.write_questionnaire(project_directory, ANSWERS, given_answers)
     answers = _saved_answers(project_directory)
     questions = {q["id"]: q for q in _load_questions(project_directory)}
     unknown = sorted(set(answers) - set(questions))
@@ -161,22 +173,22 @@ def apply(project_directory):
             notes[identifier] = value
             continue
         file = _locate(project_directory, path)[0]
-        _assign(files.setdefault(file, read_json(file)), path, value)
+        _assign(files.setdefault(path.split(".")[0], read_json(file)), path, value)
     return _store(project_directory, questions, given, files, notes)
 
 
 def _store(project_directory, questions, given, files, notes):
-    for file, data in files.items():
-        write_json(file, data)
+    for module_id, data in files.items():
+        Project.write_inputs(project_directory, module_id, data)
     folder = _directory(project_directory)
     if notes:
         kept = read_json(folder / NOTES) if (folder / NOTES).is_file() else {}
-        write_json(folder / NOTES, {**kept, **notes})
+        Project.write_questionnaire(project_directory, NOTES, {**kept, **notes})
     for identifier in given:
         questions[identifier]["status"] = APPLIED_STATUS
-    write_json(folder / QUESTIONS, list(questions.values()))
+    Project.write_questionnaire(project_directory, QUESTIONS, list(questions.values()))
     history = read_json(folder / APPLIED) if (folder / APPLIED).is_file() else []
-    write_json(folder / APPLIED, history + [{"date": date.today().isoformat(), "answers": given}])
+    Project.write_questionnaire(project_directory, APPLIED, history + [{"date": date.today().isoformat(), "answers": given}])
     return list(given)
 
 

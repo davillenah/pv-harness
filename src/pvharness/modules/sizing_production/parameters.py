@@ -67,7 +67,10 @@ def parse(raw):
     root = ParameterReader(raw, "sizing-production")
     losses, thermal = root.section("losses"), root.section("thermal")
     uncertainty, degradation, use = root.section("uncertainty"), root.section("degradation"), root.section("use")
-    exceedance = tuple((str(name), float(z)) for name, z in root.raw("exceedance"))
+    try:
+        exceedance = tuple((str(name), float(z)) for name, z in root.raw("exceedance"))
+    except (TypeError, ValueError) as error:
+        raise ParameterError("sizing-production.exceedance: a list of [name, z] pairs") from error
     if "P90" not in dict(exceedance):
         raise ParameterError("sizing-production.exceedance: P90 is required")
     years = degradation.integer("years", 1, 60)
