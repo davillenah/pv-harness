@@ -31,7 +31,9 @@
     "thermal": "Thermal withstand of the feeder ($S \\geq \\sqrt{I^2t}/k$)",
     "selectivity": "Total selectivity with the head breaker ($I_k \\leq I_s$)",
     "fill": "Raceway fill (the most loaded one)",
-    "response": "Response time of the export control"
+    "response": "Response time of the export control",
+    "risk": "Risk of loss of human life by lightning ($R_1 \\leq R_T$)",
+    "separation": "Separation distance of the external LPS ($s \\leq$ existing distance)"
   },
   "status": {
     "pass": "PASS",
@@ -155,5 +157,37 @@
     ],
     "pass": "**The control response time meets the required one; it is tested at commissioning.**",
     "fail": "**The control response time exceeds the required one: another controller must be chosen.**"
+  },
+  "lightning": {
+    "text": "The risk of loss of human life by lightning $R_1$ is assessed according to IEC 62305-2 for the structure that holds the generator ({length} × {width} m, {height} m high), taken as a single zone, with the ground flash density $N_G$ = {ng} flashes/km²·year ({source}). For a structure without risk of explosion and whose internal systems do not endanger life, $R_1 = R_A + R_B + R_U + R_V$: $N_D = N_G A_D C_D 10^{{-6}}$ with $A_D = LW + 2(3H)(L+W) + \\pi(3H)^2$; $N_L = N_G A_L C_I C_E C_T 10^{{-6}}$ with $A_L = 40 L_L$ and $L_L$ = {line} m; $R_A = N_D P_{{TA}} P_B L_A$, $R_B = N_D P_B L_B$, $R_U = N_L P_{{TU}} P_{{EB}} P_{{LD}} C_{{LD}} L_U$, $R_V = N_L P_{{EB}} P_{{LD}} C_{{LD}} L_V$; $L_A = L_U = r_t L_T f$ and $L_B = L_V = r_p r_f h_z L_F f$, with the share of persons and time $f = (n_z/n_t)(t_z/8760)$ = {occupancy}. The tolerable risk is {limit_basis}.",
+    "limit_typical": "the typical value of the standard for the loss of human life",
+    "limit_declared": "the value declared by the owner, stricter than the typical one of the standard",
+    "headers": [
+      "Quantity",
+      "Symbol",
+      "Value"
+    ],
+    "rows": {
+      "ad": "Equivalent collection area",
+      "nd": "Dangerous events by flashes to the structure [1/year]",
+      "nl": "Dangerous events by flashes to the line [1/year]",
+      "ra": "Component of touch and step voltages",
+      "rb": "Component of physical damage (flash to the structure)",
+      "ru": "Component of touch voltages (flash to the line)",
+      "rv": "Component of physical damage (flash to the line)",
+      "r1": "Risk of loss of human life",
+      "rt": "Tolerable risk"
+    },
+    "pass": "**The risk $R_1$ does not exceed the tolerable one: with the declared measures the structure is protected against the loss of human life.**",
+    "fail": "**The risk $R_1$ exceeds the tolerable one: protection measures must be adopted (external lightning protection system, bonding with surge protective devices, measures against touch voltages) and the assessment repeated.**",
+    "no_lps": "No external lightning protection system is declared, so the separation distance does not apply.",
+    "separation": "With the external lightning protection system of class {lps} and {n} down conductors, the separation distance according to IEC 62305-3 is $s = k_i k_c / k_m \\cdot l$ = {s} m, with $l$ = {length} m to the nearest bonding point and insulation by {material}; the existing distance is {clearance} m.",
+    "separation_pass": "**The separation distance is kept.**",
+    "separation_fail": "**The existing distance is below the separation distance: it must be increased or the installation bonded to the protection system.**",
+    "materials": {
+      "air": "air",
+      "solid": "solid material"
+    },
+    "source": "The factors are taken from the tables of IEC 62305-2 and IEC 62305-3 as reproduced by the DEHN Lightning Protection Guide (3rd edition, sections 3.2 and 5.6); it is a secondary source, to be checked against the text of the standard."
   }
 }

@@ -219,6 +219,30 @@
    "sources": [
     "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60364-7-712%7Bed2.0%7Db.pdf"
    ]
+  },
+  {
+   "id": "R-089",
+   "date": "2026-12-10",
+   "topic": "Lightning risk R1 and separation distance (secondary, adopted by the owner)",
+   "question": "Formulas and tables of IEC 62305-2 for the risk of loss of human life R1, and of IEC 62305-3 for the separation distance.",
+   "finding": "DEHN Lightning Protection Guide, 3rd updated edition, section 3.2 (pages 32-45): Rx = Nx Px Lx; ND = NG AD CD 1e-6, AD = LW + 2(3H)(L+W) + pi (3H)^2; NL = NG AL CI CE CT 1e-6, AL = 40 LL (LL = 1000 m when unknown); PA = PTA PB; PU = PTU PEB PLD CLD; PV = PEB PLD CLD; LA = LU = rt LT nz/nt tz/8760; LB = LV = rp rf hz LF nz/nt tz/8760; Tables 3.2.3.1-4 (CD, CI, CT, CE), 3.2.4.1-8 (PTA, PB, PSPD, CLD, PTU, PEB, PLD), 3.2.5.1-5 (rt, rp, rf, hz, LT, LF); R1 = RA + RB + RU + RV for ordinary structures (Figure 3.2.8.1); RT for L1 = 1e-5 (Table 3.2.7.1). Section 5.6 (pages 149-150): s = ki kc / km l; ki I 0.08, II 0.06, III-IV 0.04 (Table 5.6.1); km air 1, solid 0.5; kc simplified 1, 0.66, 0.44 for 1, 2, 3+ down conductors (Table 5.6.2). The owner accepted this secondary source on 2026-12-10, to be checked against the standard later. Used in shared/lightning.py and shared/lightning_sets.json.",
+   "status": "secondary",
+   "sources": [
+    "https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf"
+   ]
+  },
+  {
+   "id": "R-090",
+   "date": "2026-12-10",
+   "topic": "Official previews of IEC 60909-0, 62305-2, 61643-32 and 60947-2",
+   "question": "Do the free official previews hold the voltage factor table, the risk formulas, the U_CPV rule or the selectivity annex?",
+   "finding": "The VDE previews of IEC 60909-0 Ed. 2.0 (16 pages), IEC 62305-2 Ed. 2.0 and 3.0, IEC 61643-32 Ed. 1.0 and IEC 60947-2 Ed. 5.0 hold only the contents and first clauses: Table 1 voltage factor c is on page 22, 9.2.3 selection of U_CPV on page 22, Figure A.2 total selectivity on page 86. The DEHN guide (page 476) states U_CPV must exceed the maximum open-circuit voltage by a factor 1.2 (CLC/TS 50539-12) and I_SCPV is the short-circuit rating of a PV SPD.",
+   "status": "not_found",
+   "sources": [
+    "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60909-0%7Bed2.0%7Db.pdf",
+    "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec62305-2%7Bed3.0%7Db.pdf",
+    "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60947-2%7Bed5.0%7Db.pdf"
+   ]
   }
  ]
 }

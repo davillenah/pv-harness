@@ -258,7 +258,11 @@
       }
     }
   },
-  "earthing": {},
+  "earthing": {
+    "lightning": {
+      "flash_density_source": "invented value of the example, standing for the flash density map"
+    }
+  },
   "ac": {
     "feeder": {
       "conductor": "Copper, XLPE insulation"

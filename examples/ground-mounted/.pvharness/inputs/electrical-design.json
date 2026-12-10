@@ -372,7 +372,44 @@
   "earthing": {
     "earthing_system": "TT",
     "rcd_ma": 30,
-    "touch_voltage_v": 50
+    "touch_voltage_v": 50,
+    "lightning": {
+      "flash_density_km2_year": 2.0,
+      "flash_density_source": "valor inventado del ejemplo, en lugar del mapa de densidad de descargas",
+      "structure": {
+        "length_m": 40,
+        "width_m": 20,
+        "height_m": 2.5
+      },
+      "location": "isolated",
+      "line": {
+        "length_m": 300,
+        "installation": "buried",
+        "type": "low_voltage_or_telecom",
+        "environment": "suburban",
+        "shield": "unshielded_or_shield_not_bonded",
+        "withstand_kv": 4,
+        "connection": "unshielded_buried"
+      },
+      "protection": {
+        "lps": "none",
+        "touch": [
+          "none"
+        ],
+        "touch_line": [
+          "none"
+        ],
+        "bonding": "II"
+      },
+      "zone": {
+        "surface": "agricultural_concrete",
+        "fire_measures": "none",
+        "fire_risk": "fire_low",
+        "special_hazard": "none",
+        "structure_type": "industrial_economic",
+        "occupancy": 0.01
+      }
+    }
   },
   "ac": {
     "feeder": {

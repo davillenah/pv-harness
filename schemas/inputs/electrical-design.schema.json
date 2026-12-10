@@ -840,6 +840,135 @@
     },
     "touch_voltage_v": {
      "type": "number"
+    },
+    "lightning": {
+     "type": "object",
+     "properties": {
+      "flash_density_km2_year": {
+       "type": "number"
+      },
+      "flash_density_source": {
+       "type": "string"
+      },
+      "location": {
+       "type": "string"
+      },
+      "tolerable_r1": {
+       "type": "number"
+      },
+      "structure": {
+       "type": "object",
+       "properties": {
+        "length_m": {
+         "type": "number"
+        },
+        "width_m": {
+         "type": "number"
+        },
+        "height_m": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      },
+      "line": {
+       "type": "object",
+       "properties": {
+        "length_m": {
+         "type": "number"
+        },
+        "installation": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "environment": {
+         "type": "string"
+        },
+        "shield": {
+         "type": "string"
+        },
+        "withstand_kv": {
+         "type": "number"
+        },
+        "connection": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      },
+      "protection": {
+       "type": "object",
+       "properties": {
+        "lps": {
+         "type": "string"
+        },
+        "touch": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "touch_line": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "bonding": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      },
+      "zone": {
+       "type": "object",
+       "properties": {
+        "surface": {
+         "type": "string"
+        },
+        "fire_measures": {
+         "type": "string"
+        },
+        "fire_risk": {
+         "type": "string"
+        },
+        "special_hazard": {
+         "type": "string"
+        },
+        "structure_type": {
+         "type": "string"
+        },
+        "occupancy": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      },
+      "separation": {
+       "type": "object",
+       "properties": {
+        "lps_class": {
+         "type": "string"
+        },
+        "down_conductors": {
+         "type": "integer"
+        },
+        "material": {
+         "type": "string"
+        },
+        "length_m": {
+         "type": "number"
+        },
+        "clearance_m": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
     }
    },
    "additionalProperties": false,

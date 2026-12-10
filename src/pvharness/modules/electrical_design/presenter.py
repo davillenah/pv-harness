@@ -8,6 +8,7 @@ from pvharness.core import language
 from pvharness.core.formatting import compact, number, table_row
 from pvharness.core.storage import read_json
 from pvharness.modules.electrical_design.ac import coordination
+from pvharness.shared import lightning
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,8 @@ def _ac_parameters(results):
 
 def resolved(topic, results):
     """A section leaves the open list once the data its check needs are declared."""
+    if topic == "lightning":
+        return results.has("earthing") and results.of("earthing").parameters.lightning is not None
     p = _ac_parameters(results)
     if p is None:
         return False
@@ -153,10 +156,12 @@ def _fault_checks(solved):
                   "pass" if fault.thermal_ok else "fail", fault.min_section_mm2 / section)]
 
 
-def _scientific(value):
-    """A large positive value as mantissa · 10^exponent, in the notation of the memo."""
+def _scientific(value, decimals=2):
+    """A positive value as mantissa · 10^exponent, in the notation of the memo."""
+    if value <= 0:
+        return "0"
     exponent = math.floor(math.log10(value))
-    return f"{number(value / 10 ** exponent, 2)}·10^{exponent}^"
+    return f"{number(value / 10 ** exponent, decimals)}·10^{exponent}^"
 
 
 def fault_text(results, said):
@@ -185,9 +190,58 @@ def fault_text(results, said):
 
 
 def _earthing_checks(solved, marks):
-    if not solved.results.study.resistance_limit:  # the resistance criterion belongs to TT only
+    found = []
+    if solved.results.study.resistance_limit:  # the resistance criterion belongs to TT only
+        found.append(Check("earthing", "resistance", "-", f"≤ {marks['PE_RA_MAX']} Ω", "site"))
+    return found + _lightning_checks(solved.parameters.lightning)
+
+
+def _tolerable(declared):
+    return declared.tolerable_r1 if declared.tolerable_r1 is not None else lightning.tolerable_r1()
+
+
+def _lightning_checks(declared):
+    if declared is None:
         return []
-    return [Check("earthing", "resistance", "-", f"≤ {marks['PE_RA_MAX']} Ω", "site")]
+    found, limit = lightning.risk(declared), _tolerable(declared)
+    checks = [Check("lightning", "risk", _scientific(found.r1, 1), f"≤ {_scientific(limit, 0)}",
+                    "pass" if found.r1 <= limit else "fail", found.r1 / limit)]
+    s = declared.separation
+    if s is not None:
+        distance = lightning.separation(s.lps_class, s.down_conductors, s.material, s.length_m)
+        checks.append(Check("lightning", "separation", f"{number(distance, 2)} m", f"≤ {number(s.clearance_m, 2)} m",
+                            "pass" if distance <= s.clearance_m else "fail",
+                            distance / s.clearance_m if s.clearance_m else None))
+    return checks
+
+
+def lightning_text(results, said):
+    """Text of the lightning section once its data are declared."""
+    d, w = results.of("earthing").parameters.lightning, said["lightning"]
+    found, limit = lightning.risk(d), _tolerable(d)
+    rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---:|:---:|"]
+    values = (("ad", "$A_D$", f"{number(found.ad_m2, 0)} m²"), ("nd", "$N_D$", _scientific(found.nd, 2)),
+              ("nl", "$N_L$", _scientific(found.nl, 2)), ("ra", "$R_A$", _scientific(found.ra, 2)),
+              ("rb", "$R_B$", _scientific(found.rb, 2)), ("ru", "$R_U$", _scientific(found.ru, 2)),
+              ("rv", "$R_V$", _scientific(found.rv, 2)), ("r1", "$R_1$", _scientific(found.r1, 2)),
+              ("rt", "$R_T$", _scientific(limit, 0)))
+    rows += [table_row(w["rows"][key], symbol, value) for key, symbol, value in values]
+    parts = [w["text"].format(ng=number(d.flash_density, 2), source=d.flash_density_source,
+                              length=number(d.length_m, 1), width=number(d.width_m, 1), height=number(d.height_m, 1),
+                              line=number(d.line_length_m, 0), occupancy=number(d.occupancy, 3),
+                              limit_basis=w["limit_declared" if d.tolerable_r1 is not None else "limit_typical"]),
+             "\n".join(rows), w["pass" if found.r1 <= limit else "fail"]]
+    s = d.separation
+    if s is None:
+        parts.append(w["no_lps"])
+    else:
+        distance = lightning.separation(s.lps_class, s.down_conductors, s.material, s.length_m)
+        parts.append(w["separation"].format(lps=s.lps_class, n=s.down_conductors, material=w["materials"][s.material],
+                                            length=number(s.length_m, 1), s=number(distance, 2),
+                                            clearance=number(s.clearance_m, 2))
+                     + " " + w["separation_pass" if distance <= s.clearance_m else "separation_fail"])
+    parts.append(w["source"])
+    return "\n\n".join(parts)
 
 
 def checks(results, marks):
@@ -243,7 +297,7 @@ class Presenter:
 
     def markers(self):
         opened = {f"OPEN_{topic.upper()}": self.words["open"][topic]["text"] for topic in self.topics}
-        for topic, text in (("short_circuit", fault_text), ("selectivity", selectivity_text),
+        for topic, text in (("short_circuit", fault_text), ("selectivity", selectivity_text), ("lightning", lightning_text),
                             ("raceways", raceways_text), ("communications", communications_text)):
             if topic not in self.topics:
                 opened[f"OPEN_{topic.upper()}"] = text(self.results, self.words)

@@ -31,7 +31,9 @@
     "thermal": "Solicitación térmica del alimentador ($S \\geq \\sqrt{I^2t}/k$)",
     "selectivity": "Selectividad total con la protección de cabecera ($I_k \\leq I_s$)",
     "fill": "Ocupación de las canalizaciones (la más exigida)",
-    "response": "Tiempo de respuesta del control de inyección"
+    "response": "Tiempo de respuesta del control de inyección",
+    "risk": "Riesgo de pérdida de vidas humanas por rayo ($R_1 \\leq R_T$)",
+    "separation": "Distancia de separación del SPCR externo ($s \\leq$ distancia existente)"
   },
   "status": {
     "pass": "CUMPLE",
@@ -155,5 +157,37 @@
     ],
     "pass": "**El tiempo de respuesta del control cumple el exigido; se ensaya en la puesta en servicio.**",
     "fail": "**El tiempo de respuesta del control supera el exigido: debe elegirse otro controlador.**"
+  },
+  "lightning": {
+    "text": "El riesgo de pérdida de vidas humanas por rayo $R_1$ se evalúa según IEC 62305-2 para la estructura que soporta el generador ({length} × {width} m, {height} m de altura), tratada como una única zona, con la densidad de descargas a tierra $N_G$ = {ng} descargas/km²·año ({source}). Para una estructura sin riesgo de explosión y cuyos sistemas internos no ponen en peligro vidas, $R_1 = R_A + R_B + R_U + R_V$: $N_D = N_G A_D C_D 10^{{-6}}$ con $A_D = LW + 2(3H)(L+W) + \\pi(3H)^2$; $N_L = N_G A_L C_I C_E C_T 10^{{-6}}$ con $A_L = 40 L_L$ y $L_L$ = {line} m; $R_A = N_D P_{{TA}} P_B L_A$, $R_B = N_D P_B L_B$, $R_U = N_L P_{{TU}} P_{{EB}} P_{{LD}} C_{{LD}} L_U$, $R_V = N_L P_{{EB}} P_{{LD}} C_{{LD}} L_V$; $L_A = L_U = r_t L_T f$ y $L_B = L_V = r_p r_f h_z L_F f$, con la fracción de personas y tiempo $f = (n_z/n_t)(t_z/8760)$ = {occupancy}. El riesgo tolerable es {limit_basis}.",
+    "limit_typical": "el valor típico de la norma para la pérdida de vidas humanas",
+    "limit_declared": "el valor declarado por el comitente, más exigente que el típico de la norma",
+    "headers": [
+      "Magnitud",
+      "Símbolo",
+      "Valor"
+    ],
+    "rows": {
+      "ad": "Área equivalente de captación",
+      "nd": "Eventos peligrosos por impacto directo a la estructura [1/año]",
+      "nl": "Eventos peligrosos por impacto a la línea [1/año]",
+      "ra": "Componente por tensiones de contacto y de paso",
+      "rb": "Componente por daño físico (impacto a la estructura)",
+      "ru": "Componente por tensiones de contacto (impacto a la línea)",
+      "rv": "Componente por daño físico (impacto a la línea)",
+      "r1": "Riesgo de pérdida de vidas humanas",
+      "rt": "Riesgo tolerable"
+    },
+    "pass": "**El riesgo $R_1$ no supera el tolerable: con las medidas declaradas la estructura queda protegida frente a la pérdida de vidas humanas.**",
+    "fail": "**El riesgo $R_1$ supera el tolerable: deben adoptarse medidas de protección (sistema externo de protección contra el rayo, equipotencialización con descargadores, medidas contra tensiones de contacto) y repetirse la evaluación.**",
+    "no_lps": "No se declara un sistema externo de protección contra el rayo, por lo que no corresponde verificar la distancia de separación.",
+    "separation": "Con el sistema externo de protección contra el rayo de clase {lps} y {n} conductores de bajada, la distancia de separación según IEC 62305-3 es $s = k_i k_c / k_m \\cdot l$ = {s} m, con $l$ = {length} m hasta el punto de equipotencialización más próximo y aislamiento por {material}; la distancia existente es de {clearance} m.",
+    "separation_pass": "**La distancia de separación se respeta.**",
+    "separation_fail": "**La distancia existente es menor que la de separación: debe aumentarse o unirse la instalación al sistema de protección.**",
+    "materials": {
+      "air": "aire",
+      "solid": "material sólido"
+    },
+    "source": "Los factores se toman de las tablas de IEC 62305-2 y IEC 62305-3 tal como las reproduce la guía de protección contra el rayo de DEHN (3.ª edición, secciones 3.2 y 5.6); es una fuente secundaria, a contrastar con el texto de la norma."
   }
 }

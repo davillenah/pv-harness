@@ -1,8 +1,49 @@
 """Design parameters of the earthing and protection. See docs/design-parameters.md."""
 from dataclasses import dataclass
 
+from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 from pvharness.modules.electrical_design.earthing.families import family
+from pvharness.shared import lightning
+
+
+@dataclass(frozen=True)
+class Lightning:
+    """Data of the lightning risk R1 of the structure that holds the generator, one zone (shared/lightning.py)."""
+    flash_density: float  # NG, flashes per km² and year
+    flash_density_source: str
+    length_m: float
+    width_m: float
+    height_m: float
+    location: str
+    line_length_m: float
+    line_installation: str
+    line_type: str
+    environment: str
+    line_shield: str
+    withstand_kv: float
+    line_connection: str
+    lps: str
+    touch: tuple
+    touch_line: tuple
+    bonding: str
+    surface: str
+    fire_measures: str
+    fire_risk: str
+    special_hazard: str
+    structure_type: str
+    occupancy: float  # (nz / nt) · (tz / 8760)
+    tolerable_r1: object = None  # a stricter value of the owner; None: the typical value of the standard
+    separation: object = None  # Separation, required with an external LPS
+
+
+@dataclass(frozen=True)
+class Separation:
+    lps_class: str
+    down_conductors: int
+    material: str
+    length_m: float
+    clearance_m: float  # actual distance between the LPS and the installation
 
 
 @dataclass(frozen=True)
@@ -11,6 +52,40 @@ class Parameters:
     rcd_ma: float
     touch_voltage_v: float
     required_earth_ohm: object = None  # a stricter requirement of the owner or the specification
+    lightning: object = None  # Lightning; None: the lightning risk stays open
+
+
+def _lightning(root):
+    if root.raw("lightning", None) is None:
+        return None
+    r = root.section("lightning")
+    s, line, zone, protection = r.section("structure"), r.section("line"), r.section("zone"), r.section("protection")
+    def keys(reader, key):
+        value = reader.raw(key, ["none"])
+        if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+            raise ParameterError(f"electrical-design.earthing.lightning.protection.{key}: a non-empty list of measures")
+        return tuple(value)
+
+    separation = None
+    if protection.text("lps") != "none":
+        if r.raw("separation", None) is None:
+            raise ParameterError("electrical-design.earthing.lightning.separation: required with an external LPS")
+        sep = r.section("separation")
+        separation = Separation(sep.text("lps_class"), sep.integer("down_conductors", 1, 100), sep.text("material"),
+                                sep.number("length_m", 0.1, 500), sep.number("clearance_m", 0, 100))
+    found = Lightning(
+        r.number("flash_density_km2_year", 0.01, 100), r.text("flash_density_source"),
+        s.number("length_m", 0.5, 5000), s.number("width_m", 0.5, 5000), s.number("height_m", 0.1, 500),
+        r.text("location"), line.number("length_m", 1, 1000), line.text("installation"), line.text("type"),
+        line.text("environment"), line.text("shield"), line.number("withstand_kv", 1, 6), line.text("connection"),
+        protection.text("lps"), keys(protection, "touch"), keys(protection, "touch_line"), protection.text("bonding"),
+        zone.text("surface"), zone.text("fire_measures"), zone.text("fire_risk"), zone.text("special_hazard"),
+        zone.text("structure_type"), zone.number("occupancy", 0, 1),
+        None if r.raw("tolerable_r1", None) is None else r.number("tolerable_r1", 1e-9, 1e-3), separation)
+    lightning.risk(found)  # every key is checked before any calculation goes on
+    if separation is not None:
+        lightning.separation(separation.lps_class, separation.down_conductors, separation.material, separation.length_m)
+    return found
 
 
 def parse(raw):
@@ -18,4 +93,5 @@ def parse(raw):
     family(root.text("earthing_system"))  # refuse an arrangement without wording before calculating
     required = None if root.raw("required_earth_resistance_ohm", None) is None \
         else root.number("required_earth_resistance_ohm", 0.1, 10000)
-    return Parameters(root.text("earthing_system"), root.number("rcd_ma", 1), root.number("touch_voltage_v", 1), required)
+    return Parameters(root.text("earthing_system"), root.number("rcd_ma", 1), root.number("touch_voltage_v", 1), required,
+                      _lightning(root))
