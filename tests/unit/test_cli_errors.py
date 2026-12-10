@@ -135,8 +135,8 @@ class DamagedInputValuesTest(unittest.TestCase):
 
     def test_the_exceedance_levels_of_a_sizing(self):
         from pvharness.core.errors import ParameterError
-        from pvharness.modules.sizing_production import parameters
-        raw = self.raw("commercial-flat-roof", "sizing-production")
+        from pvharness.modules.energy_yield.production import parameters
+        raw = self.raw("commercial-flat-roof", "energy-yield")["production"]
         for value in (None, "P90", 5, [1]):
             with self.subTest(value=value), self.assertRaisesRegex(ParameterError, "exceedance"):
                 parameters.parse({**raw, "exceedance": value})

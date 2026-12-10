@@ -3,15 +3,15 @@ from dataclasses import replace
 
 from pvharness.core.errors import ParameterError, SelectionError
 from pvharness.knowledge import cable_tables
-from pvharness.modules.ac_design import domain, parameters
-from tests.support import raw_inputs
+from pvharness.modules.electrical_design.ac import domain, parameters
+from tests.support import raw_inputs, raw_part
 
 SOURCE = domain.Source(2, 45.5, 50, 400, 240)
 
 
 class AcDesignTest(unittest.TestCase):
     def setUp(self):
-        self.p = parameters.parse(raw_inputs("ac-design"))
+        self.p = parameters.parse(raw_part("ac"))
 
     def test_reference_feeder(self):
         study = domain.run(self.p, SOURCE)

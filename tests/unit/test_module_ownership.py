@@ -31,7 +31,7 @@ class OwnershipTest(unittest.TestCase):
     def test_a_name_is_published_by_one_module_unless_they_are_alternative_methods(self):
         owners = {}
         for manifest in self.manifests:
-            for name in manifest.publishes:
+            for name in set(manifest.publishes) - set(manifest.deferred):  # a deferred output gives way
                 owners.setdefault(name, []).append(manifest)
         for name, found in owners.items():
             for index, first in enumerate(found):
@@ -41,7 +41,7 @@ class OwnershipTest(unittest.TestCase):
     def test_a_family_of_names_belongs_to_one_module_unless_they_are_alternative_methods(self):
         families = {}
         for manifest in self.manifests:
-            for family in {name.split(".")[0] for name in manifest.publishes}:
+            for family in {name.split(".")[0] for name in set(manifest.publishes) - set(manifest.deferred)}:
                 families.setdefault(family, []).append(manifest)
         for family, found in families.items():
             for index, first in enumerate(found):

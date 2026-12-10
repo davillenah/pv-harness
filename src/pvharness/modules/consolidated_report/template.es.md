@@ -31,10 +31,8 @@ El proyecto abarca desde la determinación del recurso solar hasta la verificaci
 | FV-MC-03-L | Implantación y layout |
 | FV-MC-04 | Viento e inclinación |
 | FV-MC-05 | Sombras y pérdidas geométricas |
-| FV-MC-06 | Selección de los inversores |
-| FV-MC-07 | Diseño eléctrico de corriente continua |
-| FV-MC-08 | Diseño eléctrico de corriente alterna |
-| FV-MC-09 | Dimensionamiento final y producción |
+| FV-MC-06 | Diseño eléctrico integral (CC + CA) |
+| FV-MC-09 | Producción energética y rendimiento |
 | FV-MC-11 | Cumplimiento normativo y regulatorio |
 
 ![Secuencia de las memorias de ingeniería que componen el proyecto](./assets/engineering_sequence.png){ width=100% }
@@ -69,15 +67,15 @@ Figura 1. Secuencia de las memorias de ingeniería que componen el proyecto.
 
 @@SHADING@@
 
-## Inversores (FV-MC-06)
+## Inversores (FV-MC-06, selección de equipos)
 
 @@INVERTERS@@
 
-## Diseño de continua (FV-MC-07)
+## Diseño de continua (FV-MC-06, parte I)
 
 @@DC_DESIGN@@
 
-## Diseño de alterna (FV-MC-08)
+## Diseño de alterna (FV-MC-06, parte II)
 
 @@AC_DESIGN@@
 
@@ -161,8 +159,6 @@ Figura 5. Producción mensual esperada del generador.
 | FV-MC-03-L | Implantación y layout | - |
 | FV-MC-04 | Viento e inclinación | - |
 | FV-MC-05 | Sombras y pérdidas geométricas | - |
-| FV-MC-06 | Selección de los inversores | - |
-| FV-MC-07 | Diseño eléctrico de corriente continua | - |
-| FV-MC-08 | Diseño eléctrico de corriente alterna | - |
-| FV-MC-09 | Dimensionamiento final y producción | - |
+| FV-MC-06 | Diseño eléctrico integral (CC + CA) | - |
+| FV-MC-09 | Producción energética y rendimiento | - |
 | FV-MC-11 | Cumplimiento normativo y regulatorio | - |

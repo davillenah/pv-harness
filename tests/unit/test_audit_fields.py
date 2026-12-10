@@ -3,7 +3,7 @@ import unittest
 
 from pvharness.modules.battery_circuit import domain as battery
 from pvharness.modules.battery_circuit import parameters as battery_parameters
-from pvharness.modules.row_shading import domain as rows
+from pvharness.modules.energy_yield.rows import domain as rows
 from pvharness.modules.surface_planes import domain as planes
 from pvharness.shared import hourly
 from tests.integration.test_examples import run

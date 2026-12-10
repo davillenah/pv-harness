@@ -4,13 +4,13 @@ import unittest
 from pathlib import Path
 
 from pvharness.core.errors import ParameterError
-from pvharness.modules.inverter_selection import parameters
+from pvharness.modules.electrical_design.inverter import parameters
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "inverter-selection.json"
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "electrical-design.json"
 
 
 def raw():
-    return json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    return json.loads(EXAMPLE.read_text(encoding="utf-8"))["inverter"]
 
 
 class InverterReferencesTest(unittest.TestCase):

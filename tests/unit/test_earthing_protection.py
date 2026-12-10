@@ -1,11 +1,11 @@
-"""The earthing and protection against indirect contact is a memo of its own (FV-MC-08-P)."""
+"""The earthing and protection against indirect contact: part IV of the integrated electrical design (FV-MC-06)."""
 import unittest
 
 from pvharness.core import language
 from pvharness.core.errors import ParameterError
 from pvharness.core.registry import Registry
-from pvharness.modules.earthing_protection import domain, parameters
-from pvharness.modules.earthing_protection.module import EarthingProtectionModule
+from pvharness.modules.electrical_design.earthing import domain, parameters
+from pvharness.modules.electrical_design.earthing.module import EarthingProtectionModule
 
 RAW = {"earthing_system": "TT", "rcd_ma": 30, "touch_voltage_v": 50}
 
@@ -32,25 +32,27 @@ class EarthingProtectionTest(unittest.TestCase):
     def test_the_number_is_the_one_of_the_feeder_memo(self):
         self.assertAlmostEqual(domain.run(parameters.parse(RAW)).max_earth_resistance_ohm, 1666.666, 2)
 
-    def test_both_languages_fill_every_marker_of_the_template(self):
+    def test_both_languages_fill_every_marker_of_the_part(self):
         import re
         module = EarthingProtectionModule()
-        directory = Registry.discover().get("earthing-protection").directory
+        directory = Registry.discover().get("electrical-design").directory
         for code in ("es", "en"):
             text = (directory / f"template.{code}.md").read_text(encoding="utf-8")
             with language.use(code):
                 p = module.parse(RAW)
                 markers = module.markers(p, module.compute(p, {"inverter.units": 2}))
-                installation = {"CLAUSE_STANDARDS": "", "CLAUSE_REFERENCES": ""}
-            missing = set(re.findall(r"@@(\w+)@@", text)) - set(markers) - set(installation)
-            self.assertEqual(missing, set(), code)
+            quoted = {name[len("PE_"):] for name in re.findall(r"@@(\w+)@@", text) if name.startswith("PE_")}
+            self.assertTrue(quoted)
+            self.assertEqual(quoted - set(markers), set(), code)
 
-    def test_the_feeder_memo_reads_the_new_names_and_no_longer_owns_them(self):
+    def test_the_feeder_part_reads_the_earthing_names_and_does_not_own_them(self):
         registry = Registry.discover()
-        ac, earth = registry.get("ac-design"), registry.get("earthing-protection")
-        self.assertTrue({"earthing.system", "protection.rcd_ma"} <= set(ac.requires))
-        self.assertFalse([n for n in ac.publishes if "earth" in n])
-        self.assertTrue({"earthing.max_resistance"} <= set(earth.publishes))
+        design = registry.get("electrical-design")
+        ac = (design.directory / "ac" / "module.py").read_text(encoding="utf-8")
+        self.assertIn('"earthing.system"', ac)
+        self.assertIn('"protection.rcd_ma"', ac)
+        self.assertNotIn("ac.max_earth_resistance", design.publishes)
+        self.assertTrue({"earthing.max_resistance"} <= set(design.publishes))
         for consumer in ("regulatory-compliance", "consolidated-report", "technical-specification"):
             manifest = registry.get(consumer)
             names = set(manifest.requires) | set(manifest.optional)

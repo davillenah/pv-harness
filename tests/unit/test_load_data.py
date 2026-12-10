@@ -1,21 +1,21 @@
 import unittest
 
 from pvharness.core.errors import ParameterError
-from pvharness.modules.ac_design import domain as ac_domain
-from pvharness.modules.ac_design import parameters as ac_parameters
+from pvharness.modules.electrical_design.ac import domain as ac_domain
+from pvharness.modules.electrical_design.ac import parameters as ac_parameters
 from pvharness.modules.economic_evaluation import domain as money_domain
 from pvharness.modules.economic_evaluation import parameters as money_parameters
 from pvharness.modules.economic_evaluation.presenter import Presenter as MoneyPresenter
 from pvharness.modules.design_basis import parameters as basis_parameters
-from pvharness.modules.sizing_production import domain as sizing_domain
-from pvharness.modules.sizing_production import parameters as sizing_parameters
-from tests.support import raw_inputs
+from pvharness.modules.energy_yield.production import domain as sizing_domain
+from pvharness.modules.energy_yield.production import parameters as sizing_parameters
+from tests.support import raw_inputs, raw_part
 
 
 class LoadSupplyTest(unittest.TestCase):
     def current(self, **load):
         source = ac_domain.Source(2, 40.0, 48.0, 400, 100.0, 3, **load)
-        return ac_domain.run(ac_parameters.parse(raw_inputs("ac-design")), source).load_current_a
+        return ac_domain.run(ac_parameters.parse(raw_part("ac")), source).load_current_a
 
     def test_efficiency_and_power_factor_raise_the_supply_current(self):
         base = self.current()
@@ -46,7 +46,7 @@ class DemandCoverageTest(unittest.TestCase):
         self.assertEqual(sizing_domain.coverage(sizing_parameters.Demand(10, 1, 1), 1.0, 500).high_pct, 100)
 
     def test_demand_is_optional_and_its_range_is_ordered(self):
-        raw = raw_inputs("sizing-production")
+        raw = raw_part("production", "energy-yield")
         raw["use"].pop("demand", None)
         self.assertIsNone(sizing_parameters.parse(raw).use.demand)
         raw["use"]["demand"] = dict(hours_per_year=100, consumption_low_kw=5, consumption_high_kw=4)

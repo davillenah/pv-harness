@@ -1,0 +1,96 @@
+{
+  "absent": {
+    "site": {
+      "TILT": "–",
+      "AZIMUTH": "–",
+      "B0": "–",
+      "INCIDENCE_LOSS": "{incidence}",
+      "OBSTACLES": "The incidence angle and obstacle losses come from the shading study of this project (FV-MC-05); this report does not calculate them again."
+    },
+    "rows": {
+      "TILT": "–",
+      "AZIMUTH": "–",
+      "ROWS": "–",
+      "PITCH": "–",
+      "DEPTH": "–",
+      "SLOPE": "–",
+      "ANNUAL_LOSS": "–",
+      "RESULT_SENTENCE": "The installation is not laid out in separate parallel rows: there is no shade between rows to evaluate.",
+      "CONCLUSION": "There is no shade between rows: the installation is not laid out in separate parallel rows.",
+      "TABLE_MONTHS": ""
+    }
+  },
+  "rows_figure_absent": "No separate parallel rows: the shade between rows does not apply.",
+  "rows_figure_open": "The shade between rows is not evaluated: there is no monthly loss to plot.",
+  "loss_source": {
+    "site": "from Part I of this report (incidence angle{obstacles})",
+    "shading": "from the shading study of this project (FV-MC-05)",
+    "rows": " and from Part II (shade between rows)",
+    "no_rows": ""
+  },
+  "obstacles_declared": " and declared obstacles",
+  "resource_headers": [
+    "Month",
+    "$GHI$ [kWh/m²]",
+    "$DHI$ [kWh/m²]",
+    "$H_{POA}$ [kWh/m²]",
+    "$T_{amb}$ [°C]"
+  ],
+  "indicator_headers": [
+    "Month",
+    "$H_{POA}$ [kWh/m²]",
+    "$Y_r$ [kWh/kWp]",
+    "$Y_f$ [kWh/kWp]",
+    "$PR$ [%]"
+  ],
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "year": "Year",
+  "figure": {
+    "resource_title": "Monthly solar resource and ambient temperature",
+    "irradiation": "Irradiation [kWh/m²·month]",
+    "temperature": "Ambient temperature [°C]",
+    "ghi": "Global horizontal",
+    "dhi": "Diffuse horizontal",
+    "poa": "Array plane",
+    "indicators_title": "Reference and final yields and monthly Performance Ratio",
+    "yield": "Yield [kWh/kWp·month]",
+    "pr": "Performance Ratio [%]",
+    "yr": "$Y_r$",
+    "yf": "$Y_f$",
+    "rows_title": "Monthly loss by shade between rows",
+    "rows_axis": "Loss [%]"
+  },
+  "open": {
+    "low_light": "The low irradiance loss is open until its method is added: it comes from the relative efficiency of the module at low irradiance (for instance at 200 W/m²) tested according to IEC 61853-1, which must be declared from its datasheet; meanwhile it is not deducted separately.",
+    "lid_quality": "The light induced degradation (LID) and the power tolerance of the module are open until they are declared from its datasheet and their treatment is added to the loss chain; they are not deducted separately.",
+    "availability": "The operational unavailability (grid outages and maintenance) and the auxiliary consumption of the inverter and monitoring are open as losses of their own: until they are declared with their source they are part of the other project losses.",
+    "bifacial": "The bifacial gain is open until a rear irradiance model (view factor with the albedo, height and pitch of the rows) is added and the bifaciality factor of the module is declared; the production does not include it.",
+    "wind": "The monthly mean wind speed is open: the solar resource study does not publish it yet.",
+    "dc_energy": "The monthly energy at the output of the DC field ($E_{dc}$) is open until the model separates the DC losses from the conversion and AC ones.",
+    "co2": "The avoided CO₂ emissions are open until the grid emission factor is declared with its official source and year; no typical value is used."
+  },
+  "open_names": {
+    "low_light": "low irradiance loss",
+    "lid_quality": "LID and module tolerance",
+    "availability": "unavailability and auxiliary consumption",
+    "bifacial": "bifacial gain",
+    "wind": "mean wind speed",
+    "dc_energy": "monthly DC energy",
+    "co2": "avoided CO₂ emissions"
+  },
+  "open_blocker": "Production report, open item: {name}. Its calculation method is missing in the harness (backlog).",
+  "open_summary": "{count} aspects of the model remain open ({names}); the report cannot be issued while they are."
+}

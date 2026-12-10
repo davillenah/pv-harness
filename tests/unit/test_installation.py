@@ -20,7 +20,7 @@ class InstallationTest(unittest.TestCase):
             installation.parse(RAW, "off-grid")
 
     def test_a_module_without_a_method_says_why(self):
-        manifest = Registry.discover().get("ac-design")
+        manifest = Registry.discover().get("electrical-design")
         project = installation.parse(dict(RAW, phases=2), "on-grid")
         reason = installation.skip_reason(manifest, project, {}, "en")
         self.assertIn("phases «2»", reason)

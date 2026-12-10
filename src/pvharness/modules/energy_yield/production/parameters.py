@@ -1,0 +1,91 @@
+"""Design parameters of the final sizing. See docs/design-parameters.md."""
+from dataclasses import dataclass
+
+from pvharness.core.errors import ParameterError
+from pvharness.core.parameters import ParameterReader
+
+
+@dataclass(frozen=True)
+class Losses:
+    soiling_pct: float
+    mismatch_pct: float
+    other_pct: float
+
+
+@dataclass(frozen=True)
+class Thermal:
+    day_temperature_rise_k: float
+    operating_irradiance_factor: float
+
+
+@dataclass(frozen=True)
+class Degradation:
+    first_year_pct: float
+    annual_pct: float
+    years: int
+    report_years: tuple
+
+
+@dataclass(frozen=True)
+class Demand:
+    """Yearly use of the main load: running hours and the range of its consumption while running."""
+    hours_per_year: float
+    consumption_low_kw: float
+    consumption_high_kw: float
+
+
+@dataclass(frozen=True)
+class Use:
+    windows_h: tuple
+    usage_hours: tuple
+    pr_offsets: tuple
+    demand: object = None
+
+
+@dataclass(frozen=True)
+class Parameters:
+    losses: Losses
+    thermal: Thermal
+    uncertainty_pct: dict
+    exceedance: tuple
+    degradation: Degradation
+    use: Use
+    irradiance_database: str
+    text: dict
+    variability_source: str = ""  # where the yearly irradiance variability comes from
+
+
+def _demand(use):
+    if use.raw("demand", None) is None:
+        return None
+    reader = use.section("demand")
+    low = reader.number("consumption_low_kw", 0.001)
+    return Demand(reader.number("hours_per_year", 1, 8784), low, reader.number("consumption_high_kw", low))
+
+
+def parse(raw):
+    root = ParameterReader(raw, "energy-yield.production")
+    losses, thermal = root.section("losses"), root.section("thermal")
+    uncertainty, degradation, use = root.section("uncertainty"), root.section("degradation"), root.section("use")
+    try:
+        exceedance = tuple((str(name), float(z)) for name, z in root.raw("exceedance"))
+    except (TypeError, ValueError) as error:
+        raise ParameterError("energy-yield.production.exceedance: a list of [name, z] pairs") from error
+    if "P90" not in dict(exceedance):
+        raise ParameterError("energy-yield.production.exceedance: P90 is required")
+    years = degradation.integer("years", 1, 60)
+    report = tuple(int(v) for v in degradation.series("report_years"))
+    if any(not 1 <= v <= years for v in report):
+        raise ParameterError("energy-yield.production.degradation.report_years: outside the service life")
+    return Parameters(
+        Losses(losses.number("soiling_pct", 0, 50), losses.number("mismatch_pct", 0, 50),
+               losses.number("other_pct", 0, 50)),
+        Thermal(thermal.number("day_temperature_rise_k", 0, 30), thermal.number("operating_irradiance_factor", 0.5, 3, default=1.0)),
+        {name: uncertainty.number(name, 0, 50)
+         for name in ("irradiance_pct", "model_pct", "losses_pct", "variability_pct")},
+        exceedance,
+        Degradation(degradation.number("first_year_pct", 0, 20), degradation.number("annual_pct", 0, 10), years,
+                    report),
+        Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
+        root.text("irradiance_database"), root.section("output_text").data,
+        uncertainty.text("variability_source", ""))

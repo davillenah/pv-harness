@@ -1,0 +1,96 @@
+{
+  "absent": {
+    "site": {
+      "TILT": "–",
+      "AZIMUTH": "–",
+      "B0": "–",
+      "INCIDENCE_LOSS": "{incidence}",
+      "OBSTACLES": "Las pérdidas por ángulo de incidencia y por obstáculos provienen del estudio de sombras de este proyecto (FV-MC-05); esta memoria no las recalcula."
+    },
+    "rows": {
+      "TILT": "–",
+      "AZIMUTH": "–",
+      "ROWS": "–",
+      "PITCH": "–",
+      "DEPTH": "–",
+      "SLOPE": "–",
+      "ANNUAL_LOSS": "–",
+      "RESULT_SENTENCE": "La instalación no se dispone en filas paralelas separadas: no hay sombra entre filas que evaluar.",
+      "CONCLUSION": "No hay sombra entre filas: la instalación no se dispone en filas paralelas separadas.",
+      "TABLE_MONTHS": ""
+    }
+  },
+  "rows_figure_absent": "Sin filas paralelas separadas: la sombra entre filas no aplica.",
+  "rows_figure_open": "La sombra entre filas no está evaluada: no hay pérdida mensual que graficar.",
+  "loss_source": {
+    "site": "de la Parte I de esta memoria (ángulo de incidencia{obstacles})",
+    "shading": "del estudio de sombras de este proyecto (FV-MC-05)",
+    "rows": " y de la Parte II (sombras entre filas)",
+    "no_rows": ""
+  },
+  "obstacles_declared": " y obstáculos declarados",
+  "resource_headers": [
+    "Mes",
+    "$GHI$ [kWh/m²]",
+    "$DHI$ [kWh/m²]",
+    "$H_{POA}$ [kWh/m²]",
+    "$T_{amb}$ [°C]"
+  ],
+  "indicator_headers": [
+    "Mes",
+    "$H_{POA}$ [kWh/m²]",
+    "$Y_r$ [kWh/kWp]",
+    "$Y_f$ [kWh/kWp]",
+    "$PR$ [%]"
+  ],
+  "months": [
+    "Enero",
+    "Febrero",
+    "Marzo",
+    "Abril",
+    "Mayo",
+    "Junio",
+    "Julio",
+    "Agosto",
+    "Septiembre",
+    "Octubre",
+    "Noviembre",
+    "Diciembre"
+  ],
+  "year": "Año",
+  "figure": {
+    "resource_title": "Recurso solar mensual y temperatura ambiente",
+    "irradiation": "Irradiación [kWh/m²·mes]",
+    "temperature": "Temperatura ambiente [°C]",
+    "ghi": "Global horizontal",
+    "dhi": "Difusa horizontal",
+    "poa": "Plano del generador",
+    "indicators_title": "Rendimientos de referencia y final y Performance Ratio mensual",
+    "yield": "Rendimiento [kWh/kWp·mes]",
+    "pr": "Performance Ratio [%]",
+    "yr": "$Y_r$",
+    "yf": "$Y_f$",
+    "rows_title": "Pérdida mensual por sombra entre filas",
+    "rows_axis": "Pérdida [%]"
+  },
+  "open": {
+    "low_light": "La pérdida por irradiancia baja queda abierta hasta incorporar su método: se obtiene de la eficiencia relativa del módulo a baja irradiancia (por ejemplo a 200 W/m²) ensayada según IEC 61853-1, que debe declararse desde su hoja de datos; mientras tanto no se descuenta por separado.",
+    "lid_quality": "La degradación inducida por la luz (LID) y la tolerancia de potencia del módulo quedan abiertas hasta declararse desde su hoja de datos e incorporar su tratamiento en la cascada de pérdidas; no se descuentan por separado.",
+    "availability": "La indisponibilidad operativa (cortes de red y mantenimiento) y el consumo auxiliar del inversor y del monitoreo quedan abiertos como pérdidas propias: hasta declararse con su fuente forman parte de las otras pérdidas de proyecto.",
+    "bifacial": "La ganancia bifacial queda abierta hasta incorporar un modelo de irradiancia posterior (factor de vista con el albedo, la altura y el paso de las filas) y declarar el factor de bifacialidad del módulo; la producción no la incluye.",
+    "wind": "La velocidad media mensual del viento queda abierta: el estudio de recurso solar no la publica todavía.",
+    "dc_energy": "La energía mensual a la salida del campo de continua ($E_{dc}$) queda abierta hasta separar en el modelo las pérdidas de continua de las de conversión y de alterna.",
+    "co2": "Las emisiones de CO₂ evitadas quedan abiertas hasta declarar el factor de emisión de la red con su fuente oficial y año; no se usa un valor típico."
+  },
+  "open_names": {
+    "low_light": "pérdida por irradiancia baja",
+    "lid_quality": "LID y tolerancia del módulo",
+    "availability": "indisponibilidad y consumo auxiliar",
+    "bifacial": "ganancia bifacial",
+    "wind": "velocidad media del viento",
+    "dc_energy": "energía mensual de continua",
+    "co2": "emisiones de CO₂ evitadas"
+  },
+  "open_blocker": "Memoria de producción, dato abierto: {name}. Falta su método de cálculo en el harness (backlog).",
+  "open_summary": "Quedan abiertos {count} aspectos del modelo ({names}); la memoria no puede emitirse mientras lo estén."
+}

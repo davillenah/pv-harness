@@ -39,7 +39,9 @@ The module memos are three: FV-MC-02 `module-fit` (how every candidate module ph
 FV-MC-03 `module-selection` (which module is the best one) and FV-MC-03-L `array-layout` (where the selected module and the inverters are placed).
 FV-MC-04-S `site-loads-foundations` compares the declared snow load, foundation tests, flood level and natural frequency with the module and support capacities; what the stored standards cannot decide stays an open matter.
 
-The AC memos are two: FV-MC-08 `ac-design` (feeders, breakers, metering) and FV-MC-08-P `earthing-protection` (earthing arrangement, residual current devices, earth resistance).
+The electrical design is one memo, FV-MC-06 `electrical-design` (DC + AC): it compares and selects the equipment, then Part I designs the strings, DC cables and protections, Part II the AC coupling, feeders and breakers, Part III short circuit and selectivity, Part IV raceways, Part V earthing and lightning, and Part VI communications and export control; a general summary table gathers every check, and sections without a method yet stay open (CHG-204). It replaces the former FV-MC-06, 07, 08 and 08-P.
+
+Energy production is one memo, FV-MC-09 `energy-yield`: Part I incidence angle and declared obstacle losses, Part II shade between rows (only with spaced rows), Part III losses, Performance Ratio, monthly production, IEC 61724-1 indicators ($Y_r$, $Y_f$, $PR$), uncertainty, degradation and use of the energy; aspects without a method yet stay open (CHG-212). It replaces the former FV-MC-09, FV-MC-05-S and FV-MC-05-F; the solar resource memo FV-MC-01 is unchanged.
 Reports in Spanish (default) or English: `python harness.py run ../00-projects/<project>/<language>/photovoltaic --lang en`.
 Not implemented here: a second discipline. Drawings and BIM belong to another harness.
 

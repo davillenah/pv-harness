@@ -7,8 +7,8 @@ from pvharness.core import scaffold
 from pvharness.core.council import brief
 from pvharness.core.errors import ParameterError
 from pvharness.core.project import home
-from pvharness.modules.ac_design import checks, domain
-from pvharness.modules.ac_design.parameters import SupplyCable, Transformer
+from pvharness.modules.electrical_design.ac import checks, domain
+from pvharness.modules.electrical_design.ac.parameters import SupplyCable, Transformer
 from pvharness.modules.design_basis import parameters as basis_parameters
 from tests.support import ROOT
 

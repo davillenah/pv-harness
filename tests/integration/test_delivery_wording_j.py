@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 
-from pvharness.modules.sizing_production import domain
+from pvharness.modules.energy_yield.production import domain
 from tests.integration.test_examples import run
 
 
@@ -19,28 +19,28 @@ class ExportingExampleTest(unittest.TestCase):
         cls.en, cls.es = reports("en"), reports("es")
 
     def test_the_boosted_clipping_is_a_sensitivity_not_an_upper_bound(self):
-        for text in (self.en["inverter-selection"], self.es["inverter-selection"]):
+        for text in (self.en["electrical-design"], self.es["electrical-design"]):
             self.assertNotIn("upper bound of clipping", text)
             self.assertNotIn("cota superior del recorte.", text)
-        self.assertIn("is not an upper bound of the clipping at the peaks", self.en["inverter-selection"])
+        self.assertIn("is not an upper bound of the clipping at the peaks", self.en["electrical-design"])
 
     def test_the_caveat_follows_the_peak_condition(self):
-        text = self.en["inverter-selection"]
+        text = self.en["electrical-design"]
         row = next(line for line in text.splitlines() if line.startswith("| Annual energy clipping"))
         above = "above the" in text and "kW of AC power" in text and "not above" not in text
         self.assertEqual("not an assurance" in row, above)
 
     def test_the_export_sections_state_the_declared_limit(self):
-        self.assertIn("The declared export limit is 40 kW", self.en["inverter-selection"])
-        self.assertIn("El límite de inyección declarado es de 40 kW", self.es["inverter-selection"])
-        self.assertIn("within the declared export limit", self.en["inverter-selection"])
+        self.assertIn("The declared export limit is 40 kW", self.en["electrical-design"])
+        self.assertIn("El límite de inyección declarado es de 40 kW", self.es["electrical-design"])
+        self.assertIn("within the declared export limit", self.en["electrical-design"])
 
     def test_the_maximum_input_power_agrees_with_its_noun(self):
-        self.assertIn("utilizada al", self.es["inverter-selection"])
-        self.assertNotIn("utilizado al", self.es["inverter-selection"])
+        self.assertIn("utilizada al", self.es["electrical-design"])
+        self.assertNotIn("utilizado al", self.es["electrical-design"])
 
     def test_the_curtailment_is_an_estimate_not_an_upper_bound(self):
-        text = self.en["sizing-production"]
+        text = self.en["energy-yield"]
         self.assertIn("lower estimate", text)
         self.assertNotIn("it is an upper bound", text)
 
@@ -51,13 +51,13 @@ class ExportingExampleTest(unittest.TestCase):
         self.assertIn("se recortan", self.es["economic-evaluation"])
 
     def test_the_residual_current_row_is_not_garbled(self):
-        self.assertNotIn("mA + residual", self.en["earthing-protection"])
-        self.assertNotIn("mA + diferencial", self.es["earthing-protection"])
-        self.assertIn("Residual current device, ", self.en["earthing-protection"])
+        self.assertNotIn("mA + residual", self.en["electrical-design"])
+        self.assertNotIn("mA + diferencial", self.es["electrical-design"])
+        self.assertIn("Residual current device, ", self.en["electrical-design"])
 
     def test_the_ac_scope_excludes_only_the_utility_equipment(self):
-        self.assertNotIn("- the utility service entrance and metering;", self.en["ac-design"])
-        self.assertIn("metering equipment and service line of the utility", self.en["ac-design"])
+        self.assertNotIn("- the utility service entrance and metering;", self.en["electrical-design"])
+        self.assertIn("metering equipment and service line of the utility", self.en["electrical-design"])
 
     def test_no_placeholder_voltage_limit_row(self):
         self.assertNotIn("| – V |", self.en["design-basis"])

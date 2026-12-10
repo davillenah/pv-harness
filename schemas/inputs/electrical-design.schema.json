@@ -1,0 +1,1225 @@
+{
+ "title": "Inputs of electrical-design",
+ "type": "object",
+ "properties": {
+  "inverter": {
+   "type": "object",
+   "properties": {
+    "configurations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "inverter": {
+        "type": "string"
+       },
+       "removed_modules": {
+        "type": "number"
+       },
+       "units": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "inverter",
+       "removed_modules",
+       "units"
+      ]
+     }
+    },
+    "inverters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anti_islanding_reference": {
+        "type": "string"
+       },
+       "battery_charge_a": {
+        "type": "number"
+       },
+       "battery_discharge_a": {
+        "type": "number"
+       },
+       "battery_inputs": {
+        "type": "number"
+       },
+       "battery_max_v": {
+        "type": "number"
+       },
+       "battery_min_v": {
+        "type": "number"
+       },
+       "brand": {
+        "type": "string"
+       },
+       "dc_rcd_type": {
+        "type": "string"
+       },
+       "derating_from_c": {
+        "type": "number"
+       },
+       "efficiency_euro_pct": {
+        "type": "number"
+       },
+       "efficiency_max_pct": {
+        "type": "number"
+       },
+       "iac_max_a": {
+        "type": "number"
+       },
+       "iac_nom_a": {
+        "type": "number"
+       },
+       "id": {
+        "type": "string"
+       },
+       "model": {
+        "type": "string"
+       },
+       "mppt_count": {
+        "type": "number"
+       },
+       "mppt_current_a": {
+        "type": "number"
+       },
+       "mppt_isc_a": {
+        "type": "number"
+       },
+       "mppt_max_v": {
+        "type": "number"
+       },
+       "mppt_min_v": {
+        "type": "number"
+       },
+       "mppt_used": {
+        "type": "number"
+       },
+       "pac_max_kw": {
+        "type": "number"
+       },
+       "pac_nom_kw": {
+        "type": "number"
+       },
+       "pdc_max_kw": {
+        "type": "number"
+       },
+       "phases": {
+        "type": "number"
+       },
+       "protection": {
+        "type": "string"
+       },
+       "strings_per_mppt": {
+        "type": "number"
+       },
+       "temperature_max_c": {
+        "type": "number"
+       },
+       "temperature_min_c": {
+        "type": "number"
+       },
+       "vdc_max_v": {
+        "type": "number"
+       },
+       "vfull_min_v": {
+        "type": "number"
+       },
+       "weight_kg": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "battery_charge_a",
+       "battery_discharge_a",
+       "battery_inputs",
+       "battery_max_v",
+       "battery_min_v",
+       "brand",
+       "derating_from_c",
+       "efficiency_euro_pct",
+       "efficiency_max_pct",
+       "iac_max_a",
+       "iac_nom_a",
+       "id",
+       "model",
+       "mppt_count",
+       "mppt_current_a",
+       "mppt_isc_a",
+       "mppt_max_v",
+       "mppt_min_v",
+       "mppt_used",
+       "pac_max_kw",
+       "pac_nom_kw",
+       "pdc_max_kw",
+       "protection",
+       "strings_per_mppt",
+       "temperature_max_c",
+       "temperature_min_c",
+       "vdc_max_v",
+       "vfull_min_v",
+       "weight_kg"
+      ]
+     }
+    },
+    "losses": {
+     "type": "object",
+     "properties": {
+      "cell_rise_k": {
+       "type": "number"
+      },
+      "dc_factor": {
+       "type": "number"
+      },
+      "irradiance_boost": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "cell_rise_k",
+      "dc_factor",
+      "irradiance_boost"
+     ]
+    },
+    "max_dc_ac": {
+     "type": "number"
+    },
+    "min_dc_ac": {
+     "type": "number"
+    },
+    "output_text": {
+     "type": "object",
+     "properties": {
+      "above": {
+       "type": "string"
+      },
+      "adopted": {
+       "type": "string"
+      },
+      "alternative": {
+       "type": "string"
+      },
+      "availability": {
+       "type": "string"
+      },
+      "battery_limited": {
+       "type": "string"
+      },
+      "battery_sufficient": {
+       "type": "string"
+      },
+      "below": {
+       "type": "string"
+      },
+      "bullet": {
+       "type": "string"
+      },
+      "clipping_negligible": {
+       "type": "string"
+      },
+      "clipping_relevant": {
+       "type": "string"
+      },
+      "cold_exceeded": {
+       "type": "string"
+      },
+      "cold_ok": {
+       "type": "string"
+      },
+      "common_features": {
+       "type": "string"
+      },
+      "conclusion": {
+       "type": "string"
+      },
+      "configuration_headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "configuration_name": {
+       "type": "string"
+      },
+      "exceeds_input": {
+       "type": "string"
+      },
+      "exceeds_ratio": {
+       "type": "string"
+      },
+      "figure": {
+       "type": "object",
+       "properties": {
+        "ac": {
+         "type": "string"
+        },
+        "ac_limit": {
+         "type": "string"
+        },
+        "battery": {
+         "type": "string"
+        },
+        "battery_sub": {
+         "type": "string"
+        },
+        "board": {
+         "type": "string"
+        },
+        "comparison_title": {
+         "type": "string"
+        },
+        "curve_title": {
+         "type": "string"
+        },
+        "dc_limit": {
+         "type": "string"
+        },
+        "dc_max": {
+         "type": "string"
+        },
+        "december": {
+         "type": "string"
+        },
+        "future": {
+         "type": "string"
+        },
+        "generator": {
+         "type": "string"
+        },
+        "hour": {
+         "type": "string"
+        },
+        "inverter": {
+         "type": "string"
+        },
+        "june": {
+         "type": "string"
+        },
+        "no_export": {
+         "type": "string"
+        },
+        "power": {
+         "type": "string"
+        },
+        "pv": {
+         "type": "string"
+        },
+        "pv_sub": {
+         "type": "string"
+        },
+        "sequence": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "tick": {
+         "type": "string"
+        },
+        "utility": {
+         "type": "string"
+        },
+        "utility_sub": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "ac",
+        "ac_limit",
+        "battery",
+        "battery_sub",
+        "board",
+        "comparison_title",
+        "curve_title",
+        "dc_limit",
+        "dc_max",
+        "december",
+        "future",
+        "generator",
+        "hour",
+        "inverter",
+        "june",
+        "no_export",
+        "power",
+        "pv",
+        "pv_sub",
+        "sequence",
+        "tick",
+        "utility",
+        "utility_sub"
+       ]
+      },
+      "inverter_header": {
+       "type": "string"
+      },
+      "inverter_plan": {
+       "type": "string"
+      },
+      "inverter_rows": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "load": {
+       "type": "string"
+      },
+      "load_above": {
+       "type": "string"
+      },
+      "load_below": {
+       "type": "string"
+      },
+      "negligible_clipping_pct": {
+       "type": "number"
+      },
+      "no": {
+       "type": "string"
+      },
+      "redundancy": {
+       "type": "string"
+      },
+      "removes_modules": {
+       "type": "string"
+      },
+      "spec_dc": {
+       "type": "string"
+      },
+      "spec_power": {
+       "type": "string"
+      },
+      "unit_result": {
+       "type": "string"
+      },
+      "unit_short": {
+       "type": "string"
+      },
+      "uses_all": {
+       "type": "string"
+      },
+      "yes": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "above",
+      "adopted",
+      "alternative",
+      "availability",
+      "battery_limited",
+      "battery_sufficient",
+      "below",
+      "bullet",
+      "clipping_negligible",
+      "clipping_relevant",
+      "cold_exceeded",
+      "cold_ok",
+      "common_features",
+      "conclusion",
+      "configuration_headers",
+      "configuration_name",
+      "exceeds_input",
+      "exceeds_ratio",
+      "figure",
+      "inverter_header",
+      "inverter_plan",
+      "inverter_rows",
+      "load",
+      "load_above",
+      "load_below",
+      "negligible_clipping_pct",
+      "no",
+      "redundancy",
+      "removes_modules",
+      "spec_dc",
+      "spec_power",
+      "unit_result",
+      "unit_short",
+      "uses_all",
+      "yes"
+     ]
+    },
+    "sensitivity_ratios": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "specification": {
+     "type": "object",
+     "properties": {
+      "efficiency_min_pct": {
+       "type": "number"
+      },
+      "export_response_s": {
+       "type": "number"
+      },
+      "mppt_range_v": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "efficiency_min_pct",
+      "export_response_s",
+      "mppt_range_v"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "configurations",
+    "inverters",
+    "losses",
+    "max_dc_ac",
+    "output_text",
+    "specification"
+   ],
+   "title": "Section inverter of electrical-design"
+  },
+  "dc": {
+   "type": "object",
+   "properties": {
+    "cable": {
+     "type": "object",
+     "properties": {
+      "ambient_under_modules_c": {
+       "type": "number"
+      },
+      "ampacity_30c_a": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "bonding_section_mm2": {
+       "type": "number"
+      },
+      "conductor_temperature_c": {
+       "type": "number"
+      },
+      "extra_length_m": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "installation": {
+       "type": "string"
+      },
+      "max_drop_pct": {
+       "type": "number"
+      },
+      "minimum_section_mm2": {
+       "type": "number"
+      },
+      "resistivity_ohm_mm2_m": {
+       "type": "number"
+      },
+      "sections_mm2": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "temperature_factor": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "ambient_under_modules_c",
+      "ampacity_30c_a",
+      "bonding_section_mm2",
+      "conductor_temperature_c",
+      "extra_length_m",
+      "max_drop_pct",
+      "minimum_section_mm2",
+      "resistivity_ohm_mm2_m",
+      "sections_mm2",
+      "temperature_factor"
+     ]
+    },
+    "inverter_position": {
+     "type": "object",
+     "properties": {
+      "description": {
+       "type": "string"
+      },
+      "height_m": {
+       "type": "number"
+      },
+      "ratio_of_length": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "description",
+      "height_m",
+      "ratio_of_length"
+     ],
+     "additionalProperties": false
+    },
+    "output_text": {
+     "type": "object",
+     "properties": {
+      "ampacity": {
+       "type": "string"
+      },
+      "ampacity_derived": {
+       "type": "string"
+      },
+      "and_word": {
+       "type": "string"
+      },
+      "conclusion": {
+       "type": "string"
+      },
+      "drop_note": {
+       "type": "string"
+      },
+      "figure": {
+       "type": "object",
+       "properties": {
+        "adopted": {
+         "type": "string"
+        },
+        "drop": {
+         "type": "string"
+        },
+        "drop_title": {
+         "type": "string"
+        },
+        "full": {
+         "type": "string"
+        },
+        "inverters_label": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "string"
+        },
+        "mppt": {
+         "type": "string"
+        },
+        "sequence": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "series": {
+         "type": "string"
+        },
+        "string_label": {
+         "type": "string"
+        },
+        "topology_title": {
+         "type": "string"
+        },
+        "vdc": {
+         "type": "string"
+        },
+        "vmp_cold": {
+         "type": "string"
+        },
+        "vmp_hot": {
+         "type": "string"
+        },
+        "voc": {
+         "type": "string"
+        },
+        "voltage": {
+         "type": "string"
+        },
+        "window_title": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "adopted",
+        "drop",
+        "drop_title",
+        "full",
+        "inverters_label",
+        "limit",
+        "mppt",
+        "sequence",
+        "series",
+        "string_label",
+        "topology_title",
+        "vdc",
+        "vmp_cold",
+        "vmp_hot",
+        "voc",
+        "voltage",
+        "window_title"
+       ]
+      },
+      "fuse_needed": {
+       "type": "string"
+      },
+      "fuse_not_needed": {
+       "type": "string"
+      },
+      "fuse_result_no": {
+       "type": "string"
+      },
+      "fuse_result_yes": {
+       "type": "string"
+      },
+      "greater": {
+       "type": "string"
+      },
+      "installation_adjacent_surface": {
+       "type": "string"
+      },
+      "installation_free_air": {
+       "type": "string"
+      },
+      "installation_surface": {
+       "type": "string"
+      },
+      "inverter_name": {
+       "type": "string"
+      },
+      "inverter_plan": {
+       "type": "string"
+      },
+      "inverter_sentence": {
+       "type": "string"
+      },
+      "inverters_short": {
+       "type": "string"
+      },
+      "limits_fail": {
+       "type": "string"
+      },
+      "limits_ok": {
+       "type": "string"
+      },
+      "lower": {
+       "type": "string"
+      },
+      "mppt_fail": {
+       "type": "string"
+      },
+      "mppt_free": {
+       "type": "string"
+      },
+      "mppt_headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mppt_ok": {
+       "type": "string"
+      },
+      "no": {
+       "type": "string"
+      },
+      "parallel": {
+       "type": "string"
+      },
+      "placement": {
+       "type": "string"
+      },
+      "placement_range": {
+       "type": "string"
+      },
+      "section_fail": {
+       "type": "string"
+      },
+      "section_headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "section_ok": {
+       "type": "string"
+      },
+      "string_check": {
+       "type": "string"
+      },
+      "string_headers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "window_fail": {
+       "type": "string"
+      },
+      "window_ok": {
+       "type": "string"
+      },
+      "yes": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "ampacity",
+      "and_word",
+      "conclusion",
+      "drop_note",
+      "figure",
+      "fuse_needed",
+      "fuse_not_needed",
+      "fuse_result_no",
+      "fuse_result_yes",
+      "greater",
+      "inverter_name",
+      "inverter_plan",
+      "inverter_sentence",
+      "inverters_short",
+      "limits_fail",
+      "limits_ok",
+      "lower",
+      "mppt_fail",
+      "mppt_free",
+      "mppt_headers",
+      "mppt_ok",
+      "no",
+      "parallel",
+      "placement",
+      "placement_range",
+      "section_fail",
+      "section_headers",
+      "section_ok",
+      "string_check",
+      "string_headers",
+      "window_fail",
+      "window_ok",
+      "yes"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "cable",
+    "output_text"
+   ],
+   "title": "Section dc of electrical-design"
+  },
+  "earthing": {
+   "type": "object",
+   "properties": {
+    "earthing_system": {
+     "type": "string"
+    },
+    "rcd_ma": {
+     "type": "number"
+    },
+    "touch_voltage_v": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "earthing_system",
+    "rcd_ma",
+    "touch_voltage_v"
+   ],
+   "title": "Section earthing of electrical-design"
+  },
+  "ac": {
+   "type": "object",
+   "properties": {
+    "earthing_system": {
+     "type": "string"
+    },
+    "fault_voltage_factor": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "feeder": {
+     "type": "object",
+     "properties": {
+      "ambient_c": {
+       "type": "number"
+      },
+      "cables": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ampacity_a": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "resistance_ohm_km": {
+          "type": "number"
+         },
+         "section_mm2": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "ampacity_a",
+         "resistance_ohm_km",
+         "section_mm2"
+        ]
+       }
+      },
+      "circuits": {
+       "type": "integer"
+      },
+      "conductor": {
+       "type": "string"
+      },
+      "insulation": {
+       "type": "string"
+      },
+      "length_m": {
+       "type": "number"
+      },
+      "max_drop_pct": {
+       "type": "number"
+      },
+      "method": {
+       "type": "string"
+      },
+      "resistance_temperature_c": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "cables",
+      "conductor",
+      "length_m",
+      "max_drop_pct",
+      "resistance_temperature_c"
+     ]
+    },
+    "metering": {
+     "type": "object",
+     "properties": {
+      "ct_margin": {
+       "type": "number"
+      },
+      "ct_primaries_a": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "ct_secondary_a": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "ct_margin",
+      "ct_primaries_a",
+      "ct_secondary_a"
+     ]
+    },
+    "nominal_voltage_v": {
+     "type": "number"
+    },
+    "output_text": {
+     "type": "object",
+     "properties": {
+      "board": {
+       "type": "string"
+      },
+      "conclusion_fail": {
+       "type": "string"
+      },
+      "conclusion_ok": {
+       "type": "string"
+      },
+      "feeder_fail": {
+       "type": "string"
+      },
+      "feeder_ok": {
+       "type": "string"
+      },
+      "figure": {
+       "type": "object",
+       "properties": {
+        "drop": {
+         "type": "string"
+        },
+        "drop_title": {
+         "type": "string"
+        },
+        "length": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "string"
+        },
+        "line": {
+         "type": "object",
+         "properties": {
+          "battery": {
+           "type": "string"
+          },
+          "battery_sub": {
+           "type": "string"
+          },
+          "breaker": {
+           "type": "string"
+          },
+          "bus": {
+           "type": "string"
+          },
+          "ct": {
+           "type": "string"
+          },
+          "dc": {
+           "type": "string"
+          },
+          "generator": {
+           "type": "string"
+          },
+          "generator_sub": {
+           "type": "string"
+          },
+          "inverter": {
+           "type": "string"
+          },
+          "inverter_sub": {
+           "type": "string"
+          },
+          "load": {
+           "type": "string"
+          },
+          "load_sub": {
+           "type": "string"
+          },
+          "rcd": {
+           "type": "string"
+          },
+          "relay": {
+           "type": "string"
+          },
+          "relay_sub": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "utility": {
+           "type": "string"
+          },
+          "utility_sub": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "battery",
+          "battery_sub",
+          "breaker",
+          "bus",
+          "ct",
+          "dc",
+          "generator",
+          "generator_sub",
+          "inverter",
+          "inverter_sub",
+          "load",
+          "load_sub",
+          "rcd",
+          "relay",
+          "relay_sub",
+          "title",
+          "utility",
+          "utility_sub"
+         ]
+        },
+        "point": {
+         "type": "string"
+        },
+        "sequence": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "drop",
+        "drop_title",
+        "length",
+        "limit",
+        "line",
+        "point",
+        "sequence"
+       ]
+      },
+      "load": {
+       "type": "string"
+      },
+      "metering": {
+       "type": "string"
+      },
+      "no": {
+       "type": "string"
+      },
+      "yes": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "board",
+      "conclusion_fail",
+      "conclusion_ok",
+      "feeder_fail",
+      "feeder_ok",
+      "figure",
+      "load",
+      "metering",
+      "no",
+      "yes"
+     ]
+    },
+    "protection": {
+     "type": "object",
+     "properties": {
+      "breaker_margin": {
+       "type": "number"
+      },
+      "breaker_ratings_a": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "curve": {
+       "type": "string"
+      },
+      "inverter_fault_factor": {
+       "type": "number"
+      },
+      "rcd_ma": {
+       "type": "number"
+      },
+      "short_circuit_ka": {
+       "type": "number"
+      },
+      "touch_voltage_v": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "breaker_margin",
+      "breaker_ratings_a",
+      "curve",
+      "inverter_fault_factor",
+      "short_circuit_ka"
+     ]
+    },
+    "required_earth_resistance_ohm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "supply_cable": {
+     "type": "object",
+     "properties": {
+      "length_m": {
+       "type": "number"
+      },
+      "reactance_ohm_km": {
+       "type": "number"
+      },
+      "resistance_ohm_km": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "length_m",
+      "reactance_ohm_km",
+      "resistance_ohm_km"
+     ],
+     "additionalProperties": false
+    },
+    "supply_transformers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "impedance_pct": {
+        "type": "number"
+       },
+       "rated_kva": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "impedance_pct",
+       "rated_kva"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "transformer_impedance_tolerance_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "feeder",
+    "metering",
+    "nominal_voltage_v",
+    "output_text",
+    "protection"
+   ],
+   "title": "Section ac of electrical-design"
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "inverter",
+  "dc",
+  "earthing",
+  "ac"
+ ]
+}

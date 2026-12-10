@@ -1,7 +1,7 @@
 import unittest
 
 from pvharness.core import language
-from pvharness.modules.earthing_protection import checks
+from pvharness.modules.electrical_design.earthing import checks
 
 
 class Parameters:

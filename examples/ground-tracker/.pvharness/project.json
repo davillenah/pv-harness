@@ -15,8 +15,7 @@
     "module-fit",
     "solar-resource",
     "module-selection",
-    "tracker-geometry",
-    "inverter-selection"
+    "tracker-geometry"
   ],
   "publish": {},
   "synthetic_data": true

@@ -5,7 +5,7 @@ from dataclasses import replace
 from pvharness.core.errors import ParameterError
 from pvharness.core.registry import Registry
 from pvharness.modules.array_layout import parameters as layout_parameters
-from pvharness.modules.dc_design import module, parameters as dc_parameters
+from pvharness.modules.electrical_design.dc import module, parameters as dc_parameters
 from pvharness.shared import inverter_position
 
 POSITION = {"ratio_of_length": 0.25, "description": "the east edge", "height_m": 2.0}
@@ -38,12 +38,12 @@ class InverterPositionTest(unittest.TestCase):
     def test_the_layout_publishes_and_the_dc_design_reads_the_name(self):
         registry = Registry.discover()
         self.assertIn("layout.inverter_position", registry.get("array-layout").publishes)
-        self.assertIn("layout.inverter_position", registry.get("dc-design").optional)
+        self.assertIn("layout.inverter_position", registry.get("electrical-design").optional)
 
     @staticmethod
     def _dc():
-        from tests.support import raw_inputs
-        data = raw_inputs("dc-design")
+        from tests.support import raw_inputs, raw_part
+        data = raw_part("dc")
         data.pop("inverter_position", None)
         return data
 

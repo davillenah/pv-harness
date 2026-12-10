@@ -294,7 +294,7 @@ class FollowingModulesTest(unittest.TestCase):
         self.assertAlmostEqual(hourly.daily_irradiation(month, plane), results.tracker_daily[5], places=9)
 
     def test_a_plane_that_moves_changes_the_inverter_study_input(self):
-        from pvharness.modules.inverter_selection.module import gather
+        from pvharness.modules.electrical_design.inverter.module import gather
         module = TrackerGeometryModule()
         p = module.parse(raw())
         results = module.compute(p, ModuleTest.requirements)

@@ -34,6 +34,7 @@ class Manifest:
     question: str = ""  # the one question of engineering the module answers
     maturity: str = "production"  # a module without the key predates it and counts as production
     critical_inputs: tuple = ()  # dotted paths of inputs that must carry a documented origin (provenance)
+    deferred: tuple = ()  # outputs published only when no other module of the project publishes them
 
     def template_for(self, language, prefix=""):
         """The template of the language.
@@ -73,6 +74,9 @@ def load_manifest(path):
         raise ManifestError(f"{data['id']}: template not found: {template}")
     if data.get("maturity", "production") not in MATURITY:
         raise ManifestError(f"{data['id']}: maturity must be one of {', '.join(MATURITY)}")
+    deferred = tuple(data.get("deferred", ()))
+    if set(deferred) - (set(data["publishes"]) & set(data.get("may_omit", ()))):
+        raise ManifestError(f"{data['id']}: a deferred output must be published and may be omitted")
     problem = check_constraints(data.get("installation", {}))
     if problem:
         raise ManifestError(f"{data['id']}: {problem}")
@@ -82,7 +86,7 @@ def load_manifest(path):
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
                     bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())),
                     data.get("question", ""), data.get("maturity", "production"),
-                    tuple(data.get("critical_inputs", ())))
+                    tuple(data.get("critical_inputs", ())), deferred)
 
 
 class Registry:

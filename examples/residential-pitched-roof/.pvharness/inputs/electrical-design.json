@@ -1,0 +1,489 @@
+{
+  "inverter": {
+    "losses": {
+      "dc_factor": 0.885,
+      "cell_rise_k": 4,
+      "irradiance_boost": 1.15
+    },
+    "max_dc_ac": 1.5,
+    "specification": {
+      "mppt_range_v": [
+        100,
+        500
+      ],
+      "efficiency_min_pct": 96,
+      "export_response_s": 1
+    },
+    "inverters": [
+      {
+        "id": "5K",
+        "brand": "Example Power",
+        "model": "EXP-5K",
+        "protection": "IP65",
+        "pac_nom_kw": 5.0,
+        "pac_max_kw": 5.5,
+        "pdc_max_kw": 8.5,
+        "vdc_max_v": 600,
+        "mppt_min_v": 90,
+        "mppt_max_v": 520,
+        "vfull_min_v": 200,
+        "mppt_count": 2,
+        "strings_per_mppt": 1,
+        "mppt_used": 2,
+        "mppt_current_a": 16,
+        "mppt_isc_a": 22,
+        "iac_nom_a": 21.7,
+        "iac_max_a": 23.9,
+        "battery_inputs": 0,
+        "battery_min_v": 0,
+        "battery_max_v": 0,
+        "battery_charge_a": 0,
+        "battery_discharge_a": 0,
+        "efficiency_max_pct": 97.6,
+        "efficiency_euro_pct": 97.0,
+        "temperature_min_c": -40,
+        "temperature_max_c": 60,
+        "derating_from_c": 45,
+        "weight_kg": 20,
+        "phases": 1
+      },
+      {
+        "id": "6K",
+        "brand": "Example Power",
+        "model": "EXP-6K",
+        "protection": "IP65",
+        "pac_nom_kw": 6.0,
+        "pac_max_kw": 6.6,
+        "pdc_max_kw": 9.0,
+        "vdc_max_v": 600,
+        "mppt_min_v": 90,
+        "mppt_max_v": 520,
+        "vfull_min_v": 200,
+        "mppt_count": 2,
+        "strings_per_mppt": 1,
+        "mppt_used": 2,
+        "mppt_current_a": 16,
+        "mppt_isc_a": 22,
+        "iac_nom_a": 26.1,
+        "iac_max_a": 28.7,
+        "battery_inputs": 0,
+        "battery_min_v": 0,
+        "battery_max_v": 0,
+        "battery_charge_a": 0,
+        "battery_discharge_a": 0,
+        "efficiency_max_pct": 97.6,
+        "efficiency_euro_pct": 97.0,
+        "temperature_min_c": -40,
+        "temperature_max_c": 60,
+        "derating_from_c": 45,
+        "weight_kg": 20,
+        "phases": 1
+      }
+    ],
+    "configurations": [
+      {
+        "id": "A",
+        "inverter": "5K",
+        "units": 1,
+        "removed_modules": 0
+      },
+      {
+        "id": "B",
+        "inverter": "6K",
+        "units": 1,
+        "removed_modules": 0
+      }
+    ],
+    "output_text": {
+      "availability": "Datos sintéticos de ejemplo.",
+      "common_features": "Ambos modelos operan con salida monofásica 230 V.",
+      "inverter_header": "Característica",
+      "inverter_rows": [
+        [
+          "Potencia nominal CA",
+          "{pac_nom_kw} kW"
+        ],
+        [
+          "Potencia máxima CA",
+          "{pac_max_kw} kW"
+        ],
+        [
+          "Potencia máxima de entrada FV",
+          "{pdc_max_kw} kW"
+        ],
+        [
+          "Tensión máxima de entrada",
+          "{vdc_max_v} V"
+        ],
+        [
+          "Rango MPPT / plena carga",
+          "{mppt_min_v}–{mppt_max_v} V / {vfull_min_v}–{mppt_max_v} V"
+        ],
+        [
+          "MPPT × strings",
+          "{mppt_count} × {strings_per_mppt}"
+        ],
+        [
+          "Corriente por MPPT / Isc máx.",
+          "{mppt_current_a} A / {mppt_isc_a} A"
+        ],
+        [
+          "Corriente nominal CA",
+          "{iac_nom_a} A"
+        ],
+        [
+          "Entradas de batería / rango",
+          "{battery_inputs} / {battery_min_v}–{battery_max_v} V"
+        ],
+        [
+          "Corriente de carga / descarga",
+          "{battery_charge_a} + {battery_discharge_a} A"
+        ],
+        [
+          "Rendimiento máx. / europeo",
+          "{efficiency_max_pct} % / {efficiency_euro_pct} %"
+        ],
+        [
+          "Temperatura de operación",
+          "{temperature_min_c} a {temperature_max_c} °C (reducción de potencia sobre {derating_from_c} °C)"
+        ],
+        [
+          "Peso / protección",
+          "{weight_kg} kg / {protection}"
+        ]
+      ],
+      "configuration_headers": [
+        "Op.",
+        "Configuración",
+        "Generador [kWp]",
+        "Potencia CA [kW]",
+        "DC/AC",
+        "Máx. entrada FV [kW]",
+        "¿Respeta el máximo de entrada?",
+        "Recorte anual (perfil medio)",
+        "Recorte anual (irradiancia +{boost} %)"
+      ],
+      "configuration_name": "{units} × {model} con {modules} módulos",
+      "yes": "Sí",
+      "no": "No",
+      "bullet": "- **Opción {id}:** {assessment}.",
+      "alternative": "la opción {id}, que {assessment}",
+      "exceeds_input": "no admite el generador de {kwp} kWp, que excede el máximo de entrada de {dc_max} kW",
+      "removes_modules": "respeta el máximo de entrada, pero obliga a retirar {removed} módulos del campo ({kwp} kWp)",
+      "uses_all": "utiliza los {modules} módulos con una relación DC/AC de {ratio}, un recorte anual de {clipping} % y una potencia de alterna total de {ac} kW (máx. {ac_max} kW)",
+      "exceeds_ratio": "supera la relación DC/AC de {limit} recomendada",
+      "redundancy": "ofrece redundancia, ya que ante la falla de una unidad el sistema sigue operando con parte de la potencia",
+      "inverter_plan": "inversor {index}: {lengths}",
+      "adopted": "Se adopta la **opción {id}: {units} × {model}** ({ac} kW de alterna), con las siguientes características de conexión:",
+      "unit_short": "{units} × {model}",
+      "unit_result": "{units} × {brand} {model} (monofásico)",
+      "load": "{name} de {power} kW",
+      "below": "por debajo",
+      "above": "por encima",
+      "cold_ok": "La potencia de continua pico por inversor, estimada en condiciones frías y despejadas, queda por debajo del máximo de entrada.",
+      "cold_exceeded": "La potencia de continua pico por inversor, estimada en condiciones frías y despejadas, **supera el máximo de entrada**: debe revisarse la distribución de strings.",
+      "negligible_clipping_pct": 0.5,
+      "clipping_negligible": "El recorte anual de energía con la configuración adoptada es de {clipping} %, por lo que resulta despreciable.",
+      "clipping_relevant": "El recorte anual de energía con la configuración adoptada es de {clipping} % y debe considerarse en la producción.",
+      "load_above": "Con la carga de {load} kW en operación, la demanda supera la potencia de los inversores ({ac} kW) y no hay limitación; cuando la carga no consume, el generador se recorta.",
+      "load_below": "La potencia de los inversores ({ac} kW) supera la demanda de la carga ({load} kW), por lo que la limitación actúa también durante su operación.",
+      "battery_limited": "Los inversores limitan la potencia de alterna a {ac} kW ({ac_max} kW máximos) frente a los {load} kW de la carga, por lo que las baterías no podrían alimentarla a plena potencia: complementarían el aporte de la red.",
+      "battery_sufficient": "Los inversores entregan hasta {ac} kW en alterna, suficientes para la carga de {load} kW, según la capacidad de las baterías que se elijan.",
+      "spec_power": "≥ {ac} kW ({units} unidades de {power} kW o equivalente)",
+      "spec_dc": "Tensión máxima ≥ {vdc} V; rango MPPT que incluya {low}–{high} V; al menos {mppt} MPPT por unidad con {strings} strings cada uno; corriente por MPPT ≥ {current} A y Isc ≥ {isc} A",
+      "conclusion": "Se adopta la opción {id} ({units} × {model}), con una potencia de alterna de {ac} kW y una relación DC/AC de {ratio}, que utiliza {modules} módulos. Alternativas consideradas: {alternatives}.",
+      "figure": {
+        "sequence": [
+          [
+            "Requerimientos",
+            "conexión monofásica"
+          ],
+          [
+            "Candidatos",
+            "catálogo disponible"
+          ],
+          [
+            "Relación DC/AC",
+            "y máximo de entrada"
+          ],
+          [
+            "Recorte de potencia",
+            "perfil horario"
+          ],
+          [
+            "Conexión a red",
+            "TC + medidor"
+          ],
+          [
+            "Preparación para baterías",
+            "espacio y reservas"
+          ]
+        ],
+        "generator": "Generador [kWp]",
+        "dc_max": "Máx. entrada FV [kW]",
+        "ac": "Potencia CA [kW]",
+        "tick": "{id}: {units} × {power} kW\n{modules} módulos",
+        "comparison_title": "Comparación de configuraciones de inversor",
+        "december": "Diciembre (día medio)",
+        "june": "Junio (día medio)",
+        "ac_limit": "Potencia CA de los inversores: {value} kW",
+        "dc_limit": "Máx. entrada FV: {value} kW",
+        "hour": "Hora solar",
+        "power": "Potencia de CC del generador [kW]",
+        "curve_title": "Potencia de continua del día medio frente a los inversores",
+        "pv": "Generador FV",
+        "pv_sub": "{strings} strings por inversor",
+        "battery": "Banco de baterías",
+        "battery_sub": "{low}–{high} V · futuro",
+        "inverter": "Inversor",
+        "board": "Tablero de la carga",
+        "utility": "Distribuidora",
+        "utility_sub": "acometida + CT",
+        "future": "Preparado, sin banco en esta etapa",
+        "no_export": "flujo neto\n(excedente a la red)"
+      }
+    }
+  },
+  "dc": {
+    "cable": {
+      "extra_length_m": 16,
+      "max_drop_pct": 1.5,
+      "resistivity_ohm_mm2_m": 0.0225,
+      "conductor_temperature_c": 70,
+      "ambient_under_modules_c": 70,
+      "sections_mm2": [
+        4,
+        6,
+        10
+      ],
+      "minimum_section_mm2": 6,
+      "ampacity_30c_a": 60,
+      "temperature_factor": 0.58,
+      "bonding_section_mm2": 6
+    },
+    "output_text": {
+      "inverter_sentence": "Inversor adoptado en la selección de equipos: {units} × {brand} {model}.",
+      "inverter_name": "{brand} {model}",
+      "inverters_short": "{units} × {brand} {model}",
+      "inverter_plan": "inversor {index}: {lengths}",
+      "and_word": "y",
+      "parallel": "Cada MPPT recibe {count} strings idénticos, de modo que los strings en paralelo trabajan con la misma tensión.",
+      "window_ok": "Los strings de {lengths} módulos se ubican dentro del rango admisible: la tensión de circuito abierto en frío permanece por debajo del límite de {vdc} V y la tensión de operación con celdas calientes supera el mínimo de plena carga del inversor.",
+      "window_fail": "**Los strings de {lengths} módulos quedan fuera del rango admisible** y deben redistribuirse.",
+      "placement": "Los inversores se ubican en {location} (x = {x} m).",
+      "placement_range": "el inversor {index} recibe los módulos {first} a {last}",
+      "string_check": "Verificación de tensiones: {nmax} módulos en frío = {voc} V (límite {vdc} V); {nmax} módulos a Vmp en frío = {vmp_cold} V (límite {mppt_high} V); {nmin} módulos en calor = {vmp_hot} V (mínimo de plena carga {vfull} V).",
+      "mppt_ok": "La corriente de operación de {count} strings en paralelo ({imp} A) y la de cortocircuito ({isc} A) quedan por debajo de los límites del inversor.",
+      "mppt_fail": "**La corriente de {count} strings en paralelo ({imp} A; cortocircuito {isc} A) supera los límites del inversor.**",
+      "mppt_free": " En cada inversor quedan {free} MPPT libres, como reserva.",
+      "section_ok": "La sección de **{section} mm²** cumple con la caída de tensión máxima de {limit} % en el string más desfavorable ({drop} %).",
+      "section_fail": "**Ninguna sección disponible cumple la caída de tensión máxima de {limit} %**; la mayor ({section} mm²) alcanza {drop} %.",
+      "ampacity": " En cuanto a la capacidad de corriente, se adopta de forma conservadora la capacidad de {minimum} mm²: {ampacity} A a 30 °C, con un factor de {factor} por temperatura ambiente de {under} °C bajo los módulos: $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
+      "greater": "mayor",
+      "lower": "**menor**",
+      "drop_note": "\n\nEl valor de caída de tensión ponderado por potencia se traslada a FV-MC-09 como pérdida en conductores de continua.",
+      "fuse_not_needed": "No se requieren: hay como máximo {count} strings en paralelo por MPPT, y la corriente inversa posible ({reverse} A) no supera el fusible máximo en serie del módulo ({fuse} A)",
+      "fuse_needed": "**Requeridos**: la corriente inversa posible ({reverse} A) supera el fusible máximo en serie del módulo ({fuse} A)",
+      "fuse_result_no": "No requeridos",
+      "fuse_result_yes": "Requeridos",
+      "yes": "Sí",
+      "no": "No",
+      "conclusion": "Los {modules} módulos se agrupan en {strings} strings de {lengths} módulos, con {units} inversores ubicados en {location}. {limits} La tensión de circuito abierto en frío alcanza el {use} % del máximo admisible. El conductor de {section} mm² presenta una caída de tensión de {drop} % en el string más largo.",
+      "limits_ok": "Las tensiones y corrientes quedan dentro de los límites de los inversores.",
+      "limits_fail": "**Hay verificaciones de tensión o corriente que no se cumplen.**",
+      "string_headers": [
+        "String",
+        "Inversor / MPPT",
+        "Módulos",
+        "N°",
+        "Voc frío [V]",
+        "Vmp caliente [V]",
+        "Vmp frío [V]",
+        "kWp",
+        "Longitud del circuito [m]",
+        "ΔV {section} mm² [%]"
+      ],
+      "section_headers": [
+        "Sección",
+        "ΔV máx. [%]",
+        "Cumple ≤ {limit} %"
+      ],
+      "mppt_headers": [
+        "Inversor",
+        "MPPT",
+        "Módulos",
+        "kWp",
+        "Imp [A]",
+        "Isc [A]",
+        "Límite de corriente MPPT [A]",
+        "Límite Isc [A]"
+      ],
+      "figure": {
+        "sequence": [
+          [
+            "Datos del módulo",
+            "Voc, Vmp, Isc, γ"
+          ],
+          [
+            "Temperaturas de diseño",
+            "mínima y máxima"
+          ],
+          [
+            "Longitud del string",
+            "n mín. y n máx."
+          ],
+          [
+            "Corrientes por MPPT",
+            "Imp, Isc"
+          ],
+          [
+            "Cableado de CC",
+            "sección y caída"
+          ],
+          [
+            "Protecciones",
+            "seccionador, SPD"
+          ]
+        ],
+        "string_label": "{id} · {n} mód.",
+        "inverters_label": "Inversores",
+        "topology_title": "Esquema de agrupación de los strings (vista en planta, escala horizontal comprimida)",
+        "voc": "V_oc en frío",
+        "vmp_cold": "V_mp en frío",
+        "vmp_hot": "V_mp con celda caliente",
+        "vdc": "Tensión máxima de entrada: {value} V",
+        "mppt": "Rango MPPT {low}–{high} V",
+        "full": "Plena carga ≥ {value} V",
+        "adopted": "strings\nadoptados",
+        "series": "Módulos en serie por string",
+        "voltage": "Tensión [V]",
+        "window_title": "Tensión del string frente a la ventana del inversor",
+        "limit": "límite {value} %",
+        "drop": "Caída de tensión [%]",
+        "drop_title": "Caída de tensión por string ({section} mm²)"
+      }
+    }
+  },
+  "earthing": {
+    "earthing_system": "TT",
+    "rcd_ma": 30,
+    "touch_voltage_v": 50
+  },
+  "ac": {
+    "feeder": {
+      "length_m": 15,
+      "conductor": "Cobre, aislación XLPE",
+      "resistance_temperature_c": 90,
+      "max_drop_pct": 1.0,
+      "cables": [
+        {
+          "section_mm2": 6,
+          "resistance_ohm_km": 3.93,
+          "ampacity_a": 46
+        },
+        {
+          "section_mm2": 10,
+          "resistance_ohm_km": 2.33,
+          "ampacity_a": 63
+        },
+        {
+          "section_mm2": 16,
+          "resistance_ohm_km": 1.47,
+          "ampacity_a": 85
+        }
+      ]
+    },
+    "protection": {
+      "breaker_ratings_a": [
+        32,
+        40,
+        50,
+        63,
+        80,
+        100,
+        125,
+        160,
+        200,
+        250
+      ],
+      "breaker_margin": 1.25,
+      "curve": "C",
+      "short_circuit_ka": 6,
+      "inverter_fault_factor": 1.2
+    },
+    "metering": {
+      "ct_primaries_a": [
+        30,
+        50,
+        100
+      ],
+      "ct_secondary_a": 5,
+      "ct_margin": 1.25
+    },
+    "nominal_voltage_v": 230,
+    "output_text": {
+      "load": "{name} de {power} kW",
+      "yes": "cumple",
+      "no": "**no cumple**",
+      "feeder_ok": "Con la longitud máxima de {length} m, la caída de tensión ({drop} %) cumple el límite del {limit} %.",
+      "feeder_fail": "**Con {length} m, la caída de tensión ({drop} %) supera el límite del {limit} %.**",
+      "board": "Los alimentadores se conectan en el tablero de la instalación mediante un interruptor general de {main} A ({units} × {breaker} A). La potencia de generación es de {ac} kW y el consumo considerado de {load} kW.",
+      "metering": "Un medidor con {ct_count} CT de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
+      "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A deben verificarse frente a {length} m, {icc} kA y el esquema {earthing}.",
+      "conclusion_fail": "**El alimentador de {section} mm² con protección de {breaker} A no cumple todas las verificaciones**; debe ampliarse el catálogo de conductores o protecciones.",
+      "figure": {
+        "sequence": [
+          [
+            "Corriente de los inversores",
+            "I nominal y máxima"
+          ],
+          [
+            "Conductor y protección",
+            "Ib ≤ In ≤ Iz"
+          ],
+          [
+            "Caída de tensión",
+            "límite de proyecto"
+          ],
+          [
+            "Cortocircuito",
+            "corriente presunta"
+          ],
+          [
+            "Esquema de tierra",
+            "diferencial y R_A"
+          ],
+          [
+            "Medición e intercambio",
+            "TC + medidor"
+          ]
+        ],
+        "limit": "límite {value} %",
+        "point": "{length} m: {drop} %",
+        "length": "Longitud del alimentador [m]",
+        "drop": "Caída de tensión [%]",
+        "drop_title": "Caída de tensión del alimentador de {section} mm² con {current} A",
+        "line": {
+          "generator": "Generador FV",
+          "generator_sub": "{modules} × {power} Wp · {strings} strings",
+          "inverter": "Inversor {index}",
+          "inverter_sub": "{power} kW",
+          "breaker": "Int. 2P {breaker} A",
+          "rcd": "+ diferencial {rcd} mA",
+          "dc": "CC",
+          "bus": "Barras del tablero",
+          "load": "Consumo",
+          "load_sub": "{power} kW",
+          "battery": "Banco de baterías",
+          "battery_sub": "(futuro)",
+          "utility": "Distribuidora",
+          "utility_sub": "{voltage} V 1F+N · {earthing}",
+          "ct": "CT {ct} A",
+          "relay": "Relé de potencia inversa (32)",
+          "relay_sub": "respaldo de protección",
+          "title": "Esquema unifilar simplificado"
+        }
+      }
+    }
+  }
+}

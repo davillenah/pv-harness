@@ -1,0 +1,30 @@
+{
+  "id": "electrical-design",
+  "version": "1.0.0",
+  "title": "Integrated electrical design, DC and AC (FV-MC-06)",
+  "question": "Which inverter is adopted and how is the installation designed electrically, from the strings to the switchboard?",
+  "entry_point": "pvharness.modules.electrical_design.module:ElectricalDesignModule",
+  "template": "template.es.md",
+  "systems": ["on-grid", "hybrid"],
+  "delivery": {"es": ["06_Diseno_Electrico_Integral", "FV-MC-06_Diseno_Electrico_Integral_CC_CA"],
+               "en": ["06_Electrical_Design", "FV-MC-06_Integrated_Electrical_Design_DC_AC"]},
+  "installation": {
+    "method": {"inverter": ["string"], "voltage": ["low"], "phases": [1, 3],
+               "mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "facade", "floating"]},
+    "wording": {"phases": [1, 3],
+                "mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "facade", "floating"]}
+  },
+  "optional": ["installation.phases", "installation.connection", "layout.areas", "layout.inverter_position"],
+  "may_omit": ["inverter.export_curtailment", "earthing.max_resistance"],
+  "requires": ["solar.monthly", "site.latitude", "array.tilt", "array.azimuth", "array.albedo", "layout.module_count",
+               "pv_module.datasheet", "pv_module.electrical", "design.conditions", "load.profile", "grid.profile",
+               "grid.country", "structure.geometry", "layout.pitch", "layout.frame", "layout.placements",
+               "site.mount_height"],
+  "publishes": ["inverter.unit", "inverter.units", "inverter.ac_power", "inverter.dc_ac_ratio", "inverter.efficiency",
+                "inverter.clipping", "inverter.modules", "inverter.dc_power", "inverter.export_curtailment",
+                "dc.drop_max_pct", "dc.checks", "dc.loss_pct", "dc.inverter_height", "dc.section", "dc.voc_cold_max",
+                "dc.string_count", "dc.strings", "dc.string_plan", "dc.inverter_position",
+                "earthing.system", "earthing.family", "earthing.max_resistance", "protection.rcd_ma",
+                "protection.touch_voltage",
+                "ac.loss_pct", "ac.drop_max_pct", "ac.feeder", "ac.ct_ratio"]
+}

@@ -43,10 +43,10 @@ class DemandAssessmentTest(unittest.TestCase):
 
 class UndeclaredHybridTest(unittest.TestCase):
     def test_a_hybrid_project_without_installation_is_not_worded_as_zero_export(self):
-        manifest = Registry.discover().get("dc-design")
+        manifest = Registry.discover().get("electrical-design")
         with language.use("en"):
-            hybrid, _ = installation_clauses.markers(manifest, None, "en", {}, "hybrid")
-        self.assertIn("battery", hybrid["CLAUSE_EXCLUDED_STORAGE"])
+            hybrid, _ = installation_clauses.markers(manifest, None, "en", collections.defaultdict(str), "hybrid")
+        self.assertIn("battery", hybrid["CLAUSE_INV_SCOPE_STORAGE"])
 
 
 class PlaceholderCountryTest(unittest.TestCase):
@@ -58,12 +58,12 @@ class PlaceholderCountryTest(unittest.TestCase):
             return installation_clauses.markers(manifest, project, code, every, "on-grid")[1]
 
     def test_the_placeholder_country_raises_no_open_matter(self):
-        for module_id in ("inverter-selection", "dc-design", "ac-design"):
+        for module_id in ("electrical-design",):
             for code in ("es", "en"):
                 self.assertEqual(self.matters(module_id, "XX", code), [], module_id)
 
     def test_a_real_country_without_wording_is_still_an_open_matter(self):
-        for module_id in ("inverter-selection", "dc-design", "ac-design"):
+        for module_id in ("electrical-design",):
             self.assertEqual(len(self.matters(module_id, "ZZ")), 1, module_id)
 
 

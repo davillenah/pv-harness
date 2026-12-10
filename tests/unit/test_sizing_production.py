@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 
 from pvharness.core.errors import ParameterError
-from pvharness.modules.sizing_production import domain, parameters
+from pvharness.modules.energy_yield.production import domain, parameters
 from pvharness.core.storage import read_json
-from tests.support import raw_inputs
+from tests.support import raw_inputs, raw_part
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "sizing-production.json"
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "energy-yield.json"
 
 MONTH = {"HT": 5.0, "N": 12.0, "days": 30, "ta": 18.0}
 
@@ -24,7 +24,7 @@ def system(**changes):
 
 class SizingTest(unittest.TestCase):
     def setUp(self):
-        self.p = parameters.parse(raw_inputs("sizing-production"))
+        self.p = parameters.parse(raw_part("production", "energy-yield"))
 
     def test_months_add_up_to_the_year(self):
         study = domain.run(self.p, system())
@@ -45,7 +45,7 @@ class SizingTest(unittest.TestCase):
         self.assertLess(study.self_use[2], study.self_use[8])
 
     def test_report_years_must_be_inside_the_life(self):
-        raw = raw_inputs("sizing-production")
+        raw = raw_part("production", "energy-yield")
         raw["degradation"]["report_years"] = [99]
         with self.assertRaises(ParameterError):
             parameters.parse(raw)
@@ -55,11 +55,11 @@ class ThermalWeightingTest(unittest.TestCase):
     """The thermal loss is weighted by the irradiance of every hour, not taken at the mean irradiance of the day."""
 
     def setUp(self):
-        self.p = parameters.parse(read_json(EXAMPLE))
+        self.p = parameters.parse(read_json(EXAMPLE)["production"])
         self.system = system()
 
     def test_the_default_operating_factor_leaves_the_hourly_irradiance_as_it_is(self):
-        raw = read_json(EXAMPLE)
+        raw = read_json(EXAMPLE)["production"]
         raw["thermal"].pop("operating_irradiance_factor", None)
         self.assertEqual(parameters.parse(raw).thermal.operating_irradiance_factor, 1.0)
 

@@ -162,3 +162,11 @@ Sweep with damaged files over every command; all tracebacks and internal message
 
 ## 2026-12-09: functional audit, seventh pass
 The sweep with damaged inputs over seven pv examples ends with 0 tracebacks after three more fixes.
+
+## 2026-12-09: one integrated electrical memo
+The inverter selection, DC design, earthing and AC design memos become FV-MC-06 `electrical-design` (CHG-201): one template with markers, one sectioned input file, a general summary table of checks; values unchanged in the examples. Trackers keep no electrical memo until the DC part covers them (CHG-202).
+FV-MC-06 then takes the structure of the integrated electrical memo given by the owner (CHG-204): equipment evaluation, consolidated equipment data and six parts. Short circuit and thermal check, selectivity, raceways, lightning risk, communications and the module comparison have no method yet: they render as open sections, rows marked open in the summary and open matters, and are recorded for research and implementation (CHG-205 to CHG-210).
+FV-MC-06 recovers what the separate memos had and the new structure had dropped (purpose of the methodology, the export protection row) and adds figure 11, the use of each verified limit, drawn from the same checks as the summary table.
+
+## 2026-12-09: one energy production and yield memo
+FV-MC-09, FV-MC-05-S and FV-MC-05-F become FV-MC-09 `energy-yield` (CHG-211), built on a generic composite engine (`core/composite.py`) that FV-MC-06 now also uses. The template follows the yield assessment structure given by the owner, with markers only; the monthly resource, the IEC 61724-1 indicators and the row shading loss gain figures (the former plane and row memos had none). Seven aspects without a method are open sections and open matters (CHG-212). The plane losses defer to the shading study through `deferred` outputs (CHG-213). FV-MC-01 is unchanged. Examples give the same numbers in both languages.

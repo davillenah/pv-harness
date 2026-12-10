@@ -1,0 +1,328 @@
+{
+  "inverter": {
+    "inverters": [
+      {
+        "dc_rcd_type": "Type B (RCMU)"
+      },
+      {
+        "dc_rcd_type": "Type B (RCMU)"
+      }
+    ],
+    "output_text": {
+      "availability": "Synthetic example data.",
+      "common_features": "Both models have a three-phase 400 V output.",
+      "inverter_header": "Feature",
+      "inverter_rows": [
+        [
+          "Rated AC power",
+          "{pac_nom_kw} kW"
+        ],
+        [
+          "Maximum AC power",
+          "{pac_max_kw} kW"
+        ],
+        [
+          "Maximum PV input power",
+          "{pdc_max_kw} kW"
+        ],
+        [
+          "Maximum input voltage",
+          "{vdc_max_v} V"
+        ],
+        [
+          "MPPT range / full load",
+          "{mppt_min_v}–{mppt_max_v} V / {vfull_min_v}–{mppt_max_v} V"
+        ],
+        [
+          "MPPT × strings",
+          "{mppt_count} × {strings_per_mppt}"
+        ],
+        [
+          "Current per MPPT / max. Isc",
+          "{mppt_current_a} A / {mppt_isc_a} A"
+        ],
+        [
+          "Rated AC current",
+          "{iac_nom_a} A"
+        ],
+        [
+          "Battery inputs / range",
+          "{battery_inputs} / {battery_min_v}–{battery_max_v} V"
+        ],
+        [
+          "Charge / discharge current",
+          "{battery_charge_a} + {battery_discharge_a} A"
+        ],
+        [
+          "Max. / European efficiency",
+          "{efficiency_max_pct} % / {efficiency_euro_pct} %"
+        ],
+        [
+          "Operating temperature",
+          "{temperature_min_c} to {temperature_max_c} °C (derating above {derating_from_c} °C)"
+        ],
+        [
+          "Weight / protection",
+          "{weight_kg} kg / {protection}"
+        ]
+      ],
+      "configuration_headers": [
+        "Op.",
+        "Configuration",
+        "Array [kWp]",
+        "AC power [kW]",
+        "DC/AC",
+        "Max. PV input [kW]",
+        "Within maximum input?",
+        "Annual clipping (mean profile)",
+        "Annual clipping (irradiance +{boost} %)"
+      ],
+      "configuration_name": "{units} × {model} with {modules} modules",
+      "yes": "Yes",
+      "no": "No",
+      "bullet": "- **Option {id}:** {assessment}.",
+      "alternative": "option {id}: {assessment}",
+      "exceeds_input": "it does not accept the {kwp} kWp array, which exceeds the maximum input of {dc_max} kW",
+      "removes_modules": "it stays within the maximum input but requires removing {removed} modules from the array ({kwp} kWp)",
+      "uses_all": "it uses the {modules} modules with a DC/AC ratio of {ratio}, an annual clipping of {clipping} % and a total AC power of {ac} kW (max. {ac_max} kW)",
+      "exceeds_ratio": "it exceeds the recommended DC/AC ratio of {limit}",
+      "redundancy": "it offers redundancy, since if one unit fails the system keeps operating with part of the power",
+      "inverter_plan": "inverter {index}: {lengths}",
+      "adopted": "**Option {id}: {units} × {model}** is adopted ({ac} kW AC), with the following connection features:",
+      "unit_result": "{units} × {brand} {model} (three phase)",
+      "load": "{name}, {power} kW",
+      "below": "below",
+      "above": "above",
+      "cold_ok": "The peak DC power per inverter, estimated in cold clear conditions, stays below the maximum input.",
+      "cold_exceeded": "The peak DC power per inverter, estimated in cold clear conditions, **exceeds the maximum input**: the string distribution must be reviewed.",
+      "clipping_negligible": "The annual energy clipping with the adopted configuration is {clipping} %, so it is negligible.",
+      "clipping_relevant": "The annual energy clipping with the adopted configuration is {clipping} % and must be considered in the production.",
+      "load_above": "With the {load} kW load operating, demand exceeds the inverter power ({ac} kW) and there is no limitation; when the load is idle, the array is curtailed.",
+      "load_below": "The inverter power ({ac} kW) exceeds the load demand ({load} kW), so the limitation also acts while the load operates.",
+      "battery_limited": "The inverters limit the AC power to {ac} kW ({ac_max} kW maximum) against the {load} kW of the load, so batteries could not supply it at full power: they would complement the grid.",
+      "battery_sufficient": "The inverters deliver up to {ac} kW AC, enough for the {load} kW load, depending on the capacity of the batteries chosen.",
+      "spec_power": "≥ {ac} kW ({units} units of {power} kW or equivalent)",
+      "spec_dc": "Maximum voltage ≥ {vdc} V; MPPT range including {low}–{high} V; at least {mppt} MPPT per unit with {strings} strings each; current per MPPT ≥ {current} A and Isc ≥ {isc} A",
+      "conclusion": "Option {id} ({units} × {model}) is adopted, with an AC power of {ac} kW and a DC/AC ratio of {ratio}, using {modules} modules. Alternatives considered: {alternatives}.",
+      "figure": {
+        "sequence": [
+          [
+            "Requirements",
+            "three-phase connection"
+          ],
+          [
+            "Candidates",
+            "available catalogue"
+          ],
+          [
+            "DC/AC ratio",
+            "and maximum input"
+          ],
+          [
+            "Power clipping",
+            "hourly profile"
+          ],
+          [
+            "Grid connection",
+            "CT + meter"
+          ],
+          [
+            "Battery readiness",
+            "space and reserves"
+          ]
+        ],
+        "generator": "Array [kWp]",
+        "dc_max": "Max. PV input [kW]",
+        "ac": "AC power [kW]",
+        "tick": "{id}: {units} × {power} kW\n{modules} modules",
+        "comparison_title": "Comparison of inverter configurations",
+        "december": "December (mean day)",
+        "june": "June (mean day)",
+        "ac_limit": "Inverter AC power: {value} kW",
+        "dc_limit": "Max. PV input: {value} kW",
+        "hour": "Solar time",
+        "power": "Array DC power [kW]",
+        "curve_title": "Mean-day DC power against the inverters",
+        "pv": "PV array",
+        "pv_sub": "{strings} strings per inverter",
+        "battery": "Battery bank",
+        "battery_sub": "{low}–{high} V · future",
+        "inverter": "Inverter",
+        "board": "Load switchboard",
+        "utility": "Utility",
+        "utility_sub": "service entrance + CT",
+        "future": "Ready, no bank at this stage",
+        "no_export": "net flow\n(surplus to the grid)"
+      }
+    }
+  },
+  "dc": {
+    "output_text": {
+      "inverter_sentence": "Inverter adopted in the equipment selection: {units} × {brand} {model}.",
+      "inverter_plan": "inverter {index}: {lengths}",
+      "and_word": "and",
+      "parallel": "Each MPPT receives {count} identical strings, so the parallel strings work at the same voltage.",
+      "window_ok": "The strings of {lengths} modules lie within the admissible range: the cold open-circuit voltage stays below the {vdc} V limit and the operating voltage with hot cells exceeds the full-load minimum of the inverter.",
+      "window_fail": "**The strings of {lengths} modules fall outside the admissible range** and must be redistributed.",
+      "placement": "The inverters are located at {location} (x = {x} m).",
+      "placement_range": "inverter {index} receives modules {first} to {last}",
+      "string_check": "Voltage verification: {nmax} modules cold = {voc} V (limit {vdc} V); {nmax} modules at Vmp cold = {vmp_cold} V (limit {mppt_high} V); {nmin} modules hot = {vmp_hot} V (full-load minimum {vfull} V).",
+      "mppt_ok": "The operating current of {count} strings in parallel ({imp} A) and the short-circuit current ({isc} A) stay below the inverter limits.",
+      "mppt_fail": "**The current of {count} strings in parallel ({imp} A; short circuit {isc} A) exceeds the inverter limits.**",
+      "mppt_free": " Each inverter keeps {free} free MPPT as a reserve.",
+      "section_ok": "The **{section} mm²** cross-section meets the maximum voltage drop of {limit} % in the most unfavourable string ({drop} %).",
+      "section_fail": "**No available cross-section meets the maximum voltage drop of {limit} %**; the largest ({section} mm²) reaches {drop} %.",
+      "ampacity": " Regarding current-carrying capacity, the capacity of {minimum} mm² is adopted conservatively: {ampacity} A at 30 °C, with a factor of {factor} for an ambient temperature of {under} °C under the modules: $I_z = {iz}$ A, {relation} than the design current of {isc} A.",
+      "greater": "greater",
+      "lower": "**lower**",
+      "drop_note": "\n\nThe power-weighted voltage drop is passed to FV-MC-09 as the DC conductor loss.",
+      "fuse_not_needed": "Not required: there are at most {count} strings in parallel per MPPT, and the possible reverse current ({reverse} A) does not exceed the maximum series fuse of the module ({fuse} A)",
+      "fuse_needed": "**Required**: the possible reverse current ({reverse} A) exceeds the maximum series fuse of the module ({fuse} A)",
+      "fuse_result_no": "Not required",
+      "fuse_result_yes": "Required",
+      "yes": "Yes",
+      "no": "No",
+      "conclusion": "The {modules} modules are grouped into {strings} strings of {lengths} modules, with {units} inverters located at {location}. {limits} The cold open-circuit voltage reaches {use} % of the maximum admissible. The {section} mm² conductor shows a voltage drop of {drop} % on the longest string.",
+      "limits_ok": "Voltages and currents stay within the inverter limits.",
+      "limits_fail": "**Some voltage or current verifications are not met.**",
+      "string_headers": [
+        "String",
+        "Inverter / MPPT",
+        "Modules",
+        "No.",
+        "Voc cold [V]",
+        "Vmp hot [V]",
+        "Vmp cold [V]",
+        "kWp",
+        "Circuit length [m]",
+        "ΔV {section} mm² [%]"
+      ],
+      "section_headers": [
+        "Cross-section",
+        "Max. ΔV [%]",
+        "Meets ≤ {limit} %"
+      ],
+      "mppt_headers": [
+        "Inverter",
+        "MPPT",
+        "Modules",
+        "kWp",
+        "Imp [A]",
+        "Isc [A]",
+        "MPPT current limit [A]",
+        "Isc limit [A]"
+      ],
+      "figure": {
+        "sequence": [
+          [
+            "Module data",
+            "Voc, Vmp, Isc, γ"
+          ],
+          [
+            "Design temperatures",
+            "minimum and maximum"
+          ],
+          [
+            "String length",
+            "min. n and max. n"
+          ],
+          [
+            "Currents per MPPT",
+            "Imp, Isc"
+          ],
+          [
+            "DC cabling",
+            "cross-section and drop"
+          ],
+          [
+            "Protections",
+            "disconnector, SPD"
+          ]
+        ],
+        "string_label": "{id} · {n} mod.",
+        "inverters_label": "Inverters",
+        "topology_title": "String grouping diagram (plan view, compressed horizontal scale)",
+        "voc": "V_oc cold",
+        "vmp_cold": "V_mp cold",
+        "vmp_hot": "V_mp with hot cell",
+        "vdc": "Maximum input voltage: {value} V",
+        "mppt": "MPPT range {low}–{high} V",
+        "full": "Full load ≥ {value} V",
+        "adopted": "adopted\nstrings",
+        "series": "Modules in series per string",
+        "voltage": "Voltage [V]",
+        "window_title": "String voltage against the inverter window",
+        "limit": "limit {value} %",
+        "drop": "Voltage drop [%]",
+        "drop_title": "Voltage drop per string ({section} mm²)"
+      }
+    }
+  },
+  "earthing": {},
+  "ac": {
+    "feeder": {
+      "conductor": "Copper, XLPE insulation"
+    },
+    "output_text": {
+      "load": "{name}, {power} kW",
+      "yes": "met",
+      "no": "**not met**",
+      "feeder_ok": "With the maximum length of {length} m, the voltage drop ({drop} %) meets the {limit} % limit.",
+      "feeder_fail": "**With {length} m, the voltage drop ({drop} %) exceeds the {limit} % limit.**",
+      "board": "The feeders connect at the switchboard of the installation through a {main} A main breaker ({units} × {breaker} A). The generation power is {ac} kW and the demand considered {load} kW.",
+      "metering": "A meter with {ct_count} CT of ratio {ct} A at the service entrance measures the {load} kW demand at {voltage} V ({current} A).",
+      "conclusion_ok": "The {section} mm² feeder and {breaker} A protection are to be verified against {length} m, {icc} kA and the {earthing} earthing arrangement.",
+      "conclusion_fail": "**The {section} mm² feeder with a {breaker} A protection does not meet all the verifications**; the catalogue of conductors or protections must be extended.",
+      "figure": {
+        "sequence": [
+          [
+            "Inverter current",
+            "nominal and maximum I"
+          ],
+          [
+            "Conductor and protection",
+            "Ib ≤ In ≤ Iz"
+          ],
+          [
+            "Voltage drop",
+            "project limit"
+          ],
+          [
+            "Short circuit",
+            "prospective current"
+          ],
+          [
+            "Earthing arrangement",
+            "RCD and R_A"
+          ],
+          [
+            "Metering and exchange",
+            "CT + meter"
+          ]
+        ],
+        "limit": "limit {value} %",
+        "length": "Feeder length [m]",
+        "drop": "Voltage drop [%]",
+        "drop_title": "Voltage drop of the {section} mm² feeder with {current} A",
+        "line": {
+          "generator": "PV array",
+          "inverter": "Inverter {index}",
+          "inverter_sub": "{power} kW",
+          "breaker": "4P breaker {breaker} A",
+          "rcd": "+ RCD {rcd} mA",
+          "dc": "DC",
+          "bus": "Switchboard busbars",
+          "load": "Demand",
+          "battery": "Battery bank",
+          "battery_sub": "(future)",
+          "utility": "Utility",
+          "utility_sub": "{voltage} V 1Ph+N · {earthing}",
+          "relay": "Reverse power relay (32)",
+          "relay_sub": "protection backup",
+          "title": "Simplified single-line diagram",
+          "ct": "CT {ct} A"
+        }
+      }
+    }
+  }
+}

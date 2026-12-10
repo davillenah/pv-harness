@@ -45,14 +45,20 @@ def _file_digest(path):
 
 def execution_order(manifests, available=()):
     """Topological order of the modules according to what they publish and require."""
+    by_id = {m.id: m for m in manifests}
     publishers = {}
     for manifest in manifests:
         for name in manifest.publishes:
+            other = publishers.get(name)
+            if other is not None and name in manifest.deferred:
+                continue  # the other module publishes it
+            if other is not None and name in by_id[other].deferred:
+                publishers[name] = manifest.id
+                continue
             if name in publishers:
                 raise DependencyError(f"output {name!r} is published by two modules ({publishers[name]} and {manifest.id}): list only one of them, "
                                   "or declare in project.installation a mounting for which only one applies")
             publishers[name] = manifest.id
-    by_id = {m.id: m for m in manifests}
     ordered, visiting, done = [], set(), set()
 
     def visit(manifest):
@@ -62,6 +68,8 @@ def execution_order(manifests, available=()):
             raise DependencyError(f"circular dependency involving {manifest.id}")
         visiting.add(manifest.id)
         for name in (*manifest.requires, *(n for n in manifest.optional if n in publishers)):
+            if publishers.get(name) == manifest.id:  # a composite memo reads what one of its own parts publishes
+                continue
             if name in publishers:
                 visit(by_id[publishers[name]])
             elif name not in available:

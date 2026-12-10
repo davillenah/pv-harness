@@ -11,8 +11,8 @@ class InputCheckTest(unittest.TestCase):
             self.assertEqual(input_check.mismatches(path.stem, read_json(path)), [], str(path.relative_to(ROOT)))
 
     def test_an_unknown_key_is_named(self):
-        raw = read_json(ROOT / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "ac-design.json")
-        found = input_check.mismatches("ac-design", dict(raw, earthing_sistem="TT"))
+        raw = read_json(ROOT / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "electrical-design.json")
+        found = input_check.mismatches("electrical-design", dict(raw, ac=dict(raw["ac"], earthing_sistem="TT")))
         self.assertTrue(any("earthing_sistem" in message for message in found))
 
     def test_a_module_without_schema_is_not_checked(self):

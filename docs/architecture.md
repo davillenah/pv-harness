@@ -129,14 +129,50 @@ not recalculate anything, use `--all` to force it.
 
 ## One question per module: layout and electrical design
 - The layout owns where the inverters stand: `array-layout` takes the optional input `inverter_position` (in the layout
-  frame, validated by `shared/inverter_position.py`) and publishes `layout.inverter_position`; `dc-design` reads it
-  (optional) for the DC cable length. Its own `inverter_position` input remains only as a fallback for projects that
-  predate the layout value. Tracker fields do not publish it (`dc-design` does not cover trackers).
-- Earthing and protection against indirect contact are FV-MC-08-P `earthing-protection` (delivery folder
-  `08_Puesta_a_Tierra_y_Protecciones` / `08_Earthing_and_Protection`, the prefix 08 is shared with `ac-design`, see
-  CHG-086). It requires `inverter.units` and publishes `earthing.*` and `protection.*`; `ac-design` requires
-  `earthing.system` and `protection.rcd_ma`. The earth resistance limit (`earthing.max_resistance`) exists for TT only.
-
+  frame, validated by `shared/inverter_position.py`) and publishes `layout.inverter_position`; the DC part of
+  `electrical-design` reads it (optional) for the DC cable length. Its own `inverter_position` input remains only as a
+  fallback for projects that predate the layout value. Tracker fields do not publish it (the DC part does not cover
+  trackers).
+
+## Integrated electrical design (FV-MC-06)
+- One module, `electrical-design`, issues one memo (delivery `06_Diseno_Electrico_Integral` /
+  `06_Electrical_Design`) in four parts, each a sub-package with its own parameters, domain, presenter and record:
+  `inverter` (comparison and selection), `dc` (strings, cables, protections), `earthing` (arrangement, residual current
+  devices, earth resistance) and `ac` (feeders, breakers, metering). The facade (`module.py`) runs them in that order
+  and each part reads what the earlier ones publish, so the numbers are those of the former separate memos.
+- The inputs are one file with a section per part (`inverter`, `dc`, `earthing`, `ac`); the schema and the English
+  overlay follow the same sections. The markers of a part carry its prefix (`INV_`, `DC_`, `PE_`, `AC_`) and the
+  clauses of `installation.<language>.json` theirs (`CLAUSE_INV_...`); `CLAUSE_ED_...` and `SUMMARY_...` belong to the
+  memo as a whole. `presenter.py` builds the general summary table of checks and its verdict.
+- The memo reads: equipment evaluation and selection, consolidated data of the selected equipment, Part I DC, Part II
+  AC and coupling, Part III short circuit and selectivity, Part IV raceways, Part V earthing and lightning, Part VI
+  communications and export control. A section whose method the harness does not have yet is listed in
+  `presenter.OPEN`: its `OPEN_...` marker says it is open, it is a summary row marked open and an open matter, so the
+  memo is not issued while it stays open (CHG-204 to CHG-210).
+- The earth resistance limit (`earthing.max_resistance`) exists for TT only. The method covers string inverters, low
+  voltage, one or three phases and every fixed mounting; trackers are not covered (CHG-202).
+
+## Composite memos and energy yield (FV-MC-09)
+- `core/composite.py` (`CompositeModule`, `Part`) is the generic engine of a memo calculated by several parts. Each part
+  keeps its method, criteria and wording; the parts run in order and read what the earlier ones publish; the inputs are
+  one file with a section per part; markers carry the prefix of the part; outputs, figures, proposals, open matters and
+  warnings are joined. An optional part runs only when its section is given, and the memo fills its markers
+  (`absent_markers`). `electrical-design` and `energy-yield` are composites. `execution_order` lets a composite read
+  optionally what one of its own parts publishes.
+- `energy-yield` issues FV-MC-09 (delivery `09_Produccion_Energetica_y_Rendimiento` / `09_Energy_Yield`) with three
+  parts: `site` (optional, Part I: incidence angle and declared obstacle losses, prefix `INC_`), `rows` (optional,
+  Part II: shade between spaced rows, prefix `ROW_`, needs the layout) and `production` (Part III: losses, PR,
+  production, uncertainty, degradation and use, no prefix). It replaces the former FV-MC-09 `sizing-production`,
+  FV-MC-05-S `site-losses` and FV-MC-05-F `row-shading`, with the same numbers. FV-MC-01 is unchanged.
+- The memo adds the monthly resource table, the transposition gain and the IEC 61724-1 indicators ($Y_r$, $Y_f$, $PR$,
+  `indicators.py`) with three figures (`monthly_resource`, `performance_indicators`, `row_shading_loss`). Aspects
+  without a method (low irradiance, LID and tolerance, unavailability, bifacial gain, wind, monthly DC energy, avoided
+  CO2) are listed in `presenter.OPEN`: an `OPEN_...` marker, an open matter each (CHG-212).
+- A manifest may declare `deferred` outputs: published, omittable, and given way whenever another listed module
+  publishes them. `energy-yield` defers `shading.*` so that, on an existing structure, the shading study (FV-MC-05)
+  gives the incidence and obstacle losses and the memo refuses its `site` section; elsewhere its Part I gives them.
+
+
 ## Site loads and foundations
 - FV-MC-04-S `site-loads-foundations` (delivery folder `04_Cargas_del_Sitio_y_Fundaciones` / `04_Site_Loads_and_Foundations`,
   the prefix 04 is shared with `wind-action`, as in CHG-086) answers whether the site loads and the soil and corrosion

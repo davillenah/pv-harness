@@ -11,7 +11,7 @@ ELECTRICAL_FIELDS = ("voc_v", "vmp_v", "isc_a", "g_pmax_pct", "g_voc_pct", "nmot
 
 @dataclass(frozen=True)
 class Electrical:
-    """Field names match the legacy interface read by FV-MC-06 and FV-MC-07."""
+    """Field names match the legacy interface read by the integrated electrical design (FV-MC-06)."""
 
     tc_max: float
     voc_cold: float

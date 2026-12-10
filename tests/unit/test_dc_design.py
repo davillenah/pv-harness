@@ -2,9 +2,9 @@ import unittest
 
 from pvharness.core.errors import ParameterError
 from pvharness.knowledge import cable_tables
-from pvharness.modules.dc_design import context, domain, parameters
+from pvharness.modules.electrical_design.dc import context, domain, parameters
 from pvharness.shared import cable_ampacity
-from tests.support import raw_inputs
+from tests.support import raw_inputs, raw_part
 
 MODULE = domain.Module(580, 43.0, 13.49, 14.24, 25, 55.0, 46.2, 38.3)
 INVERTER = domain.Inverter(1000, 150, 850, 360, 36, 55, 3, 2)
@@ -17,7 +17,7 @@ def site(plan=PLAN, length=134.0):
 
 class DcDesignTest(unittest.TestCase):
     def setUp(self):
-        self.p = parameters.parse(raw_inputs("dc-design"))
+        self.p = parameters.parse(raw_part("dc"))
 
     def test_string_limits(self):
         bounds = domain.limits(MODULE, INVERTER)

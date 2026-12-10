@@ -21,10 +21,8 @@ The project runs from the determination of the solar resource to the compliance 
 | FV-MC-03-L | Array placement and layout |
 | FV-MC-04 | Wind and tilt |
 | FV-MC-05 | Shading and geometric losses |
-| FV-MC-06 | Inverter selection |
-| FV-MC-07 | DC electrical design |
-| FV-MC-08 | AC electrical design |
-| FV-MC-09 | Final sizing and production |
+| FV-MC-06 | Integrated electrical design (DC + AC) |
+| FV-MC-09 | Energy production and yield assessment |
 | FV-MC-11 | Standards and regulatory compliance |
 
 ![Sequence of the engineering reports that make up the project](./assets/engineering_sequence.png){ width=100% }
@@ -59,15 +57,15 @@ Figure 1. Sequence of the engineering reports that make up the project.
 
 @@SHADING@@
 
-## Inverters (FV-MC-06)
+## Inverters (FV-MC-06, equipment selection)
 
 @@INVERTERS@@
 
-## DC design (FV-MC-07)
+## DC design (FV-MC-06, part I)
 
 @@DC_DESIGN@@
 
-## AC design (FV-MC-08)
+## AC design (FV-MC-06, part II)
 
 @@AC_DESIGN@@
 
@@ -151,8 +149,6 @@ Figure 5. Expected monthly production of the array.
 | FV-MC-03-L | Array placement and layout | - |
 | FV-MC-04 | Wind and tilt | - |
 | FV-MC-05 | Shading and geometric losses | - |
-| FV-MC-06 | Inverter selection | - |
-| FV-MC-07 | DC electrical design | - |
-| FV-MC-08 | AC electrical design | - |
-| FV-MC-09 | Final sizing and production | - |
+| FV-MC-06 | Integrated electrical design (DC + AC) | - |
+| FV-MC-09 | Energy production and yield assessment | - |
 | FV-MC-11 | Standards and regulatory compliance | - |

@@ -13,7 +13,7 @@ REFERENCE_PROJECT = ROOT / "projects" / "reference-project"
 GOLDEN = ROOT / "tests" / "golden" / "files"
 GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
 MODULES = ("solar-resource", "design-basis", "module-fit", "module-selection", "array-layout", "wind-action", "shading", "shading-wallace",
-           "inverter-selection", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation",
+           "electrical-design", "energy-yield", "economic-evaluation",
            "regulatory-compliance", "consolidated-report",
            "equipment-lists", "technical-specification")
 
@@ -29,6 +29,18 @@ def raw_inputs(module_id):
     require_reference_project()
     path = home(REFERENCE_PROJECT) / "inputs" / f"{module_id}.json"
     return copy.deepcopy(json.loads(path.read_text(encoding="utf-8")))
+
+
+# former memos that are now a part of a composite memo: (composite module, section of its inputs)
+PARTS = {"inverter-selection": ("electrical-design", "inverter"), "dc-design": ("electrical-design", "dc"),
+         "earthing-protection": ("electrical-design", "earthing"), "ac-design": ("electrical-design", "ac"),
+         "site-losses": ("energy-yield", "site"), "row-shading": ("energy-yield", "rows"),
+         "sizing-production": ("energy-yield", "production")}
+
+
+def raw_part(section, module="electrical-design"):
+    """A private copy of one section of the inputs of a composite memo."""
+    return raw_inputs(module)[section]
 
 
 def raw_selection():
@@ -59,6 +71,15 @@ def copy_project(destination):
     shutil.copytree(REFERENCE_PROJECT, target, ignore=shutil.ignore_patterns("build", "simulaciones", "simulations"))
     edit_json(home(target) / "project.json", lambda d: d.update(publish={}))
     return target
+
+
+def edit_inputs(project_home, module, change):
+    """Edit the inputs of a module; a part of the integrated electrical design is a section of its file."""
+    if module in PARTS:
+        composite, section = PARTS[module]
+        edit_json(Path(project_home) / "inputs" / f"{composite}.json", lambda d: change(d[section]))
+    else:
+        edit_json(Path(project_home) / "inputs" / f"{module}.json", change)
 
 
 def edit_json(path, change):

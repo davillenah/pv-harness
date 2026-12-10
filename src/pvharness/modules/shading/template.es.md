@@ -169,7 +169,7 @@ Figura 5. Resumen de las pérdidas geométricas y por sombras.
 
 El campo no tiene sombra entre módulos. Las únicas obstrucciones identificadas son @@OBSTACLES_COUNTED@@, cuya altura se desconoce: según ella la pérdida anual de energía varía entre @@LOSS_LOW@@ % y @@LOSS_HIGH@@ % (hasta @@LOSS_WORST@@ % si el tope estuviera @@HEIGHT_WORST@@ m sobre los módulos). La pérdida por ángulo de incidencia es de @@INCIDENCE_PCT@@ %.
 
-Se recomienda relevar la altura y la posición exactas de @@OBSTACLES@@. Si resultaran más altos de @@HEIGHT_REVIEW@@ m sobre los módulos, conviene confirmar el diseño de los strings del @@SECTOR@@: los módulos 1 a @@LAST_MODULE_REVIEW@@ estarían afectados y conviene que pertenezcan a strings con el mismo grado de sombra, o bien que se les asigne un MPPT propio. El diseño de continua (FV-MC-07) deberá considerar esta condición al agrupar en strings y en entradas MPPT los primeros módulos del @@SECTOR@@.
+Se recomienda relevar la altura y la posición exactas de @@OBSTACLES@@. Si resultaran más altos de @@HEIGHT_REVIEW@@ m sobre los módulos, conviene confirmar el diseño de los strings del @@SECTOR@@: los módulos 1 a @@LAST_MODULE_REVIEW@@ estarían afectados y conviene que pertenezcan a strings con el mismo grado de sombra, o bien que se les asigne un MPPT propio. El diseño de continua (FV-MC-06, parte I) deberá considerar esta condición al agrupar en strings y en entradas MPPT los primeros módulos del @@SECTOR@@.
 
 Los resultados no consideran los efectos de desajuste eléctrico por sombreado parcial; los módulos tienen diodos de bypass que limitan la pérdida a las subcadenas sombreadas.
 

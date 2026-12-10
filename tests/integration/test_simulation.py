@@ -119,7 +119,7 @@ class SimulationTest(unittest.TestCase):
         self.assertIn("off-grid", (done.directory / "es" / "LEEME.md").read_text(encoding="utf-8"))
 
     def test_grid_studies_are_refused_off_grid(self):
-        with self.assertRaisesRegex(DependencyError, "ac-design"):
+        with self.assertRaisesRegex(DependencyError, "electrical-design"):
             self.simulate(system_type="off-grid")
 
 

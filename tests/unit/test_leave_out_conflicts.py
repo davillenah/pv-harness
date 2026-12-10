@@ -32,8 +32,8 @@ class LeaveOutConflictsTest(unittest.TestCase):
 
     def test_the_method_of_the_mounting_stays_and_the_other_leaves(self):
         self.assertIn("shading", self.ids("existing-structure"))
-        self.assertNotIn("site-losses", self.ids("existing-structure"))
-        self.assertIn("site-losses", self.ids("ground"))
+        self.assertIn("energy-yield", self.ids("existing-structure"))  # its plane losses give way to the shading study
+        self.assertIn("energy-yield", self.ids("ground"))
         self.assertNotIn("shading", self.ids("ground"))
 
     def test_two_that_fit_are_still_reported(self):

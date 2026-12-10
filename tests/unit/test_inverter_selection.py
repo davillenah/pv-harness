@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 from pvharness.core.errors import ParameterError, SelectionError
-from pvharness.modules.inverter_selection import domain, parameters
+from pvharness.modules.electrical_design.inverter import domain, parameters
 from pvharness.shared import hourly, strings
-from tests.support import raw_inputs
+from tests.support import raw_inputs, raw_part
 
 MONTH = {"delta": 0.0, "ws": 90.0, "H": 5.0, "Hd": 1.8, "days": 30, "ta": 18.0}
 PLANE = hourly.Plane(-35.0, 10, 28, 0.2)
@@ -33,8 +33,8 @@ class UnfeedableConfigurationTest(unittest.TestCase):
     """Runs on the invented inputs of an example, so that it needs no private project."""
 
     def raw(self, units):
-        path = Path(__file__).resolve().parents[2] / "examples/ground-mounted/.pvharness/inputs/inverter-selection.json"
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        path = Path(__file__).resolve().parents[2] / "examples/ground-mounted/.pvharness/inputs/electrical-design.json"
+        raw = json.loads(path.read_text(encoding="utf-8"))["inverter"]
         raw["configurations"] = [dict(raw["configurations"][0])] + [
             dict(id="too-many", inverter=raw["configurations"][0]["inverter"], units=units, removed_modules=0)]
         return raw
@@ -75,7 +75,7 @@ class StringWindowTest(unittest.TestCase):
 
 class InverterSelectionTest(unittest.TestCase):
     def setUp(self):
-        self.p = parameters.parse(raw_inputs("inverter-selection"))
+        self.p = parameters.parse(raw_part("inverter"))
 
     def study(self, generator=GENERATOR):
         return domain.run(self.p, PLANE, (MONTH,) * 12, generator)
@@ -103,7 +103,7 @@ class InverterSelectionTest(unittest.TestCase):
             self.study(domain.Generator(400, 580, -0.3, 43, 600))
 
     def test_unknown_inverter_is_rejected(self):
-        raw = raw_inputs("inverter-selection")
+        raw = raw_part("inverter")
         raw["configurations"][0]["inverter"] = "missing"
         with self.assertRaises(ParameterError):
             parameters.parse(raw)
@@ -111,7 +111,7 @@ class InverterSelectionTest(unittest.TestCase):
 
 class ComparisonTest(unittest.TestCase):
     def setUp(self):
-        self.raw = raw_inputs("inverter-selection")
+        self.raw = raw_part("inverter")
 
     def run_study(self, modules, **declared):
         p = parameters.parse(dict(self.raw, **declared))

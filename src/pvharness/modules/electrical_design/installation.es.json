@@ -1,0 +1,135 @@
+{
+  "connection": {
+    "undeclared": "zero-export",
+    "options": {
+      "export": {
+        "inv_needs": "La energía excedente se entrega a la red de la distribuidora, por lo que los inversores {INV_PHASE_PLURAL} deben cumplir los requisitos de conexión que ésta autorice.",
+        "inv_regime": "| Régimen | Autoconsumo con entrega de excedentes |",
+        "inv_supply": "| Alimentación del tablero | Generador fotovoltaico y distribuidora |",
+        "inv_sequence": "Cada etapa depende de las anteriores: los requerimientos definen los candidatos, éstos se comparan por su relación DC/AC y recorte, y se adopta una configuración.",
+        "inv_method": "| Requisitos de la distribuidora | Conexión y entrega de excedentes |",
+        "inv_scope_storage": "- el almacenamiento de energía;",
+        "inv_data_rows": "| Inyección a la red | Excedentes, según autorización de la distribuidora y dentro del límite de inyección declarado |\n| Límite de inyección | {INV_EXPORT_LIMIT} |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Tipo | Inversor {INV_PHASE_TYPE} de conexión a red |",
+        "inv_spec_flow": "| Interfaz con la red | Protecciones y ajustes exigidos por la distribuidora |",
+        "inv_conclusion": "Pendientes: confirmar con la distribuidora los requisitos de conexión y la homologación del equipo en {INV_COUNTRY}.",
+        "inv_annex_regime": "| Régimen | Autoconsumo con entrega de excedentes |",
+        "inv_annex_type": "| Tipo de inversor | {INV_PHASE_TYPE} de conexión a red |",
+        "inv_annex_battery": "| Almacenamiento | No previsto |",
+        "inv_flow_section": "### Entrega de excedentes\n\n{INV_LOAD_RELATION}\n\nLa medición bidireccional, la protección de interfaz y los ajustes de red se acuerdan con la distribuidora antes de la puesta en servicio.",
+        "inv_figure": "",
+        "ac_board": "La corriente alterna que entregan los inversores se incorpora a un tablero que alimenta a los consumos ({AC_LOAD}) y que está conectado a la red de la distribuidora, a la que se entregan los excedentes en las condiciones que ésta autorice. El diseño debe resolver el dimensionamiento de los conductores, la coordinación con las protecciones existentes, el comportamiento ante fallas y la conexión con la red.",
+        "ac_diagram": "Esquema unifilar simplificado del sistema fotovoltaico con entrega de excedentes",
+        "ac_note": "",
+        "ac_flow": "| **Protección contra inyección** | {AC_EXPORT_LIMIT} |",
+        "ed_purpose": "La presente memoria establece la metodología, los criterios y los resultados del diseño eléctrico integral del sistema fotovoltaico, en corriente continua y en corriente alterna: la comparación de las configuraciones de inversores disponibles en el mercado de {INV_COUNTRY} y la adopción de una de ellas, la agrupación de los módulos en strings y su compatibilidad con las entradas MPPT, los conductores y las protecciones de continua, los alimentadores y las protecciones de alterna hasta el tablero, la puesta a tierra y la medición de la energía intercambiada con la red.",
+        "ed_result": "El resultado final es un diseño eléctrico verificado de punta a punta: el inversor adoptado, la configuración de los strings, las secciones y protecciones de ambos lados, el esquema de puesta a tierra y las condiciones de conexión a la red."
+      },
+      "hybrid": {
+        "inv_needs": "La instalación es híbrida: la entrega de excedentes a la red depende de la autorización de la distribuidora, y los inversores {INV_PHASE_PLURAL} deben cumplir los requisitos de conexión que ésta fije.",
+        "inv_regime": "| Régimen | Híbrido con almacenamiento; entrega a la red sujeta a autorización |",
+        "inv_supply": "| Alimentación del tablero | Generador fotovoltaico y distribuidora |",
+        "inv_sequence": "Cada etapa depende de las anteriores: los requerimientos definen los candidatos, éstos se comparan por su relación DC/AC y recorte, y se adopta una configuración.",
+        "inv_method": "| Requisitos de la distribuidora | Conexión y, si se autoriza, entrega de excedentes |",
+        "inv_scope_storage": "- el dimensionamiento del banco de baterías;",
+        "inv_data_rows": "| Inyección a la red | A definir según autorización de la distribuidora |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Tipo | Híbrido {INV_PHASE_TYPE}, con entrada para batería de alta tensión |",
+        "inv_spec_flow": "| Interfaz con la red | Protecciones y ajustes exigidos por la distribuidora |",
+        "inv_conclusion": "Pendientes: confirmar con la distribuidora los requisitos de conexión y la homologación del equipo en {INV_COUNTRY}.",
+        "inv_annex_regime": "| Régimen | Híbrido con almacenamiento |",
+        "inv_annex_type": "| Tipo de inversor | Híbrido {INV_PHASE_TYPE} de alta tensión |",
+        "inv_annex_battery": "| Entradas de batería | {INV_BATTERY_INPUTS} por inversor, {INV_SPEC_BATTERY_RANGE} V |",
+        "inv_flow_section": "### Intercambio con la red\n\n{INV_LOAD_RELATION}\n\nSi se autoriza la entrega de excedentes, la medición bidireccional, la protección de interfaz y los ajustes de red se acuerdan con la distribuidora antes de la puesta en servicio.\n\n## Preparación para el banco de baterías\n\nLos inversores seleccionados admiten baterías de alta tensión ({INV_BATTERY_RANGE} V) en {INV_BATTERY_INPUTS} entradas por unidad, con {INV_BATTERY_CURRENTS} A de carga y descarga. Para que la incorporación futura no requiera reemplazar equipos ni modificar la instalación se prevé:\n\n- espacio físico para el gabinete o rack de baterías junto a los inversores, con ventilación y acceso;\n- conductos y bandejas de continua para el cableado de baterías, y reserva de alimentación de comunicaciones (CAN/RS485) hacia los inversores;\n- reserva de potencia y de espacio en el tablero de alterna para las protecciones asociadas;\n- en el equipo suministrado, firmware y entradas de batería habilitados, y compatibilidad confirmada con la marca de batería que se elija (el fabricante publica una lista de baterías homologadas);\n- el dimensionamiento del banco de baterías (capacidad y potencia) quedará a cargo de una memoria específica, cuando se conozca el perfil de uso de la carga.\n\n{INV_BATTERY_LIMIT}\n\n![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigura 4. Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista.\n:::",
+        "inv_figure": "### Esquema funcional\n\n![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png)",
+        "ac_board": "La corriente alterna que entregan los inversores se incorpora a un tablero que alimenta a los consumos ({AC_LOAD}), conectado a la red de la distribuidora y respaldado por un banco de baterías. El diseño debe resolver además la separación de la red durante la operación en respaldo.",
+        "ac_diagram": "Esquema unifilar simplificado del sistema fotovoltaico híbrido",
+        "ac_note": "> **Nota.** La conmutación y las protecciones de la operación en respaldo requieren verificación específica.",
+        "ac_flow": "| **Operación en respaldo** | Separación de la red a verificar con el fabricante y la distribuidora |",
+        "ed_purpose": "La presente memoria establece la metodología, los criterios y los resultados del diseño eléctrico integral del sistema fotovoltaico con almacenamiento, en corriente continua y en corriente alterna: la comparación de las configuraciones de inversores disponibles en el mercado de {INV_COUNTRY} y la adopción de una de ellas, la agrupación de los módulos en strings y su compatibilidad con las entradas MPPT, los conductores y las protecciones de continua, los alimentadores y las protecciones de alterna, la puesta a tierra y la medición del intercambio con la red.",
+        "ed_result": "El resultado final es un diseño eléctrico verificado de punta a punta: el inversor adoptado, la configuración de los strings, las secciones y protecciones de ambos lados, el esquema de puesta a tierra y las condiciones de conexión a la red."
+      },
+      "zero-export": {
+        "inv_needs": "Dos requerimientos del proyecto orientan la selección: el sistema no debe inyectar energía a la red de la distribuidora y debe quedar preparado para incorporar baterías en el futuro. Ambos requerimientos favorecen a los inversores híbridos {INV_PHASE_PLURAL} de alta tensión, que permiten controlar el intercambio con la red y admiten la conexión de baterías sin reemplazar el equipo.",
+        "inv_regime": "| Régimen | Autoconsumo, sin inyección a la red |",
+        "inv_supply": "| Alimentación del tablero | Dos fuentes: generador fotovoltaico y distribuidora |\n| Almacenamiento | No en esta etapa; sistema preparado para un banco de baterías futuro |\n| Tipo de inversor | Híbrido (acepta baterías sin reemplazar el equipo) |",
+        "inv_sequence": "Cada etapa depende de las anteriores: los requerimientos definen los candidatos, éstos se comparan por su relación DC/AC y recorte, y la configuración adoptada determina la forma de implementar la inyección cero y la preparación para baterías.",
+        "inv_method": "| Medición con transformadores de corriente | Control de inyección cero |",
+        "inv_scope_storage": "- el dimensionamiento del banco de baterías;",
+        "inv_data_rows": "| Inyección a la red | Cero (medidor con CT y relé de potencia inversa) |\n| Almacenamiento | Preparado para un banco de batería de alta tensión |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Tipo | Híbrido {INV_PHASE_TYPE}, con entrada para batería de alta tensión |",
+        "inv_spec_flow": "| Inyección cero | Función de limitación de exportación con CT, con respuesta ≤ {INV_SPEC_EXPORT_RESPONSE} s |\n| Almacenamiento | Entradas de batería de {INV_SPEC_BATTERY_RANGE} V, con comunicación CAN/RS485 |",
+        "inv_conclusion": "El funcionamiento sin inyección se resuelve con un medidor con CT en la acometida y un relé de potencia inversa de respaldo. El sistema queda preparado para incorporar baterías de alta tensión sin reemplazo de equipos.\n\nPendientes: confirmar con el fabricante el modo de inyección cero y la homologación del equipo en {INV_COUNTRY}; consultar a la distribuidora los requisitos para instalaciones sin inyección; y definir el perfil de uso de la carga para dimensionar el banco de baterías.",
+        "inv_annex_regime": "| Régimen | Autoconsumo sin inyección |",
+        "inv_annex_type": "| Tipo de inversor | Híbrido {INV_PHASE_TYPE} de alta tensión |",
+        "inv_annex_battery": "| Entradas de batería | {INV_BATTERY_INPUTS} por inversor, {INV_SPEC_BATTERY_RANGE} V |",
+        "inv_flow_section": "### Funcionamiento sin inyección\n\nEl generador no debe inyectar energía a la red de la distribuidora. El esquema es el siguiente:\n\n1. Se instala un medidor {INV_PHASE_ADJ} con transformadores de corriente (CT) en la acometida de la distribuidora, aguas arriba del punto de conexión de los inversores, que mide la potencia neta intercambiada con la red.\n2. Los inversores, configurados en modo de inyección cero, reducen su producción cuando la potencia importada tiende a cero, de modo que la potencia generada nunca supere la demanda instantánea del tablero.\n3. {INV_LOAD_BALANCE}\n4. Como protección de respaldo independiente del inversor se recomienda un relé de potencia inversa (función 32) que desconecte los inversores si se detecta flujo hacia la red.\n5. Los CT deben ser de clase de precisión adecuada y estar dimensionados para la corriente de la acometida del tablero; la relación y el sentido se verifican en la puesta en servicio.\n\nEl fabricante debe confirmar por escrito el modo de limitación de exportación, el tiempo de respuesta y la precisión de la medición para el equipo suministrado. Además, es necesario consultar a la distribuidora los requisitos aplicables a una instalación sin inyección conectada a su red.\n\n## Preparación para el banco de baterías\n\nLos inversores seleccionados admiten baterías de alta tensión ({INV_BATTERY_RANGE} V) en {INV_BATTERY_INPUTS} entradas por unidad, con {INV_BATTERY_CURRENTS} A de carga y descarga. Para que la incorporación futura no requiera reemplazar equipos ni modificar la instalación se prevé:\n\n- espacio físico para el gabinete o rack de baterías junto a los inversores, con ventilación y acceso;\n- conductos y bandejas de continua para el cableado de baterías, y reserva de alimentación de comunicaciones (CAN/RS485) hacia los inversores;\n- reserva de potencia y de espacio en el tablero de alterna para las protecciones asociadas;\n- en el equipo suministrado, firmware y entradas de batería habilitados, y compatibilidad confirmada con la marca de batería que se elija (el fabricante publica una lista de baterías homologadas);\n- el dimensionamiento del banco de baterías (capacidad y potencia) quedará a cargo de una memoria específica, cuando se conozca el perfil de uso de la carga.\n\n{INV_BATTERY_LIMIT}\n\n![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigura 4. Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista.\n:::",
+        "inv_figure": "### Esquema funcional\n\n![Esquema funcional del inversor híbrido con el generador, la red y la entrada de baterías prevista](./assets/hybrid_scheme.png)",
+        "ac_board": "La corriente alterna que entregan los inversores se incorpora a un tablero que ya alimenta a la carga principal ({AC_LOAD}) y que recibe energía de la distribuidora. Por este motivo, el diseño debe resolver no solo el dimensionamiento de los conductores, sino también la coordinación con las protecciones existentes, el comportamiento ante fallas y el control del sentido del flujo de potencia.",
+        "ac_diagram": "Esquema unifilar simplificado del sistema fotovoltaico sin inyección",
+        "ac_note": "> **Nota.** El banco de baterías figura en el esquema de manera indicativa: la instalación se prepara para recibirlo, pero no se incluye en esta etapa.",
+        "ac_flow": "| Protección contra inyección | Limitación del inversor + relé de potencia inversa |",
+        "ed_purpose": "La presente memoria establece la metodología, los criterios y los resultados del diseño eléctrico integral del sistema fotovoltaico, en corriente continua y en corriente alterna: la comparación de las configuraciones de inversores disponibles en el mercado de {INV_COUNTRY} y la adopción de una de ellas, la agrupación de los módulos en strings y su compatibilidad con las entradas MPPT, los conductores y las protecciones de continua, los alimentadores y las protecciones de alterna hasta el tablero de la carga, la puesta a tierra y la medición necesaria para evitar la inyección de energía a la red.",
+        "ed_result": "El resultado final es un diseño eléctrico verificado de punta a punta: el inversor adoptado, la configuración de los strings, las secciones y protecciones de ambos lados, el esquema de puesta a tierra y los criterios de inyección cero y de preparación para el almacenamiento."
+      }
+    }
+  },
+  "country": {
+    "undeclared": "AR",
+    "fallback": "default",
+    "options": {
+      "AR": {
+        "ed_standards": "| AEA 90364 | Instalaciones eléctricas en inmuebles |\n| AEA 90364-7-712 | Sistemas fotovoltaicos: protecciones y seccionamiento de continua y de alterna |\n| IEC 62548 | Diseño de generadores fotovoltaicos |\n| EN 50618 | Cables solares de 1,5 kV en continua |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema {PE_EARTHING}) |\n| IEC 62109 / IEC 62116 | Seguridad y protección anti-isla de inversores |\n| IEC 60364-5-54 | Puesta a tierra y conductores de protección |\n| IEC 60909-0 | Corrientes de cortocircuito en sistemas trifásicos de alterna |\n| IEC 62305-2 | Protección contra el rayo: evaluación del riesgo |",
+        "ed_references": "- AEA 90364-7-712. *Instalaciones eléctricas en inmuebles – Sistemas de alimentación solar fotovoltaica*.\n- AEA 90364-7-771. *Instalaciones eléctricas en viviendas, oficinas y locales*.\n- IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.\n- EN 50618. *Electric cables for photovoltaic systems*.\n- IEC 60364-5-52. *Selección e instalación de canalizaciones*.\n- IEC 60364-4-41. *Protección para garantizar la seguridad: protección contra el choque eléctrico*.\n- IEC 62109-1 / 62109-2. *Safety of power converters for use in photovoltaic power systems*.\n- IEC 62116. *Utility-interconnected photovoltaic inverters – Test procedure of islanding prevention measures*."
+      },
+      "default": {
+        "ed_standards": "| IEC 60364-7-712 | Sistemas fotovoltaicos: protecciones y seccionamiento de continua y de alterna |\n| IEC 62548 | Diseño de generadores fotovoltaicos |\n| EN 50618 | Cables solares de 1,5 kV en continua |\n| IEC 60364-5-52 | Selección de canalizaciones y capacidad de corriente |\n| IEC 60364-4-41 | Protección contra el choque eléctrico (esquema {PE_EARTHING}) |\n| IEC 62109 / IEC 62116 | Seguridad y protección anti-isla de inversores |\n| IEC 60364-5-54 | Puesta a tierra y conductores de protección |\n| IEC 60909-0 | Corrientes de cortocircuito en sistemas trifásicos de alterna |\n| IEC 62305-2 | Protección contra el rayo: evaluación del riesgo |",
+        "ed_references": "- IEC 60364-7-712. *Sistemas de alimentación solar fotovoltaica*.\n- IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.\n- EN 50618. *Electric cables for photovoltaic systems*.\n- IEC 60364-5-52. *Selección e instalación de canalizaciones*.\n- IEC 60364-4-41. *Protección para garantizar la seguridad: protección contra el choque eléctrico*.\n- IEC 62109-1 / 62109-2. *Safety of power converters for use in photovoltaic power systems*.\n- IEC 62116. *Utility-interconnected photovoltaic inverters – Test procedure of islanding prevention measures*."
+      }
+    }
+  },
+  "mounting": {
+    "undeclared": "existing-structure",
+    "options": {
+      "carport": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "existing-structure": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la malla existente, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- La estructura metálica, los rieles y los marcos de los módulos se unen a la misma malla.",
+        "ac_icc_source": "(dato del cliente)"
+      },
+      "facade": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "flat-roof": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "floating": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "ground": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "pitched-roof": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      },
+      "tracker": {
+        "ac_earth_grid": "- Los conductores de protección de los inversores se conectan a la barra de puesta a tierra del tablero y a la toma de tierra de la instalación, cuya existencia y estado deben verificarse, con sección mínima de {AC_SECTION} mm².",
+        "ac_earth_bonding": "- Las partes metálicas de los soportes, los rieles y los marcos de los módulos se unen a la misma toma de tierra.",
+        "ac_icc_source": "(dato de entrada del proyecto)"
+      }
+    }
+  }
+}

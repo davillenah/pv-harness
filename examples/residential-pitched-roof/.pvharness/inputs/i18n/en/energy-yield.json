@@ -1,0 +1,156 @@
+{
+  "site": {},
+  "production": {
+    "irradiance_database": "Synthetic data",
+    "output_text": {
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "month_names": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "load": "{name} of {power} kW",
+      "inverters": "{units} inverters of {power} kW",
+      "loss_labels": {
+        "thermal": "Thermal",
+        "soiling": "Soiling",
+        "mismatch": "Module mismatch",
+        "obstacles": "Obstacle shade",
+        "incidence": "Angle of incidence",
+        "dc": "DC cables",
+        "inverter": "Inverter",
+        "ac": "AC cables",
+        "other": "Other",
+        "clipping": "Inverter clipping"
+      },
+      "loss_headers": [
+        "Loss",
+        "Value [%]"
+      ],
+      "month": "Month",
+      "year": "Year",
+      "thermal_row": "Thermal loss [%]",
+      "pr_row": "Monthly PR",
+      "production_rows": [
+        "$\\bar H_T$ [kWh/m²·d]",
+        "PR",
+        "Energy [kWh/month]",
+        "Energy [kWh/day]"
+      ],
+      "exceedance_headers": [
+        "Probability of exceedance",
+        "Yearly energy [kWh]",
+        "Yield [kWh/kWp·year]"
+      ],
+      "degradation_headers": [
+        "Year",
+        "Energy [kWh]",
+        "Accumulated loss"
+      ],
+      "window_headers": [
+        "Daily consumption window",
+        "Energy used [%]",
+        "Energy used [kWh/year]",
+        "Not used on site [kWh/year]"
+      ],
+      "window": "{hours} h",
+      "all_day": "All day",
+      "coverage_headers": [
+        "Use of the load",
+        "Daily energy [kWh]",
+        "Yearly coverage",
+        "Coverage in {month}"
+      ],
+      "usage": "{hours} h/day at {power} kW",
+      "sensitivity_headers": [
+        "PR",
+        "Yearly energy (kWh)",
+        "Change"
+      ],
+      "calculated": " (calculated)",
+      "boost_none": "with no clipping in the inverter.",
+      "boost_clipped": "with a yearly clipping of {clipping} %.",
+      "load_above": "The main load ({load}) is above the inverter power ({ac} kW). The windows below limit the energy used to what the load can take in them (mean-day estimate):",
+      "load_below": "The main load ({load}) is below the inverter power ({ac} kW). The windows below limit the energy used to what the load can take in them (mean-day estimate):",
+      "figure": {
+        "sequence": [
+          [
+            "Irradiation on the plane",
+            "solar resource"
+          ],
+          [
+            "Losses",
+            "of the system"
+          ],
+          [
+            "Monthly production",
+            "P50"
+          ],
+          [
+            "Uncertainty",
+            "P90"
+          ],
+          [
+            "Degradation",
+            "service life"
+          ],
+          [
+            "Use",
+            "of the energy"
+          ]
+        ],
+        "short": {
+          "thermal": "Thermal",
+          "soiling": "Soiling",
+          "mismatch": "Mismatch",
+          "obstacles": "Shade",
+          "incidence": "IAM",
+          "dc": "DC cable",
+          "inverter": "Inverter",
+          "ac": "AC cable",
+          "other": "Other",
+          "clipping": "Clipping"
+        },
+        "energy": "Energy [MWh]",
+        "monthly_title": "Expected monthly production (P50)",
+        "base": "Base\npower",
+        "final": "Yearly\nPR",
+        "potential": "% of the potential energy",
+        "losses_title": "Losses considered",
+        "yearly": "MWh/year",
+        "demand": "Demand at {power} kW",
+        "production": "PV production: {value} MWh/year",
+        "hours_per_day": "{hours} h",
+        "coverage_title": "Production against demand",
+        "exceedance_title": "Production by probability of exceedance",
+        "year": "Year of operation",
+        "degradation_title": "Degradation over {years} years",
+        "hours": "Daily hours of consumption",
+        "used": "Energy used [%]",
+        "used_title": "Use of the energy"
+      }
+    }
+  }
+}

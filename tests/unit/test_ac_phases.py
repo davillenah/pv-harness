@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from pvharness.modules.ac_design.domain import voltage_drop
+from pvharness.modules.electrical_design.ac.domain import voltage_drop
 
 
 class VoltageDropTest(unittest.TestCase):

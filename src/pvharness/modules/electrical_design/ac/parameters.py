@@ -1,0 +1,132 @@
+"""Design parameters of the AC design. See docs/design-parameters.md."""
+from dataclasses import dataclass
+
+from pvharness.core.errors import ParameterError
+from pvharness.core.parameters import ParameterReader
+from pvharness.shared.cable_ampacity import FEEDER_METHODS, INSULATIONS
+
+
+@dataclass(frozen=True)
+class Cable:
+    section_mm2: float
+    resistance_ohm_km: float
+    ampacity_a: object  # declared, or None: it is then read from the stored tables for the feeder's way of running
+
+
+@dataclass(frozen=True)
+class Install:
+    """How the feeder runs: what the stored ampacity tables need."""
+    insulation: str
+    method: str
+    ambient_c: float
+    circuits: int
+
+
+@dataclass(frozen=True)
+class Feeder:
+    length_m: float
+    conductor: str
+    resistance_temperature_c: float
+    max_drop_pct: float
+    cables: tuple
+    install: object = None  # Install; needed when a cable does not declare its ampacity
+
+
+@dataclass(frozen=True)
+class Protection:
+    breaker_ratings_a: tuple
+    breaker_margin: float
+    curve: str
+    short_circuit_ka: float
+    inverter_fault_factor: float
+
+
+@dataclass(frozen=True)
+class Metering:
+    ct_primaries_a: tuple
+    ct_secondary_a: float
+    ct_margin: float
+
+
+@dataclass(frozen=True)
+class Transformer:
+    rated_kva: float
+    impedance_pct: float
+
+
+@dataclass(frozen=True)
+class SupplyCable:
+    """From the transformers to the connection point."""
+    length_m: float
+    resistance_ohm_km: float
+    reactance_ohm_km: float
+
+
+@dataclass(frozen=True)
+class Parameters:
+    feeder: Feeder
+    protection: Protection
+    metering: Metering
+    nominal_voltage_v: float
+    text: dict
+    supply_transformers: tuple = ()  # transformers feeding the connection point, when known
+    supply_cable: object = None  # SupplyCable; None: the bound is taken at the transformer terminals
+    fault_voltage_factor: object = None  # of the standard in use; without it the estimate is no bound
+    impedance_tolerance_pct: object = None
+    tables: object = None  # stored feeder tables (`shared.cable_ampacity.FeederTables`), set by the module
+
+
+def _cable(reader):
+    return Cable(reader.number("section_mm2", 1), reader.number("resistance_ohm_km", 0.01),
+                 None if reader.raw("ampacity_a", None) is None else reader.number("ampacity_a", 1))
+
+
+def _install(feeder, cables):
+    """How the feeder runs, required only when a cable has no declared ampacity: a site fact, never guessed."""
+    if all(c.ampacity_a is not None for c in cables):
+        return None
+    missing = [key for key in ("insulation", "method", "ambient_c") if feeder.raw(key, None) is None]
+    if missing:
+        raise ParameterError(f"electrical-design.ac.feeder.{missing[0]}: required to derive the ampacity of a cable that does "
+                             f"not declare it")
+    insulation, method = feeder.text("insulation"), feeder.text("method")
+    for value, allowed, key in ((insulation, INSULATIONS, "insulation"), (method, FEEDER_METHODS, "method")):
+        if value not in allowed:
+            raise ParameterError(f"electrical-design.ac.feeder.{key}: {value!r} is not one of {', '.join(allowed)}")
+    return Install(insulation, method, feeder.number("ambient_c", -10, 80), feeder.integer("circuits", 1, 20, 1))
+
+
+def _transformers(root):
+    if root.raw("supply_transformers", None) is None:
+        return ()
+    return tuple(Transformer(item.number("rated_kva", 1), item.number("impedance_pct", 1, 25))
+                 for item in root.items("supply_transformers"))
+
+
+def _supply_cable(root):
+    if root.raw("supply_cable", None) is None:
+        return None
+    reader = root.section("supply_cable")
+    return SupplyCable(reader.number("length_m", 0), reader.number("resistance_ohm_km", 0),
+                       reader.number("reactance_ohm_km", 0))
+
+
+def _optional(root, key, low, high):
+    return None if root.raw(key, None) is None else root.number(key, low, high)
+
+
+def parse(raw):
+    root = ParameterReader(raw, "electrical-design.ac")
+    feeder, protection, metering = root.section("feeder"), root.section("protection"), root.section("metering")
+    cables = tuple(sorted((_cable(item) for item in feeder.items("cables")), key=lambda c: c.section_mm2))
+    return Parameters(
+        Feeder(feeder.number("length_m", 0.1), feeder.text("conductor"), feeder.number("resistance_temperature_c", 0),
+               feeder.number("max_drop_pct", 0.1, 10), cables, _install(feeder, cables)),
+        Protection(tuple(sorted(protection.series("breaker_ratings_a"))), protection.number("breaker_margin", 1, 2),
+                   protection.text("curve"),
+                   protection.number("short_circuit_ka", 0.1), protection.number("inverter_fault_factor", 1, 5)),
+        Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
+                 metering.number("ct_margin", 1, 3)),
+        root.number("nominal_voltage_v", 100),
+        root.section("output_text").data, _transformers(root), _supply_cable(root),
+        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20))

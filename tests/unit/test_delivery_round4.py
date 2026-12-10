@@ -19,15 +19,15 @@ class ClippingClaimTest(unittest.TestCase):
                                          ("es", "por lo que resulta despreciable", "no se afirma que sea despreciable")):
             published, texts, _ = outputs("ground-mounted", code)
             self.assertGreater(published["inverter.clipping"]["peak_condition_dc_kw"], published["inverter.ac_power"])
-            self.assertNotIn(negligible, texts["inverter-selection"])
-            self.assertIn(honest, texts["inverter-selection"])
+            self.assertNotIn(negligible, texts["electrical-design"])
+            self.assertIn(honest, texts["electrical-design"])
 
     def test_the_negligible_clause_returns_when_the_peak_stays_below_the_ac_power(self):
         def smaller(data):
             data["conditions"]["peak_irradiance_w_m2"] = 500
 
         _, _, texts = reports("ground-mounted", "en", edit={"inputs/design-basis.json": smaller})
-        self.assertIn("so it is negligible", texts["inverter-selection"])
+        self.assertIn("so it is negligible", texts["electrical-design"])
 
 
 class ExportLimitSourceTest(unittest.TestCase):
@@ -63,10 +63,10 @@ class ExportLimitSourceTest(unittest.TestCase):
                                       ("es", "fuente del límite: carta de condiciones de conexión",
                                        "debe ser confirmado por la distribuidora")):
             _, blockers, texts = reports("ground-mounted", code)
-            for module in ("inverter-selection", "ac-design"):
+            for module in ("electrical-design",):
                 self.assertIn(source, texts[module])
                 self.assertIn(utility, texts[module])
-            self.assertTrue(any("fail-safe" in b or "a prueba de fallas" in b for b in blockers["ac-design"]))
+            self.assertTrue(any("fail-safe" in b or "a prueba de fallas" in b for b in blockers["electrical-design"]))
 
     def test_an_undeclared_source_is_an_open_matter_of_the_inverter_memo(self):
         def drop(data):
@@ -74,8 +74,8 @@ class ExportLimitSourceTest(unittest.TestCase):
 
         edit = {"inputs/design-basis.json": drop, "inputs/i18n/en/design-basis.json": drop}
         _, blockers, texts = reports("ground-mounted", "en", edit=edit)
-        self.assertTrue(any("source of the limit is not declared" in b for b in blockers["inverter-selection"]))
-        self.assertIn("source of the limit is not declared", texts["ac-design"])
+        self.assertTrue(any("source of the limit is not declared" in b for b in blockers["electrical-design"]))
+        self.assertIn("source of the limit is not declared", texts["electrical-design"])
 
 
 def _reader(raw):
@@ -86,16 +86,16 @@ def _reader(raw):
 class MeteringCountTest(unittest.TestCase):
     def test_the_text_and_the_table_give_the_same_count_of_transformers(self):
         _, _, texts = reports("ground-mounted", "en")
-        text = texts["ac-design"]
+        text = texts["electrical-design"]
         self.assertIn("3 CT of ratio 200/5 A", text)
         self.assertIn("| Metering | 3 CT 200/5 A", text)
         self.assertNotIn("one current transformer", text)
 
     def test_the_conclusion_is_to_be_verified_and_has_no_bad_article(self):
         _, _, texts = reports("ground-mounted", "en")
-        self.assertNotIn("an TT", texts["ac-design"])
-        self.assertNotIn("comply with", texts["ac-design"])
-        self.assertIn("are to be verified against", texts["ac-design"])
+        self.assertNotIn("an TT", texts["electrical-design"])
+        self.assertNotIn("comply with", texts["electrical-design"])
+        self.assertIn("are to be verified against", texts["electrical-design"])
 
 
 class DegradationYearOneTest(unittest.TestCase):
@@ -103,7 +103,7 @@ class DegradationYearOneTest(unittest.TestCase):
         published, texts, _ = outputs("ground-mounted")
         energy = f"{published['production.annual']:,.0f}"
         year_one = f"{published['production.annual'] * (1 - published['production.degradation']['first_year_pct'] / 100):,.0f}"
-        production = texts["sizing-production"]
+        production = texts["energy-yield"]
         self.assertIn(f"P50 production of {energy} kWh, before degradation", production)
         self.assertIn(f"so year 1 is {year_one} kWh", production)
         self.assertIn(f"| 1 | {year_one} |", production)
@@ -113,12 +113,12 @@ class DegradationYearOneTest(unittest.TestCase):
 
     def test_the_surplus_text_refers_to_the_limit_and_the_curtailed_share(self):
         _, _, texts = reports("ground-mounted", "en")
-        self.assertIn("as surplus, up to the declared export limit of 40 kW (curtailed share:", texts["sizing-production"])
+        self.assertIn("as surplus, up to the declared export limit of 40 kW (curtailed share:", texts["energy-yield"])
 
     def test_without_a_limit_the_surplus_text_is_unchanged(self):
         from tests.unit.test_delivery_round2 import undeclared
         _, _, texts = reports("ground-mounted", "en", edit={"inputs/design-basis.json": undeclared})
-        self.assertIn("as surplus; its value", texts["sizing-production"])
+        self.assertIn("as surplus; its value", texts["energy-yield"])
 
 
 class DeclaredRcdTypeTest(unittest.TestCase):
@@ -127,12 +127,12 @@ class DeclaredRcdTypeTest(unittest.TestCase):
                              ("es", "tipo declarado en la hoja de datos del inversor: Tipo B (RCMU)")):
             published, texts, _ = outputs("ground-mounted", code)
             self.assertIn("dc_rcd_type", published["inverter.unit"])
-            self.assertIn(quoted, texts["earthing-protection"])
-            self.assertNotIn("Type B" if code == "es" else "Tipo B", texts["inverter-selection"])
+            self.assertIn(quoted, texts["electrical-design"])
+            self.assertNotIn("Type B" if code == "es" else "Tipo B", texts["electrical-design"])
 
 
     def test_without_a_declared_type_the_clause_names_none(self):
-        from pvharness.modules.earthing_protection import families
+        from pvharness.modules.electrical_design.earthing import families
         text = families.markers("TT", dict(EARTHING="TT", RCD_MA="30", RCD_A="0.03", TOUCH_V="50", RA_MAX="1"))
         self.assertNotIn("declared in the data sheet", text["CLAUSE_EARTH_RCD"])
         self.assertNotIn("{", text["CLAUSE_EARTH_RCD"])
@@ -142,8 +142,8 @@ class UnitsAndSourcesTest(unittest.TestCase):
     def test_the_irradiance_symbol_is_in_watts_per_square_metre(self):
         for code in ("en", "es"):
             _, _, texts = reports("ground-mounted", code)
-            self.assertNotIn("| kW/m² |", texts["inverter-selection"].split("$G_T$", 1)[1].split("\n")[0])
-            self.assertIn("W/m² |", texts["inverter-selection"].split("$G_T$ |", 1)[1].split("\n")[0])
+            self.assertNotIn("| kW/m² |", texts["electrical-design"].split("$G_T$", 1)[1].split("\n")[0])
+            self.assertIn("W/m² |", texts["electrical-design"].split("$G_T$ |", 1)[1].split("\n")[0])
 
     def test_the_foundation_table_says_what_was_verified(self):
         _, _, texts = reports("ground-mounted", "en")

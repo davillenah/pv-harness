@@ -4,7 +4,7 @@ import unittest
 from pvharness.core import clauses
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
-from pvharness.modules.dc_design import domain as dc
+from pvharness.modules.electrical_design.dc import domain as dc
 from pvharness.shared import implantation
 from pvharness.shared.allowance import Allowance
 from pvharness.shared.geometry import Geometry

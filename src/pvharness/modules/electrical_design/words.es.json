@@ -1,0 +1,84 @@
+{
+  "summary_headers": [
+    "Etapa",
+    "Verificación",
+    "Valor calculado",
+    "Límite / criterio",
+    "Estado"
+  ],
+  "stages": {
+    "inverter": "Inversor",
+    "dc": "CC",
+    "ac": "CA",
+    "earthing": "PAT",
+    "equipment": "Selección",
+    "protection": "Protecciones",
+    "raceway": "Canalización",
+    "lightning": "Rayo",
+    "control": "Control"
+  },
+  "checks": {
+    "ratio": "Relación de sobredimensionamiento DC/AC",
+    "cold_dc": "Potencia de continua en frío por inversor",
+    "length": "Módulos por string",
+    "voc_cold": "Tensión máxima en frío del string más largo ($V_{oc}$)",
+    "mppt": "Corriente por MPPT ($I_{mp}$ / $I_{sc}$)",
+    "drop": "Caída de tensión máxima",
+    "ampacity": "Capacidad de corriente del conductor solar ($I_z$)",
+    "coordination": "Coordinación protección – conductor del alimentador",
+    "resistance": "Resistencia de puesta a tierra de las masas ($R_A$)"
+  },
+  "status": {
+    "pass": "CUMPLE",
+    "fail": "NO CUMPLE",
+    "site": "A VERIFICAR EN OBRA",
+    "open": "ABIERTA"
+  },
+  "verdict_pass": "Las {passed} verificaciones calculadas del cuadro cumplen sus límites{site}.",
+  "verdict_fail": "{count} verificaciones no cumplen sus límites ({items}): el diseño debe revisarse antes de emitirse.",
+  "verdict_site": "; {count} depende de mediciones en obra y queda indicada como tal",
+  "verdict_open": "; {count} quedan abiertas hasta incorporar su método de cálculo, y la memoria no puede emitirse mientras lo estén",
+  "open_blocker": "Memoria eléctrica integral, verificación abierta: {check}. Falta su método de cálculo en el harness (backlog).",
+  "open": {
+    "modules": {
+      "stage": "equipment",
+      "check": "Comparación técnica de los módulos candidatos",
+      "limit": "Criterios de la selección del módulo",
+      "text": "La comparación de los módulos candidatos queda abierta en esta memoria: el módulo se selecciona en la memoria de selección de módulos (FV-MC-03), que todavía no publica su tabla de candidatos para resumirla aquí. Los datos del módulo adoptado se presentan en los datos consolidados de los equipos seleccionados."
+    },
+    "short_circuit": {
+      "stage": "protection",
+      "check": "Poder de corte frente a la corriente de cortocircuito total ($I_{cu} \\geq I_{cc,total}$) y solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$)",
+      "limit": "IEC 60909-0 / IEC 60364-4-43",
+      "text": "Quedan abiertas, hasta incorporar su método de cálculo, la corriente de cortocircuito total en el punto de conexión según IEC 60909-0 (aporte de la red, calculado con los datos de la acometida, más el aporte de los inversores declarado en sus hojas de datos), la verificación del poder de corte de cada interruptor frente a ella y la solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$, con la energía específica pasante del interruptor según su fabricante). Ninguna de estas verificaciones se da por cumplida."
+    },
+    "selectivity": {
+      "stage": "protection",
+      "check": "Selectividad con la protección de cabecera",
+      "limit": "Tablas de selectividad del fabricante",
+      "text": "La selectividad entre las protecciones de generación y la protección de cabecera del tablero queda abierta: se verifica con las tablas de selectividad del fabricante para la corriente de cortocircuito total, no con la sola comparación de los umbrales magnéticos."
+    },
+    "raceways": {
+      "stage": "raceway",
+      "check": "Ocupación de las canalizaciones de continua y de alterna",
+      "limit": "Límite de ocupación del reglamento aplicable",
+      "text": "El dimensionamiento de las canalizaciones (bandejas y caños de continua, de alterna y de comunicaciones) queda abierto hasta incorporar su método de cálculo: la ocupación se obtiene de los diámetros exteriores de los cables declarados por su fabricante y se compara con el límite de ocupación del reglamento aplicable, con los factores de agrupamiento que correspondan a la disposición adoptada."
+    },
+    "lightning": {
+      "stage": "lightning",
+      "check": "Evaluación del riesgo por rayo ($R_1 \\leq R_T$) y distancia de separación ($s$)",
+      "limit": "IEC 62305-2 / IEC 62305-3",
+      "text": "La evaluación del riesgo por rayo queda abierta hasta incorporar su método de cálculo: según IEC 62305-2 se calculan los componentes del riesgo de pérdida de vidas humanas $R_1$ con la densidad de descargas a tierra $N_g$ del sitio y se comparan con el riesgo tolerable $R_T$; si existe un sistema externo de protección, la distancia de separación $s$ se calcula según IEC 62305-3. La coordinación de los descargadores de continua y de alterna se verifica con sus datos de catálogo."
+    },
+    "communications": {
+      "stage": "control",
+      "check": "Arquitectura de monitoreo y tiempo de respuesta del control de inyección",
+      "limit": "Requisito de la distribuidora / datos de catálogo",
+      "text": "La arquitectura de comunicaciones (enlace de monitoreo, bus de campo, analizador de red y su clase de precisión) queda abierta hasta declarar sus equipos en las entradas del proyecto; el tiempo de respuesta del control de inyección es un dato de catálogo que se ensaya en la puesta en servicio y no se da por cumplido."
+    }
+  },
+  "chart": {
+    "title": "Utilización de cada límite verificado",
+    "axis": "Valor calculado respecto de su límite (%)"
+  }
+}

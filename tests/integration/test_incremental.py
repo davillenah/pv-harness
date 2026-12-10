@@ -12,7 +12,7 @@ from pvharness.core.storage import read_json
 from tests.integration.test_examples import EXAMPLES, SyntheticTransport
 from tests.support import edit_json
 
-TRACKER = ("solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry", "inverter-selection")
+TRACKER = ("solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry")
 
 
 def run(target, force=False, language="es"):
@@ -40,7 +40,7 @@ class IncrementalRunTest(unittest.TestCase):
         run(self.target)
         edit_json(home(self.target) / "inputs" / "solar-resource.json", lambda d: d["array"].update(albedo=0.3))
         pipeline, _ = run(self.target)  # neither the module fit nor the selection reads the albedo
-        self.assertEqual(pipeline.recalculated, ["solar-resource", "tracker-geometry", "inverter-selection"])
+        self.assertEqual(pipeline.recalculated, ["solar-resource", "tracker-geometry"])
         self.assertEqual(pipeline.reused, ["design-basis", "module-fit", "module-selection"])
 
     def test_a_change_of_the_catalogue_reaches_the_fit_and_what_reads_it_but_not_the_site(self):
@@ -54,8 +54,7 @@ class IncrementalRunTest(unittest.TestCase):
         run(self.target)
         edit_json(home(self.target) / "inputs" / "solar-resource.json", lambda d: d["array"].update(tilt=5.0))
         pipeline, _ = run(self.target)
-        self.assertEqual(pipeline.recalculated, ["solar-resource", "module-fit", "module-selection", "tracker-geometry",
-                                                 "inverter-selection"])
+        self.assertEqual(pipeline.recalculated, ["solar-resource", "module-fit", "module-selection", "tracker-geometry"])
         self.assertEqual(pipeline.reused, ["design-basis"])
 
     def test_a_change_late_in_the_chain_leaves_the_earlier_studies_alone(self):
@@ -63,7 +62,7 @@ class IncrementalRunTest(unittest.TestCase):
         edit_json(home(self.target) / "inputs" / "tracker-geometry.json", lambda d: d.update(max_rotation_deg=50))
         pipeline, _ = run(self.target)
         self.assertEqual(pipeline.reused, ["solar-resource", "design-basis", "module-fit", "module-selection"])
-        self.assertEqual(pipeline.recalculated, ["tracker-geometry", "inverter-selection"])
+        self.assertEqual(pipeline.recalculated, ["tracker-geometry"])
 
     def test_the_stored_result_is_the_same_as_a_new_calculation(self):
         run(self.target)

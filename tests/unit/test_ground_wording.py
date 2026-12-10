@@ -24,7 +24,7 @@ class ExportInverterMemoTest(unittest.TestCase):
         for code in ("es", "en"):
             texts, _ = reports("ground-mounted", code)
             for claim in claims[code]:
-                self.assertNotIn(claim, texts["inverter-selection"], f"{code}: {claim}")
+                self.assertNotIn(claim, texts["electrical-design"], f"{code}: {claim}")
 
 
 class GroundWordingTest(unittest.TestCase):
@@ -47,7 +47,7 @@ class GroundWordingTest(unittest.TestCase):
 
 class MemoReferencesTest(unittest.TestCase):
     def test_templates_do_not_cite_memos_a_project_may_lack(self):
-        absent = {"array_layout": r"FV-MC-04", "economic_evaluation": r"FV-MC-04", "sizing_production": r"FV-MC-05(?!-)|FV-MC-10"}
+        absent = {"array_layout": r"FV-MC-04", "economic_evaluation": r"FV-MC-04", "energy_yield": r"FV-MC-05(?!-)|FV-MC-10"}
         for module, pattern in absent.items():
             for code in ("es", "en"):
                 text = (MODULES / module / f"template.{code}.md").read_text(encoding="utf-8")

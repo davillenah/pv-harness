@@ -16,7 +16,7 @@ class ExampleWordingAuditTest(unittest.TestCase):
 
     def test_an_exporting_roof_claims_nothing_of_another_installation(self):
         found = self.reports("ground-mounted")
-        for module in ("ac-design", "dc-design", "inverter-selection", "sizing-production", "solar-resource"):
+        for module in ("electrical-design", "energy-yield", "solar-resource"):
             for claim in ("existing earth grid", "(client data)", "sizing of the battery bank", "Argentine"):
                 self.assertNotIn(claim, found[module], f"{module}: {claim}")
 
@@ -29,7 +29,7 @@ class ExampleWordingAuditTest(unittest.TestCase):
 
     def test_hybrid_wording_does_not_assume_export(self):
         modules = ROOT / "src" / "pvharness" / "modules"
-        for module in ("inverter_selection", "sizing_production"):
+        for module in ("electrical_design", "energy_yield"):
             hybrid = read_json(modules / module / "installation.en.json")["connection"]["options"]["hybrid"]
             text = " ".join(hybrid.values())
             self.assertIsNone(re.search(r"is delivered to the (utility )?grid|with export of the surplus", text), module)

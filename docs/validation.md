@@ -26,7 +26,7 @@ peaks of the clipping and the diffuse fraction depend on it, so they are read as
 ## What was corrected and what stays open
 - Corrected (CHG-147): the thermal loss was taken at the mean irradiance of the day times a factor of 1.3 chosen by hand.
   It is now weighted by the hourly irradiance of the mean day, which removes the factor (`operating_irradiance_factor`
-  stays as an optional scale, default 1). The golden files of `sizing-production` and what reads its energy must be
+  stays as an optional scale, default 1). The golden files of `energy-yield` (formerly `sizing-production`) and what reads its energy must be
   regenerated with the reference project (`python -m tests.golden.update`).
 - Open, each one needs a decision or data that the harness must not invent: anisotropic transposition (CHG-148),
   clipping from the variability between days (CHG-149), part-load efficiency of the inverter (CHG-150), diffuse fraction

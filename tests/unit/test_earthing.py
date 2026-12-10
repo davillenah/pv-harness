@@ -2,7 +2,7 @@ import unittest
 
 from pvharness.core import language
 from pvharness.core.errors import ParameterError
-from pvharness.modules.earthing_protection import checks, families as earthing
+from pvharness.modules.electrical_design.earthing import checks, families as earthing
 
 VALUES = dict(EARTHING="TN-S", RCD_MA="30", RCD_A="0.03", TOUCH_V="50", RA_MAX="1666", SECTION="6")
 

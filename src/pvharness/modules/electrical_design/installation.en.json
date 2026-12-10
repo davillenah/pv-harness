@@ -1,0 +1,135 @@
+{
+  "connection": {
+    "undeclared": "zero-export",
+    "options": {
+      "export": {
+        "inv_needs": "The surplus energy is delivered to the utility grid, so the {INV_PHASE_PLURAL} inverters must meet the connection requirements the utility authorises.",
+        "inv_regime": "| Regime | Self-consumption with export of the surplus |",
+        "inv_supply": "| Switchboard supply | Photovoltaic array and utility |",
+        "inv_sequence": "Every stage depends on the earlier ones: the requirements define the candidates, these are compared by DC/AC ratio and clipping, and one configuration is adopted.",
+        "inv_method": "| Utility requirements | Connection and export of the surplus |",
+        "inv_scope_storage": "- energy storage;",
+        "inv_data_rows": "| Grid export | Surplus, as authorised by the utility and within the declared export limit |\n| Export limit | {INV_EXPORT_LIMIT} |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Type | {INV_PHASE_TYPE} grid-tied inverter |",
+        "inv_spec_flow": "| Grid interface | Protections and settings required by the utility |",
+        "inv_conclusion": "Pending: confirm with the utility the connection requirements and the approval of the equipment in {INV_COUNTRY}.",
+        "inv_annex_regime": "| Regime | Self-consumption with export of the surplus |",
+        "inv_annex_type": "| Inverter type | {INV_PHASE_TYPE} grid-tied |",
+        "inv_annex_battery": "| Storage | Not planned |",
+        "inv_flow_section": "### Export of the surplus\n\n{INV_LOAD_RELATION}\n\nBidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.",
+        "inv_figure": "",
+        "ac_board": "The alternating current delivered by the inverters joins a switchboard that supplies the loads ({AC_LOAD}) and is connected to the utility grid, which receives the surplus under the conditions the utility authorises. The design must solve conductor sizing, coordination with the existing protections, behaviour under faults and the grid connection.",
+        "ac_diagram": "Simplified single-line diagram of the photovoltaic system exporting its surplus",
+        "ac_note": "",
+        "ac_flow": "| **Export protection** | {AC_EXPORT_LIMIT} |",
+        "ed_purpose": "This report sets out the method, criteria and results of the integrated electrical design of the photovoltaic system, on the DC and the AC side: the comparison of the inverter configurations available on the market of {INV_COUNTRY} and the adoption of one of them, the grouping of the modules in strings and their compatibility with the MPPT inputs, the DC cables and protections, the AC feeders and protections up to the switchboard, the earthing and the metering of the energy exchanged with the grid.",
+        "ed_result": "The final result is an electrical design verified end to end: the adopted inverter, the string configuration, the sections and protections of both sides, the earthing arrangement and the conditions of the grid connection."
+      },
+      "hybrid": {
+        "inv_needs": "The installation is hybrid: delivering surplus to the grid depends on the authorisation of the utility, and the {INV_PHASE_PLURAL} inverters must meet the connection requirements it sets.",
+        "inv_regime": "| Regime | Hybrid with storage; delivery to the grid subject to authorisation |",
+        "inv_supply": "| Switchboard supply | Photovoltaic array and utility |",
+        "inv_sequence": "Every stage depends on the earlier ones: the requirements define the candidates, these are compared by DC/AC ratio and clipping, and one configuration is adopted.",
+        "inv_method": "| Utility requirements | Connection and, if authorised, export of the surplus |",
+        "inv_scope_storage": "- the sizing of the battery bank;",
+        "inv_data_rows": "| Grid export | To be defined by the authorisation of the utility |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Type | {INV_PHASE_TYPE} hybrid, with high-voltage battery input |",
+        "inv_spec_flow": "| Grid interface | Protections and settings required by the utility |",
+        "inv_conclusion": "Pending: confirm with the utility the connection requirements and the approval of the equipment in {INV_COUNTRY}.",
+        "inv_annex_regime": "| Regime | Hybrid with storage |",
+        "inv_annex_type": "| Inverter type | {INV_PHASE_TYPE} high-voltage hybrid |",
+        "inv_annex_battery": "| Battery inputs | {INV_BATTERY_INPUTS} per inverter, {INV_SPEC_BATTERY_RANGE} V |",
+        "inv_flow_section": "### Exchange with the grid\n\n{INV_LOAD_RELATION}\n\nIf delivering surplus is authorised, bidirectional metering, interface protection and grid settings are agreed with the utility before commissioning.\n\n## Readiness for the battery bank\n\nThe selected inverters accept high-voltage batteries ({INV_BATTERY_RANGE} V) on {INV_BATTERY_INPUTS} inputs per unit, with {INV_BATTERY_CURRENTS} A of charge and discharge. So that the future addition requires no equipment replacement or changes to the installation, the following is provided:\n\n- physical space for the battery cabinet or rack next to the inverters, with ventilation and access;\n- DC conduits and trays for the battery cabling, and a communications provision (CAN/RS485) towards the inverters;\n- power and space reserve in the AC switchboard for the associated protections;\n- in the equipment supplied, firmware and battery inputs enabled, and confirmed compatibility with the battery brand chosen (the manufacturer publishes a list of approved batteries);\n- the sizing of the battery bank (capacity and power) will be covered by a specific report, once the load use profile is known.\n\n{INV_BATTERY_LIMIT}\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.\n:::",
+        "inv_figure": "### Functional diagram\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png)",
+        "ac_board": "The alternating current delivered by the inverters joins a switchboard that supplies the loads ({AC_LOAD}), connected to the utility grid and backed by a battery bank. The design must also solve the separation from the grid during backup operation.",
+        "ac_diagram": "Simplified single-line diagram of the hybrid photovoltaic system",
+        "ac_note": "> **Note.** The transfer and the protections of backup operation need a specific verification.",
+        "ac_flow": "| **Backup operation** | Separation from the grid to be verified with the manufacturer and the utility |",
+        "ed_purpose": "This report sets out the method, criteria and results of the integrated electrical design of the photovoltaic system with storage, on the DC and the AC side: the comparison of the inverter configurations available on the market of {INV_COUNTRY} and the adoption of one of them, the grouping of the modules in strings and their compatibility with the MPPT inputs, the DC cables and protections, the AC feeders and protections, the earthing and the metering of the exchange with the grid.",
+        "ed_result": "The final result is an electrical design verified end to end: the adopted inverter, the string configuration, the sections and protections of both sides, the earthing arrangement and the conditions of the grid connection."
+      },
+      "zero-export": {
+        "inv_needs": "Two project requirements guide the selection: the system must not export energy to the utility grid and it must be ready to add batteries in the future. Both favour {INV_PHASE_PLURAL} high-voltage hybrid inverters, which can control the exchange with the grid and accept batteries without replacing the equipment.",
+        "inv_regime": "| Operating regime | Self-consumption, no export to the grid |",
+        "inv_supply": "| Switchboard supply | Two sources: photovoltaic array and utility |\n| Storage | Not at this stage; system ready for a future battery bank |\n| Inverter type | Hybrid (accepts batteries without replacing the equipment) |",
+        "inv_sequence": "Each stage depends on the previous ones: the requirements define the candidates, these are compared by DC/AC ratio and clipping, and the adopted configuration determines how zero export and battery readiness are implemented.",
+        "inv_method": "| Metering with current transformers | Zero export control |",
+        "inv_scope_storage": "- the sizing of the battery bank;",
+        "inv_data_rows": "| Export to the grid | Zero (meter with CT and reverse power relay) |\n| Storage | Ready for a high-voltage battery bank |{INV_PROTECTION_ROWS}",
+        "inv_spec_type": "| Type | {INV_PHASE_TYPE} hybrid, with high-voltage battery input |",
+        "inv_spec_flow": "| Zero export | Export limitation function with CT, response ≤ {INV_SPEC_EXPORT_RESPONSE} s |\n| Storage | Battery inputs of {INV_SPEC_BATTERY_RANGE} V, with CAN/RS485 communication |",
+        "inv_conclusion": "Operation without export is solved with a meter with CT at the service entrance and a backup reverse power relay. The system is ready to add high-voltage batteries without replacing equipment.\n\nPending: confirm with the manufacturer the zero export mode and the approval of the equipment in {INV_COUNTRY}; ask the utility about the requirements for installations without export; and define the load use profile to size the battery bank.",
+        "inv_annex_regime": "| Operating regime | Self-consumption without export |",
+        "inv_annex_type": "| Inverter type | {INV_PHASE_TYPE} high-voltage hybrid |",
+        "inv_annex_battery": "| Battery inputs | {INV_BATTERY_INPUTS} per inverter, {INV_SPEC_BATTERY_RANGE} V |",
+        "inv_flow_section": "### Operation without export\n\nThe array must not export energy to the utility grid. The scheme is the following:\n\n1. A {INV_PHASE_ADJ} meter with current transformers (CT) is installed at the utility service entrance, upstream of the inverter connection point, measuring the net power exchanged with the grid.\n2. The inverters, set to zero export mode, reduce their production when the imported power tends to zero, so that the power generated never exceeds the instantaneous demand of the switchboard.\n3. {INV_LOAD_BALANCE}\n4. As a backup protection independent of the inverter, a reverse power relay (function 32) is recommended to disconnect the inverters if a flow towards the grid is detected.\n5. The CTs must be of a suitable accuracy class and sized for the current of the switchboard service entrance; ratio and direction are verified at commissioning.\n\nThe manufacturer must confirm in writing the export limitation mode, the response time and the metering accuracy for the equipment supplied. The utility must also be asked about the requirements that apply to an installation without export connected to its grid.\n\n## Readiness for the battery bank\n\nThe selected inverters accept high-voltage batteries ({INV_BATTERY_RANGE} V) on {INV_BATTERY_INPUTS} inputs per unit, with {INV_BATTERY_CURRENTS} A of charge and discharge. So that the future addition requires no equipment replacement or changes to the installation, the following is provided:\n\n- physical space for the battery cabinet or rack next to the inverters, with ventilation and access;\n- DC conduits and trays for the battery cabling, and a communications provision (CAN/RS485) towards the inverters;\n- power and space reserve in the AC switchboard for the associated protections;\n- in the equipment supplied, firmware and battery inputs enabled, and confirmed compatibility with the battery brand chosen (the manufacturer publishes a list of approved batteries);\n- the sizing of the battery bank (capacity and power) will be covered by a specific report, once the load use profile is known.\n\n{INV_BATTERY_LIMIT}\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png){{ width=85% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure 4. Functional diagram of the hybrid inverter with the array, the grid and the planned battery input.\n:::",
+        "inv_figure": "### Functional diagram\n\n![Functional diagram of the hybrid inverter with the array, the grid and the planned battery input](./assets/hybrid_scheme.png)",
+        "ac_board": "The alternating current delivered by the inverters joins a switchboard that already supplies the main load ({AC_LOAD}) and receives energy from the utility. The design must therefore solve not only conductor sizing but also coordination with the existing protections, behaviour under faults and control of the direction of power flow.",
+        "ac_diagram": "Simplified single-line diagram of the zero-export photovoltaic system",
+        "ac_note": "> **Note.** The battery bank is shown on the diagram for guidance: the installation is prepared to receive it, but it is not included at this stage.",
+        "ac_flow": "| Export protection | Inverter limitation + reverse power relay |",
+        "ed_purpose": "This report sets out the method, criteria and results of the integrated electrical design of the photovoltaic system, on the DC and the AC side: the comparison of the inverter configurations available on the market of {INV_COUNTRY} and the adoption of one of them, the grouping of the modules in strings and their compatibility with the MPPT inputs, the DC cables and protections, the AC feeders and protections up to the load switchboard, the earthing and the metering needed to prevent exporting energy to the grid.",
+        "ed_result": "The final result is an electrical design verified end to end: the adopted inverter, the string configuration, the sections and protections of both sides, the earthing arrangement and the criteria for zero export and storage readiness."
+      }
+    }
+  },
+  "country": {
+    "undeclared": "AR",
+    "fallback": "default",
+    "options": {
+      "AR": {
+        "ed_standards": "| AEA 90364 | Electrical installations in buildings |\n| AEA 90364-7-712 | Photovoltaic systems: DC and AC protections and isolation |\n| IEC 62548 | Design of photovoltaic arrays |\n| EN 50618 | 1.5 kV DC solar cables |\n| IEC 60364-5-52 | Selection of wiring systems and current-carrying capacity |\n| IEC 60364-4-41 | Protection against electric shock ({PE_EARTHING} arrangement) |\n| IEC 62109 / IEC 62116 | Inverter safety and anti-islanding protection |\n| IEC 60364-5-54 | Earthing arrangements and protective conductors |\n| IEC 60909-0 | Short-circuit currents in three-phase AC systems |\n| IEC 62305-2 | Protection against lightning: risk management |",
+        "ed_references": "- AEA 90364-7-712. *Solar photovoltaic power supply systems*.\n- AEA 90364-7-771. *Electrical installations in dwellings, offices and commercial premises*.\n- IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.\n- EN 50618. *Electric cables for photovoltaic systems*.\n- IEC 60364-5-52. *Selection and erection of wiring systems*.\n- IEC 60364-4-41. *Protection for safety: protection against electric shock*.\n- IEC 62109-1 / 62109-2. *Safety of power converters for use in photovoltaic power systems*.\n- IEC 62116. *Utility-interconnected photovoltaic inverters – Test procedure of islanding prevention measures*."
+      },
+      "default": {
+        "ed_standards": "| IEC 60364-7-712 | Photovoltaic systems: DC and AC protections and isolation |\n| IEC 62548 | Design of photovoltaic arrays |\n| EN 50618 | 1.5 kV DC solar cables |\n| IEC 60364-5-52 | Selection of wiring systems and current-carrying capacity |\n| IEC 60364-4-41 | Protection against electric shock ({PE_EARTHING} arrangement) |\n| IEC 62109 / IEC 62116 | Inverter safety and anti-islanding protection |\n| IEC 60364-5-54 | Earthing arrangements and protective conductors |\n| IEC 60909-0 | Short-circuit currents in three-phase AC systems |\n| IEC 62305-2 | Protection against lightning: risk management |",
+        "ed_references": "- IEC 60364-7-712. *Solar photovoltaic power supply systems*.\n- IEC 62548. *Photovoltaic (PV) arrays – Design requirements*.\n- EN 50618. *Electric cables for photovoltaic systems*.\n- IEC 60364-5-52. *Selection and erection of wiring systems*.\n- IEC 60364-4-41. *Protection for safety: protection against electric shock*.\n- IEC 62109-1 / 62109-2. *Safety of power converters for use in photovoltaic power systems*.\n- IEC 62116. *Utility-interconnected photovoltaic inverters – Test procedure of islanding prevention measures*."
+      }
+    }
+  },
+  "mounting": {
+    "undeclared": "existing-structure",
+    "options": {
+      "carport": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "existing-structure": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the existing earth grid, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The steel structure, the rails and the module frames are bonded to the same grid.",
+        "ac_icc_source": "(client data)"
+      },
+      "facade": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "flat-roof": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "floating": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "ground": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "pitched-roof": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      },
+      "tracker": {
+        "ac_earth_grid": "- The protective conductors of the inverters are connected to the earthing bar of the switchboard and to the earth electrode of the installation, whose existence and condition must be verified, with a minimum cross-section of {AC_SECTION} mm².",
+        "ac_earth_bonding": "- The metal parts of the supports, the rails and the module frames are bonded to the same earth electrode.",
+        "ac_icc_source": "(project input)"
+      }
+    }
+  }
+}

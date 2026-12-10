@@ -11,18 +11,18 @@ from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from pvharness.core.simulation import simulate
 from pvharness.core.storage import read_json
-from tests.support import edit_json
+from tests.support import edit_inputs, edit_json
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 BASE = {"solar-resource", "design-basis", "module-fit", "module-selection", "array-layout"}
 SITE = "site-loads-foundations"
-DESIGN = {"site-losses", "inverter-selection", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation"}
+DESIGN = {"electrical-design", "energy-yield", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE | DESIGN | {SITE, "surface-planes"}, set()),
-    "commercial-flat-roof": (BASE | DESIGN | {SITE, "row-shading"}, set()),
-    "ground-mounted": (BASE | DESIGN | {SITE, "row-shading"}, set()),
+    "commercial-flat-roof": (BASE | DESIGN | {SITE}, set()),
+    "ground-mounted": (BASE | DESIGN | {SITE}, set()),
     "carport": (BASE, {"shading"}),
-    "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry", "inverter-selection"}, set()),
+    "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
 
@@ -77,7 +77,7 @@ class SurfacesAndRowsTest(unittest.TestCase):
             _, reports = run("ground-mounted", "en", temp)
             found = {r.module_id: r for r in reports}
             self.assertFalse([b for b in found["array-layout"].blockers if "annual in-plane irradiation" in b])
-            self.assertTrue(found["row-shading"].blockers)
+            self.assertTrue([b for b in found["energy-yield"].blockers if "between rows" in b])
 
     def test_each_surface_keeps_its_plane_and_stays_open(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -108,9 +108,9 @@ class ProductionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "en", temp)
             by_id = {r.module_id: r for r in reports}
-            self.assertGreater(by_id["sizing-production"].envelope.values()["production.annual"], 0)
-            self.assertTrue(any("obstacles" in b for b in by_id["site-losses"].blockers))
-            fixed = [k for k, _ in by_id["sizing-production"].envelope.values()["production.losses"]["fixed"]]
+            self.assertGreater(by_id["energy-yield"].envelope.values()["production.annual"], 0)
+            self.assertTrue(any("obstacles" in b for b in by_id["energy-yield"].blockers))
+            fixed = [k for k, _ in by_id["energy-yield"].envelope.values()["production.losses"]["fixed"]]
             self.assertNotIn("obstacles", fixed)
 
 
@@ -118,7 +118,7 @@ class ConnectionTest(unittest.TestCase):
     def test_an_exporting_project_is_not_warned_about_zero_export(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "en", temp)
-            inverter = next(r for r in reports if r.module_id == "inverter-selection")
+            inverter = next(r for r in reports if r.module_id == "electrical-design")
             self.assertFalse(any("zero export" in w for w in inverter.warnings))
 
 
@@ -126,8 +126,8 @@ class GenericWordingTest(unittest.TestCase):
     def report(self, language):
         with tempfile.TemporaryDirectory() as temp:
             pipeline, reports = run("residential-pitched-roof", language, temp)
-            ac = next(r for r in reports if r.module_id == "ac-design")
-            return (pipeline.build / "ac-design" / "report.md").read_text(encoding="utf-8"), ac.blockers
+            ac = next(r for r in reports if r.module_id == "electrical-design")
+            return (pipeline.build / "electrical-design" / "report.md").read_text(encoding="utf-8"), ac.blockers
 
     def test_an_exporting_project_gets_export_wording(self):
         text, _ = self.report("es")
@@ -138,7 +138,7 @@ class GenericWordingTest(unittest.TestCase):
     def test_the_inverter_report_does_not_ask_for_zero_export(self):
         with tempfile.TemporaryDirectory() as temp:
             pipeline, _ = run("residential-pitched-roof", "en", temp)
-            text = (pipeline.build / "inverter-selection" / "report.md").read_text(encoding="utf-8")
+            text = (pipeline.build / "electrical-design" / "report.md").read_text(encoding="utf-8")
         self.assertIn("## Export of the surplus", text)
         self.assertNotIn("zero export", text.lower())
 
@@ -149,21 +149,21 @@ class GenericWordingTest(unittest.TestCase):
             edit_json(home(target) / "project.json", lambda d: d["installation"].update(country="ZZ"))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport(), report_language="en")
-            ac = next(r for r in pipeline.run() if r.module_id == "ac-design")
-            text = (pipeline.build / "ac-design" / "report.md").read_text(encoding="utf-8")
+            ac = next(r for r in pipeline.run() if r.module_id == "electrical-design")
+            text = (pipeline.build / "electrical-design" / "report.md").read_text(encoding="utf-8")
         self.assertIn("IEC 60364-7-712", text)
         self.assertTrue(any("generic" in b for b in ac.blockers))
 
     def test_the_placeholder_country_of_the_examples_raises_no_such_matter(self):
-        _, blockers = self.report("en")
-        self.assertFalse(any("generic" in b for b in blockers))
+        _, blockers = self.report("en")  # the inverter part has open matters of its own that say "generic text"
+        self.assertFalse(any("generic one is used" in b for b in blockers))
 
 
 class PlanesInDcTest(unittest.TestCase):
     def test_surfaces_with_another_plane_keep_the_dc_design_open(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "en", temp)
-            dc = next(r for r in reports if r.module_id == "dc-design")
+            dc = next(r for r in reports if r.module_id == "electrical-design")
             self.assertTrue(any("assigned by plane" in m for m in dc.blockers))
 
 
@@ -171,7 +171,7 @@ class VariabilityTest(unittest.TestCase):
     def test_p90_stays_open_without_a_source_of_variability(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("ground-mounted", "en", temp)
-            sizing = next(r for r in reports if r.module_id == "sizing-production")
+            sizing = next(r for r in reports if r.module_id == "energy-yield")
             self.assertTrue(any("P90" in b for b in sizing.blockers))
 
 
@@ -179,10 +179,10 @@ class SinglePhaseTest(unittest.TestCase):
     def test_the_residential_feeder_is_single_phase(self):
         with tempfile.TemporaryDirectory() as temp:
             _, reports = run("residential-pitched-roof", "es", temp)
-            ac = next(r for r in reports if r.module_id == "ac-design")
+            ac = next(r for r in reports if r.module_id == "electrical-design")
             self.assertEqual(ac.envelope.values()["ac.feeder"]["voltage_v"], 230)
             self.assertFalse(any("fases" in b for b in ac.blockers))
-            report = (Path(temp) / "residential-pitched-roof" / ".pvharness" / "build" / "ac-design" / "report.md")
+            report = (Path(temp) / "residential-pitched-roof" / ".pvharness" / "build" / "electrical-design" / "report.md")
             text = report.read_text(encoding="utf-8")
             self.assertIn("Caída de tensión monofásica", text)
             self.assertNotIn("tetrapolar", text)
@@ -191,7 +191,7 @@ class SinglePhaseTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
             shutil.copytree(EXAMPLES / "residential-pitched-roof", target)
-            edit_json(home(target) / "inputs" / "inverter-selection.json", lambda d: d["inverters"][0].update(phases=3))
+            edit_inputs(home(target), "inverter-selection", lambda d: d["inverters"][0].update(phases=3))
             with self.assertRaisesRegex(ParameterError, "phases differ"):
                 Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                          transport=SyntheticTransport()).run()

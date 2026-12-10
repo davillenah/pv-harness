@@ -1,0 +1,84 @@
+{
+  "summary_headers": [
+    "Stage",
+    "Check",
+    "Calculated value",
+    "Limit / criterion",
+    "Status"
+  ],
+  "stages": {
+    "inverter": "Inverter",
+    "dc": "DC",
+    "ac": "AC",
+    "earthing": "Earthing",
+    "equipment": "Selection",
+    "protection": "Protections",
+    "raceway": "Raceways",
+    "lightning": "Lightning",
+    "control": "Control"
+  },
+  "checks": {
+    "ratio": "DC/AC oversizing ratio",
+    "cold_dc": "Cold DC power per inverter",
+    "length": "Modules per string",
+    "voc_cold": "Maximum cold voltage of the longest string ($V_{oc}$)",
+    "mppt": "Current per MPPT ($I_{mp}$ / $I_{sc}$)",
+    "drop": "Maximum voltage drop",
+    "ampacity": "Current-carrying capacity of the solar cable ($I_z$)",
+    "coordination": "Feeder protection – conductor coordination",
+    "resistance": "Earth resistance of the exposed parts ($R_A$)"
+  },
+  "status": {
+    "pass": "PASS",
+    "fail": "FAIL",
+    "site": "TO BE VERIFIED ON SITE",
+    "open": "OPEN"
+  },
+  "verdict_pass": "The {passed} calculated checks of the table meet their limits{site}.",
+  "verdict_fail": "{count} checks do not meet their limits ({items}): the design must be revised before it is issued.",
+  "verdict_site": "; {count} depends on site measurements and is marked as such",
+  "verdict_open": "; {count} remain open until their calculation method is added, and the report cannot be issued while they are",
+  "open_blocker": "Integrated electrical design, open check: {check}. Its calculation method is missing in the harness (backlog).",
+  "open": {
+    "modules": {
+      "stage": "equipment",
+      "check": "Technical comparison of the candidate modules",
+      "limit": "Criteria of the module selection",
+      "text": "The comparison of the candidate modules is open in this report: the module is selected in the module selection report (FV-MC-03), which does not yet publish its table of candidates to be summarized here. The data of the adopted module are given in the consolidated data of the selected equipment."
+    },
+    "short_circuit": {
+      "stage": "protection",
+      "check": "Breaking capacity against the total short-circuit current ($I_{cu} \\geq I_{cc,total}$) and thermal stress of the conductors ($I^2t \\leq k^2 S^2$)",
+      "limit": "IEC 60909-0 / IEC 60364-4-43",
+      "text": "Until their calculation method is added, the following remain open: the total short-circuit current at the connection point according to IEC 60909-0 (contribution of the grid, calculated with the service entrance data, plus the contribution of the inverters declared in their datasheets), the check of the breaking capacity of each circuit breaker against it and the thermal stress of the conductors ($I^2t \\leq k^2 S^2$, with the let-through energy of the circuit breaker given by its manufacturer). None of these checks is taken as met."
+    },
+    "selectivity": {
+      "stage": "protection",
+      "check": "Selectivity with the upstream protection",
+      "limit": "Manufacturer selectivity tables",
+      "text": "The selectivity between the generation protections and the upstream protection of the switchboard is open: it is verified with the manufacturer selectivity tables for the total short-circuit current, not by comparing the magnetic thresholds alone."
+    },
+    "raceways": {
+      "stage": "raceway",
+      "check": "Fill of the DC and AC raceways",
+      "limit": "Fill limit of the applicable regulation",
+      "text": "The sizing of the raceways (trays and conduits for DC, AC and communications) is open until its calculation method is added: the fill is obtained from the outer diameters of the cables declared by their manufacturer and compared with the fill limit of the applicable regulation, with the grouping factors of the adopted arrangement."
+    },
+    "lightning": {
+      "stage": "lightning",
+      "check": "Lightning risk assessment ($R_1 \\leq R_T$) and separation distance ($s$)",
+      "limit": "IEC 62305-2 / IEC 62305-3",
+      "text": "The lightning risk assessment is open until its calculation method is added: according to IEC 62305-2 the components of the risk of loss of human life $R_1$ are calculated with the ground flash density $N_g$ of the site and compared with the tolerable risk $R_T$; if an external protection system exists, the separation distance $s$ is calculated according to IEC 62305-3. The coordination of the DC and AC surge protective devices is verified with their catalogue data."
+    },
+    "communications": {
+      "stage": "control",
+      "check": "Monitoring architecture and response time of the export control",
+      "limit": "Utility requirement / catalogue data",
+      "text": "The communications architecture (monitoring link, field bus, network analyser and its accuracy class) is open until its equipment is declared in the project inputs; the response time of the export control is a catalogue value tested at commissioning and is not taken as met."
+    }
+  },
+  "chart": {
+    "title": "Use of each verified limit",
+    "axis": "Calculated value against its limit (%)"
+  }
+}

@@ -33,7 +33,7 @@ class PeakConditionTest(unittest.TestCase):
         expected = published["inverter.modules"] * electrical["p_pico_modulo"] / 1000
         self.assertAlmostEqual(clipping["peak_condition_dc_kw"], expected)
         self.assertGreater(clipping["peak_condition_dc_kw"], clipping["peak_dc_kw"])  # the mean-day peak hides it
-        shown = re.search(r"delivers up to ([\d.,]+) kW", texts["sizing-production"])
+        shown = re.search(r"delivers up to ([\d.,]+) kW", texts["energy-yield"])
         self.assertEqual(shown.group(1), f"{clipping['peak_condition_dc_kw']:.1f}")
 
     def test_the_inverter_memo_reports_the_peak_against_the_ac_power_and_the_dc_limit(self):
@@ -42,14 +42,14 @@ class PeakConditionTest(unittest.TestCase):
             published, texts, _ = outputs("ground-mounted", code)
             peak = f"{published['inverter.clipping']['peak_condition_dc_kw']:.1f}".replace(".", "," if code == "es" else ".")
             for word in words:
-                self.assertIn(word, texts["inverter-selection"])
-            self.assertIn(peak, texts["inverter-selection"])
+                self.assertIn(word, texts["electrical-design"])
+            self.assertIn(peak, texts["electrical-design"])
 
     def test_the_open_matter_appears_exactly_when_the_peak_exceeds_the_ac_power(self):
         _, blockers, _ = reports("ground-mounted", "en")
         published, _, _ = outputs("ground-mounted")
         above = published["inverter.clipping"]["peak_condition_dc_kw"] > published["inverter.ac_power"]
-        found = any("clipping at peaks is not quantified" in b for b in blockers["inverter-selection"])
+        found = any("clipping at peaks is not quantified" in b for b in blockers["electrical-design"])
         self.assertTrue(above)
         self.assertEqual(found, above)
 
@@ -58,8 +58,8 @@ class PeakConditionTest(unittest.TestCase):
             data["conditions"]["peak_irradiance_w_m2"] = 500
 
         _, blockers, texts = reports("ground-mounted", "en", edit={"inputs/design-basis.json": smaller})
-        self.assertFalse(any("not quantified" in b for b in blockers["inverter-selection"]))
-        self.assertIn("not above the", texts["inverter-selection"])
+        self.assertFalse(any("not quantified" in b for b in blockers["electrical-design"]))
+        self.assertIn("not above the", texts["electrical-design"])
 
 
 class BoostCommentTest(unittest.TestCase):
@@ -67,11 +67,11 @@ class BoostCommentTest(unittest.TestCase):
         for code, claim, honest in (("en", "with no clipping in the inverter", "does not quantify it"),
                                     ("es", "sin recorte en el inversor", "no lo cuantifica")):
             _, texts, _ = outputs("ground-mounted", code)
-            self.assertNotIn(claim, texts["sizing-production"])
-            self.assertIn(honest, texts["sizing-production"])
+            self.assertNotIn(claim, texts["energy-yield"])
+            self.assertIn(honest, texts["energy-yield"])
 
     def test_the_domain_tells_when_the_boosted_peak_is_limited_by_the_ac_power(self):
-        from pvharness.modules.sizing_production import domain
+        from pvharness.modules.energy_yield.production import domain
         from tests.unit.test_sizing_production import system
         self.assertFalse(domain.peak_limited(system(peak_dc_boost_kw=56)))
         self.assertTrue(domain.peak_limited(system(peak_dc_boost_kw=80)))
@@ -121,30 +121,30 @@ class ScopeAndWordingTest(unittest.TestCase):
     def test_every_scope_list_says_what_the_memo_does_not_cover(self):
         for code, lead in (("es", "No comprende:"), ("en", "It does not include:")):
             _, _, texts = reports("ground-mounted", code)
-            for module in ("array-layout", "inverter-selection", "sizing-production"):
+            for module in ("array-layout", "electrical-design", "energy-yield"):
                 scope = texts[module].split("\n", 0)[0]
-                section = re.split(r"\n## (?:Alcance de la metodología|Scope of the methodology)\n", scope)[1]
+                section = re.split(r"\n## (?:Alcance de la metodología|Scope of the methodology|Alcance|Scope)\n", scope)[1]
                 self.assertIn(lead, section.split("\n- ")[0], module)
 
     def test_the_production_memo_says_de_la_memoria_and_names_obstacles_only_when_declared(self):
         _, _, ground = reports("ground-mounted", "es")
-        self.assertIn("provienen de la memoria FV-MC-05-S", ground["sizing-production"])
-        self.assertNotIn("obstáculos declarados", ground["sizing-production"])
-        self.assertNotIn("provienen la memoria", ground["sizing-production"])
+        self.assertIn("provienen de la Parte I de esta memoria", ground["energy-yield"])
+        self.assertNotIn("obstáculos declarados", ground["energy-yield"])
+        self.assertNotIn("provienen la memoria", ground["energy-yield"])
 
         def declare(data):
             data["obstacle_loss_pct"] = 1.5
 
-        _, _, declared = reports("ground-mounted", "es", edit={"inputs/site-losses.json": declare})
-        self.assertIn("provienen de la memoria FV-MC-05-S (ángulo de incidencia y obstáculos declarados)",
-                      declared["sizing-production"])
+        _, _, declared = reports("ground-mounted", "es", edit={"inputs/energy-yield.json": lambda d: declare(d["site"])})
+        self.assertIn("provienen de la Parte I de esta memoria (ángulo de incidencia y obstáculos declarados)",
+                      declared["energy-yield"])
 
     def test_the_conclusion_about_the_alternatives_reads_as_a_sentence(self):
         for code, bad, good in (("es", "Entre las alternativas, en la opción", "la opción B, que "),
                                 ("en", "Among the alternatives, in option", "option B: it ")):
             _, _, texts = reports("ground-mounted", code)
-            self.assertNotIn(bad, texts["inverter-selection"])
-            self.assertIn(good, texts["inverter-selection"])
+            self.assertNotIn(bad, texts["electrical-design"])
+            self.assertIn(good, texts["electrical-design"])
 
     def test_council_demands_are_labelled_as_english_in_the_spanish_summary_only(self):
         self.assertIn("texto del consejo, en inglés", UNMET_DEMAND["es"])
@@ -167,8 +167,8 @@ class ExportCurtailmentTest(unittest.TestCase):
             self.assertAlmostEqual(found["with_limit_kwh"] + found["kwh"], found["without_limit_kwh"])
             self.assertAlmostEqual(found["without_limit_kwh"], published["production.annual"])
             for word in words:
-                self.assertIn(word, texts["sizing-production"])
-            self.assertIn(f"{found['kwh']:,.0f}".replace(",", "." if code == "es" else ","), texts["sizing-production"])
+                self.assertIn(word, texts["energy-yield"])
+            self.assertIn(f"{found['kwh']:,.0f}".replace(",", "." if code == "es" else ","), texts["energy-yield"])
 
     def test_no_limit_declared_prints_nothing_and_publishes_nothing(self):
         def undeclare(data):
@@ -177,7 +177,7 @@ class ExportCurtailmentTest(unittest.TestCase):
         published, texts, _ = outputs("ground-mounted", "en", {"inputs/design-basis.json": undeclare})
         self.assertNotIn("energy.curtailed", published)
         self.assertNotIn("inverter.export_curtailment", published)
-        self.assertNotIn("curtailed", texts["sizing-production"])
+        self.assertNotIn("curtailed", texts["energy-yield"])
 
     def test_other_examples_keep_the_open_matter_and_no_curtailment(self):
         for example in ("commercial-flat-roof", "ground-tracker"):
@@ -201,23 +201,23 @@ class ExportCurtailmentTest(unittest.TestCase):
 class SensitivityTableTest(unittest.TestCase):
     def test_the_table_has_a_row_per_unit_count_and_marks_the_adopted_configuration(self):
         published, texts, _ = outputs("ground-mounted", "en")
-        section = texts["inverter-selection"].split("## Sensitivity to the DC/AC ratio", 1)[1].split("\n## ", 1)[0]
+        section = texts["electrical-design"].split("## Sensitivity to the DC/AC ratio", 1)[1].split("\n## ", 1)[0]
         rows = [line for line in section.splitlines() if line.startswith("|")][2:]
         self.assertGreaterEqual(len(rows), 1)  # 40 kW units: every target ratio leads to the adopted 2 units
         self.assertEqual(sum("Adopted" in r.split("|")[-2] for r in rows), 1)
         marked = next(r for r in rows if r.split("|")[-2].strip() == "Adopted")
         self.assertIn(f"{published['inverter.dc_ac_ratio']:.2f}", marked)
-        self.assertIn("underestimates the clipping at the peaks", texts["inverter-selection"])
+        self.assertIn("underestimates the clipping at the peaks", texts["electrical-design"])
 
     def test_the_spanish_memo_has_the_table_and_the_caveat(self):
         _, texts, _ = outputs("ground-mounted", "es")
-        self.assertIn("## Sensibilidad a la relación DC/AC", texts["inverter-selection"])
-        self.assertIn("subestima el recorte en los picos", texts["inverter-selection"])
+        self.assertIn("## Sensibilidad a la relación DC/AC", texts["electrical-design"])
+        self.assertIn("subestima el recorte en los picos", texts["electrical-design"])
 
     def test_the_ratios_come_from_the_parameters(self):
-        from pvharness.modules.inverter_selection import parameters
-        from tests.support import raw_inputs
-        raw = raw_inputs("inverter-selection")
+        from pvharness.modules.electrical_design.inverter import parameters
+        from tests.support import raw_inputs, raw_part
+        raw = raw_part("inverter")
         self.assertEqual(parameters.parse(raw).sensitivity_ratios, parameters.DEFAULT_SENSITIVITY_RATIOS)
         raw["sensitivity_ratios"] = [1.0, 1.5]
         self.assertEqual(parameters.parse(raw).sensitivity_ratios, (1.0, 1.5))
@@ -227,11 +227,11 @@ class SensitivityTableTest(unittest.TestCase):
                 parameters.parse(raw)
 
     def test_rows_reuse_the_comparison_evaluation_and_share_unit_counts(self):
-        from pvharness.modules.inverter_selection import domain
+        from pvharness.modules.electrical_design.inverter import domain
         from tests.unit.test_inverter_selection import GENERATOR, MONTH, PLANE
-        from pvharness.modules.inverter_selection import parameters
-        from tests.support import raw_inputs
-        p = parameters.parse(raw_inputs("inverter-selection"))
+        from pvharness.modules.electrical_design.inverter import parameters
+        from tests.support import raw_inputs, raw_part
+        p = parameters.parse(raw_part("inverter"))
         study = domain.run(p, PLANE, (MONTH,) * 12, GENERATOR)
         rows = study.sensitivity
         units = [r.evaluation.configuration.units for r in rows]
@@ -246,10 +246,10 @@ class SensitivityTableTest(unittest.TestCase):
                                      row.evaluation.configuration.inverter.value("pac_nom_kw") / 2 + 1e-9)
 
     def test_curtailment_is_zero_without_a_limit_and_grows_as_the_limit_falls(self):
-        from pvharness.modules.inverter_selection import domain, parameters
-        from tests.support import raw_inputs
+        from pvharness.modules.electrical_design.inverter import domain, parameters
+        from tests.support import raw_inputs, raw_part
         from tests.unit.test_inverter_selection import GENERATOR, MONTH, PLANE
-        p = parameters.parse(raw_inputs("inverter-selection"))
+        p = parameters.parse(raw_part("inverter"))
         free = domain.run(p, PLANE, (MONTH,) * 12, GENERATOR).chosen.nominal
         tight = domain.run(p, PLANE, (MONTH,) * 12, GENERATOR, 10).chosen.nominal
         self.assertEqual(free.curtailed_kwh, 0)

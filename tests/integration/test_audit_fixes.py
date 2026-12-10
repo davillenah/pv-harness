@@ -11,7 +11,7 @@ from pvharness.core.pipeline import Pipeline
 from pvharness.core.project import Project
 from pvharness.core.registry import Registry
 from tests.integration.test_examples import EXAMPLES, SyntheticTransport
-from tests.support import ReplayTransport, copy_project, edit_json, raw_inputs
+from tests.support import ReplayTransport, copy_project, edit_inputs, edit_json, raw_inputs, raw_part
 
 
 class ReferenceVariantTest(unittest.TestCase):
@@ -23,7 +23,7 @@ class ReferenceVariantTest(unittest.TestCase):
         self.directory = copy_project(Path(directory.name))
 
     def edit(self, module, change):
-        edit_json(home(self.directory) / "inputs" / f"{module}.json", change)
+        edit_inputs(home(self.directory), module, change)
 
     def run_project(self, language="es"):
         project = Project.load(self.directory)
@@ -72,13 +72,13 @@ class ConnectedModulesTest(ReferenceVariantTest):
                   lambda d: d.update(configurations=[c for c in d["configurations"] if c["removed_modules"] == 4]))
         self.run_project()
         supplied = self.values("array-layout")["layout.module_count"]
-        inverter = self.values("inverter-selection")
+        inverter = self.values("electrical-design")
         self.assertEqual(inverter["inverter.modules"], supplied - 4)
         self.assertAlmostEqual(inverter["inverter.dc_power"], self.values("array-layout")["layout.dc_power"] * (supplied - 4) / supplied)
         facts = self.record("consolidated-report")["facts"]
         self.assertEqual((facts["modules"], facts["modules_supplied"]), (supplied - 4, supplied))
         self.assertIn(str(supplied), self.values("consolidated-report")["report.pending_items"][-1])
-        self.assertAlmostEqual(self.record("sizing-production")["dc_kwp"], inverter["inverter.dc_power"])
+        self.assertAlmostEqual(self.record("energy-yield")["production"]["dc_kwp"], inverter["inverter.dc_power"])
 
 
 class WithoutWindTest(ReferenceVariantTest):
@@ -115,9 +115,9 @@ class WithoutLoadTest(ReferenceVariantTest):
         self.values = {o.name: o.value for r in self.reports.values() for o in r.envelope.outputs}
 
     def sizing(self, values):
-        from pvharness.modules.sizing_production import parameters
-        from pvharness.modules.sizing_production.module import SizingProductionModule
-        module, p = SizingProductionModule(), parameters.parse(raw_inputs("sizing-production"))
+        from pvharness.modules.energy_yield.production import parameters
+        from pvharness.modules.energy_yield.production.module import SizingProductionModule
+        module, p = SizingProductionModule(), parameters.parse(raw_part("production", "energy-yield"))
         results = module.compute(p, values)
         return module, p, results
 
@@ -159,18 +159,19 @@ class RowShadingOwnerTest(unittest.TestCase):
 class ManifestHonestyTest(unittest.TestCase):
     def test_dc_design_reads_the_areas_of_the_user_so_it_is_not_reference_structure_only(self):
         from pvharness.core import installation
-        manifest = Registry.discover().get("dc-design")
+        manifest = Registry.discover().get("electrical-design")
         self.assertFalse(manifest.reference_structure_only)
         self.assertIsNone(installation.areas_matter(manifest, {installation.LAYOUT_FRAME: {"user_defined": True}}, "en"))
 
     def test_a_requirement_is_read_by_the_code_of_its_module(self):
         registry = Registry.discover()
-        for module_id, name in (("wind-action", "layout.dc_power"), ("battery-circuit", "storage.battery"),
-                                ("dc-design", "layout.module_count")):
+        for module_id, name in (("wind-action", "layout.dc_power"), ("battery-circuit", "storage.battery")):
             manifest = registry.get(module_id)
             self.assertNotIn(name, manifest.requires, module_id)
             source = "".join(p.read_text("utf-8") for p in manifest.directory.glob("*.py"))
             self.assertNotIn(f'"{name}"', source, module_id)
+        dc = registry.get("electrical-design").directory / "dc"  # the DC part counts the modules of its strings
+        self.assertNotIn('"layout.module_count"', "".join(p.read_text("utf-8") for p in dc.glob("*.py")))
 
 
 class TrackerProjectTest(unittest.TestCase):
@@ -178,19 +179,17 @@ class TrackerProjectTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "project"
             shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns("build", "cache"))
-            shutil.copy(home(EXAMPLES / "ground-mounted") / "inputs" / "earthing-protection.json", home(target) / "inputs")
             edit_json(home(target) / "project.json", lambda d: d["modules"].extend(
-                ["site-losses", "row-shading", "dc-design", "earthing-protection", "ac-design", "sizing-production", "economic-evaluation",
+                ["electrical-design", "energy-yield", "economic-evaluation",
                  "wind-action", "regulatory-compliance", "consolidated-report", "equipment-lists",
                  "technical-specification"]))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport())
             ran = [r.module_id for r in pipeline.run()]
-        self.assertEqual(ran, ["solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry",
-                               "inverter-selection", "earthing-protection"])
-        self.assertIn("tracker", pipeline.skipped["dc-design"])
-        self.assertIn("dc-design", pipeline.skipped["ac-design"])
-        self.assertEqual(len(pipeline.skipped), 11)
+        self.assertEqual(ran, ["solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"])
+        self.assertIn("tracker", pipeline.skipped["electrical-design"])
+        self.assertIn("electrical-design", pipeline.skipped["energy-yield"])
+        self.assertEqual(len(pipeline.skipped), 8)
 
     def test_the_tracker_states_the_layout_values_it_can_state(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -68,7 +68,7 @@ class InputSchemaTest(unittest.TestCase):
 
 class OptionalSensitivityRatiosTest(unittest.TestCase):
     def test_the_inverter_schema_declares_the_optional_ratios(self):
-        schema = read_json(SCHEMAS / "inputs" / "inverter-selection.schema.json")
+        schema = read_json(SCHEMAS / "inputs" / "electrical-design.schema.json")["properties"]["inverter"]
         self.assertEqual(schema["properties"]["sensitivity_ratios"]["items"]["type"], "number")
         self.assertNotIn("sensitivity_ratios", schema["required"])
 

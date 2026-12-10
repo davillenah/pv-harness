@@ -1,7 +1,7 @@
 import unittest
 
-from pvharness.modules.row_shading import domain
-from pvharness.modules.sizing_production import domain as sizing
+from pvharness.modules.energy_yield.rows import domain
+from pvharness.modules.energy_yield.production import domain as sizing
 
 
 def placed(*positions):

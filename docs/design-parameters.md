@@ -10,18 +10,18 @@ Wording may quote results with `{name}` fields.
 |---|---|
 | `shading-wallace` | `band_declinations_deg`, `reference_table` and `validation.table` (14 columns, 4 bands), `validation.vertices`, `module_groups`, `highlight_heights_m` (two, both studied by `shading`) |
 | `design-basis` | `geometry`, `conditions` (see the tables of `module-fit` and `module-selection` below, which describe them), `country`, `grid`, `load` (the last three optional) |
-| `inverter-selection` | `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
-| `dc-design` | `cable` (sections, drop limit, `conductor_temperature_c`, `ambient_under_modules_c`, `installation`: `free_air`, `surface` or `adjacent_surface`); `extra_length_m`, `ampacity_30c_a` and `temperature_factor` are optional: empty, the extra length is the vertical run from `site.mount_height` to the inverter and the ampacity is read from `knowledge/standards/pv-cables` (120 C cable, 60 C base, factor above it); both ampacity values declared, they win; `inverter_position` only as a fallback when the layout does not declare one |
+| `electrical-design.inverter` | `losses`, `max_dc_ac`, `specification`, `inverters[]`, `configurations[]` |
+| `electrical-design.dc` | `cable` (sections, drop limit, `conductor_temperature_c`, `ambient_under_modules_c`, `installation`: `free_air`, `surface` or `adjacent_surface`); `extra_length_m`, `ampacity_30c_a` and `temperature_factor` are optional: empty, the extra length is the vertical run from `site.mount_height` to the inverter and the ampacity is read from `knowledge/standards/pv-cables` (120 C cable, 60 C base, factor above it); both ampacity values declared, they win; `inverter_position` only as a fallback when the layout does not declare one |
 | `site-loads-foundations` | all sections optional; each declared design value carries its source: `snow` (`design_load_pa`, `source`), `corrosion` (`category`, `source`, `materials[]` of `part` and `material`), `foundation` (`kind`, `zones[]` with `name`, `installed`, `tested`, optional `tension_test_kn`, `lateral_test_kn`; optional `design_uplift_kn`, `design_lateral_kn` with `design_actions_source`; optional `action_factor` with `action_factor_source`), `water` (`drainage`, optional `flood_level_m` with `flood_level_source`, `live_height_m`, `freeboard_m`), `dynamic` (optional `lowest_frequency_hz`, `threshold_hz` with `threshold_source`, `response_name` and `response_value` with `response_source`; no response value without its source). The module capacity comes from `pv_module.mechanical` and `design.conditions.load_safety_factor`; nothing is assumed, a missing value is an open matter |
-| `inverter-selection` (optional, per inverter) | `anti_islanding_reference` and `dc_rcd_type`: short texts copied from the data sheet (1 to 120 characters); printed in the memo when declared, an open matter for the adopted inverter when not |
-| `earthing-protection` | `earthing_system`, `rcd_ma`, `touch_voltage_v`, `required_earth_resistance_ohm` (optional) |
-| `ac-design` | `feeder` (a cable without `ampacity_a` needs `insulation` PVC or XLPE, `method` B1, B2, C, E or F, `ambient_c` and optionally `circuits` bunched: the ampacity is then read from `knowledge/standards/iec-60364-5-52`), `protection` (breakers, curve, short circuit), `metering`, `nominal_voltage_v` |
-| `sizing-production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
+| `electrical-design.inverter` (optional, per inverter) | `anti_islanding_reference` and `dc_rcd_type`: short texts copied from the data sheet (1 to 120 characters); printed in the memo when declared, an open matter for the adopted inverter when not |
+| `electrical-design.earthing` | `earthing_system`, `rcd_ma`, `touch_voltage_v`, `required_earth_resistance_ohm` (optional) |
+| `electrical-design.ac` | `feeder` (a cable without `ampacity_a` needs `insulation` PVC or XLPE, `method` B1, B2, C, E or F, `ambient_c` and optionally `circuits` bunched: the ampacity is then read from `knowledge/standards/iec-60364-5-52`), `protection` (breakers, curve, short circuit), `metering`, `nominal_voltage_v` |
+| `energy-yield.production` | `losses`, `thermal`, `uncertainty`, `exceedance`, `degradation`, `use`, `irradiance_database` |
 | `economic-evaluation` | `money.capex`, `opex_annual`, `tariff`, `discount_rate` (null while unknown), `tariff_escalation` |
 | `design-basis` (optional) | `load.efficiency`, `load.power_factor` of the main load at its supply |
-| `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared; optional `grid.export_limit_source` (text of 1 to 200 characters, the document the limit comes from) is printed with the limit, and without it the report says the source is not declared and the export-limit open matter says so. An exporting project always keeps an open matter in `ac-design` for the export controller with fail-safe limit, which no input specifies. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
+| `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared; optional `grid.export_limit_source` (text of 1 to 200 characters, the document the limit comes from) is printed with the limit, and without it the report says the source is not declared and the export-limit open matter says so. An exporting project always keeps an open matter in `electrical-design` for the export controller with fail-safe limit, which no input specifies. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
 | `design-basis` (optional) | `posts`: `along_offsets_m` (list of metres from the centre of each table along its rows), `embedment_m` (not negative), `section` (`circular`, `square` or `rectangular`) with its measures (`diameter_m`, `side_m`, or `width_m` and `height_m`), optional `wall_m`, and the `source` of the declaration (text of 1 to 200 characters). Published as `structure.posts` only when declared, without the source; nothing is calculated from it |
-| `sizing-production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
+| `energy-yield.production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
 | `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
 | `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
 
@@ -97,7 +97,7 @@ The allowance values are preliminary engineering judgement; confirm them with th
 |---|---|---|
 | `reference_module.length_m`, `width_m`, `power_w` | m, m, Wp | smaller module of option C |
 
-`inverter_position` (optional): `ratio_of_length` (0 to 1 along the reference structure from its start), `description`, `height_m`. The layout owns where the inverters stand and publishes `layout.inverter_position`; `dc-design` reads it for the DC cable length.
+`inverter_position` (optional): `ratio_of_length` (0 to 1 along the reference structure from its start), `description`, `height_m`. The layout owns where the inverters stand and publishes `layout.inverter_position`; `electrical-design` (part II) reads it for the DC cable length.
 
 Structure, module and configuration are received from earlier modules.
 
@@ -121,7 +121,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `incidence_b0`, `min_cos_zenith` | - | ASHRAE coefficient and low-sun cut |
 | `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `winter_declination_deg`, `groups` | m, deg, - | distance table and grouping |
 
-## Plane losses (`site-losses`)
+## Plane losses (`energy-yield.site`)
 | Parameter | Meaning |
 |---|---|
 | `incidence_b0`, `min_cos_zenith` | ASHRAE incidence modifier and lowest sun height used. |
@@ -130,7 +130,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 ## Production
 | Parameter | Meaning |
 |---|---|
-| `sizing-production.uncertainty.variability_source` | Source of the yearly irradiance variability. Without it P90 is an open matter. |
+| `energy-yield.production.uncertainty.variability_source` | Source of the yearly irradiance variability. Without it P90 is an open matter. |
 
 ## Battery circuit (`battery-circuit`)
 | Parameter | Meaning |
@@ -140,20 +140,20 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `protection`, `cable` | Margin and ratings of the protection; length, resistivity, drop limit and conductor options. |
 
 ## Supply checks (optional)
-`earthing-protection.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
-`ac-design.fault_voltage_factor` and `ac-design.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
+`electrical-design.earthing.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
+`electrical-design.ac.fault_voltage_factor` and `electrical-design.ac.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |
 |---|---|
-| `ac-design.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
-| `ac-design.supply_cable` | `length_m`, `resistance_ohm_km`, `reactance_ohm_km` from those transformers to the connection point; lowers the bound. |
+| `electrical-design.ac.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
+| `electrical-design.ac.supply_cable` | `length_m`, `resistance_ohm_km`, `reactance_ohm_km` from those transformers to the connection point; lowers the bound. |
 | `design-basis.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |
 
 ## Invented data
 `project.json` may set `synthetic_data: true`: every report then says its data is invented and stays open.
 
-`inverter-selection.min_dc_ac` (optional): a configuration below this DC/AC ratio is not eligible. Without it, an adopted configuration with a ratio below 1 stays an open matter. A configuration that removes modules the same inverters could take is left out of the comparison and named in a warning.
+`electrical-design.inverter.min_dc_ac` (optional): a configuration below this DC/AC ratio is not eligible. Without it, an adopted configuration with a ratio below 1 stays an open matter. A configuration that removes modules the same inverters could take is left out of the comparison and named in a warning.
 
-`inverter-selection.sensitivity_ratios` (optional): increasing DC/AC ratios (0.5 to 2) of the sensitivity table; default 1.10, 1.15, 1.20, 1.25, 1.30. Each ratio is met with a whole number of the adopted inverter model.
+`electrical-design.inverter.sensitivity_ratios` (optional): increasing DC/AC ratios (0.5 to 2) of the sensitivity table; default 1.10, 1.15, 1.20, 1.25, 1.30. Each ratio is met with a whole number of the adopted inverter model.
 
 `solar-resource`: one generic wording per language, with no clauses by installation or country. `project.site_image` (optional) names a project image of the site in the assets of the module; the azimuth figure and the sequence diagram are drawn by the harness. A project may replace any generic sentence in `output_text.clauses` (`azimuth_basis`, `azimuth_scope`, `local_reference`, `mount_height`, `source_basis`, `source_comparison`, `tilt_choice`, `tilt_reason`).
 

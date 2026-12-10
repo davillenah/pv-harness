@@ -114,14 +114,14 @@ class ExportLimitTest(unittest.TestCase):
         for code, matter, claim in (("en", "export limit and the response time are not declared", "Not applicable"),
                                     ("es", "No se declaran el límite de inyección ni el tiempo de respuesta", "No aplica")):
             _, blockers, texts = reports("ground-mounted", code, {"inputs/design-basis.json": undeclared})
-            for module in ("inverter-selection", "ac-design"):
+            for module in ("electrical-design",):
                 self.assertTrue([b for b in blockers[module] if matter in b], f"{code} {module}")
-            self.assertNotIn(claim, texts["ac-design"])
-            self.assertIn(matter.lower(), texts["ac-design"].lower())
+            self.assertNotIn(claim, texts["electrical-design"])
+            self.assertIn(matter.lower(), texts["electrical-design"].lower())
 
     def test_a_declared_limit_is_stated_and_closes_the_matter(self):
         _, blockers, texts = reports("ground-mounted", "en", grid(export_limit_kw=40, export_response_s=2))
-        for module in ("inverter-selection", "ac-design"):
+        for module in ("electrical-design",):
             self.assertFalse([b for b in blockers[module] if "export limit" in b.lower()], module)
             self.assertIn("40 kW", texts[module])
             self.assertIn("2 s", texts[module])
@@ -132,7 +132,7 @@ class ExportLimitTest(unittest.TestCase):
             data["grid"]["export_limit_kw"] = 40
 
         _, blockers, _ = reports("ground-mounted", "en", {"inputs/design-basis.json": limit_only})
-        self.assertTrue([b for b in blockers["ac-design"] if "response time" in b and "not declared" in b])
+        self.assertTrue([b for b in blockers["electrical-design"] if "response time" in b and "not declared" in b])
 
     def test_a_zero_export_project_is_unaffected(self):
         def zero(data):
@@ -184,8 +184,7 @@ class ModulesPresentTest(unittest.TestCase):
 
     def test_the_pipeline_lists_the_modules_that_will_run_not_those_without_a_method(self):
         pipeline, _, _ = reports("ground-mounted", "en", modules=("wind-action",))
-        self.assertIn("row-shading", pipeline.present)
-        self.assertIn("site-losses", pipeline.present)
+        self.assertIn("energy-yield", pipeline.present)
         self.assertNotIn("wind-action", pipeline.present)
 
     def test_array_layout_does_not_send_the_reader_to_a_wind_study_that_is_not_issued(self):
@@ -194,15 +193,15 @@ class ModulesPresentTest(unittest.TestCase):
             self.assertNotIn("FV-MC-04", texts["array-layout"])
             self.assertIn("no se emite" if code == "es" else "not issued", texts["array-layout"])
 
-    def test_the_production_memo_names_the_loss_memos_that_ran_and_is_generic_otherwise(self):
+    def test_the_production_memo_names_the_loss_parts_that_ran(self):
         _, _, ground = reports("ground-mounted", "en")
-        self.assertIn("FV-MC-05-S", ground["sizing-production"])
-        self.assertIn("FV-MC-05-F", ground["sizing-production"])
+        self.assertIn("come from Part I of this report (incidence angle)", ground["energy-yield"])
+        self.assertIn("and from Part II (shade between rows)", ground["energy-yield"])
         _, _, roof = reports("residential-pitched-roof", "en")
-        self.assertNotIn("FV-MC-05-F", roof["sizing-production"])
-        self.assertIn("FV-MC-05-S", roof["sizing-production"])
+        self.assertNotIn("and from Part II (shade between rows)", roof["energy-yield"])
+        self.assertIn("There is no shade between rows", roof["energy-yield"])
         _, _, spanish = reports("ground-mounted", "es")
-        self.assertIn("FV-MC-05-F", spanish["sizing-production"])
+        self.assertIn("y de la Parte II (sombras entre filas)", spanish["energy-yield"])
 
 
 class GroundDesignBasisTest(unittest.TestCase):

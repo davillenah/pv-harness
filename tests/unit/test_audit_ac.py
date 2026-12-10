@@ -4,8 +4,8 @@ from collections import namedtuple
 
 from pvharness.core.project import home
 from pvharness.core.errors import ParameterError
-from pvharness.modules.ac_design import domain
-from pvharness.modules.earthing_protection import families as earthing
+from pvharness.modules.electrical_design.ac import domain
+from pvharness.modules.electrical_design.earthing import families as earthing
 
 Transformer = namedtuple("Transformer", "rated_kva impedance_pct")
 Cable = namedtuple("Cable", "length_m resistance_ohm_km reactance_ohm_km")
@@ -50,13 +50,11 @@ class OutsideTtAuditTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "p"
             shutil.copytree(EXAMPLES / "ground-mounted", target, ignore=shutil.ignore_patterns("build", "cache"))
-            file = home(target) / "inputs" / "earthing-protection.json"
-            data = json.loads(file.read_text(encoding="utf-8"))
-            data["earthing_system"] = "TN-S"
-            file.write_text(json.dumps(data), encoding="utf-8")
+            from tests.support import edit_inputs
+            edit_inputs(home(target), "earthing-protection", lambda d: d.update(earthing_system="TN-S"))
             reports = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                transport=SyntheticTransport()).run()
-        protection = next(r for r in reports if r.module_id == "earthing-protection")
+        protection = next(r for r in reports if r.module_id == "electrical-design")
         self.assertNotIn("earthing.max_resistance", protection.envelope.values())
 
 
