@@ -75,6 +75,18 @@ class RenderTest(unittest.TestCase):
         out = documents.renumber(text).split("\n")
         self.assertEqual((out[1], out[4], out[6]), ("Figura 1. a", "Figura 2. b", "Figura 1. not a caption"))
 
+    def test_a_figure_reference_follows_its_caption_when_a_figure_comes_before(self):
+        """CHG-222: a part numbers its figures from one; its references take the final caption numbers."""
+        block = '::: {custom-style="Anexo"}'
+        first = documents._figure_tokens("A_", {"FIG_X": "1"})
+        second = documents._figure_tokens("B_", {"FIG_Y": "1", "NOTE": "as in Figura 1, and Figura 7 stays"})
+        text = "\n".join([f"See Figura {first['FIG_X']}.", block, f"Figura {first['FIG_X']}. a", ":::",
+                          f"See Figura {second['FIG_Y']}; {second['NOTE']}.", block, f"Figura {second['FIG_Y']}. b", ":::"])
+        out = documents.renumber(text).split("\n")
+        self.assertEqual(out[0], "See Figura 1.")
+        self.assertEqual(out[4], "See Figura 2; as in Figura 2, and Figura 7 stays.")
+        self.assertEqual((out[2], out[6]), ("Figura 1. a", "Figura 2. b"))
+
 
 class BuiltinDocumentsTest(unittest.TestCase):
     def setUp(self):

@@ -195,3 +195,6 @@ New module `ground-wind` from the CIRSOC 102-2025 data already extracted in `kno
 
 ## 2026-12-10: CHG-225 wind speed and foundation actions
 FV-MC-01 quotes the basic wind speed from `wind-action` or from `ground-wind`: an absent marker may now carry `unless`, like an absent section. `ground-wind` reads the foundation tests that `site-loads-foundations` publishes (no cycle: the site loads study does not read the wind of the supports), derives the tension and the lateral action on one foundation from the declared posts per support and their spacing, and compares them zone by zone. On the ground, without declared global actions, `site-loads-foundations` leaves that comparison to the wind section; the ground example no longer declares the global actions, which the pipeline now derives (rule 22). In the example the foundations do not reach the action (24.3 kN against tests of 18 and 14 kN), consistent with FND-024.
+
+## 2026-12-10: CHG-222 figure references follow the captions
+A part of a memo numbers its figures on its own; its `FIG_*` markers, and any "Figure N" of its texts that quotes one of those numbers, are now tokens that `documents.renumber` resolves with the final number of the caption, so an optional figure or a part with figures before another no longer shifts a reference.

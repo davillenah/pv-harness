@@ -25,8 +25,11 @@ BUILTIN_DOCUMENTS = Path(__file__).resolve().parents[1] / "documents"
 MARKERS_FILE = "markers.json"
 REPORT_FILE = "report.md"
 ASSET = re.compile(r"\./assets/([\w.\-]+)")
-CAPTION = re.compile(r"^(Figura|Figure|Tabla|Table) \d+\.", re.M)
+CAPTION = re.compile(r"^(Figura|Figure|Tabla|Table) (\d+|\x01[^\x02]*\x02)\.", re.M)
 CAPTION_BLOCK = '::: {custom-style="Anexo"}'
+FIGURE_MARKER = "FIG_"  # a marker that gives the number of one figure of its part
+FIGURE_WORD = re.compile(r"\b(Figura|Figure) (\d+)\b")
+TOKEN = re.compile(r"\x01([^\x1f\x02]*)\x1f(\d+)\x02")
 
 
 @dataclass(frozen=True)
@@ -124,7 +127,7 @@ def markers(document, build, language):
     for part in document.parts:
         path = build / part.module / MARKERS_FILE
         if path.is_file():
-            own = read_json(path)
+            own = _figure_tokens(part.prefix, read_json(path))
             found.update({part.prefix + name: value for name, value in own.items()})
             found.update({marker: _section(document, part, name, own, language)
                           for marker, name in part.sections.items()})
@@ -137,6 +140,25 @@ def markers(document, build, language):
             raise TemplateError(f"{document.id}: no absent text for {', '.join(missing)} ({part.module} did not run)")
         found.update({marker: _absent_text(sections[marker], build) for marker in part.sections})
     return found
+
+
+def _token(prefix, number):
+    return f"\x01{prefix}\x1f{number}\x02"
+
+
+def _figure_tokens(prefix, own):
+    """The figure numbers of a part as tokens that ``renumber`` resolves with the final number of their caption.
+
+    A part numbers its figures on its own; ``FIG_*`` markers give those numbers, and a text of the part that quotes
+    "Figure N" with one of them quotes the same figure.
+    """
+    numbers = {str(value) for name, value in own.items() if name.startswith(FIGURE_MARKER) and str(value).isdigit()}
+    if not numbers:
+        return own
+    quote = lambda m: f"{m.group(1)} {_token(prefix, m.group(2))}" if m.group(2) in numbers else m.group(0)
+    return {name: _token(prefix, value) if name.startswith(FIGURE_MARKER) and str(value) in numbers
+            else FIGURE_WORD.sub(quote, value) if isinstance(value, str) else value
+            for name, value in own.items()}
 
 
 def _absent_text(entry, build):
@@ -163,16 +185,19 @@ def _copy_figures(document, build, text, target):
 
 
 def renumber(text):
-    """Number the captions of the document in order: each part numbers its own figures from one."""
-    counters, lines, caption = {}, [], False
+    """Number the captions of the document in order: each part numbers its own figures from one. A figure token of
+    a part takes the final number of its caption, in the caption and wherever the text quotes it."""
+    counters, lines, caption, final = {}, [], False, {}
     for line in text.split("\n"):
-        if caption and CAPTION.match(line):
-            kind = CAPTION.match(line).group(1)
+        found = CAPTION.match(line) if caption else None
+        if found:
+            kind = found.group(1)
             counters[kind] = counters.get(kind, 0) + 1
+            final[found.group(2)] = str(counters[kind])
             line = CAPTION.sub(f"{kind} {counters[kind]}.", line, count=1)
         caption = line.strip() == CAPTION_BLOCK
         lines.append(line)
-    return "\n".join(lines)
+    return TOKEN.sub(lambda m: final.get(m.group(0), m.group(2)), "\n".join(lines))
 
 
 def render(document, build, language, mark):
