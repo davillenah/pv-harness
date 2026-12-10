@@ -78,6 +78,29 @@
    "sources": [
     "https://www.nrel.gov/pv/lifetime.html"
    ]
+  },
+  {
+   "id": "R-070",
+   "date": "2026-12-10",
+   "topic": "Degradation rates (primary text)",
+   "question": "What median and mean annual degradation rates does the Jordan and Kurtz analytical review report?",
+   "finding": "Read in Jordan and Kurtz, Photovoltaic Degradation Rates - An Analytical Review, NREL/JA-5200-51664, p. 3 and p. 7: nearly 2000 rates, median 0.5 %/year and mean 0.8 %/year for all technologies; crystalline silicon median 0.5 %/year, mean 0.7 %/year; thin film median 1.0 %/year, mean 1.5 %/year; 78 % of the data below 1 %/year. The projection form (linear or compound) is not prescribed; the harness should take the rate and first-year loss from the datasheet warranty as inputs.",
+   "status": "verified",
+   "sources": [
+    "https://docs.nlr.gov/docs/fy12osti/51664.pdf",
+    "https://www.osti.gov/biblio/1045052"
+   ]
+  },
+  {
+   "id": "R-078",
+   "date": "2026-12-10",
+   "topic": "Current transformer accuracy limits",
+   "question": "What ratio error and phase displacement limits apply to classes 0.2S and 0.5S?",
+   "finding": "Vendor summary of IEC 61869-2: 0.2S: +-0.75 % at 1 %, +-0.35 % at 5 %, +-0.2 % at 20, 100 and 120 % of rated current; phase 30, 15, 10 min. 0.5S: +-1.5 %, +-0.75 %, +-0.5 %; phase 90, 45, 30 min. Not read in the standard (Table 202). Classes 0.2 and 0.5 not reached.",
+   "status": "secondary",
+   "sources": [
+    "https://infosys.beckhoff.com/content/1033/sct3xxx/8245811595.html"
+   ]
   }
  ]
 }

@@ -117,6 +117,74 @@
     "https://martavp.github.io/pv-textbook/Problems/Chapter_09/Problem9.16.html",
     "https://sam.nrel.gov/forum/forum-general/3946-pv-self-consumption-rate-and-dependence-on-time-step.html"
    ]
+  },
+  {
+   "id": "R-068",
+   "date": "2026-12-10",
+   "topic": "Koppen-Geiger criteria (primary text)",
+   "question": "What are the exact Koppen-Geiger criteria of Peel, Finlayson and McMahon (2007), Table 1?",
+   "finding": "Read in the paper, HESS 11, 1633-1644, 2007, Table 1, p. 1636. A: Tcold>=18 (f: Pdry>=60; m: not Af & Pdry>=100-MAP/25; w: not Af & Pdry<100-MAP/25). B: MAP<10*Pthreshold (W: MAP<5*Pthreshold; S: MAP>=5*Pthreshold; h: MAT>=18; k: MAT<18). C: Thot>10 & 0<Tcold<18. D: Thot>10 & Tcold<=0. C and D second letter: s: Psdry<40 & Psdry<Pwwet/3; w: Pwdry<Pswet/10; f: not s or w. Third letter: a: Thot>=22; b: not a & Tmon10>=4; c: not a or b & 1<=Tmon10<4 (D: not a, b or d); d: not a or b & Tcold<-38. E: Thot<10 (T: Thot>0; F: Thot<=0). Pthreshold = 2*MAT if 70 % of MAP falls in winter, 2*MAT+28 if 70 % in summer, else 2*MAT+14. Summer (winter) is the warmer (cooler) six months of ONDJFM and AMJJAS. Temperatures in C, precipitation in mm. The author's page notes that the Thot and Tmon10 comparisons should read >= (errata, secondary). Precedence of group B over A, C and D is not stated in the table: to confirm in the text.",
+   "status": "verified",
+   "sources": [
+    "https://hess.copernicus.org/articles/11/1633/2007/hess-11-1633-2007.pdf",
+    "http://people.eng.unimelb.edu.au/mpeel/koppen.html"
+   ]
+  },
+  {
+   "id": "R-069",
+   "date": "2026-12-10",
+   "topic": "Self-consumption and self-sufficiency (primary text)",
+   "question": "How are PV self-consumption and self-sufficiency defined with a battery (Luthander definitions)?",
+   "finding": "Read in Nyholm et al. (2016), Applied Energy 183:148-159, section 2.2, pp. 7-8 of the author copy, applying the definitions of Luthander et al. (2015): M(t) = min{L(t), P(t) + S(t)} (eq. 8), with L the load, P the PV generation and S the battery power (positive when discharging, useful energy only); self-consumption phi_SC = int M dt / int P dt (eq. 9); self-sufficiency phi_SS = int M dt / int L dt (eq. 10); integrated over one year with hourly data. Supersedes R-067.",
+   "status": "verified",
+   "sources": [
+    "https://doi.org/10.1016/j.apenergy.2016.08.172"
+   ]
+  },
+  {
+   "id": "R-071",
+   "date": "2026-12-10",
+   "topic": "Solar position equations (primary text)",
+   "question": "Which equations give declination, equation of time, hour angle, zenith and azimuth for a sun path chart (NOAA general solar position)?",
+   "finding": "Read in NOAA GML, General Solar Position Calculations, p. 1: gamma = 2 pi/365 (doy - 1 + (hour - 12)/24); eqtime = 229.18 (0.000075 + 0.001868 cos g - 0.032077 sin g - 0.014615 cos 2g - 0.040849 sin 2g) min; decl = 0.006918 - 0.399912 cos g + 0.070257 sin g - 0.006758 cos 2g + 0.000907 sin 2g - 0.002697 cos 3g + 0.00148 sin 3g rad; time_offset = eqtime + 4 lon - 60 tz; tst = 60 hr + mn + sc/60 + time_offset; ha = tst/4 - 180; cos zenith = sin lat sin decl + cos lat cos decl cos ha; azimuth from cos(180 - theta) = -(sin lat cos zenith - sin decl)/(cos lat sin zenith); sunrise and sunset at zenith 90.833 deg (p. 2). Same Spencer (1971) series as pvlib declination_spencer71 (code, verified). A sun path chart plots altitude (90 - zenith) against azimuth over the day for chosen dates: plotting convention not sourced.",
+   "status": "verified",
+   "sources": [
+    "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+    "https://github.com/pvlib/pvlib-python/blob/main/pvlib/solarposition.py"
+   ]
+  },
+  {
+   "id": "R-072",
+   "date": "2026-12-10",
+   "topic": "Erbs diffuse fraction and DNI (code citing the paper)",
+   "question": "What are the exact Erbs (1982) hourly diffuse fraction coefficients and the DNI closure?",
+   "finding": "pvlib irradiance.erbs, citing Erbs, Klein and Duffie, Solar Energy 28(4):293-302, 1982, eq. 1: kt <= 0.22: DF = 1 - 0.09 kt; 0.22 < kt <= 0.8: DF = 0.9511 - 0.1604 kt + 4.388 kt^2 - 16.638 kt^3 + 12.336 kt^4; kt > 0.8: DF = 0.165. DHI = DF GHI; DNI = (GHI - DHI)/cos zenith, NaN for negative values or zenith >= 88 deg (pvlib dni). Extraterrestrial irradiance (Spencer, pvlib get_extra_radiation): I0 = 1366.1 (1.00011 + 0.034221 cos B + 0.00128 sin B + 0.000719 cos 2B + 0.000077 sin 2B) W/m2, B = 2 pi (doy - 1)/365; kt = GHI/(I0 cos zenith). Paper itself not read; the daily Liu-Jordan and Collares-Pereira-Rabl coefficients remain not found. Supersedes R-055.",
+   "status": "verified",
+   "sources": [
+    "https://github.com/pvlib/pvlib-python/blob/main/pvlib/irradiance.py"
+   ]
+  },
+  {
+   "id": "R-077",
+   "date": "2026-12-10",
+   "topic": "Separation distance of a lightning protection system",
+   "question": "How is the separation distance of IEC 62305-3 computed?",
+   "finding": "s = ki (kc/km) l; ki 0.04 for LPS class III/IV and 0.06 for class II (class I not verified); kc 1 (one down conductor), 0.5 (two), 0.44 (three or more); km 1 in air, 0.5 in concrete or brick; l path length to the nearest bonding point (secondary, IET guidance). N_D = N_G A_D C_D 10^-6 in older editions; the 2024 edition uses N_SG (secondary).",
+   "status": "secondary",
+   "sources": [
+    "https://electrical.theiet.org/media/1437/separation-from-lightning-conductors.pdf"
+   ]
+  },
+  {
+   "id": "R-080",
+   "date": "2026-12-10",
+   "topic": "Low irradiance loss",
+   "question": "Which open model turns the relative efficiency at low irradiance into an annual loss (PVWatts, Heydenreich, ADR)?",
+   "finding": "PVWatts v5 has no low irradiance term: P_dc = (G_poa/1000) P_dc0 (1 + gamma (T_cell - T_ref)) and default losses soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 % (pvlib, citing NREL/TP-6A20-62641; code). Heydenreich and ADR model bodies not read; IEC 61853-1 not read.",
+   "status": "not_found",
+   "sources": [
+    "https://github.com/pvlib/pvlib-python/blob/main/pvlib/pvsystem.py"
+   ]
   }
  ]
 }

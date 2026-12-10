@@ -71,6 +71,40 @@
    "sources": [
     "https://standards.iteh.ai/catalog/standards/iso/81a870cc-4b4a-44a6-b4bd-ef7e29bfdac5/iso-4355-2013"
    ]
+  },
+  {
+   "id": "R-073",
+   "date": "2026-12-10",
+   "topic": "CIRSOC 101 and load combinations (primary text)",
+   "question": "Where does the Argentine CIRSOC set the load combinations used with the CIRSOC 101 loads?",
+   "finding": "Read in CIRSOC 101-2005 (INTI), 1.1.3 and 1.2, pp. 12-13: the nominal loads of chapters 3, 4 and Annex I are used in the ultimate and service limit state combinations set in the other CIRSOC regulations, applied together with CIRSOC 102-2005 (wind), INPRES-CIRSOC 103 (seismic) and the material regulations. The combinations themselves are in the material codes (CIRSOC 301 for steel): not read yet. CIRSOC 101-2025 exists (Res. 11/2025), not read.",
+   "status": "verified",
+   "sources": [
+    "https://www.inti.gob.ar/assets/uploads/files/cirsoc/vigencia-2013/area100/Reglamento-cirsoc101-completo.pdf"
+   ]
+  },
+  {
+   "id": "R-074",
+   "date": "2026-12-10",
+   "topic": "Ballasted arrays and seismic slip",
+   "question": "Which methods check sliding of ballasted PV arrays, and when does a prescriptive method apply?",
+   "finding": "Read in Rodriguez-Nikl et al. (2019), Structures Congress, p. 2: SEAOC PV1-2012 allows shake table testing, nonlinear response history analysis, or a prescriptive method for roof slopes below 3 deg and friction coefficients above 0.4; for seismic design categories D-F the prescriptive design displacement is (S_DS - 0.4)^2 x 60 in. The paper models a block on an inclined plane with numerical time stepping. The friction coefficient must come from tests on the same roofing (jurisdictional guidance, secondary). The SEAOC PV1 text was not read (paid). Wind sliding and overturning formulas still not found.",
+   "status": "secondary",
+   "sources": [
+    "https://zenodo.org/records/3572909",
+    "https://ladpw.org/bsd/lib/fp/Building/Handouts/General%20Documents/H009%20-%20Sub%20Req%20Rooftop%20Ballasted%20Solar%20Photovaltaic%20System.pdf"
+   ]
+  },
+  {
+   "id": "R-075",
+   "date": "2026-12-10",
+   "topic": "Module mechanical load rating",
+   "question": "How does IEC 61215-2 MQT 16 relate the module test load to the design load?",
+   "finding": "Test load = gamma_m x design load with gamma_m >= 1.5 (secondary page citing IEC 61215-2:2021); minimum test load 2400 Pa (design 1600 Pa), three cycles. The harness should take the datasheet test loads and divide by the safety factor as an input. Clamp check method still not found.",
+   "status": "secondary",
+   "sources": [
+    "https://sinovoltaics.com/learning-center/testing/iec-61215-mqt-16-static-mechanical-load-test-for-solar-modules/"
+   ]
   }
  ]
 }
