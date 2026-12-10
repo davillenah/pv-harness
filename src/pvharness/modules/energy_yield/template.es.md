@@ -228,7 +228,7 @@ El cálculo es geométrico. No incluye el efecto eléctrico de la sombra parcial
 Figura 4. Cascada de pérdidas que determina el Performance Ratio anual.
 :::
 
-### Pérdidas todavía no modeladas
+### Otras pérdidas del módulo y de la operación
 
 - **Irradiancia baja.** @@OPEN_LOW_LIGHT@@
 - **Degradación inducida por la luz y calidad del módulo.** @@OPEN_LID_QUALITY@@

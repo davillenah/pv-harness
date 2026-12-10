@@ -93,5 +93,9 @@
   },
   "open_blocker": "Memoria de producción, dato abierto: {name}. Falta su método de cálculo en el harness (backlog).",
   "open_summary": "Quedan abiertos {count} aspectos del modelo ({names}); la memoria no puede emitirse mientras lo estén.",
-  "co2": "Las emisiones de CO₂ evitadas se obtienen como la energía producida por el factor de emisión de la red que desplaza, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: con $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, año {year}), la energía del año 1 ({energy} kWh) evita {first} t de CO₂ y la acumulada en {years} años ({accumulated} kWh), {total} t."
+  "co2": "Las emisiones de CO₂ evitadas se obtienen como la energía producida por el factor de emisión de la red que desplaza, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: con $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, año {year}), la energía del año 1 ({energy} kWh) evita {first} t de CO₂ y la acumulada en {years} años ({accumulated} kWh), {total} t.",
+  "closed": {
+    "lid_quality": "Se descuentan en la cascada la degradación inducida por la luz ({lid} %) y la pérdida por la tolerancia de potencia del módulo ({quality} %), tomadas de su hoja de datos ({source}).",
+    "availability": "Se descuentan en la cascada la indisponibilidad operativa por cortes de red y mantenimiento ({unavailability} %) y el consumo auxiliar de los inversores y del monitoreo ({auxiliary} %), declarados por el proyecto ({source})."
+  }
 }

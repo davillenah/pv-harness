@@ -87,6 +87,24 @@
             },
             "soiling_pct": {
               "type": "number"
+            },
+            "lid_pct": {
+              "type": "number"
+            },
+            "quality_pct": {
+              "type": "number"
+            },
+            "unavailability_pct": {
+              "type": "number"
+            },
+            "auxiliary_pct": {
+              "type": "number"
+            },
+            "module_source": {
+              "type": "string"
+            },
+            "operation_source": {
+              "type": "string"
             }
           },
           "additionalProperties": false,
@@ -218,6 +236,18 @@
                     },
                     "thermal": {
                       "type": "string"
+                    },
+                    "lid": {
+                      "type": "string"
+                    },
+                    "quality": {
+                      "type": "string"
+                    },
+                    "unavailability": {
+                      "type": "string"
+                    },
+                    "auxiliary": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -322,6 +352,18 @@
                   "type": "string"
                 },
                 "thermal": {
+                  "type": "string"
+                },
+                "lid": {
+                  "type": "string"
+                },
+                "quality": {
+                  "type": "string"
+                },
+                "unavailability": {
+                  "type": "string"
+                },
+                "auxiliary": {
                   "type": "string"
                 }
               },

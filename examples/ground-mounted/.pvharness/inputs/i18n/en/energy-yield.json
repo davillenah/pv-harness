@@ -47,7 +47,11 @@
         "ac": "AC cables",
         "other": "Other",
         "clipping": "Inverter clipping",
-        "rows": "Shade between rows"
+        "rows": "Shade between rows",
+        "lid": "Light-induced degradation (LID)",
+        "quality": "Module power tolerance",
+        "unavailability": "Unavailability (outages and maintenance)",
+        "auxiliary": "Auxiliary consumption"
       },
       "loss_headers": [
         "Loss",
@@ -136,7 +140,11 @@
           "ac": "AC cable",
           "other": "Other",
           "clipping": "Clipping",
-          "rows": "Rows"
+          "rows": "Rows",
+          "lid": "LID",
+          "quality": "Tolerance",
+          "unavailability": "Unavailab.",
+          "auxiliary": "Auxiliary"
         },
         "energy": "Energy [MWh]",
         "monthly_title": "Expected monthly production (P50)",
@@ -159,6 +167,10 @@
     },
     "emissions": {
       "source": "invented factor of the example, standing for the official one of the grid"
+    },
+    "losses": {
+      "module_source": "invented datasheet of the example",
+      "operation_source": "invented values of the example"
     }
   }
 }

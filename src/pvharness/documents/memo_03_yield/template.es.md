@@ -169,7 +169,7 @@ La pérdida por ángulo de incidencia es de **@@INC_INCIDENCE_LOSS@@ %** y la p�
 Figura 4. Cascada de pérdidas que determina el Performance Ratio anual.
 :::
 
-### Pérdidas todavía no modeladas
+### Otras pérdidas del módulo y de la operación
 
 - **Irradiancia baja.** @@OPEN_LOW_LIGHT@@
 - **Degradación inducida por la luz y calidad del módulo.** @@OPEN_LID_QUALITY@@

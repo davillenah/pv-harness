@@ -21,7 +21,7 @@ def _losses(text, context, study, directory):
     axis.bar(len(steps) + 1, level, color=colors["ok"])
     axis.text(len(steps) + 1, level + 3.0, f"PR = {number(level / 100, 3)}", ha="center", fontsize=9, weight="bold")
     axis.set_xticks(range(len(labels) + 1))
-    axis.set_xticklabels(labels + [text["final"]], fontsize=8)
+    axis.set_xticklabels(labels + [text["final"]], fontsize=8, rotation=30, ha="right")
     axis.set_ylim(min(70, level - 5), 106)
     axis.set_ylabel(text["potential"])
     axis.set_title(text["losses_title"], color=colors["dark"], weight="bold")

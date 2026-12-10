@@ -11,7 +11,13 @@
     "losses": {
       "soiling_pct": 3.0,
       "mismatch_pct": 1.5,
-      "other_pct": 2.0
+      "other_pct": 2.0,
+      "lid_pct": 1.0,
+      "quality_pct": 0.0,
+      "module_source": "hoja de datos inventada del ejemplo",
+      "unavailability_pct": 1.0,
+      "auxiliary_pct": 0.2,
+      "operation_source": "valores inventados del ejemplo"
     },
     "thermal": {
       "day_temperature_rise_k": 3
@@ -107,7 +113,11 @@
         "ac": "Conductores de alterna",
         "other": "Otras",
         "clipping": "Recorte del inversor",
-        "rows": "Sombra entre filas"
+        "rows": "Sombra entre filas",
+        "lid": "Degradación inducida por la luz (LID)",
+        "quality": "Tolerancia de potencia del módulo",
+        "unavailability": "Indisponibilidad (cortes y mantenimiento)",
+        "auxiliary": "Consumo auxiliar"
       },
       "loss_headers": [
         "Pérdida",
@@ -196,7 +206,11 @@
           "ac": "Cable CA",
           "other": "Otras",
           "clipping": "Recorte",
-          "rows": "Filas"
+          "rows": "Filas",
+          "lid": "LID",
+          "quality": "Tolerancia",
+          "unavailability": "Indisponib.",
+          "auxiliary": "Auxiliar"
         },
         "energy": "Energía [MWh]",
         "monthly_title": "Producción mensual esperada (P50)",

@@ -10,6 +10,20 @@ class Losses:
     soiling_pct: float
     mismatch_pct: float
     other_pct: float
+    lid_pct: object = None  # light-induced degradation, from the module datasheet
+    quality_pct: object = None  # loss from the power tolerance of the module, from its datasheet
+    unavailability_pct: object = None  # grid outages and maintenance, declared with its source
+    auxiliary_pct: object = None  # own consumption of inverters and monitoring
+    module_source: str = ""
+    operation_source: str = ""
+
+    @property
+    def module_declared(self):
+        return self.lid_pct is not None and self.quality_pct is not None
+
+    @property
+    def operation_declared(self):
+        return self.unavailability_pct is not None and self.auxiliary_pct is not None
 
 
 @dataclass(frozen=True)
@@ -80,6 +94,22 @@ def _emissions(root):
                      reader.integer("year", 1990, 2100))
 
 
+def _losses(losses):
+    """The losses of the chain; the module and operation ones only when declared, each pair with its source."""
+    optional = {key: None if losses.raw(key, None) is None else losses.number(key, 0, 20)
+                for key in ("lid_pct", "quality_pct", "unavailability_pct", "auxiliary_pct")}
+    for pair, source in ((("lid_pct", "quality_pct"), "module_source"),
+                         (("unavailability_pct", "auxiliary_pct"), "operation_source")):
+        given = [optional[key] is not None for key in pair]
+        if any(given) and not all(given):
+            raise ParameterError(f"energy-yield.production.losses: {pair[0]} and {pair[1]} are declared together")
+        if all(given) and not losses.raw(source, ""):
+            raise ParameterError(f"energy-yield.production.losses.{source}: required with {pair[0]}")
+    return Losses(losses.number("soiling_pct", 0, 50), losses.number("mismatch_pct", 0, 50),
+                  losses.number("other_pct", 0, 50), **optional, module_source=losses.raw("module_source", ""),
+                  operation_source=losses.raw("operation_source", ""))
+
+
 def parse(raw):
     root = ParameterReader(raw, "energy-yield.production")
     losses, thermal = root.section("losses"), root.section("thermal")
@@ -95,8 +125,7 @@ def parse(raw):
     if any(not 1 <= v <= years for v in report):
         raise ParameterError("energy-yield.production.degradation.report_years: outside the service life")
     return Parameters(
-        Losses(losses.number("soiling_pct", 0, 50), losses.number("mismatch_pct", 0, 50),
-               losses.number("other_pct", 0, 50)),
+        _losses(losses),
         Thermal(thermal.number("day_temperature_rise_k", 0, 30), thermal.number("operating_irradiance_factor", 0.5, 3, default=1.0)),
         {name: uncertainty.number(name, 0, 50)
          for name in ("irradiance_pct", "model_pct", "losses_pct", "variability_pct")},

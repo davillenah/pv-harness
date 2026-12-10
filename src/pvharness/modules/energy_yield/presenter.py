@@ -17,9 +17,11 @@ def words():
 
 
 def open_topics(results):
-    """The open aspects of this project: the avoided CO2 is calculated once the grid emission factor is declared."""
-    declared = results.of("production").parameters.emissions is not None
-    return tuple(t for t in OPEN if not (t == "co2" and declared))
+    """The open aspects of this project: each leaves the list once the data of its method are declared."""
+    p = results.of("production").parameters
+    closed = {"co2": p.emissions is not None, "lid_quality": p.losses.module_declared,
+              "availability": p.losses.operation_declared}
+    return tuple(t for t in OPEN if not closed.get(t, False))
 
 
 def open_matters(results):
@@ -91,6 +93,14 @@ def markers(results):
     opened = {f"OPEN_{topic.upper()}": said["open"][topic] for topic in topics}
     if "co2" not in topics:
         opened["OPEN_CO2"] = _co2(said, results)
+    losses = results.of("production").parameters.losses
+    if "lid_quality" not in topics:
+        opened["OPEN_LID_QUALITY"] = said["closed"]["lid_quality"].format(
+            lid=number(losses.lid_pct), quality=number(losses.quality_pct), source=losses.module_source)
+    if "availability" not in topics:
+        opened["OPEN_AVAILABILITY"] = said["closed"]["availability"].format(
+            unavailability=number(losses.unavailability_pct), auxiliary=number(losses.auxiliary_pct),
+            source=losses.operation_source)
     return {"MEMO_RESOURCE_TABLE": _resource_table(said, months),
             "MEMO_TRANSPOSITION_GAIN": number(indicators.transposition_gain_pct(months), 1),
             "MEMO_INDICATOR_TABLE": _indicator_table(said, found),

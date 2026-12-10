@@ -92,6 +92,10 @@ class SizingProductionModule(Module):
         context = gather(requirements)
         if context.system.rows_loss_pct is not None and "rows" not in p.text["loss_labels"]:
             raise ParameterError("energy-yield.production.output_text.loss_labels.rows: required when rows shade each other")
+        for where, labels in (("loss_labels", p.text["loss_labels"]), ("figure.short", p.text["figure"]["short"])):
+            missing = [key for key, _ in domain.fixed_losses(p, context.system) if key not in labels]
+            if missing:
+                raise ParameterError(f"energy-yield.production.output_text.{where}.{missing[0]}: required for a declared loss")
         return Results(context, domain.run(p, context.system, _load_kw(requirements)))
 
     def outputs(self, p, results):

@@ -169,7 +169,7 @@ The incidence angle loss is **@@INC_INCIDENCE_LOSS@@ %** and the annual loss by 
 Figure 4. Loss waterfall that determines the annual Performance Ratio.
 :::
 
-### Losses not modelled yet
+### Other module and operation losses
 
 - **Low irradiance.** @@OPEN_LOW_LIGHT@@
 - **Light induced degradation and module quality.** @@OPEN_LID_QUALITY@@

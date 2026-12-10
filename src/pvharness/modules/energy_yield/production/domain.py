@@ -118,7 +118,9 @@ def fixed_losses(parameters, system):
     found = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
             ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
             ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
-            ("ac", system.ac_loss_pct), ("other", losses.other_pct))
+            ("ac", system.ac_loss_pct),
+            *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality", "unavailability", "auxiliary")),
+            ("other", losses.other_pct))
     return tuple((name, value) for name, value in found if value is not None)
 
 
