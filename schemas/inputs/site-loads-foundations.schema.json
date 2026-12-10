@@ -124,11 +124,6 @@
     }
    },
    "required": [
-    "action_factor",
-    "action_factor_source",
-    "design_actions_source",
-    "design_lateral_kn",
-    "design_uplift_kn",
     "kind",
     "zones"
    ],

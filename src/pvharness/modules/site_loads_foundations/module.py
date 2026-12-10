@@ -23,7 +23,8 @@ class SiteLoadsFoundationsModule(Module):
     def compute(self, p, requirements):
         factor = requirements["design.conditions"]["load_safety_factor"]
         front = requirements["pv_module.mechanical"].get("front_test_load_pa")
-        study = domain.run(p, front, factor, requirements.get("wind.global_uplift"))
+        study = domain.run(p, front, factor, requirements.get("wind.global_uplift"),
+                           requirements.get("installation.mounting") == "ground")
         return Results(study, requirements["pv_module.model"], factor)
 
     def outputs(self, p, results):

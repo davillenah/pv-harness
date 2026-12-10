@@ -41,7 +41,8 @@ def _corrosion_statement(check, w):
 def _foundation_statement(check, w):
     if not check.values:
         return w["statements"]["foundation_open"]
-    return w["statements"]["foundation"].format(installed=check.values["installed"])
+    key = "foundation_by_wind" if check.values.get("by_wind") else "foundation"
+    return w["statements"][key].format(installed=check.values["installed"])
 
 
 def _water_statement(check, w):

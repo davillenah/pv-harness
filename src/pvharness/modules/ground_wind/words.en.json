@@ -97,7 +97,9 @@
     "module": "Wind resistance of the module: the design pressure exceeds the design load of the module; another module, another certified fixing or another geometry is needed.",
     "test_loads": "Wind resistance of the module: the test loads of the module are missing from its datasheet.",
     "profile": "Support profile: some bending, shear or deflection check is not met.",
-    "clamps": "Clamps: the tension exceeds their certified capacity."
+    "clamps": "Clamps: the tension exceeds their certified capacity.",
+    "foundations": "Foundations: in some zone the action on one foundation exceeds its test result.",
+    "foundation_tests": "Foundations: the tension or lateral test results of some zone are missing to compare them with the support actions."
   },
   "conclusion_open": "The wind action and the load combinations leave open matters, listed above.",
   "conclusion_closed": "The wind action is calculated with article 4.5.5 of CIRSOC 102-2025 and the strength combinations of Appendix B are set for the supports, the foundations and the check of the profiles.",
@@ -118,8 +120,23 @@
     "names": {
       "profile": "bending, shear and deflection of the support profile (its catalogue data are missing)",
       "clamps": "tension in the clamps (their certified capacity is missing)",
-      "foundations": "the comparison of the support actions with the foundation tests (CHG-225)"
+      "foundations": "the actions on each foundation (the number of foundations under each support is missing)"
     },
     "text_one": "This stays open until its data are declared or its method is added: {items}. The report cannot be issued as final while it is open."
+  },
+  "foundations": {
+    "one": "Each support stands on one foundation ({source}), which takes its whole action: tension {t} kN and horizontal action {h} kN. The tension and lateral tests do not cover the moment at the head of the foundation; the professional in charge of the foundation verifies it.",
+    "two": "Each support stands on two foundations {d} m apart in plan ({source}). They share the net tension $F_t$ and the horizontal action $H$ of the support equally, and take the moment $M_c$ as a couple of vertical forces: $T = F_t/2 + M_c/d$ = {t} kN and $H/2$ = {h} kN per foundation.",
+    "zones": "Each zone of foundation tests of the site loads report is compared with these actions:",
+    "no_tests": "The site loads report declares no zone of foundation tests, so the comparison stays open.",
+    "headers": [
+      "Zone",
+      "Tension test (kN)",
+      "Tension per foundation (kN)",
+      "Tension",
+      "Lateral test (kN)",
+      "Lateral action per foundation (kN)",
+      "Lateral"
+    ]
   }
 }

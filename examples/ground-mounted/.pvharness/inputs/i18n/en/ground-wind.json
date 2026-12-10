@@ -11,5 +11,8 @@
   },
   "clamps": {
     "source": "invented value of the example project; in a real project, the certified test of the clamp manufacturer"
+  },
+  "foundations": {
+    "source": "invented values of the example project; in a real project, the drawings of the structure supplier"
   }
 }

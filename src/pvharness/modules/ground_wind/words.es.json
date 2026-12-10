@@ -97,7 +97,9 @@
     "module": "Resistencia del módulo al viento: la presión de diseño supera la carga de diseño del módulo; hace falta otro módulo, otra fijación certificada o otra geometría.",
     "test_loads": "Resistencia del módulo al viento: faltan las cargas de ensayo del módulo en su hoja de datos.",
     "profile": "Perfil soporte: no cumple alguna de las verificaciones de flexión, corte o flecha.",
-    "clamps": "Grapas: la tracción supera su capacidad certificada."
+    "clamps": "Grapas: la tracción supera su capacidad certificada.",
+    "foundations": "Fundaciones: en alguna zona la acción sobre una fundación supera el resultado de su ensayo.",
+    "foundation_tests": "Fundaciones: faltan resultados de ensayo de tracción o lateral de alguna zona para compararlos con las acciones de los soportes."
   },
   "conclusion_open": "La acción del viento y las combinaciones de carga dejan asuntos abiertos, listados arriba.",
   "conclusion_closed": "La acción del viento se calcula con el artículo 4.5.5 del CIRSOC 102-2025 y las combinaciones de resistencia del apéndice B quedan definidas para los soportes, las fundaciones y la verificación de los perfiles.",
@@ -118,8 +120,23 @@
     "names": {
       "profile": "la flexión, el corte y la flecha del perfil soporte (faltan sus datos de catálogo)",
       "clamps": "la tracción en las grapas (falta su capacidad certificada)",
-      "foundations": "la comparación de las acciones de los soportes con los ensayos de las fundaciones (CHG-225)"
+      "foundations": "las acciones sobre cada fundación (falta cuántas fundaciones tiene cada soporte)"
     },
     "text_one": "Queda abierta hasta declarar sus datos o incorporar su método: {items}. La memoria no puede emitirse como definitiva mientras lo esté."
+  },
+  "foundations": {
+    "one": "Cada soporte apoya en una fundación ({source}), que recibe toda su acción: tracción {t} kN y acción horizontal {h} kN. Los ensayos de tracción y lateral no cubren el momento en la cabeza de la fundación; lo verifica el profesional a cargo de la fundación.",
+    "two": "Cada soporte apoya en dos fundaciones separadas {d} m en planta ({source}). Comparten por igual la tracción neta $F_t$ y la acción horizontal $H$ del soporte, y toman el momento $M_c$ como un par de fuerzas verticales: $T = F_t/2 + M_c/d$ = {t} kN y $H/2$ = {h} kN por fundación.",
+    "zones": "Cada zona de ensayos de la memoria de cargas del sitio se compara con estas acciones:",
+    "no_tests": "La memoria de cargas del sitio no declara ninguna zona de ensayos de las fundaciones, así que la comparación queda abierta.",
+    "headers": [
+      "Zona",
+      "Ensayo de tracción (kN)",
+      "Tracción por fundación (kN)",
+      "Tracción",
+      "Ensayo lateral (kN)",
+      "Acción lateral por fundación (kN)",
+      "Lateral"
+    ]
   }
 }

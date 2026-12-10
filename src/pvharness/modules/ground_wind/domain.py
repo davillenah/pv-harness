@@ -209,6 +209,50 @@ def clamp_tension(module_area_m2, suction_kpa, clamps):
     return suction_kpa * module_area_m2 / clamps
 
 
+@dataclass(frozen=True)
+class SupportActions:
+    vertical_kn: float  # vertical component of the zone 2 normal force, wind alone
+    horizontal_kn: float  # horizontal design action, not less than the minimum share of the vertical one
+    uplift_kn: float  # net normal tension of 0.9 D + 1.0 W, signed: negative when the support stays pressed
+    moment_knm: float  # zone 2 moment about the centre of the panel, factor of W in 0.9 D + 1.0 W
+
+
+def support_actions(element, tilt_deg):
+    """Design actions of one support (art. 4.5.5 and the combinations of Appendix B)."""
+    beta = math.radians(tilt_deg)
+    vertical = element.fn_kn[2] * math.cos(beta)
+    horizontal = max(element.fn_kn[2] * math.sin(beta), code()["horizontal_share_min"] * vertical)
+    w = code()["combinations"]["3"]["W"]
+    return SupportActions(vertical, horizontal, -element.combinations_kpa["3"][1] * element.area_m2,
+                          w * element.mc_knm[2])
+
+
+@dataclass(frozen=True)
+class FoundationActions:
+    tension_kn: float
+    lateral_kn: float
+
+
+def foundation_actions(support, per_support, post_spacing_m=None):
+    """Actions on one foundation. One post takes the whole support; two posts share the net tension and the
+    horizontal action equally and take the moment as a couple of vertical forces at their spacing (statics)."""
+    if per_support == 1:
+        return FoundationActions(max(0.0, support.uplift_kn), support.horizontal_kn)
+    return FoundationActions(max(0.0, support.uplift_kn / 2 + support.moment_knm / post_spacing_m),
+                             support.horizontal_kn / 2)
+
+
+def zone_checks(actions, zones):
+    """Each zone of foundation tests against the actions on one foundation; None where the test is not declared."""
+    found = []
+    for z in zones:
+        tension, lateral = z["tension"]["test_kn"], z["lateral"]["test_kn"]
+        found.append(dict(name=z["name"], tension_test_kn=tension, lateral_test_kn=lateral,
+                          tension_ok=None if tension is None else actions.tension_kn <= tension,
+                          lateral_ok=None if lateral is None else actions.lateral_kn <= lateral))
+    return found
+
+
 def run(climate, g, dynamics, loads, elements):
     """climate: speed_m_s, exposure, kzt, kd, altitude_m; dynamics: frequency_hz, damping; loads: dead_kpa, snow_kpa;
     elements: (name, area m²)."""

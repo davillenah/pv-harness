@@ -43,9 +43,10 @@
     "water_open": "The flood level is not compared with the height of the lowest live part.",
     "rigid": "The lowest natural frequency of {frequency} Hz is not below the declared threshold of {threshold} Hz: the structure is taken as rigid.",
     "flexible": "The lowest natural frequency of {frequency} Hz is below the declared threshold of {threshold} Hz: the structure is flexible and its dynamic response is not calculated in this report.",
-    "dynamic_open": "The frequency is not compared with a threshold."
+    "dynamic_open": "The frequency is not compared with a threshold.",
+    "foundation_by_wind": "Each zone is compared, foundation by foundation, with the support actions calculated by the wind action on the ground mounted array; that comparison is in the wind section."
   },
-  "status": {"pass": "Value meets the demand", "fail": "Value below the demand", "open": "Open"},
+  "status": {"pass": "Value meets the demand", "fail": "Value below the demand", "open": "Open", "by_wind": "See wind action"},
   "zones_headers": ["Zone", "Foundations installed", "Tested", "Tension test (kN)", "Tension demand (kN)", "Tension value against demand", "Lateral test (kN)", "Lateral demand (kN)", "Lateral value against demand"],
   "materials_headers": ["Part", "Material"],
   "no_materials": "No material declared.",

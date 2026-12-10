@@ -129,7 +129,8 @@ def markers(document, build, language):
             found.update({marker: _section(document, part, name, own, language)
                           for marker, name in part.sections.items()})
             continue
-        found.update(absent.get("markers", {}).get(part.module, {}))
+        found.update({name: _absent_text(entry, build)
+                      for name, entry in absent.get("markers", {}).get(part.module, {}).items()})
         sections = absent.get("sections", {})
         missing = [marker for marker in part.sections if marker not in sections]
         if missing:

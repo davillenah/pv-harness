@@ -29,7 +29,10 @@
       "EY_ROW_ANNUAL_LOSS": "–"
     },
     "wind-action": {
-      "WA_BASIC_SPEED": "–"
+      "WA_BASIC_SPEED": {"text": "–", "unless": ["ground-wind"]}
+    },
+    "ground-wind": {
+      "GW_BASIC_SPEED": ""
     }
   }
 }

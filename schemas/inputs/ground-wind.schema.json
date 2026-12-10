@@ -124,6 +124,21 @@
     }
    },
    "additionalProperties": false
+  },
+  "foundations": {
+   "type": "object",
+   "properties": {
+    "per_support": {
+     "type": "integer"
+    },
+    "post_spacing_m": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
   }
  },
  "required": [

@@ -39,7 +39,7 @@ El emplazamiento, sus coordenadas, el huso horario y la altitud se detallan en l
 | Temperatura ambiente máxima de diseño | $T_{amb,max}$ | @@DB_AMBIENT_MAX@@ | °C | Tensión mínima del string y conductores (FV-MC-02) |
 | Temperatura de celda en frío | $T_{cel,min}$ | @@DB_COLD_CELL@@ | °C | Potencia máxima efectiva (FV-MC-03) |
 | Modelo térmico del módulo | - | @@DB_THERMAL_MODEL@@ | - | Temperatura de celda en FV-MC-02 y FV-MC-03 |
-| Velocidad básica del viento | $V$ | @@WA_BASIC_SPEED@@ | m/s | Acción del viento sobre el generador (FV-MC-04) |
+| Velocidad básica del viento | $V$ | @@WA_BASIC_SPEED@@@@GW_BASIC_SPEED@@ | m/s | Acción del viento sobre el generador (FV-MC-04) |
 
 La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico del módulo seleccionado.
 

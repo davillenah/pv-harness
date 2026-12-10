@@ -14,11 +14,6 @@
   },
   "foundation": {
     "kind": "Pilote hincado",
-    "design_uplift_kn": 180,
-    "design_lateral_kn": 90,
-    "design_actions_source": "Valor ficticio del proyecto de ejemplo",
-    "action_factor": 1.5,
-    "action_factor_source": "Valor ficticio del proyecto de ejemplo",
     "zones": [
       {"name": "Zona A", "installed": 24, "tested": 3, "tension_test_kn": 18, "lateral_test_kn": 9},
       {"name": "Zona B", "installed": 16, "tested": 2, "tension_test_kn": 14, "lateral_test_kn": 7}

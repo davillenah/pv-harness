@@ -44,7 +44,8 @@
   ],
   "optional": [
     "dynamic.check",
-    "snow.check"
+    "snow.check",
+    "foundation.checks"
   ],
   "publishes": [
     "ground_wind.velocity_pressure",

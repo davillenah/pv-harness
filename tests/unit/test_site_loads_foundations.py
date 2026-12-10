@@ -20,6 +20,14 @@ def example():
     return json.loads(EXAMPLE.read_text(encoding="utf-8"))
 
 
+def declared():
+    """The example with global design actions declared, as a mounting without its own wind study of the supports."""
+    raw = example()
+    raw["foundation"].update(design_uplift_kn=180, design_lateral_kn=90, design_actions_source="test value",
+                             action_factor=1.5, action_factor_source="test value")
+    return raw
+
+
 def study(raw, **requirements):
     return domain.run(parameters.parse(raw), **{"front_test_pa": 5400, "safety_factor": 1.5, **requirements})
 
@@ -48,42 +56,54 @@ class SnowTest(unittest.TestCase):
 
 class FoundationTest(unittest.TestCase):
     def test_each_zone_is_compared_with_the_factored_share_of_the_action(self):
-        check = study(example()).foundation
+        check = study(declared()).foundation
         zone = check.values["zones"][0]
         self.assertAlmostEqual(zone["tension"]["demand_kn"], 1.5 * 180 / 40)
         self.assertEqual((zone["tension"]["status"], zone["lateral"]["status"]), (domain.PASS, domain.PASS))
 
     def test_a_zone_below_the_demand_fails(self):
-        raw = example()
+        raw = declared()
         raw["foundation"]["zones"][1]["tension_test_kn"] = 6
         check = study(raw).foundation
         self.assertEqual(check.status, domain.FAIL)
 
     def test_the_required_number_of_tests_is_always_open(self):
-        self.assertIn("foundation.required_test_count", study(example()).foundation.missing)
+        self.assertIn("foundation.required_test_count", study(declared()).foundation.missing)
         self.assertIn("foundation.required_test_count", study({}).foundation.missing)
 
     def test_without_the_factor_there_is_no_verdict(self):
-        raw = example()
+        raw = declared()
         del raw["foundation"]["action_factor"], raw["foundation"]["action_factor_source"]
         zone = study(raw).foundation.values["zones"][0]
         self.assertEqual(zone["tension"]["status"], domain.OPEN)
         self.assertIn("foundation.action_factor", zone["tension"]["missing"])
 
     def test_the_wind_uplift_is_used_when_none_is_declared(self):
-        raw = example()
+        raw = declared()
         del raw["foundation"]["design_uplift_kn"]
         self.assertEqual(study(raw).foundation.values["zones"][0]["tension"]["status"], domain.OPEN)
         found = study(raw, wind_uplift_kn=180).foundation.values["zones"][0]["tension"]
         self.assertEqual(found["status"], domain.PASS)
 
+    def test_on_the_ground_without_declared_actions_the_tests_go_to_the_wind_study(self):
+        check = study(example(), ground=True).foundation
+        zone = check.values["zones"][0]
+        self.assertTrue(check.values["by_wind"])
+        self.assertEqual((zone["tension"]["status"], zone["lateral"]["status"]), (domain.BY_WIND, domain.BY_WIND))
+        self.assertNotIn("foundation.design_uplift", check.missing)
+        self.assertNotIn("foundation.action_factor", check.missing)
+
+    def test_declared_actions_are_still_checked_on_the_ground(self):
+        zone = study(declared(), ground=True).foundation.values["zones"][0]
+        self.assertEqual(zone["tension"]["status"], domain.PASS)
+
     def test_a_zone_never_tested_is_named(self):
-        raw = example()
+        raw = declared()
         raw["foundation"]["zones"][0]["tested"] = 0
         self.assertIn("foundation.tests_performed", study(raw).foundation.missing)
 
     def test_a_design_value_without_its_source_is_refused(self):
-        raw = example()
+        raw = declared()
         del raw["foundation"]["design_actions_source"]
         with self.assertRaises(ParameterError):
             parameters.parse(raw)

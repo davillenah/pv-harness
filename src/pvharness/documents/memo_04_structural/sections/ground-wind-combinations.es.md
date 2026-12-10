@@ -8,6 +8,8 @@ Las combinaciones de resistencia con viento son las del apéndice B del CIRSOC 1
 
 @@CLAMPS@@
 
+@@FOUNDATIONS@@
+
 @@REMAINING@@
 
 ### Asuntos abiertos del viento y de las combinaciones

@@ -1,5 +1,7 @@
+import json
 import math
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
 from pvharness.core.errors import ParameterError
@@ -8,6 +10,7 @@ from pvharness.shared import velocity_pressure
 
 GEOMETRY = domain.Geometry(tilt_deg=30, chord_m=1.9, mean_height_m=1.075, row_spacing_m=3.265, row_length_m=59.0,
                            rows=4, gap_m=0.02, opening_m=0.1, blockage_pct=3)
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "ground-wind.json"
 CLIMATE = SimpleNamespace(speed_m_s=45.0, exposure="C", kzt=1.0, kd=0.85, altitude_m=0)
 
 
@@ -113,3 +116,66 @@ class ProfileAndClampTest(unittest.TestCase):
         c = math.cos(math.radians(30))
         self.assertAlmostEqual(domain.service_pressure(0.2, 1.0, 1.5, 30), 0.2 * c + 1.5)
         self.assertAlmostEqual(domain.clamp_tension(2.0, 3.0, 4), 1.5)
+
+
+class SolarMemoWindSpeedTest(unittest.TestCase):
+    """FV-MC-01 quotes the basic wind speed from the wind module that ran (CHG-225)."""
+
+    def _speed(self, ran):
+        import tempfile
+        from pathlib import Path
+        from pvharness.core import documents
+        import dataclasses
+        memo = next(d for d in documents.discover() if d.id == "memo-01-solar")
+        memo = dataclasses.replace(memo, parts=tuple(p for p in memo.parts if p.prefix in ("WA_", "GW_")))
+        with tempfile.TemporaryDirectory() as folder:
+            build = Path(folder)
+            for module, markers in ran.items():
+                (build / module).mkdir()
+                documents.keep_markers(build / module, markers)
+            found = documents.markers(memo, build, "es")
+        return found["WA_BASIC_SPEED"] + found["GW_BASIC_SPEED"]
+
+    def test_the_ground_wind_speed_is_quoted_for_a_ground_mounted_array(self):
+        self.assertEqual(self._speed({"ground-wind": {"BASIC_SPEED": "45,0"}}), "45,0")
+
+    def test_the_roof_wind_speed_is_quoted_when_wind_action_ran(self):
+        self.assertEqual(self._speed({"wind-action": {"BASIC_SPEED": "39,0"}}), "39,0")
+
+    def test_a_dash_when_no_wind_module_ran(self):
+        self.assertEqual(self._speed({}), "–")
+
+
+class FoundationActionsTest(unittest.TestCase):
+    """CHG-225: the support actions reach each foundation and its tests."""
+
+    SUPPORT = domain.SupportActions(vertical_kn=30.0, horizontal_kn=18.0, uplift_kn=35.0, moment_knm=10.0)
+
+    def test_one_post_takes_the_whole_support(self):
+        f = domain.foundation_actions(self.SUPPORT, 1)
+        self.assertEqual((f.tension_kn, f.lateral_kn), (35.0, 18.0))
+
+    def test_two_posts_share_the_action_and_take_the_moment_as_a_couple(self):
+        f = domain.foundation_actions(self.SUPPORT, 2, 2.0)
+        self.assertAlmostEqual(f.tension_kn, 35.0 / 2 + 10.0 / 2.0)
+        self.assertAlmostEqual(f.lateral_kn, 9.0)
+
+    def test_a_pressed_support_gives_no_tension_without_moment(self):
+        pressed = domain.SupportActions(30.0, 18.0, -5.0, 0.0)
+        self.assertEqual(domain.foundation_actions(pressed, 1).tension_kn, 0.0)
+
+    def test_each_zone_is_compared_with_its_tests(self):
+        zones = [{"name": "A", "tension": {"test_kn": 30}, "lateral": {"test_kn": 5}},
+                 {"name": "B", "tension": {"test_kn": None}, "lateral": {"test_kn": 20}}]
+        found = domain.zone_checks(domain.FoundationActions(22.5, 9.0), zones)
+        self.assertEqual((found[0]["tension_ok"], found[0]["lateral_ok"]), (True, False))
+        self.assertEqual((found[1]["tension_ok"], found[1]["lateral_ok"]), (None, True))
+
+    def test_two_posts_need_their_spacing(self):
+        from pvharness.core.errors import ParameterError
+        raw = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+        del raw["foundations"]["post_spacing_m"]
+        with self.assertRaises(ParameterError):
+            parameters.parse(raw)
+        raw["foundations"]["per_support"] = 1
+        self.assertIsNone(parameters.parse(raw).foundations.post_spacing_m)

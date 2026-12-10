@@ -56,11 +56,20 @@ class Clamps:
 
 
 @dataclass(frozen=True)
+class Foundations:
+    """How each support stands on the ground (drawings of the structure supplier)."""
+    per_support: int  # posts, each with its own foundation, under one support: 1 or 2
+    post_spacing_m: object  # horizontal distance between the two posts of a support; None with one post
+    source: str
+
+
+@dataclass(frozen=True)
 class Parameters:
     climate: Climate
     structure: Structure
     profile: object = None  # Profile; None: the profile check stays open
     clamps: object = None  # Clamps; None: the clamp check stays open
+    foundations: object = None  # Foundations; None: the actions on each foundation stay open
 
 
 def _source(reader, section):
@@ -94,4 +103,10 @@ def parse(raw):
     if root.raw("clamps", None) is not None:
         r = root.section("clamps")
         clamps = Clamps(r.integer("per_module", 2, 12), r.number("capacity_kn", 0.01, 100), _source(r, "clamps"))
-    return Parameters(climate, structure, profile, clamps)
+    foundations = None
+    if root.raw("foundations", None) is not None:
+        r = root.section("foundations")
+        per_support = r.integer("per_support", 1, 2)
+        spacing = r.number("post_spacing_m", 0.1, 20) if per_support == 2 else None
+        foundations = Foundations(per_support, spacing, _source(r, "foundations"))
+    return Parameters(climate, structure, profile, clamps, foundations)

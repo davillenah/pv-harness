@@ -34,6 +34,8 @@ The strength combinations with wind are those of Appendix B of CIRSOC 102-2025, 
 
 @@CLAMPS@@
 
+@@FOUNDATIONS@@
+
 @@REMAINING@@
 
 # Results

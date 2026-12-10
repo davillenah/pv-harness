@@ -33,5 +33,10 @@
     "per_module": 4,
     "capacity_kn": 3.0,
     "source": "valor ficticio del proyecto de ejemplo; en un proyecto real, ensayo certificado del fabricante de la grapa"
+  },
+  "foundations": {
+    "per_support": 2,
+    "post_spacing_m": 1.6,
+    "source": "valores ficticios del proyecto de ejemplo; en un proyecto real, planos del proveedor de la estructura"
   }
 }

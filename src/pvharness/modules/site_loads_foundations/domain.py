@@ -7,6 +7,7 @@ design basis.
 from dataclasses import dataclass, field
 
 PASS, FAIL, OPEN = "pass", "fail", "open"
+BY_WIND = "by_wind"  # compared, foundation by foundation, with the support actions of the ground wind study
 RIGID, FLEXIBLE = "rigid", "flexible"
 
 
@@ -72,20 +73,34 @@ def _zone(zone, uplift_kn, lateral_kn, installed, factor):
     return dict(name=zone.name, installed=zone.installed, tested=zone.tested, tension=tension, lateral=lateral)
 
 
-def foundation(declared, wind_uplift_kn=None):
-    """Tension and lateral test results of every zone against the design actions shared by the foundations."""
+def _by_wind(test_kn, name):
+    """A test left to the ground wind study, which compares it with the action on one foundation."""
+    return dict(status=BY_WIND, missing=() if test_kn is not None else (name,), test_kn=test_kn, demand_kn=None)
+
+
+def foundation(declared, wind_uplift_kn=None, ground=False):
+    """Tension and lateral test results of every zone against the design actions shared by the foundations.
+
+    On the ground, without declared actions, each test is compared with the support actions of the ground wind study.
+    """
     if declared is None:
         return Check(OPEN, ("foundation.tests", "foundation.required_test_count"))
     uplift = declared.uplift_kn if declared.uplift_kn is not None else _number(wind_uplift_kn)
     installed = sum(z.installed for z in declared.zones)
-    zones = [_zone(z, uplift, declared.lateral_kn, installed, declared.factor) for z in declared.zones]
+    by_wind = ground and uplift is None and declared.lateral_kn is None
+    if by_wind:
+        zones = [dict(name=z.name, installed=z.installed, tested=z.tested,
+                      tension=_by_wind(z.tension_test_kn, "foundation.tension_test"),
+                      lateral=_by_wind(z.lateral_test_kn, "foundation.lateral_test")) for z in declared.zones]
+    else:
+        zones = [_zone(z, uplift, declared.lateral_kn, installed, declared.factor) for z in declared.zones]
     missing = {name for z in zones for key in ("tension", "lateral") for name in z[key]["missing"]}
     missing |= {"foundation.tests_performed"} if any(z["tested"] == 0 for z in zones) else set()
     missing |= {"foundation.required_test_count"}  # no stored standard gives the number of tests required
     failed = any(z[key]["status"] == FAIL for z in zones for key in ("tension", "lateral"))
     return Check(FAIL if failed else OPEN, tuple(sorted(missing)),
                  dict(kind=declared.kind, zones=zones, uplift_kn=uplift, lateral_kn=declared.lateral_kn,
-                      factor=declared.factor, installed=installed))
+                      factor=declared.factor, installed=installed, by_wind=by_wind))
 
 
 def water(declared):
@@ -117,7 +132,7 @@ def dynamic(declared):
                  dict(values, behaviour=FLEXIBLE if flexible else RIGID))
 
 
-def run(parameters, front_test_pa, safety_factor, wind_uplift_kn=None):
+def run(parameters, front_test_pa, safety_factor, wind_uplift_kn=None, ground=False):
     return Study(snow(parameters.snow, front_test_pa, safety_factor), corrosion(parameters.corrosion),
-                 foundation(parameters.foundation, wind_uplift_kn), water(parameters.water),
+                 foundation(parameters.foundation, wind_uplift_kn, ground), water(parameters.water),
                  dynamic(parameters.dynamic))

@@ -10,8 +10,6 @@
   },
   "foundation": {
     "kind": "Driven pile",
-    "design_actions_source": "Fictitious value of the example project",
-    "action_factor_source": "Fictitious value of the example project",
     "zones": [{"name": "Zone A"}, {"name": "Zone B"}]
   },
   "water": {

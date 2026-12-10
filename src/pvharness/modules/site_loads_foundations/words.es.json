@@ -43,9 +43,10 @@
     "water_open": "El nivel de inundación no se compara con la altura de la parte activa más baja.",
     "rigid": "La frecuencia natural más baja de {frequency} Hz no es menor que el umbral declarado de {threshold} Hz: la estructura se toma como rígida.",
     "flexible": "La frecuencia natural más baja de {frequency} Hz es menor que el umbral declarado de {threshold} Hz: la estructura es flexible y su respuesta dinámica no se calcula en esta memoria.",
-    "dynamic_open": "La frecuencia no se compara con un umbral."
+    "dynamic_open": "La frecuencia no se compara con un umbral.",
+    "foundation_by_wind": "Cada zona se compara, fundación por fundación, con las acciones de los soportes que calcula la acción del viento sobre el generador montado sobre el suelo; esa comparación está en la sección del viento."
   },
-  "status": {"pass": "Valor cubre la demanda", "fail": "Valor menor que la demanda", "open": "Abierto"},
+  "status": {"pass": "Valor cubre la demanda", "fail": "Valor menor que la demanda", "open": "Abierto", "by_wind": "Ver acción del viento"},
   "zones_headers": ["Zona", "Fundaciones instaladas", "Ensayadas", "Ensayo de tracción (kN)", "Demanda de tracción (kN)", "Valor de tracción frente a la demanda", "Ensayo lateral (kN)", "Demanda lateral (kN)", "Valor lateral frente a la demanda"],
   "materials_headers": ["Parte", "Material"],
   "no_materials": "No se declara ningún material.",

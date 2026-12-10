@@ -30,6 +30,9 @@ class Results:
     safety_factor: float
     profile: object = None  # domain.ProfileCheck when the profile is declared
     clamp_kn: object = None  # tension of one clamp when the clamps are declared
+    support: object = None  # domain.SupportActions
+    foundation: object = None  # domain.FoundationActions when the foundations are declared
+    zones: tuple = ()  # domain.zone_checks against the foundation tests that the site loads study publishes
 
 
 def _value(check, key):
@@ -71,8 +74,15 @@ class GroundWindModule(Module):
             wind_kpa = study.qh_pa * sum(support.gcn[2]) / 1000
             service = domain.service_pressure(dead, study.snow_kpa, wind_kpa, geometry.tilt_deg)
             profile = domain.profile_check(p.profile, p.structure.support_spacing_m, geometry.chord_m, design_kpa, service)
+        actions = domain.support_actions(support, geometry.tilt_deg)
+        foundation, zones = None, ()
+        if p.foundations is not None:
+            foundation = domain.foundation_actions(actions, p.foundations.per_support, p.foundations.post_spacing_m)
+            tests = _value(r.get("foundation.checks"), "zones") or ()
+            zones = tuple(domain.zone_checks(foundation, tests))
         results = Results(study, geometry, frequency is not None, snow is not None, module_kpa,
-                          design("front_test_load_pa"), design("rear_test_load_pa"), factor, profile)
+                          design("front_test_load_pa"), design("rear_test_load_pa"), factor, profile,
+                          support=actions, foundation=foundation, zones=zones)
         if p.clamps is not None:
             suction = presenter.module_check(results)["up_kpa"]
             results = replace(results, clamp_kn=domain.clamp_tension(area, suction, p.clamps.per_module))
@@ -80,11 +90,13 @@ class GroundWindModule(Module):
 
     def outputs(self, p, results):
         s = results.study
-        support = s.elements[1]
+        support, a, f = s.elements[1], results.support, results.foundation
+        forces = dict(normal_kn=support.fn_kn[2], moment_knm=support.mc_knm[2], uplift_kn=max(0.0, a.uplift_kn),
+                      horizontal_kn=a.horizontal_kn,
+                      foundation_tension_kn=None if f is None else f.tension_kn,
+                      foundation_lateral_kn=None if f is None else f.lateral_kn)
         return [Output("ground_wind.velocity_pressure", s.qh_pa, "N/m2"),
-                Output("ground_wind.support_forces", dict(normal_kn=support.fn_kn[2], moment_knm=support.mc_knm[2],
-                                                          uplift_kn=-min(0.0, support.combinations_kpa["3"][1]) * support.area_m2),
-                       "-"),
+                Output("ground_wind.support_forces", forces, "-"),
                 Output("ground_wind.module_check", presenter.module_check(results), "-")]
 
     def markers(self, p, results):

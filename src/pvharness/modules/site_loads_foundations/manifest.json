@@ -39,7 +39,8 @@
     "design.conditions"
   ],
   "optional": [
-    "wind.global_uplift"
+    "wind.global_uplift",
+    "installation.mounting"
   ],
   "publishes": [
     "snow.check",

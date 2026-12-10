@@ -1,4 +1,5 @@
 """Marker texts, checks and open matters of the wind study of a ground mounted array."""
+from dataclasses import asdict
 from pathlib import Path
 
 from pvharness.core import language
@@ -45,12 +46,21 @@ def open_matters(results, p=None):
         found.append(w["profile"])
     if p is not None and p.clamps is not None and results.clamp_kn > p.clamps.capacity_kn:
         found.append(w["clamps"])
+    if results.foundation is not None:
+        verdicts = [z[k] for z in results.zones for k in ("tension_ok", "lateral_ok")]
+        if False in verdicts:
+            found.append(w["foundations"])
+        if not results.zones or None in verdicts:
+            found.append(w["foundation_tests"])
     return found
 
 
 def _remaining(p, results, w):
     """The checks that still have no data or no method, named in the combinations section."""
-    keys = [k for k, declared in (("profile", p.profile), ("clamps", p.clamps)) if declared is None] + ["foundations"]
+    keys = [k for k, declared in (("profile", p.profile), ("clamps", p.clamps), ("foundations", p.foundations))
+            if declared is None]
+    if not keys:
+        return ""
     names = [w["remaining"]["names"][k] for k in keys]
     joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + w["remaining"]["and"] + names[-1]
     return w["remaining"]["text_one" if len(names) == 1 else "text"].format(items=joined)
@@ -76,6 +86,23 @@ def _clamps(p, results, w):
     ok = results.clamp_kn <= p.clamps.capacity_kn
     return said["text"].format(n=p.clamps.per_module, t=number(results.clamp_kn, 3), cap=number(p.clamps.capacity_kn, 3),
                                source=p.clamps.source, ok=said["ok"] if ok else said["not_ok"])
+
+
+def _foundations(p, results, w):
+    f, said = results.foundation, w["foundations"]
+    if f is None:
+        return ""
+    d = p.foundations
+    text = said["one" if d.per_support == 1 else "two"].format(
+        source=d.source, t=number(f.tension_kn, 2), h=number(f.lateral_kn, 2),
+        d=number(d.post_spacing_m, 2) if d.post_spacing_m is not None else "")
+    if not results.zones:
+        return f"{text} {said['no_tests']}"
+    verdict = lambda ok: "–" if ok is None else w["ok"] if ok else w["not_ok"]
+    show = lambda v: "–" if v is None else number(v, 1)
+    rows = [(z["name"], show(z["tension_test_kn"]), number(f.tension_kn, 2), verdict(z["tension_ok"]),
+             show(z["lateral_test_kn"]), number(f.lateral_kn, 2), verdict(z["lateral_ok"])) for z in results.zones]
+    return f"{text} {said['zones']}\n\n{_table(said['headers'], rows)}"
 
 
 def _inputs(p, results, w):
@@ -144,13 +171,10 @@ def _module(results, w):
 
 
 def _support(results, w):
-    e, tilt = results.study.elements[1], results.geometry.tilt_deg
-    vertical = e.fn_kn[2] * domain.math.cos(domain.math.radians(tilt))
-    horizontal = max(e.fn_kn[2] * domain.math.sin(domain.math.radians(tilt)), code()["horizontal_share_min"] * vertical)
-    uplift = max(0.0, -e.combinations_kpa["3"][1]) * e.area_m2
-    return w["support"].format(span=number(results.study.elements[1].area_m2 / results.geometry.chord_m, 2),
-                               fn=number(e.fn_kn[2], 2), mc=number(e.mc_knm[2], 2), horizontal=number(horizontal, 2),
-                               uplift=number(uplift, 2))
+    e, a = results.study.elements[1], results.support
+    return w["support"].format(span=number(e.area_m2 / results.geometry.chord_m, 2),
+                               fn=number(e.fn_kn[2], 2), mc=number(e.mc_knm[2], 2), horizontal=number(a.horizontal_kn, 2),
+                               uplift=number(max(0.0, a.uplift_kn), 2))
 
 
 def markers(p, results):
@@ -162,6 +186,7 @@ def markers(p, results):
     snow = (w["snow"].format(snow=number(s.snow_kpa, 3)) if results.snow_known else w["open"]["snow"])
     frequency = "" if results.frequency_known else w["no_frequency"]
     return {
+        "BASIC_SPEED": number(p.climate.speed_m_s, 1),
         "SOURCES": w["sources"].format(climate=p.climate.source, structure=p.structure.source),
         "TABLE_INPUTS": _inputs(p, results, w), "TABLE_LIMITS": _limits(results, w),
         "SCOPE": w["scope_ok"] if s.inside else w["scope_not_ok"], "ZONES": _zones(results, w),
@@ -169,7 +194,8 @@ def markers(p, results):
         "TABLE_COEFFICIENTS": _coefficients(results, w), "DEAD": dead, "SNOW": snow,
         "TABLE_COMBINATIONS": _combinations(results, w), "MODULE_CHECK": _module(results, w),
         "SUPPORT": _support(results, w), "REFERENCES": w["references"],
-        "PROFILE": _profile(p, results, w), "CLAMPS": _clamps(p, results, w), "REMAINING": _remaining(p, results, w),
+        "PROFILE": _profile(p, results, w), "CLAMPS": _clamps(p, results, w),
+        "FOUNDATIONS": _foundations(p, results, w), "REMAINING": _remaining(p, results, w),
         "OPEN_MATTERS": "\n".join(f"- {m}" for m in open_list) if open_list else w["none"],
         "CONCLUSION": w["conclusion_open" if open_list else "conclusion_closed"],
     }
@@ -185,4 +211,7 @@ def record(results):
                                        mc_knm={str(z): v for z, v in e.mc_knm.items()},
                                        combinations_kpa={k: list(v) for k, v in e.combinations_kpa.items()})
                           for e in s.elements},
-                module_check=module_check(results))
+                module_check=module_check(results),
+                support=None if results.support is None else asdict(results.support),
+                foundation=None if results.foundation is None else asdict(results.foundation),
+                foundation_zones=list(results.zones))
