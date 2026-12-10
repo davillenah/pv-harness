@@ -1,41 +1,122 @@
 {
-  "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: general.",
-  "entries": [
-    {
-      "id": "R-012",
-      "date": "2026-12-06",
-      "topic": "Economic evaluation measures",
-      "question": "Do the formulas of the economic report match NREL/TP-462-5173?",
-      "finding": "Report checked on its rendered pages (cover, contents, pp. 39, 47-49, 52, 56): Short, Packey and Holt, March 1995. IRR is the rate that sets the net present value to zero (eq. 4-15, p. 52); levelised cost is total life-cycle cost over the discounted energy (eq. 4-6, p. 48); simple payback is the number of years needed to recover the cost (p. 56). The report uses them before tax and without financing. The net present value equation page was not read.",
-      "status": "verified",
-      "sources": [
-        "https://www.osti.gov/biblio/35391",
-        "https://docs.nlr.gov/docs/legosti/old/5173.pdf"
-      ]
-    },
-    {
-      "id": "R-019",
-      "date": "2026-12-06",
-      "topic": "Earthing TN: disconnection criterion",
-      "question": "What replaces the earth-resistance limit of TT systems in a TN system?",
-      "finding": "TN: automatic disconnection is verified by fault-loop impedance, Zs x Ia <= U0 (Ia: current that trips the device within the required time, U0: nominal voltage to earth). Maximum times quoted: 0.4 s for final circuits up to 32 A at 230 V, 5 s for distribution circuits (the 32 A split is from a blog only). No fixed maximum electrode resistance is needed for the TN disconnection function; the fault path is the PE/PEN conductor. Clause numbers not verified against IEC 60364-4-41 itself.",
-      "status": "secondary",
-      "sources": [
-        "https://www.electrical-installation.org/enwiki/TN_system_-_Principle",
-        "https://productinfo.se.com/galaxyvs_iec/990-95151-galaxy-vs-earthing-principles/English/990-95151%20Galaxy%20VS%20IEC%20Earthing%20Principles_0000936982.xml/$/TNSystemsREF_0000005376"
-      ]
-    },
-    {
-      "id": "R-020",
-      "date": "2026-12-06",
-      "topic": "Installed capacity declared when modules stay disconnected",
-      "question": "Which power is declared for grid connection: modules supplied, connected DC, or inverter AC?",
-      "finding": "Usual convention is the DC nameplate peak power of the modules supplied (kWp); operators also track inverter AC rating and some regimes limit AC to a share of DC peak. Whether disconnected modules count depends on the local interconnection or incentive rule. IEC 61727 and IEC 62548-1 definitions not found on the web: read clause 3 in the private library.",
-      "status": "secondary",
-      "sources": [
-        "https://www.eia.gov/TODAYinEnergy/detail.php?id=35372",
-        "https://kb.solargis.com/docs/dcac-ratio-in-pv-systems"
-      ]
-    }
-  ]
+ "description": "Research knowledge base. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here. Theme: general.",
+ "entries": [
+  {
+   "id": "R-012",
+   "date": "2026-12-06",
+   "topic": "Economic evaluation measures",
+   "question": "Do the formulas of the economic report match NREL/TP-462-5173?",
+   "finding": "Report checked on its rendered pages (cover, contents, pp. 39, 47-49, 52, 56): Short, Packey and Holt, March 1995. IRR is the rate that sets the net present value to zero (eq. 4-15, p. 52); levelised cost is total life-cycle cost over the discounted energy (eq. 4-6, p. 48); simple payback is the number of years needed to recover the cost (p. 56). The report uses them before tax and without financing. The net present value equation page was not read.",
+   "status": "verified",
+   "sources": [
+    "https://www.osti.gov/biblio/35391",
+    "https://docs.nlr.gov/docs/legosti/old/5173.pdf"
+   ]
+  },
+  {
+   "id": "R-019",
+   "date": "2026-12-06",
+   "topic": "Earthing TN: disconnection criterion",
+   "question": "What replaces the earth-resistance limit of TT systems in a TN system?",
+   "finding": "TN: automatic disconnection is verified by fault-loop impedance, Zs x Ia <= U0 (Ia: current that trips the device within the required time, U0: nominal voltage to earth). Maximum times quoted: 0.4 s for final circuits up to 32 A at 230 V, 5 s for distribution circuits (the 32 A split is from a blog only). No fixed maximum electrode resistance is needed for the TN disconnection function; the fault path is the PE/PEN conductor. Clause numbers not verified against IEC 60364-4-41 itself.",
+   "status": "secondary",
+   "sources": [
+    "https://www.electrical-installation.org/enwiki/TN_system_-_Principle",
+    "https://productinfo.se.com/galaxyvs_iec/990-95151-galaxy-vs-earthing-principles/English/990-95151%20Galaxy%20VS%20IEC%20Earthing%20Principles_0000936982.xml/$/TNSystemsREF_0000005376"
+   ]
+  },
+  {
+   "id": "R-020",
+   "date": "2026-12-06",
+   "topic": "Installed capacity declared when modules stay disconnected",
+   "question": "Which power is declared for grid connection: modules supplied, connected DC, or inverter AC?",
+   "finding": "Usual convention is the DC nameplate peak power of the modules supplied (kWp); operators also track inverter AC rating and some regimes limit AC to a share of DC peak. Whether disconnected modules count depends on the local interconnection or incentive rule. IEC 61727 and IEC 62548-1 definitions not found on the web: read clause 3 in the private library.",
+   "status": "secondary",
+   "sources": [
+    "https://www.eia.gov/TODAYinEnergy/detail.php?id=35372",
+    "https://kb.solargis.com/docs/dcac-ratio-in-pv-systems"
+   ]
+  },
+  {
+   "id": "R-054",
+   "date": "2026-12-10",
+   "topic": "Koppen-Geiger classification",
+   "question": "Which rules classify a site by Koppen-Geiger from monthly temperature and precipitation?",
+   "finding": "Groups A (all months >= 18 C), B (arid, precipitation below a threshold that depends on mean annual temperature and seasonal share; BW below 50 %, BS 50-100 %; h/k by 18 C mean), C, D, E (no month above 10 C). Notation of Peel et al. 2007 (Thot, Tcold, Tmon10, Pdry). Arid threshold form conflicts between sources (units); the paper (HESS 11, 1633) could not be read.",
+   "status": "secondary",
+   "sources": [
+    "https://globe.gov/documents/358135/359681/Koppen-Geiger+Guide",
+    "https://hess.copernicus.org/articles/11/1633/2007/hess-11-1633-2007.pdf"
+   ]
+  },
+  {
+   "id": "R-055",
+   "date": "2026-12-10",
+   "topic": "Clearness index and diffuse fraction",
+   "question": "Which correlations give the diffuse fraction and DNI from the clearness index (Erbs hourly, Liu-Jordan daily)?",
+   "finding": "Kt = H / H0 by definition. Liu-Jordan is a daily correlation (not for hourly values); Erbs is a piecewise hourly correlation. Coefficients not verified: Erbs et al. 1982 (Solar Energy) and Duffie-Beckman not read. OSTI 6301352 is a Reindl-type correlation, not Erbs.",
+   "status": "not_found",
+   "sources": [
+    "https://oreilly.com/library/view/solar-engineering-of/9781118415412/9781118415412c2b.xhtml"
+   ]
+  },
+  {
+   "id": "R-056",
+   "date": "2026-12-10",
+   "topic": "Sun path chart",
+   "question": "How is a sun path chart drawn from solar altitude and azimuth?",
+   "finding": "Not found: NOAA calculator cites Meeus but its equations were not retrieved. The harness already computes solar position in shared/; the chart is a plot of those values per month, method still to be sourced.",
+   "status": "not_found",
+   "sources": [
+    "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+   ]
+  },
+  {
+   "id": "R-061",
+   "date": "2026-12-10",
+   "topic": "Lightning risk of a PV plant",
+   "question": "How are the lightning risk R1 (IEC 62305-2) and the separation distance (IEC 62305-3) computed for a PV plant?",
+   "finding": "R1 = RA + RB + RC + RM + RU + RV + RW + RZ (secondary). Component formulas, collection area A_D, factor values, separation distance s and SPD criteria for PV DC not found (standards paywalled). Next: library read of IEC 62305-2/-3 and IEC 61643-32.",
+   "status": "not_found",
+   "sources": [
+    "https://cdn.standards.iteh.ai/samples/22759/79367076f2d24b5ba0f2baae9cae4a36/IEC-62305-2-2024.pdf"
+   ]
+  },
+  {
+   "id": "R-065",
+   "date": "2026-12-10",
+   "topic": "IEC 61724-1 yields and loss cascade",
+   "question": "How are the IEC 61724-1 yields, PR and temperature-corrected PR defined for a loss cascade?",
+   "finding": "Yr = H / G_STC, Ya = E_DC / P0, Yf = E_AC / P0, PR = Yf / Yr (secondary, consistent). Temperature-corrected power P* = P / (1 + gamma (T_cell - 25 C)). Wording of the intermediate cascade terms not found in the standard text.",
+   "status": "secondary",
+   "sources": [
+    "https://pvpmc.sandia.gov/modeling-guide/5-ac-system-output/pv-performance-metrics/performance-ratio/",
+    "https://hukseflux.com/uploads/inline/note-how_to_calculate_pv_power_plant_performance_ratio_and_performance_index_v1806.pdf"
+   ]
+  },
+  {
+   "id": "R-066",
+   "date": "2026-12-10",
+   "topic": "P50 and P90 energy",
+   "question": "How are uncertainties combined into P90 energy from P50?",
+   "finding": "U = sqrt(sum u_i^2) for independent components; P90 = P50 (1 - 1.282 U) under a normal assumption. Monte Carlo can differ; real distributions may be asymmetric (Sandia).",
+   "status": "secondary",
+   "sources": [
+    "https://kb.solargis.com/docs/p50-p90-and-other-scenarios",
+    "https://www.sandia.gov/app/uploads/sites/243/dlm_uploads/2024/05/PVPMC_2024_P90_uncertainty_SAND2024-06106-C.pdf"
+   ]
+  },
+  {
+   "id": "R-067",
+   "date": "2026-12-10",
+   "topic": "Self-consumption and demand coverage",
+   "question": "How are self-consumption and demand coverage computed from hourly production and load?",
+   "finding": "E_used = sum_h min(PV_h, Load_h); self-consumption = E_used / sum PV_h (secondary). Coverage = E_used / sum Load_h by analogy, not a quoted definition. Hourly steps overstate self-consumption against finer steps.",
+   "status": "secondary",
+   "sources": [
+    "https://martavp.github.io/pv-textbook/Problems/Chapter_09/Problem9.16.html",
+    "https://sam.nrel.gov/forum/forum-general/3946-pv-self-consumption-rate-and-dependence-on-time-step.html"
+   ]
+  }
+ ]
 }

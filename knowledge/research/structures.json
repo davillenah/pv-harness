@@ -1,0 +1,76 @@
+{
+ "description": "",
+ "entries": [
+  {
+   "id": "R-047",
+   "date": "2026-12-10",
+   "topic": "Limit state load combinations",
+   "question": "Which limit state combinations apply to permanent, wind and snow loads on PV supports (EN 1990, ASCE 7, CIRSOC 101)?",
+   "finding": "EN 1990 eq. 6.10: sum gG,j Gk,j + gP P + gQ,1 Qk,1 + sum(i>1) gQ,i psi0,i Qk,i; variant 6.10a/6.10b with xi reducing the permanent term. ASCE 7-16 2.3.1 LRFD: 1.2D + 1.6(Lr or S or R) + (L or 0.5W), with 0.8W in some editions. All factors (gG, gQ, psi0, xi) are inputs from the code and national annex; secondary pages disagree on xi (0.85 vs 0.925). CIRSOC 101 edition 2025 located (Infoleg res. 11/2025) but its combinations chapter was not read. Next: read EN 1990 Table A1.2 and CIRSOC 101-2025 chapter 2 in the library.",
+   "status": "secondary",
+   "sources": [
+    "https://steelcalculator.pages.dev/tools/load-combinations-en1990/",
+    "https://skyciv.com/docs/tech-notes/load-combinations/asce-7-10-lrfd/",
+    "https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/422490/res11-1.pdf"
+   ]
+  },
+  {
+   "id": "R-048",
+   "date": "2026-12-10",
+   "topic": "Rail and purlin bending, shear and deflection",
+   "question": "How are bending, shear and deflection of an aluminium or steel PV rail checked (EN 1993-1-1, EN 1999-1-1)?",
+   "finding": "Steel: Mc,Rd = Wpl fy / gM0 (class 1-2), Wel,min fy / gM0 (class 3); Vpl,Rd = Av (fy/sqrt 3) / gM0 (cl. 6.2.6); moment reduced when V > 0.5 Vpl,Rd (cl. 6.2.8, unchecked). Aluminium (EN 1999-1-1 2023 draft, JRC slides): Mc,Rd = rho_min Wel fo / gM1, simplified procedure cl. 8.4. Deflection limit is a national annex input (sources quote L/180 to L/300). Partial factors are inputs. Next: read EN 1993-1-1 cl. 6.2 and EN 1999-1-1 in the library.",
+   "status": "secondary",
+   "sources": [
+    "https://engmechx.it.cas.cz/improc/2014/4-Balaz-CD.pdf",
+    "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/EE-DE1%40JRC%20WORKSHOP-2G%20EN1999_28-5-2025_website.pdf",
+    "https://www.designingbuildings.co.uk/wiki/Purlin"
+   ]
+  },
+  {
+   "id": "R-049",
+   "date": "2026-12-10",
+   "topic": "Module clamp tension",
+   "question": "How is the tension in PV module clamps under wind suction checked?",
+   "finding": "Only a commercial worked example: Ft = P A / Nc (design pressure times module area over clamps per module); not a code method. Clamp capacity must come from the manufacturer's certified tests. No verified method found.",
+   "status": "not_found",
+   "sources": [
+    "https://www.pv-magazine.com/wp-content/uploads/2021/08/Gamechange_PV-Mag-Webinar-08302021-Final.pdf"
+   ]
+  },
+  {
+   "id": "R-050",
+   "date": "2026-12-10",
+   "topic": "Anchor pull-out in concrete",
+   "question": "How is the pull-out resistance of an anchor in concrete checked (EN 1992-4)?",
+   "finding": "Secondary: NRk,p = k2 Ah fck for headed anchors (cl. 7.2.1.5), k2 quoted 7.5 cracked and 10.5 non-cracked; NRd,p = NRk,p / gMp (Table 4.1). Factor naming inconsistent in the sources; not checked against the standard. Screws into timber or sheet need other clauses (not searched).",
+   "status": "secondary",
+   "sources": [
+    "https://www.ideastatica.com/support-center/support-center-knowledge-base/check-of-anchors-according-to-eurocode"
+   ]
+  },
+  {
+   "id": "R-051",
+   "date": "2026-12-10",
+   "topic": "Ballast overturning and sliding",
+   "question": "Which formulas check overturning and sliding of ballasted PV systems on flat roofs?",
+   "finding": "Checks are uplift, sliding (mu W_eff against the horizontal wind resultant) and overturning (restoring against overturning moment about the tipping edge). No code formula found; friction coefficient must be a measured input (sources disagree). Unread reports: OSTI 764761, NSF 10569971.",
+   "status": "not_found",
+   "sources": [
+    "https://www.designingbuildings.co.uk/wiki/Ballasted_solar_PV_on_flat_roofs",
+    "https://www.osti.gov/biblio/764761"
+   ]
+  },
+  {
+   "id": "R-052",
+   "date": "2026-12-10",
+   "topic": "Snow load on a tilted plane",
+   "question": "How is the snow load on a tilted PV plane computed (EN 1991-1-3, CIRSOC 104)?",
+   "finding": "s = mu_i Ce Ct sk (EN 1991-1-3). Shape coefficient mu1 by pitch: table values not verified (one example gives 0.8 up to 30 degrees). A 2025 revision of EN 1991-1-3 exists. CIRSOC 104 not found on the web; ISO 4355:2013 by title only. Next: read EN 1991-1-3 Table 5.2 and CIRSOC 104 in the library.",
+   "status": "secondary",
+   "sources": [
+    "https://standards.iteh.ai/catalog/standards/iso/81a870cc-4b4a-44a6-b4bd-ef7e29bfdac5/iso-4355-2013"
+   ]
+  }
+ ]
+}
