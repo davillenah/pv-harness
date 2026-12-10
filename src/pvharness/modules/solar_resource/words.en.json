@@ -50,7 +50,12 @@
           "FINAL ENERGY ON THE PANEL ($\\overline{H}_T$)"
         ]
       ]
-    ]
+    ],
+    "sun_path_title": "Sun path chart: altitude and azimuth of the Sun on the mean day of each month",
+    "sun_path_x": "Azimuth from geographic North [°]",
+    "sun_path_y": "Solar altitude [°]",
+    "sun_path_hour": "{hour} h",
+    "sun_path_plane": "Plane azimuth"
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure {NUMBER}. Project site.\n:::",
   "site_annex": "### Project site\n\n![Project site](./assets/{IMAGE})\n\n",
@@ -58,5 +63,82 @@
     "loss": "produces a decrease of $@LOSS@\\;\\%$",
     "gain": "produces an increase of $@LOSS@\\;\\%$",
     "none": "does not change the resource"
+  },
+  "climate": {
+    "intro": "The climate of the site is classified with the Köppen-Geiger criteria of Peel, Finlayson and McMahon (2007, Table 1), from the monthly mean temperatures and the declared monthly mean precipitation ({SOURCE}). The site is of type **{CODE}**: {NAME}.",
+    "open": "The climate classification of the site stays open: the monthly mean precipitation and its source are not declared (input `meteo.precipitation_mm`).",
+    "headers": [
+      "Variable",
+      "Symbol",
+      "Value",
+      "Unit"
+    ],
+    "rows": [
+      [
+        "Mean annual temperature",
+        "$MAT$",
+        "mat",
+        "°C"
+      ],
+      [
+        "Mean annual precipitation",
+        "$MAP$",
+        "map",
+        "mm"
+      ],
+      [
+        "Temperature of the hottest month",
+        "$T_{hot}$",
+        "thot",
+        "°C"
+      ],
+      [
+        "Temperature of the coldest month",
+        "$T_{cold}$",
+        "tcold",
+        "°C"
+      ],
+      [
+        "Months with a mean temperature above 10 °C",
+        "$T_{mon10}$",
+        "tmon10",
+        "-"
+      ],
+      [
+        "Precipitation of the driest month",
+        "$P_{dry}$",
+        "pdry",
+        "mm"
+      ],
+      [
+        "Aridity threshold",
+        "$P_{threshold}$",
+        "pthreshold",
+        "cm"
+      ]
+    ],
+    "names": {
+      "A": "tropical",
+      "B": "arid",
+      "C": "temperate",
+      "D": "cold",
+      "E": "polar",
+      "Af": "rainforest",
+      "Am": "monsoon",
+      "Aw": "savannah",
+      "BW": "desert",
+      "BS": "steppe",
+      "h": "hot",
+      "k": "cold",
+      "s": "with a dry summer",
+      "w": "with a dry winter",
+      "f": "without a dry season",
+      "a": "with a hot summer",
+      "b": "with a warm summer",
+      "c": "with a cold summer",
+      "d": "with a very cold winter",
+      "ET": "tundra",
+      "EF": "frost"
+    }
   }
 }

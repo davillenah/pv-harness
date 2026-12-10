@@ -73,7 +73,22 @@
     "pvgis": {
       "endpoint": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
       "database": "PVGIS-ERA5"
-    }
+    },
+    "precipitation_mm": [
+      30,
+      35,
+      40,
+      25,
+      15,
+      8,
+      8,
+      10,
+      15,
+      25,
+      30,
+      32
+    ],
+    "precipitation_source": "Datos sintéticos de ejemplo"
   },
   "reference_case": {
     "station": "Estación de ejemplo",

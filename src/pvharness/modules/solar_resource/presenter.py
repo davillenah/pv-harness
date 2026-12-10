@@ -38,7 +38,7 @@ class Presenter:
     def markers(self):
         values = {}
         for part in (self._monthly, self._summary, self._sensitivity, self._verification, self._inputs,
-                     self._figures):
+                     self._figures, self._climate):
             values.update(part())
         values.update(clauses.render(words()["clauses"], values))  # a project may replace each one in its inputs
         return values
@@ -65,8 +65,8 @@ class Presenter:
         """Figure numbers follow the figures that exist: the site image is the project's own, so it is optional."""
         text, image = words(), self.p.project.get("site_image")
         first = 2 if image else 1
-        return {"FIG_AZIMUTH": str(first), "FIG_SEQUENCE": str(first + 1), "FIG_DISC": str(first + 2),
-                "FIG_MONTHLY": str(first + 3),
+        return {"FIG_AZIMUTH": str(first), "FIG_SEQUENCE": str(first + 1), "FIG_SUN_PATH": str(first + 2),
+                "FIG_DISC": str(first + 3), "FIG_MONTHLY": str(first + 4),
                 "SITE_FIGURE": text["site_figure"].format(IMAGE=image, NUMBER=1) if image else "",
                 "SITE_ANNEX": text["site_annex"].format(IMAGE=image) if image else ""}
 
@@ -151,6 +151,7 @@ class Presenter:
             "ROW_CLEARNESS_INDEX": cells(self._column(lambda m: m.basics.clearness, 3) + [number(clearness, 3)]),
             "ROW_DIFFUSE_HORIZONTAL": with_mean(lambda m: m.basics.diffuse),
             "ROW_BEAM_HORIZONTAL": with_mean(lambda m: m.beam_horizontal),
+            "ROW_BEAM_NORMAL": with_mean(lambda m: m.beam_normal),
             "ROW_TRANSPOSITION_FACTOR": with_total(lambda m: m.transposition_factor,
                                                    number(annual.transposition_factor)),
             "ROW_BEAM_FACTOR": with_total(lambda m: m.beam_factor, number(annual.beam_factor)),
@@ -163,6 +164,28 @@ class Presenter:
             "BEAM_SHARE_PCT": number(beam_share, 0),
             "DIFFUSE_SHARE_PCT": number(100 - beam_share, 0),
         }
+
+    def _climate(self):
+        """Koppen-Geiger type with the variables that decided it, or the open matter without precipitation."""
+        said, climate = words()["climate"], self.study.climate
+        if climate is None:
+            return {"CLIMATE_TEXT": said["open"], "CLIMATE_TABLE": "", "CLIMATE_CODE": "–"}
+        names, code = said["names"], climate.code
+        if code[0] == "E":
+            name = f"{names['E']}, {names[code]}"
+        elif code[0] == "B":
+            name = f"{names['B']}, {names[code[:2]]}, {names[code[2]]}"
+        elif code[0] == "A":
+            name = f"{names['A']}, {names[code]}"
+        else:
+            name = f"{names[code[0]]}, {names[code[1]]}, {names[code[2]]}"
+        decimals = {"tmon10": 0, "map": 0}
+        rows = [[label, symbol, number(getattr(climate.indices, key), decimals.get(key, 1)), unit]
+                for label, symbol, key, unit in said["rows"]]
+        table = "\n".join(f"| {cells(row)} |" for row in [said["headers"], ["---"] * 4] + rows)
+        source = self.p.meteo.get("precipitation_source", "")
+        return {"CLIMATE_TEXT": said["intro"].format(SOURCE=source, CODE=code, NAME=name),
+                "CLIMATE_TABLE": table, "CLIMATE_CODE": code}
 
     def _summary(self):
         s, annual, names = self.study, self.study.annual, self.p.text["month_long"]

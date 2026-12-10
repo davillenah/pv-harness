@@ -245,6 +245,16 @@ Donde:
 
 La duración teórica del día constituye un parámetro fundamental para la estimación de la energía solar disponible a lo largo del año.
 
+### Carta solar
+
+La trayectoria aparente del Sol se representa en la carta solar de la Figura @@FIG_SUN_PATH@@: para el día medio de cada mes, la altura solar $\alpha_s = \arcsin(\cos\theta_z)$ en función del acimut medido desde el Norte geográfico, con las líneas de igual hora solar $(\omega = 15^\circ\,(h - 12))$. La línea discontinua indica el acimut del plano adoptado.
+
+![](./assets/sun_path.png){ width=85% }
+
+::: {custom-style="Anexo"}
+Figura @@FIG_SUN_PATH@@. Carta solar del emplazamiento: trayectoria del Sol en el día medio de cada mes y líneas de hora solar.
+:::
+
 ## Irradiación extraterrestre
 
 La energía solar emitida por el Sol experimenta diversas pérdidas antes de alcanzar la superficie terrestre.
@@ -551,6 +561,7 @@ La tabla siguiente resume las principales variables intervinientes y los resulta
 | **$\bar{K}_{T}$** | @@ROW_CLEARNESS_INDEX@@ |
 | **$\bar{H}_{d}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_DIFFUSE_HORIZONTAL@@ |
 | **$\bar{H}_{b}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_BEAM_HORIZONTAL@@ |
+| **$\bar{H}_{bn}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_BEAM_NORMAL@@ |
 | **$\bar{R}$** | @@ROW_TRANSPOSITION_FACTOR@@ |
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA@@ |

@@ -50,7 +50,12 @@
           "ENERGÍA FINAL EN EL PANEL ($\\overline{H}_T$)"
         ]
       ]
-    ]
+    ],
+    "sun_path_title": "Carta solar: altura y acimut del Sol en el día medio de cada mes",
+    "sun_path_x": "Acimut desde el Norte geográfico [°]",
+    "sun_path_y": "Altura solar [°]",
+    "sun_path_hour": "{hour} h",
+    "sun_path_plane": "Acimut del plano"
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigura {NUMBER}. Emplazamiento del proyecto.\n:::",
   "site_annex": "### Emplazamiento\n\n![Emplazamiento del proyecto](./assets/{IMAGE})\n\n",
@@ -58,5 +63,82 @@
     "loss": "produce una disminución de $@LOSS@\\;\\%$",
     "gain": "produce un aumento de $@LOSS@\\;\\%$",
     "none": "no modifica el recurso"
+  },
+  "climate": {
+    "intro": "La clasificación climática del sitio se determina con los criterios de Köppen-Geiger de Peel, Finlayson y McMahon (2007, Tabla 1), a partir de las temperaturas medias mensuales y de la precipitación media mensual declarada ({SOURCE}). El emplazamiento corresponde al tipo **{CODE}**: {NAME}.",
+    "open": "La clasificación climática del sitio queda abierta: falta declarar la precipitación media mensual con su fuente (entrada `meteo.precipitation_mm`).",
+    "headers": [
+      "Variable",
+      "Símbolo",
+      "Valor",
+      "Unidad"
+    ],
+    "rows": [
+      [
+        "Temperatura media anual",
+        "$MAT$",
+        "mat",
+        "°C"
+      ],
+      [
+        "Precipitación media anual",
+        "$MAP$",
+        "map",
+        "mm"
+      ],
+      [
+        "Temperatura del mes más cálido",
+        "$T_{hot}$",
+        "thot",
+        "°C"
+      ],
+      [
+        "Temperatura del mes más frío",
+        "$T_{cold}$",
+        "tcold",
+        "°C"
+      ],
+      [
+        "Meses con temperatura media superior a 10 °C",
+        "$T_{mon10}$",
+        "tmon10",
+        "-"
+      ],
+      [
+        "Precipitación del mes más seco",
+        "$P_{dry}$",
+        "pdry",
+        "mm"
+      ],
+      [
+        "Umbral de aridez",
+        "$P_{threshold}$",
+        "pthreshold",
+        "cm"
+      ]
+    ],
+    "names": {
+      "A": "tropical",
+      "B": "árido",
+      "C": "templado",
+      "D": "frío",
+      "E": "polar",
+      "Af": "selva tropical",
+      "Am": "monzónico",
+      "Aw": "sabana",
+      "BW": "desértico",
+      "BS": "estepario",
+      "h": "cálido",
+      "k": "frío",
+      "s": "con verano seco",
+      "w": "con invierno seco",
+      "f": "sin estación seca",
+      "a": "con verano caluroso",
+      "b": "con verano templado",
+      "c": "con verano fresco",
+      "d": "con invierno muy frío",
+      "ET": "tundra",
+      "EF": "hielo perpetuo"
+    }
   }
 }

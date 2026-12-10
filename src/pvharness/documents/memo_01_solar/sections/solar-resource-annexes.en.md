@@ -26,5 +26,6 @@
 | $\bar{H}$ | Global horizontal irradiation | kWh/m²·day |
 | $\bar{K}_{T}$ | Clearness index | - |
 | $\bar{H}_{d}$ | Diffuse irradiation | kWh/m²·day |
+| $\bar{H}_{bn}$ | Direct normal irradiation (DNI) | kWh/m²·day |
 | $\bar{R}$ | Global transposition factor | - |
 | $\bar{H}_{T}$ | Irradiation on the tilted plane | kWh/m²·day |

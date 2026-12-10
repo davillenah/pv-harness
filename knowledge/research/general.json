@@ -185,6 +185,18 @@
    "sources": [
     "https://github.com/pvlib/pvlib-python/blob/main/pvlib/pvsystem.py"
    ]
+  },
+  {
+   "id": "R-081",
+   "date": "2026-12-10",
+   "topic": "Order of the Koppen-Geiger groups",
+   "question": "In which order are the Koppen-Geiger main groups tested when a site meets the criteria of more than one?",
+   "finding": "Polar (E) first, then arid (B), then the temperature groups A, C and D (key of Kottek et al. 2006, described in a NOAA JetStream summary); a climate meeting the B criteria is B whatever its other characteristics (Britannica). Table 1 of Peel et al. 2007 does not state the order. Used in shared/climate.py.",
+   "status": "secondary",
+   "sources": [
+    "https://w2.weather.gov/media/jetstream/global/Koppen-Geiger.pdf",
+    "https://www.britannica.com/EBchecked/topic/322068/Koppen-climate-classification"
+   ]
   }
  ]
 }

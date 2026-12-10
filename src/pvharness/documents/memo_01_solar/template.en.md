@@ -26,16 +26,19 @@ This report sets the solar, thermal and geometric characterisation of the site. 
 
 The site, its coordinates, the time zone and the altitude are detailed in section 4, together with the data source.
 
-The climatic classification of the site stays open: the harness does not have its method yet nor the source to take it from.
+@@SR_CLIMATE_TEXT@@
+
+@@SR_CLIMATE_TABLE@@
 
 ## Extreme design temperatures
 
-| **Thermal parameter** | **Symbol** | **Value** | **Unit** | **Use** |
+| **Climatic design parameter** | **Symbol** | **Value** | **Unit** | **Use** |
 |---|---|---|---|---|
 | Minimum design ambient temperature | $T_{amb,min}$ | @@DB_AMBIENT_MIN@@ | °C | Maximum open-circuit voltage of the string (PV-CR-02) |
 | Maximum design ambient temperature | $T_{amb,max}$ | @@DB_AMBIENT_MAX@@ | °C | Minimum string voltage and conductors (PV-CR-02) |
 | Cold cell temperature | $T_{cell,min}$ | @@DB_COLD_CELL@@ | °C | Maximum effective power (PV-CR-03) |
 | Thermal model of the module | - | @@DB_THERMAL_MODEL@@ | - | Cell temperature in PV-CR-02 and PV-CR-03 |
+| Basic wind speed | $V$ | @@WA_BASIC_SPEED@@ | m/s | Wind action on the array (PV-CR-04) |
 
 The maximum cell temperature is calculated in PV-CR-02 with the thermal model of the selected module.
 

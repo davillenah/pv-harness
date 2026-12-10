@@ -87,6 +87,7 @@ The allowance values are preliminary engineering judgement; confirm them with th
 | `solar_constant_kw` | kW/m² | solar constant |
 | `meteo.pvgis.endpoint`, `database` | - | horizontal and in-plane series are fetched and cached |
 | `meteo.ghi_nasa`, `ghi_annex` | kWh/m²·day | twelve monthly values each, typed in |
+| `meteo.precipitation_mm`, `precipitation_source` (optional) | mm | twelve monthly mean precipitations with their source; with `ambient_temperature_c` they give the Köppen-Geiger type (`shared/climate.py`); without them the climate classification is an open matter |
 | `reference_case` | | published case used for verification |
 | `method` | | numerical settings and sensitivity sweeps; `sweep_points`, `grid_points` are optional |
 

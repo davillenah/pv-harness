@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from pvharness.modules.solar_resource import optimum as optimum_search
 from pvharness.modules.solar_resource.domain import MONTHS, SiteModel
 from pvharness.modules.solar_resource.parameters import Plane
+from pvharness.shared.climate import classify
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,7 @@ class Study:
     reference_ratios: list
     model_r_north: float
     model_r_reference: float
+    climate: object = None  # Koppen-Geiger type, or None without the monthly precipitation
 
 
 def _annual(model, months, ghi):
@@ -85,4 +87,5 @@ def run(parameters):
         north=north,
         reference_ratios=[m.transposition_factor for m in model.monthly(p.ghi, reference, points)],
         model_r_north=model.weighted([m.plane.total for m in north]) / annual.ghi_daily,
-        model_r_reference=model.annual(p.ghi, reference, method.sweep_points) / annual.ghi_daily)
+        model_r_reference=model.annual(p.ghi, reference, method.sweep_points) / annual.ghi_daily,
+        climate=classify(p.ambient_c, p.precipitation_mm) if p.precipitation_mm else None)

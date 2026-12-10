@@ -4,7 +4,7 @@ from dataclasses import replace
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.modules.solar_resource import figures, parameters, pvgis, record, study
-from pvharness.modules.solar_resource.presenter import Presenter
+from pvharness.modules.solar_resource.presenter import Presenter, words
 
 DAILY = "kWh/m2.day"
 MONTHLY_KEYS = ("delta", "ws", "H", "Hd", "HT", "N", "days", "ta")
@@ -57,6 +57,10 @@ class SolarResourceModule(Module):
                 Output("site.mount_height", p.array["mount_height_m"], "m", "input"),
                 Output("solar.summary", _summary(p, results), "-"),
                 Output("solar.optimum_tilt", float(results.optimum.tilt), "deg")]
+
+    def blockers(self, p, results):
+        """Without the monthly precipitation the climate classification stays open."""
+        return [] if results.climate is not None else [words()["climate"]["open"]]
 
     def markers(self, p, results):
         return Presenter(p, results).markers()

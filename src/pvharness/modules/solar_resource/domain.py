@@ -45,6 +45,7 @@ class MonthResult:
     beam_factor_closed: float
     plane: PlaneIrradiation
     plane_closed_total: float
+    beam_normal: float = 0.0  # daily direct normal irradiation, kWh/m2.day
 
     @property
     def transposition_factor(self):
@@ -88,21 +89,36 @@ def closed_form_beam_factor(latitude, tilt, dec, ws):
     return numerator / denominator
 
 
-def plane_irradiation(ghi, diffuse, latitude, dec, ws, plane, points, min_cos_zenith):
-    """Daily irradiation on a tilted plane: Liu and Jordan isotropic model with hourly beam factor."""
+def _hourly(ghi, diffuse, latitude, dec, ws, points):
+    """Hour angles, their step and the hourly global, diffuse and beam shares of the day (Collares-Pereira and Rabl,
+    Liu and Jordan), with the cosine of the zenith angle at each hour."""
     rad = np.radians
     hour = np.linspace(-ws, ws, points)
-    step = hour[1] - hour[0]
     a = 0.409 + 0.5016 * math.sin(rad(ws - 60))
     b = 0.6609 - 0.4767 * math.sin(rad(ws - 60))
     denominator = math.sin(rad(ws)) - math.pi * ws / 180 * math.cos(rad(ws))
     diffuse_ratio = (math.pi / 24) * (np.cos(rad(hour)) - math.cos(rad(ws))) / denominator
-    global_ratio = diffuse_ratio * (a + b * np.cos(rad(hour)))
-    hourly_global = global_ratio * ghi
+    hourly_global = diffuse_ratio * (a + b * np.cos(rad(hour))) * ghi
     hourly_diffuse = diffuse_ratio * diffuse
-    hourly_beam = hourly_global - hourly_diffuse
+    lat_r, dec_r = rad(latitude), rad(dec)
+    cos_zenith = np.sin(lat_r) * math.sin(dec_r) + math.cos(lat_r) * math.cos(dec_r) * np.cos(rad(hour))
+    return hour, hour[1] - hour[0], hourly_global, hourly_diffuse, hourly_global - hourly_diffuse, cos_zenith
+
+
+def beam_normal(ghi, diffuse, latitude, dec, ws, points, min_cos_zenith):
+    """Daily direct normal irradiation, kWh/m2.day: the hourly beam on the horizontal divided by the cosine of the
+    zenith angle (DNI = (GHI - DHI) / cos z), over the hours with the sun above ``min_cos_zenith``."""
+    _, step, _, _, hourly_beam, cos_zenith = _hourly(ghi, diffuse, latitude, dec, ws, points)
+    lit = cos_zenith > min_cos_zenith
+    return float(np.sum(np.where(lit, hourly_beam / np.maximum(cos_zenith, min_cos_zenith), 0.0)) * step / 15.0)
+
+
+def plane_irradiation(ghi, diffuse, latitude, dec, ws, plane, points, min_cos_zenith):
+    """Daily irradiation on a tilted plane: Liu and Jordan isotropic model with hourly beam factor."""
+    rad = np.radians
+    hour, step, hourly_global, hourly_diffuse, hourly_beam, cos_zenith = _hourly(ghi, diffuse, latitude, dec, ws,
+                                                                                 points)
     lat_r, dec_r, hour_r = rad(latitude), rad(dec), rad(hour)
-    cos_zenith = np.sin(lat_r) * math.sin(dec_r) + math.cos(lat_r) * math.cos(dec_r) * np.cos(hour_r)
     sun_north = math.sin(dec_r) * math.cos(lat_r) - math.cos(dec_r) * math.sin(lat_r) * np.cos(hour_r)
     sun_east = -math.cos(dec_r) * np.sin(hour_r)
     tilt_r, azimuth_r = rad(plane.tilt), rad(plane.azimuth)
@@ -153,8 +169,10 @@ class SiteModel:
             cos_tilt = math.cos(np.radians(plane.tilt))
             closed_total = (beam * closed + basics.diffuse * (1 + cos_tilt) / 2
                             + basics.ghi * plane.albedo * (1 - cos_tilt) / 2)
+            normal = beam_normal(basics.ghi, basics.diffuse, self.latitude, basics.declination, basics.sunset_angle,
+                                 points, self.min_cos_zenith)
             results.append(MonthResult(basics, 2 * basics.sunset_angle / 15, beam, tilted.beam / beam if beam > 0 else 0.0, closed,
-                                       tilted, closed_total))
+                                       tilted, closed_total, normal))
         return results
 
     def weighted(self, values):

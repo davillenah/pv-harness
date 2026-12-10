@@ -35,13 +35,12 @@ class GenericWordingTest(unittest.TestCase):
 
     def test_figure_numbers_follow_the_site_image_of_the_project(self):
         with_image = presenter({"site_image": "site.png"})._figures()
-        self.assertEqual([with_image[k] for k in ("FIG_AZIMUTH", "FIG_SEQUENCE", "FIG_DISC", "FIG_MONTHLY")],
-                         ["2", "3", "4", "5"])
+        keys = ("FIG_AZIMUTH", "FIG_SEQUENCE", "FIG_SUN_PATH", "FIG_DISC", "FIG_MONTHLY")
+        self.assertEqual([with_image[k] for k in keys], ["2", "3", "4", "5", "6"])
         self.assertIn("./assets/site.png", with_image["SITE_FIGURE"])
         self.assertIn("1.", with_image["SITE_FIGURE"])
         without = presenter({})._figures()
-        self.assertEqual([without[k] for k in ("FIG_AZIMUTH", "FIG_SEQUENCE", "FIG_DISC", "FIG_MONTHLY")],
-                         ["1", "2", "3", "4"])
+        self.assertEqual([without[k] for k in keys], ["1", "2", "3", "4", "5"])
         self.assertEqual((without["SITE_FIGURE"], without["SITE_ANNEX"]), ("", ""))
 
     def test_a_project_clause_replaces_the_generic_one(self):

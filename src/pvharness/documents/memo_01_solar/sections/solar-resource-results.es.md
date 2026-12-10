@@ -13,6 +13,7 @@ La tabla siguiente resume las principales variables intervinientes y los resulta
 | **$\bar{K}_{T}$** | @@ROW_CLEARNESS_INDEX@@ |
 | **$\bar{H}_{d}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_DIFFUSE_HORIZONTAL@@ |
 | **$\bar{H}_{b}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_BEAM_HORIZONTAL@@ |
+| **$\bar{H}_{bn}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_BEAM_NORMAL@@ |
 | **$\bar{R}$** | @@ROW_TRANSPOSITION_FACTOR@@ |
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA@@ |

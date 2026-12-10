@@ -177,3 +177,6 @@ modules that run at different moments. The client receives FV-MC-01 solar resour
 electrical design (with the module comparison), FV-MC-03 energy yield and FV-MC-04 structural (PV-CR in English);
 the consolidated report and the compliance memo were removed (CHG-214, CHG-215). Open items in CHG-216 to CHG-220.
 `migrate` now also merges the input files of the former electrical and production modules into their composite (CHG-203 done); a project with partial data still cannot run alone (CHG-221).
+
+## 2026-12-10: FV-MC-01 completed with verified formulas
+Köppen-Geiger classification, daily DNI, sun path chart and the basic wind speed added to FV-MC-01 from research read in primary texts (R-068, R-071, R-072); only the polar shading figure stays open (CHG-218). CHG-222 opened on figure references.

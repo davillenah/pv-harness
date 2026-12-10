@@ -68,6 +68,16 @@ Where:
 
 The theoretical day length is a fundamental parameter for estimating the solar energy available along the year.
 
+### Sun path chart
+
+The apparent path of the Sun is shown in the sun path chart of Figure @@FIG_SUN_PATH@@: for the mean day of each month, the solar altitude $\alpha_s = \arcsin(\cos\theta_z)$ against the azimuth measured from geographic North, with the lines of equal solar hour $(\omega = 15^\circ\,(h - 12))$. The dashed line marks the azimuth of the adopted plane.
+
+![](./assets/sun_path.png){ width=85% }
+
+::: {custom-style="Anexo"}
+Figure @@FIG_SUN_PATH@@. Sun path chart of the site: path of the Sun on the mean day of each month and lines of solar hour.
+:::
+
 ## Extraterrestrial irradiation
 
 The energy emitted by the Sun undergoes several losses before reaching the surface of the Earth.
@@ -259,6 +269,18 @@ Where:
 - **$\bar{H}_{d}$:** mean daily diffuse horizontal irradiation.
 - **$\beta$:** tilt of the photovoltaic module.
 - **$\bar{H}$:** mean daily global horizontal irradiation.
+
+### Direct normal irradiation
+
+The mean daily direct normal irradiation $(\bar{H}_{bn})$ is obtained from the same hourly distribution, dividing the hourly beam irradiance on the horizontal by the cosine of the zenith angle at each hour with the Sun above the horizon:
+
+$$ \bar{H}_{bn} = \sum_{\omega=-\omega_s}^{\omega_s} \frac{I_b(\omega)}{\cos\theta_z(\omega)}\,\frac{d\omega}{15} \quad [kWh/m^2\cdot day] $$
+
+Where:
+
+- **$\bar{H}_{bn}$:** mean daily direct normal irradiation (daily DNI).
+- **$I_b$:** hourly beam irradiance on the horizontal.
+- **$\cos\theta_z$:** cosine of the zenith angle; the hours with $\cos\theta_z$ below the declared minimum are not integrated.
 - **$\rho$:** ground albedo.
 
 This equation brings together the effects of orientation, tilt and ground reflection on the irradiation incident on the collector plane.

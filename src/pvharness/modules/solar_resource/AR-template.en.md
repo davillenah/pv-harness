@@ -239,6 +239,16 @@ Where:
 
 The theoretical day length is a fundamental parameter for estimating the solar energy available along the year.
 
+### Sun path chart
+
+The apparent path of the Sun is shown in the sun path chart of Figure @@FIG_SUN_PATH@@: for the mean day of each month, the solar altitude $\alpha_s = \arcsin(\cos\theta_z)$ against the azimuth measured from geographic North, with the lines of equal solar hour $(\omega = 15^\circ\,(h - 12))$. The dashed line marks the azimuth of the adopted plane.
+
+![](./assets/sun_path.png){ width=85% }
+
+::: {custom-style="Anexo"}
+Figure @@FIG_SUN_PATH@@. Sun path chart of the site: path of the Sun on the mean day of each month and lines of solar hour.
+:::
+
 ## Extraterrestrial irradiation
 
 The energy emitted by the Sun undergoes several losses before reaching the surface of the Earth.
@@ -555,6 +565,7 @@ The following table summarizes the main variables involved and the final results
 | **$\bar{K}_{T}$** | @@ROW_CLEARNESS_INDEX@@ |
 | **$\bar{H}_{d}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_DIFFUSE_HORIZONTAL@@ |
 | **$\bar{H}_{b}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_BEAM_HORIZONTAL@@ |
+| **$\bar{H}_{bn}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_BEAM_NORMAL@@ |
 | **$\bar{R}$** | @@ROW_TRANSPOSITION_FACTOR@@ |
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_POA@@ |

@@ -12,7 +12,8 @@
   "meteo": {
     "ambient_temperature_source": "Synthetic example data",
     "source": "Synthetic example data",
-    "tool": "Synthetic data"
+    "tool": "Synthetic data",
+    "precipitation_source": "Synthetic example data"
   },
   "output_text": {
     "month_short": [

@@ -112,6 +112,15 @@
     },
     "tool": {
      "type": "string"
+    },
+    "precipitation_mm": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "precipitation_source": {
+     "type": "string"
     }
    },
    "required": [

@@ -27,6 +27,9 @@
       "EY_MEMO_YR": "–",
       "EY_INC_INCIDENCE_LOSS": "–",
       "EY_ROW_ANNUAL_LOSS": "–"
+    },
+    "wind-action": {
+      "WA_BASIC_SPEED": "–"
     }
   }
 }

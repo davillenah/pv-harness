@@ -26,5 +26,6 @@
 | $\bar{H}$ | Irradiación horizontal global | kWh/m²·día |
 | $\bar{K}_{T}$ | Índice de claridad atmosférico | - |
 | $\bar{H}_{d}$ | Irradiación difusa | kWh/m²·día |
+| $\bar{H}_{bn}$ | Irradiación directa normal (DNI) | kWh/m²·día |
 | $\bar{R}$ | Factor global de transposición | - |
 | $\bar{H}_{T}$ | Irradiación sobre plano inclinado | kWh/m²·día |

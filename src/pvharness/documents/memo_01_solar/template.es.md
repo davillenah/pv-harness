@@ -27,16 +27,19 @@ La presente memoria establece la caracterización solarimétrica, térmica y geo
 
 El emplazamiento, sus coordenadas, el huso horario y la altitud se detallan en la sección 4, junto con la fuente de datos.
 
-La clasificación climática del sitio queda abierta: el harness no tiene todavía su método ni la fuente de la que tomarla.
+@@SR_CLIMATE_TEXT@@
+
+@@SR_CLIMATE_TABLE@@
 
 ## Temperaturas extremas de diseño
 
-| **Parámetro térmico** | **Símbolo** | **Valor** | **Unidad** | **Uso** |
+| **Parámetro climático de diseño** | **Símbolo** | **Valor** | **Unidad** | **Uso** |
 |---|---|---|---|---|
 | Temperatura ambiente mínima de diseño | $T_{amb,min}$ | @@DB_AMBIENT_MIN@@ | °C | Tensión máxima en vacío del string (FV-MC-02) |
 | Temperatura ambiente máxima de diseño | $T_{amb,max}$ | @@DB_AMBIENT_MAX@@ | °C | Tensión mínima del string y conductores (FV-MC-02) |
 | Temperatura de celda en frío | $T_{cel,min}$ | @@DB_COLD_CELL@@ | °C | Potencia máxima efectiva (FV-MC-03) |
 | Modelo térmico del módulo | - | @@DB_THERMAL_MODEL@@ | - | Temperatura de celda en FV-MC-02 y FV-MC-03 |
+| Velocidad básica del viento | $V$ | @@WA_BASIC_SPEED@@ | m/s | Acción del viento sobre el generador (FV-MC-04) |
 
 La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico del módulo seleccionado.
 

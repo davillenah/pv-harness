@@ -12,6 +12,7 @@
                   "SR_CONCLUSIONS": "solar-resource-conclusions", "SR_REFERENCES": "solar-resource-references",
                   "SR_ANNEXES": "solar-resource-annexes"}},
     {"module": "design-basis", "prefix": "DB_"},
+    {"module": "wind-action", "prefix": "WA_", "quoted": true},
     {"module": "surface-planes", "prefix": "SP_",
      "sections": {"SP_METHOD": "surface-planes-method", "SP_DEVELOPMENT": "surface-planes-development",
                   "SP_RESULTS": "surface-planes-results"}},

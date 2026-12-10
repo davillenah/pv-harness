@@ -6,6 +6,8 @@ import numpy as np
 
 from pvharness.core import language
 from pvharness.core.storage import read_json
+from pvharness.modules.solar_resource.domain import sunset_angle
+from pvharness.shared.solar_geometry import declination, sun_components
 
 PLACEHOLDER = re.compile(r"\{(source|tilt|azimuth|percent)\}")
 DPI = 170
@@ -29,7 +31,53 @@ def draw(parameters, study, directory):
     return [_monthly(parameters, study, directory / "monthly_irradiation.png", shown),
             _disc(parameters, study, directory / "irradiation_disc.png", shown),
             _azimuth(parameters.plane.azimuth, directory / "azimuth_plane.png", labels),
-            _sequence(directory / "solar_sequence.png", labels)]
+            _sequence(directory / "solar_sequence.png", labels),
+            _sun_path(parameters, directory / "sun_path.png", labels)]
+
+
+def _sun_positions(latitude, day_number, hour_angles):
+    """Altitude and azimuth (from North, clockwise) of the sun, in degrees, at the given hour angles of one day."""
+    east, north, up = sun_components(latitude, declination(day_number), hour_angles)
+    return np.degrees(np.arcsin(np.clip(up, -1, 1))), np.degrees(np.arctan2(east, north)) % 360
+
+
+def _sun_path(parameters, path, labels):
+    """Sun path chart: altitude against azimuth on the mean day of each month, with lines of equal solar hour.
+    The horizontal axis is centred on the direction of the equator, so that no path is cut in two."""
+    plt = _pyplot()
+    latitude, centre = parameters.latitude, parameters.equator_azimuth
+    shift = lambda azimuth: (np.asarray(azimuth) - centre + 180) % 360 - 180
+    names, days = parameters.text["month_short"], parameters.method.mean_day_numbers
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    colours = plt.get_cmap("viridis")(np.linspace(0, 1, len(days)))
+    for name, day, colour in zip(names, days, colours):
+        ws = sunset_angle(latitude, declination(day))
+        altitude, azimuth = _sun_positions(latitude, day, np.linspace(-ws, ws, 181))
+        ax.plot(shift(azimuth), altitude, color=colour, lw=1.2, label=name)
+    for hour in range(4, 21):
+        altitude, azimuth = zip(*[_sun_positions(latitude, day, np.array([15.0 * (hour - 12)])) for day in days])
+        altitude, azimuth = np.concatenate(altitude), np.concatenate(azimuth)
+        visible = altitude > 0
+        if visible.sum() > 1:
+            order = np.argsort(shift(azimuth[visible]))
+            ax.plot(shift(azimuth[visible])[order], altitude[visible][order], ":", color="0.45", lw=.8)
+            top = np.argmax(altitude[visible])
+            ax.annotate(labels["sun_path_hour"].format(hour=hour), (shift(azimuth[visible])[top], altitude[visible][top]),
+                        fontsize=7, color="0.3", ha="center", va="bottom")
+    ax.axvline(shift(parameters.plane.azimuth), color="k", lw=1, ls="--", label=labels["sun_path_plane"])
+    ticks = np.arange(-180, 181, 30)
+    ax.set_xticks(ticks, [f"{(t + centre) % 360:.0f}" for t in ticks])
+    ax.set_xlim(-180, 180)
+    ax.set_ylim(0, 90)
+    ax.set_xlabel(labels["sun_path_x"])
+    ax.set_ylabel(labels["sun_path_y"])
+    ax.set_title(labels["sun_path_title"], fontsize=9)
+    ax.grid(alpha=.3)
+    ax.legend(fontsize=7, ncol=7, loc="upper center", bbox_to_anchor=(0.5, -0.14), frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=DPI)
+    plt.close(fig)
+    return path
 
 
 def _azimuth(azimuth_deg, path, labels):
