@@ -3,7 +3,7 @@ import math
 from dataclasses import dataclass, replace
 
 from pvharness.core.errors import ParameterError, SelectionError
-from pvharness.shared import cable_ampacity
+from pvharness.shared import adiabatic, cable_ampacity
 
 
 @dataclass(frozen=True)
@@ -63,6 +63,50 @@ def fault_bound_ka(transformers, line_voltage_v, cable=None, voltage_factor=1.0,
         impedance = math.hypot(impedance, math.hypot(cable.resistance_ohm_km, cable.reactance_ohm_km)
                                * cable.length_m / 1000)
     return voltage_factor * line_voltage_v / (math.sqrt(3) * impedance) / 1000
+
+
+@dataclass(frozen=True)
+class FaultStudy:
+    network_ka: float
+    inverters_ka: float
+    total_ka: float
+    breaking_ok: bool
+    k: float
+    let_through_a2s: float
+    min_section_mm2: float
+    thermal_ok: bool
+    network_basis: str  # utility (declared) or transformers (calculated bound)
+
+
+def network_fault_ka(parameters, source):
+    """Contribution of the network: the value given by the utility, or the bound from the declared transformers with
+    the voltage factor and the impedance tolerance of the standard; None when neither is known."""
+    fault = parameters.fault
+    if fault is not None and fault.available_ka is not None:
+        return fault.available_ka, "utility"
+    declared = parameters.fault_voltage_factor is not None and parameters.impedance_tolerance_pct is not None
+    if parameters.supply_transformers and declared and source.phases == 3:
+        return fault_bound_ka(parameters.supply_transformers, source.line_voltage_v, parameters.supply_cable,
+                              parameters.fault_voltage_factor, parameters.impedance_tolerance_pct), "transformers"
+    return None, ""
+
+
+def fault_study(parameters, source, cable):
+    """Breaking capacity and thermal withstand of the feeder for the total fault current: the network contribution
+    plus that of every inverter (IEC 60364-4-43, 434.5), against the breakers of generation and the head breaker of
+    the board. None when the data of the check are missing."""
+    fault = parameters.fault
+    network, basis = network_fault_ka(parameters, source)
+    if fault is None or network is None:
+        return None
+    inverters = source.units * parameters.protection.inverter_fault_factor * source.iac_nom_a / 1000
+    total = network + inverters
+    k = adiabatic.k_factor(fault.material, *adiabatic.temperatures(fault.insulation, cable.section_mm2))
+    energy = fault.let_through_a2s if fault.let_through_a2s is not None else (total * 1000) ** 2 * fault.clearing_time_s
+    minimum = adiabatic.minimum_section(energy, k)
+    lowest = min(fault.breaking_capacity_ka, parameters.protection.short_circuit_ka)  # with the head of the board
+    return FaultStudy(network, inverters, total, lowest >= total, k, energy, minimum,
+                      minimum <= cable.section_mm2, basis)
 
 
 def resolved_cables(parameters):

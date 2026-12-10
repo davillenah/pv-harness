@@ -197,6 +197,28 @@
     "https://w2.weather.gov/media/jetstream/global/Koppen-Geiger.pdf",
     "https://www.britannica.com/EBchecked/topic/322068/Koppen-climate-classification"
    ]
+  },
+  {
+   "id": "R-084",
+   "date": "2026-12-10",
+   "topic": "Frequency of direct lightning strikes to a structure",
+   "question": "How is the annual number of dangerous events by direct strikes N_D of IEC 62305-2 calculated?",
+   "finding": "DEHN Lightning Protection Guide, 3rd updated edition, pages 33-35 (section 3.2.3): N_D = N_G A_D C_D 10^-6; A_D = L W + 2 (3H)(L+W) + pi (3H)^2 for an isolated rectangular structure (the pi is lost in the text extraction; it is the circle of radius 3H at the corners); C_D location factor from Table 3.2.3.1; N_G ~ 0.1 T_D in temperate regions when no flash density map exists; N_L = N_G A_L C_I C_E C_T 10^-6 with A_L = 40 L_L; tolerable risk of economic loss 10^-3 in IEC. The complete risk R1 needs many further factors: not implemented, the lightning section of FV-MC-02 stays open.",
+   "status": "secondary",
+   "sources": [
+    "https://www.dehn-international.com/sites/default/files/media/files/lpg_en_complete.pdf"
+   ]
+  },
+  {
+   "id": "R-088",
+   "date": "2026-12-10",
+   "topic": "PV installations IEC 60364-7-712 ed. 2.0 preview",
+   "question": "Which clauses of IEC 60364-7-712 cover overcurrent, short circuit and transient overvoltages of a PV array?",
+   "finding": "The free VDE preview (19 pages) gives the contents: 712.43 protection against overcurrent (712.433 overload p. 25, 712.434 short circuit p. 29), 712.443 transient overvoltages of atmospheric origin (p. 29), 712.444 electromagnetic influences. The clause texts are not in the preview. The edition 2.0 of 2017 is superseded by one of 2025.",
+   "status": "secondary",
+   "sources": [
+    "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60364-7-712%7Bed2.0%7Db.pdf"
+   ]
   }
  ]
 }

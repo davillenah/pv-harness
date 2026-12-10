@@ -116,8 +116,10 @@ class ExampleTest(unittest.TestCase):
                 self.assertEqual(values["earthing.system"], "TT")
                 self.assertIn("limit_utilisation.png", text)
                 memo = next(r for r in reports if r.module_id == "electrical-design")
+                # the example declares the data of the short-circuit check: that section is calculated, not open
                 self.assertEqual(sum("open check" in b or "verificación abierta" in b for b in memo.blockers),
-                                 len(presenter.OPEN))
+                                 len(presenter.OPEN) - 1)
+                self.assertIn("$I^2t \\leq k^2 S^2$", text)
 
 
 if __name__ == "__main__":

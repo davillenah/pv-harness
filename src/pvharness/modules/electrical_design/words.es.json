@@ -26,7 +26,9 @@
     "drop": "Caída de tensión máxima",
     "ampacity": "Capacidad de corriente del conductor solar ($I_z$)",
     "coordination": "Coordinación protección – conductor del alimentador",
-    "resistance": "Resistencia de puesta a tierra de las masas ($R_A$)"
+    "resistance": "Resistencia de puesta a tierra de las masas ($R_A$)",
+    "breaking": "Poder de corte de los interruptores frente al cortocircuito total ($I_{cu} \\geq I_k$)",
+    "thermal": "Solicitación térmica del alimentador ($S \\geq \\sqrt{I^2t}/k$)"
   },
   "status": {
     "pass": "CUMPLE",
@@ -74,5 +76,42 @@
   "chart": {
     "title": "Utilización de cada límite verificado",
     "axis": "Valor calculado respecto de su límite (%)"
+  },
+  "fault": {
+    "intro": "La corriente de cortocircuito total en el tablero suma el aporte de la red ({network}{source}) y el de todos los inversores, cada uno con su corriente nominal multiplicada por el factor de aporte de su hoja de datos. Los interruptores de los inversores y de generación, y la protección de cabecera del tablero, deben tener un poder de corte $I_{{cu}}$ no menor que ella. El alimentador soporta la falla si la energía específica que deja pasar su protección no supera la que admite el conductor (IEC 60364-4-43, 434.5.2; calentamiento adiabático, válido hasta 5 s): $I^2t \\leq k^2 S^2$, es decir $S \\geq \\sqrt{{I^2t}}/k$, con $k = \\sqrt{{Q_c(B+20)/\\rho_{{20}}\\,\\ln\\left(1+(\\theta_f-\\theta_i)/(B+\\theta_i)\\right)}}$ (IEC 60364-5-54, Anexo A) para un conductor de {material} con aislación {insulation} entre sus temperaturas inicial y final de la Tabla 43A. La energía específica es {energy}.",
+    "basis": {
+      "utility": "valor informado por la distribuidora: ",
+      "transformers": "cota calculada con los transformadores de alimentación, el factor de tensión y la tolerancia de impedancia declarados"
+    },
+    "energy_declared": "la que deja pasar el interruptor limitador según la curva de su fabricante",
+    "energy_time": "$I_k^2\\,t$, con el tiempo de despeje de {time} s de la curva del interruptor, sin considerar limitación de la corriente",
+    "materials": {
+      "copper": "cobre",
+      "aluminium": "aluminio"
+    },
+    "headers": [
+      "Magnitud",
+      "Símbolo",
+      "Valor",
+      "Unidad"
+    ],
+    "rows": {
+      "network": "Aporte de la red",
+      "inverters": "Aporte de los inversores",
+      "total": "Corriente de cortocircuito total",
+      "icu": "Poder de corte de los interruptores",
+      "head": "Poder de corte de la protección de cabecera",
+      "k": "Factor del conductor",
+      "energy": "Energía específica pasante",
+      "minimum": "Sección mínima por solicitación térmica",
+      "section": "Sección adoptada del alimentador"
+    },
+    "pass": "**Los interruptores cortan la corriente de cortocircuito total y el alimentador soporta su solicitación térmica.**",
+    "fail": "**Las verificaciones de cortocircuito no se cumplen: deben elegirse interruptores de mayor poder de corte o un alimentador de mayor sección.**",
+    "subscripts": {
+      "network": "red",
+      "inverters": "inv",
+      "head": "cab"
+    }
   }
 }

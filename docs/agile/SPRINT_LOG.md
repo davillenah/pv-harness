@@ -180,3 +180,6 @@ the consolidated report and the compliance memo were removed (CHG-214, CHG-215).
 
 ## 2026-12-10: FV-MC-01 completed with verified formulas
 Köppen-Geiger classification, daily DNI, sun path chart and the basic wind speed added to FV-MC-01 from research read in primary texts (R-068, R-071, R-072); only the polar shading figure stays open (CHG-218). CHG-222 opened on figure references.
+
+## 2026-12-10: FV-MC-02 short-circuit check
+Third research round read in downloaded handbooks (R-082 to R-088). FV-MC-02 now calculates the breaking capacity and the thermal withstand of the feeder when the fault data are declared; selectivity, raceways, lightning and communications stay open (CHG-223).

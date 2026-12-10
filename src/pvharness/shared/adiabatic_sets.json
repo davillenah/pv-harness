@@ -1,0 +1,11 @@
+{
+  "materials": {
+    "copper": {"b_c": 234.5, "qc_j_c_mm3": 3.45e-3, "rho20_ohm_mm": 17.241e-6},
+    "aluminium": {"b_c": 228.0, "qc_j_c_mm3": 2.5e-3, "rho20_ohm_mm": 28.264e-6}
+  },
+  "insulations": {
+    "PVC": {"initial_c": 70, "final_c": 160, "final_above_300_mm2_c": 140},
+    "XLPE": {"initial_c": 90, "final_c": 250}
+  },
+  "source": "IEC 60364-4-43 Table 43A and IEC 60364-5-54 Annex A, as reproduced in the ABB SACE Electrical installation handbook Vol. 2 (1SDC010001D0202), clause 2.4 Table 1 and Annex D Table 1 (research R-082)"
+}

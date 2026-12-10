@@ -145,6 +145,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 |---|---|
 | `electrical-design.ac.supply_transformers[]` | `rated_kva` and `impedance_pct` of the transformers feeding the connection point. Their terminal fault current on an unlimited network is an upper bound; above `short_circuit_ka` it is an open matter. Three phase only. |
 | `electrical-design.ac.supply_cable` | `length_m`, `resistance_ohm_km`, `reactance_ohm_km` from those transformers to the connection point; lowers the bound. |
+| `electrical-design.ac.fault` (optional) | Data of the short-circuit check of FV-MC-02: `breaking_capacity_ka` (Icu of the inverter and generation breakers, catalogue), `clearing_time_s` (≤ 5 s, breaker curve), optional `let_through_a2s` (I²t of a current-limiting breaker, its curve; otherwise Ik² t), `conductor_material` (`copper`, `aluminium`) and `insulation` (`PVC`, `XLPE`) of the feeder, and the network contribution: `available_ka` with `available_source` (given by the utility) or, without it, the bound of `supply_transformers` with `fault_voltage_factor` and `transformer_impedance_tolerance_pct`. The total current adds every inverter (`inverter_fault_factor` × rated current) and is checked against the breakers and `short_circuit_ka`; the feeder against S ≥ √(I²t)/k, k from `shared/adiabatic.py`. Without these data the check stays an open section. |
 | `design-basis.load.voltage_range_v` | Lowest and highest supply voltage the load accepts; a nominal site voltage outside it is an open matter. |
 
 ## Invented data

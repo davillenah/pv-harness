@@ -28,6 +28,7 @@ class Context:
 class Results:
     context: Context
     study: domain.Study
+    fault: object = None  # domain.FaultStudy, or None while its data are missing
 
 
 def gather(r):
@@ -48,7 +49,8 @@ class AcDesignModule(Module):
     def compute(self, p, requirements):
         context = gather(requirements)
         p = replace(p, tables=cable_tables.load_feeder())
-        return Results(context, domain.run(p, context.source))
+        study = domain.run(p, context.source)
+        return Results(context, study, domain.fault_study(p, context.source, study.cable))
 
     def outputs(self, p, results):
         study = results.study

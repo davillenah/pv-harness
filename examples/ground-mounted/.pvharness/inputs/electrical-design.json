@@ -494,6 +494,14 @@
           "title": "Esquema unifilar simplificado"
         }
       }
+    },
+    "fault": {
+      "available_ka": 4.5,
+      "available_source": "valor inventado del ejemplo, en lugar del informado por la distribuidora",
+      "breaking_capacity_ka": 10.0,
+      "clearing_time_s": 0.02,
+      "conductor_material": "copper",
+      "insulation": "XLPE"
     }
   }
 }

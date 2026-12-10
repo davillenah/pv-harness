@@ -323,6 +323,9 @@
           "ct": "CT {ct} A"
         }
       }
+    },
+    "fault": {
+      "available_source": "invented value of the example, standing for the one given by the utility"
     }
   }
 }

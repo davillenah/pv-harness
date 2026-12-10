@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
+from pvharness.shared import adiabatic
 from pvharness.shared.cable_ampacity import FEEDER_METHODS, INSULATIONS
 
 
@@ -63,6 +64,18 @@ class SupplyCable:
 
 
 @dataclass(frozen=True)
+class Fault:
+    """Data of the short-circuit check of the feeders: catalogue values of the breakers and the conductor."""
+    breaking_capacity_ka: float  # Icu of the breakers of the inverters and of generation
+    clearing_time_s: float  # longest time the breaker takes to clear the fault, from its curve
+    material: str
+    insulation: str
+    let_through_a2s: object = None  # I²t let through by a current-limiting breaker, from its curve; None: Ik² t
+    available_ka: object = None  # fault current at the connection point given by the utility
+    available_source: str = ""
+
+
+@dataclass(frozen=True)
 class Parameters:
     feeder: Feeder
     protection: Protection
@@ -73,6 +86,7 @@ class Parameters:
     supply_cable: object = None  # SupplyCable; None: the bound is taken at the transformer terminals
     fault_voltage_factor: object = None  # of the standard in use; without it the estimate is no bound
     impedance_tolerance_pct: object = None
+    fault: object = None  # Fault; None: the short-circuit check stays open
     tables: object = None  # stored feeder tables (`shared.cable_ampacity.FeederTables`), set by the module
 
 
@@ -111,6 +125,23 @@ def _supply_cable(root):
                        reader.number("reactance_ohm_km", 0))
 
 
+def _fault(root):
+    if root.raw("fault", None) is None:
+        return None
+    reader = root.section("fault")
+    material, insulation = reader.text("conductor_material"), reader.text("insulation")
+    for value, allowed, key in ((material, adiabatic.materials(), "conductor_material"),
+                                (insulation, adiabatic.insulations(), "insulation")):
+        if value not in allowed:
+            raise ParameterError(f"electrical-design.ac.fault.{key}: {value!r} is not one of {', '.join(allowed)}")
+    available = _optional(reader, "available_ka", 0.1, 500)
+    if available is not None and not reader.raw("available_source", ""):
+        raise ParameterError("electrical-design.ac.fault.available_source: required with available_ka")
+    return Fault(reader.number("breaking_capacity_ka", 0.1, 500),
+                 reader.number("clearing_time_s", 0.001, adiabatic.MAX_DURATION_S), material, insulation,
+                 _optional(reader, "let_through_a2s", 1, 1e12), available, reader.raw("available_source", ""))
+
+
 def _optional(root, key, low, high):
     return None if root.raw(key, None) is None else root.number(key, low, high)
 
@@ -129,4 +160,5 @@ def parse(raw):
                  metering.number("ct_margin", 1, 3)),
         root.number("nominal_voltage_v", 100),
         root.section("output_text").data, _transformers(root), _supply_cable(root),
-        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20))
+        _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20),
+        _fault(root))

@@ -101,6 +101,29 @@
    "sources": [
     "https://infosys.beckhoff.com/content/1033/sct3xxx/8245811595.html"
    ]
+  },
+  {
+   "id": "R-085",
+   "date": "2026-12-10",
+   "topic": "Current transformer accuracy limits (third search)",
+   "question": "Limits of ratio error and phase displacement of IEC 61869-2 Tables 201 and 202.",
+   "finding": "The free VDE preview of IEC 61869-2 Ed. 1.0 (19 pages) holds only the contents (Table 201 classes 0.1 to 1, Table 202 classes 0.2S and 0.5S, page 22) and the interpretation sheet ISH1:2022 deals only with the power factor of the test burden. No free text with the values.",
+   "status": "not_found",
+   "sources": [
+    "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec61869-2%7Bed1.0%7Db.pdf",
+    "https://cdn.standards.iteh.ai/samples/105035/52f84ae77a7342deb503f350817f74aa/IEC-61869-2-2012-ISH1-2022.pdf"
+   ]
+  },
+  {
+   "id": "R-087",
+   "date": "2026-12-10",
+   "topic": "Response time of export limitation (third search)",
+   "question": "Response time required of a zero-export control by a grid code.",
+   "finding": "No grid code with a time for export limitation was read: the EU RfG PDFs came back empty; only manufacturer manuals (a 1 s settling time, a 200 ms filter) were seen, which are not requirements.",
+   "status": "not_found",
+   "sources": [
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0631"
+   ]
   }
  ]
 }

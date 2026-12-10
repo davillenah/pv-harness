@@ -1,10 +1,11 @@
 """Texts of the integrated memo that belong to no single part: the general summary of the checks, its verdict and the
 sections whose calculation method the harness does not have yet, which stay open (never taken as met)."""
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
 from pvharness.core import language
-from pvharness.core.formatting import number, table_row
+from pvharness.core.formatting import compact, number, table_row
 from pvharness.core.storage import read_json
 
 
@@ -19,8 +20,18 @@ class Check:
 
 
 # Sections of the memo without a calculation method in the harness yet (backlog CHG-204): their text says so, each one
-# is a row of the summary table and an open matter that stops the issue of the memo.
+# is a row of the summary table and an open matter that stops the issue of the memo. The short-circuit check leaves
+# the list once its data are declared (`electrical-design.ac.fault`).
 OPEN = ("short_circuit", "selectivity", "raceways", "lightning", "communications")
+
+
+def fault_of(results):
+    """The short-circuit study of the AC part, or None while its data are missing."""
+    return results.of("ac").results.fault if results.has("ac") else None
+
+
+def open_topics(results):
+    return tuple(t for t in OPEN if not (t == "short_circuit" and fault_of(results) is not None))
 
 
 def _inverter_checks(solved, marks):
@@ -60,7 +71,51 @@ def _ac_checks(solved, marks):
                   "$I_b \\leq I_n \\leq I_z$", "pass" if study.coordinated else "fail",
                   study.breaker_a / study.cable.ampacity_a),
             Check("ac", "drop", f"{marks['AC_DV_PCT']} %", f"≤ {marks['AC_DV_LIMIT']} %",
-                  "pass" if study.drop_ok else "fail", study.drop_pct / limit)]
+                  "pass" if study.drop_ok else "fail", study.drop_pct / limit),
+            *_fault_checks(solved)]
+
+
+def _fault_checks(solved):
+    fault = solved.results.fault
+    if fault is None:
+        return []
+    icu = min(solved.parameters.fault.breaking_capacity_ka, solved.parameters.protection.short_circuit_ka)
+    section = solved.results.study.cable.section_mm2
+    return [Check("ac", "breaking", f"{number(fault.total_ka, 1)} kA", f"≤ {compact(icu)} kA",
+                  "pass" if fault.breaking_ok else "fail", fault.total_ka / icu),
+            Check("ac", "thermal", f"{number(fault.min_section_mm2, 1)} mm²", f"≤ {compact(section)} mm²",
+                  "pass" if fault.thermal_ok else "fail", fault.min_section_mm2 / section)]
+
+
+def _scientific(value):
+    """A large positive value as mantissa · 10^exponent, in the notation of the memo."""
+    exponent = math.floor(math.log10(value))
+    return f"{number(value / 10 ** exponent, 2)}·10^{exponent}^"
+
+
+def fault_text(results, said):
+    """Text of the short-circuit section once its data are declared."""
+    solved = results.of("ac")
+    fault, data, cable = solved.results.fault, solved.parameters.fault, solved.results.study.cable
+    w = said["fault"]
+    energy = w["energy_declared"] if data.let_through_a2s is not None else w["energy_time"].format(
+        time=compact(data.clearing_time_s))
+    rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---:|:---:|:---:|"]
+    values = (("network", f"$I_{{k,{w['subscripts']['network']}}}$", number(fault.network_ka, 2), "kA"),
+              ("inverters", f"$I_{{k,{w['subscripts']['inverters']}}}$", number(fault.inverters_ka, 2), "kA"),
+              ("total", "$I_{k}$", number(fault.total_ka, 2), "kA"),
+              ("icu", "$I_{cu}$", compact(data.breaking_capacity_ka), "kA"),
+              ("head", f"$I_{{cu,{w['subscripts']['head']}}}$", compact(solved.parameters.protection.short_circuit_ka), "kA"),
+              ("k", "$k$", number(fault.k, 1), "A·s^0,5^/mm²" if language.current() == "es" else "A·s^0.5^/mm²"),
+              ("energy", "$I^2t$", _scientific(fault.let_through_a2s), "A²s"),
+              ("minimum", "$S_{min}$", number(fault.min_section_mm2, 1), "mm²"),
+              ("section", "$S$", compact(cable.section_mm2), "mm²"))
+    rows += [table_row(w["rows"][key], symbol, value, unit) for key, symbol, value, unit in values]
+    return "\n\n".join([w["intro"].format(network=w["basis"][fault.network_basis], source=data.available_source,
+                                           energy=energy, material=w["materials"][data.material],
+                                           insulation=data.insulation),
+                         "\n".join(rows),
+                         w["pass" if fault.breaking_ok and fault.thermal_ok else "fail"]])
 
 
 def _earthing_checks(solved, marks):
@@ -79,20 +134,24 @@ def words():
     return read_json(Path(__file__).parent / f"words.{language.current()}.json")
 
 
-def open_checks(found):
-    return [Check(found["open"][t]["stage"], t, "-", found["open"][t]["limit"], "open") for t in OPEN]
+def open_checks(found, topics=OPEN):
+    return [Check(found["open"][t]["stage"], t, "-", found["open"][t]["limit"], "open") for t in topics]
 
 
-def open_matters():
+def open_matters(topics=OPEN):
     """One open matter per section without a calculation method."""
     found = words()
-    return [found["open_blocker"].format(check=found["open"][t]["check"]) for t in OPEN]
+    return [found["open_blocker"].format(check=found["open"][t]["check"]) for t in topics]
 
 
 class Presenter:
+    topics = OPEN
+    results = None
     def __init__(self, results, part_markers):
         self.words = words()
-        self.checks = checks(results, part_markers) + open_checks(self.words)
+        self.results = results
+        self.topics = open_topics(results)
+        self.checks = checks(results, part_markers) + open_checks(self.words, self.topics)
 
     def _table(self):
         w = self.words
@@ -117,5 +176,7 @@ class Presenter:
             + (w["verdict_open"].format(count=pending) if pending else ""))
 
     def markers(self):
-        opened = {f"OPEN_{topic.upper()}": self.words["open"][topic]["text"] for topic in OPEN}
+        opened = {f"OPEN_{topic.upper()}": self.words["open"][topic]["text"] for topic in self.topics}
+        if "short_circuit" not in self.topics:
+            opened["OPEN_SHORT_CIRCUIT"] = fault_text(self.results, self.words)
         return {"SUMMARY_TABLE": self._table(), "SUMMARY_VERDICT": self._verdict(), **opened}

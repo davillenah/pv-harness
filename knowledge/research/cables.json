@@ -346,6 +346,40 @@
    "sources": [
     "https://cdn.standards.iteh.ai/samples/iec/iec-tr-60909-1-2002/a642d3bf1e29457a9423b9767106a9a9/iec-tr-60909-1-2002.pdf"
    ]
+  },
+  {
+   "id": "R-082",
+   "date": "2026-12-10",
+   "topic": "Adiabatic k factor of conductors (primary text of a handbook)",
+   "question": "What are the k values for I2t <= k2 S2 and the formula of k, with its material constants?",
+   "finding": "ABB SACE Electrical installation handbook Vol. 2 (1SDC010001D0202), clause 2.4, page 70, Table 1 'Values of k for phase conductor' reproduces IEC 60364-4-43 Table 43A with its notes (based on IEC 60724): copper PVC <=300 mm2 70/160 C k=115, PVC >300 mm2 70/140 C k=103, EPR/XLPE 90/250 C k=143, rubber 60/200 C k=141; aluminium 76, 68, 94, 93. Annex D (page 227) gives S = sqrt(I2t)/k and k = sqrt(Qc (B+20)/rho20 ln(1+(thf-thi)/(B+thi))) with copper B 234.5 C, Qc 3.45e-3 J/C mm3, rho20 17.241e-6 ohm mm (constant 226); aluminium 228, 2.5e-3, 28.264e-6 (148). The formula reproduces the tabulated k within 0.5 (checked in tests/unit/test_adiabatic.py). Not read in the standard itself. Used in shared/adiabatic.py.",
+   "status": "secondary",
+   "sources": [
+    "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf"
+   ]
+  },
+  {
+   "id": "R-083",
+   "date": "2026-12-10",
+   "topic": "Network and transformer impedance for a short circuit",
+   "question": "How is the short-circuit impedance of the supply network and of an MV/LV transformer obtained?",
+   "finding": "ABB Technical Application Papers No. 2 'MV/LV transformer substations: theory and examples of short-circuit calculation', pages 3-4: Zknet = c Vnet / (sqrt3 Iknet) or c2 V2net / Sknet, Rknet = 0.1 Xknet, Xknet = 0.995 Zknet; ZTR = V2n2 vk% / (100 SnTR); RTR = PPTR / (3 I2n2); Ik3F = c Vn / (sqrt3 ZTk). The values of the voltage factor c are not given (it refers to IEC 60909); still not found in a primary text (R-079).",
+   "status": "secondary",
+   "sources": [
+    "https://library.e.abb.com/public/2c522f583c884a4fbdf3968e1fdf1481/1SDC007101G0202.pdf"
+   ]
+  },
+  {
+   "id": "R-086",
+   "date": "2026-12-10",
+   "topic": "Conduit fill tables and short-circuit voltage factor (third search)",
+   "question": "Free primary text of NEC Chapter 9 Tables 1 and 4, of Cahier Technique 158 and of the IEC 60909 voltage factor table.",
+   "finding": "The NFPA public ballot file of Code-Making Panel 8 (2019) holds ballot results, not the tables. Cahier Technique 158 is listed on the maker's site but its PDF was not served (an HTML page instead); a school copy refused the connection. The voltage factor c is named in the ABB papers without its values. Raceway fill and selectivity stay open in FV-MC-02.",
+   "status": "not_found",
+   "sources": [
+    "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2019_NEC_P08_SD_BallotFinal.pdf",
+    "https://www.se.com/us/en/download/document/ECT158/"
+   ]
   }
  ]
 }

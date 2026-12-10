@@ -1202,6 +1202,33 @@
       "number",
       "null"
      ]
+    },
+    "fault": {
+     "type": "object",
+     "properties": {
+      "available_ka": {
+       "type": "number"
+      },
+      "available_source": {
+       "type": "string"
+      },
+      "breaking_capacity_ka": {
+       "type": "number"
+      },
+      "clearing_time_s": {
+       "type": "number"
+      },
+      "conductor_material": {
+       "type": "string"
+      },
+      "insulation": {
+       "type": "string"
+      },
+      "let_through_a2s": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false
     }
    },
    "additionalProperties": false,
