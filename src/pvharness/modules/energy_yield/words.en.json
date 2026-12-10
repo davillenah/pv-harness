@@ -79,7 +79,6 @@
     "availability": "The operational unavailability (grid outages and maintenance) and the auxiliary consumption of the inverter and monitoring are open as losses of their own: until they are declared with their source they are part of the other project losses.",
     "bifacial": "The bifacial gain is open until a rear irradiance model (view factor with the albedo, height and pitch of the rows) is added and the bifaciality factor of the module is declared; the production does not include it.",
     "wind": "The monthly mean wind speed is open: the solar resource study does not publish it yet.",
-    "dc_energy": "The monthly energy at the output of the DC field ($E_{dc}$) is open until the model separates the DC losses from the conversion and AC ones.",
     "co2": "The avoided CO₂ emissions are open until the grid emission factor is declared with its official source and year; no typical value is used."
   },
   "open_names": {
@@ -88,7 +87,6 @@
     "availability": "unavailability and auxiliary consumption",
     "bifacial": "bifacial gain",
     "wind": "mean wind speed",
-    "dc_energy": "monthly DC energy",
     "co2": "avoided CO₂ emissions"
   },
   "open_blocker": "Production report, open item: {name}. Its calculation method is missing in the harness (backlog).",
@@ -96,6 +94,27 @@
   "co2": "The avoided CO₂ emissions are the energy produced times the emission factor of the grid it displaces, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: with $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, year {year}), the energy of year 1 ({energy} kWh) avoids {first} t of CO₂ and that accumulated over {years} years ({accumulated} kWh), {total} t.",
   "closed": {
     "lid_quality": "The light-induced degradation ({lid} %) and the loss from the power tolerance of the module ({quality} %), taken from its datasheet ({source}), are deducted in the cascade.",
-    "availability": "The operational unavailability from grid outages and maintenance ({unavailability} %) and the own consumption of the inverters and the monitoring ({auxiliary} %), declared by the project ({source}), are deducted in the cascade."
+    "availability": "The operational unavailability from grid outages and maintenance ({unavailability} %) and the own consumption of the inverters and the monitoring ({auxiliary} %), declared by the project ({source}), are deducted in the cascade.",
+    "bifacial": "The module is monofacial ({source}): its back face is opaque and there is no bifacial gain to consider."
+  },
+  "wind": {
+    "text": "The monthly mean wind speed at the site ({source}) is reported as climate data; the thermal model of the memo does not use it as a variable.",
+    "headers": [
+      "Month",
+      "Mean wind speed [m/s]"
+    ]
+  },
+  "dc_energy": {
+    "text": "The monthly energy at the output of the DC field ($E_{dc}$) is the reference energy of the generator reduced by the thermal loss of the month and by the losses that act before the inverter input (row shading, soiling, mismatch, obstacles, angle of incidence, DC cabling, LID and power tolerance when declared): $E_{dc} = P_{STC} \\cdot H_T \\cdot d \\cdot (1 - L_{therm}) \\cdot \\prod (1 - L_{dc,i})$. Conversion, AC cabling, unavailability, auxiliary consumption, the other losses and clipping act afterwards and lead to the delivered energy $E_{ac}$.",
+    "headers": [
+      "Month",
+      "$E_{dc}$ [kWh]",
+      "$E_{ac}$ [kWh]",
+      "$E_{ac}/E_{dc}$ [%]"
+    ]
+  },
+  "low_light": {
+    "text": "The low irradiance loss is obtained from the declared relative efficiency of the module ({points}; {source}). The irradiance term of the PVGIS model is fitted, $\\eta_{{rel}}(S) = 1 + k_1 \\ln S + k_2 (\\ln S)^2$ with $S = G/1000$ (Huld et al., 2011; Driesse and Stein, SAND2020-3877, eq. 14, without the temperature term, which the thermal loss covers): $k_1$ = {k1}, $k_2$ = {k2} (with a single point only $k_1$ is fitted). The annual loss is $1 - \\sum G\\,\\eta_{{rel}}(G) / \\sum G$ over the hourly irradiance of the plane on the mean day of every month, weighted by the days of the month: {loss} %. It is deducted in the cascade.",
+    "point": "{eta} % at {g} W/m²"
   }
 }

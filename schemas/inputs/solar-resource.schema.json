@@ -121,6 +121,15 @@
     },
     "precipitation_source": {
      "type": "string"
+    },
+    "wind_speed_m_s": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "wind_source": {
+     "type": "string"
     }
    },
    "required": [

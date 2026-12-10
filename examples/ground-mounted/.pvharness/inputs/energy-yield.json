@@ -117,7 +117,8 @@
         "lid": "Degradación inducida por la luz (LID)",
         "quality": "Tolerancia de potencia del módulo",
         "unavailability": "Indisponibilidad (cortes y mantenimiento)",
-        "auxiliary": "Consumo auxiliar"
+        "auxiliary": "Consumo auxiliar",
+        "low_light": "Irradiancia baja"
       },
       "loss_headers": [
         "Pérdida",
@@ -210,7 +211,8 @@
           "lid": "LID",
           "quality": "Tolerancia",
           "unavailability": "Indisponib.",
-          "auxiliary": "Auxiliar"
+          "auxiliary": "Auxiliar",
+          "low_light": "Baja irrad."
         },
         "energy": "Energía [MWh]",
         "monthly_title": "Producción mensual esperada (P50)",
@@ -235,6 +237,17 @@
       "grid_factor_kg_kwh": 0.4,
       "source": "factor inventado del ejemplo, en lugar del oficial de la red",
       "year": 2025
-    }
+    },
+    "low_light": {
+      "points": [
+        [
+          200,
+          96.5
+        ]
+      ],
+      "source": "hoja de datos inventada del ejemplo"
+    },
+    "module_faces": "monofacial",
+    "module_faces_source": "hoja de datos inventada del ejemplo"
   }
 }

@@ -117,11 +117,51 @@ def fixed_losses(parameters, system):
     rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
     found = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
             ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
+            ("low_light", None if getattr(parameters, "low_light", None) is None else
+             low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
             ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
             ("ac", system.ac_loss_pct),
             *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality", "unavailability", "auxiliary")),
             ("other", losses.other_pct))
     return tuple((name, value) for name, value in found if value is not None)
+
+
+# Losses that act before the inverter input: E_dc is the energy at the output of the DC field. The inverter, the AC
+# cables, unavailability, auxiliary consumption and the other losses of the project act after it.
+DC_SIDE = ("rows", "soiling", "mismatch", "obstacles", "incidence", "low_light", "dc", "lid", "quality")
+
+
+def low_light_coefficients(points):
+    """k1, k2 of the irradiance term of the PVGIS model, η_rel(S) = 1 + k1 ln S + k2 (ln S)², S = G / 1000
+    (Huld et al. 2011, as given by Driesse and Stein, SAND2020-3877, eq. 14 with dT = 0), fitted by least squares to
+    the declared points; with one point only k1 is fitted."""
+    x = np.log(np.array([g for g, _ in points]) / 1000)
+    y = np.array([eta / 100 - 1 for _, eta in points])
+    if len(points) == 1:
+        return float(y[0] / x[0]), 0.0
+    k, *_ = np.linalg.lstsq(np.column_stack([x, x * x]), y, rcond=None)
+    return float(k[0]), float(k[1])
+
+
+def low_light_loss(low_light, months, profiles=None):
+    """Annual loss, in %, of the relative efficiency weighted by the hourly irradiance of the plane on the mean day
+    of every month: 1 − Σ G·η_rel(G) / Σ G (the energy of the PVGIS model, P = G/1000 · A · η_nom · η_rel)."""
+    k1, k2 = low_light_coefficients(low_light.points)
+    profiles = profiles or (None,) * len(months)
+    made = total = 0.0
+    for month, profile in zip(months, profiles):
+        g = day_profile(month, profile)
+        g = g[g > 0]
+        s = np.log(g / 1000)
+        made += month["days"] * float((g * (1 + k1 * s + k2 * s * s)).sum())
+        total += month["days"] * float(g.sum())
+    return (1 - made / total) * 100
+
+
+def dc_energy(system, study):
+    """Monthly energy at the output of the DC field: reference energy times the thermal and DC-side losses."""
+    dc = math.prod(1 - value / 100 for key, value in study.fixed_losses if key in DC_SIDE)
+    return tuple(system.kwp * m["HT"] * m["days"] * (1 - t) * dc for m, t in zip(system.months, study.thermal))
 
 
 def peak_limited(system):

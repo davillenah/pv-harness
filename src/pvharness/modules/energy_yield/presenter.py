@@ -6,10 +6,11 @@ from pvharness.core import language
 from pvharness.core.formatting import bold, grouped, number, table_row
 from pvharness.core.storage import read_json
 from pvharness.modules.energy_yield import indicators
+from pvharness.modules.energy_yield.production import domain
 
 # Aspects of the loss chain without a method in the harness yet (backlog CHG-212): each says so in its section and is
 # an open matter that stops the issue of the memo.
-OPEN = ("low_light", "lid_quality", "availability", "bifacial", "wind", "dc_energy", "co2")
+OPEN = ("low_light", "lid_quality", "availability", "bifacial", "wind", "co2")
 
 
 def words():
@@ -19,14 +20,48 @@ def words():
 def open_topics(results):
     """The open aspects of this project: each leaves the list once the data of its method are declared."""
     p = results.of("production").parameters
+    months = results.available.get("solar.monthly", ()) if hasattr(results, "available") else ()
     closed = {"co2": p.emissions is not None, "lid_quality": p.losses.module_declared,
-              "availability": p.losses.operation_declared}
+              "availability": p.losses.operation_declared,
+              "wind": bool(months) and all(m.get("wind") is not None for m in months),
+              "low_light": p.low_light is not None, "bifacial": p.module_faces == "monofacial"}
     return tuple(t for t in OPEN if not closed.get(t, False))
 
 
 def open_matters(results):
     said = words()
     return [said["open_blocker"].format(name=said["open_names"][topic]) for topic in open_topics(results)]
+
+
+def _low_light(said, results):
+    production = results.of("production")
+    declared = production.parameters.low_light
+    k1, k2 = domain.low_light_coefficients(declared.points)
+    loss = dict(production.results.study.fixed_losses)["low_light"]
+    points = ", ".join(said["low_light"]["point"].format(g=number(g, 0), eta=number(eta, 1)) for g, eta in declared.points)
+    return said["low_light"]["text"].format(points=points, source=declared.source, k1=number(k1, 4), k2=number(k2, 4),
+                                            loss=number(loss, 2))
+
+
+def _dc_energy(said, results):
+    """Monthly energy at the output of the DC field next to the AC energy delivered."""
+    production = results.of("production").results
+    dc = domain.dc_energy(production.context.system, production.study)
+    ac = production.study.energy_months
+    table = [table_row(*[bold(h) for h in said["dc_energy"]["headers"]]), "|:---|:---:|:---:|:---:|"]
+    table += [table_row(name, grouped(d), grouped(a), number(100 * a / d, 1)) for name, d, a in zip(said["months"], dc, ac)]
+    table.append(table_row(*(bold(c) for c in (said["year"], grouped(sum(dc)), grouped(sum(ac)),
+                                                number(100 * sum(ac) / sum(dc), 1)))))
+    return said["dc_energy"]["text"] + "\n\n" + "\n".join(table)
+
+
+def _wind(said, results):
+    """Monthly mean wind speed declared in the solar study, with its source."""
+    months, source = results.available["solar.monthly"], results.available.get("solar.summary", {}).get("wind_source", "")
+    table = [table_row(*[bold(h) for h in said["wind"]["headers"]]), "|:---|:---:|"]
+    table += [table_row(name, number(m["wind"], 1)) for name, m in zip(said["months"], months)]
+    table.append(table_row(bold(said["year"]), bold(number(sum(m["wind"] for m in months) / len(months), 1))))
+    return said["wind"]["text"].format(source=source) + "\n\n" + "\n".join(table)
 
 
 def _co2(said, results):
@@ -93,6 +128,13 @@ def markers(results):
     opened = {f"OPEN_{topic.upper()}": said["open"][topic] for topic in topics}
     if "co2" not in topics:
         opened["OPEN_CO2"] = _co2(said, results)
+    if "wind" not in topics:
+        opened["OPEN_WIND"] = _wind(said, results)
+    if "bifacial" not in topics:
+        opened["OPEN_BIFACIAL"] = said["closed"]["bifacial"].format(source=results.of("production").parameters.module_faces_source)
+    if "low_light" not in topics:
+        opened["OPEN_LOW_LIGHT"] = _low_light(said, results)
+    opened["OPEN_DC_ENERGY"] = _dc_energy(said, results)
     losses = results.of("production").parameters.losses
     if "lid_quality" not in topics:
         opened["OPEN_LID_QUALITY"] = said["closed"]["lid_quality"].format(

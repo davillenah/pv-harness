@@ -57,6 +57,13 @@ class Use:
 
 
 @dataclass(frozen=True)
+class LowLight:
+    """Relative efficiency of the module at low irradiance (IEC 61853-1 or datasheet): (W/m², % of the STC one)."""
+    points: tuple
+    source: str
+
+
+@dataclass(frozen=True)
 class Emissions:
     """Emission factor of the grid the energy displaces, from an official source of a given year."""
     factor_kg_kwh: float
@@ -76,6 +83,9 @@ class Parameters:
     text: dict
     variability_source: str = ""  # where the yearly irradiance variability comes from
     emissions: object = None  # Emissions; None: the avoided CO2 stays open
+    low_light: object = None  # LowLight; None: the low irradiance loss stays open
+    module_faces: str = ""  # "monofacial" closes the bifacial gain; "bifacial" or empty keeps it open
+    module_faces_source: str = ""
 
 
 def _demand(use):
@@ -84,6 +94,31 @@ def _demand(use):
     reader = use.section("demand")
     low = reader.number("consumption_low_kw", 0.001)
     return Demand(reader.number("hours_per_year", 1, 8784), low, reader.number("consumption_high_kw", low))
+
+
+def _faces(root):
+    faces = root.text("module_faces", "")
+    if faces not in ("", "monofacial", "bifacial"):
+        raise ParameterError("energy-yield.production.module_faces: monofacial or bifacial")
+    source = root.text("module_faces_source", "")
+    if faces and not source.strip():
+        raise ParameterError("energy-yield.production.module_faces: give its module_faces_source")
+    return faces, source
+
+
+def _low_light(root):
+    if root.raw("low_light", None) is None:
+        return None
+    reader = root.section("low_light")
+    points = reader.raw("points")
+    try:
+        found = tuple((float(g), float(eta)) for g, eta in points)
+    except (TypeError, ValueError) as error:
+        raise ParameterError("energy-yield.production.low_light.points: a list of [irradiance W/m², efficiency %]") from error
+    if not found or len(found) > 4 or any(not 50 <= g < 1000 or not 50 <= eta <= 110 for g, eta in found):
+        raise ParameterError("energy-yield.production.low_light.points: one to four points below 1000 W/m², with the "
+                             "relative efficiency in % of the STC one")
+    return LowLight(found, reader.text("source"))
 
 
 def _emissions(root):
@@ -134,4 +169,4 @@ def parse(raw):
                     report),
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
         root.text("irradiance_database"), root.section("output_text").data,
-        uncertainty.text("variability_source", ""), _emissions(root))
+        uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root))

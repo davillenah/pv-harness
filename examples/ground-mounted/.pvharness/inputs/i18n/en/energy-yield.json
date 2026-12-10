@@ -51,7 +51,8 @@
         "lid": "Light-induced degradation (LID)",
         "quality": "Module power tolerance",
         "unavailability": "Unavailability (outages and maintenance)",
-        "auxiliary": "Auxiliary consumption"
+        "auxiliary": "Auxiliary consumption",
+        "low_light": "Low irradiance"
       },
       "loss_headers": [
         "Loss",
@@ -144,7 +145,8 @@
           "lid": "LID",
           "quality": "Tolerance",
           "unavailability": "Unavailab.",
-          "auxiliary": "Auxiliary"
+          "auxiliary": "Auxiliary",
+          "low_light": "Low irrad."
         },
         "energy": "Energy [MWh]",
         "monthly_title": "Expected monthly production (P50)",
@@ -171,6 +173,10 @@
     "losses": {
       "module_source": "invented datasheet of the example",
       "operation_source": "invented values of the example"
-    }
+    },
+    "low_light": {
+      "source": "invented datasheet of the example"
+    },
+    "module_faces_source": "invented datasheet of the example"
   }
 }

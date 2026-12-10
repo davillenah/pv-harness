@@ -29,7 +29,8 @@
     "planes.loss",
     "planes.monthly_ratio",
     "shading.incidence_loss",
-    "site.longitude"
+    "site.longitude",
+    "solar.summary"
   ],
   "may_omit": [
     "energy.curtailed",

@@ -7,13 +7,15 @@ from pvharness.modules.solar_resource import figures, parameters, pvgis, record,
 from pvharness.modules.solar_resource.presenter import Presenter, words
 
 DAILY = "kWh/m2.day"
-MONTHLY_KEYS = ("delta", "ws", "H", "Hd", "HT", "N", "days", "ta")
+MONTHLY_KEYS = ("delta", "ws", "H", "Hd", "HT", "N", "days", "ta", "wind")
 
 
 def _months(p, results):
     """Monthly rows of the record, with the number of days of each month."""
     data = record.build(p, results)
-    return [dict(row, days=days, ta=ta) for row, days, ta in zip(data["monthly"], data["inputs"]["days_per_month"], p.ambient_c)]
+    wind = p.wind_m_s or (None,) * len(p.ambient_c)
+    return [dict(row, days=days, ta=ta, wind=v) for row, days, ta, v in
+            zip(data["monthly"], data["inputs"]["days_per_month"], p.ambient_c, wind)]
 
 
 def _summary(p, results):
@@ -22,7 +24,8 @@ def _summary(p, results):
     annual, contrast = data["annual"], data["comparison"]
     return dict(ghi_daily=annual["ghi_daily"], poa_daily=annual["poa_daily"], poa_yearly=annual["poa_yearly"],
                 gain_pct=annual["gain_pct"], poa_nasa=contrast["poa_nasa"], poa_annex=contrast["poa_annex"],
-                database=p.meteo["source"], first_year=p.meteo["period_start"], last_year=p.meteo["period_end"])
+                database=p.meteo["source"], first_year=p.meteo["period_start"], last_year=p.meteo["period_end"],
+                wind_source=p.meteo.get("wind_source", ""))
 
 
 class SolarResourceModule(Module):

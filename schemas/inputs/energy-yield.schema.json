@@ -248,6 +248,9 @@
                     },
                     "auxiliary": {
                       "type": "string"
+                    },
+                    "low_light": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -364,6 +367,9 @@
                   "type": "string"
                 },
                 "auxiliary": {
+                  "type": "string"
+                },
+                "low_light": {
                   "type": "string"
                 }
               },
@@ -564,6 +570,30 @@
             }
           },
           "additionalProperties": false
+        },
+        "low_light": {
+          "type": "object",
+          "properties": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "module_faces": {
+          "type": "string"
+        },
+        "module_faces_source": {
+          "type": "string"
         }
       },
       "additionalProperties": false,

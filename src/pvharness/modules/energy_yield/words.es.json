@@ -79,7 +79,6 @@
     "availability": "La indisponibilidad operativa (cortes de red y mantenimiento) y el consumo auxiliar del inversor y del monitoreo quedan abiertos como pérdidas propias: hasta declararse con su fuente forman parte de las otras pérdidas de proyecto.",
     "bifacial": "La ganancia bifacial queda abierta hasta incorporar un modelo de irradiancia posterior (factor de vista con el albedo, la altura y el paso de las filas) y declarar el factor de bifacialidad del módulo; la producción no la incluye.",
     "wind": "La velocidad media mensual del viento queda abierta: el estudio de recurso solar no la publica todavía.",
-    "dc_energy": "La energía mensual a la salida del campo de continua ($E_{dc}$) queda abierta hasta separar en el modelo las pérdidas de continua de las de conversión y de alterna.",
     "co2": "Las emisiones de CO₂ evitadas quedan abiertas hasta declarar el factor de emisión de la red con su fuente oficial y año; no se usa un valor típico."
   },
   "open_names": {
@@ -88,7 +87,6 @@
     "availability": "indisponibilidad y consumo auxiliar",
     "bifacial": "ganancia bifacial",
     "wind": "velocidad media del viento",
-    "dc_energy": "energía mensual de continua",
     "co2": "emisiones de CO₂ evitadas"
   },
   "open_blocker": "Memoria de producción, dato abierto: {name}. Falta su método de cálculo en el harness (backlog).",
@@ -96,6 +94,27 @@
   "co2": "Las emisiones de CO₂ evitadas se obtienen como la energía producida por el factor de emisión de la red que desplaza, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: con $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, año {year}), la energía del año 1 ({energy} kWh) evita {first} t de CO₂ y la acumulada en {years} años ({accumulated} kWh), {total} t.",
   "closed": {
     "lid_quality": "Se descuentan en la cascada la degradación inducida por la luz ({lid} %) y la pérdida por la tolerancia de potencia del módulo ({quality} %), tomadas de su hoja de datos ({source}).",
-    "availability": "Se descuentan en la cascada la indisponibilidad operativa por cortes de red y mantenimiento ({unavailability} %) y el consumo auxiliar de los inversores y del monitoreo ({auxiliary} %), declarados por el proyecto ({source})."
+    "availability": "Se descuentan en la cascada la indisponibilidad operativa por cortes de red y mantenimiento ({unavailability} %) y el consumo auxiliar de los inversores y del monitoreo ({auxiliary} %), declarados por el proyecto ({source}).",
+    "bifacial": "El módulo es monofacial ({source}): su cara posterior es opaca y no hay ganancia bifacial que considerar."
+  },
+  "wind": {
+    "text": "La velocidad media mensual del viento en el sitio ({source}) se informa como dato del clima; el modelo térmico de la memoria no la usa como variable.",
+    "headers": [
+      "Mes",
+      "Velocidad media del viento [m/s]"
+    ]
+  },
+  "dc_energy": {
+    "text": "La energía mensual a la salida del campo de continua ($E_{dc}$) es la energía de referencia del generador afectada por la pérdida térmica del mes y por las pérdidas que actúan antes de la entrada del inversor (sombra entre filas, suciedad, desajuste, obstáculos, ángulo de incidencia, cableado de continua, LID y tolerancia de potencia cuando se declaran): $E_{dc} = P_{STC} \\cdot H_T \\cdot d \\cdot (1 - L_{term}) \\cdot \\prod (1 - L_{dc,i})$. La conversión, el cableado de alterna, la indisponibilidad, el consumo auxiliar, las otras pérdidas y el recorte actúan después y llevan a la energía entregada $E_{ac}$.",
+    "headers": [
+      "Mes",
+      "$E_{dc}$ [kWh]",
+      "$E_{ac}$ [kWh]",
+      "$E_{ac}/E_{dc}$ [%]"
+    ]
+  },
+  "low_light": {
+    "text": "La pérdida por irradiancia baja se obtiene de la eficiencia relativa del módulo declarada ({points}; {source}). Se ajusta el término de irradiancia del modelo de PVGIS, $\\eta_{{rel}}(S) = 1 + k_1 \\ln S + k_2 (\\ln S)^2$ con $S = G/1000$ (Huld et al., 2011; Driesse y Stein, SAND2020-3877, ec. 14, sin el término de temperatura, que se trata en la pérdida térmica): $k_1$ = {k1}, $k_2$ = {k2} (con un solo punto se ajusta solo $k_1$). La pérdida anual es $1 - \\sum G\\,\\eta_{{rel}}(G) / \\sum G$ sobre la irradiancia horaria del plano en el día medio de cada mes, ponderada por los días del mes: {loss} %. Se descuenta en la cascada.",
+    "point": "{eta} % a {g} W/m²"
   }
 }

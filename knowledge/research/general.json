@@ -243,6 +243,32 @@
     "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec62305-2%7Bed3.0%7Db.pdf",
     "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60947-2%7Bed5.0%7Db.pdf"
    ]
+  },
+  {
+   "id": "R-091",
+   "date": "2026-12-10",
+   "topic": "Module efficiency at low irradiance (PVGIS model, primary text)",
+   "question": "Which published model turns the relative efficiency of a module at low irradiance into an energy loss?",
+   "finding": "Driesse and Stein, From IEC 61853 power measurements to PV system simulations, SAND2020-3877, Sandia, April 2020, section 3.3, eq. 14 (p. 18): the PVGIS model (Huld et al. 2011) gives eta_rel(S, dT) = 1 + k1 ln S + k2 (ln S)^2 + k3 dT + k4 dT ln S + k5 dT (ln S)^2 + k6 dT^2, with S = G/1000 and dT = T - 25; the coefficients are an ordinary least squares fit and the model gives eta_rel = 1 at STC. Section 3.1 eq. 5-8: Heydenreich model P(G) = a G^2 + b G ln G + c ln^2 G, temperature applied afterwards. The JRC PVGIS documentation, section 5.2.3, gives the same form with P = G/1000 A eta_nom eta_rel (CSi k1 = -0.017237, other coefficients not read). Energy of the PVGIS model over a set of irradiances is Sum G eta_rel(G): the annual loss 1 - Sum G eta_rel / Sum G is the direct consequence of that power equation; no source gives it as a named loss formula. Not found: IEC 61853-3 weighting formula (sample has no clause text). Search for Heydenreich original paper: not found in readable form.",
+   "status": "verified",
+   "sources": [
+    "https://www.osti.gov/servlets/purl/1615179",
+    "https://joint-research-centre.ec.europa.eu/pvgis-online-tool/getting-started-pvgis/pvgis-data-sources-calculation-methods_en",
+    "https://cdn.standards.iteh.ai/samples/22383/194b5f6387d842738b4924618f76a407/IEC-61853-3-2018.pdf"
+   ]
+  },
+  {
+   "id": "R-092",
+   "date": "2026-12-10",
+   "topic": "Rear irradiance of bifacial modules in rows (primary text)",
+   "question": "Which published method gives the rear irradiance of bifacial modules in fixed-tilt rows?",
+   "finding": "Marion et al., A Practical Irradiance Model for Bifacial PV Modules, 44th IEEE PVSC 2017 (NREL/CP-5J00-67847), read: configuration factors. Ground-reflected on the front, Ir = rho GHI (1 - cos beta)/2 (eq. 1). The row-to-row ground is split in n segments, each shaded or not by the projected row shadow; ground irradiance GRI_n = a (DNI + Icir) + CF_sky Isky (eq. 2), a = cos zenith (times the open fraction of the array when shaded), CF_sky = 1/2 (cos theta_S1 - cos theta_S2) (eq. 3) from the view angles to the rows. Back side BSI = b Fb (DNI + Icir) + Sum_i CF_i F_i I_i over 180 one-degree segments (eq. 4), CF_i = 1/2 [cos(i-1) - cos i] (eq. 5), I_i = Isky, Ihor, rho GRI_n or the light reflected by the next row; F_i angle-of-incidence corrections (Fig. 3). Needs hourly sun position and ground shadow: not implemented yet in FV-MC-03 (CHG-219). Companion detailed model (Hansen et al., PVSC 2017) also read. No simple empirical bifacial gain formula found (IEA PVPS T13-14:2021 executive summary: gain rises with albedo, height and row spacing; no formula). Bifaciality definition in IEC TS 60904-1-2: not read (paid).",
+   "status": "verified",
+   "sources": [
+    "https://www.nrel.gov/docs/fy17osti/68678.pdf",
+    "https://pvpmc.sandia.gov/download/3754",
+    "https://iea-pvps.org/wp-content/uploads/2021/04/IEA-PVPS-T13-14_2021-Bifacial-Photovoltaic-Modules-and-Systems-executive-summary.pdf"
+   ]
   }
  ]
 }

@@ -13,7 +13,8 @@
     "ambient_temperature_source": "Synthetic example data",
     "source": "Synthetic example data",
     "tool": "Synthetic data",
-    "precipitation_source": "Synthetic example data"
+    "precipitation_source": "Synthetic example data",
+    "wind_source": "invented values of the example, standing for the weather station"
   },
   "output_text": {
     "month_short": [

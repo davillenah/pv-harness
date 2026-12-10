@@ -190,3 +190,9 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 `energy-yield.production.emissions` (optional): `grid_factor_kg_kwh` (emission factor of the grid the energy displaces), its official `source` and `year`. FV-MC-03 then gives the avoided CO₂ of year 1 and of the service life as E · f / 1000 t; without it that section stays open. No typical value is used.
 
 `energy-yield.production.losses` (optional pairs): `lid_pct` and `quality_pct` (light-induced degradation and power tolerance loss, from the module datasheet) with `module_source`; `unavailability_pct` and `auxiliary_pct` (outages and maintenance, own consumption) with `operation_source`. A declared pair enters the loss chain and closes its open aspect of FV-MC-03; its labels are required in `output_text.loss_labels` and `output_text.figure.short`.
+
+`energy-yield.production.low_light` (optional): `points`, one to four pairs [irradiance W/m², relative efficiency % of the STC one] below 1000 W/m² (IEC 61853-1 matrix or datasheet), and their `source`. The irradiance term of the PVGIS model, η_rel = 1 + k1 ln S + k2 (ln S)², is fitted to them (one point fits k1 only) and the annual low irradiance loss, 1 − Σ G η_rel / Σ G over the hourly irradiance of the mean days, enters the DC side of the loss chain (R-091). Labels `low_light` are required in `output_text`.
+
+`energy-yield.production.module_faces` (optional): `monofacial` or `bifacial`, with `module_faces_source`. A monofacial module closes the bifacial gain; a bifacial one keeps it open until the rear irradiance model is implemented (CHG-219, R-092).
+
+`solar-resource.meteo.wind_speed_m_s` (optional): twelve monthly mean wind speeds at the site, 0 to 60 m/s, with `wind_source`. FV-MC-03 shows them as climate data; the thermal model does not use them.

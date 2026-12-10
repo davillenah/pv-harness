@@ -183,3 +183,6 @@ Köppen-Geiger classification, daily DNI, sun path chart and the basic wind spee
 
 ## 2026-12-10: FV-MC-02 short-circuit check
 Third research round read in downloaded handbooks (R-082 to R-088). FV-MC-02 now calculates the breaking capacity and the thermal withstand of the feeder when the fault data are declared; selectivity, raceways, lightning and communications stay open (CHG-223).
+
+## 2026-12-10: FV-MC-03 open topics closed
+The low irradiance and bifacial PDFs saved by the researchers were read as text (R-091, R-092). FV-MC-03 now gives the monthly DC field energy next to the AC energy, the monthly wind speed from the solar study, the low irradiance loss fitted to the declared module efficiency with the PVGIS model, and the bifacial gain closed when the module is declared monofacial. The example has no open topic left in FV-MC-03; the Marion rear irradiance model stays in CHG-219.

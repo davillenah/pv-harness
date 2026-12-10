@@ -52,6 +52,7 @@ class Parameters:
     reference: dict
     text: dict
     precipitation_mm: tuple = ()  # monthly mean precipitation; empty: the climate classification stays open
+    wind_m_s: tuple = ()  # monthly mean wind speed at the site; empty: it stays open in the yield memo
 
     @property
     def tilt_key(self):
@@ -108,6 +109,10 @@ def parse(raw):
     if rain and (min(rain) < 0 or not meteo.text("precipitation_source", "").strip()):
         raise ParameterError("solar-resource.meteo.precipitation_mm: give twelve values of zero or more, with their "
                              "precipitation_source")
+    wind = () if meteo.raw("wind_speed_m_s", None) is None else monthly("wind_speed_m_s")
+    if wind and (min(wind) < 0 or max(wind) > 60 or not meteo.text("wind_source", "").strip()):
+        raise ParameterError("solar-resource.meteo.wind_speed_m_s: give twelve values from 0 to 60 m/s, with their "
+                             "wind_source")
     return Parameters(
         latitude=float(location.number("latitude", -66, 66)),
         longitude=float(location.number("longitude", -180, 180)),
@@ -120,4 +125,4 @@ def parse(raw):
         pvgis=Settings(pvgis.text("endpoint"), pvgis.text("database")),
         method=_method(root.section("method")),
         project=root.section("project").data, location=location.data, array=array.data, meteo=meteo.data,
-        reference=root.section("reference_case").data, text=root.section("output_text").data, precipitation_mm=rain)
+        reference=root.section("reference_case").data, text=root.section("output_text").data, precipitation_mm=rain, wind_m_s=wind)
