@@ -192,6 +192,8 @@ The results do not consider electrical mismatch effects under partial shading; t
 
 ![Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@](./assets/sun_path.png)
 
+![Sun path seen from the generator (zenith at the centre, horizon at the rim, North up) and sectors of the sky hidden by @@OBSTACLES@@ up to the elevation of their top at the design height](./assets/horizon_polar.png)
+
 ![Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules](./assets/loss_vs_height.png)
 
 ![Summary of geometric and shading losses](./assets/loss_summary.png)

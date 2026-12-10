@@ -12,6 +12,12 @@ The most affected modules are the first ones at the @@SECTOR@@; the shadow occur
 Figure 3. Sun path at the solstices and equinox, and azimuth sectors occupied by @@OBSTACLES@@.
 :::
 
+![Sun path seen from the generator (zenith at the centre, horizon at the rim, North up) and sectors of the sky hidden by @@OBSTACLES@@ up to the elevation of their top at the design height](./assets/horizon_polar.png){ width=65% }
+
+::: {custom-style="Anexo"}
+Figure 3. Sun path seen from the generator (zenith at the centre, horizon at the rim, North up) and sectors of the sky hidden by @@OBSTACLES@@ up to the elevation of their top at the design height.
+:::
+
 ![Annual energy loss according to the height of the top of @@OBSTACLES@@ above the modules](./assets/loss_vs_height.png){ width=70% }
 
 ::: {custom-style="Anexo"}

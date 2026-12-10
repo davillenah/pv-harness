@@ -202,6 +202,8 @@ Los resultados no consideran los efectos de desajuste eléctrico por sombreado p
 
 ![Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@](./assets/sun_path.png)
 
+![Trayectoria solar vista desde el generador (cenit al centro, horizonte en el borde, Norte arriba) y sectores del cielo que ocultan @@OBSTACLES@@ hasta la elevación de su tope a la altura de diseño](./assets/horizon_polar.png)
+
 ![Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos](./assets/loss_vs_height.png)
 
 ![Resumen de las pérdidas geométricas y por sombras](./assets/loss_summary.png)

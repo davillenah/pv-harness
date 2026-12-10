@@ -249,7 +249,7 @@ La duración teórica del día constituye un parámetro fundamental para la esti
 
 La trayectoria aparente del Sol se representa en la carta solar de la Figura @@FIG_SUN_PATH@@: para el día medio de cada mes, la altura solar $\alpha_s = \arcsin(\cos\theta_z)$ en función del acimut medido desde el Norte geográfico, con las líneas de igual hora solar $(\omega = 15^\circ\,(h - 12))$. La línea discontinua indica el acimut del plano adoptado.
 
-![](./assets/sun_path.png){ width=85% }
+![](./assets/sun_path_chart.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figura @@FIG_SUN_PATH@@. Carta solar del emplazamiento: trayectoria del Sol en el día medio de cada mes y líneas de hora solar.

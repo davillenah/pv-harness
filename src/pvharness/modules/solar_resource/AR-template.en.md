@@ -243,7 +243,7 @@ The theoretical day length is a fundamental parameter for estimating the solar e
 
 The apparent path of the Sun is shown in the sun path chart of Figure @@FIG_SUN_PATH@@: for the mean day of each month, the solar altitude $\alpha_s = \arcsin(\cos\theta_z)$ against the azimuth measured from geographic North, with the lines of equal solar hour $(\omega = 15^\circ\,(h - 12))$. The dashed line marks the azimuth of the adopted plane.
 
-![](./assets/sun_path.png){ width=85% }
+![](./assets/sun_path_chart.png){ width=85% }
 
 ::: {custom-style="Anexo"}
 Figure @@FIG_SUN_PATH@@. Sun path chart of the site: path of the Sun on the mean day of each month and lines of solar hour.

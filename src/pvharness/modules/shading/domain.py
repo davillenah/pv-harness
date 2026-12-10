@@ -89,6 +89,29 @@ def height_result(parameters, site, days, height):
                         tuple(float(lost[g].sum() / (available * len(g)) * 100) for g in groups))
 
 
+@dataclass(frozen=True)
+class Horizon:
+    """Sector of the sky an obstacle hides, seen from the centre of the generator."""
+    name: str
+    azimuth_deg: float  # from North, clockwise
+    half_width_deg: float
+    elevation_deg: float  # of its top, at its nearest point
+
+
+def obstacle_horizon(obstacles, positions, height):
+    """Sector hidden by each obstacle (a vertical cylinder whose top is `height` above the modules), seen from the
+    centre of the modules: azimuth of its axis, half width asin(r/d) and elevation atan(h / (d − r))."""
+    centre = np.asarray(positions, dtype=float).mean(axis=0)
+    found = []
+    for obstacle in obstacles:
+        east, north = obstacle.x_m - centre[0], obstacle.y_m - centre[1]
+        distance = math.hypot(east, north)
+        half = 90.0 if distance <= obstacle.radius_m else math.degrees(math.asin(obstacle.radius_m / distance))
+        elevation = 90.0 if distance <= obstacle.radius_m else math.degrees(math.atan2(height, distance - obstacle.radius_m))
+        found.append(Horizon(obstacle.name, math.degrees(math.atan2(east, north)) % 360, half, elevation))
+    return tuple(found)
+
+
 def clear_distance(height, elevation_deg):
     return height / math.tan(math.radians(elevation_deg))
 

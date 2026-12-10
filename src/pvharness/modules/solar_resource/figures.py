@@ -32,7 +32,7 @@ def draw(parameters, study, directory):
             _disc(parameters, study, directory / "irradiation_disc.png", shown),
             _azimuth(parameters.plane.azimuth, directory / "azimuth_plane.png", labels),
             _sequence(directory / "solar_sequence.png", labels),
-            _sun_path(parameters, directory / "sun_path.png", labels)]
+            _sun_path(parameters, directory / "sun_path_chart.png", labels)]
 
 
 def _sun_positions(latitude, day_number, hour_angles):

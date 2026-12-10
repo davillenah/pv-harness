@@ -12,6 +12,12 @@ Los módulos más afectados son los primeros del @@SECTOR@@; la sombra se produc
 Figura 3. Trayectoria solar en los solsticios y en el equinoccio, y sectores de acimut ocupados por @@OBSTACLES@@.
 :::
 
+![Trayectoria solar vista desde el generador (cenit al centro, horizonte en el borde, Norte arriba) y sectores del cielo que ocultan @@OBSTACLES@@ hasta la elevación de su tope a la altura de diseño](./assets/horizon_polar.png){ width=65% }
+
+::: {custom-style="Anexo"}
+Figura 3. Trayectoria solar vista desde el generador (cenit al centro, horizonte en el borde, Norte arriba) y sectores del cielo que ocultan @@OBSTACLES@@ hasta la elevación de su tope a la altura de diseño.
+:::
+
 ![Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ sobre los módulos](./assets/loss_vs_height.png){ width=70% }
 
 ::: {custom-style="Anexo"}
