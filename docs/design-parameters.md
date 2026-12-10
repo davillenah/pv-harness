@@ -182,3 +182,5 @@ Horizontal single-axis trackers on flat ground (installation mounting `tracker`)
 | `hours` | h | solar hours from noon for the rotation table (default -6 to 6) |
 
 Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio of the irradiation on the tracker to that on the reference plane (`planes.loss`, `planes.monthly_ratio`) and the motion record `tracker.tracking`, which the inverter study uses to follow the moving plane. Not covered: vertical-axis and dual-axis trackers (no verified spacing criterion), residual diffuse shade, loads and foundation.
+
+`energy-yield.production.emissions` (optional): `grid_factor_kg_kwh` (emission factor of the grid the energy displaces), its official `source` and `year`. FV-MC-03 then gives the avoided CO₂ of year 1 and of the service life as E · f / 1000 t; without it that section stays open. No typical value is used.

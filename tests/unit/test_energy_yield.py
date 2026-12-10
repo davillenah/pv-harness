@@ -107,7 +107,8 @@ class ExampleTest(unittest.TestCase):
                 self.assertNotIn("@@", text)
                 for part in parts:
                     self.assertIn(part, text)
-                self.assertEqual(len([b for b in report.blockers if "harness" in b]), len(presenter.OPEN))
+                # the example declares the grid emission factor: the avoided CO2 is calculated, not open
+                self.assertEqual(len([b for b in report.blockers if "harness" in b]), len(presenter.OPEN) - 1)
                 self.assertEqual(len([b for b in report.blockers if re.search("obstac|obstác", b)]), 1)
 
     def test_a_pitched_roof_has_no_rows_and_says_so(self):

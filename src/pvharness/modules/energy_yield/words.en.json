@@ -92,5 +92,6 @@
     "co2": "avoided CO₂ emissions"
   },
   "open_blocker": "Production report, open item: {name}. Its calculation method is missing in the harness (backlog).",
-  "open_summary": "{count} aspects of the model remain open ({names}); the report cannot be issued while they are."
+  "open_summary": "{count} aspects of the model remain open ({names}); the report cannot be issued while they are.",
+  "co2": "The avoided CO₂ emissions are the energy produced times the emission factor of the grid it displaces, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: with $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, year {year}), the energy of year 1 ({energy} kWh) avoids {first} t of CO₂ and that accumulated over {years} years ({accumulated} kWh), {total} t."
 }

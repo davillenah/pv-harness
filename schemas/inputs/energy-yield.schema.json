@@ -507,6 +507,21 @@
             "usage_hours",
             "windows_h"
           ]
+        },
+        "emissions": {
+          "type": "object",
+          "properties": {
+            "grid_factor_kg_kwh": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string"
+            },
+            "year": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,

@@ -43,6 +43,14 @@ class Use:
 
 
 @dataclass(frozen=True)
+class Emissions:
+    """Emission factor of the grid the energy displaces, from an official source of a given year."""
+    factor_kg_kwh: float
+    source: str
+    year: int
+
+
+@dataclass(frozen=True)
 class Parameters:
     losses: Losses
     thermal: Thermal
@@ -53,6 +61,7 @@ class Parameters:
     irradiance_database: str
     text: dict
     variability_source: str = ""  # where the yearly irradiance variability comes from
+    emissions: object = None  # Emissions; None: the avoided CO2 stays open
 
 
 def _demand(use):
@@ -61,6 +70,14 @@ def _demand(use):
     reader = use.section("demand")
     low = reader.number("consumption_low_kw", 0.001)
     return Demand(reader.number("hours_per_year", 1, 8784), low, reader.number("consumption_high_kw", low))
+
+
+def _emissions(root):
+    if root.raw("emissions", None) is None:
+        return None
+    reader = root.section("emissions")
+    return Emissions(reader.number("grid_factor_kg_kwh", 0.001, 2), reader.text("source"),
+                     reader.integer("year", 1990, 2100))
 
 
 def parse(raw):
@@ -88,4 +105,4 @@ def parse(raw):
                     report),
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
         root.text("irradiance_database"), root.section("output_text").data,
-        uncertainty.text("variability_source", ""))
+        uncertainty.text("variability_source", ""), _emissions(root))

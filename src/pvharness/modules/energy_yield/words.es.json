@@ -92,5 +92,6 @@
     "co2": "emisiones de CO₂ evitadas"
   },
   "open_blocker": "Memoria de producción, dato abierto: {name}. Falta su método de cálculo en el harness (backlog).",
-  "open_summary": "Quedan abiertos {count} aspectos del modelo ({names}); la memoria no puede emitirse mientras lo estén."
+  "open_summary": "Quedan abiertos {count} aspectos del modelo ({names}); la memoria no puede emitirse mientras lo estén.",
+  "co2": "Las emisiones de CO₂ evitadas se obtienen como la energía producida por el factor de emisión de la red que desplaza, $CO_2 = E \\cdot f_{{em}} / 1000$ [t]: con $f_{{em}}$ = {factor} kg CO₂/kWh ({source}, año {year}), la energía del año 1 ({energy} kWh) evita {first} t de CO₂ y la acumulada en {years} años ({accumulated} kWh), {total} t."
 }

@@ -48,7 +48,7 @@ class EnergyYieldModule(CompositeModule):
                 memo_figures.rows(field, said, directory)]
 
     def memo_blockers(self, p, results):
-        return presenter.open_matters()
+        return presenter.open_matters(results)
 
     def blockers(self, p, results):
         """The production part already says when obstacles are not evaluated: the site part does not repeat it."""

@@ -156,6 +156,9 @@
         "used": "Energy used [%]",
         "used_title": "Use of the energy"
       }
+    },
+    "emissions": {
+      "source": "invented factor of the example, standing for the official one of the grid"
     }
   }
 }

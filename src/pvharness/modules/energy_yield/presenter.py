@@ -3,7 +3,7 @@ the losses come from, the parts that did not run and the aspects of the model th
 from pathlib import Path
 
 from pvharness.core import language
-from pvharness.core.formatting import bold, number, table_row
+from pvharness.core.formatting import bold, grouped, number, table_row
 from pvharness.core.storage import read_json
 from pvharness.modules.energy_yield import indicators
 
@@ -16,9 +16,26 @@ def words():
     return read_json(Path(__file__).parent / f"words.{language.current()}.json")
 
 
-def open_matters():
+def open_topics(results):
+    """The open aspects of this project: the avoided CO2 is calculated once the grid emission factor is declared."""
+    declared = results.of("production").parameters.emissions is not None
+    return tuple(t for t in OPEN if not (t == "co2" and declared))
+
+
+def open_matters(results):
     said = words()
-    return [said["open_blocker"].format(name=said["open_names"][topic]) for topic in OPEN]
+    return [said["open_blocker"].format(name=said["open_names"][topic]) for topic in open_topics(results)]
+
+
+def _co2(said, results):
+    """Avoided emissions: energy times the emission factor of the grid (E · f / 1000, in t)."""
+    production = results.of("production")
+    study, factor = production.results.study, production.parameters.emissions
+    years = production.parameters.degradation.years
+    return said["co2"].format(factor=number(factor.factor_kg_kwh, 3), source=factor.source, year=factor.year,
+                              energy=grouped(study.energy), first=number(study.energy * factor.factor_kg_kwh / 1000, 1),
+                              years=years, accumulated=grouped(study.accumulated),
+                              total=grouped(study.accumulated * factor.factor_kg_kwh / 1000))
 
 
 def absent(name, available):
@@ -70,7 +87,10 @@ def markers(results):
     said = words()
     months = results.available["solar.monthly"]
     found = monthly_indicators(results)
-    opened = {f"OPEN_{topic.upper()}": said["open"][topic] for topic in OPEN}
+    topics = open_topics(results)
+    opened = {f"OPEN_{topic.upper()}": said["open"][topic] for topic in topics}
+    if "co2" not in topics:
+        opened["OPEN_CO2"] = _co2(said, results)
     return {"MEMO_RESOURCE_TABLE": _resource_table(said, months),
             "MEMO_TRANSPOSITION_GAIN": number(indicators.transposition_gain_pct(months), 1),
             "MEMO_INDICATOR_TABLE": _indicator_table(said, found),
@@ -81,4 +101,4 @@ def markers(results):
             "MEMO_LONGITUDE": number(results.available["site.longitude"], 2) if "site.longitude" in results.available else "–",
             "MEMO_ALBEDO": number(results.available["array.albedo"], 2),
             "MEMO_OPEN_SUMMARY": said["open_summary"].format(
-                count=len(OPEN), names=", ".join(said["open_names"][t] for t in OPEN)), **opened}
+                count=len(topics), names=", ".join(said["open_names"][t] for t in topics)), **opened}
