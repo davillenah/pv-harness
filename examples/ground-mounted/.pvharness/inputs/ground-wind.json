@@ -16,5 +16,22 @@
     "row_opening_m": 0.1,
     "support_blockage_pct": 3,
     "source": "valores ficticios del proyecto de ejemplo; en un proyecto real, planos y catálogo del proveedor de la estructura"
+  },
+  "profile": {
+    "name": "Correa C 80 × 40 × 2 mm de acero galvanizado",
+    "section_modulus_cm3": 8.5,
+    "shear_area_cm2": 3.2,
+    "inertia_cm4": 34.0,
+    "yield_mpa": 250,
+    "elastic_modulus_mpa": 200000,
+    "partial_factor": 1.0,
+    "deflection_ratio": 200,
+    "per_row": 2,
+    "source": "valores ficticios del proyecto de ejemplo; en un proyecto real, catálogo del perfil y reglamento del material"
+  },
+  "clamps": {
+    "per_module": 4,
+    "capacity_kn": 3.0,
+    "source": "valor ficticio del proyecto de ejemplo; en un proyecto real, ensayo certificado del fabricante de la grapa"
   }
 }

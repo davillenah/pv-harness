@@ -73,6 +73,57 @@
     "support_spacing_m"
    ],
    "additionalProperties": false
+  },
+  "profile": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "section_modulus_cm3": {
+     "type": "number"
+    },
+    "shear_area_cm2": {
+     "type": "number"
+    },
+    "inertia_cm4": {
+     "type": "number"
+    },
+    "yield_mpa": {
+     "type": "number"
+    },
+    "elastic_modulus_mpa": {
+     "type": "number"
+    },
+    "partial_factor": {
+     "type": "number"
+    },
+    "deflection_ratio": {
+     "type": "number"
+    },
+    "per_row": {
+     "type": "integer"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "clamps": {
+   "type": "object",
+   "properties": {
+    "per_module": {
+     "type": "integer"
+    },
+    "capacity_kn": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
   }
  },
  "required": [

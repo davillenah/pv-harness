@@ -167,6 +167,48 @@ def element(name, area, g, qh_pa, ns, factor, dead_kpa, snow_kpa):
     return Element(name, area, gcn, gcm, fn, mc, combinations(dead_kpa, snow_kpa, wind_kpa, g.tilt_deg))
 
 
+@dataclass(frozen=True)
+class ProfileCheck:
+    line_kn_m: float  # design line load, strength combinations
+    service_kn_m: float  # characteristic line load for the deflection
+    moment_knm: float
+    shear_kn: float
+    moment_rd_knm: float
+    shear_rd_kn: float
+    deflection_mm: float
+    deflection_limit_mm: float
+
+    @property
+    def ok(self):
+        return (self.moment_knm <= self.moment_rd_knm and self.shear_kn <= self.shear_rd_kn
+                and self.deflection_mm <= self.deflection_limit_mm)
+
+
+def profile_check(profile, span_m, chord_m, design_kpa, service_kpa):
+    """Simply supported span between two supports, the safe side of a continuous rail: M = w L² / 8, V = w L / 2,
+    δ = 5 w L⁴ / (384 E I); resistances M_Rd = W fy / γM0 and V_Rd = Av (fy / √3) / γM0 (EN 1993-1-1 6.2.5 and 6.2.6,
+    secondary source R-048). The line load is the plane pressure over the chord shared by the profiles of a row."""
+    width = chord_m / profile.per_row
+    w, ws = design_kpa * width, service_kpa * width
+    moment_rd = profile.section_modulus_cm3 * 1e-6 * profile.yield_mpa * 1e3 / profile.partial_factor
+    shear_rd = profile.shear_area_cm2 * 1e-4 * profile.yield_mpa * 1e3 / math.sqrt(3) / profile.partial_factor
+    deflection = 5 * ws * span_m ** 4 / (384 * profile.elastic_modulus_mpa * 1e3 * profile.inertia_cm4 * 1e-8) * 1000
+    return ProfileCheck(w, ws, w * span_m ** 2 / 8, w * span_m / 2, moment_rd, shear_rd, deflection,
+                        span_m * 1000 / profile.deflection_ratio)
+
+
+def service_pressure(dead_kpa, snow_kpa, wind_kpa, tilt_deg):
+    """Largest characteristic normal pressure, either sign: D + W, D − W and D + S."""
+    c = math.cos(math.radians(tilt_deg))
+    dead = dead_kpa * c
+    return max(abs(dead + wind_kpa), abs(dead - wind_kpa), dead + snow_kpa * c * c)
+
+
+def clamp_tension(module_area_m2, suction_kpa, clamps):
+    """Net suction on one module shared equally by its clamps (equilibrium; R-049)."""
+    return suction_kpa * module_area_m2 / clamps
+
+
 def run(climate, g, dynamics, loads, elements):
     """climate: speed_m_s, exposure, kzt, kd, altitude_m; dynamics: frequency_hz, damping; loads: dead_kpa, snow_kpa;
     elements: (name, area m²)."""

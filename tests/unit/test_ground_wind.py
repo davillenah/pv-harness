@@ -95,3 +95,21 @@ class AbsentUnlessTest(unittest.TestCase):
             (build / "ground-wind" / documents.MARKERS_FILE).write_text("{}", encoding="utf-8")
             self.assertEqual(documents._absent_text(entry, build), "")
             self.assertEqual(documents._absent_text("plain", build), "plain")
+
+
+class ProfileAndClampTest(unittest.TestCase):
+    def test_simple_span_bending_shear_and_deflection(self):
+        profile = parameters.Profile("C", 8.5, 3.2, 34.0, 250, 200000, 1.0, 200, 2, "catalogue")
+        c = domain.profile_check(profile, 2.5, 1.9, 2.0, 1.0)
+        w = 2.0 * 0.95
+        self.assertAlmostEqual(c.moment_knm, w * 2.5 ** 2 / 8)
+        self.assertAlmostEqual(c.shear_kn, w * 2.5 / 2)
+        self.assertAlmostEqual(c.moment_rd_knm, 8.5e-6 * 250e3)
+        self.assertAlmostEqual(c.shear_rd_kn, 3.2e-4 * 250e3 / math.sqrt(3))
+        self.assertAlmostEqual(c.deflection_mm, 5 * 0.95 * 2.5 ** 4 / (384 * 2e8 * 34e-8) * 1000)
+        self.assertAlmostEqual(c.deflection_limit_mm, 12.5)
+
+    def test_service_pressure_and_clamp_tension(self):
+        c = math.cos(math.radians(30))
+        self.assertAlmostEqual(domain.service_pressure(0.2, 1.0, 1.5, 30), 0.2 * c + 1.5)
+        self.assertAlmostEqual(domain.clamp_tension(2.0, 3.0, 4), 1.5)

@@ -29,7 +29,7 @@ def module_check(results):
                 down_ok=None if front is None else down <= front, up_ok=None if rear is None else up <= rear)
 
 
-def open_matters(results):
+def open_matters(results, p=None):
     w, found = words()["open"], []
     failed = [limit for limit in results.study.limits if not limit.ok]
     if failed:
@@ -41,7 +41,41 @@ def open_matters(results):
         found.append(w["module"])
     if check["down_ok"] is None or check["up_ok"] is None:
         found.append(w["test_loads"])
+    if results.profile is not None and not results.profile.ok:
+        found.append(w["profile"])
+    if p is not None and p.clamps is not None and results.clamp_kn > p.clamps.capacity_kn:
+        found.append(w["clamps"])
     return found
+
+
+def _remaining(p, results, w):
+    """The checks that still have no data or no method, named in the combinations section."""
+    keys = [k for k, declared in (("profile", p.profile), ("clamps", p.clamps)) if declared is None] + ["foundations"]
+    names = [w["remaining"]["names"][k] for k in keys]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + w["remaining"]["and"] + names[-1]
+    return w["remaining"]["text_one" if len(names) == 1 else "text"].format(items=joined)
+
+
+def _profile(p, results, w):
+    c, said = results.profile, w["profile"]
+    if c is None:
+        return ""
+    verdict = lambda ok: said["ok"] if ok else said["not_ok"]
+    return said["text"].format(name=p.profile.name, source=p.profile.source, span=number(p.structure.support_spacing_m, 2),
+                               per_row=p.profile.per_row, w=number(c.line_kn_m, 3), ws=number(c.service_kn_m, 3),
+                               m=number(c.moment_knm, 3), mrd=number(c.moment_rd_knm, 3), v=number(c.shear_kn, 3),
+                               vrd=number(c.shear_rd_kn, 3), d=number(c.deflection_mm, 1), dlim=number(c.deflection_limit_mm, 1),
+                               ratio=compact(p.profile.deflection_ratio), m_ok=verdict(c.moment_knm <= c.moment_rd_knm),
+                               v_ok=verdict(c.shear_kn <= c.shear_rd_kn), d_ok=verdict(c.deflection_mm <= c.deflection_limit_mm))
+
+
+def _clamps(p, results, w):
+    if results.clamp_kn is None:
+        return ""
+    said = w["clamps"]
+    ok = results.clamp_kn <= p.clamps.capacity_kn
+    return said["text"].format(n=p.clamps.per_module, t=number(results.clamp_kn, 3), cap=number(p.clamps.capacity_kn, 3),
+                               source=p.clamps.source, ok=said["ok"] if ok else said["not_ok"])
 
 
 def _inputs(p, results, w):
@@ -122,7 +156,7 @@ def _support(results, w):
 def markers(p, results):
     w = words()
     s = results.study
-    open_list = open_matters(results)
+    open_list = open_matters(results, p)
     dead = w["dead"].format(module=number(results.module_kpa, 3), structure=number(p.structure.dead_load_kpa, 3),
                             total=number(s.dead_kpa, 3), source=p.structure.source)
     snow = (w["snow"].format(snow=number(s.snow_kpa, 3)) if results.snow_known else w["open"]["snow"])
@@ -135,6 +169,7 @@ def markers(p, results):
         "TABLE_COEFFICIENTS": _coefficients(results, w), "DEAD": dead, "SNOW": snow,
         "TABLE_COMBINATIONS": _combinations(results, w), "MODULE_CHECK": _module(results, w),
         "SUPPORT": _support(results, w), "REFERENCES": w["references"],
+        "PROFILE": _profile(p, results, w), "CLAMPS": _clamps(p, results, w), "REMAINING": _remaining(p, results, w),
         "OPEN_MATTERS": "\n".join(f"- {m}" for m in open_list) if open_list else w["none"],
         "CONCLUSION": w["conclusion_open" if open_list else "conclusion_closed"],
     }

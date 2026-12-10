@@ -1,5 +1,5 @@
 """Plugin facade of the wind study of a ground mounted fixed tilt array."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
@@ -28,6 +28,8 @@ class Results:
     front_design_kpa: object  # module test loads divided by the safety factor of the design basis
     rear_design_kpa: object
     safety_factor: float
+    profile: object = None  # domain.ProfileCheck when the profile is declared
+    clamp_kn: object = None  # tension of one clamp when the clamps are declared
 
 
 def _value(check, key):
@@ -62,8 +64,19 @@ class GroundWindModule(Module):
         factor = r["design.conditions"]["load_safety_factor"]
         mechanical = r["pv_module.mechanical"]
         design = lambda key: None if mechanical.get(key) is None else mechanical[key] / factor / 1000
-        return Results(study, geometry, frequency is not None, snow is not None, module_kpa,
-                       design("front_test_load_pa"), design("rear_test_load_pa"), factor)
+        support = study.elements[1]
+        profile = None
+        if p.profile is not None:
+            design_kpa = max(abs(v) for pair in support.combinations_kpa.values() for v in pair)
+            wind_kpa = study.qh_pa * sum(support.gcn[2]) / 1000
+            service = domain.service_pressure(dead, study.snow_kpa, wind_kpa, geometry.tilt_deg)
+            profile = domain.profile_check(p.profile, p.structure.support_spacing_m, geometry.chord_m, design_kpa, service)
+        results = Results(study, geometry, frequency is not None, snow is not None, module_kpa,
+                          design("front_test_load_pa"), design("rear_test_load_pa"), factor, profile)
+        if p.clamps is not None:
+            suction = presenter.module_check(results)["up_kpa"]
+            results = replace(results, clamp_kn=domain.clamp_tension(area, suction, p.clamps.per_module))
+        return results
 
     def outputs(self, p, results):
         s = results.study
@@ -81,4 +94,4 @@ class GroundWindModule(Module):
         return presenter.record(results)
 
     def blockers(self, p, results):
-        return presenter.open_matters(results)
+        return presenter.open_matters(results, p)

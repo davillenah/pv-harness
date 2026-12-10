@@ -95,9 +95,31 @@
     "scope": "Acción del viento sobre el generador: la geometría no cumple las condiciones del artículo 4.5.5 ({limits}); hace falta un estudio específico (túnel de viento o reglamento aplicable).",
     "snow": "Combinaciones de carga: falta la carga de nieve de diseño del sitio (memoria de cargas del sitio).",
     "module": "Resistencia del módulo al viento: la presión de diseño supera la carga de diseño del módulo; hace falta otro módulo, otra fijación certificada o otra geometría.",
-    "test_loads": "Resistencia del módulo al viento: faltan las cargas de ensayo del módulo en su hoja de datos."
+    "test_loads": "Resistencia del módulo al viento: faltan las cargas de ensayo del módulo en su hoja de datos.",
+    "profile": "Perfil soporte: no cumple alguna de las verificaciones de flexión, corte o flecha.",
+    "clamps": "Grapas: la tracción supera su capacidad certificada."
   },
   "conclusion_open": "La acción del viento y las combinaciones de carga dejan asuntos abiertos, listados arriba.",
   "conclusion_closed": "La acción del viento se calcula con el artículo 4.5.5 del CIRSOC 102-2025 y las combinaciones de resistencia del apéndice B quedan definidas para los soportes, las fundaciones y la verificación de los perfiles.",
-  "references": "Reglamento CIRSOC 102-2025, Reglamento argentino de acción del viento sobre las construcciones (INTI): ecuación 1.13-1, tablas 1.9-1, 1.12-1 y 1.13-1, artículo 4.5.5, figuras 4.5-9 a 4.5-11 y apéndice B."
+  "references": "Reglamento CIRSOC 102-2025, Reglamento argentino de acción del viento sobre las construcciones (INTI): ecuación 1.13-1, tablas 1.9-1, 1.12-1 y 1.13-1, artículo 4.5.5, figuras 4.5-9 a 4.5-11 y apéndice B.",
+  "profile": {
+    "text": "El perfil soporte ({name}; {source}) se verifica como un vano simplemente apoyado de {span} m entre soportes, del lado seguro frente a una correa continua, con la presión del plano repartida entre los {per_row} perfiles de la fila. Con la mayor presión de las combinaciones de resistencia, $w$ = {w} kN/m: $M = w L^2/8$ = {m} kN·m frente a $M_{{Rd}} = W f_y/\\gamma_{{M0}}$ = {mrd} kN·m ({m_ok}); $V = w L/2$ = {v} kN frente a $V_{{Rd}} = A_v (f_y/\\sqrt{{3}})/\\gamma_{{M0}}$ = {vrd} kN ({v_ok}). Con la mayor carga característica, $w_k$ = {ws} kN/m, la flecha $\\delta = 5 w_k L^4/(384 E I)$ = {d} mm frente a L/{ratio} = {dlim} mm ({d_ok}). Las resistencias son las de EN 1993-1-1, 6.2.5 y 6.2.6, tomadas de una fuente secundaria (R-048): deben confirmarse con el reglamento del material adoptado (CIRSOC 301 para el acero).",
+    "ok": "cumple",
+    "not_ok": "no cumple"
+  },
+  "clamps": {
+    "text": "Cada módulo se fija con {n} grapas: la mayor succión neta de diseño sobre el módulo, repartida por igual, da {t} kN por grapa frente a la capacidad certificada de {cap} kN ({source}): {ok}.",
+    "ok": "cumple",
+    "not_ok": "no cumple"
+  },
+  "remaining": {
+    "text": "Quedan abiertas hasta declarar sus datos o incorporar su método: {items}. La memoria no puede emitirse como definitiva mientras lo estén.",
+    "and": " y ",
+    "names": {
+      "profile": "la flexión, el corte y la flecha del perfil soporte (faltan sus datos de catálogo)",
+      "clamps": "la tracción en las grapas (falta su capacidad certificada)",
+      "foundations": "la comparación de las acciones de los soportes con los ensayos de las fundaciones (CHG-225)"
+    },
+    "text_one": "Queda abierta hasta declarar sus datos o incorporar su método: {items}. La memoria no puede emitirse como definitiva mientras lo esté."
+  }
 }

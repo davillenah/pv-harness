@@ -30,7 +30,11 @@ Las combinaciones de resistencia con viento son las del apéndice B del CIRSOC 1
 
 @@SUPPORT@@
 
-Quedan abiertas hasta incorporar su método al harness, cada una con su reglamento y sus datos de catálogo como entradas: la flexión, el corte y la flecha de los perfiles soporte; la tracción en las grapas; y la extracción de los anclajes. La memoria no puede emitirse como definitiva mientras lo estén.
+@@PROFILE@@
+
+@@CLAMPS@@
+
+@@REMAINING@@
 
 # Resultados
 

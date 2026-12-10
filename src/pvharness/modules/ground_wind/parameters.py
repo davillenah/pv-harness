@@ -34,9 +34,33 @@ class Structure:
 
 
 @dataclass(frozen=True)
+class Profile:
+    """Rail or purlin that carries the modules between two supports (catalogue of the structure supplier)."""
+    name: str
+    section_modulus_cm3: float  # elastic or plastic, as the class of the section allows
+    shear_area_cm2: float
+    inertia_cm4: float
+    yield_mpa: float
+    elastic_modulus_mpa: float
+    partial_factor: float  # gamma_M0 of the steel code adopted
+    deflection_ratio: float  # allowed deflection L / ratio
+    per_row: int  # profiles that share the chord of a row
+    source: str
+
+
+@dataclass(frozen=True)
+class Clamps:
+    per_module: int
+    capacity_kn: float  # certified tension capacity of one clamp, design value
+    source: str
+
+
+@dataclass(frozen=True)
 class Parameters:
     climate: Climate
     structure: Structure
+    profile: object = None  # Profile; None: the profile check stays open
+    clamps: object = None  # Clamps; None: the clamp check stays open
 
 
 def _source(reader, section):
@@ -59,4 +83,15 @@ def parse(raw):
                           s.number("dead_load_kpa", 0, 5), s.number("damping_ratio", 0.01, 0.05),
                           s.number("panel_gap_m", 0, 1), s.number("row_opening_m", 0, 50),
                           s.number("support_blockage_pct", 0, 100), _source(s, "structure"))
-    return Parameters(climate, structure)
+    profile = None
+    if root.raw("profile", None) is not None:
+        r = root.section("profile")
+        profile = Profile(r.text("name"), r.number("section_modulus_cm3", 0.01, 1e5), r.number("shear_area_cm2", 0.01, 1e4),
+                          r.number("inertia_cm4", 0.01, 1e6), r.number("yield_mpa", 100, 1000),
+                          r.number("elastic_modulus_mpa", 50000, 250000), r.number("partial_factor", 1, 2),
+                          r.number("deflection_ratio", 50, 1000), r.integer("per_row", 1, 10), _source(r, "profile"))
+    clamps = None
+    if root.raw("clamps", None) is not None:
+        r = root.section("clamps")
+        clamps = Clamps(r.integer("per_module", 2, 12), r.number("capacity_kn", 0.01, 100), _source(r, "clamps"))
+    return Parameters(climate, structure, profile, clamps)

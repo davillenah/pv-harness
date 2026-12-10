@@ -4,5 +4,12 @@
   },
   "structure": {
     "source": "invented values of the example project; in a real project, the drawings and catalogue of the structure supplier"
+  },
+  "profile": {
+    "name": "C 80 × 40 × 2 mm galvanised steel purlin",
+    "source": "invented values of the example project; in a real project, the profile catalogue and the code of the material"
+  },
+  "clamps": {
+    "source": "invented value of the example project; in a real project, the certified test of the clamp manufacturer"
   }
 }

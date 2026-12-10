@@ -95,9 +95,31 @@
     "scope": "Wind action on the array: the geometry does not meet the conditions of article 4.5.5 ({limits}); a specific study is needed (wind tunnel or applicable code).",
     "snow": "Load combinations: the design snow load of the site is missing (site loads report).",
     "module": "Wind resistance of the module: the design pressure exceeds the design load of the module; another module, another certified fixing or another geometry is needed.",
-    "test_loads": "Wind resistance of the module: the test loads of the module are missing from its datasheet."
+    "test_loads": "Wind resistance of the module: the test loads of the module are missing from its datasheet.",
+    "profile": "Support profile: some bending, shear or deflection check is not met.",
+    "clamps": "Clamps: the tension exceeds their certified capacity."
   },
   "conclusion_open": "The wind action and the load combinations leave open matters, listed above.",
   "conclusion_closed": "The wind action is calculated with article 4.5.5 of CIRSOC 102-2025 and the strength combinations of Appendix B are set for the supports, the foundations and the check of the profiles.",
-  "references": "CIRSOC 102-2025, Argentine regulation of wind action on structures (INTI): equation 1.13-1, tables 1.9-1, 1.12-1 and 1.13-1, article 4.5.5, figures 4.5-9 to 4.5-11 and Appendix B."
+  "references": "CIRSOC 102-2025, Argentine regulation of wind action on structures (INTI): equation 1.13-1, tables 1.9-1, 1.12-1 and 1.13-1, article 4.5.5, figures 4.5-9 to 4.5-11 and Appendix B.",
+  "profile": {
+    "text": "The support profile ({name}; {source}) is checked as a simply supported span of {span} m between supports, on the safe side of a continuous rail, with the plane pressure shared by the {per_row} profiles of the row. With the largest pressure of the strength combinations, $w$ = {w} kN/m: $M = w L^2/8$ = {m} kN·m against $M_{{Rd}} = W f_y/\\gamma_{{M0}}$ = {mrd} kN·m ({m_ok}); $V = w L/2$ = {v} kN against $V_{{Rd}} = A_v (f_y/\\sqrt{{3}})/\\gamma_{{M0}}$ = {vrd} kN ({v_ok}). With the largest characteristic load, $w_k$ = {ws} kN/m, the deflection $\\delta = 5 w_k L^4/(384 E I)$ = {d} mm against L/{ratio} = {dlim} mm ({d_ok}). The resistances are those of EN 1993-1-1, 6.2.5 and 6.2.6, taken from a secondary source (R-048): they must be confirmed with the code of the material adopted (CIRSOC 301 for steel).",
+    "ok": "it meets",
+    "not_ok": "it does not meet"
+  },
+  "clamps": {
+    "text": "Each module is fixed with {n} clamps: the largest net design suction on the module, shared equally, gives {t} kN per clamp against the certified capacity of {cap} kN ({source}): {ok}.",
+    "ok": "it meets",
+    "not_ok": "it does not meet"
+  },
+  "remaining": {
+    "text": "These stay open until their data are declared or their method is added: {items}. The report cannot be issued as final while they are open.",
+    "and": " and ",
+    "names": {
+      "profile": "bending, shear and deflection of the support profile (its catalogue data are missing)",
+      "clamps": "tension in the clamps (their certified capacity is missing)",
+      "foundations": "the comparison of the support actions with the foundation tests (CHG-225)"
+    },
+    "text_one": "This stays open until its data are declared or its method is added: {items}. The report cannot be issued as final while it is open."
+  }
 }
