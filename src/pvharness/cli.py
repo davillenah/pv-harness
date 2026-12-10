@@ -195,8 +195,15 @@ def _show(project, pipeline, reports):
 
 
 def _migrate(arguments):
-    moved = migration.migrate(arguments.project)
-    print("moved into the hidden folder: " + ", ".join(moved))
+    directory = Path(arguments.project)
+    moved = migration.migrate(directory) if Project.has_visible_document(directory) else []
+    merged = migration.merge_composites(directory)
+    if not moved and not merged:
+        raise ProjectError(f"{directory}: the project is up to date; there is nothing to migrate")
+    if moved:
+        print("moved into the hidden folder: " + ", ".join(moved))
+    if merged:
+        print("merged into composite modules: " + ", ".join(merged))
 
 
 def _show_subject(arguments):

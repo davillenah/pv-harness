@@ -26,6 +26,12 @@ ALLOWED = {
         'layout transition: it moves files between the two layouts; H-02 only delegates the detection to Project',
     ('core/migration.py', 'raise ProjectError(f"{directory}: no {PROJECT_FILE} in view; there is nothing to migrate")'):
         'layout transition: it moves files between the two layouts; H-02 only delegates the detection to Project',
+    ('core/migration.py', 'project_file, inputs, merged = hidden / PROJECT_FILE, _inputs(hidden), []'):
+        'composite transition (CHG-203): it merges the input files of former modules into one sectioned file',
+    ('core/migration.py', 'raise ProjectError(f"{directory}: no {INTERNAL}/{PROJECT_FILE}; there is nothing to merge")'):
+        'composite transition (CHG-203): it merges the input files of former modules into one sectioned file',
+    ('core/migration.py', 'return [inputs, inputs / "provenance"] + sorted(p for p in (inputs / "i18n").glob("*") if p.is_dir())'):
+        'composite transition (CHG-203): it merges the input files of former modules into one sectioned file',
     ('core/pipeline.py', 'self._write_assets(manifest, module, parameters, results, target / "assets")'):
         'assets of a build or of a delivery: written output, not assets read from the project',
     ('core/documents.py', 'return folder / "assets"'):

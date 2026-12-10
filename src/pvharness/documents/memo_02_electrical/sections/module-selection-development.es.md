@@ -1,10 +1,10 @@
 #### Medidas de ajuste físico
 
-Las filas, el vuelo lateral, los módulos por fila y la potencia de cada candidato y configuración no se calculan en esta memoria: se toman de las medidas de FV-MC-02, que las determina con la geometría disponible y la inclinación del plano de FV-MC-01 (cantidad máxima de filas $F_{max} = @@MAX_ROWS@@$ y vuelo lateral máximo $v_{max} = @@MAX_OVERHANG@@$ m).
+Las filas, el vuelo lateral, los módulos por fila y la potencia de cada candidato y configuración no se calculan en la selección: se toman de las medidas del ajuste físico, que las determina con la geometría disponible y la inclinación del plano de FV-MC-01 (cantidad máxima de filas $F_{max} = @@MAX_ROWS@@$ y vuelo lateral máximo $v_{max} = @@MAX_OVERHANG@@$ m).
 
 #### Configuración óptima
 
-La configuración óptima de cada módulo, entre las medidas de FV-MC-02, es la que produce la mayor potencia instalada:
+La configuración óptima de cada módulo, entre las medidas del ajuste físico, es la que produce la mayor potencia instalada:
 
 $$
 P_{max} = \max \left( P_p,\; P_l \right)

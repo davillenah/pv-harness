@@ -8,7 +8,7 @@ del proyecto, solo marcadores.
 
 # 1. Objeto y alcance
 
-La presente memoria establece la caracterización solarimétrica, térmica y geométrica del emplazamiento. Constituye la base meteorológica y de implantación física de las etapas siguientes de la ingeniería: el diseño eléctrico (FV-MC-02), la producción energética (FV-MC-02) y el cálculo estructural (FV-MC-04). Comprende:
+La presente memoria establece la caracterización solarimétrica, térmica y geométrica del emplazamiento. Constituye la base meteorológica y de implantación física de las etapas siguientes de la ingeniería: el diseño eléctrico (FV-MC-02), la producción energética (FV-MC-03) y el cálculo estructural (FV-MC-04). Comprende:
 
 1. la caracterización geográfica y climática del sitio, con las temperaturas extremas de diseño;
 2. la fuente de datos meteorológicos adoptada y su contraste con otras bases;
@@ -35,8 +35,8 @@ La clasificación climática del sitio queda abierta: el harness no tiene todav�
 |---|---|---|---|---|
 | Temperatura ambiente mínima de diseño | $T_{amb,min}$ | @@DB_AMBIENT_MIN@@ | °C | Tensión máxima en vacío del string (FV-MC-02) |
 | Temperatura ambiente máxima de diseño | $T_{amb,max}$ | @@DB_AMBIENT_MAX@@ | °C | Tensión mínima del string y conductores (FV-MC-02) |
-| Temperatura de celda en frío | $T_{cel,min}$ | @@DB_COLD_CELL@@ | °C | Potencia máxima efectiva (FV-MC-02) |
-| Modelo térmico del módulo | - | @@DB_THERMAL_MODEL@@ | - | Temperatura de celda en FV-MC-02 y FV-MC-02 |
+| Temperatura de celda en frío | $T_{cel,min}$ | @@DB_COLD_CELL@@ | °C | Potencia máxima efectiva (FV-MC-03) |
+| Modelo térmico del módulo | - | @@DB_THERMAL_MODEL@@ | - | Temperatura de celda en FV-MC-02 y FV-MC-03 |
 
 La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico del módulo seleccionado.
 
@@ -96,17 +96,17 @@ La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico de
 
 # 11. Incertidumbre del recurso y rendimiento de referencia
 
-La incertidumbre del recurso solar adoptada es de **@@EY_SIG_IRRADIANCE@@ %**, combinada en FV-MC-02 con las de modelo, pérdidas y variabilidad interanual. El rendimiento de referencia del plano del generador, según IEC 61724-1, es $Y_r$ = **@@EY_MEMO_YR@@ kWh/kWp·año**.
+La incertidumbre del recurso solar adoptada es de **@@EY_SIG_IRRADIANCE@@ %**, combinada en FV-MC-03 con las de modelo, pérdidas y variabilidad interanual. El rendimiento de referencia del plano del generador, según IEC 61724-1, es $Y_r$ = **@@EY_MEMO_YR@@ kWh/kWp·año**.
 
-# 12. Cuadro de salidas cerradas hacia FV-MC-02, FV-MC-02 y FV-MC-04
+# 12. Cuadro de salidas cerradas hacia FV-MC-02, FV-MC-03 y FV-MC-04
 
 | **Dato de salida cerrado** | **Valor adoptado** | **Documento destino** |
 |---|---|---|
 | Temperaturas ambiente de diseño ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | FV-MC-02 |
-| Irradiación anual en el plano del generador ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·año | FV-MC-02 |
-| Pérdida por ángulo de incidencia | @@EY_INC_INCIDENCE_LOSS@@ % | FV-MC-02 |
-| Pérdida anual por sombra entre filas | @@EY_ROW_ANNUAL_LOSS@@ % | FV-MC-02 |
-| Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-02 |
+| Irradiación anual en el plano del generador ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·año | FV-MC-03 |
+| Pérdida por ángulo de incidencia | @@EY_INC_INCIDENCE_LOSS@@ % | FV-MC-03 |
+| Pérdida anual por sombra entre filas | @@EY_ROW_ANNUAL_LOSS@@ % | FV-MC-03 |
+| Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-03 |
 | Geometría de montaje ($\beta$ / $\gamma$ / altitud $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | FV-MC-04 |
 
 # 13. Conclusiones

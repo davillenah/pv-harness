@@ -1,6 +1,6 @@
 #### Geometry available for placement
 
-The geometry comes from the design basis (PV-CR-01) and is the same one with which PV-CR-02 measured the fit of each candidate.
+The geometry comes from the design basis (PV-CR-01) and is the same one with which the physical fit measured the fit of each candidate.
 
 | Parameter | Value |
 |------------|---------|

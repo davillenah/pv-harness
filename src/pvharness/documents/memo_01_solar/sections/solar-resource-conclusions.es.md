@@ -6,7 +6,7 @@ Los valores obtenidos corresponden a la irradiación incidente sobre el plano de
 
 Hipótesis de diseño adoptadas: inclinación $\beta = @@TILT@@^\circ$; albedo $\rho = @@ALBEDO@@$; acimut $A = @@AZIMUTH@@^\circ$ medido desde el Norte hacia el Este; valores de $\bar H$ de @@DATA_SOURCE@@ (promedio @@DATA_PERIOD@@).
 
-Los resultados obtenidos confirman que la geometría adoptada resulta técnicamente adecuada para el proyecto y constituyen la base de cálculo para la memoria de implantación y layout FV-MC-01 y para las memorias posteriores de ingeniería.
+Los resultados obtenidos confirman que la geometría adoptada resulta técnicamente adecuada para el proyecto y constituyen la base de cálculo de la implantación desarrollada en esta memoria y de las memorias posteriores de ingeniería.
 
 En consecuencia, el emplazamiento dispone de un recurso solar de @@POA_ANNUAL@@ kWh/m²·año sobre el plano de captación adoptado.
 

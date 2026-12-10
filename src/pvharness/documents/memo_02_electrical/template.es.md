@@ -536,14 +536,14 @@ Figura 11. Utilización de cada límite verificado: valor calculado respecto de 
 | Resistencia de puesta a tierra máxima | @@PE_RA_MAX@@ Ω |
 @@CLAUSE_INV_DATA_ROWS@@
 
-# Cuadro de salidas cerradas hacia FV-MC-02 y FV-MC-04
+# Cuadro de salidas cerradas hacia FV-MC-03 y FV-MC-04
 
 | **Dato de salida cerrado** | **Valor adoptado** | **Documento destino** |
 |---|---|---|
-| Modelo y cantidad de módulos ($P_{dc,inst}$) | @@MS_SELECTED_BRAND@@ @@MS_SELECTED_MODEL@@: @@INV_N@@ u (@@INV_KWP@@ kWp) | FV-MC-02 y FV-MC-04 |
+| Modelo y cantidad de módulos ($P_{dc,inst}$) | @@MS_SELECTED_BRAND@@ @@MS_SELECTED_MODEL@@: @@INV_N@@ u (@@INV_KWP@@ kWp) | FV-MC-03 y FV-MC-04 |
 | Dimensiones y peso unitario del módulo | @@MS_SELECTED_LENGTH@@ × @@MS_SELECTED_WIDTH@@ × @@MS_SELECTED_THICKNESS@@ mm / @@MS_SELECTED_WEIGHT@@ kg | FV-MC-04 |
-| Inversores ($P_{ac,nom}$) | @@INV_UNITS_SHORT@@ (@@INV_AC_POWER@@ kW) | FV-MC-02 |
-| Caída de tensión máxima en continua y en alterna | $\Delta V_{cc}$ = @@DC_WORST_DROP@@ % / $\Delta V_{ca}$ = @@AC_DV_PCT@@ % | FV-MC-02 |
+| Inversores ($P_{ac,nom}$) | @@INV_UNITS_SHORT@@ (@@INV_AC_POWER@@ kW) | FV-MC-03 |
+| Caída de tensión máxima en continua y en alterna | $\Delta V_{cc}$ = @@DC_WORST_DROP@@ % / $\Delta V_{ca}$ = @@AC_DV_PCT@@ % | FV-MC-03 |
 
 # Conclusiones
 

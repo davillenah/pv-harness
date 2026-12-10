@@ -1,10 +1,10 @@
 #### Physical fit measures
 
-The rows, the lateral overhang, the modules per row and the power of each candidate and configuration are not calculated in this report: they are taken from the measures of PV-CR-02, which determines them with the available geometry and the plane tilt of PV-CR-01 (maximum number of rows $F_{max} = @@MAX_ROWS@@$ and maximum lateral overhang $v_{max} = @@MAX_OVERHANG@@$ m).
+The rows, the lateral overhang, the modules per row and the power of each candidate and configuration are not calculated by the selection: they are taken from the measures of the physical fit, which determines them with the available geometry and the plane tilt of PV-CR-01 (maximum number of rows $F_{max} = @@MAX_ROWS@@$ and maximum lateral overhang $v_{max} = @@MAX_OVERHANG@@$ m).
 
 #### Optimum configuration
 
-The optimum configuration of each module, among the measures of PV-CR-02, is the one that produces the highest installed power:
+The optimum configuration of each module, among the measures of the physical fit, is the one that produces the highest installed power:
 
 $$
 P_{max} = \max \left( P_p,\; P_l \right)

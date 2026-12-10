@@ -19,7 +19,7 @@
     "SW_CONCLUSIONS": "",
     "EY_RESOURCE": "",
     "SP_METHOD": "Esta instalación no declara superficies con planos propios: el generador se calcula con el plano adoptado en la sección 4.",
-    "EY_PLANE": "Las pérdidas del plano no se evalúan en esta instalación: no se emite la memoria de producción FV-MC-02."
+    "EY_PLANE": "Las pérdidas del plano no se evalúan en esta instalación: no se emite la memoria de producción FV-MC-03."
   },
   "markers": {
     "energy-yield": {

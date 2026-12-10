@@ -1,6 +1,6 @@
 #### Geometría disponible para implantación
 
-La geometría proviene de las bases de diseño (FV-MC-01) y es la misma con la que FV-MC-02 midió el ajuste de cada candidato.
+La geometría proviene de las bases de diseño (FV-MC-01) y es la misma con la que el ajuste físico midió el ajuste de cada candidato.
 
 | Parámetro | Valor |
 |------------|---------|

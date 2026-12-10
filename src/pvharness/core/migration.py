@@ -1,14 +1,21 @@
-"""Move a project laid out the old way (project file, inputs and questionnaire data in view) into the hidden folder."""
+"""Bring an old project up to date: hide its project file, inputs and questionnaire data, and merge the input files of
+modules that became sections of one composite module (CHG-203)."""
 import shutil
 from pathlib import Path
 
 from pvharness.core.errors import ProjectError
-from pvharness.core.hidden import ensure_internal
+from pvharness.core.hidden import INTERNAL, ensure_internal
 from pvharness.core.project import PROJECT_FILE, Project
 from pvharness.core.questionnaire import FOLDER
+from pvharness.core.storage import read_json, write_json
 
 MOVED = (PROJECT_FILE, "inputs", "pending-data.md")
 OLD_FORMS = ("cuestionario.html", "questionnaire.html")  # forms this harness drew before the coordinator did
+MERGED = {  # composite module -> section -> former module whose input file is that section
+    "electrical-design": {"inverter": "inverter-selection", "dc": "dc-design", "earthing": "earthing-protection",
+                          "ac": "ac-design"},
+    "energy-yield": {"site": "site-losses", "rows": "row-shading", "production": "sizing-production"},
+}
 
 
 def _move(source, target):
@@ -38,3 +45,51 @@ def migrate(directory):
                 moved.append(f"{FOLDER}/{item.name}")
         old.rmdir()
     return moved
+
+
+def _merge_files(folder, composite, sections):
+    """One sectioned file in ``folder`` from the files of the former modules; returns the files merged."""
+    found = {section: folder / f"{old}.json" for section, old in sections.items() if (folder / f"{old}.json").is_file()}
+    if not found:
+        return []
+    target = folder / f"{composite}.json"
+    if target.exists():
+        raise ProjectError(f"{target} already exists next to the files it replaces; resolve it by hand")
+    write_json(target, {section: read_json(path) for section, path in found.items()})
+    for path in found.values():
+        path.unlink()
+    return [path.name for path in found.values()]
+
+
+def _replace_ids(modules, composite, old_ids):
+    """The composite takes the place of the first former module; the others are dropped."""
+    if not set(old_ids) & set(modules):
+        return modules
+    place = min(modules.index(m) for m in old_ids if m in modules)
+    kept = [m for m in modules if m not in old_ids and m != composite]
+    kept.insert(min(place, len(kept)), composite)
+    return kept
+
+
+def _inputs(hidden):
+    """The folders of input files of a project: its inputs, their provenance and each language overlay."""
+    inputs = hidden / MOVED[1]
+    return [inputs, inputs / "provenance"] + sorted(p for p in (inputs / "i18n").glob("*") if p.is_dir())
+
+
+def merge_composites(directory):
+    """Merge the inputs (with their language overlays and provenance) and the module ids of a project into the
+    composite modules. Returns what was merged; a project already up to date gives an empty list."""
+    hidden = Path(directory) / INTERNAL
+    project_file, inputs, merged = hidden / PROJECT_FILE, _inputs(hidden), []
+    if not project_file.is_file():
+        raise ProjectError(f"{directory}: no {INTERNAL}/{PROJECT_FILE}; there is nothing to merge")
+    data = read_json(project_file)
+    for composite, sections in MERGED.items():
+        for folder in inputs:
+            merged += [f"{folder.relative_to(hidden).as_posix()}/{name}" for name in
+                       _merge_files(folder, composite, sections)]
+        data["modules"] = _replace_ids(list(data.get("modules", [])), composite, sections.values())
+    if merged:
+        write_json(project_file, data)
+    return merged

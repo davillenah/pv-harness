@@ -1,4 +1,4 @@
-#### Cantidad de módulos y potencia por candidato (FV-MC-02)
+#### Cantidad de módulos y potencia por candidato
 
 @@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@

@@ -102,6 +102,13 @@ class BuiltinDocumentsTest(unittest.TestCase):
                 self.assertEqual(set(document.absent(language)), set(document.absent("es")))
             self.assertEqual(found["es"], found["en"], document.id)
 
+    def test_both_languages_cite_the_same_memos_in_the_same_order(self):
+        for document in self.registry.documents:
+            for spanish in document.directory.rglob("*.es.*"):
+                english = spanish.with_name(spanish.name.replace(".es.", ".en."))
+                cited = re.findall(r"FV-MC-(\d\d)", spanish.read_text(encoding="utf-8"))
+                self.assertEqual(cited, re.findall(r"PV-CR-(\d\d)", english.read_text(encoding="utf-8")), spanish)
+
     def test_a_document_with_an_unknown_module_is_refused(self):
         with tempfile.TemporaryDirectory() as temp:
             doc = sample(Path(temp), [{"module": "no-such-module", "prefix": "A_"}])

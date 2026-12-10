@@ -14,7 +14,7 @@ The calculation sequence adopted is the following:
 Figure 2. Calculation sequence for shading and geometric losses.
 :::
 
-The position of the Sun is obtained with the solar geometry model of report PV-CR-01, and the shadow of each obstacle is checked by tracing the ray from the module towards the Sun.
+The position of the Sun is obtained with the solar geometry model of this report, and the shadow of each obstacle is checked by tracing the ray from the module towards the Sun.
 
 ### Variables used
 

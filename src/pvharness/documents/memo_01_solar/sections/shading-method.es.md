@@ -14,7 +14,7 @@ La secuencia de cálculo adoptada es la siguiente:
 Figura 2. Secuencia de cálculo de sombras y pérdidas geométricas.
 :::
 
-La posición del Sol se obtiene con el modelo de geometría solar de la memoria FV-MC-01, y la sombra de cada obstáculo se verifica trazando el rayo desde el módulo hacia el Sol.
+La posición del Sol se obtiene con el modelo de geometría solar de esta memoria, y la sombra de cada obstáculo se verifica trazando el rayo desde el módulo hacia el Sol.
 
 ### Variables empleadas
 

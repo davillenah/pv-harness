@@ -1,4 +1,4 @@
-#### Number of modules and power per candidate (PV-CR-02)
+#### Number of modules and power per candidate
 
 @@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@
