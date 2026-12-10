@@ -502,6 +502,52 @@
       "clearing_time_s": 0.02,
       "conductor_material": "copper",
       "insulation": "XLPE"
+    },
+    "selectivity": {
+      "limit_ka": 6.0,
+      "source": "tabla de selectividad inventada del ejemplo"
+    },
+    "raceways": [
+      {
+        "name": "Bandeja de alimentadores de CA",
+        "kind": "tray",
+        "width_mm": 200,
+        "depth_mm": 50,
+        "cables": [
+          {
+            "diameter_mm": 24.0,
+            "count": 2
+          },
+          {
+            "diameter_mm": 12.0,
+            "count": 2
+          }
+        ],
+        "fill_limit_pct": 40,
+        "limit_source": "límite inventado del ejemplo, en lugar del reglamento aplicable"
+      },
+      {
+        "name": "Caño de strings de CC",
+        "kind": "conduit",
+        "inner_diameter_mm": 32,
+        "cables": [
+          {
+            "diameter_mm": 6.2,
+            "count": 6
+          }
+        ],
+        "fill_limit_pct": 40,
+        "limit_source": "límite inventado del ejemplo, en lugar del reglamento aplicable"
+      }
+    ],
+    "communications": {
+      "monitoring_link": "Router celular con VPN",
+      "fieldbus": "Modbus RTU sobre RS-485",
+      "meter": "Analizador de red trifásico",
+      "meter_class": "0,5S",
+      "response_time_s": 1.0,
+      "required_response_time_s": 2.0,
+      "requirement_source": "requisito inventado del ejemplo"
     }
   }
 }

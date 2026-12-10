@@ -326,6 +326,26 @@
     },
     "fault": {
       "available_source": "invented value of the example, standing for the one given by the utility"
+    },
+    "selectivity": {
+      "source": "invented selectivity table of the example"
+    },
+    "raceways": [
+      {
+        "name": "AC feeder tray",
+        "limit_source": "invented limit of the example, standing for the applicable regulation"
+      },
+      {
+        "name": "DC string conduit",
+        "limit_source": "invented limit of the example, standing for the applicable regulation"
+      }
+    ],
+    "communications": {
+      "monitoring_link": "Cellular router with VPN",
+      "fieldbus": "Modbus RTU over RS-485",
+      "meter": "Three-phase power meter",
+      "meter_class": "0.5S",
+      "requirement_source": "invented requirement of the example"
     }
   }
 }

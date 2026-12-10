@@ -1229,6 +1229,90 @@
       }
      },
      "additionalProperties": false
+    },
+    "selectivity": {
+     "type": "object",
+     "properties": {
+      "limit_ka": {
+       "type": "number"
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "raceways": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cables": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "diameter_mm": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "depth_mm": {
+        "type": "number"
+       },
+       "fill_limit_pct": {
+        "type": "number"
+       },
+       "inner_diameter_mm": {
+        "type": "number"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "limit_source": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "width_mm": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "communications": {
+     "type": "object",
+     "properties": {
+      "fieldbus": {
+       "type": "string"
+      },
+      "meter": {
+       "type": "string"
+      },
+      "meter_class": {
+       "type": "string"
+      },
+      "monitoring_link": {
+       "type": "string"
+      },
+      "required_response_time_s": {
+       "type": "number"
+      },
+      "requirement_source": {
+       "type": "string"
+      },
+      "response_time_s": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false
     }
    },
    "additionalProperties": false,

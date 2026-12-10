@@ -28,7 +28,10 @@
     "coordination": "Feeder protection – conductor coordination",
     "resistance": "Earth resistance of the exposed parts ($R_A$)",
     "breaking": "Breaking capacity of the breakers against the total fault current ($I_{cu} \\geq I_k$)",
-    "thermal": "Thermal withstand of the feeder ($S \\geq \\sqrt{I^2t}/k$)"
+    "thermal": "Thermal withstand of the feeder ($S \\geq \\sqrt{I^2t}/k$)",
+    "selectivity": "Total selectivity with the head breaker ($I_k \\leq I_s$)",
+    "fill": "Raceway fill (the most loaded one)",
+    "response": "Response time of the export control"
   },
   "status": {
     "pass": "PASS",
@@ -113,5 +116,44 @@
       "inverters": "inv",
       "head": "head"
     }
+  },
+  "selectivity": {
+    "text": "Selectivity between the head breaker of the board and the generation breaker is checked with the selectivity limit $I_s$ = {limit} kA of the manufacturer's table for that pair of breakers ({source}): selectivity is total when the total short-circuit current at the board, $I_k$ = {fault} kA, does not exceed it (IEC 60947-2, Annex A).",
+    "pass": "**Selectivity is total for the calculated short-circuit current.**",
+    "fail": "**Selectivity is only partial: the short-circuit current exceeds the limit $I_s$; another pair of breakers must be chosen or partial selectivity expressly accepted.**"
+  },
+  "raceways": {
+    "text": "The fill of each raceway is the sum of the sections of its cables, from the outer diameter of the manufacturer's catalogue ($\\pi d^2/4$), divided by the useful section of the raceway (inside of the conduit, or useful width times depth of the tray), and is compared with the fill limit of the applicable regulation ({source}).",
+    "headers": [
+      "Raceway",
+      "Useful size",
+      "Cables",
+      "Cable section [mm²]",
+      "Useful section [mm²]",
+      "Fill / limit",
+      "Status"
+    ],
+    "conduit": "conduit Ø {diameter} mm",
+    "tray": "tray {width} × {depth} mm",
+    "cable": "{count} × Ø {diameter} mm",
+    "pass": "**Every raceway is within its fill limit.**",
+    "fail": "**A raceway exceeds its fill limit: its size must be increased or the cables shared out.**"
+  },
+  "communications": {
+    "text": "The communications and control architecture is made of the declared equipment. The response time of the export control, taken from the controller's catalogue, is compared with the one the utility requires; it is confirmed by a test at commissioning.",
+    "headers": [
+      "Element",
+      "Value"
+    ],
+    "class": "class",
+    "rows": [
+      "Monitoring link",
+      "Field bus",
+      "Power meter",
+      "Control response time (catalogue)",
+      "Required response time"
+    ],
+    "pass": "**The control response time meets the required one; it is tested at commissioning.**",
+    "fail": "**The control response time exceeds the required one: another controller must be chosen.**"
   }
 }

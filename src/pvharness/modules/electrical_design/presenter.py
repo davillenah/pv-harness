@@ -7,6 +7,7 @@ from pathlib import Path
 from pvharness.core import language
 from pvharness.core.formatting import compact, number, table_row
 from pvharness.core.storage import read_json
+from pvharness.modules.electrical_design.ac import coordination
 
 
 @dataclass(frozen=True)
@@ -30,8 +31,23 @@ def fault_of(results):
     return results.of("ac").results.fault if results.has("ac") else None
 
 
+def _ac_parameters(results):
+    return results.of("ac").parameters if results.has("ac") else None
+
+
+def resolved(topic, results):
+    """A section leaves the open list once the data its check needs are declared."""
+    p = _ac_parameters(results)
+    if p is None:
+        return False
+    return {"short_circuit": fault_of(results) is not None,
+            "selectivity": p.selectivity is not None and fault_of(results) is not None,
+            "raceways": bool(p.raceways),
+            "communications": p.communications is not None}.get(topic, False)
+
+
 def open_topics(results):
-    return tuple(t for t in OPEN if not (t == "short_circuit" and fault_of(results) is not None))
+    return tuple(t for t in OPEN if not resolved(t, results))
 
 
 def _inverter_checks(solved, marks):
@@ -72,7 +88,57 @@ def _ac_checks(solved, marks):
                   study.breaker_a / study.cable.ampacity_a),
             Check("ac", "drop", f"{marks['AC_DV_PCT']} %", f"≤ {marks['AC_DV_LIMIT']} %",
                   "pass" if study.drop_ok else "fail", study.drop_pct / limit),
-            *_fault_checks(solved)]
+            *_fault_checks(solved), *_coordination_checks(solved)]
+
+
+def _coordination_checks(solved):
+    p, fault, found = solved.parameters, solved.results.fault, []
+    status = lambda ok: "pass" if ok else "fail"
+    if p.selectivity is not None and fault is not None:
+        found.append(Check("protection", "selectivity", f"{number(fault.total_ka, 1)} kA", f"≤ {compact(p.selectivity.limit_ka)} kA",
+                           status(coordination.selectivity_ok(p.selectivity, fault.total_ka)),
+                           fault.total_ka / p.selectivity.limit_ka))
+    if p.raceways:
+        worst = max(p.raceways, key=lambda r: r.fill_pct / r.fill_limit_pct)
+        found.append(Check("raceway", "fill", f"{number(worst.fill_pct, 1)} %", f"≤ {compact(worst.fill_limit_pct)} %",
+                           status(all(r.ok for r in p.raceways)), worst.fill_pct / worst.fill_limit_pct))
+    if p.communications is not None:
+        c = p.communications
+        found.append(Check("control", "response", f"{compact(c.response_time_s)} s", f"≤ {compact(c.required_response_time_s)} s",
+                           status(c.ok), c.response_time_s / c.required_response_time_s))
+    return found
+
+
+def selectivity_text(results, said):
+    p, fault = results.of("ac").parameters, fault_of(results)
+    ok = coordination.selectivity_ok(p.selectivity, fault.total_ka)
+    return said["selectivity"]["text"].format(limit=compact(p.selectivity.limit_ka), source=p.selectivity.source,
+                                              fault=number(fault.total_ka, 2)) + " " + \
+        said["selectivity"]["pass" if ok else "fail"]
+
+
+def raceways_text(results, said):
+    w, raceways = said["raceways"], results.of("ac").parameters.raceways
+    rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---:|:---:|:---:|:---:|:---:|:---:|"]
+    for r in raceways:
+        size = (w["conduit"].format(diameter=compact(r.inner_diameter_mm)) if r.kind == "conduit" else
+                w["tray"].format(width=compact(r.width_mm), depth=compact(r.depth_mm)))
+        cables = ", ".join(w["cable"].format(count=count, diameter=compact(diameter)) for diameter, count in r.cables)
+        rows.append(table_row(r.name, size, cables, number(r.cable_area_mm2, 0), number(r.area_mm2, 0),
+                              f"{number(r.fill_pct, 1)} % / {compact(r.fill_limit_pct)} %",
+                              f"**{said['status']['pass' if r.ok else 'fail']}**"))
+    sources = "; ".join(sorted({r.limit_source for r in raceways}))
+    return "\n\n".join([w["text"].format(source=sources), "\n".join(rows),
+                         w["pass" if all(r.ok for r in raceways) else "fail"]])
+
+
+def communications_text(results, said):
+    w, c = said["communications"], results.of("ac").parameters.communications
+    rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---|"]
+    values = (c.monitoring_link, c.fieldbus, f"{c.meter} ({w['class']} {c.meter_class})",
+              f"{compact(c.response_time_s)} s", f"{compact(c.required_response_time_s)} s ({c.requirement_source})")
+    rows += [table_row(name, value) for name, value in zip(w["rows"], values)]
+    return "\n\n".join([w["text"], "\n".join(rows), w["pass" if c.ok else "fail"]])
 
 
 def _fault_checks(solved):
@@ -177,6 +243,8 @@ class Presenter:
 
     def markers(self):
         opened = {f"OPEN_{topic.upper()}": self.words["open"][topic]["text"] for topic in self.topics}
-        if "short_circuit" not in self.topics:
-            opened["OPEN_SHORT_CIRCUIT"] = fault_text(self.results, self.words)
+        for topic, text in (("short_circuit", fault_text), ("selectivity", selectivity_text),
+                            ("raceways", raceways_text), ("communications", communications_text)):
+            if topic not in self.topics:
+                opened[f"OPEN_{topic.upper()}"] = text(self.results, self.words)
         return {"SUMMARY_TABLE": self._table(), "SUMMARY_VERDICT": self._verdict(), **opened}

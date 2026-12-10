@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
+from pvharness.modules.electrical_design.ac import coordination
 from pvharness.shared import adiabatic
 from pvharness.shared.cable_ampacity import FEEDER_METHODS, INSULATIONS
 
@@ -87,6 +88,9 @@ class Parameters:
     fault_voltage_factor: object = None  # of the standard in use; without it the estimate is no bound
     impedance_tolerance_pct: object = None
     fault: object = None  # Fault; None: the short-circuit check stays open
+    selectivity: object = None  # coordination.Selectivity; None: selectivity stays open
+    raceways: tuple = ()  # coordination.Raceway; empty: raceway fill stays open
+    communications: object = None  # coordination.Communications; None: the architecture stays open
     tables: object = None  # stored feeder tables (`shared.cable_ampacity.FeederTables`), set by the module
 
 
@@ -161,4 +165,5 @@ def parse(raw):
         root.number("nominal_voltage_v", 100),
         root.section("output_text").data, _transformers(root), _supply_cable(root),
         _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20),
-        _fault(root))
+        _fault(root), coordination.parse_selectivity(root), coordination.parse_raceways(root),
+        coordination.parse_communications(root))

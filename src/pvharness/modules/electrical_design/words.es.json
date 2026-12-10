@@ -28,7 +28,10 @@
     "coordination": "Coordinación protección – conductor del alimentador",
     "resistance": "Resistencia de puesta a tierra de las masas ($R_A$)",
     "breaking": "Poder de corte de los interruptores frente al cortocircuito total ($I_{cu} \\geq I_k$)",
-    "thermal": "Solicitación térmica del alimentador ($S \\geq \\sqrt{I^2t}/k$)"
+    "thermal": "Solicitación térmica del alimentador ($S \\geq \\sqrt{I^2t}/k$)",
+    "selectivity": "Selectividad total con la protección de cabecera ($I_k \\leq I_s$)",
+    "fill": "Ocupación de las canalizaciones (la más exigida)",
+    "response": "Tiempo de respuesta del control de inyección"
   },
   "status": {
     "pass": "CUMPLE",
@@ -113,5 +116,44 @@
       "inverters": "inv",
       "head": "cab"
     }
+  },
+  "selectivity": {
+    "text": "La selectividad entre la protección de cabecera del tablero y la de generación se verifica con el límite de selectividad $I_s$ = {limit} kA de la tabla del fabricante para ese par de interruptores ({source}): la selectividad es total si la corriente de cortocircuito total en el tablero, $I_k$ = {fault} kA, no lo supera (IEC 60947-2, Anexo A).",
+    "pass": "**La selectividad es total para la corriente de cortocircuito calculada.**",
+    "fail": "**La selectividad es solo parcial: la corriente de cortocircuito supera el límite $I_s$; debe elegirse otro par de interruptores o aceptarse expresamente la selectividad parcial.**"
+  },
+  "raceways": {
+    "text": "La ocupación de cada canalización es la suma de las secciones de sus cables, calculadas con el diámetro exterior del catálogo del fabricante ($\\pi d^2/4$), dividida por la sección útil de la canalización (interior del caño, o ancho por alto útil de la bandeja), y se compara con el límite de ocupación del reglamento aplicable ({source}).",
+    "headers": [
+      "Canalización",
+      "Dimensión útil",
+      "Cables",
+      "Sección de cables [mm²]",
+      "Sección útil [mm²]",
+      "Ocupación / límite",
+      "Estado"
+    ],
+    "conduit": "caño Ø {diameter} mm",
+    "tray": "bandeja {width} × {depth} mm",
+    "cable": "{count} × Ø {diameter} mm",
+    "pass": "**Todas las canalizaciones quedan dentro de su límite de ocupación.**",
+    "fail": "**Alguna canalización supera su límite de ocupación: debe aumentarse su dimensión o repartirse los cables.**"
+  },
+  "communications": {
+    "text": "La arquitectura de comunicaciones y control se compone de los equipos declarados. El tiempo de respuesta del control de inyección, tomado del catálogo del controlador, se compara con el que exige la distribuidora; se confirma con un ensayo en la puesta en servicio.",
+    "headers": [
+      "Elemento",
+      "Valor"
+    ],
+    "class": "clase",
+    "rows": [
+      "Enlace de monitoreo",
+      "Bus de campo",
+      "Analizador de red",
+      "Tiempo de respuesta del control (catálogo)",
+      "Tiempo de respuesta exigido"
+    ],
+    "pass": "**El tiempo de respuesta del control cumple el exigido; se ensaya en la puesta en servicio.**",
+    "fail": "**El tiempo de respuesta del control supera el exigido: debe elegirse otro controlador.**"
   }
 }
