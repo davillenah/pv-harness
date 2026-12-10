@@ -195,4 +195,6 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 
 `energy-yield.production.module_faces` (optional): `monofacial` or `bifacial`, with `module_faces_source`. A monofacial module closes the bifacial gain; a bifacial one keeps it open until the rear irradiance model is implemented (CHG-219, R-092).
 
+`energy-yield.production.use.monthly_demand_kwh` and `daily_profile_kw` (optional, with `demand_source`): twelve monthly consumptions of the site in kWh and the 24 hourly mean powers of the load in kW (solar time). FV-MC-03 then gives the monthly coverage (upper bound) and the hourly balance: the daily energy of each month is spread over the sinusoidal day centred on solar noon and compared hour by hour with the load, giving the self-consumed, surplus and grid energy per year.
+
 `solar-resource.meteo.wind_speed_m_s` (optional): twelve monthly mean wind speeds at the site, 0 to 60 m/s, with `wind_source`. FV-MC-03 shows them as climate data; the thermal model does not use them.

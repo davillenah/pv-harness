@@ -12,5 +12,26 @@
     "comment": "No hay una carga principal definida: no se estudia la cobertura de la demanda ni el autoconsumo.",
     "table": "No hay una carga principal definida: este cuadro no se calcula.",
     "figure": "Sin carga principal definida: este gráfico no se calcula."
+  },
+  "cascade": {
+    "reference": "Energía de referencia ($P_{STC} \\cdot \\sum H_T \\cdot d$)",
+    "energy": "Energía restante [kWh/año]"
+  },
+  "balance": {
+    "year": "Año",
+    "monthly": "Cobertura mensual de la demanda declarada del sitio ({source}). Es una cota superior: supone que la carga toma toda la energía producida en el mes.",
+    "monthly_headers": [
+      "Mes",
+      "Demanda [kWh]",
+      "Producción P50 [kWh]",
+      "Cobertura"
+    ],
+    "hourly": "Balance horario del perfil de carga declarado ({source}) frente a la potencia fotovoltaica media de cada hora (hora solar): la energía diaria de cada mes se reparte sobre el día sinusoidal centrado en el mediodía solar, y el balance se suma mes a mes. Energía autoconsumida: {used} kWh/año ({share} % de la producción); excedente: {surplus} kWh/año; energía tomada de la red o de otra fuente: {grid} kWh/año. El cuadro muestra el día medio del año.",
+    "hourly_headers": [
+      "Hora solar",
+      "Carga [kW]",
+      "Fotovoltaica media [kW]",
+      "Autoconsumo [kW]"
+    ]
   }
 }

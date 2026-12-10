@@ -119,15 +119,17 @@ def fixed_losses(parameters, system):
             ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
             ("low_light", None if getattr(parameters, "low_light", None) is None else
              low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
+            *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality")),
             ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
             ("ac", system.ac_loss_pct),
-            *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality", "unavailability", "auxiliary")),
+            *((key, getattr(losses, f"{key}_pct", None)) for key in ("unavailability", "auxiliary")),
             ("other", losses.other_pct))
     return tuple((name, value) for name, value in found if value is not None)
 
 
-# Losses that act before the inverter input: E_dc is the energy at the output of the DC field. The inverter, the AC
-# cables, unavailability, auxiliary consumption and the other losses of the project act after it.
+# Losses that act before the inverter input, listed first in the chain: E_dc is the energy at the output of the DC
+# field, the value of the cascade after the DC cables.
+# The inverter, the AC cables, unavailability, auxiliary consumption and the other losses of the project act after it.
 DC_SIDE = ("rows", "soiling", "mismatch", "obstacles", "incidence", "low_light", "dc", "lid", "quality")
 
 
@@ -162,6 +164,44 @@ def dc_energy(system, study):
     """Monthly energy at the output of the DC field: reference energy times the thermal and DC-side losses."""
     dc = math.prod(1 - value / 100 for key, value in study.fixed_losses if key in DC_SIDE)
     return tuple(system.kwp * m["HT"] * m["days"] * (1 - t) * dc for m, t in zip(system.months, study.thermal))
+
+
+def cascade(system, study):
+    """Energy left after each loss of the chain, from the reference energy P_STC · Σ H_T · d: thermal loss first,
+    then the fixed losses in their order and the clipping last. The last value is the delivered energy."""
+    energy = system.kwp * sum(m["HT"] * m["days"] for m in system.months)
+    steps = [("reference", None, energy)]
+    for key, value in (("thermal", study.thermal_yearly_pct), *study.fixed_losses, ("clipping", system.clipping_pct)):
+        energy *= 1 - value / 100
+        steps.append((key, value, energy))
+    return steps
+
+
+def hourly_share(day_length_h):
+    """Share of the daily energy in each clock hour of solar time for the sinusoidal day centred at noon: the
+    integral of sin(π (t − t_rise) / N) over the hour, divided by its integral over the day (2 N / π)."""
+    rise = 12 - day_length_h / 2
+    share = []
+    for hour in range(24):
+        a, b = (min(max(t - rise, 0.0), day_length_h) for t in (hour, hour + 1))
+        share.append((math.cos(math.pi * a / day_length_h) - math.cos(math.pi * b / day_length_h)) / 2)
+    return share
+
+
+def load_balance(system, study, profile_kw):
+    """Hourly balance of the declared 24 h load against the mean PV power of every month (the month's daily energy
+    spread over the sinusoidal day). Returns the annual mean PV power per hour, the self-consumed and surplus energy
+    per year and the energy the grid supplies, all summed month by month."""
+    pv_mean = [0.0] * 24
+    used = surplus = 0.0
+    for month, day in zip(system.months, study.energy_day):
+        pv = [day * s for s in hourly_share(month["N"])]
+        for hour in range(24):
+            pv_mean[hour] += pv[hour] * month["days"] / 365
+        used += month["days"] * sum(min(p, load) for p, load in zip(pv, profile_kw))
+        surplus += month["days"] * sum(max(p - load, 0.0) for p, load in zip(pv, profile_kw))
+    demand = sum(profile_kw) * sum(m["days"] for m in system.months)
+    return pv_mean, used, surplus, demand - used
 
 
 def peak_limited(system):

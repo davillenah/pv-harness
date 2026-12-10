@@ -103,3 +103,41 @@ class ModuleFacesTest(unittest.TestCase):
         for faces, source in (("trifacial", "datasheet"), ("monofacial", " ")):
             with self.assertRaises(ParameterError):
                 parameters.parse(dict(raw, module_faces=faces, module_faces_source=source))
+
+
+class CascadeTest(unittest.TestCase):
+    def test_cascade_ends_at_the_delivered_energy_and_passes_through_e_dc(self):
+        system = SimpleNamespace(kwp=10.0, months=({"HT": 5.0, "days": 30},), clipping_pct=1.0)
+        study = SimpleNamespace(thermal_yearly_pct=4.0, fixed_losses=(("soiling", 2.0), ("dc", 1.0), ("inverter", 3.0)),
+                                thermal=(0.04,))
+        steps = domain.cascade(system, study)
+        self.assertEqual([key for key, _, _ in steps], ["reference", "thermal", "soiling", "dc", "inverter", "clipping"])
+        self.assertAlmostEqual(steps[0][2], 1500.0)
+        self.assertAlmostEqual(steps[3][2], domain.dc_energy(system, study)[0])
+        self.assertAlmostEqual(steps[-1][2], 1500 * 0.96 * 0.98 * 0.99 * 0.97 * 0.99)
+
+
+class LoadBalanceTest(unittest.TestCase):
+    def test_hourly_shares_cover_the_day_symmetrically(self):
+        share = domain.hourly_share(11.0)
+        self.assertAlmostEqual(sum(share), 1.0)
+        self.assertEqual(share[0], 0.0)
+        self.assertAlmostEqual(share[11], share[12])
+
+    def test_self_consumption_and_surplus_add_up_to_the_production(self):
+        system = SimpleNamespace(months=({"N": 12.0, "days": 30}, {"N": 10.0, "days": 31}))
+        study = SimpleNamespace(energy_day=(200.0, 120.0))
+        pv, used, surplus, grid = domain.load_balance(system, study, [10.0] * 24)
+        self.assertAlmostEqual(used + surplus, 200 * 30 + 120 * 31)
+        self.assertAlmostEqual(used + grid, 10 * 24 * 61)
+        self.assertAlmostEqual(sum(pv), (200 * 30 + 120 * 31) / 365)
+
+    def test_declared_curves_need_their_source(self):
+        raw = copy.deepcopy(read_json(EXAMPLE)["production"])
+        raw["use"]["demand_source"] = ""
+        with self.assertRaises(ParameterError):
+            parameters.parse(raw)
+        raw["use"]["demand_source"] = "meter"
+        raw["use"]["daily_profile_kw"] = [1.0] * 23
+        with self.assertRaises(ParameterError):
+            parameters.parse(raw)

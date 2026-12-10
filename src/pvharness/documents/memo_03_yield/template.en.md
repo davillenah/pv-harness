@@ -251,6 +251,8 @@ Figure 8. Evolution of annual production due to module degradation.
 
 @@TABLE_COVERAGE@@
 
+@@LOAD_BALANCE@@
+
 @@CLAUSE_NOTE@@
 
 ![Annual photovoltaic production against the load demand according to daily hours of use](./assets/load_coverage.png){ width=75% }

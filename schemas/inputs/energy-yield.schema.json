@@ -547,6 +547,21 @@
               "items": {
                 "type": "number"
               }
+            },
+            "monthly_demand_kwh": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "daily_profile_kw": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "demand_source": {
+              "type": "string"
             }
           },
           "additionalProperties": false,

@@ -12,5 +12,26 @@
     "comment": "No main load is defined: neither the coverage of the demand nor the self-use is studied.",
     "table": "No main load is defined: this table is not calculated.",
     "figure": "No main load is defined: this figure is not calculated."
+  },
+  "cascade": {
+    "reference": "Reference energy ($P_{STC} \\cdot \\sum H_T \\cdot d$)",
+    "energy": "Energy left [kWh/year]"
+  },
+  "balance": {
+    "year": "Year",
+    "monthly": "Monthly coverage of the declared site demand ({source}). It is an upper bound: it assumes the load takes all the energy produced in the month.",
+    "monthly_headers": [
+      "Month",
+      "Demand [kWh]",
+      "P50 production [kWh]",
+      "Coverage"
+    ],
+    "hourly": "Hourly balance of the declared load profile ({source}) against the mean photovoltaic power of each hour (solar time): the daily energy of each month is spread over the sinusoidal day centred on solar noon, and the balance is summed month by month. Self-consumed energy: {used} kWh/year ({share} % of the production); surplus: {surplus} kWh/year; energy taken from the grid or another source: {grid} kWh/year. The table shows the mean day of the year.",
+    "hourly_headers": [
+      "Solar hour",
+      "Load [kW]",
+      "Mean PV [kW]",
+      "Self-consumption [kW]"
+    ]
   }
 }

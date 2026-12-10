@@ -54,6 +54,9 @@ class Use:
     usage_hours: tuple
     pr_offsets: tuple
     demand: object = None
+    monthly_demand_kwh: tuple = ()  # twelve monthly consumptions of the site; empty: no monthly coverage
+    daily_profile_kw: tuple = ()  # 24 hourly mean powers of the load, solar time; empty: no hourly balance
+    demand_source: str = ""
 
 
 @dataclass(frozen=True)
@@ -94,6 +97,23 @@ def _demand(use):
     reader = use.section("demand")
     low = reader.number("consumption_low_kw", 0.001)
     return Demand(reader.number("hours_per_year", 1, 8784), low, reader.number("consumption_high_kw", low))
+
+
+def _load_curves(use):
+    """Optional monthly demand (12 values, kWh) and daily load profile (24 values, kW), with their source."""
+    found = []
+    for key, count in (("monthly_demand_kwh", 12), ("daily_profile_kw", 24)):
+        if use.raw(key, None) is None:
+            found.append(())
+            continue
+        values = tuple(float(v) for v in use.series(key, count))
+        if min(values) < 0:
+            raise ParameterError(f"energy-yield.production.use.{key}: no negative values")
+        found.append(values)
+    source = use.text("demand_source", "")
+    if any(found) and not source.strip():
+        raise ParameterError("energy-yield.production.use: give the demand_source of the declared demand")
+    return (*found, source)
 
 
 def _faces(root):
@@ -167,6 +187,6 @@ def parse(raw):
         exceedance,
         Degradation(degradation.number("first_year_pct", 0, 20), degradation.number("annual_pct", 0, 10), years,
                     report),
-        Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use)),
+        Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use), *_load_curves(use)),
         root.text("irradiance_database"), root.section("output_text").data,
         uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root))

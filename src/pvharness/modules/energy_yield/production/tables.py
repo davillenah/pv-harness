@@ -1,6 +1,6 @@
 """Markdown tables of the production report."""
 from pvharness.core.formatting import bold, compact, grouped, number, table_row
-from pvharness.modules.energy_yield.production import wording
+from pvharness.modules.energy_yield.production import domain, wording
 
 
 def table(headers, rows, alignment=None):
@@ -17,11 +17,13 @@ class Tables:
         return [bold(h.format(**values)) for h in self.text[key]]
 
     def losses(self):
-        labels = self.text["loss_labels"]
-        rows = [[labels["thermal"], number(self.study.thermal_yearly_pct, 1)]]
-        rows += [[labels[key], number(value)] for key, value in self.study.fixed_losses]
-        rows.append([labels["clipping"], number(self.context.system.clipping_pct, 1)])
-        return table(self._headers("loss_headers"), rows, [":---", ":---:"])
+        labels, said = self.text["loss_labels"], wording.words()["cascade"]
+        steps = domain.cascade(self.context.system, self.study)
+        decimals = {"thermal": 1, "clipping": 1}
+        rows = [[said["reference"], "–", grouped(steps[0][2])]]
+        rows += [[labels[key], number(value, decimals.get(key, 2)), grouped(energy)] for key, value, energy in steps[1:]]
+        headers = self._headers("loss_headers") + [bold(said["energy"])]
+        return table(headers, rows, [":---", ":---:", ":---:"])
 
     def performance(self):
         headers = [bold(self.text["month"])] + [bold(m) for m in self.text["months"]]
@@ -74,6 +76,26 @@ class Tables:
                  number(share * 100, 0), grouped(share * total), grouped((1 - share) * total)]
                 for w, share in self.study.self_use.items()]
         return table(self._headers("window_headers"), rows)
+
+    def load_balance(self):
+        """Monthly coverage of the declared demand and hourly balance of the declared load profile, when given."""
+        use, said, parts = self.p.use, wording.words()["balance"], []
+        if use.monthly_demand_kwh:
+            rows = [[name, grouped(d), grouped(e), number(min(1, e / d) * 100, 0) + " %" if d else "–"]
+                    for name, d, e in zip(self.text["month_names"], use.monthly_demand_kwh, self.study.energy_months)]
+            total_d, total_e = sum(use.monthly_demand_kwh), self.study.energy
+            rows.append([bold(c) for c in (said["year"], grouped(total_d), grouped(total_e),
+                                           number(min(1, total_e / total_d) * 100, 0) + " %" if total_d else "–")])
+            parts += [said["monthly"].format(source=use.demand_source), table([bold(h) for h in said["monthly_headers"]], rows,
+                                                                              [":---", ":---:", ":---:", ":---:"])]
+        if use.daily_profile_kw:
+            pv, used, surplus, grid = domain.load_balance(self.context.system, self.study, use.daily_profile_kw)
+            rows = [[f"{h:02d}–{h + 1:02d}", number(load, 1), number(p, 1), number(min(load, p), 1)]
+                    for h, (load, p) in enumerate(zip(use.daily_profile_kw, pv))]
+            parts += [said["hourly"].format(source=use.demand_source, used=grouped(used), surplus=grouped(surplus),
+                                            grid=grouped(grid), share=number(100 * used / self.study.energy, 0)),
+                      table([bold(h) for h in said["hourly_headers"]], rows)]
+        return "\n\n".join(parts)
 
     def coverage(self):
         if "load.profile" not in self.context.requirements:

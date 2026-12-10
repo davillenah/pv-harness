@@ -40,7 +40,8 @@ class Presenter:
         return {"TABLE_LOSSES": builder.losses(), "TABLE_PR": builder.performance(),
                 "TABLE_PRODUCTION": builder.production(), "TABLE_EXCEEDANCE": builder.exceedance(),
                 "TABLE_DEGRADATION": builder.degradation(), "TABLE_SENSITIVITY": builder.sensitivity(),
-                "TABLE_WINDOWS": builder.windows(), "TABLE_COVERAGE": builder.coverage()}
+                "TABLE_WINDOWS": builder.windows(), "TABLE_COVERAGE": builder.coverage(),
+                "LOAD_BALANCE": builder.load_balance()}
 
     def _months(self):
         study, names = self.study, self.text["month_names"]

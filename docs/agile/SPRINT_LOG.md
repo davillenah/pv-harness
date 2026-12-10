@@ -186,3 +186,6 @@ Third research round read in downloaded handbooks (R-082 to R-088). FV-MC-02 now
 
 ## 2026-12-10: FV-MC-03 open topics closed
 The low irradiance and bifacial PDFs saved by the researchers were read as text (R-091, R-092). FV-MC-03 now gives the monthly DC field energy next to the AC energy, the monthly wind speed from the solar study, the low irradiance loss fitted to the declared module efficiency with the PVGIS model, and the bifacial gain closed when the module is declared monofacial. The example has no open topic left in FV-MC-03; the Marion rear irradiance model stays in CHG-219.
+
+## 2026-12-10: FV-MC-03 cascade and load balance
+The loss table carries the energy left after each loss, from the reference energy to the delivered one; the DC-side losses come first so that E_dc is a step of the cascade. Optional monthly demand and 24 h load profile give the monthly coverage and the hourly self-consumption balance. Only the bifacial rear irradiance model stays open in CHG-219.

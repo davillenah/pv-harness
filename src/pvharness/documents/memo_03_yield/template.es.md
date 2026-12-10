@@ -251,6 +251,8 @@ Figura 8. Evolución de la producción anual por degradación de los módulos.
 
 @@TABLE_COVERAGE@@
 
+@@LOAD_BALANCE@@
+
 @@CLAUSE_NOTE@@
 
 ![Producción fotovoltaica anual frente a la demanda de la carga según las horas diarias de uso](./assets/load_coverage.png){ width=75% }
