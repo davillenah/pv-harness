@@ -14,7 +14,6 @@ GOLDEN = ROOT / "tests" / "golden" / "files"
 GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
 MODULES = ("solar-resource", "design-basis", "module-fit", "module-selection", "array-layout", "wind-action", "shading", "shading-wallace",
            "electrical-design", "energy-yield", "economic-evaluation",
-           "regulatory-compliance", "consolidated-report",
            "equipment-lists", "technical-specification")
 
 

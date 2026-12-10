@@ -39,8 +39,8 @@ or `canopy`; region `argentina` or `international`. A clause written in the inpu
 Library wording is a starting point and needs professional review.
 
 ## Choosing modules
-`project.json` lists the modules to run. Optional: `economic-evaluation`, `shading-wallace`, `regulatory-compliance`,
-`equipment-lists`, `technical-specification`, `consolidated-report`. The design chain they read is required.
+`project.json` lists the modules to run. Optional: `economic-evaluation`, `shading-wallace`,
+`equipment-lists`, `technical-specification`. The design chain they read is required.
 
 ## What is in view
 `project.json` and `inputs/` live in the hidden `.pvharness/` folder of the project (`python harness.py migrate <project>`

@@ -1,6 +1,0 @@
-{
-  "capacity": "Installed capacity to declare: {modules_supplied} modules ({kwp_supplied} kWp) are supplied and {modules} ({kwp} kWp) are connected to the inverters. The basis of the declared capacity is set by the local rule and must be confirmed.",
-  "wind_not_studied": "The wind action was not studied: the wind loads and the capacity of the module against wind are not verified.",
-  "shading_not_studied": "No shading study was made: the shading and incidence losses are not stated.",
-  "figure_wind": "The wind action was not studied: this figure is not calculated."
-}

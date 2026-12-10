@@ -1,6 +1,0 @@
-{
-  "capacity": "Potencia instalada a declarar: se suministran {modules_supplied} módulos ({kwp_supplied} kWp) y se conectan {modules} ({kwp} kWp) a los inversores. La base de la potencia declarada la define la norma local y debe confirmarse.",
-  "wind_not_studied": "No se estudió la acción del viento: las cargas de viento y la capacidad del módulo frente al viento no están verificadas.",
-  "shading_not_studied": "No se hizo un estudio de sombras: las pérdidas por sombra e incidencia no están establecidas.",
-  "figure_wind": "No se estudió la acción del viento: este gráfico no se calcula."
-}

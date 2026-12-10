@@ -43,7 +43,7 @@ class EarthingTest(ReferenceVariantTest):
         self.edit("earthing-protection", lambda d: d.update(earthing_system="TN-S"))
         self.edit("technical-specification", lambda d: d["owner_requirements"].update(max_earth_resistance_ohm=None))
         self.run_project()
-        for module in ("regulatory-compliance", "consolidated-report", "technical-specification"):
+        for module in ("technical-specification",):
             self.assertIn(module, self.reports, module)
             self.assertNotIn("@@", self.report(module))
         names = {o.name for o in self.reports["technical-specification"].envelope.outputs}
@@ -75,9 +75,6 @@ class ConnectedModulesTest(ReferenceVariantTest):
         inverter = self.values("electrical-design")
         self.assertEqual(inverter["inverter.modules"], supplied - 4)
         self.assertAlmostEqual(inverter["inverter.dc_power"], self.values("array-layout")["layout.dc_power"] * (supplied - 4) / supplied)
-        facts = self.record("consolidated-report")["facts"]
-        self.assertEqual((facts["modules"], facts["modules_supplied"]), (supplied - 4, supplied))
-        self.assertIn(str(supplied), self.values("consolidated-report")["report.pending_items"][-1])
         self.assertAlmostEqual(self.record("energy-yield")["production"]["dc_kwp"], inverter["inverter.dc_power"])
 
 
@@ -87,23 +84,12 @@ class WithoutWindTest(ReferenceVariantTest):
     def test_the_documents_are_produced_and_say_the_wind_was_not_studied(self):
         edit_json(home(self.directory) / "project.json", lambda d: d.update(modules=[m for m in d["modules"] if m != "wind-action"]))
         self.run_project()
-        for module in ("regulatory-compliance", "consolidated-report", "technical-specification"):
+        for module in ("technical-specification",):
             self.assertIn(module, self.reports, module)
             self.assertNotIn("@@", self.report(module))
-        pending = {o.name: o.value for o in self.reports["consolidated-report"].envelope.outputs}["report.pending_items"]
-        self.assertTrue(any("viento" in item for item in pending))
         self.assertIn("no_wind", {o.name: o.value for o in self.reports["technical-specification"].envelope.outputs}
                       ["specification.open_conditions"])
-        self.assertTrue(any("viento" in b for b in self.reports["regulatory-compliance"].blockers))
 
-    def test_the_report_quotes_dashes_without_shading_study(self):
-        from pvharness.modules.consolidated_report import facts
-        self.run_project()
-        values = {o.name: o.value for r in self.reports.values() for o in r.envelope.outputs}
-        text = json.loads((home(self.directory) / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
-        for name in ("shading.incidence_loss", "shading.obstacle_loss_min", "shading.obstacle_loss_max"):
-            values.pop(name, None)
-        self.assertEqual(facts.build(values, text)["iam"], "–")
 
 
 class WithoutLoadTest(ReferenceVariantTest):
@@ -140,14 +126,6 @@ class WithoutLoadTest(ReferenceVariantTest):
         self.assertIn("production.self_use", {o.name for o in module.outputs(p, results)})
         self.assertNotIn("no se calcula", module.markers(p, results)["TABLE_COVERAGE"])
 
-    def test_the_report_quotes_a_dash_without_self_use_and_refuses_an_unknown_window(self):
-        from pvharness.modules.consolidated_report import facts
-        text = json.loads((home(self.directory) / "inputs" / "consolidated-report.json").read_text("utf-8"))["output_text"]
-        values = {k: v for k, v in self.values.items() if k != "production.self_use"}
-        self.assertEqual(facts.build(values, text)["self_use"], "–")
-        text = dict(text, self_use_window="99")
-        with self.assertRaisesRegex(ParameterError, r"self_use_window.*'99'.*production.self_use"):
-            facts.build(self.values, text)
 
 
 class RowShadingOwnerTest(unittest.TestCase):
@@ -181,7 +159,7 @@ class TrackerProjectTest(unittest.TestCase):
             shutil.copytree(EXAMPLES / "ground-tracker", target, ignore=shutil.ignore_patterns("build", "cache"))
             edit_json(home(target) / "project.json", lambda d: d["modules"].extend(
                 ["electrical-design", "energy-yield", "economic-evaluation",
-                 "wind-action", "regulatory-compliance", "consolidated-report", "equipment-lists",
+                 "wind-action", "equipment-lists",
                  "technical-specification"]))
             pipeline = Pipeline(Project.load(target), Registry.discover(), draw_figures=False,
                                 transport=SyntheticTransport())
@@ -189,7 +167,7 @@ class TrackerProjectTest(unittest.TestCase):
         self.assertEqual(ran, ["solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"])
         self.assertIn("tracker", pipeline.skipped["electrical-design"])
         self.assertIn("electrical-design", pipeline.skipped["energy-yield"])
-        self.assertEqual(len(pipeline.skipped), 8)
+        self.assertEqual(len(pipeline.skipped), 6)
 
     def test_the_tracker_states_the_layout_values_it_can_state(self):
         with tempfile.TemporaryDirectory() as temp:

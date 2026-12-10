@@ -12,7 +12,6 @@ SECTIONS = {
     "template.en.md": ("Introduction", "Design data", "General calculation methodology", "Calculation",
                        "Results", "Conclusions", "References", "Annexes"),
 }
-SYNTHESIS = "consolidated_report"
 # a tender specification is not a calculation report: it has its own structure
 SPECIFICATION = "technical_specification"
 SPECIFICATION_SECTIONS = {
@@ -39,8 +38,6 @@ class TemplateFormatTest(unittest.TestCase):
     def test_main_sections_exist_in_order(self):
         for module, name, text in templates():
             expected = SECTIONS[name]
-            if module == SYNTHESIS:
-                expected = (expected[0], *expected[-3:])
             if module == SPECIFICATION:
                 expected = SPECIFICATION_SECTIONS[name]
             found = [title for title in re.findall(r"^# (.+?)\s*$", text, re.M) if title in expected]

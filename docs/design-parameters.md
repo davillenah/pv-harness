@@ -22,8 +22,6 @@ Wording may quote results with `{name}` fields.
 | `design-basis` (optional) | `grid.export_limit_kw` (kW, not negative) and `grid.export_response_s` (s, not negative) of an exporting project; published inside `grid.profile` only when declared; optional `grid.export_limit_source` (text of 1 to 200 characters, the document the limit comes from) is printed with the limit, and without it the report says the source is not declared and the export-limit open matter says so. An exporting project always keeps an open matter in `electrical-design` for the export controller with fail-safe limit, which no input specifies. An export project that declares neither keeps an open matter in `inverter-selection` and `ac-design` and no compliance statement is made |
 | `design-basis` (optional) | `posts`: `along_offsets_m` (list of metres from the centre of each table along its rows), `embedment_m` (not negative), `section` (`circular`, `square` or `rectangular`) with its measures (`diameter_m`, `side_m`, or `width_m` and `height_m`), optional `wall_m`, and the `source` of the declaration (text of 1 to 200 characters). Published as `structure.posts` only when declared, without the source; nothing is calculated from it |
 | `energy-yield.production` (optional) | `use.demand`: `hours_per_year`, `consumption_low_kw`, `consumption_high_kw` of the main load |
-| `regulatory-compliance` | `matrix` (requirements; each has a fixed `state` or a `check` with `met` / `unmet`), `verifications`, `sequence` |
-| `consolidated-report` | `pending[]` (optional `when` condition), `sequence` |
 
 `shading.design_height_m` selects the obstacle height that enters the production estimate.
 

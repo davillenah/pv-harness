@@ -53,7 +53,7 @@ class EarthingProtectionTest(unittest.TestCase):
         self.assertIn('"protection.rcd_ma"', ac)
         self.assertNotIn("ac.max_earth_resistance", design.publishes)
         self.assertTrue({"earthing.max_resistance"} <= set(design.publishes))
-        for consumer in ("regulatory-compliance", "consolidated-report", "technical-specification"):
+        for consumer in ("technical-specification",):
             manifest = registry.get(consumer)
             names = set(manifest.requires) | set(manifest.optional)
             self.assertIn("earthing.max_resistance", names, consumer)
