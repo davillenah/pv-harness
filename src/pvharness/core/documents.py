@@ -5,7 +5,8 @@ A module calculates; a document only writes. The modules run in dependency order
 solar memo quotes the layout, which needs the module chosen in the electrical memo). A document declares its parts: a
 module and the prefix its markers take in the document template. A part may also declare sections: a section template
 written with the markers of that part only, quoted in the document by one marker. When a part did not run for this
-installation, its sections and prefixed markers take the text of ``absent.<language>.json``; a document is issued when
+installation, its sections and prefixed markers take the text of ``absent.<language>.json`` (an object
+``{"text": ..., "unless": [modules]}`` gives nothing when one of those modules ran); a document is issued when
 the parts it requires ran (by default its first part). A module that belongs to a document is not delivered on its own.
 
 Documents live in ``src/pvharness/documents/<folder>/``: ``document.json``, ``template.<language>.md``,
@@ -133,8 +134,16 @@ def markers(document, build, language):
         missing = [marker for marker in part.sections if marker not in sections]
         if missing:
             raise TemplateError(f"{document.id}: no absent text for {', '.join(missing)} ({part.module} did not run)")
-        found.update({marker: sections[marker] for marker in part.sections})
+        found.update({marker: _absent_text(sections[marker], build) for marker in part.sections})
     return found
+
+
+def _absent_text(entry, build):
+    """An absent text, or nothing when it names in ``unless`` a module that ran and covers the same matter."""
+    if isinstance(entry, str):
+        return entry
+    ran = any((build / module / MARKERS_FILE).is_file() for module in entry.get("unless", ()))
+    return "" if ran else entry["text"]
 
 
 def _assets(folder):

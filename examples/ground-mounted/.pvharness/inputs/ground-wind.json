@@ -1,0 +1,20 @@
+{
+  "climate": {
+    "basic_speed_m_s": 45.0,
+    "exposure": "C",
+    "topographic_factor": 1.0,
+    "directionality_factor": 0.85,
+    "ground_altitude_m": 100,
+    "source": "valores ficticios del proyecto de ejemplo; en un proyecto real, mapa y tabla de velocidades del CIRSOC 102-2025 y factor Kd de su tabla 1.6-1"
+  },
+  "structure": {
+    "lower_edge_height_m": 0.6,
+    "support_spacing_m": 2.5,
+    "dead_load_kpa": 0.08,
+    "damping_ratio": 0.01,
+    "panel_gap_m": 0.02,
+    "row_opening_m": 0.1,
+    "support_blockage_pct": 3,
+    "source": "valores ficticios del proyecto de ejemplo; en un proyecto real, planos y catálogo del proveedor de la estructura"
+  }
+}

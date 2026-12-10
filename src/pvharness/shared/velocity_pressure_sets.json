@@ -1,0 +1,12 @@
+{
+  "source": "CIRSOC 102-2025 (INTI): equation 1.13-1 (velocity pressure), table 1.9-1 page 59 (exposure constants), table 1.13-1 page 78 (Kz expressions), table 1.12-1 page 77 (ground elevation factor); data extracted in knowledge/standards/cirsoc-102-25",
+  "air_constant": 0.613,
+  "kz_constant": 2.41,
+  "kz_min_height_m": 5,
+  "altitude_decay_per_m": 0.000119,
+  "exposure": {
+    "B": {"alpha": 7.5, "zg_m": 1000},
+    "C": {"alpha": 9.8, "zg_m": 750},
+    "D": {"alpha": 11.5, "zg_m": 590}
+  }
+}

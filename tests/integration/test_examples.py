@@ -20,7 +20,7 @@ DESIGN = {"electrical-design", "energy-yield", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE | DESIGN | {SITE, "surface-planes"}, set()),
     "commercial-flat-roof": (BASE | DESIGN | {SITE}, set()),
-    "ground-mounted": (BASE | DESIGN | {SITE}, set()),
+    "ground-mounted": (BASE | DESIGN | {SITE, "ground-wind"}, set()),
     "carport": (BASE, {"shading"}),
     "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),

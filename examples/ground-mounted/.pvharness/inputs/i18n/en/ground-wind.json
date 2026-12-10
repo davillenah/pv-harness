@@ -1,0 +1,8 @@
+{
+  "climate": {
+    "source": "invented values of the example project; in a real project, the speed map and table of CIRSOC 102-2025 and the Kd factor of its table 1.6-1"
+  },
+  "structure": {
+    "source": "invented values of the example project; in a real project, the drawings and catalogue of the structure supplier"
+  }
+}

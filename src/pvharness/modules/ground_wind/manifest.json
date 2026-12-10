@@ -1,0 +1,54 @@
+{
+  "id": "ground-wind",
+  "version": "1.0.0",
+  "title": "Wind action on a ground mounted fixed tilt array and its load combinations (part of FV-MC-04)",
+  "question": "Which wind forces and moments act on the modules, supports and foundations of a ground mounted array, and do the modules withstand them?",
+  "entry_point": "pvharness.modules.ground_wind.module:GroundWindModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": [
+      "04_Viento_sobre_Suelo",
+      "FV-MC-04-V_Viento_sobre_Suelo"
+    ],
+    "en": [
+      "04_Wind_on_Ground_Array",
+      "PV-CR-04-W_Wind_on_Ground_Array"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "ground"
+      ]
+    },
+    "wording": {
+      "mounting": [
+        "ground"
+      ],
+      "country": [
+        "AR"
+      ]
+    }
+  },
+  "requires": [
+    "array.tilt",
+    "layout.configuration",
+    "layout.rows",
+    "layout.row_pitch",
+    "layout.occupied_length",
+    "pv_module.length",
+    "pv_module.width",
+    "pv_module.weight",
+    "pv_module.mechanical",
+    "design.conditions"
+  ],
+  "optional": [
+    "dynamic.check",
+    "snow.check"
+  ],
+  "publishes": [
+    "ground_wind.velocity_pressure",
+    "ground_wind.support_forces",
+    "ground_wind.module_check"
+  ]
+}

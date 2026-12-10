@@ -52,6 +52,8 @@ The codes applied are those of the country of the site, as cited in each section
 
 @@WA_RECOMMENDATIONS@@
 
+@@GW_WIND@@
+
 # 6. Snow, foundations and site conditions
 
 @@SL_DATA@@
@@ -64,7 +66,7 @@ The codes applied are those of the country of the site, as cited in each section
 
 # 7. Load combinations and check of the support structure
 
-They stay open until their method is added to the harness, each one with its code and its catalogue data as inputs: the limit state combinations of the permanent, wind and snow loads; bending, shear and deflection of the support profiles; tension in the clamps; pull-out of the anchors; overturning and sliding stability of the ballast; and the additional load on the existing roof. The report cannot be issued as final while they stay open.
+@@GW_COMBINATIONS@@
 
 # 8. Conclusions and mechanical installation specifications
 
@@ -83,6 +85,8 @@ General mechanical installation criteria:
 @@WA_REFERENCES@@
 
 @@SL_REFERENCES@@
+
+@@GW_REFERENCES@@
 
 # Annexes
 

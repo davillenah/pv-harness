@@ -1,0 +1,103 @@
+{
+  "ok": "Cumple",
+  "not_ok": "No cumple",
+  "none": "Ninguno.",
+  "elements": {
+    "module": "Módulo",
+    "support": "Vano entre soportes",
+    "row": "Fila completa"
+  },
+  "sources": "Datos del viento del sitio: {climate}. Datos de la estructura: {structure}.",
+  "inputs": {
+    "headers": [
+      "Parámetro",
+      "Símbolo",
+      "Valor",
+      "Unidad"
+    ],
+    "speed": "Velocidad básica del viento",
+    "exposure": "Categoría de exposición",
+    "height": "Altura media del panel sobre el terreno",
+    "kz": "Coeficiente de exposición (tabla 1.13-1)",
+    "kzt": "Factor topográfico",
+    "kd": "Factor de direccionalidad",
+    "ke": "Factor de elevación del terreno (tabla 1.12-1)",
+    "qh": "Presión dinámica a la altura media (ec. 1.13-1)",
+    "chord": "Cuerda del panel",
+    "frequency": "Frecuencia natural más baja de la estructura",
+    "ns": "Frecuencia reducida $N_s = n L_c / V$ (ec. 4.5-12)",
+    "damping": "Relación de amortiguamiento",
+    "a1_a2": "Áreas de referencia de la figura 4.5-11"
+  },
+  "limits": {
+    "headers": [
+      "Condición del artículo 4.5.5",
+      "Valor",
+      "Límite",
+      "Verificación"
+    ],
+    "chord": "Cuerda $L_c$ [m]",
+    "row_length": "Longitud de la fila más corta / $L_c$",
+    "tilt": "Inclinación [°]",
+    "height": "Altura media / $L_c$",
+    "spacing": "$L_c$ / separación entre filas",
+    "gap": "Junta entre paneles / $L_c$",
+    "opening": "Abertura a lo largo de la fila / $L_c$",
+    "clear": "Distancia libre entre filas / separación",
+    "rows": "Cantidad de filas",
+    "blockage": "Área bloqueada por soportes [%]"
+  },
+  "scope_ok": "La geometría cumple todas las condiciones de aplicación del artículo 4.5.5: sus coeficientes son aplicables.",
+  "scope_not_ok": "La geometría no cumple alguna condición de aplicación del artículo 4.5.5: los coeficientes se muestran como referencia y la acción del viento queda abierta hasta un estudio específico.",
+  "zones": {
+    "interior": "La zona 2 (perímetro) abarca las {rows} filas de cada borde y $d_p$ = {edge} m desde los extremos de cada fila; el resto es zona 1 (interior).",
+    "all_edge": "Con esta cantidad de filas (o con $L_c/S$ < 0,25 o $K_{{zt}}$ > 1) no hay zona interior: todas las filas son zona 2 (perímetro), con $d_p$ = {edge} m desde los extremos de cada fila."
+  },
+  "no_frequency": "La frecuencia natural de la estructura no está declarada: se toma $N_s$ = 0, que da los coeficientes dinámicos mayores de la figura 4.5-11. ",
+  "coefficients": {
+    "headers": [
+      "Elemento",
+      "Zona",
+      "$A$ [m²]",
+      "$GC_{gn}$ estático",
+      "$GC_{gn}$ dinámico",
+      "$GC_{gn}$",
+      "$GC_{gm}$",
+      "$F_n$ [kN]",
+      "$M_c$ [kN·m]"
+    ]
+  },
+  "dead": "La carga permanente normal al plano es el peso del módulo ({module} kPa) más el de la estructura ({structure} kPa; {source}): $D$ = {total} kPa por unidad de área del plano, afectada por $\\cos \\omega$.",
+  "snow": "La carga de nieve de diseño del sitio, $S$ = {snow} kPa por unidad de área horizontal (memoria de cargas del sitio), actúa normal al plano como $S \\cos^2 \\omega$.",
+  "combinations": {
+    "headers": [
+      "Elemento",
+      "Combinación",
+      "Presión hacia el plano [kPa]",
+      "Presión con succión [kPa]",
+      "Fuerza hacia el plano [kN]",
+      "Fuerza con succión [kN]"
+    ],
+    "names": {
+      "1": "1,2 D + 1,6 S + 0,5 W",
+      "2": "1,2 D + 1,0 W + 0,5 S",
+      "3": "0,9 D + 1,0 W"
+    }
+  },
+  "module_check": {
+    "text": "Sobre un módulo de la zona 2, la mayor presión de diseño hacia el plano es {down} kPa frente a {front} kPa (carga de ensayo frontal dividida por el factor de seguridad {factor}): {down_ok}. La mayor succión neta es {up} kPa frente a {rear} kPa (carga de ensayo posterior dividida por el mismo factor): {up_ok}. La comparación de cargas mayoradas con la carga de diseño del módulo queda del lado seguro.",
+    "unknown": "Las cargas de ensayo del módulo no están declaradas: la resistencia del módulo al viento no se verifica.",
+    "ok": "cumple",
+    "not_ok": "no cumple"
+  },
+  "support": "Cada soporte recibe el viento del vano de {span} m: en la zona 2, $F_n$ = {fn} kN normal al plano y $M_c$ = {mc} kN·m respecto del centro del panel, que actúan juntos. La componente horizontal de diseño es {horizontal} kN (no menos de 0,1 veces la componente vertical, artículo 4.5.5) y la tracción neta de la combinación 0,9 D + 1,0 W es {uplift} kN. Estas acciones son las de diseño de los soportes y de las fundaciones.",
+  "open": {
+    "scope": "Acción del viento sobre el generador: la geometría no cumple las condiciones del artículo 4.5.5 ({limits}); hace falta un estudio específico (túnel de viento o reglamento aplicable).",
+    "snow": "Combinaciones de carga: falta la carga de nieve de diseño del sitio (memoria de cargas del sitio).",
+    "module": "Resistencia del módulo al viento: la presión de diseño supera la carga de diseño del módulo; hace falta otro módulo, otra fijación certificada o otra geometría.",
+    "test_loads": "Resistencia del módulo al viento: faltan las cargas de ensayo del módulo en su hoja de datos."
+  },
+  "conclusion_open": "La acción del viento y las combinaciones de carga dejan asuntos abiertos, listados arriba.",
+  "conclusion_closed": "La acción del viento se calcula con el artículo 4.5.5 del CIRSOC 102-2025 y las combinaciones de resistencia del apéndice B quedan definidas para los soportes, las fundaciones y la verificación de los perfiles.",
+  "references": "Reglamento CIRSOC 102-2025, Reglamento argentino de acción del viento sobre las construcciones (INTI): ecuación 1.13-1, tablas 1.9-1, 1.12-1 y 1.13-1, artículo 4.5.5, figuras 4.5-9 a 4.5-11 y apéndice B."
+}

@@ -21,6 +21,8 @@
     {"module": "site-loads-foundations", "prefix": "SL_",
      "sections": {"SL_DATA": "site-loads-foundations-data", "SL_METHOD": "site-loads-foundations-method",
                   "SL_DEVELOPMENT": "site-loads-foundations-development", "SL_RESULTS": "site-loads-foundations-results",
-                  "SL_CONCLUSIONS": "site-loads-foundations-conclusions", "SL_REFERENCES": "site-loads-foundations-references"}}
+                  "SL_CONCLUSIONS": "site-loads-foundations-conclusions", "SL_REFERENCES": "site-loads-foundations-references"}},
+    {"module": "ground-wind", "prefix": "GW_",
+     "sections": {"GW_WIND": "ground-wind", "GW_COMBINATIONS": "ground-wind-combinations", "GW_REFERENCES": "ground-wind-references"}}
   ]
 }

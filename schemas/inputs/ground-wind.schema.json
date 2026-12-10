@@ -1,0 +1,83 @@
+{
+ "title": "Inputs of ground-wind",
+ "type": "object",
+ "properties": {
+  "climate": {
+   "type": "object",
+   "properties": {
+    "basic_speed_m_s": {
+     "type": "number"
+    },
+    "directionality_factor": {
+     "type": "number"
+    },
+    "exposure": {
+     "type": "string"
+    },
+    "ground_altitude_m": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "topographic_factor": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "basic_speed_m_s",
+    "directionality_factor",
+    "exposure",
+    "ground_altitude_m",
+    "source",
+    "topographic_factor"
+   ],
+   "additionalProperties": false
+  },
+  "structure": {
+   "type": "object",
+   "properties": {
+    "damping_ratio": {
+     "type": "number"
+    },
+    "dead_load_kpa": {
+     "type": "number"
+    },
+    "lower_edge_height_m": {
+     "type": "number"
+    },
+    "panel_gap_m": {
+     "type": "number"
+    },
+    "row_opening_m": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "support_blockage_pct": {
+     "type": "number"
+    },
+    "support_spacing_m": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "damping_ratio",
+    "dead_load_kpa",
+    "lower_edge_height_m",
+    "panel_gap_m",
+    "row_opening_m",
+    "source",
+    "support_blockage_pct",
+    "support_spacing_m"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "climate",
+  "structure"
+ ],
+ "additionalProperties": false
+}

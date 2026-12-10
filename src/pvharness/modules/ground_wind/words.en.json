@@ -1,0 +1,103 @@
+{
+  "ok": "Meets",
+  "not_ok": "Does not meet",
+  "none": "None.",
+  "elements": {
+    "module": "Module",
+    "support": "Span between supports",
+    "row": "Whole row"
+  },
+  "sources": "Wind data of the site: {climate}. Data of the structure: {structure}.",
+  "inputs": {
+    "headers": [
+      "Parameter",
+      "Symbol",
+      "Value",
+      "Unit"
+    ],
+    "speed": "Basic wind speed",
+    "exposure": "Exposure category",
+    "height": "Mean panel height above the ground",
+    "kz": "Exposure coefficient (table 1.13-1)",
+    "kzt": "Topographic factor",
+    "kd": "Directionality factor",
+    "ke": "Ground elevation factor (table 1.12-1)",
+    "qh": "Velocity pressure at the mean height (eq. 1.13-1)",
+    "chord": "Panel chord",
+    "frequency": "Lowest natural frequency of the structure",
+    "ns": "Reduced frequency $N_s = n L_c / V$ (eq. 4.5-12)",
+    "damping": "Damping ratio",
+    "a1_a2": "Reference areas of figure 4.5-11"
+  },
+  "limits": {
+    "headers": [
+      "Condition of article 4.5.5",
+      "Value",
+      "Limit",
+      "Check"
+    ],
+    "chord": "Chord $L_c$ [m]",
+    "row_length": "Length of the shortest row / $L_c$",
+    "tilt": "Tilt [°]",
+    "height": "Mean height / $L_c$",
+    "spacing": "$L_c$ / row spacing",
+    "gap": "Gap between panels / $L_c$",
+    "opening": "Opening along the row / $L_c$",
+    "clear": "Clear distance between rows / spacing",
+    "rows": "Number of rows",
+    "blockage": "Area blocked by supports [%]"
+  },
+  "scope_ok": "The geometry meets every condition of application of article 4.5.5: its coefficients apply.",
+  "scope_not_ok": "The geometry does not meet some condition of application of article 4.5.5: the coefficients are shown for reference and the wind action stays open until a specific study.",
+  "zones": {
+    "interior": "Zone 2 (perimeter) covers the {rows} rows of each edge and $d_p$ = {edge} m from the ends of each row; the rest is zone 1 (interior).",
+    "all_edge": "With this number of rows (or with $L_c/S$ < 0.25 or $K_{{zt}}$ > 1) there is no interior zone: every row is zone 2 (perimeter), with $d_p$ = {edge} m from the ends of each row."
+  },
+  "no_frequency": "The natural frequency of the structure is not declared: $N_s$ = 0 is taken, which gives the largest dynamic coefficients of figure 4.5-11. ",
+  "coefficients": {
+    "headers": [
+      "Element",
+      "Zone",
+      "$A$ [m²]",
+      "Static $GC_{gn}$",
+      "Dynamic $GC_{gn}$",
+      "$GC_{gn}$",
+      "$GC_{gm}$",
+      "$F_n$ [kN]",
+      "$M_c$ [kN·m]"
+    ]
+  },
+  "dead": "The permanent load normal to the plane is the weight of the module ({module} kPa) plus that of the structure ({structure} kPa; {source}): $D$ = {total} kPa per unit of plane area, multiplied by $\\cos \\omega$.",
+  "snow": "The design snow load of the site, $S$ = {snow} kPa per unit of horizontal area (site loads report), acts normal to the plane as $S \\cos^2 \\omega$.",
+  "combinations": {
+    "headers": [
+      "Element",
+      "Combination",
+      "Pressure towards the plane [kPa]",
+      "Pressure with suction [kPa]",
+      "Force towards the plane [kN]",
+      "Force with suction [kN]"
+    ],
+    "names": {
+      "1": "1.2 D + 1.6 S + 0.5 W",
+      "2": "1.2 D + 1.0 W + 0.5 S",
+      "3": "0.9 D + 1.0 W"
+    }
+  },
+  "module_check": {
+    "text": "On a module of zone 2 the largest design pressure towards the plane is {down} kPa against {front} kPa (front test load divided by the safety factor {factor}): {down_ok}. The largest net suction is {up} kPa against {rear} kPa (rear test load divided by the same factor): {up_ok}. Comparing factored loads with the design load of the module is on the safe side.",
+    "unknown": "The test loads of the module are not declared: the wind resistance of the module is not checked.",
+    "ok": "it meets",
+    "not_ok": "it does not meet"
+  },
+  "support": "Each support takes the wind of the {span} m span: in zone 2, $F_n$ = {fn} kN normal to the plane and $M_c$ = {mc} kN·m about the centre of the panel, acting together. The design horizontal component is {horizontal} kN (not less than 0.1 times the vertical one, article 4.5.5) and the net tension of the combination 0.9 D + 1.0 W is {uplift} kN. These are the design actions of the supports and of the foundations.",
+  "open": {
+    "scope": "Wind action on the array: the geometry does not meet the conditions of article 4.5.5 ({limits}); a specific study is needed (wind tunnel or applicable code).",
+    "snow": "Load combinations: the design snow load of the site is missing (site loads report).",
+    "module": "Wind resistance of the module: the design pressure exceeds the design load of the module; another module, another certified fixing or another geometry is needed.",
+    "test_loads": "Wind resistance of the module: the test loads of the module are missing from its datasheet."
+  },
+  "conclusion_open": "The wind action and the load combinations leave open matters, listed above.",
+  "conclusion_closed": "The wind action is calculated with article 4.5.5 of CIRSOC 102-2025 and the strength combinations of Appendix B are set for the supports, the foundations and the check of the profiles.",
+  "references": "CIRSOC 102-2025, Argentine regulation of wind action on structures (INTI): equation 1.13-1, tables 1.9-1, 1.12-1 and 1.13-1, article 4.5.5, figures 4.5-9 to 4.5-11 and Appendix B."
+}

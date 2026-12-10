@@ -52,6 +52,8 @@ Los reglamentos aplicados son los del país del emplazamiento, según se citan e
 
 @@WA_RECOMMENDATIONS@@
 
+@@GW_WIND@@
+
 # 6. Nieve, fundaciones y condiciones del sitio
 
 @@SL_DATA@@
@@ -64,7 +66,7 @@ Los reglamentos aplicados son los del país del emplazamiento, según se citan e
 
 # 7. Combinaciones de carga y verificación de la estructura soporte
 
-Quedan abiertas hasta incorporar su método al harness, cada una con su reglamento y sus datos de catálogo como entradas: las combinaciones de estados límite de las cargas permanentes, de viento y de nieve; la flexión, el corte y la flecha de los perfiles soporte; la tracción en las grapas; la extracción de los anclajes; la estabilidad al vuelco y al deslizamiento de los lastres; y la sobrecarga sobre la cubierta existente. La memoria no puede emitirse como definitiva mientras lo estén.
+@@GW_COMBINATIONS@@
 
 # 8. Conclusiones y especificaciones de montaje mecánico
 
@@ -83,6 +85,8 @@ Criterios generales de montaje mecánico:
 @@WA_REFERENCES@@
 
 @@SL_REFERENCES@@
+
+@@GW_REFERENCES@@
 
 # Anexos
 

@@ -1,0 +1,153 @@
+"""Marker texts, checks and open matters of the wind study of a ground mounted array."""
+from pathlib import Path
+
+from pvharness.core import language
+from pvharness.core.formatting import bold, compact, number, table_row
+from pvharness.core.storage import read_json
+from pvharness.modules.ground_wind import domain
+from pvharness.modules.ground_wind.code_data import code
+
+ELEMENTS = ("module", "support", "row")
+
+
+def words():
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")
+
+
+def _table(headers, rows, align=None):
+    marks = align or [":---"] + [":---:"] * (len(headers) - 1)
+    return "\n".join([table_row(*[bold(h) for h in headers]), "|" + "|".join(marks) + "|"] + [table_row(*r) for r in rows])
+
+
+def module_check(results):
+    """Largest normal design pressures on one module (zone 2) against its test loads over the safety factor."""
+    combos = results.study.elements[0].combinations_kpa
+    down = max(c[0] for c in combos.values())
+    up = max(0.0, -min(c[1] for c in combos.values()))
+    front, rear = results.front_design_kpa, results.rear_design_kpa
+    return dict(down_kpa=down, up_kpa=up, front_kpa=front, rear_kpa=rear,
+                down_ok=None if front is None else down <= front, up_ok=None if rear is None else up <= rear)
+
+
+def open_matters(results):
+    w, found = words()["open"], []
+    failed = [limit for limit in results.study.limits if not limit.ok]
+    if failed:
+        found.append(w["scope"].format(limits=", ".join(words()["limits"][limit.key] for limit in failed)))
+    if not results.snow_known:
+        found.append(w["snow"])
+    check = module_check(results)
+    if check["down_ok"] is False or check["up_ok"] is False:
+        found.append(w["module"])
+    if check["down_ok"] is None or check["up_ok"] is None:
+        found.append(w["test_loads"])
+    return found
+
+
+def _inputs(p, results, w):
+    s, g, c = results.study, results.geometry, p.climate
+    rows = [(w["inputs"]["speed"], "$V$", number(c.speed_m_s, 1), "m/s"),
+            (w["inputs"]["exposure"], "-", c.exposure, "-"),
+            (w["inputs"]["height"], "$h$", number(g.mean_height_m, 2), "m"),
+            (w["inputs"]["kz"], "$K_z$", number(s.kz, 3), "-"),
+            (w["inputs"]["kzt"], "$K_{zt}$", number(c.kzt, 2), "-"),
+            (w["inputs"]["kd"], "$K_d$", number(c.kd, 2), "-"),
+            (w["inputs"]["ke"], "$K_e$", number(s.ke, 3), "-"),
+            (bold(w["inputs"]["qh"]), "$q_h$", bold(number(s.qh_pa, 0)), "N/m²"),
+            (w["inputs"]["chord"], "$L_c$", number(g.chord_m, 2), "m"),
+            (w["inputs"]["frequency"], "$n$", number(s.ns * c.speed_m_s / g.chord_m, 2) if results.frequency_known else "–", "Hz"),
+            (w["inputs"]["ns"], "$N_s$", number(s.ns, 3), "-"),
+            (w["inputs"]["damping"], "$\\beta$", number(p.structure.damping, 3), "-"),
+            (w["inputs"]["a1_a2"], "$A_1$ / $A_2$", f"{number(s.a1_m2, 1)} / {number(s.a2_m2, 1)}", "m²")]
+    return _table(w["inputs"]["headers"], rows, [":---", ":---:", ":---:", ":---:"])
+
+
+def _limits(results, w):
+    shown = {"chord": 2, "tilt": 1, "rows": 0, "blockage": 1}
+    rows = []
+    for limit in results.study.limits:
+        bound = (f"≥ {compact(limit.low)}" if limit.high is None else f"≤ {compact(limit.high)}" if limit.low is None
+                 else f"{compact(limit.low)} – {compact(limit.high)}")
+        rows.append((w["limits"][limit.key], number(limit.value, shown.get(limit.key, 3)), bound,
+                     w["ok"] if limit.ok else w["not_ok"]))
+    return _table(w["limits"]["headers"], rows)
+
+
+def _coefficients(results, w):
+    rows = []
+    for e in results.study.elements:
+        for zone in domain.ZONES:
+            n, m = e.gcn[zone], e.gcm[zone]
+            rows.append((w["elements"][e.name], str(zone), number(e.area_m2, 2), number(n[0], 2), number(n[1], 2),
+                         bold(number(sum(n), 2)), number(sum(m), 3), number(e.fn_kn[zone], 2), number(e.mc_knm[zone], 2)))
+    return _table(w["coefficients"]["headers"], rows)
+
+
+def _combinations(results, w):
+    rows = []
+    for e in results.study.elements:
+        for name, (down, up) in e.combinations_kpa.items():
+            rows.append((w["elements"][e.name], w["combinations"]["names"][name], number(down, 3), number(up, 3),
+                         number(down * e.area_m2, 2), number(up * e.area_m2, 2)))
+    return _table(w["combinations"]["headers"], rows)
+
+
+def _zones(results, w):
+    s = results.study
+    key = "interior" if s.interior else "all_edge"
+    return w["zones"][key].format(edge=number(s.edge_length_m, 2), rows=code()["zones"]["edge_rows"])
+
+
+def _module(results, w):
+    check, said = module_check(results), w["module_check"]
+    if check["front_kpa"] is None or check["rear_kpa"] is None:
+        return said["unknown"]
+    verdict = lambda ok: said["ok"] if ok else said["not_ok"]
+    return said["text"].format(down=number(check["down_kpa"], 3), front=number(check["front_kpa"], 3),
+                               up=number(check["up_kpa"], 3), rear=number(check["rear_kpa"], 3),
+                               factor=compact(results.safety_factor), down_ok=verdict(check["down_ok"]),
+                               up_ok=verdict(check["up_ok"]))
+
+
+def _support(results, w):
+    e, tilt = results.study.elements[1], results.geometry.tilt_deg
+    vertical = e.fn_kn[2] * domain.math.cos(domain.math.radians(tilt))
+    horizontal = max(e.fn_kn[2] * domain.math.sin(domain.math.radians(tilt)), code()["horizontal_share_min"] * vertical)
+    uplift = max(0.0, -e.combinations_kpa["3"][1]) * e.area_m2
+    return w["support"].format(span=number(results.study.elements[1].area_m2 / results.geometry.chord_m, 2),
+                               fn=number(e.fn_kn[2], 2), mc=number(e.mc_knm[2], 2), horizontal=number(horizontal, 2),
+                               uplift=number(uplift, 2))
+
+
+def markers(p, results):
+    w = words()
+    s = results.study
+    open_list = open_matters(results)
+    dead = w["dead"].format(module=number(results.module_kpa, 3), structure=number(p.structure.dead_load_kpa, 3),
+                            total=number(s.dead_kpa, 3), source=p.structure.source)
+    snow = (w["snow"].format(snow=number(s.snow_kpa, 3)) if results.snow_known else w["open"]["snow"])
+    frequency = "" if results.frequency_known else w["no_frequency"]
+    return {
+        "SOURCES": w["sources"].format(climate=p.climate.source, structure=p.structure.source),
+        "TABLE_INPUTS": _inputs(p, results, w), "TABLE_LIMITS": _limits(results, w),
+        "SCOPE": w["scope_ok"] if s.inside else w["scope_not_ok"], "ZONES": _zones(results, w),
+        "FREQUENCY_NOTE": frequency, "DAMPING_FACTOR": number(s.damping_factor, 3),
+        "TABLE_COEFFICIENTS": _coefficients(results, w), "DEAD": dead, "SNOW": snow,
+        "TABLE_COMBINATIONS": _combinations(results, w), "MODULE_CHECK": _module(results, w),
+        "SUPPORT": _support(results, w), "REFERENCES": w["references"],
+        "OPEN_MATTERS": "\n".join(f"- {m}" for m in open_list) if open_list else w["none"],
+        "CONCLUSION": w["conclusion_open" if open_list else "conclusion_closed"],
+    }
+
+
+def record(results):
+    s = results.study
+    return dict(qh_pa=s.qh_pa, kz=s.kz, ke=s.ke, ns=s.ns, damping_factor=s.damping_factor, inside=s.inside,
+                limits={l.key: dict(value=l.value, ok=l.ok) for l in s.limits},
+                elements={e.name: dict(area_m2=e.area_m2, gcn={str(z): list(v) for z, v in e.gcn.items()},
+                                       gcm={str(z): list(v) for z, v in e.gcm.items()},
+                                       fn_kn={str(z): v for z, v in e.fn_kn.items()},
+                                       mc_knm={str(z): v for z, v in e.mc_knm.items()},
+                                       combinations_kpa={k: list(v) for k, v in e.combinations_kpa.items()})
+                          for e in s.elements},
+                module_check=module_check(results))

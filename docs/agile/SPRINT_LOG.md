@@ -189,3 +189,6 @@ The low irradiance and bifacial PDFs saved by the researchers were read as text 
 
 ## 2026-12-10: FV-MC-03 cascade and load balance
 The loss table carries the energy left after each loss, from the reference energy to the delivered one; the DC-side losses come first so that E_dc is a step of the cascade. Optional monthly demand and 24 h load profile give the monthly coverage and the hourly self-consumption balance. Only the bifacial rear irradiance model stays open in CHG-219.
+
+## 2026-12-10: FV-MC-04 wind on ground mounted arrays
+New module `ground-wind` from the CIRSOC 102-2025 data already extracted in `knowledge/standards` (article 4.5.5, figures 4.5-9 to 4.5-11, Appendix B): velocity pressure in `shared/velocity_pressure.py`, scope limits, zones, static and dynamic force and moment coefficients, forces for a module, a support span and a row, strength combinations and support actions. The document layer gained conditional absent texts (`unless`). The example shows that its module does not withstand the zone 2 pressure (FND-024). CHG-217 keeps the profile, clamp, anchor, ballast and roof checks.
