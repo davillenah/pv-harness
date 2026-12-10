@@ -1,0 +1,62 @@
+{
+  "output_text": {
+    "orientation_short": {
+      "Portrait": "portrait",
+      "Landscape": "landscape"
+    },
+    "orientation_long": {
+      "Portrait": "portrait (long side up the slope)",
+      "Landscape": "landscape (long side along the row)"
+    },
+    "figure": {
+      "plan_title": "Plan: {count} modules, {kwp} kWp over {length} m",
+      "section_title": "Section: overhang of {overhang} m per side",
+      "x_label": "Length [m]",
+      "sequence": [
+        [
+          "Available surface",
+          "{length} m × {width} m"
+        ],
+        [
+          "Adopted module",
+          "PV-CR-02"
+        ],
+        [
+          "Orientation",
+          "{tilt}° / {azimuth}°, PV-CR-01"
+        ],
+        [
+          "Arrangements",
+          "landscape or portrait"
+        ],
+        [
+          "Number of modules",
+          "N = (L + g)/(a + g)"
+        ],
+        [
+          "Peak power",
+          "N × {power} Wp"
+        ]
+      ]
+    },
+    "areas": {
+      "structure": "Reference surface",
+      "headers": [
+        "Area",
+        "Name",
+        "Mode",
+        "Orientation",
+        "Modules",
+        "kWp",
+        "Excluded"
+      ],
+      "mode": {
+        "auto": "Automatic",
+        "manual": "Manual"
+      }
+    },
+    "clauses": {
+      "sizing_basis": "The array power is limited by the available surface, {AVAILABLE_LENGTH} m by {AVAILABLE_WIDTH} m; for this reason the sizing is solved by available area."
+    }
+  }
+}

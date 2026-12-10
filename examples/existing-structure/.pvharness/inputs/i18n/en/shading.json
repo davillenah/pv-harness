@@ -1,0 +1,54 @@
+{
+  "obstacles": [
+    {
+      "name": "Tree 1"
+    },
+    {
+      "name": "Tree 2"
+    }
+  ],
+  "output_text": {
+    "figure": {
+      "azimuth": "Azimuth (°)",
+      "december": "December solstice",
+      "elevation": "Solar elevation (°)",
+      "equinox": "Equinox",
+      "height": "Height of the top above the modules (m)",
+      "incidence": "Incidence",
+      "june": "June solstice",
+      "loss": "Annual energy loss (%)",
+      "obstacles": "Obstacles",
+      "rows": "Between rows",
+      "sequence": [
+        [
+          "Module positions",
+          "Obstacle positions"
+        ],
+        [
+          "Hourly sun path",
+          "Shaded modules"
+        ],
+        [
+          "Irradiation lost",
+          "Annual energy loss"
+        ]
+      ]
+    },
+    "orientation": {
+      "Landscape": "in landscape position",
+      "Portrait": "in portrait position"
+    },
+    "site": {
+      "IMAGE_CONTENT": "The site image is fictitious: this is an example project with invented data.",
+      "OBSTACLE": "tree",
+      "OBSTACLES": "the two trees",
+      "OBSTACLES_COUNTED": "two trees",
+      "OBSTACLES_IDENTIFIED": "Two trees are identified north of the roof",
+      "OBSTACLES_LOCATED": "the trees north of the roof",
+      "OBSTACLES_SUMMARY": "Two trees north of the roof (invented data)",
+      "OBSTACLE_PLURAL": "the trees",
+      "SECTOR": "west end of the row",
+      "SITE_OBSERVATION": "North of the roof there are two trees whose height was not surveyed (invented data of the example)."
+    }
+  }
+}

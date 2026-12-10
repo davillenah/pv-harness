@@ -1,0 +1,29 @@
+{
+  "geometry": {
+    "available_length_m": 30.0,
+    "available_width_m": 5.0,
+    "module_gap_m": 0.02,
+    "max_overhang_per_side_m": 0.0,
+    "max_rows": 2,
+    "modules_removed_for_structure": 0,
+    "mounting_type": "Sobre cochera",
+    "structure_allowance": {
+      "end_clearance_min_m": 0.2,
+      "rail_segment_max_m": 15.0,
+      "expansion_break_gap_m": 0.1,
+      "walkway_count": 0,
+      "walkway_width_m": 0.0
+    }
+  },
+  "conditions": {
+    "ambient_max_c": 40,
+    "ambient_min_c": -5,
+    "irradiance_w_m2": 1000,
+    "current_factor": 1.25,
+    "cold_cell_temperature_c": 15,
+    "peak_irradiance_w_m2": 1100,
+    "system_voltage_v": 1000,
+    "alternative_voltage_v": 600,
+    "load_safety_factor": 1.5
+  }
+}

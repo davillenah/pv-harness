@@ -1,0 +1,21 @@
+{
+  "output_text": {
+    "status": {
+      "yes": "Verified",
+      "declared": "Declared by distributor",
+      "pending": "Pending",
+      "no": "Not met"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "complete": "Complete",
+    "incomplete": "Incomplete",
+    "not_admissible": "Not admissible",
+    "figure": {
+      "title": "Cross-section – module {module}",
+      "structure_label": "Available width {width} m",
+      "panel_title": "{configuration}: {count} modules, {kwp} kWp",
+      "x_label": "Width [m]"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "example-existing-structure",
+  "discipline": "photovoltaic",
+  "system_type": "on-grid",
+  "installation": {
+    "mounting": "existing-structure",
+    "connection": "zero-export",
+    "phases": 3,
+    "voltage": "low",
+    "inverter": "string",
+    "country": "XX"
+  },
+  "modules": [
+    "design-basis",
+    "module-fit",
+    "solar-resource",
+    "module-selection",
+    "array-layout",
+    "shading"
+  ],
+  "publish": {},
+  "synthetic_data": true
+}

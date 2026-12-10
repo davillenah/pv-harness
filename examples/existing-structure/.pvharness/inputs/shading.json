@@ -1,0 +1,84 @@
+{
+  "obstacles": [
+    {
+      "name": "Árbol 1",
+      "x_m": 4.0,
+      "y_m": 9.0,
+      "radius_m": 2.0
+    },
+    {
+      "name": "Árbol 2",
+      "x_m": 14.0,
+      "y_m": 11.0,
+      "radius_m": 2.5
+    }
+  ],
+  "heights_m": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "estimated_heights_m": [
+    4,
+    8
+  ],
+  "design_height_m": 6,
+  "incidence_b0": 0.05,
+  "min_cos_zenith": 0.01,
+  "structure_height_m": 6.0,
+  "distance_heights_m": [
+    2,
+    4,
+    6
+  ],
+  "low_sun_margin_deg": 10,
+  "winter_declination_deg": -23.45,
+  "groups": 4,
+  "output_text": {
+    "figure": {
+      "azimuth": "Acimut (°)",
+      "december": "Solsticio de diciembre",
+      "elevation": "Elevación solar (°)",
+      "equinox": "Equinoccio",
+      "height": "Altura del tope sobre los módulos (m)",
+      "incidence": "Incidencia",
+      "june": "Solsticio de junio",
+      "loss": "Pérdida anual de energía (%)",
+      "obstacles": "Obstáculos",
+      "rows": "Entre filas",
+      "sequence": [
+        [
+          "Posiciones de los módulos",
+          "Posiciones de los obstáculos"
+        ],
+        [
+          "Trayectoria solar hora a hora",
+          "Módulos sombreados"
+        ],
+        [
+          "Irradiación perdida",
+          "Pérdida anual de energía"
+        ]
+      ]
+    },
+    "orientation": {
+      "Landscape": "en posición horizontal",
+      "Portrait": "en posición vertical"
+    },
+    "site": {
+      "IMAGE_CONTENT": "La imagen del sitio es ficticia: este es un proyecto de ejemplo con datos inventados.",
+      "OBSTACLE": "árbol",
+      "OBSTACLES": "los dos árboles",
+      "OBSTACLES_COUNTED": "dos árboles",
+      "OBSTACLES_IDENTIFIED": "Se identifican dos árboles al norte del techo",
+      "OBSTACLES_LOCATED": "los árboles al norte del techo",
+      "OBSTACLES_SUMMARY": "Dos árboles al norte del techo (datos ficticios)",
+      "OBSTACLE_PLURAL": "los árboles",
+      "SECTOR": "extremo oeste de la fila",
+      "SITE_OBSERVATION": "Al norte del techo hay dos árboles cuya altura no se relevó (datos ficticios del ejemplo)."
+    }
+  }
+}

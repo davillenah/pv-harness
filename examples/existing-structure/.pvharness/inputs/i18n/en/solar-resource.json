@@ -1,0 +1,81 @@
+{
+  "project": {
+    "site": "Example site",
+    "locality": "Example locality",
+    "client": "Example client",
+    "province": "Example province",
+    "country": "Example country"
+  },
+  "location": {
+    "time_zone_note": "UTC-4, example value"
+  },
+  "meteo": {
+    "ambient_temperature_source": "Synthetic example data",
+    "source": "Synthetic example data",
+    "tool": "Synthetic data",
+    "precipitation_source": "Synthetic example data"
+  },
+  "output_text": {
+    "month_short": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "month_long": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "west": "W",
+    "compass": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW"
+    ],
+    "monthly_figure": {
+      "title": "Monthly mean daily irradiation – example",
+      "horizontal_label": "$\\bar H$ horizontal ({source})",
+      "poa_label": "$\\bar H_T$ plane β={tilt}°, azimuth {azimuth}°",
+      "y_label": "kWh/m²·day"
+    },
+    "disc_figure": {
+      "title": "Calculated irradiation disc – radius: tilt β, angle: azimuth from North",
+      "adopted_label": "Adopted\nβ={tilt}°, A={azimuth}°\n{percent}%",
+      "colorbar_label": "% of annual maximum"
+    }
+  },
+  "reference_case": {
+    "station": "Example station"
+  }
+}

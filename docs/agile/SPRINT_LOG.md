@@ -198,3 +198,6 @@ FV-MC-01 quotes the basic wind speed from `wind-action` or from `ground-wind`: a
 
 ## 2026-12-10: CHG-222 figure references follow the captions
 A part of a memo numbers its figures on its own; its `FIG_*` markers, and any "Figure N" of its texts that quotes one of those numbers, are now tokens that `documents.renumber` resolves with the final number of the caption, so an optional figure or a part with figures before another no longer shifts a reference.
+
+## 2026-12-10: CHG-224 an example runs the shading study
+The shading method covers only an existing structure, so the carport could not run it: new example `existing-structure` (one row on a roof, two invented trees to the north), listed in `test_examples` and in `examples/README.md`. FV-MC-01 renders its shading part with the polar figure in both languages; the remaining gaps (wind-action, Wallace, aerial image wording) are CHG-226.

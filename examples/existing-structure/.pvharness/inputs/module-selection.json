@@ -1,0 +1,51 @@
+{
+  "market": "Ejemplo",
+  "score_matrix": {
+    "weights": [
+      25,
+      25,
+      10,
+      10,
+      10,
+      5
+    ],
+    "scores": {
+      "M-01": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "M-02": [
+        5,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "output_text": {
+    "status": {
+      "yes": "Verificado",
+      "declared": "Declarado por distribuidor",
+      "pending": "Pendiente",
+      "no": "No cumple"
+    },
+    "yes": "Sí",
+    "no": "No",
+    "complete": "Completos",
+    "incomplete": "Incompletos",
+    "not_admissible": "No admisible",
+    "source_line": "- {id} {brand}: {source} ({url})",
+    "figure": {
+      "title": "Sección transversal – módulo {module}",
+      "structure_label": "Ancho disponible {width} m",
+      "panel_title": "{configuration}: {count} módulos, {kwp} kWp",
+      "x_label": "Ancho [m]"
+    }
+  }
+}

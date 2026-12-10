@@ -22,6 +22,7 @@ EXPECTED = {  # example: (modules calculated, modules without a method)
     "commercial-flat-roof": (BASE | DESIGN | {SITE}, set()),
     "ground-mounted": (BASE | DESIGN | {SITE, "ground-wind"}, set()),
     "carport": (BASE, {"shading"}),
+    "existing-structure": (BASE | {"shading"}, set()),
     "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
@@ -223,6 +224,7 @@ MEMOS = {  # example: the memos issued
     "commercial-flat-roof": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
     "ground-mounted": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
     "carport": {"memo-01-solar", "memo-04-structural"},
+    "existing-structure": {"memo-01-solar", "memo-04-structural"},
     "ground-tracker": {"memo-01-solar", "memo-04-structural"},
     "rural-off-grid-roof": {"memo-01-solar", "memo-04-structural"},
 }
