@@ -40,12 +40,6 @@
   "verdict_open": "; {count} remain open until their calculation method is added, and the report cannot be issued while they are",
   "open_blocker": "Integrated electrical design, open check: {check}. Its calculation method is missing in the harness (backlog).",
   "open": {
-    "modules": {
-      "stage": "equipment",
-      "check": "Technical comparison of the candidate modules",
-      "limit": "Criteria of the module selection",
-      "text": "The comparison of the candidate modules is open in this report: the module is selected in the module selection report (FV-MC-03), which does not yet publish its table of candidates to be summarized here. The data of the adopted module are given in the consolidated data of the selected equipment."
-    },
     "short_circuit": {
       "stage": "protection",
       "check": "Breaking capacity against the total short-circuit current ($I_{cu} \\geq I_{cc,total}$) and thermal stress of the conductors ($I^2t \\leq k^2 S^2$)",

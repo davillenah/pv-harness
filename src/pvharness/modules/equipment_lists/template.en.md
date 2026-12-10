@@ -35,7 +35,7 @@ The DC conductor adds up to @@DC_TOTAL@@ m over both polarities and the AC feede
 
 # References
 
-- Calculation reports FV-MC-03-L and FV-MC-06 of this project.
+- Calculation reports PV-CR-01 and PV-CR-02 of this project.
 
 # Annexes
 

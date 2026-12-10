@@ -4,7 +4,7 @@ The purpose of this study is to define the placement of the photovoltaic array: 
 
 @@CLAUSE_SIZING_BASIS@@
 
-The module arrangement depends on the tilt and azimuth defined in report FV-MC-01 and on the dimensions of the module adopted in report FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
+The module arrangement depends on the tilt and azimuth defined in report PV-CR-01 and on the dimensions of the module adopted in report PV-CR-02. @@CLAUSE_WIND_TILT_INPUT@@
 
 @@CLAUSE_RESULT_INTRO@@ @@CLAUSE_RESULT_CONSUMERS@@
 
@@ -17,13 +17,13 @@ The module arrangement depends on the tilt and azimuth defined in report FV-MC-0
 | **Parameter** | **Value** | **Source** |
 |---|---|---|
 @@CLAUSE_AVAILABLE_ROWS@@
-| Array azimuth | @@AZIMUTH@@° (N→E) | FV-MC-01 |
-| Initial tilt | @@TILT@@° | FV-MC-01 |
+| Array azimuth | @@AZIMUTH@@° (N→E) | PV-CR-01 |
+| Initial tilt | @@TILT@@° | PV-CR-01 |
 | Gap between modules | @@MODULE_GAP_MM@@ mm | Project criterion |
 
 ## Adopted module
 
-The module is the one adopted in FV-MC-03: @@MODULE_MODEL@@, @@MODULE_POWER@@ Wp and @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
+The module is the one adopted in PV-CR-02: @@MODULE_MODEL@@, @@MODULE_POWER@@ Wp and @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
 
 # General calculation methodology
 
@@ -97,7 +97,7 @@ These analyses are developed in specific complementary reports.
 
 ## Comparison of arrangements
 
-Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an azimuth of @@AZIMUTH@@°. Options A and B use the module adopted in FV-MC-03; option C is included as a reference with a smaller module.
+Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an azimuth of @@AZIMUTH@@°. Options A and B use the module adopted in PV-CR-02; option C is included as a reference with a smaller module.
 
 | **Op.** | **Module** | **Arrangement** | **No.** | **kWp** | **Projected width [m]** | **Overhang per side [m]** | **Module area [m²]** | **Eff. [%]** |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -117,7 +117,7 @@ Figure 2. @@CLAUSE_PLAN_CAPTION@@.
 
 ## Adopted arrangement
 
-**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in FV-MC-03: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
+**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in PV-CR-02: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
 
 | **Parameter** | **Value** |
 |---|---|
@@ -158,9 +158,9 @@ The adopted implantation holds @@TOTAL_COUNT@@ modules of @@MODULE_POWER@@ Wp, w
 
 # References
 
-- FV-MC-01 Solar Resource Study.
-- FV-MC-00 Design Basis.
-- FV-MC-03 Photovoltaic Module Selection.
+- PV-CR-01 Solar Resource Study.
+- PV-CR-01 Design Basis.
+- PV-CR-02 Photovoltaic Module Selection.
 
 # Annexes
 

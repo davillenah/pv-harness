@@ -40,12 +40,6 @@
   "verdict_open": "; {count} quedan abiertas hasta incorporar su método de cálculo, y la memoria no puede emitirse mientras lo estén",
   "open_blocker": "Memoria eléctrica integral, verificación abierta: {check}. Falta su método de cálculo en el harness (backlog).",
   "open": {
-    "modules": {
-      "stage": "equipment",
-      "check": "Comparación técnica de los módulos candidatos",
-      "limit": "Criterios de la selección del módulo",
-      "text": "La comparación de los módulos candidatos queda abierta en esta memoria: el módulo se selecciona en la memoria de selección de módulos (FV-MC-03), que todavía no publica su tabla de candidatos para resumirla aquí. Los datos del módulo adoptado se presentan en los datos consolidados de los equipos seleccionados."
-    },
     "short_circuit": {
       "stage": "protection",
       "check": "Poder de corte frente a la corriente de cortocircuito total ($I_{cu} \\geq I_{cc,total}$) y solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$)",

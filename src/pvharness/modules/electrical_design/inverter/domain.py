@@ -1,6 +1,6 @@
 """Comparison of inverter configurations and clipping estimate. Pure functions.
 
-Same model as the module selection (FV-MC-03): a catalogue of candidates, eligibility, a ranking and the adopted one."""
+Same model as the module selection (FV-MC-02): a catalogue of candidates, eligibility, a ranking and the adopted one."""
 import math
 from dataclasses import dataclass, replace
 

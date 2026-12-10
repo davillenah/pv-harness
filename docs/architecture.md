@@ -134,7 +134,7 @@ not recalculate anything, use `--all` to force it.
   fallback for projects that predate the layout value. Tracker fields do not publish it (the DC part does not cover
   trackers).
 
-## Integrated electrical design (FV-MC-06)
+## Integrated electrical design (FV-MC-02)
 - One module, `electrical-design`, issues one memo (delivery `06_Diseno_Electrico_Integral` /
   `06_Electrical_Design`) in four parts, each a sub-package with its own parameters, domain, presenter and record:
   `inverter` (comparison and selection), `dc` (strings, cables, protections), `earthing` (arrangement, residual current
@@ -152,7 +152,7 @@ not recalculate anything, use `--all` to force it.
 - The earth resistance limit (`earthing.max_resistance`) exists for TT only. The method covers string inverters, low
   voltage, one or three phases and every fixed mounting; trackers are not covered (CHG-202).
 
-## Composite memos and energy yield (FV-MC-09)
+## Composite memos and energy yield (FV-MC-03)
 - `core/composite.py` (`CompositeModule`, `Part`) is the generic engine of a memo calculated by several parts. Each part
   keeps its method, criteria and wording; the parts run in order and read what the earlier ones publish; the inputs are
   one file with a section per part; markers carry the prefix of the part; outputs, figures, proposals, open matters and
@@ -184,6 +184,17 @@ not recalculate anything, use `--all` to force it.
   its stored source (record R-028 of `knowledge/experts/cirsoc-102-25.json`). The dynamic response of a flexible frame
   is not calculated. Method and wording cover `ground`, `existing-structure`, `flat-roof` and `pitched-roof`.
 - The consolidated report and the technical specification do not list it yet (CHG-087).
+
+## Documents: the memos the client reads
+A module calculates; a document writes. `core/documents.py` loads each `src/pvharness/documents/<folder>/document.json`:
+an id, the delivery name per language and the parts, each one a module, the prefix its markers take in the document
+template and optionally sections (a template of that module's markers, quoted by one marker). Each module keeps its
+markers in `build/<module>/markers.json`; at the end of the run every document whose required parts ran (by default
+its first part) is written from them, so a memo may quote modules that ran at any moment of the pipeline. A part that
+did not run takes the text of `absent.<language>.json`. A part marked `quoted` lends only values: its module keeps its
+own delivery and open matters. The open matters of a document are those of the parts it owns plus its own `open`
+list. Captions are renumbered in order and only the figures the memo quotes are copied. The four memos are FV-MC-01 to
+FV-MC-04 (PV-CR-01 to 04 in English); the module templates remain for the modules no document owns (CHG-216).
 
 ## Known limitations
 - A failing module stops the run; earlier modules keep their new build files and `exchange.json` is not updated.

@@ -20,7 +20,7 @@ The wind parameters are taken from the CIRSOC 102-25 regulation for the site, an
 | Module arrangement | @@ORIENTATION_DETAIL@@ |
 | Plane width along the slope ($W$) | @@CHORD@@ m |
 | Projected width in plan | @@PROJECTED_WIDTH@@ m |
-| Tilt ($\theta$) | @@TILT@@° towards azimuth @@AZIMUTH@@° (FV-MC-01) |
+| Tilt ($\theta$) | @@TILT@@° towards azimuth @@AZIMUTH@@° (PV-CR-01) |
 | Module overhang beyond the structure | @@OVERHANG@@ m per side |
 | Structure height | @@STRUCTURE_HEIGHT@@ m (adopted mean height of the module plane: @@MEAN_HEIGHT@@ m) |
 | Total module area | @@TOTAL_AREA@@ m² |
@@ -192,7 +192,7 @@ The rails are located at ±@@RAIL_HALF_SPACING@@ m from the structure axis, agai
 
 ## Verification against the module capacity
 
-This is the verification deferred in report FV-MC-03. The adopted module (@@MODULE_MODEL@@) reports a rear test load of @@REAR_TEST_PA@@ Pa and a front one of @@FRONT_TEST_PA@@ Pa. According to IEC 61215, with a safety factor of @@SAFETY_FACTOR@@, they are equivalent to design loads of @@REAR_DESIGN_PA@@ Pa and @@FRONT_DESIGN_PA@@ Pa, with clamping in the zone at 1/4 of the length. This interpretation must be confirmed with the manufacturer datasheet.
+This is the verification deferred in report PV-CR-02. The adopted module (@@MODULE_MODEL@@) reports a rear test load of @@REAR_TEST_PA@@ Pa and a front one of @@FRONT_TEST_PA@@ Pa. According to IEC 61215, with a safety factor of @@SAFETY_FACTOR@@, they are equivalent to design loads of @@REAR_DESIGN_PA@@ Pa and @@FRONT_DESIGN_PA@@ Pa, with clamping in the zone at 1/4 of the length. This interpretation must be confirmed with the manufacturer datasheet.
 
 | **Condition** | **Equivalent service pressure [kPa]** | **Design capacity [kPa]** | **Result** |
 |---|---|---|---|

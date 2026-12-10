@@ -12,7 +12,7 @@ Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
 
 La presente memoria modela el ajuste físico de cada módulo fotovoltaico candidato sobre @@CLAUSE_AVAILABLE_PLACE@@: para cada candidato y cada configuración de montaje determina cuántas filas y cuántos módulos por fila admite, el espacio que ocupa y si la configuración es admisible.
 
-La memoria no elige ningún módulo. Sus medidas son el dato de entrada de la selección del módulo (FV-MC-03), que las combina con la verificación eléctrica y mecánica y con las reglas de elegibilidad.
+La memoria no elige ningún módulo. Sus medidas son el dato de entrada de la selección del módulo (FV-MC-02), que las combina con la verificación eléctrica y mecánica y con las reglas de elegibilidad.
 
 # Datos de diseño
 
@@ -128,7 +128,7 @@ El aprovechamiento es la relación entre la longitud ocupada por la fila de mód
 
 ## Alcance del ajuste
 
-La memoria entrega las medidas de ajuste de todos los candidatos y no selecciona ninguno: la elección del módulo corresponde a la memoria FV-MC-03, que parte de estas medidas.
+La memoria entrega las medidas de ajuste de todos los candidatos y no selecciona ninguno: la elección del módulo corresponde a la memoria FV-MC-02, que parte de estas medidas.
 
 # Referencias
 

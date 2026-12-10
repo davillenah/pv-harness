@@ -5,15 +5,28 @@
   "question": "Does the installation pay back?",
   "entry_point": "pvharness.modules.economic_evaluation.module:EconomicEvaluationModule",
   "template": "template.es.md",
-  "systems": ["on-grid", "hybrid"],
-  "delivery": {"es": ["10_Evaluacion_Economica", "FV-MC-10_Evaluacion_Economica"],
-               "en": ["10_Economic_Evaluation", "FV-MC-10_Economic_Evaluation"]},
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "10_Evaluacion_Economica",
+      "FV-MC-10_Evaluacion_Economica"
+    ],
+    "en": [
+      "10_Economic_Evaluation",
+      "PV-CR-10_Economic_Evaluation"
+    ]
+  },
   "requires": [
     "layout.dc_power",
     "production.annual",
     "production.degradation"
   ],
-  "optional": ["energy.curtailed"],
+  "optional": [
+    "energy.curtailed"
+  ],
   "publishes": [
     "economics.evaluated",
     "economics.indicators"

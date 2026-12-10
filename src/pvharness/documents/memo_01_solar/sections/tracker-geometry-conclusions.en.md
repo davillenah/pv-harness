@@ -1,0 +1,1 @@
+The tracker field admits @@MODULE_COUNT@@ modules, @@DC_POWER@@ kWp, with a pitch of @@PITCH@@ m (GCR @@GCR@@). The wind loads, the stow position and the foundation must be verified with the tracker manufacturer and a licensed engineer before any purchase or construction decision.

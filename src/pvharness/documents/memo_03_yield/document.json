@@ -1,0 +1,11 @@
+{
+  "id": "memo-03-yield",
+  "title": "Energy production and yield assessment (FV-MC-03 / PV-CR-03)",
+  "delivery": {
+    "es": ["03_Produccion_Energetica", "FV-MC-03_Produccion_Energetica_y_Rendimiento"],
+    "en": ["03_Energy_Yield", "PV-CR-03_Energy_Yield_Assessment"]
+  },
+  "parts": [
+    {"module": "energy-yield", "prefix": ""}
+  ]
+}

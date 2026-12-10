@@ -1,4 +1,4 @@
-"""Plugin facade of the integrated electrical design (FV-MC-06): one memo from the inverter to the switchboard.
+"""Plugin facade of the integrated electrical design (FV-MC-02): one memo from the inverter to the switchboard.
 
 The memo is calculated by four parts that keep their own method, criteria and wording: the inverter comparison
 and selection, the DC design, the earthing and protection against indirect contact, and the AC design. Each part

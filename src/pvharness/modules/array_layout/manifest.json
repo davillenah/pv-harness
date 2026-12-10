@@ -1,18 +1,71 @@
 {
   "id": "array-layout",
   "version": "1.0.0",
-  "title": "Array layout on the structure (FV-MC-03-L)",
+  "title": "Array layout on the structure (part of FV-MC-01)",
   "question": "Where exactly is each module of the selected type placed on the structure?",
   "entry_point": "pvharness.modules.array_layout.module:ArrayLayoutModule",
   "template": "template.es.md",
-  "delivery": {"es": ["03_Implantacion_y_Layout", "FV-MC-03-L_Implantacion_y_Layout"],
-               "en": ["03_Layout", "FV-MC-03-L_Array_Layout"]},
-  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground"]}, "wording": {"mounting": ["existing-structure", "ground"]}},
-  "requires": ["array.tilt", "array.azimuth", "site.latitude", "site.longitude", "structure.geometry",
-               "pv_module.model", "pv_module.power", "pv_module.length", "pv_module.width"],
-  "publishes": ["layout.option", "layout.configuration", "layout.module_count", "layout.dc_power", "layout.pitch", "layout.rows", "layout.row_pitch", "layout.occupied_length",
-                "layout.projected_width", "layout.overhang_per_side", "layout.high_edge_rise", "layout.module_area",
-                "layout.frame", "layout.areas", "layout.placements", "layout.inverter_position"],
-  "optional": ["support.panel_count", "support.panel_tilt"],
-  "may_omit": ["layout.inverter_position"]
+  "delivery": {
+    "es": [
+      "01_Implantacion_y_Layout",
+      "FV-MC-01-L_Implantacion_y_Layout"
+    ],
+    "en": [
+      "01_Layout",
+      "PV-CR-01-L_Array_Layout"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "existing-structure",
+        "pitched-roof",
+        "carport",
+        "flat-roof",
+        "ground"
+      ]
+    },
+    "wording": {
+      "mounting": [
+        "existing-structure",
+        "ground"
+      ]
+    }
+  },
+  "requires": [
+    "array.tilt",
+    "array.azimuth",
+    "site.latitude",
+    "site.longitude",
+    "structure.geometry",
+    "pv_module.model",
+    "pv_module.power",
+    "pv_module.length",
+    "pv_module.width"
+  ],
+  "publishes": [
+    "layout.option",
+    "layout.configuration",
+    "layout.module_count",
+    "layout.dc_power",
+    "layout.pitch",
+    "layout.rows",
+    "layout.row_pitch",
+    "layout.occupied_length",
+    "layout.projected_width",
+    "layout.overhang_per_side",
+    "layout.high_edge_rise",
+    "layout.module_area",
+    "layout.frame",
+    "layout.areas",
+    "layout.placements",
+    "layout.inverter_position"
+  ],
+  "optional": [
+    "support.panel_count",
+    "support.panel_tilt"
+  ],
+  "may_omit": [
+    "layout.inverter_position"
+  ]
 }

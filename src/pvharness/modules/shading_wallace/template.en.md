@@ -1,6 +1,6 @@
 # Introduction
 
-The purpose of this study is to quantify the solar irradiation lost to shading on the photovoltaic array using the Wallace method, described in Annex C of the Solar Resource Guide of the Argentine Under-secretariat of Renewable Energy and Energy Efficiency. It is developed as an alternative to report FV-MC-05, which solves the same problem by ray tracing, in order to compare both procedures.
+The purpose of this study is to quantify the solar irradiation lost to shading on the photovoltaic array using the Wallace method, described in Annex C of the Solar Resource Guide of the Argentine Under-secretariat of Renewable Energy and Energy Efficiency. It is developed as an alternative to report PV-CR-01, which solves the same problem by ray tracing, in order to compare both procedures.
 
 The Wallace method compares the profile of the surrounding obstacles, expressed in azimuth and elevation coordinates, with a sun path chart that divides the annual path of the Sun into cells. Each cell has a percentage of the annual global irradiation of the plane, which depends on its tilt and orientation and is lost when an obstacle covers the cell. The total loss is the sum of the contributions of the covered cells, weighted by the covered fraction.
 
@@ -132,16 +132,16 @@ The array loss is the average of the group losses, weighted by their number of m
 -->
 
 <!--
-# Comparison with report FV-MC-05
+# Comparison with report PV-CR-01
 
-Report FV-MC-05 calculates the loss by ray tracing on the hourly radiation components of the mean day of each month and deducts only the direct component. The Wallace method works on global irradiation and distributes the year into cells. The results, for the same @@OBSTACLE@@ heights, are:
+Report PV-CR-01 calculates the loss by ray tracing on the hourly radiation components of the mean day of each month and deducts only the direct component. The Wallace method works on global irradiation and distributes the year into cells. The results, for the same @@OBSTACLE@@ heights, are:
 
 @@TABLE_COMPARISON@@
 
-![Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-MC-05-W)](./assets/w_method_comparison.png){ width=70% }
+![Comparison between ray tracing (PV-CR-01) and the Wallace method (PV-CR-01)](./assets/w_method_comparison.png){ width=70% }
 
 ::: {custom-style="Anexo"}
-Figure 5. Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-MC-05-W).
+Figure 5. Comparison between ray tracing (PV-CR-01) and the Wallace method (PV-CR-01).
 :::
 
 @@COMPARISON_COMMENT@@
@@ -161,7 +161,7 @@ Figure 5. Comparison between ray tracing (FV-MC-05) and the Wallace method (FV-M
 @@CONCLUSION@@
 
 <!--
-The method is more conservative than the ray tracing of report FV-MC-05, because it considers global irradiation and not only the direct component. Both methods agree on the essentials: the loss is concentrated on the first modules and its magnitude depends on the height of @@OBSTACLES@@, which must be surveyed.
+The method is more conservative than the ray tracing of report PV-CR-01, because it considers global irradiation and not only the direct component. Both methods agree on the essentials: the loss is concentrated on the first modules and its magnitude depends on the height of @@OBSTACLES@@, which must be surveyed.
 
 As a criterion of use, the Wallace method is suitable as an upper bound of the loss and because it is the procedure published by the Under-secretariat of Renewable Energy, while ray tracing estimates the actual energy loss better by separating the components. The choice between them is left to the designer.
 -->

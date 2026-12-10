@@ -5,7 +5,7 @@
       "AZIMUTH": "–",
       "B0": "–",
       "INCIDENCE_LOSS": "{incidence}",
-      "OBSTACLES": "The incidence angle and obstacle losses come from the shading study of this project (FV-MC-05); this report does not calculate them again."
+      "OBSTACLES": "The incidence angle and obstacle losses come from the shading study of this project (PV-CR-01); this report does not calculate them again."
     },
     "rows": {
       "TILT": "–",
@@ -23,9 +23,9 @@
   "rows_figure_absent": "No separate parallel rows: the shade between rows does not apply.",
   "rows_figure_open": "The shade between rows is not evaluated: there is no monthly loss to plot.",
   "loss_source": {
-    "site": "from Part I of this report (incidence angle{obstacles})",
-    "shading": "from the shading study of this project (FV-MC-05)",
-    "rows": " and from Part II (shade between rows)",
+    "site": "from the solar resource and geometry report PV-CR-01 (incidence angle{obstacles})",
+    "shading": "from the shading study of this project (PV-CR-01)",
+    "rows": " and shade between rows",
     "no_rows": ""
   },
   "obstacles_declared": " and declared obstacles",

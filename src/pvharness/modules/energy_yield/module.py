@@ -1,8 +1,8 @@
-"""Plugin facade of the energy production and yield assessment (FV-MC-09): one memo from the resource to the energy.
+"""Plugin facade of the energy production and yield assessment (FV-MC-03): one memo from the resource to the energy.
 
 The memo is calculated by three parts that keep their own method, criteria and wording (``core.composite``): the
 incidence and declared obstacle losses of the plane (``site``, optional: a project may take them from the shading study
-FV-MC-05), the shade between parallel rows (``rows``, optional: only for rows laid out on a surface) and the production
+FV-MC-01), the shade between parallel rows (``rows``, optional: only for rows laid out on a surface) and the production
 itself (``production``). This facade adds what belongs to the memo as a whole: the monthly resource published by the
 solar study, the IEC 61724-1 indicators, the figures of both and the aspects of the model still open.
 """
@@ -25,13 +25,13 @@ class EnergyYieldModule(CompositeModule):
 
     def before(self, part, p, available):
         if part.name == "site" and "shading.incidence_loss" in available:
-            raise ParameterError("energy-yield.site: the shading study (FV-MC-05) of this project already gives the "
+            raise ParameterError("energy-yield.site: the shading study (FV-MC-01) of this project already gives the "
                                  "incidence and obstacle losses; remove the section 'site' or that study")
         if part.name == "rows" and not {"layout.areas", "layout.placements"} <= set(available):
             raise ParameterError("energy-yield.rows: the shade between rows needs the layout of the modules "
                                  "(layout.areas and layout.placements)")
         if part.name == "production" and "shading.incidence_loss" not in available:
-            raise ParameterError("energy-yield: give the section 'site' or include the shading study (FV-MC-05) "
+            raise ParameterError("energy-yield: give the section 'site' or include the shading study (FV-MC-01) "
                                  "that publishes shading.incidence_loss")
 
     def absent_markers(self, part, results):

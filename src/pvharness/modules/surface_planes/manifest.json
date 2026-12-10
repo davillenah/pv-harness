@@ -1,11 +1,23 @@
 {
   "id": "surface-planes",
   "version": "1.0.0",
-  "title": "Irradiation of surfaces with their own plane (FV-MC-01-S)",
+  "title": "Irradiation of surfaces with their own plane (part of FV-MC-01)",
   "question": "How does the irradiation change on surfaces with their own plane?",
   "entry_point": "pvharness.modules.surface_planes.module:SurfacePlanesModule",
   "template": "template.es.md",
-  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "flat-roof", "ground", "carport", "facade", "floating"]}},
+  "installation": {
+    "method": {
+      "mounting": [
+        "existing-structure",
+        "pitched-roof",
+        "flat-roof",
+        "ground",
+        "carport",
+        "facade",
+        "floating"
+      ]
+    }
+  },
   "delivery": {
     "es": [
       "01_Planos_de_las_Superficies",
@@ -13,7 +25,7 @@
     ],
     "en": [
       "01_Surface_Planes",
-      "FV-MC-01-S_Surface_Planes"
+      "PV-CR-01-S_Surface_Planes"
     ]
   },
   "requires": [
@@ -25,6 +37,7 @@
     "layout.areas"
   ],
   "publishes": [
-    "planes.loss", "planes.monthly_ratio"
+    "planes.loss",
+    "planes.monthly_ratio"
   ]
 }

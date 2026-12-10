@@ -142,7 +142,7 @@ $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t
 
 La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NOCT = @@NOCT@@ °C.
 
-Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOURCE@@; las de conductores de continua y de alterna, de FV-MC-06 (partes I y II); el rendimiento y el recorte por límite de potencia, de FV-MC-06 (selección de equipos). Las pérdidas por suciedad y desajuste son criterios de proyecto.
+Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOURCE@@; las de conductores de continua y de alterna, de FV-MC-02 (partes I y II); el rendimiento y el recorte por límite de potencia, de FV-MC-02 (selección de equipos). Las pérdidas por suciedad y desajuste son criterios de proyecto.
 
 ### Ángulo de incidencia
 
@@ -246,7 +246,7 @@ En condiciones frías y despejadas (celda a @@COLD_CELL@@ °C y @@PEAK_IRRADIANC
 
 El generador entrega entre @@WORST_DAY_KWH@@ kWh/día (@@WORST_MONTH@@) y @@BEST_DAY_KWH@@ kWh/día (@@BEST_MONTH@@).@@CURTAILMENT@@
 
-Esta producción resulta del modelo mensual de Performance Ratio con cada pérdida listada antes. La energía anual de la selección de equipos (FV-MC-06) proviene de perfiles horarios del día medio con un único factor de continua, solo para comparar configuraciones de inversores: ambas cifras tienen bases distintas y no se espera que coincidan.
+Esta producción resulta del modelo mensual de Performance Ratio con cada pérdida listada antes. La energía anual de la selección de equipos (FV-MC-02) proviene de perfiles horarios del día medio con un único factor de continua, solo para comparar configuraciones de inversores: ambas cifras tienen bases distintas y no se espera que coincidan.
 
 ![Producción mensual esperada del generador (P50)](./assets/monthly_production.png){ width=80% }
 
@@ -352,7 +352,7 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
 - ASHRAE. Modelo del modificador del ángulo de incidencia.
-- Memorias FV-MC-01, FV-MC-03-L y FV-MC-06 de este proyecto.
+- Memorias FV-MC-01, FV-MC-01 y FV-MC-02 de este proyecto.
 
 # Anexos
 

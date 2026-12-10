@@ -5,7 +5,7 @@
       "AZIMUTH": "–",
       "B0": "–",
       "INCIDENCE_LOSS": "{incidence}",
-      "OBSTACLES": "Las pérdidas por ángulo de incidencia y por obstáculos provienen del estudio de sombras de este proyecto (FV-MC-05); esta memoria no las recalcula."
+      "OBSTACLES": "Las pérdidas por ángulo de incidencia y por obstáculos provienen del estudio de sombras de este proyecto (FV-MC-01); esta memoria no las recalcula."
     },
     "rows": {
       "TILT": "–",
@@ -23,9 +23,9 @@
   "rows_figure_absent": "Sin filas paralelas separadas: la sombra entre filas no aplica.",
   "rows_figure_open": "La sombra entre filas no está evaluada: no hay pérdida mensual que graficar.",
   "loss_source": {
-    "site": "de la Parte I de esta memoria (ángulo de incidencia{obstacles})",
-    "shading": "del estudio de sombras de este proyecto (FV-MC-05)",
-    "rows": " y de la Parte II (sombras entre filas)",
+    "site": "de la memoria de recurso solar y geometría FV-MC-01 (ángulo de incidencia{obstacles})",
+    "shading": "del estudio de sombras de este proyecto (FV-MC-01)",
+    "rows": " y sombras entre filas",
     "no_rows": ""
   },
   "obstacles_declared": " y obstáculos declarados",

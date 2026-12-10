@@ -13,7 +13,7 @@
         "VARIABLE_SIZES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |\n| $a$, $b$ | Module sides parallel and transverse to the structure | m |",
         "MODEL_ROW": "| Single-row arrangement | Number of modules along the structure |",
         "ARRANGEMENT": "The modules are arranged in a single row along the structure. If the module side parallel to the structure is $a$ (in m) and the gap between modules is $g$, the number that fits in the length $L$ is:",
-        "ARRANGEMENT_LIMIT": "This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report FV-MC-00 are deducted from it.",
+        "ARRANGEMENT_LIMIT": "This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report PV-CR-01 are deducted from it.",
         "TRANSVERSE": "The width each module occupies transverse to the structure, projected on the horizontal plane, is:",
         "OVERHANG": "where $b$ is the module side transverse to the structure and $\\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:",
         "WIDTH_BASIS": "a structure {AVAILABLE_WIDTH} m wide",
@@ -31,7 +31,7 @@
         "VARIABLE_SIZES": "| $L$ | Area length | m |\n| $W$ | Area width | m |\n| $a$, $b$ | Module sides parallel and transverse to the rows | m |",
         "MODEL_ROW": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
         "ARRANGEMENT": "The modules are arranged in {ADOPTED_ROWS} rows along the area, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $a$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
-        "ARRANGEMENT_LIMIT": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report FV-MC-00 are deducted from it.",
+        "ARRANGEMENT_LIMIT": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report PV-CR-01 are deducted from it.",
         "TRANSVERSE": "The width each module occupies transverse to the row, projected on the horizontal plane, is:",
         "OVERHANG": "where $b$ is the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the area width $W$, is:",
         "WIDTH_BASIS": "an area {AVAILABLE_WIDTH} m wide",
@@ -45,11 +45,11 @@
     "options": {
       "present": {
         "RESULT_CONSUMERS": "These results are input data for the wind and shading calculations, inverter selection and electrical design.",
-        "WIND_TILT_INPUT": "The tilt is taken as input and is validated in the wind action study (report FV-MC-04).",
-        "WIND_TILT_CHECK": "; the tilt is validated against wind in the wind action study (report FV-MC-04).",
-        "WIND_EDGES": "Its fixing and the effect of wind on the edges are analysed in the wind action study (report FV-MC-04).",
+        "WIND_TILT_INPUT": "The tilt is taken as input and is validated in the wind action study (report PV-CR-04).",
+        "WIND_TILT_CHECK": "; the tilt is validated against wind in the wind action study (report PV-CR-04).",
+        "WIND_EDGES": "Its fixing and the effect of wind on the edges are analysed in the wind action study (report PV-CR-04).",
         "WIND_OVERHANG": "The overhang of {ADOPTED_OVERHANG} m per side of the adopted arrangement conditions the wind action on the array, which is verified in the wind action study together with the tilt.",
-        "WIND_PENDING": "The verification of the tilt and of the wind resistance is pending (report FV-MC-04); if it is not met, the placement must be reviewed starting from this report."
+        "WIND_PENDING": "The verification of the tilt and of the wind resistance is pending (report PV-CR-04); if it is not met, the placement must be reviewed starting from this report."
       },
       "absent": {
         "RESULT_CONSUMERS": "These results are input data for the shading calculation, inverter selection and electrical design.",

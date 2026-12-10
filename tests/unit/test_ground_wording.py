@@ -47,7 +47,7 @@ class GroundWordingTest(unittest.TestCase):
 
 class MemoReferencesTest(unittest.TestCase):
     def test_templates_do_not_cite_memos_a_project_may_lack(self):
-        absent = {"array_layout": r"FV-MC-04", "economic_evaluation": r"FV-MC-04", "energy_yield": r"FV-MC-05(?!-)|FV-MC-10"}
+        absent = {"array_layout": r"FV-MC-04", "economic_evaluation": r"FV-MC-04", "energy_yield": r"FV-MC-10|PV-CR-10"}  # FV-MC-01 is always issued
         for module, pattern in absent.items():
             for code in ("es", "en"):
                 text = (MODULES / module / f"template.{code}.md").read_text(encoding="utf-8")

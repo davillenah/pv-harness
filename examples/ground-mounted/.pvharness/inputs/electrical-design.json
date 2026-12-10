@@ -286,7 +286,7 @@
       "ampacity": " En cuanto a la capacidad de corriente, se adopta de forma conservadora la capacidad de {minimum} mm²: {ampacity} A a 30 °C, con un factor de {factor} por temperatura ambiente de {under} °C bajo los módulos: $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
       "greater": "mayor",
       "lower": "**menor**",
-      "drop_note": "\n\nEl valor de caída de tensión ponderado por potencia se traslada a FV-MC-09 como pérdida en conductores de continua.",
+      "drop_note": "\n\nEl valor de caída de tensión ponderado por potencia se traslada a FV-MC-03 como pérdida en conductores de continua.",
       "fuse_not_needed": "No se requieren: hay como máximo {count} strings en paralelo por MPPT, y la corriente inversa posible ({reverse} A) no supera el fusible máximo en serie del módulo ({fuse} A)",
       "fuse_needed": "**Requeridos**: la corriente inversa posible ({reverse} A) supera el fusible máximo en serie del módulo ({fuse} A)",
       "fuse_result_no": "No requeridos",

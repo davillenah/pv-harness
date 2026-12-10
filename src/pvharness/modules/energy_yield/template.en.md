@@ -24,7 +24,7 @@ The report covers the loss chain from the irradiation on the array plane to the 
 - the economic evaluation;
 @@CLAUSE_STORAGE@@
 - detailed hourly simulations;
-- the determination of the solar resource, which is developed in the solar resource report (FV-MC-01).
+- the determination of the solar resource, which is developed in the solar resource report (PV-CR-01).
 
 # Reference standards and tools
 
@@ -33,7 +33,7 @@ The report covers the loss chain from the irradiation on the array plane to the 
 | IEC 61724-1 | Photovoltaic system performance: indicators $Y_r$, $Y_f$ and $PR$ |
 | IEC 61853-1 / IEC 61853-2 | Photovoltaic module performance and energy rating |
 | Calculation model | Photovoltaic engineering harness: monthly Performance Ratio model with month-by-month thermal loss, checked against pvlib |
-| Meteorological database | @@DATABASE@@, monthly means published by the solar resource report (FV-MC-01) |
+| Meteorological database | @@DATABASE@@, monthly means published by the solar resource report (PV-CR-01) |
 
 # Design data
 
@@ -142,7 +142,7 @@ $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t
 
 The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C.
 
-Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conductor losses from FV-MC-06 (parts I and II); efficiency and power limit clipping from FV-MC-06 (equipment selection). Soiling and mismatch losses are project criteria.
+Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conductor losses from PV-CR-02 (parts I and II); efficiency and power limit clipping from PV-CR-02 (equipment selection). Soiling and mismatch losses are project criteria.
 
 ### Angle of incidence
 
@@ -246,7 +246,7 @@ In cold and clear conditions (cell at @@COLD_CELL@@ °C and @@PEAK_IRRADIANCE@@ 
 
 The array delivers between @@WORST_DAY_KWH@@ kWh/day (@@WORST_MONTH@@) and @@BEST_DAY_KWH@@ kWh/day (@@BEST_MONTH@@).@@CURTAILMENT@@
 
-This production follows from the monthly Performance Ratio model with each loss listed above. The annual energy of the equipment selection (FV-MC-06) comes from hourly profiles of the mean day with one DC factor, only to compare inverter configurations: the two figures rest on different bases and are not expected to coincide.
+This production follows from the monthly Performance Ratio model with each loss listed above. The annual energy of the equipment selection (PV-CR-02) comes from hourly profiles of the mean day with one DC factor, only to compare inverter configurations: the two figures rest on different bases and are not expected to coincide.
 
 ![Expected monthly production of the array (P50)](./assets/monthly_production.png){ width=80% }
 
@@ -352,7 +352,7 @@ Figure 10. Energy used according to the daily operating hours of the load.
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
 - ASHRAE. Incidence angle modifier model.
-- Reports FV-MC-01, FV-MC-03-L and FV-MC-06 of this project.
+- Reports PV-CR-01, PV-CR-01 and PV-CR-02 of this project.
 
 # Annexes
 

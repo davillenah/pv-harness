@@ -170,3 +170,9 @@ FV-MC-06 recovers what the separate memos had and the new structure had dropped 
 
 ## 2026-12-09: one energy production and yield memo
 FV-MC-09, FV-MC-05-S and FV-MC-05-F become FV-MC-09 `energy-yield` (CHG-211), built on a generic composite engine (`core/composite.py`) that FV-MC-06 now also uses. The template follows the yield assessment structure given by the owner, with markers only; the monthly resource, the IEC 61724-1 indicators and the row shading loss gain figures (the former plane and row memos had none). Seven aspects without a method are open sections and open matters (CHG-212). The plane losses defer to the shading study through `deferred` outputs (CHG-213). FV-MC-01 is unchanged. Examples give the same numbers in both languages.
+
+## 2026-12-10: four memos for the client
+A documents layer (`core/documents.py`) writes the memos from the markers kept by each module, so a memo can join
+modules that run at different moments. The client receives FV-MC-01 solar resource and geometry, FV-MC-02 integrated
+electrical design (with the module comparison), FV-MC-03 energy yield and FV-MC-04 structural (PV-CR in English);
+the consolidated report and the compliance memo were removed (CHG-214, CHG-215). Open items in CHG-216 to CHG-220.

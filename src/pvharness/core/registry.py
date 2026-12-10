@@ -4,6 +4,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from pvharness.core import documents
 from pvharness.core.errors import ManifestError
 from pvharness.core.installation import check_constraints
 from pvharness.core.language import DEFAULT
@@ -94,11 +95,13 @@ class Registry:
 
     def __init__(self):
         self._manifests = {}
+        self.documents = []  # the memos delivered to the user, written from the markers of several modules
 
     @classmethod
     def discover(cls, *plugin_directories):
         registry = cls()
         registry.add_directory(BUILTIN_MODULES)
+        registry.add_documents(documents.discover())
         for directory in plugin_directories:
             parent = str(Path(directory).resolve())
             if parent not in sys.path:
@@ -110,6 +113,17 @@ class Registry:
         for path in sorted(Path(directory).glob("*/manifest.json")):
             self.register(load_manifest(path))
 
+    def add_documents(self, found):
+        known = {d.id for d in self.documents} | set(self._manifests)
+        for document in found:
+            if document.id in known:
+                raise ManifestError(f"duplicated id: {document.id}")
+            unknown = [m for m in document.modules if m not in self._manifests]
+            if unknown:
+                raise ManifestError(f"{document.id}: unknown modules {', '.join(unknown)}")
+            known.add(document.id)
+            self.documents.append(document)
+
     def register(self, manifest):
         if manifest.id in self._manifests:
             raise ManifestError(f"duplicated module id: {manifest.id}")
@@ -119,6 +133,9 @@ class Registry:
         try:
             return self._manifests[module_id]
         except KeyError as error:
+            document = next((d for d in self.documents if d.id == module_id), None)
+            if document is not None:
+                return document
             raise ManifestError(f"unknown module: {module_id}") from error
 
     def ids(self):

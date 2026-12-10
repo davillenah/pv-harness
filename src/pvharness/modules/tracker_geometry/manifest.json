@@ -1,18 +1,18 @@
 {
   "id": "tracker-geometry",
   "version": "1.0.0",
-  "title": "Single-axis tracker layout (FV-MC-03-T)",
+  "title": "Single-axis tracker layout (part of FV-MC-01)",
   "question": "How are single-axis trackers spaced and how do they rotate?",
   "entry_point": "pvharness.modules.tracker_geometry.module:TrackerGeometryModule",
   "template": "template.es.md",
   "delivery": {
     "es": [
       "03_Implantacion_y_Layout",
-      "FV-MC-03-T_Implantacion_de_Seguidores"
+      "FV-MC-01-T_Implantacion_de_Seguidores"
     ],
     "en": [
       "03_Layout",
-      "FV-MC-03-T_Tracker_Layout"
+      "PV-CR-01-T_Tracker_Layout"
     ]
   },
   "installation": {

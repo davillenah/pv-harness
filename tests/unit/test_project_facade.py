@@ -28,6 +28,8 @@ ALLOWED = {
         'layout transition: it moves files between the two layouts; H-02 only delegates the detection to Project',
     ('core/pipeline.py', 'self._write_assets(manifest, module, parameters, results, target / "assets")'):
         'assets of a build or of a delivery: written output, not assets read from the project',
+    ('core/documents.py', 'return folder / "assets"'):
+        'assets of a build or of a delivery: written output, not assets read from the project',
     ('core/publishing.py', 'assets = build_directory / "assets"'):
         'assets of a build or of a delivery: written output, not assets read from the project',
     ('core/publishing.py', 'shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)'):

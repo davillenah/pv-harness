@@ -1,7 +1,7 @@
 {
   "id": "energy-yield",
   "version": "1.0.0",
-  "title": "Energy production and yield assessment (FV-MC-09)",
+  "title": "Energy production and yield assessment (part of FV-MC-03)",
   "question": "How much energy will the installation deliver, with which losses, performance and uncertainty over its life?",
   "entry_point": "pvharness.modules.energy_yield.module:EnergyYieldModule",
   "template": "template.es.md",
@@ -12,11 +12,11 @@
   "delivery": {
     "es": [
       "09_Produccion_Energetica_y_Rendimiento",
-      "FV-MC-09_Produccion_Energetica_y_Rendimiento"
+      "FV-MC-03_Produccion_Energetica_y_Rendimiento"
     ],
     "en": [
       "09_Energy_Yield",
-      "FV-MC-09_Energy_Yield_Assessment"
+      "PV-CR-03_Energy_Yield_Assessment"
     ]
   },
   "optional": [

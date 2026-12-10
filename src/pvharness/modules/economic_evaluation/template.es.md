@@ -16,7 +16,7 @@ La presente memoria evalúa la viabilidad económica del sistema fotovoltaico: v
 
 ## Relación con otras memorias de cálculo
 
-Utiliza como información de entrada FV-MC-03-L (potencia del generador de @@KWP@@ kWp), FV-MC-06 (equipos y cantidades de obra) y FV-MC-09 (producción anual y degradación).
+Utiliza como información de entrada FV-MC-01 (potencia del generador de @@KWP@@ kWp), FV-MC-02 (equipos y cantidades de obra) y FV-MC-03 (producción anual y degradación).
 
 # Datos de diseño
 

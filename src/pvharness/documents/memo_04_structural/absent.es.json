@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "WA_METHOD": "",
+    "WA_DEVELOPMENT": "",
+    "WA_RESULTS": "",
+    "WA_RECOMMENDATIONS": "",
+    "WA_CONCLUSIONS": "",
+    "WA_REFERENCES": "",
+    "WA_ANNEXES": "",
+    "SL_METHOD": "",
+    "SL_DEVELOPMENT": "",
+    "SL_RESULTS": "",
+    "SL_CONCLUSIONS": "",
+    "SL_REFERENCES": "",
+    "WA_DATA": "La acción del viento sobre el generador no se calcula para este tipo de montaje: el harness no tiene todavía su método (backlog CHG-216). Mientras tanto se verifican las cargas de ensayo del módulo y las condiciones del sitio.",
+    "SL_DATA": "La carga de nieve, el suelo, la corrosión y las fundaciones no se evalúan para este tipo de montaje."
+  }
+}

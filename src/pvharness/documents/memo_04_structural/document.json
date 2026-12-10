@@ -1,0 +1,26 @@
+{
+  "id": "memo-04-structural",
+  "title": "Structural design, wind and snow loads (FV-MC-04 / PV-CR-04)",
+  "delivery": {
+    "es": ["04_Calculo_Estructural", "FV-MC-04_Calculo_Estructural_Viento_y_Nieve"],
+    "en": ["04_Structural_Design", "PV-CR-04_Structural_Design_Wind_and_Snow"]
+  },
+  "open": {
+    "es": ["Memoria estructural, verificación abierta: combinaciones de carga, perfiles soporte, grapas, anclajes, lastres y sobrecarga en cubierta. Falta su método en el harness (backlog CHG-217)."],
+    "en": ["Structural report, open check: load combinations, support profiles, clamps, anchors, ballast and load on the roof. Its method is missing in the harness (backlog CHG-217)."]
+  },
+  "parts": [
+    {"module": "design-basis", "prefix": "DB_", "quoted": true},
+    {"module": "solar-resource", "prefix": "SR_", "quoted": true},
+    {"module": "module-selection", "prefix": "MS_", "quoted": true},
+    {"module": "wind-action", "prefix": "WA_",
+     "sections": {"WA_DATA": "wind-action-data", "WA_METHOD": "wind-action-method", "WA_DEVELOPMENT": "wind-action-development",
+                  "WA_RESULTS": "wind-action-results", "WA_RECOMMENDATIONS": "wind-action-recommendations",
+                  "WA_CONCLUSIONS": "wind-action-conclusions", "WA_REFERENCES": "wind-action-references",
+                  "WA_ANNEXES": "wind-action-annexes"}},
+    {"module": "site-loads-foundations", "prefix": "SL_",
+     "sections": {"SL_DATA": "site-loads-foundations-data", "SL_METHOD": "site-loads-foundations-method",
+                  "SL_DEVELOPMENT": "site-loads-foundations-development", "SL_RESULTS": "site-loads-foundations-results",
+                  "SL_CONCLUSIONS": "site-loads-foundations-conclusions", "SL_REFERENCES": "site-loads-foundations-references"}}
+  ]
+}

@@ -1,4 +1,4 @@
-"""Site loads and foundations (FV-MC-04-S): checks only what the declared data allow, the rest stays open."""
+"""Site loads and foundations (FV-MC-04): checks only what the declared data allow, the rest stays open."""
 import json
 import re
 import unittest

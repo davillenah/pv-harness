@@ -17,6 +17,7 @@ WRITERS = {
     "cli.py": "regenerates the input schemas shipped with the harness, not data of a project",
     "core/council.py": "proposals and decisions of the council (H-13)",
     "core/derived_cache.py": "cache of derived values (H-18)",
+    "core/documents.py": "build folder of each document written from the modules (H-09)",
     "core/exporting.py": "exports of the 3D model (H-17)",
     "core/handover.py": "handoff envelope for another discipline (H-08)",
     "core/hidden.py": "creates and hides the folder of the harness (H-03)",

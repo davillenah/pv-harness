@@ -202,7 +202,7 @@ Los rieles se ubican a ±@@RAIL_HALF_SPACING@@ m del eje de la estructura, frent
 
 ## Verificación frente a la capacidad del módulo
 
-Esta es la verificación diferida en la memoria FV-MC-03. El módulo adoptado (@@MODULE_MODEL@@) informa una carga de ensayo posterior de @@REAR_TEST_PA@@ Pa y frontal de @@FRONT_TEST_PA@@ Pa. Según IEC 61215, con factor de seguridad @@SAFETY_FACTOR@@, equivalen a cargas de diseño de @@REAR_DESIGN_PA@@ Pa y @@FRONT_DESIGN_PA@@ Pa, con grampeo en la zona de 1/4 de la longitud. Esta interpretación debe confirmarse con la ficha del fabricante.
+Esta es la verificación diferida en la memoria FV-MC-02. El módulo adoptado (@@MODULE_MODEL@@) informa una carga de ensayo posterior de @@REAR_TEST_PA@@ Pa y frontal de @@FRONT_TEST_PA@@ Pa. Según IEC 61215, con factor de seguridad @@SAFETY_FACTOR@@, equivalen a cargas de diseño de @@REAR_DESIGN_PA@@ Pa y @@FRONT_DESIGN_PA@@ Pa, con grampeo en la zona de 1/4 de la longitud. Esta interpretación debe confirmarse con la ficha del fabricante.
 
 | **Condición** | **Presión de servicio equivalente [kPa]** | **Capacidad de diseño [kPa]** | **Resultado** |
 |---|---|---|---|

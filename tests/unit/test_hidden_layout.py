@@ -55,8 +55,8 @@ class HiddenLayoutTest(unittest.TestCase):
         write_json(self.directory / INTERNAL / "project.json", dict(id="d", discipline="photovoltaic", modules=["m"],
                                                                     deliver=True))
         project = Project.load(self.directory)
-        written = publishing.publish(project, "m", build, self.directory / "t.md", "es", ("05_Sombras", "FV-MC-05"))
-        self.assertEqual(written, [self.directory / "05_Sombras" / "FV-MC-05.md"])
+        written = publishing.publish(project, "m", build, self.directory / "t.md", "es", ("05_Sombras", "FV-MC-01"))
+        self.assertEqual(written, [self.directory / "05_Sombras" / "FV-MC-01.md"])
         self.assertTrue((self.directory / "05_Sombras" / "assets" / "fig.svg").is_file())
         write_json(self.directory / INTERNAL / "project.json", dict(id="d", discipline="photovoltaic", modules=["m"]))
         self.assertEqual(publishing.publish(Project.load(self.directory), "m", build, self.directory / "t.md", "es",

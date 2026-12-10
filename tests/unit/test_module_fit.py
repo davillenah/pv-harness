@@ -285,21 +285,21 @@ class ManifestsTest(unittest.TestCase):
         self.assertEqual(self.fit.installation["method"], self.selection.installation["method"])
 
     def test_the_fit_is_delivered_as_fv_mc_02_in_both_languages(self):
-        self.assertEqual(list(self.fit.delivery["es"]), ["02_Ajuste_Fisico_de_Modulos", "FV-MC-02_Ajuste_Fisico_de_Modulos"])
-        self.assertEqual(list(self.fit.delivery["en"]), ["02_Module_Fit", "FV-MC-02_Module_Fit"])
+        self.assertEqual(list(self.fit.delivery["es"]), ["02_Ajuste_Fisico_de_Modulos", "FV-MC-02-A_Ajuste_Fisico_de_Modulos"])
+        self.assertEqual(list(self.fit.delivery["en"]), ["02_Module_Fit", "PV-CR-02-A_Module_Fit"])
 
     def test_the_selection_is_fv_mc_03_and_reads_what_the_fit_publishes(self):
         self.assertEqual(self.selection.question, "Which photovoltaic module is the best one to use?")
-        self.assertEqual(self.selection.delivery["es"][0], "03_Seleccion_de_Modulos")
-        self.assertEqual(self.selection.delivery["en"][0], "03_Module_Selection")
+        self.assertEqual(self.selection.delivery["es"][0], "02_Seleccion_de_Modulos")
+        self.assertEqual(self.selection.delivery["en"][0], "02_Module_Selection")
         self.assertTrue({"catalogue.modules", "fit.modules"} <= set(self.selection.requires))
         self.assertTrue(set(self.fit.publishes) <= set(self.selection.requires))
         self.assertTrue(all(name.startswith("pv_module.") for name in self.selection.publishes))
 
     def test_the_layout_is_fv_mc_03_l_and_still_finds_the_module_it_places(self):
-        self.assertIn("FV-MC-03-L", self.layout.title)
-        self.assertEqual(list(self.layout.delivery["es"]), ["03_Implantacion_y_Layout", "FV-MC-03-L_Implantacion_y_Layout"])
-        self.assertEqual(list(self.layout.delivery["en"]), ["03_Layout", "FV-MC-03-L_Array_Layout"])
+        self.assertIn("part of FV-MC-01", self.layout.title)
+        self.assertEqual(list(self.layout.delivery["es"]), ["01_Implantacion_y_Layout", "FV-MC-01-L_Implantacion_y_Layout"])
+        self.assertEqual(list(self.layout.delivery["en"]), ["01_Layout", "PV-CR-01-L_Array_Layout"])
         wanted = {name for name in self.layout.requires if name.startswith("pv_module.")}
         self.assertTrue(wanted and wanted <= set(self.selection.publishes))
 

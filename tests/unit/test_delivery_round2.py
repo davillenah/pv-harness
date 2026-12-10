@@ -166,7 +166,7 @@ class ModulesPresentTest(unittest.TestCase):
 
     def test_a_sentence_names_a_memo_only_when_its_module_is_in_the_project(self):
         manifest = self.manifest("array-layout")
-        for code, memo in (("en", "FV-MC-04"), ("es", "FV-MC-04")):
+        for code, memo in (("en", "PV-CR-04"), ("es", "FV-MC-04")):
             with_wind, _ = installation_clauses.markers(manifest, None, code, defaultdict(str, ADOPTED_OVERHANG="0.2"), "on-grid",
                                                         ("array-layout", "wind-action"))
             without, _ = installation_clauses.markers(manifest, None, code, defaultdict(str, ADOPTED_OVERHANG="0.2"), "on-grid",
@@ -195,13 +195,13 @@ class ModulesPresentTest(unittest.TestCase):
 
     def test_the_production_memo_names_the_loss_parts_that_ran(self):
         _, _, ground = reports("ground-mounted", "en")
-        self.assertIn("come from Part I of this report (incidence angle)", ground["energy-yield"])
-        self.assertIn("and from Part II (shade between rows)", ground["energy-yield"])
+        self.assertIn("come from the solar resource and geometry report PV-CR-01 (incidence angle)", ground["energy-yield"])
+        self.assertIn("and shade between rows", ground["energy-yield"])
         _, _, roof = reports("residential-pitched-roof", "en")
-        self.assertNotIn("and from Part II (shade between rows)", roof["energy-yield"])
+        self.assertNotIn("and shade between rows", roof["energy-yield"])
         self.assertIn("There is no shade between rows", roof["energy-yield"])
         _, _, spanish = reports("ground-mounted", "es")
-        self.assertIn("y de la Parte II (sombras entre filas)", spanish["energy-yield"])
+        self.assertIn("(ángulo de incidencia) y sombras entre filas", spanish["energy-yield"])
 
 
 class GroundDesignBasisTest(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 This report models the physical fit of each candidate photovoltaic module on @@CLAUSE_AVAILABLE_PLACE@@: for each candidate and each mounting configuration it determines how many rows and how many modules per row fit, the space they occupy and whether the configuration is admissible.
 
-The report selects no module. Its measures are the input of the module selection (FV-MC-03), which combines them with the electrical and mechanical verification and with the eligibility rules.
+The report selects no module. Its measures are the input of the module selection (PV-CR-02), which combines them with the electrical and mechanical verification and with the eligibility rules.
 
 # Design data
 
@@ -14,7 +14,7 @@ The report selects no module. Its measures are the input of the module selection
 | Available usable width | @@AVAILABLE_WIDTH@@ m |
 | Type of placement | @@MOUNTING_TYPE@@ |
 | Gap between modules | @@MODULE_GAP_MM@@ mm |
-| Plane tilt (FV-MC-01) | @@TILT@@° |
+| Plane tilt (PV-CR-01) | @@TILT@@° |
 | Maximum lateral overhang admitted per side | @@MAX_OVERHANG@@ m |
 | Maximum number of transverse rows | @@MAX_ROWS@@ |
 | Minimum clearance at each end | @@END_CLEARANCE_MIN@@ m |
@@ -118,7 +118,7 @@ The use is the ratio between the length occupied by the module row and the avail
 
 ## Scope of the fit
 
-The report delivers the fit measures of every candidate and selects none: the choice of the module belongs to report FV-MC-03, which starts from these measures.
+The report delivers the fit measures of every candidate and selects none: the choice of the module belongs to report PV-CR-02, which starts from these measures.
 
 # References
 

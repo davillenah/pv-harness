@@ -10,7 +10,7 @@ Optimicemos el documento una sección a la vez, siguiendo estos lineamientos:
 
 # Introducción
 
-El presente estudio tiene por objeto cuantificar las pérdidas de irradiación solar por sombras sobre el generador fotovoltaico aplicando el método de Wallace, descrito en el Anexo C de la Guía del Recurso Solar de la Subsecretaría de Energías Renovables y Eficiencia Energética. Se desarrolla como alternativa a la memoria FV-MC-05, que resuelve el mismo problema por trazado de rayos, con el fin de comparar ambos procedimientos.
+El presente estudio tiene por objeto cuantificar las pérdidas de irradiación solar por sombras sobre el generador fotovoltaico aplicando el método de Wallace, descrito en el Anexo C de la Guía del Recurso Solar de la Subsecretaría de Energías Renovables y Eficiencia Energética. Se desarrolla como alternativa a la memoria FV-MC-01, que resuelve el mismo problema por trazado de rayos, con el fin de comparar ambos procedimientos.
 
 El método de Wallace compara el perfil de los obstáculos del entorno, expresado en coordenadas de acimut y elevación, con un ábaco de asoleamiento que divide la trayectoria anual del Sol en celdas. A cada celda corresponde un porcentaje de la irradiación global anual del plano, que depende de su inclinación y orientación y que se pierde cuando un obstáculo cubre la celda. La pérdida total es la suma de las contribuciones de las celdas cubiertas, ponderadas por la fracción cubierta.
 
@@ -142,16 +142,16 @@ La pérdida del generador es el promedio de las pérdidas de los grupos, pondera
 -->
 
 <!--
-# Comparación con la memoria FV-MC-05
+# Comparación con la memoria FV-MC-01
 
-La memoria FV-MC-05 calcula la pérdida por trazado de rayos sobre las componentes horarias de la radiación de los días medios de cada mes y descuenta solo la componente directa. El método de Wallace trabaja sobre la irradiación global y reparte el año en celdas. Los resultados, para las mismas alturas de @@OBSTACLE@@, son:
+La memoria FV-MC-01 calcula la pérdida por trazado de rayos sobre las componentes horarias de la radiación de los días medios de cada mes y descuenta solo la componente directa. El método de Wallace trabaja sobre la irradiación global y reparte el año en celdas. Los resultados, para las mismas alturas de @@OBSTACLE@@, son:
 
 @@TABLE_COMPARISON@@
 
-![Comparación entre el trazado de rayos (FV-MC-05) y el método de Wallace (FV-MC-05-W)](./assets/w_method_comparison.png){ width=70% }
+![Comparación entre el trazado de rayos (FV-MC-01) y el método de Wallace (FV-MC-01)](./assets/w_method_comparison.png){ width=70% }
 
 ::: {custom-style="Anexo"}
-Figura 5. Comparación entre el trazado de rayos (FV-MC-05) y el método de Wallace (FV-MC-05-W).
+Figura 5. Comparación entre el trazado de rayos (FV-MC-01) y el método de Wallace (FV-MC-01).
 :::
 
 @@COMPARISON_COMMENT@@
@@ -171,7 +171,7 @@ Figura 5. Comparación entre el trazado de rayos (FV-MC-05) y el método de Wall
 @@CONCLUSION@@
 
 <!--
-El método es más conservador que el trazado de rayos de la memoria FV-MC-05, porque considera la irradiación global y no solo la directa. Ambos métodos coinciden en lo esencial: la pérdida es concentrada en los primeros módulos y su magnitud depende de la altura de @@OBSTACLES@@, que debe relevarse.
+El método es más conservador que el trazado de rayos de la memoria FV-MC-01, porque considera la irradiación global y no solo la directa. Ambos métodos coinciden en lo esencial: la pérdida es concentrada en los primeros módulos y su magnitud depende de la altura de @@OBSTACLES@@, que debe relevarse.
 
 Como criterio de uso, el método de Wallace resulta adecuado como cota superior de la pérdida y por tratarse del procedimiento publicado por la Subsecretaría de Energías Renovables, mientras que el trazado de rayos estima mejor la pérdida energética real al separar las componentes. La decisión entre ambos queda a criterio del proyectista.
 -->

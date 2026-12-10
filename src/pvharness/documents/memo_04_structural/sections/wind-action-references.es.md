@@ -1,0 +1,3 @@
+- Reglamento CIRSOC 102-25. *Reglamento Argentino de Acción del Viento sobre las Construcciones*. INTI-CIRSOC. Capítulos 1, 2 y 5 y Apéndice B.
+- Reglamento CIRSOC 301. *Estructuras de acero para edificios*.
+- IEC 61215. *Terrestrial photovoltaic (PV) modules – Design qualification and type approval*.

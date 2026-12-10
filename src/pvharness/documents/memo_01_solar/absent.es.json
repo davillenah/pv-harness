@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "SP_DEVELOPMENT": "",
+    "SP_RESULTS": "",
+    "AL_METHOD": "",
+    "AL_DEVELOPMENT": "",
+    "AL_RESULTS": "",
+    "AL_CONCLUSIONS": "",
+    "TG_METHOD": "",
+    "TG_DEVELOPMENT": "",
+    "TG_RESULTS": "",
+    "TG_CONCLUSIONS": "",
+    "SH_METHOD": "",
+    "SH_DEVELOPMENT": "",
+    "SH_RESULTS": "",
+    "SH_CONCLUSIONS": "",
+    "SW_METHOD": "",
+    "SW_DEVELOPMENT": "",
+    "SW_CONCLUSIONS": "",
+    "EY_RESOURCE": "",
+    "SP_METHOD": "Esta instalación no declara superficies con planos propios: el generador se calcula con el plano adoptado en la sección 4.",
+    "EY_PLANE": "Las pérdidas del plano no se evalúan en esta instalación: no se emite la memoria de producción FV-MC-02."
+  },
+  "markers": {
+    "energy-yield": {
+      "EY_SIG_IRRADIANCE": "–",
+      "EY_MEMO_YR": "–",
+      "EY_INC_INCIDENCE_LOSS": "–",
+      "EY_ROW_ANNUAL_LOSS": "–"
+    }
+  }
+}

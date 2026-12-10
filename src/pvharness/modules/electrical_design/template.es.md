@@ -47,7 +47,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 # Datos de diseño
 
-Los datos de partida provienen del módulo adoptado (FV-MC-03), de su implantación sobre la estructura (FV-MC-03-L), de las condiciones de diseño del sitio y de los equipos candidatos.
+Los datos de partida provienen del módulo adoptado (FV-MC-02), de su implantación sobre la estructura (FV-MC-01), de las condiciones de diseño del sitio y de los equipos candidatos.
 
 ## Bases de diseño y condiciones ambientales
 
@@ -212,7 +212,7 @@ En el esquema TT la resistencia de puesta a tierra de las masas debe cumplir $R_
 
 ### Módulos fotovoltaicos candidatos
 
-@@OPEN_MODULES@@
+La comparación de los módulos candidatos se desarrolla con la selección de módulos de este proyecto.
 
 ### Inversores candidatos
 

@@ -20,7 +20,7 @@ class Check:
 
 # Sections of the memo without a calculation method in the harness yet (backlog CHG-204): their text says so, each one
 # is a row of the summary table and an open matter that stops the issue of the memo.
-OPEN = ("modules", "short_circuit", "selectivity", "raceways", "lightning", "communications")
+OPEN = ("short_circuit", "selectivity", "raceways", "lightning", "communications")
 
 
 def _inverter_checks(solved, marks):

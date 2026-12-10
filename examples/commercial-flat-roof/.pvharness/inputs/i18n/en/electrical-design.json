@@ -167,7 +167,7 @@
       "ampacity": " Regarding current-carrying capacity, the capacity of {minimum} mm² is adopted conservatively: {ampacity} A at 30 °C, with a factor of {factor} for an ambient temperature of {under} °C under the modules: $I_z = {iz}$ A, {relation} than the design current of {isc} A.",
       "greater": "greater",
       "lower": "**lower**",
-      "drop_note": "\n\nThe power-weighted voltage drop is passed to FV-MC-09 as the DC conductor loss.",
+      "drop_note": "\n\nThe power-weighted voltage drop is passed to PV-CR-03 as the DC conductor loss.",
       "fuse_not_needed": "Not required: there are at most {count} strings in parallel per MPPT, and the possible reverse current ({reverse} A) does not exceed the maximum series fuse of the module ({fuse} A)",
       "fuse_needed": "**Required**: the possible reverse current ({reverse} A) exceeds the maximum series fuse of the module ({fuse} A)",
       "fuse_result_no": "Not required",

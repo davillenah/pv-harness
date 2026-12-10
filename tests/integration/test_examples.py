@@ -54,10 +54,11 @@ class ExampleSimulationTest(unittest.TestCase):
                             transport=SyntheticTransport(), root=Path(temp) / "simulations")
             summary = (done.directory / "es" / "LEEME.md").read_text(encoding="utf-8")
             self.assertIn("No hay método", summary)
-            self.assertTrue((done.directory / "es" / "03_Implantacion_y_Layout").exists())
-            self.assertEqual(len(list((done.directory / "es").glob("0*"))), 5)
-            self.assertTrue((done.directory / "es" / "02_Ajuste_Fisico_de_Modulos").exists())
-            self.assertTrue((done.directory / "es" / "03_Seleccion_de_Modulos").exists())
+            folders = sorted(p.name for p in (done.directory / "es").glob("0*"))
+            # the solar and structural memos are written; without an electrical memo the module fit and selection
+            # are delivered on their own; the layout is part of FV-MC-01
+            self.assertEqual(folders, ["01_Recurso_Solar_y_Geometria", "02_Ajuste_Fisico_de_Modulos",
+                                       "02_Seleccion_de_Modulos", "04_Calculo_Estructural"])
             self.assertIn("mounting carport", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))
 
@@ -211,9 +212,35 @@ class ExampleProjectsTest(unittest.TestCase):
                     self.assertEqual(set(pipeline.skipped), without)
                     status = read_json(pipeline.build / "status.json")
                     self.assertEqual(status["state"], "draft")
-                    self.assertTrue(without <= set(status["blockers"]))
+                    stated = [item for items in status["blockers"].values() for item in items]
+                    self.assertTrue(all(pipeline.skipped[m] in stated for m in without))  # under its memo
                     for module_id in calculated:
                         self.assertNotIn("@@", (pipeline.build / module_id / "report.md").read_text(encoding="utf-8"))
+
+
+MEMOS = {  # example: the memos issued
+    "residential-pitched-roof": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
+    "commercial-flat-roof": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
+    "ground-mounted": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
+    "carport": {"memo-01-solar", "memo-04-structural"},
+    "ground-tracker": {"memo-01-solar", "memo-04-structural"},
+    "rural-off-grid-roof": {"memo-01-solar", "memo-04-structural"},
+}
+
+
+class ExampleMemosTest(unittest.TestCase):
+    def test_every_issued_memo_is_complete_in_both_languages(self):
+        for name, expected in MEMOS.items():
+            for language in ("es", "en"):
+                with self.subTest(example=name, language=language), tempfile.TemporaryDirectory() as temp:
+                    pipeline, reports = run(name, language, temp)
+                    self.assertEqual({d.id for d in pipeline.issued(reports)}, expected)
+                    status = read_json(pipeline.build / "status.json")
+                    self.assertIn("memo-04-structural", status["blockers"])  # its checks are still open
+                    for memo in expected:
+                        text = (pipeline.build / memo / "report.md").read_text(encoding="utf-8")
+                        self.assertNotIn("@@", text)
+                        self.assertNotIn("FV-MC" if language == "en" else "PV-CR", text)
 
 
 if __name__ == "__main__":

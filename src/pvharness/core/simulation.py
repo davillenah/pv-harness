@@ -291,8 +291,7 @@ def _assemble(project, registry, number, stage, previous, draw_figures, transpor
                             report_language=language)
         done = pipeline.run()
         reports = done if reports is None else reports
-        ran = [r.module_id for r in done]
-        manifests = sorted((registry.get(m) for m in (*ran, *pipeline.skipped)), key=lambda m: _delivery(m, language))
+        manifests = pipeline.deliverables(done)
         modules[language] = [m.id for m in manifests]
         (stage / language).mkdir()
         _deliver(stage / language, build, manifests, language)

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from pvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from pvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
-from pvharness.core import fingerprint, input_check, provenance, synthetic
+from pvharness.core import documents, fingerprint, input_check, provenance, synthetic
 from pvharness.core.errors import ContractError, DependencyError, FeedbackError, HarnessError, ParameterError
 from pvharness.core.hidden import ensure_internal
 from pvharness.core.feedback import MAX_ITERATIONS, DesignLedger
@@ -114,8 +114,12 @@ class Pipeline:
                 raise
 
     def _deliver_completed(self):
-        """Write in view the memos of the modules that did run in the pass that stopped; nothing is compared or exported."""
+        """Write in view the memos of the modules that did run in the pass that stopped; nothing is compared or exported.
+        A module quoted by a document waits for the document."""
+        owned = documents.owners(self.registry.documents)
         for report in self.completed:
+            if report.module_id in owned:
+                continue
             manifest = self.registry.get(report.module_id)
             publish(self.project, report.module_id, self.build / report.module_id, manifest.template, self.language,
                     manifest.delivery.get(self.language))
@@ -193,15 +197,35 @@ class Pipeline:
         return [*module.blockers(parameters, results), *(matter for matter in found if matter), *origin, *immature]
 
     def _finish(self, reports, before):
-        """Only a settled design is compared, published and exported."""
+        """Only a settled design is compared, published and exported. A module quoted by a document is published
+        through the document."""
+        owned = documents.owners(self.issued(reports))
         for report in reports:
             manifest = self.registry.get(report.module_id)
             report.changed = changed_outputs(before.get(report.module_id), report.envelope)
-            report.published = publish(self.project, report.module_id, self.build / report.module_id,
-                                       manifest.template, self.language, manifest.delivery.get(self.language))
+            if report.module_id not in owned:
+                report.published = publish(self.project, report.module_id, self.build / report.module_id,
+                                           manifest.template, self.language, manifest.delivery.get(self.language))
+        for document in self.issued(reports):
+            target = documents.render(document, self.build, self.language,
+                                      lambda text: synthetic.mark(self.project, text, self.language)[0])
+            publish(self.project, document.id, target, document.template, self.language,
+                    document.delivery.get(self.language))
         self._write_exchange(reports)
         self._write_status(reports)
         return reports
+
+    def issued(self, reports):
+        """The documents this run writes: those with at least one part that ran."""
+        return documents.issued(self.registry.documents, [r.module_id for r in reports])
+
+    def deliverables(self, reports):
+        """What the user receives, in delivery order: the documents, and the modules that no document quotes,
+        including those skipped (they state why)."""
+        owned = documents.owners(self.issued(reports))
+        ids = [r.module_id for r in reports] + list(self.skipped)
+        found = [self.registry.get(i) for i in ids if i not in owned] + self.issued(reports)
+        return sorted(found, key=lambda item: item.delivery.get(self.language, (item.id, item.id)))
 
     def _imported_values(self):
         """Outputs published by other disciplines and listed in the project."""
@@ -231,7 +255,8 @@ class Pipeline:
     def _stored(self, manifest, current):
         """The report of the last run when nothing it depends on changed, or None."""
         target = self.build / manifest.id
-        names = (fingerprint.FILE_NAME, fingerprint.RUN_NAME, OUTPUTS_FILE, REPORT_FILE, RESULTS_FILE)
+        names = (fingerprint.FILE_NAME, fingerprint.RUN_NAME, OUTPUTS_FILE, REPORT_FILE, RESULTS_FILE,
+                 documents.MARKERS_FILE)
         if self.force or not all((target / name).exists() for name in names):
             return None
         if read_json(target / fingerprint.FILE_NAME).get("fingerprint") != current:
@@ -282,6 +307,7 @@ class Pipeline:
         markers = clauses.with_clauses(raw, {**own, **chosen})
         report, invented = synthetic.mark(self.project, templating.render(read_text(template), markers), self.language)
         write_text(target / REPORT_FILE, report)
+        documents.keep_markers(target, markers)
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
@@ -321,6 +347,13 @@ class Pipeline:
         """The set of documents is issuable only when no module reports an open matter."""
         blockers = {r.module_id: r.blockers for r in reports if r.blockers}
         blockers.update({module_id: [reason] for module_id, reason in self.skipped.items()})
+        for document in self.issued(reports):  # the open matters of a document are those of its parts
+            joined = [item for module in document.owned for item in blockers.get(module, ())]
+            joined += document.open.get(self.language, ())
+            if joined:
+                blockers[document.id] = list(dict.fromkeys(joined))
+        for module in documents.owners(self.issued(reports)):
+            blockers.pop(module, None)
         write_json(self.build / STATUS_FILE, dict(state=DRAFT if blockers else ISSUABLE, blockers=blockers))
 
     def _write_exchange(self, reports):

@@ -1,0 +1,33 @@
+{
+  "id": "memo-01-solar",
+  "title": "Solar resource, climate and solar geometry (FV-MC-01 / PV-CR-01)",
+  "delivery": {
+    "es": ["01_Recurso_Solar_y_Geometria", "FV-MC-01_Recurso_Solar_Climatologia_y_Geometria_Solar"],
+    "en": ["01_Solar_Resource_and_Geometry", "PV-CR-01_Solar_Resource_Climate_and_Solar_Geometry"]
+  },
+  "parts": [
+    {"module": "solar-resource", "prefix": "SR_",
+     "sections": {"SR_DATA": "solar-resource-data", "SR_METHOD": "solar-resource-method",
+                  "SR_DEVELOPMENT": "solar-resource-development", "SR_RESULTS": "solar-resource-results",
+                  "SR_CONCLUSIONS": "solar-resource-conclusions", "SR_REFERENCES": "solar-resource-references",
+                  "SR_ANNEXES": "solar-resource-annexes"}},
+    {"module": "design-basis", "prefix": "DB_"},
+    {"module": "surface-planes", "prefix": "SP_",
+     "sections": {"SP_METHOD": "surface-planes-method", "SP_DEVELOPMENT": "surface-planes-development",
+                  "SP_RESULTS": "surface-planes-results"}},
+    {"module": "array-layout", "prefix": "AL_",
+     "sections": {"AL_METHOD": "array-layout-method", "AL_DEVELOPMENT": "array-layout-development",
+                  "AL_RESULTS": "array-layout-results", "AL_CONCLUSIONS": "array-layout-conclusions"}},
+    {"module": "tracker-geometry", "prefix": "TG_",
+     "sections": {"TG_METHOD": "tracker-geometry-method", "TG_DEVELOPMENT": "tracker-geometry-development",
+                  "TG_RESULTS": "tracker-geometry-results", "TG_CONCLUSIONS": "tracker-geometry-conclusions"}},
+    {"module": "shading", "prefix": "SH_",
+     "sections": {"SH_METHOD": "shading-method", "SH_DEVELOPMENT": "shading-development",
+                  "SH_RESULTS": "shading-results", "SH_CONCLUSIONS": "shading-conclusions"}},
+    {"module": "shading-wallace", "prefix": "SW_",
+     "sections": {"SW_METHOD": "shading-wallace-method", "SW_DEVELOPMENT": "shading-wallace-development",
+                  "SW_CONCLUSIONS": "shading-wallace-conclusions"}},
+    {"module": "energy-yield", "prefix": "EY_", "quoted": true,
+     "sections": {"EY_PLANE": "energy-yield-plane", "EY_RESOURCE": "energy-yield-resource"}}
+  ]
+}

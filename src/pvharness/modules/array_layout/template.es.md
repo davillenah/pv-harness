@@ -14,7 +14,7 @@ El presente estudio tiene por objeto definir la implantación del generador foto
 
 @@CLAUSE_SIZING_BASIS@@
 
-La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-03. @@CLAUSE_WIND_TILT_INPUT@@
+La disposición de los módulos depende de la inclinación y del acimut definidos en la memoria FV-MC-01 y de las medidas del módulo adoptado en la memoria FV-MC-02. @@CLAUSE_WIND_TILT_INPUT@@
 
 @@CLAUSE_RESULT_INTRO@@ @@CLAUSE_RESULT_CONSUMERS@@
 
@@ -33,7 +33,7 @@ La disposición de los módulos depende de la inclinación y del acimut definido
 
 ## Módulo adoptado
 
-El módulo es el adoptado en FV-MC-03: @@MODULE_MODEL@@, de @@MODULE_POWER@@ Wp y @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
+El módulo es el adoptado en FV-MC-02: @@MODULE_MODEL@@, de @@MODULE_POWER@@ Wp y @@MODULE_LENGTH_MM@@ × @@MODULE_WIDTH_MM@@ mm.
 
 # Metodología general de cálculo
 
@@ -107,7 +107,7 @@ Los análisis anteriores se desarrollan en memorias complementarias específicas
 
 ## Comparación de disposiciones
 
-Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia el acimut de @@AZIMUTH@@°. Las opciones A y B emplean el módulo adoptado en FV-MC-03; la opción C se incluye como referencia con un módulo de menor formato.
+Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia el acimut de @@AZIMUTH@@°. Las opciones A y B emplean el módulo adoptado en FV-MC-02; la opción C se incluye como referencia con un módulo de menor formato.
 
 | **Op.** | **Módulo** | **Disposición** | **N°** | **kWp** | **Ancho proyectado [m]** | **Vuelo por lado [m]** | **Área módulos [m²]** | **Efic. [%]** |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -127,7 +127,7 @@ Figura 2. @@CLAUSE_PLAN_CAPTION@@.
 
 ## Disposición adoptada
 
-Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-03: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
+Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-02: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -169,8 +169,8 @@ La implantación adoptada aloja @@TOTAL_COUNT@@ módulos de @@MODULE_POWER@@ Wp,
 # Referencias
 
 - FV-MC-01 Estudio del Recurso Solar.
-- FV-MC-00 Bases de Diseño.
-- FV-MC-03 Selección de los Módulos Fotovoltaicos.
+- FV-MC-01 Bases de Diseño.
+- FV-MC-02 Selección de los Módulos Fotovoltaicos.
 
 # Anexos
 

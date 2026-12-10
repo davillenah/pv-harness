@@ -1,17 +1,62 @@
 {
   "id": "module-selection",
   "version": "1.0.0",
-  "title": "Photovoltaic module selection (FV-MC-03)",
+  "title": "Photovoltaic module selection (part of FV-MC-02)",
   "question": "Which photovoltaic module is the best one to use?",
   "entry_point": "pvharness.modules.module_selection.module:ModuleSelectionModule",
   "template": "template.es.md",
-  "delivery": {"es": ["03_Seleccion_de_Modulos", "FV-MC-03_Seleccion_de_Modulos_Fotovoltaicos"],
-               "en": ["03_Module_Selection", "FV-MC-03_PV_Module_Selection"]},
-  "installation": {"method": {"mounting": ["existing-structure", "pitched-roof", "carport", "flat-roof", "ground", "tracker"]}, "wording": {"mounting": ["existing-structure", "ground"]}},
-  "requires": ["array.tilt", "structure.geometry", "design.conditions", "catalogue.modules", "fit.modules"],
-  "optional": ["array.azimuth", "site.latitude", "installation.mounting"],
-  "publishes": ["pv_module.checks", "pv_module.id", "pv_module.model", "pv_module.weight", "pv_module.voc_cold",
-                "pv_module.test_load", "pv_module.mechanical",
-                "pv_module.power", "pv_module.length", "pv_module.width",
-                "pv_module.datasheet", "pv_module.electrical"]
+  "delivery": {
+    "es": [
+      "02_Seleccion_de_Modulos",
+      "FV-MC-02-B_Seleccion_de_Modulos_Fotovoltaicos"
+    ],
+    "en": [
+      "02_Module_Selection",
+      "PV-CR-02-B_PV_Module_Selection"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "existing-structure",
+        "pitched-roof",
+        "carport",
+        "flat-roof",
+        "ground",
+        "tracker"
+      ]
+    },
+    "wording": {
+      "mounting": [
+        "existing-structure",
+        "ground"
+      ]
+    }
+  },
+  "requires": [
+    "array.tilt",
+    "structure.geometry",
+    "design.conditions",
+    "catalogue.modules",
+    "fit.modules"
+  ],
+  "optional": [
+    "array.azimuth",
+    "site.latitude",
+    "installation.mounting"
+  ],
+  "publishes": [
+    "pv_module.checks",
+    "pv_module.id",
+    "pv_module.model",
+    "pv_module.weight",
+    "pv_module.voc_cold",
+    "pv_module.test_load",
+    "pv_module.mechanical",
+    "pv_module.power",
+    "pv_module.length",
+    "pv_module.width",
+    "pv_module.datasheet",
+    "pv_module.electrical"
+  ]
 }

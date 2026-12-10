@@ -1,0 +1,129 @@
+<!--
+Report PV-CR-01: solar resource, climate and solar geometry assessment. A document written with the markers of the
+solar resource (SR_), the design basis (DB_), the surface planes (SP_), the layout (AL_) or the trackers (TG_), the
+shading studies (SH_, SW_) and the plane losses of the production module (EY_). A part that does not apply to the
+installation is replaced by its absent text. The template holds no project data, only markers.
+-->
+
+# 1. Purpose and scope
+
+This report sets the solar, thermal and geometric characterisation of the site. It is the meteorological and physical layout basis of the following stages of the engineering: the electrical design (PV-CR-02), the energy production (PV-CR-03) and the structural design (PV-CR-04). It covers:
+
+1. the geographical and climatic characterisation of the site, with the extreme design temperatures;
+2. the adopted meteorological data source and its comparison with other databases;
+3. the components of the irradiation, their transposition to the array plane and the optimisation of tilt and azimuth;
+4. the layout of the array, the spacing between rows and the analysis of shading and obstacles.
+
+# 2. Standards, sources and associated documents
+
+| **Reference** | **Application** |
+|---|---|
+| ISO 9060 | Classification of the instruments that measure solar radiation |
+| IEC 61724-1 | Photovoltaic system performance: monitoring and indicators |
+| Meteorological database | @@SR_DATA_SOURCE@@ (@@SR_DATA_PERIOD@@) |
+
+# 3. Geographical and climatic characterisation of the site
+
+The site, its coordinates, the time zone and the altitude are detailed in section 4, together with the data source.
+
+The climatic classification of the site stays open: the harness does not have its method yet nor the source to take it from.
+
+## Extreme design temperatures
+
+| **Thermal parameter** | **Symbol** | **Value** | **Unit** | **Use** |
+|---|---|---|---|---|
+| Minimum design ambient temperature | $T_{amb,min}$ | @@DB_AMBIENT_MIN@@ | °C | Maximum open-circuit voltage of the string (PV-CR-02) |
+| Maximum design ambient temperature | $T_{amb,max}$ | @@DB_AMBIENT_MAX@@ | °C | Minimum string voltage and conductors (PV-CR-02) |
+| Cold cell temperature | $T_{cell,min}$ | @@DB_COLD_CELL@@ | °C | Maximum effective power (PV-CR-03) |
+| Thermal model of the module | - | @@DB_THERMAL_MODEL@@ | - | Cell temperature in PV-CR-02 and PV-CR-03 |
+
+The maximum cell temperature is calculated in PV-CR-02 with the thermal model of the selected module.
+
+# 4. Data source and design basis of the resource
+
+@@SR_DATA@@
+
+# 5. Calculation methodology of the solar resource
+
+@@SR_METHOD@@
+
+# 6. Solar geometry, transposition and orientation
+
+@@SR_DEVELOPMENT@@
+
+# 7. Monthly characterisation of the solar resource
+
+@@SR_RESULTS@@
+
+@@EY_RESOURCE@@
+
+# 8. Surface planes
+
+@@SP_METHOD@@
+
+@@SP_DEVELOPMENT@@
+
+@@SP_RESULTS@@
+
+# 9. Array layout and spacing between rows
+
+@@AL_METHOD@@
+
+@@AL_DEVELOPMENT@@
+
+@@AL_RESULTS@@
+
+@@TG_METHOD@@
+
+@@TG_DEVELOPMENT@@
+
+@@TG_RESULTS@@
+
+# 10. Horizon, obstacles and shading
+
+@@SH_METHOD@@
+
+@@SH_DEVELOPMENT@@
+
+@@SH_RESULTS@@
+
+@@SW_METHOD@@
+
+@@SW_DEVELOPMENT@@
+
+@@EY_PLANE@@
+
+# 11. Resource uncertainty and reference yield
+
+The adopted uncertainty of the solar resource is **@@EY_SIG_IRRADIANCE@@ %**, combined in PV-CR-03 with those of the model, the losses and the year-to-year variability. The reference yield of the array plane, according to IEC 61724-1, is $Y_r$ = **@@EY_MEMO_YR@@ kWh/kWp·year**.
+
+# 12. Table of closed outputs to PV-CR-02, PV-CR-03 and PV-CR-04
+
+| **Closed output** | **Adopted value** | **Destination document** |
+|---|---|---|
+| Design ambient temperatures ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | PV-CR-02 |
+| Annual irradiation on the array plane ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·year | PV-CR-03 |
+| Incidence angle loss | @@EY_INC_INCIDENCE_LOSS@@ % | PV-CR-03 |
+| Annual loss by shade between rows | @@EY_ROW_ANNUAL_LOSS@@ % | PV-CR-03 |
+| Solar resource uncertainty ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | PV-CR-03 |
+| Mounting geometry ($\beta$ / $\gamma$ / altitude $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | PV-CR-04 |
+
+# 13. Conclusions
+
+@@SR_CONCLUSIONS@@
+
+@@AL_CONCLUSIONS@@
+
+@@TG_CONCLUSIONS@@
+
+@@SH_CONCLUSIONS@@
+
+@@SW_CONCLUSIONS@@
+
+# 14. References
+
+@@SR_REFERENCES@@
+
+# Annexes
+
+@@SR_ANNEXES@@

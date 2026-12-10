@@ -1,14 +1,14 @@
 # Introduction
 
-The purpose of this report is to select the photovoltaic module, among the candidates whose physical fit @@CLAUSE_FIT_TARGET@@ was modelled in report FV-MC-02, and the mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
+The purpose of this report is to select the photovoltaic module, among the candidates whose physical fit @@CLAUSE_FIT_TARGET@@ was modelled in report PV-CR-02, and the mounting configuration that maximizes the photovoltaic power installed on the area available to the project.
 
-For the fit measures of FV-MC-02 there are @@CANDIDATE_COUNT@@ module models; from each one the number of modules and the power in kWp it admits in every configuration are taken. The choice is completed with the electrical and mechanical admissibility verification, and the report names the selected module.
+For the fit measures of PV-CR-02 there are @@CANDIDATE_COUNT@@ module models; from each one the number of modules and the power in kWp it admits in every configuration are taken. The choice is completed with the electrical and mechanical admissibility verification, and the report names the selected module.
 
 # Design data
 
 ## Geometry available for placement
 
-The geometry comes from the design basis (FV-MC-00) and is the same one with which FV-MC-02 measured the fit of each candidate.
+The geometry comes from the design basis (PV-CR-01) and is the same one with which PV-CR-02 measured the fit of each candidate.
 
 | Parameter | Value |
 |------------|---------|
@@ -16,7 +16,7 @@ The geometry comes from the design basis (FV-MC-00) and is the same one with whi
 | Available usable width | @@AVAILABLE_WIDTH@@ m |
 | Type of placement | @@MOUNTING_TYPE@@ |
 | Gap between modules | @@MODULE_GAP_MM@@ mm |
-| Plane tilt (FV-MC-01) | @@TILT@@° |
+| Plane tilt (PV-CR-01) | @@TILT@@° |
 | Maximum lateral overhang admitted per side | @@MAX_OVERHANG@@ m |
 | Maximum number of transverse rows | @@MAX_ROWS@@ |
 | Minimum clearance at each end | @@END_CLEARANCE_MIN@@ m |
@@ -79,11 +79,11 @@ A candidate is eligible when its commercial availability is verified, it has com
 
 ## Physical fit measures
 
-The rows, the lateral overhang, the modules per row and the power of each candidate and configuration are not calculated in this report: they are taken from the measures of FV-MC-02, which determines them with the available geometry and the plane tilt of FV-MC-01 (maximum number of rows $F_{max} = @@MAX_ROWS@@$ and maximum lateral overhang $v_{max} = @@MAX_OVERHANG@@$ m).
+The rows, the lateral overhang, the modules per row and the power of each candidate and configuration are not calculated in this report: they are taken from the measures of PV-CR-02, which determines them with the available geometry and the plane tilt of PV-CR-01 (maximum number of rows $F_{max} = @@MAX_ROWS@@$ and maximum lateral overhang $v_{max} = @@MAX_OVERHANG@@$ m).
 
 ## Optimum configuration
 
-The optimum configuration of each module, among the measures of FV-MC-02, is the one that produces the highest installed power:
+The optimum configuration of each module, among the measures of PV-CR-02, is the one that produces the highest installed power:
 
 $$
 P_{max} = \max \left( P_p,\; P_l \right)
@@ -117,7 +117,7 @@ Among the eligible candidates the one with the highest maximum installable power
 
 # Results
 
-## Number of modules and power per candidate (FV-MC-02)
+## Number of modules and power per candidate (PV-CR-02)
 
 @@HEAD_INDIVIDUAL@@
 @@ROWS_INDIVIDUAL@@

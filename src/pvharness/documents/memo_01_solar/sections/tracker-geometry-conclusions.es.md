@@ -1,0 +1,1 @@
+El campo de seguidores admite @@MODULE_COUNT@@ módulos, @@DC_POWER@@ kWp, con un paso de @@PITCH@@ m (GCR @@GCR@@). Las cargas de viento, la posición de protección y la fundación deben verificarse con el fabricante del seguidor y un ingeniero habilitado antes de cualquier decisión de compra o construcción.

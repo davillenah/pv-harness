@@ -1,4 +1,4 @@
-"""The integrated electrical design (FV-MC-06) replaces the inverter, DC, earthing and AC memos with one memo."""
+"""The integrated electrical design (part of FV-MC-02) replaces the inverter, DC, earthing and AC memos with one memo."""
 import re
 import tempfile
 import unittest
@@ -25,7 +25,7 @@ class ManifestTest(unittest.TestCase):
     def test_nothing_the_parts_publish_to_each_other_is_required_from_outside(self):
         manifest = Registry.discover().get("electrical-design")
         self.assertFalse(set(manifest.requires) & set(manifest.publishes))
-        self.assertEqual(manifest.delivery["es"][1], "FV-MC-06_Diseno_Electrico_Integral_CC_CA")
+        self.assertEqual(manifest.delivery["es"][1], "FV-MC-02_Diseno_Electrico_Integral_CC_CA")
 
 
 class InputsTest(unittest.TestCase):

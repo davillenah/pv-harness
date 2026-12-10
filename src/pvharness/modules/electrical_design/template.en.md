@@ -47,7 +47,7 @@ These analyses are developed in specific complementary reports.
 
 # Design data
 
-The starting data come from the adopted module (FV-MC-03), its layout on the structure (FV-MC-03-L), the design conditions of the site and the candidate equipment.
+The starting data come from the adopted module (PV-CR-02), its layout on the structure (PV-CR-01), the design conditions of the site and the candidate equipment.
 
 ## Design basis and ambient conditions
 
@@ -160,7 +160,7 @@ Each stage uses the results of the previous one: the adopted inverter sets the i
 | Lightning risk assessment | Need for protection against lightning |
 @@CLAUSE_INV_METHOD@@
 
-The hourly profile is obtained with the transposition model of report FV-MC-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection. The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
+The hourly profile is obtained with the transposition model of report PV-CR-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection. The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
 
 ## Formulation
 
@@ -212,7 +212,7 @@ In the TT arrangement the earth electrode resistance of the exposed conductive p
 
 ### Candidate photovoltaic modules
 
-@@OPEN_MODULES@@
+The comparison of the candidate modules is developed with the module selection of this project.
 
 ### Candidate inverters
 

@@ -1,15 +1,51 @@
 {
   "id": "site-loads-foundations",
   "version": "1.0.0",
-  "title": "Site loads and foundations (FV-MC-04-S)",
+  "title": "Site loads and foundations (part of FV-MC-04)",
   "question": "Do the site loads (snow, and the dynamic response of the frame) and the soil and corrosion conditions allow this frame?",
   "entry_point": "pvharness.modules.site_loads_foundations.module:SiteLoadsFoundationsModule",
   "template": "template.es.md",
-  "delivery": {"es": ["04_Cargas_del_Sitio_y_Fundaciones", "FV-MC-04-S_Cargas_del_Sitio_y_Fundaciones"],
-               "en": ["04_Site_Loads_and_Foundations", "FV-MC-04-S_Site_Loads_and_Foundations"]},
-  "installation": {"method": {"mounting": ["ground", "existing-structure", "flat-roof", "pitched-roof"]},
-                   "wording": {"mounting": ["ground", "existing-structure", "flat-roof", "pitched-roof"]}},
-  "requires": ["pv_module.model", "pv_module.mechanical", "design.conditions"],
-  "optional": ["wind.global_uplift"],
-  "publishes": ["snow.check", "corrosion.declared", "foundation.checks", "water.check", "dynamic.check"]
+  "delivery": {
+    "es": [
+      "04_Cargas_del_Sitio_y_Fundaciones",
+      "FV-MC-04-S_Cargas_del_Sitio_y_Fundaciones"
+    ],
+    "en": [
+      "04_Site_Loads_and_Foundations",
+      "PV-CR-04-S_Site_Loads_and_Foundations"
+    ]
+  },
+  "installation": {
+    "method": {
+      "mounting": [
+        "ground",
+        "existing-structure",
+        "flat-roof",
+        "pitched-roof"
+      ]
+    },
+    "wording": {
+      "mounting": [
+        "ground",
+        "existing-structure",
+        "flat-roof",
+        "pitched-roof"
+      ]
+    }
+  },
+  "requires": [
+    "pv_module.model",
+    "pv_module.mechanical",
+    "design.conditions"
+  ],
+  "optional": [
+    "wind.global_uplift"
+  ],
+  "publishes": [
+    "snow.check",
+    "corrosion.declared",
+    "foundation.checks",
+    "water.check",
+    "dynamic.check"
+  ]
 }

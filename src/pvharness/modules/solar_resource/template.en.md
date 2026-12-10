@@ -603,11 +603,11 @@ For the adopted configuration $(\beta = @@TILT@@^\circ$, $A = @@AZIMUTH@@^\circ)
 
 The critical month is @@CRITICAL_MONTH@@ (**@@CRITICAL_POA_DAILY@@ kWh/m²·day**) and the month of maximum resource is @@PEAK_MONTH@@ (**@@PEAK_POA_DAILY@@ kWh/m²·day**).
 
-The values obtained are the irradiation incident on the collector plane under the adopted assumptions; they are not electricity production, which is determined in report FV-MC-09.
+The values obtained are the irradiation incident on the collector plane under the adopted assumptions; they are not electricity production, which is determined in report PV-CR-03.
 
 Design assumptions adopted: tilt $\beta = @@TILT@@^\circ$; albedo $\rho = @@ALBEDO@@$; azimuth $A = @@AZIMUTH@@^\circ$ measured from North towards East; $\bar H$ values from @@DATA_SOURCE@@ (@@DATA_PERIOD@@ average).
 
-The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report FV-MC-03-L and of the later engineering reports.
+The results confirm that the adopted geometry is technically suitable for the project and are the calculation basis of the placement and layout report PV-CR-01 and of the later engineering reports.
 
 Consequently, the site has a solar resource of @@POA_ANNUAL@@ kWh/m²·year on the adopted collector plane.
 

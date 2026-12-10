@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "SP_DEVELOPMENT": "",
+    "SP_RESULTS": "",
+    "AL_METHOD": "",
+    "AL_DEVELOPMENT": "",
+    "AL_RESULTS": "",
+    "AL_CONCLUSIONS": "",
+    "TG_METHOD": "",
+    "TG_DEVELOPMENT": "",
+    "TG_RESULTS": "",
+    "TG_CONCLUSIONS": "",
+    "SH_METHOD": "",
+    "SH_DEVELOPMENT": "",
+    "SH_RESULTS": "",
+    "SH_CONCLUSIONS": "",
+    "SW_METHOD": "",
+    "SW_DEVELOPMENT": "",
+    "SW_CONCLUSIONS": "",
+    "EY_RESOURCE": "",
+    "SP_METHOD": "This installation declares no surfaces with their own planes: the array is calculated with the plane adopted in section 4.",
+    "EY_PLANE": "The losses of the plane are not evaluated for this installation: the production report PV-CR-03 is not issued."
+  },
+  "markers": {
+    "energy-yield": {
+      "EY_SIG_IRRADIANCE": "–",
+      "EY_MEMO_YR": "–",
+      "EY_INC_INCIDENCE_LOSS": "–",
+      "EY_ROW_ANNUAL_LOSS": "–"
+    }
+  }
+}

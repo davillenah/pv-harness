@@ -1,4 +1,4 @@
-"""The earthing and protection against indirect contact: part IV of the integrated electrical design (FV-MC-06)."""
+"""The earthing and protection against indirect contact: part IV of the integrated electrical design (FV-MC-02)."""
 import unittest
 
 from pvharness.core import language

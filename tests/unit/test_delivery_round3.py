@@ -128,7 +128,7 @@ class ScopeAndWordingTest(unittest.TestCase):
 
     def test_the_production_memo_says_de_la_memoria_and_names_obstacles_only_when_declared(self):
         _, _, ground = reports("ground-mounted", "es")
-        self.assertIn("provienen de la Parte I de esta memoria", ground["energy-yield"])
+        self.assertIn("provienen de la memoria de recurso solar y geometría FV-MC-01", ground["energy-yield"])
         self.assertNotIn("obstáculos declarados", ground["energy-yield"])
         self.assertNotIn("provienen la memoria", ground["energy-yield"])
 
@@ -136,7 +136,7 @@ class ScopeAndWordingTest(unittest.TestCase):
             data["obstacle_loss_pct"] = 1.5
 
         _, _, declared = reports("ground-mounted", "es", edit={"inputs/energy-yield.json": lambda d: declare(d["site"])})
-        self.assertIn("provienen de la Parte I de esta memoria (ángulo de incidencia y obstáculos declarados)",
+        self.assertIn("provienen de la memoria de recurso solar y geometría FV-MC-01 (ángulo de incidencia y obstáculos declarados)",
                       declared["energy-yield"])
 
     def test_the_conclusion_about_the_alternatives_reads_as_a_sentence(self):

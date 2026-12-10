@@ -45,7 +45,7 @@ El conductor de continua suma @@DC_TOTAL@@ m entre ambas polaridades y los alime
 
 # Referencias
 
-- Memorias de cálculo FV-MC-03-L y FV-MC-06 de este proyecto.
+- Memorias de cálculo FV-MC-01 y FV-MC-02 de este proyecto.
 
 # Anexos
 

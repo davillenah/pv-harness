@@ -34,14 +34,21 @@ Requires Python 3.11+, numpy and matplotlib. `pip install -e .` also provides th
 [Adding a module](docs/adding-a-module.md) · [Migration](docs/migration.md) · [Decisions](docs/adr)
 
 ## Status
-Migrated: FV-MC-01 to 12 and 05-W. They publish over the legacy documents.
-The module memos are three: FV-MC-02 `module-fit` (how every candidate module physically fits the structure),
-FV-MC-03 `module-selection` (which module is the best one) and FV-MC-03-L `array-layout` (where the selected module and the inverters are placed).
-FV-MC-04-S `site-loads-foundations` compares the declared snow load, foundation tests, flood level and natural frequency with the module and support capacities; what the stored standards cannot decide stays an open matter.
+The client receives four calculation memos (FV-MC in Spanish, PV-CR in English), written by documents
+(`src/pvharness/documents/`) from the markers of the modules that calculate:
 
-The electrical design is one memo, FV-MC-06 `electrical-design` (DC + AC): it compares and selects the equipment, then Part I designs the strings, DC cables and protections, Part II the AC coupling, feeders and breakers, Part III short circuit and selectivity, Part IV raceways, Part V earthing and lightning, and Part VI communications and export control; a general summary table gathers every check, and sections without a method yet stay open (CHG-204). It replaces the former FV-MC-06, 07, 08 and 08-P.
+- FV-MC-01 / PV-CR-01 solar resource, climate and solar geometry: `solar-resource`, `design-basis` (climate),
+  `surface-planes`, `array-layout`, `tracker-geometry`, `shading`, `shading-wallace` and the plane losses of `energy-yield`.
+- FV-MC-02 / PV-CR-02 integrated electrical design, DC and AC: `electrical-design`, with the module comparison of
+  `module-selection` and `module-fit`.
+- FV-MC-03 / PV-CR-03 energy production and yield: `energy-yield`.
+- FV-MC-04 / PV-CR-04 structural design, wind and snow: `wind-action` and `site-loads-foundations`; load
+  combinations and the check of profiles, clamps, anchors and ballast stay open (CHG-217).
 
-Energy production is one memo, FV-MC-09 `energy-yield`: Part I incidence angle and declared obstacle losses, Part II shade between rows (only with spaced rows), Part III losses, Performance Ratio, monthly production, IEC 61724-1 indicators ($Y_r$, $Y_f$, $PR$), uncertainty, degradation and use of the energy; aspects without a method yet stay open (CHG-212). It replaces the former FV-MC-09, FV-MC-05-S and FV-MC-05-F; the solar resource memo FV-MC-01 is unchanged.
+The economic evaluation (FV-MC-10), storage (FV-MC-13, FV-MC-14), the technical specification (FV-PET-01 / PV-PET-01)
+and the equipment list (FV-LM-01 / PV-BOM-01) are still delivered by their modules. A module owned by an issued memo is
+not delivered on its own. The consolidated report and the regulatory compliance memo were removed (CHG-214, CHG-215).
+
 Reports in Spanish (default) or English: `python harness.py run ../00-projects/<project>/<language>/photovoltaic --lang en`.
 Not implemented here: a second discipline. Drawings and BIM belong to another harness.
 
