@@ -201,3 +201,6 @@ A part of a memo numbers its figures on its own; its `FIG_*` markers, and any "F
 
 ## 2026-12-10: CHG-224 an example runs the shading study
 The shading method covers only an existing structure, so the carport could not run it: new example `existing-structure` (one row on a roof, two invented trees to the north), listed in `test_examples` and in `examples/README.md`. FV-MC-01 renders its shading part with the polar figure in both languages; the remaining gaps (wind-action, Wallace, aerial image wording) are CHG-226.
+
+## 2026-12-10: CHG-114 hot resistivity of the DC strings
+The DC drop used the declared resistivity as is, while the report stated a conductor temperature: the examples declared a hot value (0.0225) and the real project the value at 20 °C (0.0172), so the same input had two meanings. The input is now the copper resistivity at 20 °C, a hot value is refused, and the drop brings it to the conductor temperature with the constants already stored for the adiabatic check (R-082). Backlog rows CHG-096 and CHG-206 to CHG-210 were implemented earlier and are now marked done.

@@ -3,7 +3,10 @@ import math
 from dataclasses import dataclass
 
 from pvharness.core.errors import ParameterError
+from pvharness.shared import adiabatic
 from pvharness.shared import cable_ampacity as ampacity_tables
+
+CONDUCTOR = "copper"  # PV cable is tinned copper, class 5 (EN 50618 / IEC 62930)
 
 
 @dataclass(frozen=True)
@@ -141,16 +144,22 @@ def extra_length(site, cable, inverter_height_m):
     return 2 * max(0.0, site.mount_height_m - inverter_height_m)
 
 
+def hot_resistivity(cable):
+    """Resistivity of the declared value at 20 °C, brought to the conductor temperature of the cable (CHG-114)."""
+    return adiabatic.resistivity_at(cable.resistivity, cable.conductor_temperature_c, CONDUCTOR)
+
+
 def build_strings(site, cable, inverter_x, extra=0.0):
     """Strings numbered along the row; circuit length runs from both ends of the string to the inverters."""
     module, strings, first = site.module, [], 1
     per_mppt = site.inverter.strings_per_mppt
+    rho = hot_resistivity(cable)
     for inverter, lengths in enumerate(site.string_plan, start=1):
         for index, count in enumerate(lengths):
             last = first + count - 1
             length = sum(string_ends(site, inverter_x, first, last)) + extra
             vmp = count * module.vmp_v
-            drops = {s: (module.imp_a * cable.resistivity * length / s) / vmp * 100 for s in cable.sections_mm2}
+            drops = {s: (module.imp_a * rho * length / s) / vmp * 100 for s in cable.sections_mm2}
             strings.append(String(f"S{len(strings) + 1}", inverter, index // per_mppt + 1, count, first, last, length,
                                   count * module.voc_cold_v, count * module.vmp_hot_v, count * module.vmp_cold_v,
                                   vmp, count * module.pmax_w / 1000, drops))

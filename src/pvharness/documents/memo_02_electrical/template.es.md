@@ -183,7 +183,7 @@ $$ n_{máx} \leq \frac{V_{dc,máx}}{V_{oc,frío}} \qquad n_{máx} \leq \frac{V_{
 
 $$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{diseño} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
 
-siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ a @@DC_CONDUCTOR_TEMP@@ °C.
+siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ a @@DC_CONDUCTOR_TEMP@@ °C, obtenida de su valor a 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, con $\rho_T = \rho_{20}\,(234{,}5 + T)/(234{,}5 + 20)$ (IEC 60228, cobre).
 
 ### Alimentadores de alterna
 

@@ -52,6 +52,16 @@ def k_factor(material, initial_c, final_c):
     return math.sqrt(found["qc_j_c_mm3"] * (b + 20) / found["rho20_ohm_mm"] * math.log(1 + (final_c - initial_c) / (b + initial_c)))
 
 
+def resistivity_at(rho20, temperature_c, material):
+    """Resistivity at the conductor temperature from its value at 20 °C: ρ_T = ρ20 (B + T) / (B + 20), the linear
+    law of IEC 60228 with the reciprocal coefficient B of the material (copper 234.5, α20 = 1/(B + 20) = 0.00393/K)."""
+    found = _sets()["materials"].get(material)
+    if found is None:
+        raise ParameterError(f"no constants are stored for conductor material {material!r}")
+    b = found["b_c"]
+    return rho20 * (b + temperature_c) / (b + 20)
+
+
 def minimum_section(let_through_a2s, k):
     """Smallest cross-section, in mm², that withstands the let-through energy: S = √(I²t) / k."""
     return math.sqrt(let_through_a2s) / k

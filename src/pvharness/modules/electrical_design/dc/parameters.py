@@ -54,6 +54,19 @@ def _declared(cable):
     return None if cable.raw("extra_length_m", None) is None else cable.number("extra_length_m", 0)
 
 
+RHO20_RANGE = (0.016, 0.019)  # copper at 20 °C, plain or tinned (IEC 60228 class 5)
+
+
+def _rho20(cable):
+    """Resistivity of the copper at 20 °C; the drop brings it to the conductor temperature (CHG-114)."""
+    low, high = RHO20_RANGE
+    value = cable.number("resistivity_ohm_mm2_m", 0.01, 0.05)
+    if not low <= value <= high:
+        raise ParameterError(f"electrical-design.dc.cable.resistivity_ohm_mm2_m: give the copper resistivity at 20 °C "
+                             f"({low} to {high} ohm mm2/m); the report brings it to the conductor temperature")
+    return value
+
+
 def parse(raw):
     root = ParameterReader(raw, "electrical-design.dc")
     cable = root.section("cable")
@@ -63,7 +76,7 @@ def parse(raw):
         raise ParameterError("electrical-design.dc.cable.minimum_section_mm2: must be one of sections_mm2")
     return Parameters(
         Cable(_declared(cable), cable.number("max_drop_pct", 0.1, 10),
-              cable.number("resistivity_ohm_mm2_m", 0.01, 0.05), cable.number("conductor_temperature_c", 0, 120),
+              _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
               *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable)),
         root.section("output_text").data,

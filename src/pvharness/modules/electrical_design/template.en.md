@@ -184,7 +184,7 @@ $$ n_{max} \leq \frac{V_{dc,max}}{V_{oc,cold}} \qquad n_{max} \leq \frac{V_{MPPT
 
 $$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{design} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
 
-where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ at @@DC_CONDUCTOR_TEMP@@ °C.
+where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ at @@DC_CONDUCTOR_TEMP@@ °C, obtained from its value at 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, with $\rho_T = \rho_{20}\,(234.5 + T)/(234.5 + 20)$ (IEC 60228, copper).
 
 ### AC feeders
 

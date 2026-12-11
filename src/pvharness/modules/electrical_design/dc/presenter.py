@@ -1,5 +1,6 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
 from pvharness.core.formatting import compact, latex, grouped, number, table_row
+from pvharness.modules.electrical_design.dc import domain
 from pvharness.shared import strings as plans
 
 
@@ -132,7 +133,7 @@ class Presenter:
             "STRING_COUNT": str(len(study.strings)), "N_MAX": str(bounds.maximum),
             "N_MAX_VOLTAGE": str(bounds.max_by_voltage), "N_MAX_MPPT": str(bounds.max_by_mppt),
             "N_MIN_FULL": str(bounds.min_full_load), "N_MIN_MPPT": str(bounds.min_mppt),
-            "RHO": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.conductor_temperature_c),
+            "RHO": number(domain.hot_resistivity(cable), 4), "RHO20": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.conductor_temperature_c),
             "ISC_DESIGN": number(study.design_current_a), "SECTION": compact(study.section_mm2),
             "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1),
             "BONDING_SECTION": compact(cable.bonding_section_mm2),

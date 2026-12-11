@@ -248,7 +248,7 @@
     "cable": {
       "extra_length_m": 20,
       "max_drop_pct": 1.5,
-      "resistivity_ohm_mm2_m": 0.0225,
+      "resistivity_ohm_mm2_m": 0.0175,
       "conductor_temperature_c": 70,
       "ambient_under_modules_c": 70,
       "sections_mm2": [

@@ -101,8 +101,9 @@ class DerivedAmpacityTest(unittest.TestCase):
     """The ampacity comes from the stored cable tables unless the inputs declare it: it is never asked."""
 
     def run_with(self, factor=1.25, **changes):
+        """A drop limit that 4 mm2 meets at 120 C, so the ampacity alone decides the section."""
         site = domain.Site(MODULE, INVERTER, PLAN, 1.154, 134.0, factor, cable_tables=cable_tables.load())
-        return domain.run(parameters.parse(cable_raw(**changes)), site)
+        return domain.run(parameters.parse(cable_raw(**dict({"max_drop_pct": 5.0}, **changes))), site)
 
     def test_the_table_value_is_used_at_the_base_ambient(self):
         study = self.run_with()
@@ -161,3 +162,25 @@ class CableTablesTest(unittest.TestCase):
         self.assertEqual(tables.base_a["free_air"][25], 176)
         self.assertEqual(cable_ampacity.temperature_factor(tables, 60), 1.0)
         self.assertEqual(sorted(tables.base_a), sorted(cable_ampacity.INSTALLATIONS))
+
+
+class HotResistivityTest(unittest.TestCase):
+    """CHG-114: the drop uses the copper resistivity at the conductor temperature, from its value at 20 C."""
+
+    def test_the_linear_law_of_iec_60228(self):
+        from pvharness.shared import adiabatic
+        self.assertAlmostEqual(adiabatic.resistivity_at(0.0172, 120, "copper") / 0.0172, 1.393, places=3)
+        self.assertAlmostEqual(adiabatic.resistivity_at(0.0172, 90, "copper") / 0.0172, 1.275, places=3)
+        self.assertAlmostEqual(adiabatic.resistivity_at(0.0172, 20, "copper"), 0.0172)
+
+    def test_the_string_drop_grows_with_the_conductor_temperature(self):
+        site = domain.Site(MODULE, INVERTER, PLAN, 1.154, 134.0, 1.25, cable_tables=cable_tables.load())
+        import dataclasses
+        cable = parameters.parse(cable_raw()).cable
+        hot = domain.build_strings(site, cable, 67.0)[0].drops[4]
+        cool = domain.build_strings(site, dataclasses.replace(cable, conductor_temperature_c=20), 67.0)[0].drops[4]
+        self.assertAlmostEqual(hot / cool, (234.5 + 120) / (234.5 + 20))
+
+    def test_a_resistivity_already_hot_is_refused(self):
+        with self.assertRaises(ParameterError):
+            parameters.parse(cable_raw(resistivity_ohm_mm2_m=0.0225))
