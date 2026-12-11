@@ -1,4 +1,5 @@
 {
+  "curtailment_after_load": "The declared export limit is {limit} kW and it acts on the exported energy, that is, on what is left of the production after the declared load of the site. For every hour of the mean day of every month, the mean PV power less the load of that hour and less the limit gives the curtailed power, $\\sum \\max(P_{{PV}} - P_{{load}} - P_{{lim}}, 0)$, times the days of the month. Without the limit, the annual production before degradation is {without} kWh; with the limit it is {with_limit} kWh, so {curtailed} kWh ({pct} %) are curtailed. It is an estimate on the mean day: the irradiance peaks and the load troughs, which the mean day does not contain, would add curtailment.",
   "curtailment": "The declared export limit is {limit} kW. Without the limit the annual production before degradation is {without} kWh; with the limit it is {with_limit} kWh, so {curtailed} kWh ({pct} %) are curtailed. The curtailed share is computed from the hourly profiles of the mean day of each month, multiplied by the days of the month (the basis of the clipping), applying the limit to the AC output of the inverters without crediting any self-consumption of the load. It is an estimate on the mean day: the irradiance peaks, which the mean day does not contain, would add curtailment, so the curtailed energy is a lower estimate for the peaks and the production with the limit an upper estimate, while not crediting self-consumption works the other way.",
   "boost_peak_limited": "with the AC power of the inverters as the limit at the peak; the annual clipping, computed from mean-day profiles, does not quantify it.",
   "degradation_note": "The table applies the degradation to the P50 production of {energy} kWh, before degradation: {first} % in the first year and {annual} % per year from the second, so year 1 is {year1} kWh.",
@@ -28,6 +29,8 @@
       "Coverage"
     ],
     "hourly": "Hourly balance of the declared load profile ({source}) against the mean photovoltaic power of each hour (solar time): the daily energy of each month is spread over the sinusoidal day centred on solar noon, and the balance is summed month by month. Self-consumed energy: {used} kWh/year ({share} % of the production); surplus: {surplus} kWh/year; energy taken from the grid or another source: {grid} kWh/year. The table shows the mean day of the year.",
+    "profile_total": "The profile adds up to {daily} kWh per day, {yearly} kWh per year.",
+    "profile_against_monthly": "The declared monthly demand adds up to {monthly} kWh per year: if the two totals differ, one of the two data must be reviewed.",
     "hourly_headers": [
       "Solar hour",
       "Load [kW]",

@@ -102,7 +102,8 @@ class Presenter:
         found = self.study.curtailment
         if found is None:
             return ""
-        return "\n\n" + wording.words()["curtailment"].format(
+        key = "curtailment_after_load" if found.after_load else "curtailment"
+        return "\n\n" + wording.words()[key].format(
             limit=compact(found.limit_kw), without=grouped(found.without_kwh), with_limit=grouped(found.with_kwh),
             curtailed=grouped(found.curtailed_kwh), pct=number(found.curtailed_pct, 1))
 

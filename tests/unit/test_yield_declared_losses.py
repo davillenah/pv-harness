@@ -177,3 +177,27 @@ class LoadBalanceTest(unittest.TestCase):
         raw["use"]["daily_profile_kw"] = [1.0] * 23
         with self.assertRaises(ParameterError):
             parameters.parse(raw)
+
+
+class CurtailmentAfterLoadTest(unittest.TestCase):
+    """Audit 2026-12-10: with a declared 24 h load the export limit acts on the export, not on the whole output."""
+
+    def system(self):
+        return SimpleNamespace(export_limit_kw=40.0, curtailed_pct=12.0, months=({"N": 12.0, "HT": 6.0, "days": 30},))
+
+    def test_a_load_that_takes_the_peak_leaves_nothing_to_curtail(self):
+        found = domain.curtailment(self.system(), 30000.0, (600.0,), (40.0,) * 24)  # peak 78.5 kW
+        self.assertTrue(found.after_load)
+        self.assertEqual(found.curtailed_kwh, 0.0)
+
+    def test_without_load_the_export_is_the_surplus_above_the_limit(self):
+        day = 600.0
+        expected = 30 * sum(max(day * s - 40.0, 0.0) for s in domain.hourly_share(12.0))
+        found = domain.curtailment(self.system(), 30000.0, (day,), (0.0,) * 24)
+        self.assertAlmostEqual(found.curtailed_kwh, expected)
+        self.assertGreater(expected, 0)
+
+    def test_without_a_profile_the_inverter_share_is_kept(self):
+        found = domain.curtailment(self.system(), 30000.0)
+        self.assertFalse(found.after_load)
+        self.assertAlmostEqual(found.curtailed_kwh, 3600.0)

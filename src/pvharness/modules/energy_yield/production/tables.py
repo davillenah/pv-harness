@@ -84,16 +84,23 @@ class Tables:
             rows = [[name, grouped(d), grouped(e), number(min(1, e / d) * 100, 0) + " %" if d else "–"]
                     for name, d, e in zip(self.text["month_names"], use.monthly_demand_kwh, self.study.energy_months)]
             total_d, total_e = sum(use.monthly_demand_kwh), self.study.energy
+            covered = sum(min(d, e) for d, e in zip(use.monthly_demand_kwh, self.study.energy_months))
             rows.append([bold(c) for c in (said["year"], grouped(total_d), grouped(total_e),
-                                           number(min(1, total_e / total_d) * 100, 0) + " %" if total_d else "–")])
+                                           number(covered / total_d * 100, 0) + " %" if total_d else "–")])
             parts += [said["monthly"].format(source=use.demand_source), table([bold(h) for h in said["monthly_headers"]], rows,
                                                                               [":---", ":---:", ":---:", ":---:"])]
         if use.daily_profile_kw:
             pv, used, surplus, grid = domain.load_balance(self.context.system, self.study, use.daily_profile_kw)
             rows = [[f"{h:02d}–{h + 1:02d}", number(load, 1), number(p, 1), number(min(load, p), 1)]
                     for h, (load, p) in enumerate(zip(use.daily_profile_kw, pv))]
+            days = sum(m["days"] for m in self.context.system.months)
+            totals = said["profile_total"].format(daily=grouped(sum(use.daily_profile_kw)),
+                                                  yearly=grouped(sum(use.daily_profile_kw) * days))
+            if use.monthly_demand_kwh:
+                totals += " " + said["profile_against_monthly"].format(monthly=grouped(sum(use.monthly_demand_kwh)))
             parts += [said["hourly"].format(source=use.demand_source, used=grouped(used), surplus=grouped(surplus),
-                                            grid=grouped(grid), share=number(100 * used / self.study.energy, 0)),
+                                            grid=grouped(grid), share=number(100 * used / self.study.energy, 0))
+                      + " " + totals,
                       table([bold(h) for h in said["hourly_headers"]], rows)]
         return "\n\n".join(parts)
 

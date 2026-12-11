@@ -207,3 +207,6 @@ The DC drop used the declared resistivity as is, while the report stated a condu
 
 ## 2026-12-10: CHG-150 part-load efficiency of the inverter
 An optional declared curve replaces the single catalogue efficiency: the loss is weighted by the DC power of every hour of the mean days, after the thermal and DC-side losses, and FV-MC-03 states it beside the catalogue loss. The sources of the declared low irradiance and inverter curves may no longer be blank.
+
+## 2026-12-10: delivery audit of FV-MC-01 to 03 (CHG-227), first fixes
+The delivery auditor read the three memos of the ground example and answered NOT OK. Fixed first, the two critical findings: the DC strings were laid as one line of 204 modules (lengths up to 411 m and 16 mm2) and now run along their own row with the row pitch across; the export limit was applied to the whole AC output and now, with the declared 24 h load, acts on the export left after the load. Also the annual coverage, the open summary without topics and the profile against the monthly demand (the invented example data were inconsistent and are scaled). The rest of the list is in CHG-227.

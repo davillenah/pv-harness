@@ -1,4 +1,5 @@
 {
+  "curtailment_after_load": "El límite de inyección declarado es de {limit} kW y actúa sobre la energía exportada, es decir, sobre lo que queda de la producción después de la carga declarada del sitio. Para cada hora del día medio de cada mes, la potencia fotovoltaica media menos la carga de esa hora y menos el límite da la potencia recortada, $\\sum \\max(P_{{FV}} - P_{{carga}} - P_{{lím}}, 0)$, multiplicada por los días del mes. Sin el límite, la producción anual antes de la degradación es de {without} kWh; con el límite es de {with_limit} kWh, por lo que se recortan {curtailed} kWh ({pct} %). Es una estimación sobre el día medio: los picos de irradiancia y los valles de la carga, que el día medio no contiene, añadirían recorte.",
   "curtailment": "El límite de inyección declarado es de {limit} kW. Sin el límite, la producción anual antes de la degradación es de {without} kWh; con el límite es de {with_limit} kWh, por lo que se recortan {curtailed} kWh ({pct} %). La parte recortada se calcula con los perfiles horarios del día medio de cada mes, multiplicados por los días del mes (la base del recorte del inversor), aplicando el límite a la salida de alterna de los inversores sin acreditar autoconsumo de la carga. Es una estimación sobre el día medio: los picos de irradiancia, que el día medio no contiene, añadirían recorte, por lo que la energía recortada es una estimación por defecto en los picos y la producción con el límite una estimación por exceso, mientras que no acreditar el autoconsumo actúa en sentido contrario.",
   "boost_peak_limited": "con la potencia de alterna de los inversores como límite en el pico; el recorte anual, calculado con perfiles del día medio, no lo cuantifica.",
   "degradation_note": "El cuadro aplica la degradación a la producción P50 de {energy} kWh, antes de la degradación: {first} % el primer año y {annual} % anual desde el segundo, por lo que el año 1 resulta de {year1} kWh.",
@@ -28,6 +29,8 @@
       "Cobertura"
     ],
     "hourly": "Balance horario del perfil de carga declarado ({source}) frente a la potencia fotovoltaica media de cada hora (hora solar): la energía diaria de cada mes se reparte sobre el día sinusoidal centrado en el mediodía solar, y el balance se suma mes a mes. Energía autoconsumida: {used} kWh/año ({share} % de la producción); excedente: {surplus} kWh/año; energía tomada de la red o de otra fuente: {grid} kWh/año. El cuadro muestra el día medio del año.",
+    "profile_total": "El perfil suma {daily} kWh por día, {yearly} kWh por año.",
+    "profile_against_monthly": "La demanda mensual declarada suma {monthly} kWh por año: si los dos totales difieren, uno de los dos datos debe revisarse.",
     "hourly_headers": [
       "Hora solar",
       "Carga [kW]",

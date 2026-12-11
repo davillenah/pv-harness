@@ -112,7 +112,7 @@ class ExampleTest(unittest.TestCase):
                 parts = re.findall(r"^## Part[e]? (I|II|III|IV|V|VI)\. ", text, re.M)
                 self.assertEqual(parts, ["I", "II", "III", "IV", "V", "VI"])
                 self.assertEqual((values["inverter.units"], values["dc.section"], values["ac.feeder"]["breaker_a"]),
-                                 (2, 16, 80))
+                                 (2, 6, 80))  # strings run along their own row (audit 2026-12-10)
                 self.assertEqual(values["earthing.system"], "TT")
                 self.assertIn("limit_utilisation.png", text)
                 memo = next(r for r in reports if r.module_id == "electrical-design")

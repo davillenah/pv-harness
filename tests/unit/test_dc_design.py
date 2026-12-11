@@ -184,3 +184,16 @@ class HotResistivityTest(unittest.TestCase):
     def test_a_resistivity_already_hot_is_refused(self):
         with self.assertRaises(ParameterError):
             parameters.parse(cable_raw(resistivity_ohm_mm2_m=0.0225))
+
+
+class RowsTest(unittest.TestCase):
+    """Audit 2026-12-10: in a layout of parallel rows a string runs along its own row, not along one long line."""
+
+    def test_a_string_of_the_second_row_adds_the_row_pitch_only(self):
+        site = domain.Site(MODULE, INVERTER, PLAN, 1.0, 10.0, 1.25, per_row=10, row_pitch_m=4.0)
+        self.assertEqual(domain.string_ends(site, 0.0, 11, 15), [0.0 + 4.0, 5.0 + 4.0])
+        self.assertEqual(domain.string_ends(site, 0.0, 1, 5), [0.0, 5.0])
+
+    def test_without_rows_the_line_holds(self):
+        site = domain.Site(MODULE, INVERTER, PLAN, 1.0, 10.0, 1.25)
+        self.assertEqual(domain.string_ends(site, 0.0, 11, 15), [10.0, 15.0])

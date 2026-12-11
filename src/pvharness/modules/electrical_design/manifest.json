@@ -61,7 +61,9 @@
     "installation.phases",
     "installation.connection",
     "layout.areas",
-    "layout.inverter_position"
+    "layout.inverter_position",
+    "layout.rows",
+    "layout.row_pitch"
   ],
   "may_omit": [
     "inverter.export_curtailment",

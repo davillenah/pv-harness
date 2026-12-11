@@ -45,6 +45,8 @@ class Site:
     row_bearing_deg: float = 0.0
     mount_height_m: float = 0.0  # of the modules above the ground: the cable comes down from here to the inverter
     cable_tables: object = None  # stored ampacity tables (`shared.cable_ampacity.CableTables`), set by the module
+    per_row: int = 0  # modules in one row of a layout of parallel rows; 0: one line along the structure
+    row_pitch_m: float = 0.0  # distance between the rows, across them
 
 
 @dataclass(frozen=True)
@@ -127,6 +129,12 @@ def string_ends(site, inverter_x, first, last):
     """Lengths of the two runs from a string to the inverters."""
     if site.positions:
         return [run_length(site, inverter_x, site.positions[n - 1]) for n in (first, last)]
+    if site.per_row:
+        # modules numbered row after row; the inverters stand at the first row, the run goes along and then across
+        def end(n, side):
+            row, place = divmod(n - 1, site.per_row)
+            return abs(inverter_x - (place + side) * site.pitch_m) + row * site.row_pitch_m
+        return [end(first, 0), end(last, 1)]
     return [abs(inverter_x - (first - 1) * site.pitch_m), abs(inverter_x - last * site.pitch_m)]
 
 

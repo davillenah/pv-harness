@@ -153,4 +153,5 @@ def markers(results):
             "MEMO_LONGITUDE": number(results.available["site.longitude"], 2) if "site.longitude" in results.available else "–",
             "MEMO_ALBEDO": number(results.available["array.albedo"], 2),
             "MEMO_OPEN_SUMMARY": said["open_summary"].format(
-                count=len(topics), names=", ".join(said["open_names"][t] for t in topics)), **opened}
+                count=len(topics), names=", ".join(said["open_names"][t] for t in topics)) if topics
+            else said["open_summary_none"], **opened}

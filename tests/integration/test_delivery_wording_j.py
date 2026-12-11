@@ -41,7 +41,8 @@ class ExportingExampleTest(unittest.TestCase):
 
     def test_the_curtailment_is_an_estimate_not_an_upper_bound(self):
         text = self.en["energy-yield"]
-        self.assertIn("lower estimate", text)
+        # with the declared 24 h load the limit acts on the export left after the load (audit 2026-12-10)
+        self.assertIn("acts on the exported energy", text)
         self.assertNotIn("it is an upper bound", text)
 
     def test_the_economics_state_their_production_and_the_curtailed_energy(self):

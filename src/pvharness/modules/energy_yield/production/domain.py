@@ -42,16 +42,26 @@ class Curtailment:
     without_kwh: float
     curtailed_kwh: float
     curtailed_pct: float
+    after_load: bool = False  # True: the limit acts on the export left after the declared 24 h load
 
     @property
     def with_kwh(self):
         return self.without_kwh - self.curtailed_kwh
 
 
-def curtailment(system, energy):
-    """The annual production before degradation, with and without the export limit, or None when no limit applies."""
+def curtailment(system, energy, energy_day=None, profile_kw=()):
+    """The annual production before degradation, with and without the export limit, or None when no limit applies.
+
+    With a declared 24 h load the limit acts on the export only, hour by hour on the mean day of every month:
+    Σ max(P_pv − P_load − P_limit, 0). Without it, the share of the inverter study, where the limit acts on the whole
+    AC output, is an upper bound."""
     if system.export_limit_kw is None or system.curtailed_pct is None:
         return None
+    if profile_kw and energy_day is not None:
+        cut = sum(month["days"] * sum(max(day * share - load - system.export_limit_kw, 0.0)
+                                      for share, load in zip(hourly_share(month["N"]), profile_kw))
+                  for month, day in zip(system.months, energy_day))
+        return Curtailment(system.export_limit_kw, energy, cut, cut / energy * 100, True)
     return Curtailment(system.export_limit_kw, energy, energy * system.curtailed_pct / 100, system.curtailed_pct)
 
 
@@ -294,4 +304,6 @@ def run(parameters, system, load_kw=None):
         energy / system.kwp, thermal_yearly * 100, effective(system.peak_dc_kw), effective(system.peak_dc_boost_kw),
         sigma, {name: energy * (1 - z * sigma / 100) for name, z in parameters.exceedance}, yearly, sum(yearly),
         {w: used_fraction(w, months, energy_months, load_kw) for w in parameters.use.windows_h},
-        energy / (system.ac_kw * HOURS_PER_YEAR) * 100, curtailment(system, energy))
+        energy / (system.ac_kw * HOURS_PER_YEAR) * 100,
+        curtailment(system, energy, tuple(e / m["days"] for e, m in zip(energy_months, months)),
+                    getattr(parameters.use, "daily_profile_kw", ())))
