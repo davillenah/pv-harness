@@ -204,3 +204,6 @@ The shading method covers only an existing structure, so the carport could not r
 
 ## 2026-12-10: CHG-114 hot resistivity of the DC strings
 The DC drop used the declared resistivity as is, while the report stated a conductor temperature: the examples declared a hot value (0.0225) and the real project the value at 20 °C (0.0172), so the same input had two meanings. The input is now the copper resistivity at 20 °C, a hot value is refused, and the drop brings it to the conductor temperature with the constants already stored for the adiabatic check (R-082). Backlog rows CHG-096 and CHG-206 to CHG-210 were implemented earlier and are now marked done.
+
+## 2026-12-10: CHG-150 part-load efficiency of the inverter
+An optional declared curve replaces the single catalogue efficiency: the loss is weighted by the DC power of every hour of the mean days, after the thermal and DC-side losses, and FV-MC-03 states it beside the catalogue loss. The sources of the declared low irradiance and inverter curves may no longer be blank.

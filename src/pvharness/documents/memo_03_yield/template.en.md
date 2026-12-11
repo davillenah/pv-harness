@@ -161,6 +161,8 @@ The incidence angle loss is **@@INC_INCIDENCE_LOSS@@ %** and the annual loss by 
 
 @@TABLE_LOSSES@@
 
+@@INVERTER_CURVE@@
+
 @@TABLE_PR@@
 
 ![Loss waterfall that determines the annual Performance Ratio](./assets/pr_losses.png){ width=75% }

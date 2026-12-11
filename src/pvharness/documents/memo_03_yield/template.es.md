@@ -161,6 +161,8 @@ La pérdida por ángulo de incidencia es de **@@INC_INCIDENCE_LOSS@@ %** y la p�
 
 @@TABLE_LOSSES@@
 
+@@INVERTER_CURVE@@
+
 @@TABLE_PR@@
 
 ![Cascada de pérdidas que determina el Performance Ratio anual](./assets/pr_losses.png){ width=75% }

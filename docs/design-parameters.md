@@ -193,6 +193,8 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 
 `energy-yield.production.low_light` (optional): `points`, one to four pairs [irradiance W/m², relative efficiency % of the STC one] below 1000 W/m² (IEC 61853-1 matrix or datasheet), and their `source`. The irradiance term of the PVGIS model, η_rel = 1 + k1 ln S + k2 (ln S)², is fitted to them (one point fits k1 only) and the annual low irradiance loss, 1 − Σ G η_rel / Σ G over the hourly irradiance of the mean days, enters the DC side of the loss chain (R-091). Labels `low_light` are required in `output_text`.
 
+`energy-yield.production.inverter_curve` (optional): `points`, two to twelve pairs [load % of the AC rating, efficiency %] with rising load (datasheet, EN 50530 or CEC points), and their `source`, not blank. The inverter loss is then 1 − Σ P·η(P/P_ac) / Σ P over every hour of the mean day of every month, P being the DC power after the thermal and DC-side losses; without it the single catalogue efficiency holds at every load.
+
 `energy-yield.production.module_faces` (optional): `monofacial` or `bifacial`, with `module_faces_source`. A monofacial module closes the bifacial gain; a bifacial one keeps it open until the rear irradiance model is implemented (CHG-219, R-092).
 
 `energy-yield.production.use.monthly_demand_kwh` and `daily_profile_kw` (optional, with `demand_source`): twelve monthly consumptions of the site in kWh and the 24 hourly mean powers of the load in kW (solar time). FV-MC-03 then gives the monthly coverage (upper bound) and the hourly balance: the daily energy of each month is spread over the sinusoidal day centred on solar noon and compared hour by hour with the load, giving the self-consumed, surplus and grid energy per year.

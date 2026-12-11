@@ -67,6 +67,13 @@ class LowLight:
 
 
 @dataclass(frozen=True)
+class InverterCurve:
+    """Efficiency of the inverter at part load (datasheet, EN 50530 or CEC points): (% of the AC rating, %)."""
+    points: tuple
+    source: str
+
+
+@dataclass(frozen=True)
 class Emissions:
     """Emission factor of the grid the energy displaces, from an official source of a given year."""
     factor_kg_kwh: float
@@ -89,6 +96,7 @@ class Parameters:
     low_light: object = None  # LowLight; None: the low irradiance loss stays open
     module_faces: str = ""  # "monofacial" closes the bifacial gain; "bifacial" or empty keeps it open
     module_faces_source: str = ""
+    inverter_curve: object = None  # InverterCurve; None: one catalogue efficiency at every load
 
 
 def _demand(use):
@@ -126,6 +134,13 @@ def _faces(root):
     return faces, source
 
 
+def _source(reader, section):
+    text = reader.text("source", "")
+    if not text.strip():
+        raise ParameterError(f"energy-yield.production.{section}.source: give the source of the declared values")
+    return text
+
+
 def _low_light(root):
     if root.raw("low_light", None) is None:
         return None
@@ -138,7 +153,24 @@ def _low_light(root):
     if not found or len(found) > 4 or any(not 50 <= g < 1000 or not 50 <= eta <= 110 for g, eta in found):
         raise ParameterError("energy-yield.production.low_light.points: one to four points below 1000 W/m², with the "
                              "relative efficiency in % of the STC one")
-    return LowLight(found, reader.text("source"))
+    return LowLight(found, _source(reader, "low_light"))
+
+
+def _inverter_curve(root):
+    if root.raw("inverter_curve", None) is None:
+        return None
+    reader = root.section("inverter_curve")
+    where = "energy-yield.production.inverter_curve.points"
+    try:
+        found = tuple((float(load), float(eta)) for load, eta in reader.raw("points"))
+    except (TypeError, ValueError) as error:
+        raise ParameterError(f"{where}: a list of [load % of the AC rating, efficiency %]") from error
+    loads = [load for load, _ in found]
+    if not 2 <= len(found) <= 12 or loads != sorted(set(loads)) or any(
+            not 1 <= load <= 120 or not 50 <= eta <= 100 for load, eta in found):
+        raise ParameterError(f"{where}: two to twelve points with rising load from 1 to 120 % and efficiency from "
+                             "50 to 100 %")
+    return InverterCurve(found, _source(reader, "inverter_curve"))
 
 
 def _emissions(root):
@@ -189,4 +221,5 @@ def parse(raw):
                     report),
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use), *_load_curves(use)),
         root.text("irradiance_database"), root.section("output_text").data,
-        uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root))
+        uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root),
+        _inverter_curve(root))

@@ -13,6 +13,7 @@
     "table": "No main load is defined: this table is not calculated.",
     "figure": "No main load is defined: this figure is not calculated."
   },
+  "inverter_curve": {"text": "The inverter loss comes from its part-load efficiency curve ({source}): {points}. For every hour of the mean day of every month, the DC power of the array (plane irradiance, thermal loss and DC-side losses) is divided by the AC rating; the efficiency is interpolated linearly between the declared points and outside them the nearest point holds. The annual loss weighted by the energy, $1 - \\sum P\\,\\eta / \\sum P$, is **{loss} %**, against {catalogue} % with the single catalogue efficiency.", "point": "{eta} % at {load} %"},
   "cascade": {
     "reference": "Reference energy ($P_{STC} \\cdot \\sum H_T \\cdot d$)",
     "energy": "Energy left [kWh/year]"

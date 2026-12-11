@@ -220,6 +220,8 @@ The calculation is geometric. It does not include the electrical effect of parti
 
 @@TABLE_LOSSES@@
 
+@@INVERTER_CURVE@@
+
 @@TABLE_PR@@
 
 ![Loss waterfall that determines the annual Performance Ratio](./assets/pr_losses.png){ width=75% }

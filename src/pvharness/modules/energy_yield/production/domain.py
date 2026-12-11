@@ -115,16 +115,29 @@ def thermal_loss(month, system, thermal, profile=None):
 def fixed_losses(parameters, system):
     losses = parameters.losses
     rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
-    found = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
-            ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
-            ("low_light", None if getattr(parameters, "low_light", None) is None else
-             low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
-            *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality")),
-            ("dc", system.dc_loss_pct), ("inverter", (1 - system.inverter_efficiency) * 100),
-            ("ac", system.ac_loss_pct),
-            *((key, getattr(losses, f"{key}_pct", None)) for key in ("unavailability", "auxiliary")),
-            ("other", losses.other_pct))
-    return tuple((name, value) for name, value in found if value is not None)
+    before = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+              ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
+              ("low_light", None if getattr(parameters, "low_light", None) is None else
+               low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
+              *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality")),
+              ("dc", system.dc_loss_pct))
+    before = tuple((name, value) for name, value in before if value is not None)
+    after = (("inverter", _inverter_loss(parameters, system, before)), ("ac", system.ac_loss_pct),
+             *((key, getattr(losses, f"{key}_pct", None)) for key in ("unavailability", "auxiliary")),
+             ("other", losses.other_pct))
+    return before + tuple((name, value) for name, value in after if value is not None)
+
+
+def _inverter_loss(parameters, system, before):
+    """The catalogue efficiency, or the part-load curve when declared (CHG-150)."""
+    curve = getattr(parameters, "inverter_curve", None)
+    if curve is None:
+        return (1 - system.inverter_efficiency) * 100
+    profiles = getattr(system, "profiles", None) or (None,) * len(system.months)
+    dc = math.prod(1 - value / 100 for _, value in before)
+    factors = tuple((1 - thermal_loss(m, system, parameters.thermal, profile)) * dc
+                    for m, profile in zip(system.months, profiles))
+    return inverter_curve_loss(curve, system.months, profiles, system.kwp, system.ac_kw, factors)
 
 
 # Losses that act before the inverter input, listed first in the chain: E_dc is the energy at the output of the DC
@@ -157,6 +170,21 @@ def low_light_loss(low_light, months, profiles=None):
         s = np.log(g / 1000)
         made += month["days"] * float((g * (1 + k1 * s + k2 * s * s)).sum())
         total += month["days"] * float(g.sum())
+    return (1 - made / total) * 100
+
+
+def inverter_curve_loss(curve, months, profiles, kwp, ac_kw, dc_factors):
+    """Annual inverter loss, in %, from its part-load curve: 1 − Σ P·η(P/P_ac) / Σ P over every hour of the mean day
+    of every month, with P = P_STC · G/1000 times the DC-side factor of the month (thermal and DC losses). The load is
+    taken as P over the AC rating; outside the declared points the nearest efficiency holds (linear in between)."""
+    loads = np.array([load for load, _ in curve.points]) / 100
+    efficiency = np.array([eta for _, eta in curve.points]) / 100
+    made = total = 0.0
+    for month, profile, factor in zip(months, profiles, dc_factors):
+        power = kwp * day_profile(month, profile) / 1000 * factor
+        power = power[power > 0]
+        made += month["days"] * float((power * np.interp(power / ac_kw, loads, efficiency)).sum())
+        total += month["days"] * float(power.sum())
     return (1 - made / total) * 100
 
 

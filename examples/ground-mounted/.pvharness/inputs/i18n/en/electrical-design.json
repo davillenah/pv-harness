@@ -329,7 +329,7 @@
       }
     },
     "fault": {
-      "available_source": "invented value of the example, standing for the one given by the utility"
+      "available_source": "invented value of the example"
     },
     "selectivity": {
       "source": "invented selectivity table of the example"

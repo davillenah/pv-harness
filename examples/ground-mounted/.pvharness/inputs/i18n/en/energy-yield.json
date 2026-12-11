@@ -177,6 +177,9 @@
     "low_light": {
       "source": "invented datasheet of the example"
     },
+    "inverter_curve": {
+      "source": "invented datasheet of the example"
+    },
     "module_faces_source": "invented datasheet of the example",
     "use": {
       "demand_source": "invented consumptions of the example"

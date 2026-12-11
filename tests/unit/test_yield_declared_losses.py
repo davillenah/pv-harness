@@ -18,6 +18,7 @@ def parsed(**losses):
     for key in OPTIONAL:
         raw["losses"].pop(key, None)
     raw["losses"].update(losses)
+    raw.pop("inverter_curve", None)  # its own test below
     return parameters.parse(raw)
 
 
@@ -86,6 +87,41 @@ class LowLightTest(unittest.TestCase):
         for g, eta in ((200, 0.96), (500, 0.99)):
             s = math.log(g / 1000)
             self.assertAlmostEqual(1 + k1 * s + k2 * s * s, eta)
+
+
+class InverterCurveTest(unittest.TestCase):
+    """CHG-150: the inverter loss from its part-load curve, weighted by the energy of every hour."""
+
+    MONTHS = ({"N": 12.0, "HT": 5.0, "days": 30},)
+
+    def curve(self, *points):
+        return parameters.InverterCurve(points, "datasheet")
+
+    def test_a_flat_curve_gives_its_constant_loss(self):
+        loss = domain.inverter_curve_loss(self.curve((10, 97.0), (100, 97.0)), self.MONTHS, (None,), 100, 80, (0.9,))
+        self.assertAlmostEqual(loss, 3.0)
+
+    def test_a_poor_part_load_raises_the_loss_and_an_oversized_inverter_more(self):
+        curve = self.curve((5, 90.0), (20, 97.0), (100, 98.0))
+        matched = domain.inverter_curve_loss(curve, self.MONTHS, (None,), 100, 80, (0.9,))
+        oversized = domain.inverter_curve_loss(curve, self.MONTHS, (None,), 100, 400, (0.9,))
+        self.assertTrue(2.0 < matched < oversized)
+
+    def test_the_curve_replaces_the_catalogue_value_in_the_chain(self):
+        raw = copy.deepcopy(read_json(EXAMPLE)["production"])
+        raw["inverter_curve"] = {"points": [[10, 97.0], [100, 97.0]], "source": "datasheet"}
+        p = parameters.parse(raw)
+        system = SimpleNamespace(**dict(vars(SYSTEM), kwp=100, ac_kw=80, nmot_c=45, g_pmax_pct=-0.35,
+                                        months=({"N": 12.0, "HT": 5.0, "days": 30, "ta": 20.0},)))
+        self.assertAlmostEqual(dict(domain.fixed_losses(p, system))["inverter"], 3.0)
+
+    def test_points_must_rise_in_load_and_carry_a_source(self):
+        raw = copy.deepcopy(read_json(EXAMPLE)["production"])
+        for bad in ({"points": [[50, 98], [10, 96]], "source": "s"}, {"points": [[50, 98]], "source": "s"},
+                    {"points": [[10, 96], [50, 98]], "source": ""}):
+            raw["inverter_curve"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ParameterError):
+                parameters.parse(raw)
 
 
 class ModuleFacesTest(unittest.TestCase):

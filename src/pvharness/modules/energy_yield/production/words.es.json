@@ -13,6 +13,7 @@
     "table": "No hay una carga principal definida: este cuadro no se calcula.",
     "figure": "Sin carga principal definida: este gráfico no se calcula."
   },
+  "inverter_curve": {"text": "La pérdida del inversor sale de su curva de eficiencia a carga parcial ({source}): {points}. Para cada hora del día medio de cada mes, la potencia en continua del generador (irradiancia del plano, pérdida térmica y pérdidas del lado de continua) se divide por la potencia nominal en alterna; la eficiencia se interpola linealmente entre los puntos declarados y fuera de ellos se toma la del punto más cercano. La pérdida anual ponderada por la energía, $1 - \\sum P\\,\\eta / \\sum P$, es de **{loss} %**, frente a {catalogue} % con la eficiencia única del catálogo.", "point": "{eta} % al {load} %"},
   "cascade": {
     "reference": "Energía de referencia ($P_{STC} \\cdot \\sum H_T \\cdot d$)",
     "energy": "Energía restante [kWh/año]"

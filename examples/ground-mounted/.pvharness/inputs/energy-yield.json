@@ -288,6 +288,39 @@
       ],
       "source": "hoja de datos inventada del ejemplo"
     },
+    "inverter_curve": {
+      "points": [
+        [
+          5,
+          90.5
+        ],
+        [
+          10,
+          94.0
+        ],
+        [
+          20,
+          96.3
+        ],
+        [
+          30,
+          96.8
+        ],
+        [
+          50,
+          97.2
+        ],
+        [
+          75,
+          97.3
+        ],
+        [
+          100,
+          97.0
+        ]
+      ],
+      "source": "hoja de datos inventada del ejemplo"
+    },
     "module_faces": "monofacial",
     "module_faces_source": "hoja de datos inventada del ejemplo"
   }

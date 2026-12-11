@@ -220,6 +220,8 @@ El cálculo es geométrico. No incluye el efecto eléctrico de la sombra parcial
 
 @@TABLE_LOSSES@@
 
+@@INVERTER_CURVE@@
+
 @@TABLE_PR@@
 
 ![Cascada de pérdidas que determina el Performance Ratio anual](./assets/pr_losses.png){ width=75% }

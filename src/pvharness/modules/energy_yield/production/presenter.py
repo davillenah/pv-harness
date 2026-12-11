@@ -41,7 +41,18 @@ class Presenter:
                 "TABLE_PRODUCTION": builder.production(), "TABLE_EXCEEDANCE": builder.exceedance(),
                 "TABLE_DEGRADATION": builder.degradation(), "TABLE_SENSITIVITY": builder.sensitivity(),
                 "TABLE_WINDOWS": builder.windows(), "TABLE_COVERAGE": builder.coverage(),
-                "LOAD_BALANCE": builder.load_balance()}
+                "LOAD_BALANCE": builder.load_balance(), "INVERTER_CURVE": self._inverter_curve()}
+
+    def _inverter_curve(self):
+        """The part-load efficiency of the inverter, when declared, and the loss it gives (CHG-150)."""
+        curve = self.p.inverter_curve
+        if curve is None:
+            return ""
+        said = wording.words()["inverter_curve"]
+        points = ", ".join(said["point"].format(load=compact(load), eta=number(eta, 1)) for load, eta in curve.points)
+        loss = dict(self.study.fixed_losses)["inverter"]
+        return said["text"].format(points=points, source=curve.source, loss=number(loss, 2),
+                                   catalogue=number((1 - self.context.system.inverter_efficiency) * 100, 2))
 
     def _months(self):
         study, names = self.study, self.text["month_names"]
