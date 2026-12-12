@@ -22,7 +22,7 @@ class Presenter:
         values = self._inputs()
         values.update(self._options())
         values.update(self._adopted())
-        values.update(TABLE_AREAS=self._areas(), TOTAL_COUNT=str(self.plan.count), TOTAL_KWP=number(self.plan.kwp))
+        values.update(TABLE_AREAS=self._areas(), TOTAL_COUNT=str(self.plan.count), ZONE_COUNT=str(len(self.plan.zones)), TOTAL_KWP=number(self.plan.kwp))
         return values
 
     def _areas(self):

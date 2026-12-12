@@ -56,3 +56,10 @@ class MemoReferencesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FigureMarkupTest(unittest.TestCase):
+    def test_no_doubled_braces_outside_math_in_the_figure_blocks_of_the_rows_study(self):
+        for code in ("es", "en"):
+            words = (ROOT / "src" / "pvharness" / "modules" / "energy_yield" / "rows" / f"words.{code}.json").read_text(encoding="utf-8")
+            self.assertNotIn("{{", words)

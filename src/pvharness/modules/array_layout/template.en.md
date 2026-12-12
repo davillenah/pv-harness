@@ -117,7 +117,7 @@ Figure 2. @@CLAUSE_PLAN_CAPTION@@.
 
 ## Adopted arrangement
 
-**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in PV-CR-02: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
+**Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in PV-CR-02: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**@@CLAUSE_ADOPTED_SCOPE@@.
 
 | **Parameter** | **Value** |
 |---|---|

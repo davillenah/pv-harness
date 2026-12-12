@@ -127,7 +127,7 @@ Figura 2. @@CLAUSE_PLAN_CAPTION@@.
 
 ## Disposición adoptada
 
-Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-02: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
+Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-02: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**@@CLAUSE_ADOPTED_SCOPE@@.
 
 | **Parámetro** | **Valor** |
 |---|---|

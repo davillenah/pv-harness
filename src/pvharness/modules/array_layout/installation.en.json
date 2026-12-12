@@ -21,7 +21,7 @@
         "ANNEX_AREA": "| Structure area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |",
         "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
-        "MODEL_ROW_SEVERAL": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
+        "MODEL_ROW_SEVERAL": "| Rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
         "ARRANGEMENT_SEVERAL": "The modules are arranged in {ADOPTED_ROWS} rows along the structure, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
         "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
@@ -65,7 +65,7 @@
         "ANNEX_AREA": "| Roof area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Roof length | m |\n| $W$ | Roof width | m |",
         "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
-        "MODEL_ROW_SEVERAL": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
+        "MODEL_ROW_SEVERAL": "| Rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
         "ARRANGEMENT_SEVERAL": "The modules are arranged in {ADOPTED_ROWS} rows along the roof, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
         "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
@@ -92,6 +92,16 @@
         "WIND_EDGES": "Its fixing and the effect of wind on the edges are not analysed: the wind action is not calculated for this mounting type and stays an open matter in report PV-CR-04.",
         "WIND_OVERHANG": "The check of the adopted arrangement against wind stays an open matter in report PV-CR-04.",
         "WIND_PENDING": "The verification of the tilt and of the wind resistance is an open matter of report PV-CR-04; until it is solved the placement cannot be taken as verified."
+      }
+    }
+  },
+  "count:ZONE_COUNT": {
+    "options": {
+      "one": {
+        "ADOPTED_SCOPE": ""
+      },
+      "several": {
+        "ADOPTED_SCOPE": " for the reference area; the {ZONE_COUNT} implantation areas together hold {TOTAL_COUNT} modules and **{TOTAL_KWP} kWp**"
       }
     }
   }

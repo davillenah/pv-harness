@@ -9,6 +9,9 @@ A dimension named ``module:<id>`` is not a property of the installation but of t
 sentence name a memo only when the memo is issued. Several modules may stand for the same memo: ``module:a|b`` is
 present when any of them runs (the wind action of a roof and that of a ground array).
 
+A dimension named ``count:<MARKER>`` has the options ``one`` and ``several`` according to whether the marker holds a
+count of 1 or more than 1 (a sentence that changes when the project has several implantation areas).
+
 A dimension may name ``several_from``, a marker holding a count: for a value above 1 each clause ``NAME_SEVERAL`` of the
 chosen option replaces ``NAME`` (the wording of a layout of one row and that of a layout of several rows).
 
@@ -21,6 +24,7 @@ from pvharness.core.installation import MESSAGES
 from pvharness.core.storage import read_json
 
 MODULE_PREFIX, PRESENT, ABSENT = "module:", "present", "absent"
+COUNT_PREFIX = "count:"
 SYNTHETIC_DIMENSION = "project:synthetic_data"
 PLACEHOLDER_COUNTRY = "XX"  # the code the invented examples use: the generic wording is the intended one
 
@@ -46,6 +50,10 @@ def markers(manifest, installation, language, values, system_type="on-grid", mod
     for dimension, group in read_json(path).items():
         if dimension == SYNTHETIC_DIMENSION:
             wording.update(group["options"]["yes" if synthetic else "no"])
+            continue
+        if dimension.startswith(COUNT_PREFIX):
+            several = str(values.get(dimension[len(COUNT_PREFIX):], "")).isdigit() and int(values[dimension[len(COUNT_PREFIX):]]) > 1
+            wording.update(group["options"]["several" if several else "one"])
             continue
         if dimension.startswith(MODULE_PREFIX):
             present = any(name in modules_present for name in dimension[len(MODULE_PREFIX):].split("|"))

@@ -21,7 +21,7 @@
         "ANNEX_AREA": "| Superficie de la estructura | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |",
         "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
-        "MODEL_ROW_SEVERAL": "| Filas separadas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
+        "MODEL_ROW_SEVERAL": "| Filas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
         "ARRANGEMENT_SEVERAL": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo de la estructura, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
         "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
         "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
@@ -65,7 +65,7 @@
         "ANNEX_AREA": "| Superficie de la cubierta | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Longitud de la cubierta | m |\n| $W$ | Ancho de la cubierta | m |",
         "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
-        "MODEL_ROW_SEVERAL": "| Filas separadas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
+        "MODEL_ROW_SEVERAL": "| Filas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
         "ARRANGEMENT_SEVERAL": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo de la cubierta, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
         "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
         "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
@@ -92,6 +92,16 @@
         "WIND_EDGES": "La fijación y el efecto del viento sobre los bordes no se analizan: la acción del viento no se calcula para este tipo de montaje y queda como asunto abierto en la memoria FV-MC-04.",
         "WIND_OVERHANG": "La verificación de la disposición adoptada frente al viento queda como asunto abierto en la memoria FV-MC-04.",
         "WIND_PENDING": "La verificación de la inclinación y de la resistencia frente al viento es un asunto abierto de la memoria FV-MC-04; hasta resolverla, la implantación no puede darse por verificada."
+      }
+    }
+  },
+  "count:ZONE_COUNT": {
+    "options": {
+      "one": {
+        "ADOPTED_SCOPE": ""
+      },
+      "several": {
+        "ADOPTED_SCOPE": " para el área de referencia; las {ZONE_COUNT} áreas de implantación suman {TOTAL_COUNT} módulos y **{TOTAL_KWP} kWp**"
       }
     }
   }

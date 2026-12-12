@@ -26,5 +26,5 @@
   "conclusion": "The yearly loss to direct shade between rows is {loss} %. {deduction}",
   "no_result": "**The yearly loss to shade between rows is not evaluated.**",
   "params_block": "| **Parameter** | **Value** |\n|---|---|\n| Tilt / azimuth | {tilt}° / {azimuth}° (North towards East) |\n| Rows | {rows} |\n| Row pitch | {pitch} m |\n| Projected depth of a row | {depth} m |\n| Inclined length of a row | {slope} m |\n\nThe monthly losses are those of the whole field: the first row receives no shade and the others do.",
-  "figure_block": "![Monthly loss by shade between rows](./assets/row_shading_loss.png){{ width=75% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure 3. Monthly loss by shade between rows.\n:::\n\nThe calculation is geometric. It does not include the electrical effect of partial shade, the diffuse radiation hidden by the rows, sloping ground or obstacles of the surroundings."
+  "figure_block": "![Monthly loss by shade between rows](./assets/row_shading_loss.png){ width=75% }\n\n::: {custom-style=\"Anexo\"}\nFigure 3. Monthly loss by shade between rows.\n:::\n\nThe calculation is geometric. It does not include the electrical effect of partial shade, the diffuse radiation hidden by the rows, sloping ground or obstacles of the surroundings."
 }
