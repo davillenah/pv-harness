@@ -106,7 +106,8 @@ def _indicator_table(said, found):
 
 def monthly_indicators(results):
     production = results.of("production").results
-    return indicators.monthly(results.available["solar.monthly"], production.study.energy_months,
+    # the reference reads the irradiation of the whole field, which the surfaces with other planes move
+    return indicators.monthly(production.context.system.months, production.study.energy_months,
                               production.context.system.kwp)
 
 

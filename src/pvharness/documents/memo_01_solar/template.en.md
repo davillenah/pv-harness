@@ -125,7 +125,7 @@ $$ Y_r = \frac{H_{POA}}{G_{STC}} $$
 Where:
 
 - $Y_r$: reference yield, in kWh/kWp·year, equal to **@@SR_POA_ANNUAL@@ kWh/kWp·year**.
-- $H_{POA}$: annual irradiation on the array plane, in kWh/m²·year.
+- $H_{POA}$: annual irradiation on the reference plane of the array, in kWh/m²·year.
 - $G_{STC}$: reference irradiance of the standard test conditions, 1 kW/m².
 
 # Table of closed outputs to PV-CR-02, PV-CR-03 and PV-CR-04

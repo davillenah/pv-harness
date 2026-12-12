@@ -126,7 +126,7 @@ $$ Y_r = \frac{H_{POA}}{G_{STC}} $$
 Donde:
 
 - $Y_r$: rendimiento de referencia, en kWh/kWp·año, que vale **@@SR_POA_ANNUAL@@ kWh/kWp·año**.
-- $H_{POA}$: irradiación anual sobre el plano del generador, en kWh/m²·año.
+- $H_{POA}$: irradiación anual sobre el plano de referencia del generador, en kWh/m²·año.
 - $G_{STC}$: irradiancia de referencia de las condiciones estándar de ensayo, 1 kW/m².
 
 # Cuadro de salidas cerradas hacia FV-MC-02, FV-MC-03 y FV-MC-04
