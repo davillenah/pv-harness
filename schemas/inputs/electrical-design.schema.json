@@ -179,13 +179,17 @@
       },
       "irradiance_boost": {
        "type": "number"
+      },
+      "irradiance_boost_source": {
+       "type": "string"
       }
      },
      "additionalProperties": false,
      "required": [
       "cell_rise_k",
       "dc_factor",
-      "irradiance_boost"
+      "irradiance_boost",
+      "irradiance_boost_source"
      ]
     },
     "max_dc_ac": {

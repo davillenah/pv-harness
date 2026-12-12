@@ -171,7 +171,7 @@ class Presenter:
         load_kw = number(p.load.power_kw, 0)
         values = {
             **phrases.by_phases(__file__, context.phases),
-            "N": str(context.generator.modules), "MAX_DC_AC": number(p.max_dc_ac, 2),
+            "N": str(context.generator.modules), "MAX_DC_AC": number(p.max_dc_ac, 2), "BOOST_SOURCE": p.losses.irradiance_boost_source,
             "MAX_DC_AC_SOURCE": p.max_dc_ac_source,
             "KWP": number(context.generator.modules * sheet["pmax_w"] / 1000),
             "MODULE_NAME": f"{sheet['brand']} {sheet['model']}", "MODULE_POWER": compact(sheet["pmax_w"]),

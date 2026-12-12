@@ -160,7 +160,7 @@ Each stage uses the results of the previous one: the adopted inverter sets the i
 | Lightning risk assessment | Need for protection against lightning |
 @@CLAUSE_INV_METHOD@@
 
-The hourly profile is obtained with the transposition model of report PV-CR-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection. The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
+The hourly profile is obtained with the transposition model of report PV-CR-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection (origin of the value: @@INV_BOOST_SOURCE@@). The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
 
 ## Formulation
 

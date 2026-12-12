@@ -160,7 +160,7 @@ Cada etapa utiliza los resultados de la anterior: el inversor adoptado fija los 
 | Evaluación del riesgo por rayo | Necesidad de protección contra el rayo |
 @@CLAUSE_INV_METHOD@@
 
-El perfil horario se obtiene con el modelo de transposición de la memoria FV-MC-01 y se complementa con un caso de irradiancia instantánea @@INV_BOOST_PCT@@ % mayor, que representa el efecto de reflexión de nubes. Las verificaciones de tensión adoptan las temperaturas más desfavorables de cada caso, y el límite de caída de tensión de alterna del @@AC_DV_LIMIT@@ % asegura el rendimiento del sistema.
+El perfil horario se obtiene con el modelo de transposición de la memoria FV-MC-01 y se complementa con un caso de irradiancia instantánea @@INV_BOOST_PCT@@ % mayor, que representa el efecto de reflexión de nubes (origen del valor: @@INV_BOOST_SOURCE@@). Las verificaciones de tensión adoptan las temperaturas más desfavorables de cada caso, y el límite de caída de tensión de alterna del @@AC_DV_LIMIT@@ % asegura el rendimiento del sistema.
 
 ## Formulación de los cálculos
 

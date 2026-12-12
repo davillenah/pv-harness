@@ -147,7 +147,10 @@
         "no_export": "net flow\n(surplus to the grid)"
       }
     },
-    "max_dc_ac_source": "design criterion adopted by the designer, checked against the energy clipping of the sensitivity table and the input limits of the inverter"
+    "max_dc_ac_source": "design criterion adopted by the designer, checked against the energy clipping of the sensitivity table and the input limits of the inverter",
+    "losses": {
+      "irradiance_boost_source": "design criterion adopted by the designer (cloud-edge reflection raises the instantaneous irradiance above the clear-sky value); it does not come from a standard"
+    }
   },
   "dc": {
     "output_text": {

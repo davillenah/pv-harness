@@ -40,6 +40,7 @@ class Losses:
     dc_factor: float
     cell_rise_k: float
     irradiance_boost: float
+    irradiance_boost_source: str
 
 
 @dataclass(frozen=True)
@@ -109,6 +110,6 @@ def parse(raw):
     min_ratio = root.number("min_dc_ac", 0.3, max_ratio, None) if root.raw("min_dc_ac", None) is not None else None
     return Parameters(
         Losses(losses.number("dc_factor", 0.5, 1), losses.number("cell_rise_k", 0, 20),
-               losses.number("irradiance_boost", 1, 1.5)),
+               losses.number("irradiance_boost", 1, 1.5), losses.text("irradiance_boost_source")),
         max_ratio, root.text("max_dc_ac_source"), root.section("specification").data, inverters, configurations,
         root.section("output_text").data, min_ratio, _sensitivity(root))
