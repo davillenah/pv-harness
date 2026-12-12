@@ -28,6 +28,7 @@
       "EY_SIG_IRRADIANCE": "–",
       "EY_MEMO_YR": "–",
       "EY_INC_INCIDENCE_LOSS": {"text": "–", "unless": ["shading"]},
+      "EY_ANNUAL_PLANE_PLAIN": "–",
       "EY_ROW_ANNUAL_LOSS": {"text": "–", "unless": ["shading"]}
     },
     "shading": {

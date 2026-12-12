@@ -133,7 +133,8 @@ Where:
 | **Closed output** | **Adopted value** | **Destination document** |
 |---|---|---|
 | Design ambient temperatures ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | PV-CR-02 |
-| Annual irradiation on the array plane ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·year | PV-CR-03 |
+| Annual irradiation on the reference plane ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·year | PV-CR-03 |
+| Annual irradiation of the array, weighted by the power of each plane | @@EY_ANNUAL_PLANE_PLAIN@@ kWh/m²·year | PV-CR-03 |
 | Incidence angle loss | @@EY_INC_INCIDENCE_LOSS@@@@SH_INCIDENCE_PCT@@ % | PV-CR-03 |
 | Annual loss by shade between rows | @@EY_ROW_ANNUAL_LOSS@@@@SH_ROW_LOSS@@ % | PV-CR-03 |
 | Solar resource uncertainty ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | PV-CR-03 |

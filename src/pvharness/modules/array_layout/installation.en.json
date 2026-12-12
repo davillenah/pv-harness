@@ -26,7 +26,10 @@
         "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
         "OVERHANG_SEVERAL": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:",
-        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "METHOD_GOAL_SEVERAL": "The placement determines how many rows fit in the structure, how many modules fit along each row and how far they overhang its width, according to the chosen arrangement.",
+        "METHOD_OBJECTIVE_SEVERAL": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available structure.",
+        "VARIABLE_SIZES_SEVERAL": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Module sides parallel and transverse to the rows | m |"
       },
       "ground": {
         "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the available area.",
@@ -70,7 +73,10 @@
         "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
         "OVERHANG_SEVERAL": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the roof width $W$, is:",
-        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "METHOD_GOAL_SEVERAL": "The placement determines how many rows fit in the roof, how many modules fit along each row and how far they overhang its width, according to the chosen arrangement.",
+        "METHOD_OBJECTIVE_SEVERAL": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available roof.",
+        "VARIABLE_SIZES_SEVERAL": "| $L$ | Roof length | m |\n| $W$ | Roof width | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Module sides parallel and transverse to the rows | m |"
       }
     },
     "several_from": "ADOPTED_ROWS"

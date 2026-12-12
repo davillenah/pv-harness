@@ -80,7 +80,7 @@
     "lid_quality": "The light induced degradation (LID) and the power tolerance of the module are open until they are declared from its datasheet and their treatment is added to the loss chain; they are not deducted separately.",
     "availability": "The operational unavailability (grid outages and maintenance) and the auxiliary consumption of the inverter and monitoring are open as losses of their own: until they are declared with their source they are part of the other project losses.",
     "bifacial": "The bifacial gain is open until a rear irradiance model (view factor with the albedo, height and pitch of the rows) is added and the bifaciality factor of the module is declared; the production does not include it.",
-    "wind": "The monthly mean wind speed is open: the solar resource study does not publish it yet.",
+    "wind": "The monthly mean wind speed was not declared in the input data of the project.",
     "co2": "The avoided CO₂ emissions are open until the grid emission factor is declared with its official source and year; no typical value is used."
   },
   "open_names": {

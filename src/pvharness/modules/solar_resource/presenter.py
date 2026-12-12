@@ -254,7 +254,7 @@ class Presenter:
             "POA_OPTIMUM": number(s.optimum.value), "TILT_OPTIMUM": number(s.optimum.tilt, 1),
             "AZIMUTH_OPTIMUM": number(s.optimum.azimuth, 0),
             "UTILIZATION_PCT": number(s.utilization_pct, 1),
-            "UTILIZATION_LOSS_PCT": number(100 - s.utilization_pct, 1),
+            "UTILIZATION_LOSS_PCT": number(max(0.0, 100 - s.utilization_pct), 1),
             "TILT_FLAT_NOTE": self._flat_note(tilt),
             **self._albedo_table(albedo),
             "ROW_TILT_SENS_ALIGN": align(p.tilt_sweep), "ROW_AZIMUTH_SENS_ALIGN": align(p.azimuth_sweep),

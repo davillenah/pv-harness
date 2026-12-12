@@ -134,7 +134,8 @@ Donde:
 | **Dato de salida cerrado** | **Valor adoptado** | **Documento destino** |
 |---|---|---|
 | Temperaturas ambiente de diseño ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | FV-MC-02 |
-| Irradiación anual en el plano del generador ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·año | FV-MC-03 |
+| Irradiación anual en el plano de referencia ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·año | FV-MC-03 |
+| Irradiación anual del generador, ponderada por la potencia de cada plano | @@EY_ANNUAL_PLANE_PLAIN@@ kWh/m²·año | FV-MC-03 |
 | Pérdida por ángulo de incidencia | @@EY_INC_INCIDENCE_LOSS@@@@SH_INCIDENCE_PCT@@ % | FV-MC-03 |
 | Pérdida anual por sombra entre filas | @@EY_ROW_ANNUAL_LOSS@@@@SH_ROW_LOSS@@ % | FV-MC-03 |
 | Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-03 |

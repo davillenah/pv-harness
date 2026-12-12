@@ -80,7 +80,7 @@
     "lid_quality": "La degradación inducida por la luz (LID) y la tolerancia de potencia del módulo quedan abiertas hasta declararse desde su hoja de datos e incorporar su tratamiento en la cascada de pérdidas; no se descuentan por separado.",
     "availability": "La indisponibilidad operativa (cortes de red y mantenimiento) y el consumo auxiliar del inversor y del monitoreo quedan abiertos como pérdidas propias: hasta declararse con su fuente forman parte de las otras pérdidas de proyecto.",
     "bifacial": "La ganancia bifacial queda abierta hasta incorporar un modelo de irradiancia posterior (factor de vista con el albedo, la altura y el paso de las filas) y declarar el factor de bifacialidad del módulo; la producción no la incluye.",
-    "wind": "La velocidad media mensual del viento queda abierta: el estudio de recurso solar no la publica todavía.",
+    "wind": "La velocidad media mensual del viento no se declaró en los datos de entrada del proyecto.",
     "co2": "Las emisiones de CO₂ evitadas quedan abiertas hasta declarar el factor de emisión de la red con su fuente oficial y año; no se usa un valor típico."
   },
   "open_names": {

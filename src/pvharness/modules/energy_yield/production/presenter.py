@@ -127,7 +127,7 @@ class Presenter:
         load = self.context.requirements.get("load.profile")
         clipped = system.clipping_boost_pct >= 0.05
         values = {
-            "ANNUAL_PLANE": grouped(study.plane_yearly), "E0": grouped(study.energy), "PR": number(study.pr, 3),
+            "ANNUAL_PLANE": grouped(study.plane_yearly), "ANNUAL_PLANE_PLAIN": f"{study.plane_yearly:.0f}", "E0": grouped(study.energy), "PR": number(study.pr, 3),
             "YIELD": grouped(study.specific_yield), "P90": grouped(study.exceedance["P90"]),
             "SIGMA": number(study.sigma_pct, 1), "PEAK_DC_KW": number(system.peak_dc_kw, 1),
             "EFFECTIVE_KW": number(study.effective_ac_kw, 1),

@@ -26,7 +26,10 @@
         "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
         "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
         "OVERHANG_SEVERAL": "donde $F$ es la cantidad de filas, $p$ el paso entre los bordes delanteros de filas consecutivas, $l_{{\\perp}}$ el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la estructura, es:",
-        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "METHOD_GOAL_SEVERAL": "La implantación determina cuántas filas caben en el área, cuántos módulos caben a lo largo de cada fila y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
+        "METHOD_OBJECTIVE_SEVERAL": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la estructura disponible.",
+        "VARIABLE_SIZES_SEVERAL": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Lados del módulo paralelo y transversal a las filas | m |"
       },
       "ground": {
         "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre el área disponible.",
@@ -70,7 +73,10 @@
         "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
         "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
         "OVERHANG_SEVERAL": "donde $F$ es la cantidad de filas, $p$ el paso entre los bordes delanteros de filas consecutivas, $l_{{\\perp}}$ el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la cubierta, es:",
-        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "METHOD_GOAL_SEVERAL": "La implantación determina cuántas filas caben en la cubierta, cuántos módulos caben a lo largo de cada fila y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
+        "METHOD_OBJECTIVE_SEVERAL": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la cubierta disponible.",
+        "VARIABLE_SIZES_SEVERAL": "| $L$ | Longitud de la cubierta | m |\n| $W$ | Ancho de la cubierta | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Lados del módulo paralelo y transversal a las filas | m |"
       }
     },
     "several_from": "ADOPTED_ROWS"
