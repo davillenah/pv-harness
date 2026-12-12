@@ -69,5 +69,55 @@ class CriticalDatesTest(unittest.TestCase):
         self.assertAlmostEqual(summer.sunset_h, 20 + 2 / 60, delta=0.03)
 
 
+
+class LeapfrogParametersTest(unittest.TestCase):
+    def raw(self, **cable):
+        import copy, json
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs"
+        found = copy.deepcopy(json.loads((path / "electrical-design.json").read_text(encoding="utf-8"))["dc"])
+        found["cable"].update(cable)
+        return found
+
+    def test_the_length_adds_the_cable_of_every_jump(self):
+        from pvharness.modules.electrical_design.dc import domain, parameters
+        from tests.unit.test_dc_design import INVERTER, MODULE, PLAN
+        site = domain.Site(MODULE, INVERTER, PLAN, 1.0, 100.0, 1.25)
+        series = domain.build_strings(site, parameters.parse(self.raw()).cable, 50.0)
+        jumped = domain.build_strings(site, parameters.parse(self.raw(wiring="leapfrog",
+                                                                       leapfrog_extra_m_per_module=0.8)).cable, 50.0)
+        for plain, leap in zip(series, jumped):
+            near = min(domain.string_ends(site, 50.0, leap.first, leap.last))
+            self.assertAlmostEqual(leap.length_m, 2 * near + 0.8 * (leap.last - leap.first + 1))
+            self.assertGreaterEqual(plain.length_m, 0)
+
+    def test_the_wiring_must_be_known_and_needs_its_jump_cable(self):
+        from pvharness.core.errors import ParameterError
+        from pvharness.modules.electrical_design.dc import parameters
+        with self.assertRaises(ParameterError):
+            parameters.parse(self.raw(wiring="star"))
+        with self.assertRaises(ParameterError):
+            parameters.parse(self.raw(wiring="leapfrog"))
+
+
+    def test_the_wiring_paragraph_is_written_only_for_leapfrog(self):
+        from types import SimpleNamespace
+        from pvharness.core import language
+        from pvharness.modules.electrical_design.dc import presenter
+        for code, word in (("es", "salto de rana"), ("en", "leapfrog")):
+            with language.use(code):
+                for extra, expected in ((None, False), (0.8, True)):
+                    shown = presenter.Presenter.__new__(presenter.Presenter)
+                    shown.p = SimpleNamespace(cable=SimpleNamespace(leapfrog_extra_m=extra),
+                                              position=SimpleNamespace(height_m=1.5))
+                    shown.context = SimpleNamespace(site=SimpleNamespace(mount_height_m=3.5))
+                    shown.p.cable.extra_length_m = None
+                    text = shown._wiring()
+                    self.assertEqual(word in text, expected)
+                    if expected:
+                        self.assertIn("0,8" if code == "es" else "0.8", text)
+                        self.assertNotIn("@@", text)
+
+
 if __name__ == "__main__":
     unittest.main()

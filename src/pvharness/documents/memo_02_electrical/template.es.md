@@ -345,6 +345,8 @@ Figura 6. Agrupación de los @@DC_N@@ módulos en @@DC_STRING_COUNT@@ strings co
 
 Los strings se numeran a lo largo de la estructura y se conducen hacia los inversores, a @@DC_INVERTER_HEIGHT@@ m sobre el nivel de piso. Los strings de los extremos son los de mayor longitud de cable.
 
+@@DC_WIRING@@
+
 ### Corrientes por MPPT
 
 @@DC_TABLE_MPPT@@

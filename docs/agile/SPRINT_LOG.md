@@ -216,3 +216,6 @@ One short-circuit level in the memo (the head breaking capacity is stated, the c
 
 ## 2026-12-11: FV-MC-01 follows the reference memo, first slice
 The user's reference memos (FV-MC-01 to 03 of a real project) are the target format for every PV project, with variants by clauses. First slice of FV-MC-01: table of the sun on the solstices and equinoxes (declination, noon altitude, sunrise and sunset in local time with the equation of time, day length), calculated by the pure `critical_dates`. Checked against the reference values. Tests: 1099 OK. Next: chapter order of FV-MC-01, then FV-MC-02 and FV-MC-03.
+
+## 2026-12-12: leapfrog wiring of the DC strings
+Optional `dc.cable.wiring: leapfrog` with the declared cable per module of each jump: both ends of a string stand at the inverter, so the circuit length is twice the run to the near end plus the jumps. FV-MC-02 explains the wiring (module turned 180°, manual check, cable of the module) only for that variant. Tests: 1103 OK.

@@ -20,6 +20,7 @@ class Cable:
     temperature_factor: object
     bonding_section_mm2: float
     installation: str = "free_air"
+    leapfrog_extra_m: object = None  # metres of cable per module of a leapfrog string; None: series wiring
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,18 @@ def _rho20(cable):
     return value
 
 
+def _leapfrog(cable):
+    """`wiring` is `series` (each module to its neighbour, the return runs the whole string back) or `leapfrog` (every
+    other module on the way out and the rest on the way back, both ends at the inverter); the second needs the cable
+    each jump adds per module."""
+    wiring = cable.text("wiring", "series")
+    if wiring not in ("series", "leapfrog"):
+        raise ParameterError(f"electrical-design.dc.cable.wiring: {wiring!r} is not series or leapfrog")
+    if wiring == "series":
+        return None
+    return cable.number("leapfrog_extra_m_per_module", 0.01, 10)
+
+
 def parse(raw):
     root = ParameterReader(raw, "electrical-design.dc")
     cable = root.section("cable")
@@ -78,6 +91,6 @@ def parse(raw):
         Cable(_declared(cable), cable.number("max_drop_pct", 0.1, 10),
               _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
-              *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable)),
+              *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable)),
         root.section("output_text").data,
         inverter_position.parse(root.raw("inverter_position", None), "electrical-design.dc.inverter_position"))

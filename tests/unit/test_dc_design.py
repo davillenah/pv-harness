@@ -46,6 +46,16 @@ class DcDesignTest(unittest.TestCase):
                            "pv_module.electrical": {}, "inverter.unit": {}})
 
 
+class LeapfrogTest(unittest.TestCase):
+    """Leapfrog wiring: both ends of the string at the inverter, the cable of each jump is a declared value."""
+
+    def test_both_ends_stand_at_the_near_end(self):
+        site = domain.Site(MODULE, INVERTER, PLAN, 1.0, 100.0, 1.25)
+        self.assertEqual(domain.string_ends(site, 0.0, 11, 15), [10.0, 15.0])
+        self.assertEqual(domain.string_ends(site, 0.0, 11, 15, leapfrog=True), [10.0, 10.0])
+
+
+
 if __name__ == "__main__":
     unittest.main()
 

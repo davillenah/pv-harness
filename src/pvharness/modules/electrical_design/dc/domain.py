@@ -125,8 +125,12 @@ def run_length(site, inverter_x, position):
     return abs(along) + abs(across)
 
 
-def string_ends(site, inverter_x, first, last):
-    """Lengths of the two runs from a string to the inverters."""
+def string_ends(site, inverter_x, first, last, leapfrog=False):
+    """Lengths of the two runs from a string to the inverters. In a leapfrog string both ends stand at the inverter
+    side, so the run is the one to the near end, twice."""
+    if leapfrog:
+        near = min(string_ends(site, inverter_x, first, last))
+        return [near, near]
     if site.positions:
         return [run_length(site, inverter_x, site.positions[n - 1]) for n in (first, last)]
     if site.per_row:
@@ -165,7 +169,9 @@ def build_strings(site, cable, inverter_x, extra=0.0):
     for inverter, lengths in enumerate(site.string_plan, start=1):
         for index, count in enumerate(lengths):
             last = first + count - 1
-            length = sum(string_ends(site, inverter_x, first, last)) + extra
+            leapfrog = cable.leapfrog_extra_m is not None
+            length = sum(string_ends(site, inverter_x, first, last, leapfrog)) + extra \
+                + (count * cable.leapfrog_extra_m if leapfrog else 0.0)
             vmp = count * module.vmp_v
             drops = {s: (module.imp_a * rho * length / s) / vmp * 100 for s in cable.sections_mm2}
             strings.append(String(f"S{len(strings) + 1}", inverter, index // per_mppt + 1, count, first, last, length,

@@ -345,6 +345,8 @@ Figure 6. Grouping of the @@DC_N@@ modules into @@DC_STRING_COUNT@@ strings conn
 
 The strings are numbered along the structure and run towards the inverters, at @@DC_INVERTER_HEIGHT@@ m above floor level. The end strings are those with the longest cable.
 
+@@DC_WIRING@@
+
 ### Currents per MPPT
 
 @@DC_TABLE_MPPT@@

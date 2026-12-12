@@ -1,5 +1,9 @@
 """Spanish texts of the report. Phrases that carry project wording come from the inputs."""
+from pathlib import Path
+
+from pvharness.core import language
 from pvharness.core.formatting import compact, latex, grouped, number, table_row
+from pvharness.core.storage import read_json
 from pvharness.modules.electrical_design.dc import domain
 from pvharness.shared import strings as plans
 
@@ -123,11 +127,21 @@ class Presenter:
             "INV_PDC_MAX": number(unit["pdc_max_kw"], 0),
         }
 
+    def _wiring(self):
+        """Paragraph of the leapfrog wiring; empty for strings wired one module after the other."""
+        per_module = self.p.cable.leapfrog_extra_m
+        if per_module is None:
+            return ""
+        said = read_json(Path(__file__).parent / f"words.{language.current()}.json")["leapfrog"]
+        extra = domain.extra_length(self.context.site, self.p.cable, self.p.position.height_m)
+        return said.replace("@@EXTRA@@", number(extra, 1)).replace("@@PER_MODULE@@", number(per_module, 1))
+
     def markers(self):
         study, cable, bounds = self.study, self.p.cable, self.study.limits
         count = self.context.module_count
         own = [s for s in study.strings if s.inverter == 1]
         values = {
+            "WIRING": self._wiring(),
             "N": str(count), "KWP": number(count * self.module.pmax_w / 1000), "LENGTHS": self.lengths,
             "PLAN": self.plan, "NMAX": str(self.longest), "NMIN": str(self.shortest),
             "STRING_COUNT": str(len(study.strings)), "N_MAX": str(bounds.maximum),
