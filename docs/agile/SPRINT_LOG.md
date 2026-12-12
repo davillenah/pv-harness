@@ -210,3 +210,6 @@ An optional declared curve replaces the single catalogue efficiency: the loss is
 
 ## 2026-12-10: delivery audit of FV-MC-01 to 03 (CHG-227), first fixes
 The delivery auditor read the three memos of the ground example and answered NOT OK. Fixed first, the two critical findings: the DC strings were laid as one line of 204 modules (lengths up to 411 m and 16 mm2) and now run along their own row with the row pitch across; the export limit was applied to the whole AC output and now, with the declared 24 h load, acts on the export left after the load. Also the annual coverage, the open summary without topics and the profile against the monthly demand (the invented example data were inconsistent and are scaled). The rest of the list is in CHG-227.
+
+## 2026-12-11: CHG-227 round 2, MC-02 audit items
+One short-circuit level in the memo (the head breaking capacity is stated, the calculated total is compared with it and the summary row shows both); the export controller is an open matter only while its response time is not declared; on the ground the lightning structure is the array field of the layout (occupied length, rows by pitch, high edge height) and the example mounts at 0.6 m; the hot Vmp uses beta_Vmp = gamma_Pmax - alpha_Isc (R-093, secondary). Tests: 1098 OK.

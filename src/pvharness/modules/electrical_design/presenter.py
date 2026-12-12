@@ -193,7 +193,7 @@ def _earthing_checks(solved, marks):
     found = []
     if solved.results.study.resistance_limit:  # the resistance criterion belongs to TT only
         found.append(Check("earthing", "resistance", "-", f"≤ {marks['PE_RA_MAX']} Ω", "site"))
-    return found + _lightning_checks(solved.parameters.lightning)
+    return found + _lightning_checks(solved.results.lightning)
 
 
 def _tolerable(declared):
@@ -217,7 +217,7 @@ def _lightning_checks(declared):
 
 def lightning_text(results, said):
     """Text of the lightning section once its data are declared."""
-    d, w = results.of("earthing").parameters.lightning, said["lightning"]
+    d, w = results.of("earthing").results.lightning, said["lightning"]
     found, limit = lightning.risk(d), _tolerable(d)
     rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---:|:---:|"]
     values = (("ad", "$A_D$", f"{number(found.ad_m2, 0)} m²"), ("nd", "$N_D$", _scientific(found.nd, 2)),
@@ -301,4 +301,16 @@ class Presenter:
                             ("raceways", raceways_text), ("communications", communications_text)):
             if topic not in self.topics:
                 opened[f"OPEN_{topic.upper()}"] = text(self.results, self.words)
-        return {"SUMMARY_TABLE": self._table(), "SUMMARY_VERDICT": self._verdict(), **opened}
+        basis = self._short_circuit_basis() if getattr(self, "results", None) is not None else {}
+        return {"SUMMARY_TABLE": self._table(), "SUMMARY_VERDICT": self._verdict(), **basis, **opened}
+
+    def _short_circuit_basis(self):
+        """One fault level in the memo: the head breaking capacity as an assumption while the fault is not
+        calculated, the calculated total once it is (audit 2026-12-10)."""
+        said, fault = self.words["basis_of_fault"], fault_of(self.results)
+        icc = compact(self.results.of("ac").parameters.protection.short_circuit_ka) if self.results.has("ac") else "–"
+        if fault is None:
+            return {"SC_BASIS": said["assumed"].format(icc=icc), "SC_SUMMARY": said["assumed_row"].format(icc=icc)}
+        values = dict(total=number(fault.total_ka, 2), network=number(fault.network_ka, 2),
+                      inverters=number(fault.inverters_ka, 2), icc=icc)
+        return {"SC_BASIS": said["calculated"].format(**values), "SC_SUMMARY": said["calculated_row"].format(**values)}

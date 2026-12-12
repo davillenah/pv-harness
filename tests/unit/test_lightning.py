@@ -1,4 +1,5 @@
 import copy
+from dataclasses import replace
 import math
 import unittest
 from pathlib import Path
@@ -20,7 +21,8 @@ class LightningRiskTest(unittest.TestCase):
         self.assertAlmostEqual(lightning.collection_area(40, 20, 2.5), 800 + 2 * 7.5 * 60 + math.pi * 7.5 ** 2)
 
     def test_components_of_the_example_by_hand(self):
-        found = lightning.risk(parameters.parse(raw()).lightning)
+        declared = replace(parameters.parse(raw()).lightning, length_m=40, width_m=20, height_m=2.5)
+        found = lightning.risk(declared)
         nd = 2 * lightning.collection_area(40, 20, 2.5) * 1e-6
         nl = 2 * 40 * 300 * 0.5 * 0.5 * 1 * 1e-6
         la, lb = 0.01 * 0.01 * 0.01, 1 * 0.001 * 1 * 0.02 * 0.01

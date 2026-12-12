@@ -20,9 +20,9 @@ Open-circuit voltage at minimum temperature:
 
 $$ V_{oc,cold} = V_{oc} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{min} - T_{STC})\right] \cdot \left(1 + \frac{m_G}{100}\right) $$
 
-Maximum power voltage at maximum cell temperature, using the $V_{oc}$ coefficient as an approximation:
+Maximum power voltage at maximum cell temperature, with the coefficient of $V_{mp}$, which datasheets seldom publish: from $P_{mp} = V_{mp} \cdot I_{mp}$, with the maximum power current following the short-circuit current, $\beta_{Vmp} \approx \gamma_{Pmax} - \alpha_{Isc}$ ($\gamma_{Pmax}$ without $\alpha_{Isc}$). It is steeper than that of $V_{oc}$, so the hot voltage is not overstated:
 
-$$ V_{mp,hot} = V_{mp} \cdot \left[1 + \frac{\beta_{Voc}}{100}(T_{c,max} - T_{STC})\right] $$
+$$ V_{mp,hot} = V_{mp} \cdot \left[1 + \frac{\beta_{Vmp}}{100}(T_{c,max} - T_{STC})\right] $$
 
 $T_{amb,max} = @@AMBIENT_MAX@@$ °C, $T_{min} = @@AMBIENT_MIN@@$ °C, $G = @@IRRADIANCE@@$ W/m², a design current $I_{sc} \cdot @@CURRENT_FACTOR@@$, a reference cell temperature of @@STC_CELL@@ °C, an irradiance margin of @@VOC_MARGIN@@ % on $V_{oc}$ and a mounting temperature rise of @@MOUNTING_RISE@@ °C are adopted.
 

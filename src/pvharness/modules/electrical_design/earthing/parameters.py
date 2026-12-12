@@ -12,9 +12,9 @@ class Lightning:
     """Data of the lightning risk R1 of the structure that holds the generator, one zone (shared/lightning.py)."""
     flash_density: float  # NG, flashes per km² and year
     flash_density_source: str
-    length_m: float
-    width_m: float
-    height_m: float
+    length_m: object  # of the structure; None: derived from the layout of the array (ground mounting)
+    width_m: object
+    height_m: object
     location: str
     line_length_m: float
     line_installation: str
@@ -59,7 +59,9 @@ def _lightning(root):
     if root.raw("lightning", None) is None:
         return None
     r = root.section("lightning")
-    s, line, zone, protection = r.section("structure"), r.section("line"), r.section("zone"), r.section("protection")
+    line, zone, protection = r.section("line"), r.section("zone"), r.section("protection")
+    declared = r.raw("structure", None) is not None
+    s = r.section("structure") if declared else None
     def keys(reader, key):
         value = reader.raw(key, ["none"])
         if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
@@ -75,17 +77,30 @@ def _lightning(root):
                                 sep.number("length_m", 0.1, 500), sep.number("clearance_m", 0, 100))
     found = Lightning(
         r.number("flash_density_km2_year", 0.01, 100), r.text("flash_density_source"),
-        s.number("length_m", 0.5, 5000), s.number("width_m", 0.5, 5000), s.number("height_m", 0.1, 500),
+        *((s.number("length_m", 0.5, 5000), s.number("width_m", 0.5, 5000), s.number("height_m", 0.1, 500))
+          if declared else (None, None, None)),
         r.text("location"), line.number("length_m", 1, 1000), line.text("installation"), line.text("type"),
         line.text("environment"), line.text("shield"), line.number("withstand_kv", 1, 6), line.text("connection"),
         protection.text("lps"), keys(protection, "touch"), keys(protection, "touch_line"), protection.text("bonding"),
         zone.text("surface"), zone.text("fire_measures"), zone.text("fire_risk"), zone.text("special_hazard"),
         zone.text("structure_type"), zone.number("occupancy", 0, 1),
         None if r.raw("tolerable_r1", None) is None else r.number("tolerable_r1", 1e-9, 1e-3), separation)
-    lightning.risk(found)  # every key is checked before any calculation goes on
+    from dataclasses import replace
+    # every key is checked before any calculation goes on; without a structure, with unit dimensions
+    lightning.risk(found if declared else replace(found, length_m=1.0, width_m=1.0, height_m=1.0))
     if separation is not None:
         lightning.separation(separation.lps_class, separation.down_conductors, separation.material, separation.length_m)
     return found
+
+
+def with_structure(found, length_m, width_m, height_m):
+    """The lightning data with the dimensions of the array field when the inputs declare no structure."""
+    from dataclasses import replace
+    if found is None or found.length_m is not None:
+        return found
+    completed = replace(found, length_m=length_m, width_m=width_m, height_m=height_m)
+    lightning.risk(completed)
+    return completed
 
 
 def parse(raw):

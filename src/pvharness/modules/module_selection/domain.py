@@ -99,6 +99,15 @@ def cell_temperature(candidate, k):
     return k.ambient_max_c + (candidate.nmot_c - k.nmot_ambient_c) / k.nmot_irradiance_w_m2 * k.irradiance_w_m2
 
 
+def mpp_voltage_coefficient(candidate):
+    """Temperature coefficient of Vmp in %/K, which datasheets seldom give: from Pmp = Vmp · Imp, with the current
+    at the maximum power point following the short-circuit current, β_Vmp ≈ γ_Pmax − α_Isc; without α_Isc, γ_Pmax
+    (α_Imp ≥ 0, so the real coefficient is not steeper). Both are steeper than β_Voc, so the hot Vmp is not
+    overstated (R-093)."""
+    current = getattr(candidate, "g_isc_pct", None)
+    return candidate.g_pmax_pct - current if current is not None else candidate.g_pmax_pct
+
+
 def electrical(candidate, conditions):
     """Electrical behaviour at design temperatures, or None when catalogue data is incomplete."""
     if any(getattr(candidate, name) is None for name in ELECTRICAL_FIELDS):
@@ -106,8 +115,10 @@ def electrical(candidate, conditions):
     c, k = candidate, conditions
     cell_max = cell_temperature(c, k) + k.mounting_temperature_rise_c
 
-    def voltage(value, cell):
-        return value * (1 + c.g_voc_pct / 100 * (cell - k.stc_cell_c))
+    def voltage(value, cell, coefficient=c.g_voc_pct):
+        return value * (1 + coefficient / 100 * (cell - k.stc_cell_c))
+
+    vmp_coefficient = mpp_voltage_coefficient(c)
 
     def power(cell):
         return c.pmax_w * (1 + c.g_pmax_pct / 100 * (cell - k.stc_cell_c))
@@ -117,10 +128,12 @@ def electrical(candidate, conditions):
         raise ParameterError(f"{c.id}: the open-circuit voltage at the minimum temperature is not positive")
     in_system, in_alternative = int(k.system_voltage_v // voc_cold), int(k.alternative_voltage_v // voc_cold)
     p_cold = power(k.cold_cell_c)
-    return Electrical(tc_max=cell_max, voc_cold=voc_cold, vmp_hot=voltage(c.vmp_v, cell_max), p_hot=power(cell_max),
+    return Electrical(tc_max=cell_max, voc_cold=voc_cold, vmp_hot=voltage(c.vmp_v, cell_max, vmp_coefficient),
+                      p_hot=power(cell_max),
                       p_cold=p_cold, p_pico_modulo=p_cold * k.peak_irradiance_w_m2 / 1000,
                       isc_d=c.isc_a * k.current_factor, n1500=in_system, n1000=in_alternative,
-                      vmp_cold=voltage(c.vmp_v, k.ambient_min_c), n_system=in_system, n_alternative=in_alternative)
+                      vmp_cold=voltage(c.vmp_v, k.ambient_min_c, vmp_coefficient), n_system=in_system,
+                      n_alternative=in_alternative)
 
 
 def evaluate(candidate, layouts, parameters, rules=ELIGIBILITY_RULES):

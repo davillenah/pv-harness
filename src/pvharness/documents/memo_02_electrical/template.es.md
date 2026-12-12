@@ -438,7 +438,7 @@ Figura 10. @@CLAUSE_AC_DIAGRAM@@.
 
 ### Corriente de cortocircuito presunta
 
-Se adopta una corriente de cortocircuito presunta de @@AC_ICC@@ kA, igual al poder de corte del dispositivo de protección de cabecera del tablero @@CLAUSE_AC_ICC_SOURCE@@. Se trata de un valor adoptado como hipótesis conservadora y no de la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida; si resultara mayor, deben revisarse los poderes de corte. Los interruptores de los inversores y el de generación se seleccionan con poder de corte no menor que @@AC_ICC@@ kA. El aporte de los inversores es limitado (del orden de @@AC_ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
+El dispositivo de protección de cabecera del tablero tiene un poder de corte de @@AC_ICC@@ kA @@CLAUSE_AC_ICC_SOURCE@@. @@SC_BASIS@@ El aporte de los inversores es limitado (del orden de @@AC_ICC_FACTOR@@ veces su corriente nominal) y no determina el poder de corte.
 
 ### Poder de corte y verificación térmica de los conductores
 
@@ -581,7 +581,7 @@ La ubicación de los inversores y las longitudes de los strings se confirmarán 
 @@CLAUSE_INV_ANNEX_BATTERY@@
 | Rango MPPT | @@DC_MPPT_LOW@@ a @@DC_MPPT_HIGH@@ V (plena carga desde @@DC_VFULL@@ V) |
 | Ubicación de los inversores | @@DC_INVERTER_LOCATION@@, +@@DC_INVERTER_HEIGHT@@ m NPT |
-| Corriente de cortocircuito presunta | @@AC_ICC@@ kA (hipótesis: poder de corte de la protección de cabecera; confirmar con la distribuidora) |
+| Corriente de cortocircuito presunta | @@SC_SUMMARY@@ |
 | Conductor de alterna | Cobre XLPE 0,6/1 kV, @@AC_CORES@@ × @@AC_SECTION@@ mm² + PE |
 | Esquema de puesta a tierra | @@PE_EARTHING@@, diferencial de @@PE_RCD_MA@@ mA, $U_L$ = @@PE_TOUCH_V@@ V |
 

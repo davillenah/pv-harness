@@ -68,5 +68,5 @@ def _voltage(parameters, load):
 def open_matters(parameters, context):
     found = (_fault(parameters, context.source), _voltage(parameters, context.load))
     found += (export_limit.open_matter(context.connection, context.grid),
-              export_limit.controller_open_matter(context.connection))
+              export_limit.controller_open_matter(context.connection, getattr(parameters, "communications", None) is not None))
     return [matter for matter in found if matter]

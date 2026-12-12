@@ -3,7 +3,7 @@
   "better_matched": "Configuration {other} delivers the same energy with a DC/AC ratio of {other_ratio}; {id} was adopted for its larger number of units.",
   "export_load_above": "With the {load} kW load operating, the demand exceeds the inverter power ({ac} kW) and the array output is consumed on site; the output not consumed on site is handed over to the grid where the utility authorises it.",
   "export_load_below": "The inverter power ({ac} kW) exceeds the load demand ({load} kW): while the load operates, the output not consumed on site is handed over to the grid where the utility authorises it.",
-  "export_limit_declared": " The declared export limit is {limit} kW: the surplus delivered to the grid may not exceed it, and the export controller that enforces it is not specified.",
+  "export_limit_declared": " The declared export limit is {limit} kW: the surplus delivered to the grid may not exceed it, and the export controller that enforces it is dealt with under communications and export control.",
   "boost_caveat": " (sensitivity on the mean-day profile: not an assurance, the design peak exceeds the AC power and the clipping at the peaks is not quantified)",
   "superseded": "Configurations that serve no purpose for this generator, not compared: {ids}.",
   "peak_condition_above": "At the design peak condition (cell at {cell} °C and {irradiance} W/m², without losses) the array delivers {peak} kW of DC power, above the {ac} kW of AC power; the DC input limit of the inverters is {dc_max} kW. The annual clipping of {clipping} % comes from hourly profiles of the mean day of each month, which do not contain the peaks, and therefore underestimates the clipping at the peaks: it is not quantified.",

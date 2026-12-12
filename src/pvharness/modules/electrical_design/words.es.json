@@ -27,7 +27,7 @@
     "ampacity": "Capacidad de corriente del conductor solar ($I_z$)",
     "coordination": "Coordinación protección – conductor del alimentador",
     "resistance": "Resistencia de puesta a tierra de las masas ($R_A$)",
-    "breaking": "Poder de corte de los interruptores frente al cortocircuito total ($I_{cu} \\geq I_k$)",
+    "breaking": "Poder de corte de los interruptores y de la protección de cabecera frente al cortocircuito total ($I_{cu} \\geq I_k$)",
     "thermal": "Solicitación térmica del alimentador ($S \\geq \\sqrt{I^2t}/k$)",
     "selectivity": "Selectividad total con la protección de cabecera ($I_k \\leq I_s$)",
     "fill": "Ocupación de las canalizaciones (la más exigida)",
@@ -82,6 +82,7 @@
     "title": "Utilización de cada límite verificado",
     "axis": "Valor calculado respecto de su límite (%)"
   },
+  "basis_of_fault": {"assumed": "Mientras no se conozca la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida, se adopta ese valor como corriente presunta, hipótesis conservadora: los interruptores de los inversores y de generación se seleccionan con poder de corte no menor que {icc} kA y, si la corriente disponible resultara mayor, deben revisarse.", "calculated": "La corriente de cortocircuito en el tablero se calcula en la sección siguiente con el aporte de la red y el de los inversores, {total} kA, y se compara con ese poder de corte y con el de los interruptores de los inversores y de generación.", "assumed_row": "{icc} kA (hipótesis: poder de corte de la protección de cabecera; confirmar con la distribuidora)", "calculated_row": "{total} kA calculada (red {network} kA + inversores {inverters} kA), frente a {icc} kA de la protección de cabecera"},
   "fault": {
     "intro": "La corriente de cortocircuito total en el tablero suma el aporte de la red ({network}{source}) y el de todos los inversores, cada uno con su corriente nominal multiplicada por el factor de aporte de su hoja de datos. Los interruptores de los inversores y de generación, y la protección de cabecera del tablero, deben tener un poder de corte $I_{{cu}}$ no menor que ella. El alimentador soporta la falla si la energía específica que deja pasar su protección no supera la que admite el conductor (IEC 60364-4-43, 434.5.2; calentamiento adiabático, válido hasta 5 s): $I^2t \\leq k^2 S^2$, es decir $S \\geq \\sqrt{{I^2t}}/k$, con $k = \\sqrt{{Q_c(B+20)/\\rho_{{20}}\\,\\ln\\left(1+(\\theta_f-\\theta_i)/(B+\\theta_i)\\right)}}$ (IEC 60364-5-54, Anexo A) para un conductor de {material} con aislación {insulation} entre sus temperaturas inicial y final de la Tabla 43A. La energía específica es {energy}.",
     "basis": {

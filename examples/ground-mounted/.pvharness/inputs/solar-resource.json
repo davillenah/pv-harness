@@ -17,7 +17,7 @@
     "tilt": 30.0,
     "azimuth": 0.0,
     "albedo": 0.2,
-    "mount_height_m": 6,
+    "mount_height_m": 0.6,
     "structure_bearing": 90.0
   },
   "solar_constant_kw": 1.367,

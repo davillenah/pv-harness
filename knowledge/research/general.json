@@ -269,6 +269,19 @@
     "https://pvpmc.sandia.gov/download/3754",
     "https://iea-pvps.org/wp-content/uploads/2021/04/IEA-PVPS-T13-14_2021-Bifacial-Photovoltaic-Modules-and-Systems-executive-summary.pdf"
    ]
+  },
+  {
+   "id": "R-093",
+   "date": "2026-12-11",
+   "topic": "Temperature coefficient of Vmp when the datasheet omits it",
+   "question": "Which coefficient gives Vmp at the hot cell temperature for the minimum string length when the datasheet publishes only gamma_Pmax, beta_Voc and alpha_Isc?",
+   "finding": "No authoritative published rule found in one web search (generic terms): results were Sandia/OSTI reports on module performance models and installer forums. Derivation adopted (secondary, own reasoning): Pmp = Vmp Imp, so (1+gamma_Pmax dT) = (1+beta_Vmp dT)(1+alpha_Imp dT) and, to first order, beta_Vmp = gamma_Pmax - alpha_Imp. Taking alpha_Imp ~ alpha_Isc (Imp follows Isc) gives beta_Vmp ~ gamma_Pmax - alpha_Isc; without alpha_Isc, gamma_Pmax (alpha_Imp >= 0 for crystalline silicon, so the true coefficient is not steeper than gamma_Pmax). Both are steeper than beta_Voc, so the earlier use of beta_Voc overstated Vmp,hot (unsafe for the minimum string length). A published beta_Vmp of the datasheet should be preferred when the catalogue model gains it.",
+   "status": "secondary",
+   "sources": [
+    "https://www.osti.gov/servlets/purl/1431464",
+    "https://energy.sandia.gov/wp-content/gallery/uploads/043535.pdf",
+    "https://forum.solar-electric.com/discussion/comment/366971"
+   ]
   }
  ]
 }

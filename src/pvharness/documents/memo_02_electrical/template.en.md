@@ -438,7 +438,7 @@ Figure 10. @@CLAUSE_AC_DIAGRAM@@.
 
 ### Prospective short-circuit current
 
-A prospective short-circuit current of @@AC_ICC@@ kA is adopted, equal to the breaking capacity of the upstream protective device of the switchboard @@CLAUSE_AC_ICC_SOURCE@@. It is a conservative assumption and not the short-circuit current available at the connection point, which must be requested from the utility or calculated with the service entrance data; if it proved higher, the breaking capacities must be reviewed. The inverter and generation circuit breakers are selected with a breaking capacity of not less than @@AC_ICC@@ kA. The contribution of the inverters is limited (about @@AC_ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
+The upstream protective device of the switchboard has a breaking capacity of @@AC_ICC@@ kA @@CLAUSE_AC_ICC_SOURCE@@. @@SC_BASIS@@ The contribution of the inverters is limited (about @@AC_ICC_FACTOR@@ times their rated current) and does not determine the breaking capacity.
 
 ### Breaking capacity and thermal check of the conductors
 
@@ -581,7 +581,7 @@ The inverter location and the string lengths will be confirmed when the position
 @@CLAUSE_INV_ANNEX_BATTERY@@
 | MPPT range | @@DC_MPPT_LOW@@ to @@DC_MPPT_HIGH@@ V (full load from @@DC_VFULL@@ V) |
 | Inverter location | @@DC_INVERTER_LOCATION@@, +@@DC_INVERTER_HEIGHT@@ m above finished floor |
-| Prospective short-circuit current | @@AC_ICC@@ kA (assumption: breaking capacity of the upstream protection; confirm with the utility) |
+| Prospective short-circuit current | @@SC_SUMMARY@@ |
 | AC conductor | Copper XLPE 0.6/1 kV, @@AC_CORES@@ × @@AC_SECTION@@ mm² + PE |
 | Earthing arrangement | @@PE_EARTHING@@, residual current device of @@PE_RCD_MA@@ mA, $U_L$ = @@PE_TOUCH_V@@ V |
 

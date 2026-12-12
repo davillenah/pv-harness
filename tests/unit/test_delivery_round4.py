@@ -66,7 +66,8 @@ class ExportLimitSourceTest(unittest.TestCase):
             for module in ("electrical-design",):
                 self.assertIn(source, texts[module])
                 self.assertIn(utility, texts[module])
-            self.assertTrue(any("fail-safe" in b or "a prueba de fallas" in b for b in blockers["electrical-design"]))
+            # the example declares the export control and its response time: no open matter about the controller
+            self.assertFalse(any("fail-safe" in b or "a prueba de fallas" in b for b in blockers["electrical-design"]))
 
     def test_an_undeclared_source_is_an_open_matter_of_the_inverter_memo(self):
         def drop(data):
@@ -91,11 +92,11 @@ class MeteringCountTest(unittest.TestCase):
         self.assertIn("| Metering | 3 CT 200/5 A", text)
         self.assertNotIn("one current transformer", text)
 
-    def test_the_conclusion_is_to_be_verified_and_has_no_bad_article(self):
+    def test_the_conclusion_states_the_result_and_has_no_bad_article(self):
         _, _, texts = reports("ground-mounted", "en")
         self.assertNotIn("an TT", texts["electrical-design"])
         self.assertNotIn("comply with", texts["electrical-design"])
-        self.assertIn("are to be verified against", texts["electrical-design"])
+        self.assertIn("meet a run of", texts["electrical-design"])
 
 
 class DegradationYearOneTest(unittest.TestCase):

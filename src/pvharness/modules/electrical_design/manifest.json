@@ -63,7 +63,9 @@
     "layout.areas",
     "layout.inverter_position",
     "layout.rows",
-    "layout.row_pitch"
+    "layout.row_pitch",
+    "layout.occupied_length",
+    "layout.high_edge_rise"
   ],
   "may_omit": [
     "inverter.export_curtailment",

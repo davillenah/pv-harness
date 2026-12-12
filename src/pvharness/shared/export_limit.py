@@ -64,6 +64,6 @@ def open_matter(connection, grid):
     return statement(grid) + "."
 
 
-def controller_open_matter(connection):
-    """The open matter of an exporting project: the export controller is never specified by the inputs."""
-    return CONTROLLER_OPEN[language.current()] if connection == EXPORT else None
+def controller_open_matter(connection, specified=False):
+    """The open matter of an exporting project whose export controller and response time are not declared."""
+    return CONTROLLER_OPEN[language.current()] if connection == EXPORT and not specified else None

@@ -376,11 +376,6 @@
     "lightning": {
       "flash_density_km2_year": 2.0,
       "flash_density_source": "valor inventado del ejemplo, en lugar del mapa de densidad de descargas",
-      "structure": {
-        "length_m": 40,
-        "width_m": 20,
-        "height_m": 2.5
-      },
       "location": "isolated",
       "line": {
         "length_m": 300,
@@ -476,7 +471,7 @@
       "feeder_fail": "**Con {length} m, la caída de tensión ({drop} %) supera el límite del {limit} %.**",
       "board": "Los alimentadores se conectan en el tablero de la instalación mediante un interruptor general de {main} A ({units} × {breaker} A). La potencia de generación es de {ac} kW y el consumo considerado de {load} kW.",
       "metering": "Un medidor con {ct_count} CT de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
-      "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A deben verificarse frente a {length} m, {icc} kA y el esquema {earthing}.",
+      "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A cumplen para un recorrido de {length} m, un poder de corte de cabecera de {icc} kA y el esquema {earthing}.",
       "conclusion_fail": "**El alimentador de {section} mm² con protección de {breaker} A no cumple todas las verificaciones**; debe ampliarse el catálogo de conductores o protecciones.",
       "figure": {
         "sequence": [
