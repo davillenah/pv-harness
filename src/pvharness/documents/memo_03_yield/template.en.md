@@ -4,7 +4,7 @@ Report PV-CR-03: energy production and yield. A document written with the marker
 project data, only markers.
 -->
 
-# 1. Purpose and scope
+# Purpose and scope
 
 ## Purpose
 
@@ -25,7 +25,7 @@ The report covers the loss chain from the irradiation on the array plane to the 
 - detailed hourly simulations;
 - the determination of the solar resource, which is developed in the solar resource report (PV-CR-01).
 
-# 2. Standards and associated documents
+# Standards and associated documents
 
 | **Reference** | **Application** |
 |---|---|
@@ -34,7 +34,7 @@ The report covers the loss chain from the irradiation on the array plane to the 
 | Calculation model | Photovoltaic engineering harness: monthly Performance Ratio model with month-by-month thermal loss, checked against pvlib |
 | Meteorological database | @@DATABASE@@, monthly means published by the solar resource report (PV-CR-01) |
 
-# 3. Closed input data
+# Input data
 
 The input data are closed outputs of reports PV-CR-01 (solar resource, geometry and plane losses) and PV-CR-02 (electrical design), complemented with the loss, uncertainty and degradation assumptions of the project.
 
@@ -62,94 +62,7 @@ The input data are closed outputs of reports PV-CR-01 (solar resource, geometry 
 
 @@OPEN_BIFACIAL@@
 
-# 4. Calculation methodology
-
-The production assessment brings together the solar resource, the system performance and the uncertainties of each calculation stage.
-
-## Purpose of the methodology
-
-The methodology determines the expected production and its uncertainty, projects degradation over time and estimates the energy actually used against a variable consumption.
-
-## General sequence
-
-The calculation sequence adopted is the following:
-
-![Calculation sequence for energy production](./assets/production_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figure 2. Calculation sequence for energy production.
-:::
-
-Each stage uses earlier results: the plane losses and the shade between rows enter the loss chain, the monthly production feeds the uncertainty and degradation analyses, and the load use profile determines the usable fraction.
-
-## Variables used
-
-| **Symbol** | **Description** | **Unit** |
-|---|---|---|
-| $E$ | Energy produced | kWh |
-| $P_{STC}$ | Array power at STC | kWp |
-| $H_{POA}$, $\bar H_T$ | Irradiation on the array plane (monthly, daily mean) | kWh/m² |
-| $Y_r$ | Reference yield | kWh/kWp |
-| $Y_f$ | Final yield | kWh/kWp |
-| PR | Performance Ratio | - |
-| $\theta$ | Angle of incidence | ° |
-| $b_0$ | Coefficient of the incidence model | - |
-| $\sigma$ | Combined uncertainty | % |
-| $z$ | Exceedance probability factor | - |
-| $D$ | Annual degradation | %/year |
-
-## Models and criteria adopted
-
-| **Model / criterion** | **Application** |
-|---|---|
-| IEC 61724-1 | Performance indicators |
-| ASHRAE incidence model | Incidence angle loss |
-| Sun profile angle over parallel rows | Shade between rows |
-| Quadratic combination of uncertainties | P50, P75, P90 and P99 values |
-| Linear degradation | Production over @@YEARS@@ years |
-| Sinusoidal daily profile | Energy used according to load use |
-
-The uncertainty and degradation values are design assumptions and must be checked against measured data and the manufacturer warranty.
-
-## Formulation
-
-### Performance indicators (IEC 61724-1)
-
-$$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
-
-with $G_{STC}$ = 1 kW/m², so that $Y_r$ in kWh/kWp equals the plane irradiation in kWh/m².
-
-### Losses and Performance Ratio
-
-Monthly energy is calculated with the irradiation on the array plane and a monthly Performance Ratio that combines the thermal losses, calculated month by month, with the remaining losses, multiplicatively:
-
-$$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
-
-The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C.
-
-Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conductor losses from PV-CR-02 (parts I and II); efficiency and power limit clipping from PV-CR-02 (equipment selection). Soiling and mismatch losses are project criteria.
-
-### Uncertainty
-
-The components are combined quadratically:
-
-$$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
-
-| **Component** | **Uncertainty [%]** |
-|---|:---:|
-| Solar resource (@@DATABASE@@ database) | @@SIG_IRRADIANCE@@ |
-| Transposition and module model | @@SIG_MODEL@@ |
-| Assumed losses | @@SIG_LOSSES@@ |
-| Year-to-year variability | @@SIG_YEAR@@ |
-| **Total** | **@@SIGMA@@** |
-
-### Degradation
-
-$$ E(n) = E_0 \left[1 - d_1 - d_{annual}\,(n - 1)\right] $$
-
-where $E_0$ is the P50 production before degradation, $d_1$ the degradation of the first year and $d_{annual}$ that of each following year.
-
-# 5. System loss chain
+# Energy production of the first year
 
 The energy delivered results from applying, in cascade, the loss factors from the irradiation on the array plane to the connection point.
 
@@ -177,7 +90,7 @@ Figure 4. Loss waterfall that determines the annual Performance Ratio.
 - **Light induced degradation and module quality.** @@OPEN_LID_QUALITY@@
 - **Unavailability and auxiliary consumption.** @@OPEN_AVAILABILITY@@
 
-# 6. Performance indicators and monthly balance
+# Performance indicators and monthly balance
 
 ## Maximum effective power
 
@@ -213,7 +126,7 @@ Over the year, the reference yield is $Y_r$ = @@MEMO_YR@@ kWh/kWp, the final yie
 Figure 6. Reference and final yields and monthly Performance Ratio.
 :::
 
-# 7. Probabilistic scenarios and projection over @@YEARS@@ years
+# Probabilistic scenarios and projection over @@YEARS@@ years
 
 ## Uncertainty and exceedance levels
 
@@ -271,7 +184,7 @@ Figure 10. Energy used according to the daily operating hours of the load.
 
 > **Note.** The use profile of the load is unknown. The curve must be adjusted when the real load curve is available; a use concentrated around noon takes almost all the energy generated.
 
-# 8. Results
+# Summary of results
 
 | **Parameter** | **Value** |
 |---|---|
@@ -287,7 +200,7 @@ Figure 10. Energy used according to the daily operating hours of the load.
 | Incidence angle loss | @@INC_INCIDENCE_LOSS@@ % |
 | Loss by shade between rows | @@ROW_ANNUAL_LOSS@@ % |
 
-# 9. Conclusions
+# Conclusions
 
 1. **Expected performance.** The @@KWP@@ kWp array produces @@E0@@ kWh per year before module degradation (P50), with a real Performance Ratio of @@PR@@ and a specific yield of @@YIELD@@ kWh/kWp·year; the P90 value is @@P90@@ kWh. Monthly production ranges between @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) and @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@).
 2. **Plane and row losses.** The annual incidence angle loss is @@INC_INCIDENCE_LOSS@@ %. @@INC_OBSTACLES@@ @@ROW_CONCLUSION@@
@@ -296,7 +209,7 @@ Figure 10. Energy used according to the daily operating hours of the load.
 5. **Check at commissioning.** The Performance Ratio is verified according to IEC 61724-1 with a calibrated pyranometer on the array plane and the back-of-module temperature, and compared with the value of this report.
 6. **Open aspects.** @@MEMO_OPEN_SUMMARY@@
 
-# 10. References
+# References
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
@@ -355,3 +268,90 @@ Figure 10. Energy used according to the daily operating hours of the load.
 | $\sigma$ | Combined uncertainty | % |
 | $z$ | Exceedance factor | - |
 | $D$ | Annual degradation | %/year |
+
+## Annex D - Calculation methodology
+
+The production assessment brings together the solar resource, the system performance and the uncertainties of each calculation stage.
+
+### Purpose of the methodology
+
+The methodology determines the expected production and its uncertainty, projects degradation over time and estimates the energy actually used against a variable consumption.
+
+### General sequence
+
+The calculation sequence adopted is the following:
+
+![Calculation sequence for energy production](./assets/production_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figure 2. Calculation sequence for energy production.
+:::
+
+Each stage uses earlier results: the plane losses and the shade between rows enter the loss chain, the monthly production feeds the uncertainty and degradation analyses, and the load use profile determines the usable fraction.
+
+### Variables used
+
+| **Symbol** | **Description** | **Unit** |
+|---|---|---|
+| $E$ | Energy produced | kWh |
+| $P_{STC}$ | Array power at STC | kWp |
+| $H_{POA}$, $\bar H_T$ | Irradiation on the array plane (monthly, daily mean) | kWh/m² |
+| $Y_r$ | Reference yield | kWh/kWp |
+| $Y_f$ | Final yield | kWh/kWp |
+| PR | Performance Ratio | - |
+| $\theta$ | Angle of incidence | ° |
+| $b_0$ | Coefficient of the incidence model | - |
+| $\sigma$ | Combined uncertainty | % |
+| $z$ | Exceedance probability factor | - |
+| $D$ | Annual degradation | %/year |
+
+### Models and criteria adopted
+
+| **Model / criterion** | **Application** |
+|---|---|
+| IEC 61724-1 | Performance indicators |
+| ASHRAE incidence model | Incidence angle loss |
+| Sun profile angle over parallel rows | Shade between rows |
+| Quadratic combination of uncertainties | P50, P75, P90 and P99 values |
+| Linear degradation | Production over @@YEARS@@ years |
+| Sinusoidal daily profile | Energy used according to load use |
+
+The uncertainty and degradation values are design assumptions and must be checked against measured data and the manufacturer warranty.
+
+### Formulation
+
+#### Performance indicators (IEC 61724-1)
+
+$$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
+
+with $G_{STC}$ = 1 kW/m², so that $Y_r$ in kWh/kWp equals the plane irradiation in kWh/m².
+
+#### Losses and Performance Ratio
+
+Monthly energy is calculated with the irradiation on the array plane and a monthly Performance Ratio that combines the thermal losses, calculated month by month, with the remaining losses, multiplicatively:
+
+$$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
+
+The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C.
+
+Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conductor losses from PV-CR-02 (parts I and II); efficiency and power limit clipping from PV-CR-02 (equipment selection). Soiling and mismatch losses are project criteria.
+
+#### Uncertainty
+
+The components are combined quadratically:
+
+$$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
+
+| **Component** | **Uncertainty [%]** |
+|---|:---:|
+| Solar resource (@@DATABASE@@ database) | @@SIG_IRRADIANCE@@ |
+| Transposition and module model | @@SIG_MODEL@@ |
+| Assumed losses | @@SIG_LOSSES@@ |
+| Year-to-year variability | @@SIG_YEAR@@ |
+| **Total** | **@@SIGMA@@** |
+
+#### Degradation
+
+$$ E(n) = E_0 \left[1 - d_1 - d_{annual}\,(n - 1)\right] $$
+
+where $E_0$ is the P50 production before degradation, $d_1$ the degradation of the first year and $d_{annual}$ that of each following year.

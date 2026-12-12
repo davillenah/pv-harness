@@ -6,7 +6,7 @@ o de los seguidores (TG_), de los estudios de sombras (SH_, SW_) y de las pérdi
 del proyecto, solo marcadores.
 -->
 
-# 1. Objeto y alcance
+# Objeto y alcance
 
 La presente memoria establece la caracterización solarimétrica, térmica y geométrica del emplazamiento. Constituye la base meteorológica y de implantación física de las etapas siguientes de la ingeniería: el diseño eléctrico (FV-MC-02), la producción energética (FV-MC-03) y el cálculo estructural (FV-MC-04). Comprende:
 
@@ -15,7 +15,7 @@ La presente memoria establece la caracterización solarimétrica, térmica y geo
 3. las componentes de la irradiación, su transposición al plano del generador y la optimización de la inclinación y del acimut;
 4. la implantación del generador, la separación entre filas y el análisis de sombras y obstáculos.
 
-# 2. Normativa, fuentes y documentación asociada
+# Normativa, fuentes y documentación gráfica asociada
 
 | **Referencia** | **Aplicación** |
 |---|---|
@@ -23,9 +23,9 @@ La presente memoria establece la caracterización solarimétrica, térmica y geo
 | IEC 61724-1 | Desempeño de sistemas fotovoltaicos: monitoreo e indicadores |
 | Base de datos meteorológicos | @@SR_DATA_SOURCE@@ (@@SR_DATA_PERIOD@@) |
 
-# 3. Caracterización geográfica y climática del emplazamiento
+# Caracterización geográfica y climática del emplazamiento
 
-El emplazamiento, sus coordenadas, el huso horario y la altitud se detallan en la sección 4, junto con la fuente de datos.
+El emplazamiento, sus coordenadas, el huso horario y la altitud se detallan en la fuente de datos y bases de diseño del recurso, más abajo en este capítulo.
 
 @@SR_CLIMATE_TEXT@@
 
@@ -43,25 +43,25 @@ El emplazamiento, sus coordenadas, el huso horario y la altitud se detallan en l
 
 La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico del módulo seleccionado.
 
-# 4. Fuente de datos y bases de diseño del recurso
+## Fuente de datos y bases de diseño del recurso
 
 @@SR_DATA@@
 
-# 5. Metodología de cálculo del recurso solar
+# Caracterización mensual del recurso solar
+
+## Metodología de cálculo del recurso solar
 
 @@SR_METHOD@@
-
-# 6. Geometría solar, transposición y orientación
-
-@@SR_DEVELOPMENT@@
-
-# 7. Caracterización mensual del recurso solar
 
 @@SR_RESULTS@@
 
 @@EY_RESOURCE@@
 
-# 8. Planos de las superficies
+# Geometría solar, brújula de acimut y disco de irradiación
+
+@@SR_DEVELOPMENT@@
+
+## Planos de las superficies
 
 @@SP_METHOD@@
 
@@ -69,7 +69,7 @@ La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico de
 
 @@SP_RESULTS@@
 
-# 9. Implantación del generador y separación entre filas
+# Implantación del generador y separación entre filas
 
 @@AL_METHOD@@
 
@@ -83,7 +83,7 @@ La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico de
 
 @@TG_RESULTS@@
 
-# 10. Horizonte, obstáculos y sombras
+# Análisis de horizonte y sombras cercanas
 
 @@SH_METHOD@@
 
@@ -97,11 +97,11 @@ La temperatura máxima de celda se calcula en FV-MC-02 con el modelo térmico de
 
 @@EY_PLANE@@
 
-# 11. Incertidumbre del recurso y rendimiento de referencia
+# Incertidumbre solarimétrica y rendimiento base
 
 La incertidumbre del recurso solar adoptada es de **@@EY_SIG_IRRADIANCE@@ %**, combinada en FV-MC-03 con las de modelo, pérdidas y variabilidad interanual. El rendimiento de referencia del plano del generador, según IEC 61724-1, es $Y_r$ = **@@EY_MEMO_YR@@ kWh/kWp·año**.
 
-# 12. Cuadro de salidas cerradas hacia FV-MC-02, FV-MC-03 y FV-MC-04
+# Cuadro de salidas cerradas hacia FV-MC-02, FV-MC-03 y FV-MC-04
 
 | **Dato de salida cerrado** | **Valor adoptado** | **Documento destino** |
 |---|---|---|
@@ -112,7 +112,7 @@ La incertidumbre del recurso solar adoptada es de **@@EY_SIG_IRRADIANCE@@ %**, c
 | Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-03 |
 | Geometría de montaje ($\beta$ / $\gamma$ / altitud $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | FV-MC-04 |
 
-# 13. Conclusiones
+# Conclusiones
 
 @@SR_CONCLUSIONS@@
 
@@ -124,7 +124,7 @@ La incertidumbre del recurso solar adoptada es de **@@EY_SIG_IRRADIANCE@@ %**, c
 
 @@SW_CONCLUSIONS@@
 
-# 14. Referencias
+# Referencias
 
 @@SR_REFERENCES@@
 

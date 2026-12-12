@@ -4,7 +4,7 @@ producción (energy-yield); las pérdidas del plano y la sombra entre filas se d
 contiene datos del proyecto, solo marcadores.
 -->
 
-# 1. Objeto y alcance
+# Objeto y alcance
 
 ## Objeto
 
@@ -25,7 +25,7 @@ La memoria abarca la cadena de pérdidas desde la irradiación sobre el plano de
 - las simulaciones horarias de detalle;
 - la determinación del recurso solar, que se desarrolla en la memoria de recurso solar (FV-MC-01).
 
-# 2. Normativa y documentación asociada
+# Normativa y documentación asociada
 
 | **Referencia** | **Aplicación** |
 |---|---|
@@ -34,7 +34,7 @@ La memoria abarca la cadena de pérdidas desde la irradiación sobre el plano de
 | Modelo de cálculo | Harness de ingeniería fotovoltaica: modelo mensual de Performance Ratio con pérdida térmica mes a mes, contrastado con pvlib |
 | Base de datos meteorológicos | @@DATABASE@@, medias mensuales publicadas por la memoria de recurso solar (FV-MC-01) |
 
-# 3. Datos de entrada cerrados
+# Datos de entrada
 
 Los datos de partida son salidas cerradas de las memorias FV-MC-01 (recurso solar, geometría y pérdidas del plano) y FV-MC-02 (diseño eléctrico), complementadas con las hipótesis de pérdidas, incertidumbre y degradación del proyecto.
 
@@ -62,94 +62,7 @@ Los datos de partida son salidas cerradas de las memorias FV-MC-01 (recurso sola
 
 @@OPEN_BIFACIAL@@
 
-# 4. Metodología de cálculo
-
-La evaluación de la producción integra el recurso solar, el rendimiento del sistema y las incertidumbres propias de cada etapa del cálculo.
-
-## Objetivo de la metodología
-
-La metodología determina la producción esperada y su incertidumbre, proyecta la degradación en el tiempo y estima la energía realmente aprovechada frente a un consumo variable.
-
-## Secuencia general
-
-La secuencia de cálculo adoptada es la siguiente:
-
-![Secuencia de cálculo de la producción de energía](./assets/production_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figura 2. Secuencia de cálculo de la producción de energía.
-:::
-
-Cada etapa utiliza resultados anteriores: las pérdidas del plano y la sombra entre filas entran en la cascada de pérdidas, la producción mensual alimenta el análisis de incertidumbre y de degradación, y el perfil de uso de la carga determina la fracción aprovechable.
-
-## Variables empleadas
-
-| **Símbolo** | **Descripción** | **Unidad** |
-|---|---|---|
-| $E$ | Energía producida | kWh |
-| $P_{STC}$ | Potencia del generador en STC | kWp |
-| $H_{POA}$, $\bar H_T$ | Irradiación en el plano del generador (mensual, media diaria) | kWh/m² |
-| $Y_r$ | Rendimiento de referencia | kWh/kWp |
-| $Y_f$ | Rendimiento final | kWh/kWp |
-| PR | Performance Ratio | - |
-| $\theta$ | Ángulo de incidencia | ° |
-| $b_0$ | Coeficiente del modelo de incidencia | - |
-| $\sigma$ | Incertidumbre combinada | % |
-| $z$ | Factor de la probabilidad de excedencia | - |
-| $D$ | Degradación anual | %/año |
-
-## Modelos y criterios adoptados
-
-| **Modelo / criterio** | **Aplicación** |
-|---|---|
-| IEC 61724-1 | Indicadores de desempeño |
-| Modelo ASHRAE de incidencia | Pérdida por ángulo de incidencia |
-| Ángulo de perfil del Sol sobre filas paralelas | Sombra entre filas |
-| Combinación cuadrática de incertidumbres | Valores P50, P75, P90 y P99 |
-| Degradación lineal | Producción a @@YEARS@@ años |
-| Perfil diario senoidal | Energía aprovechada según el uso de la carga |
-
-Los valores de incertidumbre y de degradación son hipótesis de diseño y deben contrastarse con datos medidos y con la garantía del fabricante.
-
-## Formulación de los cálculos
-
-### Indicadores de desempeño (IEC 61724-1)
-
-$$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
-
-con $G_{STC}$ = 1 kW/m², de modo que $Y_r$ en kWh/kWp coincide con la irradiación en el plano en kWh/m².
-
-### Pérdidas y Performance Ratio
-
-La energía mensual se calcula con la irradiación en el plano del generador y un Performance Ratio mensual que combina las pérdidas térmicas, calculadas mes a mes, con las pérdidas restantes, en forma multiplicativa:
-
-$$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
-
-La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NOCT = @@NOCT@@ °C.
-
-Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOURCE@@; las de conductores de continua y de alterna, de FV-MC-02 (partes I y II); el rendimiento y el recorte por límite de potencia, de FV-MC-02 (selección de equipos). Las pérdidas por suciedad y desajuste son criterios de proyecto.
-
-### Incertidumbre
-
-Las componentes se combinan de forma cuadrática:
-
-$$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
-
-| **Componente** | **Incertidumbre [%]** |
-|---|:---:|
-| Recurso solar (base @@DATABASE@@) | @@SIG_IRRADIANCE@@ |
-| Modelo de transposición y de módulo | @@SIG_MODEL@@ |
-| Pérdidas supuestas | @@SIG_LOSSES@@ |
-| Variabilidad interanual | @@SIG_YEAR@@ |
-| **Total** | **@@SIGMA@@** |
-
-### Degradación
-
-$$ E(n) = E_0 \left[1 - d_1 - d_{anual}\,(n - 1)\right] $$
-
-siendo $E_0$ la producción P50 antes de la degradación, $d_1$ la degradación del primer año y $d_{anual}$ la de cada año siguiente.
-
-# 5. Cascada de pérdidas del sistema
+# Producción energética del primer año
 
 La energía entregada resulta de aplicar, en cascada, los factores de pérdida desde la irradiación sobre el plano del generador hasta el punto de conexión.
 
@@ -177,7 +90,7 @@ Figura 4. Cascada de pérdidas que determina el Performance Ratio anual.
 - **Degradación inducida por la luz y calidad del módulo.** @@OPEN_LID_QUALITY@@
 - **Indisponibilidad y consumo auxiliar.** @@OPEN_AVAILABILITY@@
 
-# 6. Indicadores de rendimiento y balance mensual
+# Indicadores de rendimiento y balance mensual
 
 ## Potencia máxima efectiva
 
@@ -213,7 +126,7 @@ En el año, el rendimiento de referencia es $Y_r$ = @@MEMO_YR@@ kWh/kWp, el rend
 Figura 6. Rendimientos de referencia y final y Performance Ratio mensual.
 :::
 
-# 7. Escenarios probabilísticos y proyección a @@YEARS@@ años
+# Escenarios probabilísticos y proyección a @@YEARS@@ años
 
 ## Incertidumbre y niveles de excedencia
 
@@ -271,7 +184,7 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 
 > **Nota.** El perfil de uso de la carga es desconocido. La curva debe ajustarse cuando se disponga de la curva de carga real; un uso concentrado en el mediodía aprovecha casi toda la energía generada.
 
-# 8. Resultados
+# Resumen de resultados
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -287,7 +200,7 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 | Pérdida por ángulo de incidencia | @@INC_INCIDENCE_LOSS@@ % |
 | Pérdida por sombra entre filas | @@ROW_ANNUAL_LOSS@@ % |
 
-# 9. Conclusiones
+# Conclusiones
 
 1. **Desempeño esperado.** El generador de @@KWP@@ kWp produce @@E0@@ kWh por año antes de la degradación de los módulos (P50), con un Performance Ratio real de @@PR@@ y una producción específica de @@YIELD@@ kWh/kWp·año; el valor de P90 es @@P90@@ kWh. La producción mensual varía entre @@WORST_MONTH_KWH@@ kWh (@@WORST_MONTH@@) y @@BEST_MONTH_KWH@@ kWh (@@BEST_MONTH@@).
 2. **Pérdidas del plano y de las filas.** La pérdida anual por ángulo de incidencia es de @@INC_INCIDENCE_LOSS@@ %. @@INC_OBSTACLES@@ @@ROW_CONCLUSION@@
@@ -296,7 +209,7 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 5. **Verificación en la puesta en servicio.** El Performance Ratio se verifica según IEC 61724-1 con un piranómetro calibrado en el plano del generador y la temperatura de la cara posterior del módulo, y se compara con el valor de esta memoria.
 6. **Aspectos abiertos.** @@MEMO_OPEN_SUMMARY@@
 
-# 10. Referencias
+# Referencias
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
@@ -355,3 +268,90 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 | $\sigma$ | Incertidumbre combinada | % |
 | $z$ | Factor de excedencia | - |
 | $D$ | Degradación anual | %/año |
+
+## Anexo D - Metodología de cálculo
+
+La evaluación de la producción integra el recurso solar, el rendimiento del sistema y las incertidumbres propias de cada etapa del cálculo.
+
+### Objetivo de la metodología
+
+La metodología determina la producción esperada y su incertidumbre, proyecta la degradación en el tiempo y estima la energía realmente aprovechada frente a un consumo variable.
+
+### Secuencia general
+
+La secuencia de cálculo adoptada es la siguiente:
+
+![Secuencia de cálculo de la producción de energía](./assets/production_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figura 2. Secuencia de cálculo de la producción de energía.
+:::
+
+Cada etapa utiliza resultados anteriores: las pérdidas del plano y la sombra entre filas entran en la cascada de pérdidas, la producción mensual alimenta el análisis de incertidumbre y de degradación, y el perfil de uso de la carga determina la fracción aprovechable.
+
+### Variables empleadas
+
+| **Símbolo** | **Descripción** | **Unidad** |
+|---|---|---|
+| $E$ | Energía producida | kWh |
+| $P_{STC}$ | Potencia del generador en STC | kWp |
+| $H_{POA}$, $\bar H_T$ | Irradiación en el plano del generador (mensual, media diaria) | kWh/m² |
+| $Y_r$ | Rendimiento de referencia | kWh/kWp |
+| $Y_f$ | Rendimiento final | kWh/kWp |
+| PR | Performance Ratio | - |
+| $\theta$ | Ángulo de incidencia | ° |
+| $b_0$ | Coeficiente del modelo de incidencia | - |
+| $\sigma$ | Incertidumbre combinada | % |
+| $z$ | Factor de la probabilidad de excedencia | - |
+| $D$ | Degradación anual | %/año |
+
+### Modelos y criterios adoptados
+
+| **Modelo / criterio** | **Aplicación** |
+|---|---|
+| IEC 61724-1 | Indicadores de desempeño |
+| Modelo ASHRAE de incidencia | Pérdida por ángulo de incidencia |
+| Ángulo de perfil del Sol sobre filas paralelas | Sombra entre filas |
+| Combinación cuadrática de incertidumbres | Valores P50, P75, P90 y P99 |
+| Degradación lineal | Producción a @@YEARS@@ años |
+| Perfil diario senoidal | Energía aprovechada según el uso de la carga |
+
+Los valores de incertidumbre y de degradación son hipótesis de diseño y deben contrastarse con datos medidos y con la garantía del fabricante.
+
+### Formulación de los cálculos
+
+#### Indicadores de desempeño (IEC 61724-1)
+
+$$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
+
+con $G_{STC}$ = 1 kW/m², de modo que $Y_r$ en kWh/kWp coincide con la irradiación en el plano en kWh/m².
+
+#### Pérdidas y Performance Ratio
+
+La energía mensual se calcula con la irradiación en el plano del generador y un Performance Ratio mensual que combina las pérdidas térmicas, calculadas mes a mes, con las pérdidas restantes, en forma multiplicativa:
+
+$$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
+
+La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NOCT = @@NOCT@@ °C.
+
+Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOURCE@@; las de conductores de continua y de alterna, de FV-MC-02 (partes I y II); el rendimiento y el recorte por límite de potencia, de FV-MC-02 (selección de equipos). Las pérdidas por suciedad y desajuste son criterios de proyecto.
+
+#### Incertidumbre
+
+Las componentes se combinan de forma cuadrática:
+
+$$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
+
+| **Componente** | **Incertidumbre [%]** |
+|---|:---:|
+| Recurso solar (base @@DATABASE@@) | @@SIG_IRRADIANCE@@ |
+| Modelo de transposición y de módulo | @@SIG_MODEL@@ |
+| Pérdidas supuestas | @@SIG_LOSSES@@ |
+| Variabilidad interanual | @@SIG_YEAR@@ |
+| **Total** | **@@SIGMA@@** |
+
+#### Degradación
+
+$$ E(n) = E_0 \left[1 - d_1 - d_{anual}\,(n - 1)\right] $$
+
+siendo $E_0$ la producción P50 antes de la degradación, $d_1$ la degradación del primer año y $d_{anual}$ la de cada año siguiente.

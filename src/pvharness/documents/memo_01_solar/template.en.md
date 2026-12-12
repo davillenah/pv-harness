@@ -5,7 +5,7 @@ shading studies (SH_, SW_) and the plane losses of the production module (EY_). 
 installation is replaced by its absent text. The template holds no project data, only markers.
 -->
 
-# 1. Purpose and scope
+# Purpose and scope
 
 This report sets the solar, thermal and geometric characterisation of the site. It is the meteorological and physical layout basis of the following stages of the engineering: the electrical design (PV-CR-02), the energy production (PV-CR-03) and the structural design (PV-CR-04). It covers:
 
@@ -14,7 +14,7 @@ This report sets the solar, thermal and geometric characterisation of the site. 
 3. the components of the irradiation, their transposition to the array plane and the optimisation of tilt and azimuth;
 4. the layout of the array, the spacing between rows and the analysis of shading and obstacles.
 
-# 2. Standards, sources and associated documents
+# Standards, sources and associated graphic documentation
 
 | **Reference** | **Application** |
 |---|---|
@@ -22,9 +22,9 @@ This report sets the solar, thermal and geometric characterisation of the site. 
 | IEC 61724-1 | Photovoltaic system performance: monitoring and indicators |
 | Meteorological database | @@SR_DATA_SOURCE@@ (@@SR_DATA_PERIOD@@) |
 
-# 3. Geographical and climatic characterisation of the site
+# Geographical and climatic characterisation of the site
 
-The site, its coordinates, the time zone and the altitude are detailed in section 4, together with the data source.
+The site, its coordinates, the time zone and the altitude are detailed in the data source and design basis of the resource, further down in this chapter.
 
 @@SR_CLIMATE_TEXT@@
 
@@ -42,25 +42,25 @@ The site, its coordinates, the time zone and the altitude are detailed in sectio
 
 The maximum cell temperature is calculated in PV-CR-02 with the thermal model of the selected module.
 
-# 4. Data source and design basis of the resource
+## Data source and design basis of the resource
 
 @@SR_DATA@@
 
-# 5. Calculation methodology of the solar resource
+# Monthly characterisation of the solar resource
+
+## Calculation methodology of the solar resource
 
 @@SR_METHOD@@
-
-# 6. Solar geometry, transposition and orientation
-
-@@SR_DEVELOPMENT@@
-
-# 7. Monthly characterisation of the solar resource
 
 @@SR_RESULTS@@
 
 @@EY_RESOURCE@@
 
-# 8. Surface planes
+# Solar geometry, azimuth compass and irradiation disc
+
+@@SR_DEVELOPMENT@@
+
+## Surface planes
 
 @@SP_METHOD@@
 
@@ -68,7 +68,7 @@ The maximum cell temperature is calculated in PV-CR-02 with the thermal model of
 
 @@SP_RESULTS@@
 
-# 9. Array layout and spacing between rows
+# Array layout and spacing between rows
 
 @@AL_METHOD@@
 
@@ -82,7 +82,7 @@ The maximum cell temperature is calculated in PV-CR-02 with the thermal model of
 
 @@TG_RESULTS@@
 
-# 10. Horizon, obstacles and shading
+# Horizon and nearby shading analysis
 
 @@SH_METHOD@@
 
@@ -96,11 +96,11 @@ The maximum cell temperature is calculated in PV-CR-02 with the thermal model of
 
 @@EY_PLANE@@
 
-# 11. Resource uncertainty and reference yield
+# Solar resource uncertainty and base yield
 
 The adopted uncertainty of the solar resource is **@@EY_SIG_IRRADIANCE@@ %**, combined in PV-CR-03 with those of the model, the losses and the year-to-year variability. The reference yield of the array plane, according to IEC 61724-1, is $Y_r$ = **@@EY_MEMO_YR@@ kWh/kWp·year**.
 
-# 12. Table of closed outputs to PV-CR-02, PV-CR-03 and PV-CR-04
+# Table of closed outputs to PV-CR-02, PV-CR-03 and PV-CR-04
 
 | **Closed output** | **Adopted value** | **Destination document** |
 |---|---|---|
@@ -111,7 +111,7 @@ The adopted uncertainty of the solar resource is **@@EY_SIG_IRRADIANCE@@ %**, co
 | Solar resource uncertainty ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | PV-CR-03 |
 | Mounting geometry ($\beta$ / $\gamma$ / altitude $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | PV-CR-04 |
 
-# 13. Conclusions
+# Conclusions
 
 @@SR_CONCLUSIONS@@
 
@@ -123,7 +123,7 @@ The adopted uncertainty of the solar resource is **@@EY_SIG_IRRADIANCE@@ %**, co
 
 @@SW_CONCLUSIONS@@
 
-# 14. References
+# References
 
 @@SR_REFERENCES@@
 

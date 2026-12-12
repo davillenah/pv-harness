@@ -119,5 +119,46 @@ class LeapfrogParametersTest(unittest.TestCase):
                         self.assertNotIn("@@", text)
 
 
+
+class ReferenceChaptersTest(unittest.TestCase):
+    """The three memos follow the chapters of the reference memos (FV-MC-01 to 03), in both languages."""
+
+    CHAPTERS = {
+        "memo_01_solar": {"es": ("Objeto y alcance", "Normativa, fuentes y documentación gráfica asociada",
+                                  "Caracterización geográfica y climática del emplazamiento",
+                                  "Caracterización mensual del recurso solar",
+                                  "Geometría solar, brújula de acimut y disco de irradiación",
+                                  "Implantación del generador y separación entre filas",
+                                  "Análisis de horizonte y sombras cercanas",
+                                  "Incertidumbre solarimétrica y rendimiento base")},
+        "memo_02_electrical": {"es": ("Objeto y alcance", "Normativa y planos eléctricos asociados", "Datos de entrada",
+                                       "Selección de equipamiento", "Ingeniería de corriente continua",
+                                       "Ingeniería de corriente alterna y acoplamiento",
+                                       "Cortocircuito, canalizaciones, puesta a tierra y comunicaciones")},
+        "memo_03_yield": {"es": ("Objeto y alcance", "Normativa y documentación asociada", "Datos de entrada",
+                                  "Producción energética del primer año",
+                                  "Indicadores de rendimiento y balance mensual")},
+    }
+
+    def test_the_chapters_come_in_the_order_of_the_reference(self):
+        import re
+        from pathlib import Path
+        base = Path(__file__).resolve().parents[2] / "src" / "pvharness" / "documents"
+        for memo, languages in self.CHAPTERS.items():
+            for code, expected in languages.items():
+                text = (base / memo / f"template.{code}.md").read_text(encoding="utf-8")
+                found = tuple(t for t in re.findall(r"^# (.+?)\s*$", text, re.M) if t in expected)
+                with self.subTest(memo=memo, language=code):
+                    self.assertEqual(found, expected)
+
+    def test_the_methodology_is_an_annex(self):
+        from pathlib import Path
+        base = Path(__file__).resolve().parents[2] / "src" / "pvharness" / "documents"
+        for memo in ("memo_02_electrical", "memo_03_yield"):
+            text = (base / memo / "template.es.md").read_text(encoding="utf-8")
+            self.assertIn("## Anexo D - ", text)
+            self.assertNotIn("# Metodología", text.replace("## Anexo D", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

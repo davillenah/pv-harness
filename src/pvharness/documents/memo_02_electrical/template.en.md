@@ -4,7 +4,7 @@ markers of the integrated electrical design, of the module selection (MS_) and o
 The template holds no project data, only markers.
 -->
 
-# Introduction
+# Purpose and scope
 
 ## Purpose
 
@@ -38,13 +38,13 @@ The report covers the electrical system from the modules to the connection point
 
 These analyses are developed in specific complementary reports.
 
-# Reference standards
+# Standards and associated electrical drawings
 
 | **Standard** | **Application** |
 |---|---|
 @@CLAUSE_ED_STANDARDS@@
 
-# Design data
+# Input data
 
 The starting data come from the adopted module (PV-CR-02), its layout on the structure (PV-CR-01), the design conditions of the site and the candidate equipment.
 
@@ -80,132 +80,7 @@ The starting data come from the adopted module (PV-CR-02), its layout on the str
 | Rated residual operating current | @@PE_RCD_MA@@ mA |
 | Conventional touch voltage limit | @@PE_TOUCH_V@@ V |
 
-# General calculation methodology
-
-The electrical design is not obtained from the total power of the array but from the compatibility of each link with the next: the array with the inverter, each string with the input it connects to, each conductor with the current it carries and with its protection, each protection with the fault current it must interrupt, and each exposed part with the device that disconnects it on a fault.
-
-## Purpose of the methodology
-
-The methodology compares alternative inverter configurations by the relation between DC and AC power, the maximum PV input and the annual energy clipping, and adopts the one that best meets the project requirements; it then determines the number of modules per string that respects the voltage and current limits of the inverter, sizes the DC and AC conductors and protections that correspond to that configuration, and defines the protection of people according to the earthing arrangement.
-
-## General sequence
-
-The calculation sequence of each part is the following:
-
-![Calculation sequence of the inverter selection](./assets/inverter_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figure 1. Calculation sequence of the inverter selection.
-:::
-
-@@CLAUSE_INV_SEQUENCE@@
-
-![Calculation sequence of the DC electrical design](./assets/dc_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figure 2. Calculation sequence of the DC electrical design.
-:::
-
-![Calculation sequence of the AC electrical design](./assets/ac_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figure 3. Calculation sequence of the AC electrical design.
-:::
-
-Each stage uses the results of the previous one: the adopted inverter sets the input limits; the number of modules per string defines the voltage and current per input, which determine the DC cross-section and protections; the output current of the inverters sizes the AC feeders and their protections; the short-circuit current sets the breaking capacity; and the earthing arrangement defines how people are protected.
-
-## Variables used
-
-| **Symbol** | **Description** | **Unit** |
-|---|---|---|
-| $P_{DC}$, $P_{AC}$ | Array power at STC and rated AC power | kWp, kW |
-| $r$ | DC/AC ratio | - |
-| $G_T$ | Irradiance on the array plane | W/m² |
-| $T_c$ | Cell temperature | °C |
-| $k_{DC}$ | DC loss factor | - |
-| $\eta$ | European efficiency of the inverter | - |
-| $\gamma$, $\gamma_{V_{oc}}$ | Power and voltage temperature coefficients | %/°C |
-| $n$ | Modules per string | - |
-| $V_{oc}$, $V_{mp}$ | Open-circuit and maximum power voltage | V |
-| $I_{sc}$, $I_{mp}$ | Short-circuit and maximum power current | A |
-| $\rho$ | Copper resistivity at @@DC_CONDUCTOR_TEMP@@ °C | Ω·mm²/m |
-| $L$ | Circuit length | m |
-| $S$ | Conductor cross-section | mm² |
-| $\Delta V$ | Voltage drop | V, % |
-| $I_b$ | AC design current | A |
-| $I_n$ | Rated current of the protection | A |
-| $I_z$ | Current-carrying capacity of the conductor | A |
-| $I_2$ | Conventional operating current | A |
-| $R$ | AC conductor resistance at 90 °C | Ω/km |
-| $I_{cc}$ | Prospective short-circuit current | kA |
-| $I_{cu}$ | Ultimate breaking capacity of the circuit breaker | kA |
-| $k$ | Factor of the conductor material and insulation | A·s$^{1/2}$/mm² |
-| $R_A$ | Earth electrode resistance of exposed conductive parts | Ω |
-| $I_{\Delta n}$ | Rated residual operating current | A |
-| $U_L$ | Conventional touch voltage limit | V |
-| $N_g$ | Ground flash density | 1/(km²·year) |
-| $R_1$, $R_T$ | Risk of loss of human life and tolerable risk | 1/year |
-
-## Models and criteria adopted
-
-| **Model / criterion** | **Application** |
-|---|---|
-| DC/AC ratio | Inverter sizing |
-| Hourly profile of the mean day | Estimate of power clipping |
-| Temperature correction of voltage | Module voltage when cold and hot |
-| $I_b \leq I_n \leq I_z$ | Coordination between AC protection and conductor |
-| $I_{cu} \geq I_{cc}$ | Breaking capacity of the protections |
-| Earthing arrangement | Device of protection against indirect contact |
-| Lightning risk assessment | Need for protection against lightning |
-@@CLAUSE_INV_METHOD@@
-
-The hourly profile is obtained with the transposition model of report PV-CR-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection. The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
-
-## Formulation
-
-### DC/AC ratio and power clipping
-
-$$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
-
-It is also verified that $P_{DC,STC} \leq P_{DC,max}$ of the inverter. The mean hourly profile of each month is estimated (tilt @@INV_TILT@@°, azimuth @@INV_AZIMUTH@@°); the DC power in each hour is
-
-$$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
-
-with $k_{DC} = @@INV_K_DC@@$ (soiling, mismatch, DC cables and other losses, according to the project criterion) and an inverter efficiency of @@INV_EFFICIENCY@@ %. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so the case with irradiance @@INV_BOOST_PCT@@ % higher is presented as a sensitivity: it is not an upper bound of the clipping at the peaks.
-
-### String length
-
-Maximum by voltage (cold condition) and minimum by the operating range (hot condition):
-
-$$ n_{max} \leq \frac{V_{dc,max}}{V_{oc,cold}} \qquad n_{max} \leq \frac{V_{MPPT,max}}{V_{mp,cold}} \qquad n_{min} \geq \frac{V_{MPPT,full\ load,min}}{V_{mp,hot}} $$
-
-### DC conductors
-
-$$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{design} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
-
-where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ at @@DC_CONDUCTOR_TEMP@@ °C, obtained from its value at 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, with $\rho_T = \rho_{20}\,(234.5 + T)/(234.5 + 20)$ (IEC 60228, copper).
-
-### AC feeders
-
-The design current $I_b$ is the maximum AC current of the inverter. Coordination between protection and conductor:
-
-$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1.45\,I_z $$
-
-@@AC_DROP_TITLE@@:
-
-$$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
-
-### Short circuit
-
-The breaking capacity of each circuit breaker must be at least the prospective short-circuit current at its point of installation, and the let-through energy must not exceed what the conductor withstands:
-
-$$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
-
-### Earthing
-
-In the TT arrangement the earth electrode resistance of the exposed conductive parts must satisfy $R_A \leq U_L / I_{\Delta n}$. The other arrangements do not use this criterion: the report states what must be verified instead.
-
-# Calculation
+# Equipment selection
 
 ## Evaluation and selection of the main equipment
 
@@ -304,13 +179,13 @@ The annual clipping loss comes from mean-day profiles, which do not contain the 
 | AC system | - | @@AC_GRID@@ | - |
 | Rated / maximum output current | $I_{AC,nom}$ / $I_{AC,max}$ | @@AC_I_NOM@@ / @@AC_I_MAX@@ | A |
 
-## Part I. Direct current engineering
+# Direct current engineering
 
-### Temperature correction of the module voltages
+## Temperature correction of the module voltages
 
 Temperature-corrected values: $V_{oc}$ at @@DC_T_MIN@@ °C = @@DC_VOC_COLD@@ V; $V_{mp}$ at @@DC_T_MIN@@ °C = @@DC_VMP_COLD@@ V; $V_{mp}$ with cell at @@DC_T_CELL@@ °C = @@DC_VMP_HOT@@ V.
 
-### Bounds of the number of modules in series
+## Bounds of the number of modules in series
 
 | **Verification** | **Result** |
 |---|---|
@@ -329,7 +204,7 @@ Figure 5. String voltage against the operating window of the inverter.
 
 @@DC_WINDOW_COMMENT@@
 
-### Electrical verification of the strings
+## Electrical verification of the strings
 
 The modules are numbered 1 to @@DC_N@@ along the @@DC_STRUCTURE_LENGTH@@ m of the structure, with a pitch of @@DC_PITCH@@ m. @@DC_INVERTER_PLACEMENT@@
 
@@ -347,13 +222,13 @@ The strings are numbered along the structure and run towards the inverters, at @
 
 @@DC_WIRING@@
 
-### Currents per MPPT
+## Currents per MPPT
 
 @@DC_TABLE_MPPT@@
 
 @@DC_MPPT_COMMENT@@
 
-### Sizing of the DC cables
+## Sizing of the DC cables
 
 Tinned copper solar conductor, double insulation, weather and UV resistant, for 1.5 kV DC (type H1Z2Z2-K according to EN 50618).
 
@@ -367,7 +242,7 @@ Tinned copper solar conductor, double insulation, weather and UV resistant, for 
 Figure 7. Voltage drop of each string with @@DC_SECTION@@ mm² cable.
 :::
 
-### DC protections
+## DC protections
 
 | **Element** | **Criterion** |
 |---|---|
@@ -377,9 +252,9 @@ Figure 7. Voltage drop of each string with @@DC_SECTION@@ mm² cable.
 | Connectors | Compatible MC4 type, same brand and model in each pair, with the current and rated voltage of the conductor |
 | Identification | Each string labelled with polarity, number and voltage at both ends |
 
-## Part II. Alternating current engineering and coupling
+# Alternating current engineering and coupling
 
-### DC/AC oversizing ratio
+## DC/AC oversizing ratio
 
 | **Parameter** | **Value** |
 |---|---|
@@ -402,7 +277,7 @@ Figure 8. Mean-day DC power in December and June against the inverter capacity.
 
 @@INV_PEAK_COMMENT@@
 
-### Sizing of the evacuation conductor
+## Sizing of the evacuation conductor
 
 | **Verification** | **Result** |
 |---|---|
@@ -424,7 +299,7 @@ Figure 9. Voltage drop of the @@AC_SECTION@@ mm² feeder with @@AC_I_MAX@@ A acc
 
 @@AC_FEEDER_COMMENT@@
 
-### Protections in the generation switchboard
+## Protections in the generation switchboard
 
 @@AC_BOARD_CONNECTION@@
 
@@ -436,7 +311,9 @@ Figure 10. @@CLAUSE_AC_DIAGRAM@@.
 
 @@CLAUSE_AC_NOTE@@
 
-## Part III. Short-circuit verification and selectivity of the protections
+# Short-circuit, raceways, earthing and communications
+
+## Short-circuit verification and selectivity of the protections
 
 ### Prospective short-circuit current
 
@@ -450,7 +327,7 @@ The upstream protective device of the switchboard has a breaking capacity of @@A
 
 @@OPEN_SELECTIVITY@@
 
-## Part IV. Sizing of the raceways
+## Sizing of the raceways
 
 ### Cable routing
 
@@ -460,7 +337,7 @@ The feeders run in metal cable tray from the inverters at +@@AC_INVERTER_HEIGHT@
 
 @@OPEN_RACEWAYS@@
 
-## Part V. Earthing and protection against lightning
+## Earthing and protection against lightning
 
 @@PE_CLAUSE_EARTH_INTRO@@
 
@@ -485,7 +362,7 @@ The protection against indirect contact depends on the earthing arrangement (@@P
 
 @@OPEN_LIGHTNING@@
 
-## Part VI. Communications, monitoring and export control
+## Communications, monitoring and export control
 
 ### Metering and export control
 
@@ -637,3 +514,128 @@ The inverter location and the string lengths will be confirmed when the position
 | $I_b$, $I_n$, $I_z$ | Design, protection and conductor currents | A |
 | $I_{cc}$, $I_{cu}$ | Short-circuit current and breaking capacity | kA |
 | $R_A$ | Earth electrode resistance | Ω |
+
+## Annex D - General calculation methodology
+
+The electrical design is not obtained from the total power of the array but from the compatibility of each link with the next: the array with the inverter, each string with the input it connects to, each conductor with the current it carries and with its protection, each protection with the fault current it must interrupt, and each exposed part with the device that disconnects it on a fault.
+
+### Purpose of the methodology
+
+The methodology compares alternative inverter configurations by the relation between DC and AC power, the maximum PV input and the annual energy clipping, and adopts the one that best meets the project requirements; it then determines the number of modules per string that respects the voltage and current limits of the inverter, sizes the DC and AC conductors and protections that correspond to that configuration, and defines the protection of people according to the earthing arrangement.
+
+### General sequence
+
+The calculation sequence of each part is the following:
+
+![Calculation sequence of the inverter selection](./assets/inverter_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figure 1. Calculation sequence of the inverter selection.
+:::
+
+@@CLAUSE_INV_SEQUENCE@@
+
+![Calculation sequence of the DC electrical design](./assets/dc_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figure 2. Calculation sequence of the DC electrical design.
+:::
+
+![Calculation sequence of the AC electrical design](./assets/ac_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figure 3. Calculation sequence of the AC electrical design.
+:::
+
+Each stage uses the results of the previous one: the adopted inverter sets the input limits; the number of modules per string defines the voltage and current per input, which determine the DC cross-section and protections; the output current of the inverters sizes the AC feeders and their protections; the short-circuit current sets the breaking capacity; and the earthing arrangement defines how people are protected.
+
+### Variables used
+
+| **Symbol** | **Description** | **Unit** |
+|---|---|---|
+| $P_{DC}$, $P_{AC}$ | Array power at STC and rated AC power | kWp, kW |
+| $r$ | DC/AC ratio | - |
+| $G_T$ | Irradiance on the array plane | W/m² |
+| $T_c$ | Cell temperature | °C |
+| $k_{DC}$ | DC loss factor | - |
+| $\eta$ | European efficiency of the inverter | - |
+| $\gamma$, $\gamma_{V_{oc}}$ | Power and voltage temperature coefficients | %/°C |
+| $n$ | Modules per string | - |
+| $V_{oc}$, $V_{mp}$ | Open-circuit and maximum power voltage | V |
+| $I_{sc}$, $I_{mp}$ | Short-circuit and maximum power current | A |
+| $\rho$ | Copper resistivity at @@DC_CONDUCTOR_TEMP@@ °C | Ω·mm²/m |
+| $L$ | Circuit length | m |
+| $S$ | Conductor cross-section | mm² |
+| $\Delta V$ | Voltage drop | V, % |
+| $I_b$ | AC design current | A |
+| $I_n$ | Rated current of the protection | A |
+| $I_z$ | Current-carrying capacity of the conductor | A |
+| $I_2$ | Conventional operating current | A |
+| $R$ | AC conductor resistance at 90 °C | Ω/km |
+| $I_{cc}$ | Prospective short-circuit current | kA |
+| $I_{cu}$ | Ultimate breaking capacity of the circuit breaker | kA |
+| $k$ | Factor of the conductor material and insulation | A·s$^{1/2}$/mm² |
+| $R_A$ | Earth electrode resistance of exposed conductive parts | Ω |
+| $I_{\Delta n}$ | Rated residual operating current | A |
+| $U_L$ | Conventional touch voltage limit | V |
+| $N_g$ | Ground flash density | 1/(km²·year) |
+| $R_1$, $R_T$ | Risk of loss of human life and tolerable risk | 1/year |
+
+### Models and criteria adopted
+
+| **Model / criterion** | **Application** |
+|---|---|
+| DC/AC ratio | Inverter sizing |
+| Hourly profile of the mean day | Estimate of power clipping |
+| Temperature correction of voltage | Module voltage when cold and hot |
+| $I_b \leq I_n \leq I_z$ | Coordination between AC protection and conductor |
+| $I_{cu} \geq I_{cc}$ | Breaking capacity of the protections |
+| Earthing arrangement | Device of protection against indirect contact |
+| Lightning risk assessment | Need for protection against lightning |
+@@CLAUSE_INV_METHOD@@
+
+The hourly profile is obtained with the transposition model of report PV-CR-01 and complemented with a case of instantaneous irradiance @@INV_BOOST_PCT@@ % higher, which represents the effect of cloud reflection. The voltage checks adopt the most unfavourable temperatures of each case, and the AC voltage drop limit of @@AC_DV_LIMIT@@ % secures the system performance.
+
+### Formulation
+
+#### DC/AC ratio and power clipping
+
+$$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
+
+It is also verified that $P_{DC,STC} \leq P_{DC,max}$ of the inverter. The mean hourly profile of each month is estimated (tilt @@INV_TILT@@°, azimuth @@INV_AZIMUTH@@°); the DC power in each hour is
+
+$$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
+
+with $k_{DC} = @@INV_K_DC@@$ (soiling, mismatch, DC cables and other losses, according to the project criterion) and an inverter efficiency of @@INV_EFFICIENCY@@ %. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so the case with irradiance @@INV_BOOST_PCT@@ % higher is presented as a sensitivity: it is not an upper bound of the clipping at the peaks.
+
+#### String length
+
+Maximum by voltage (cold condition) and minimum by the operating range (hot condition):
+
+$$ n_{max} \leq \frac{V_{dc,max}}{V_{oc,cold}} \qquad n_{max} \leq \frac{V_{MPPT,max}}{V_{mp,cold}} \qquad n_{min} \geq \frac{V_{MPPT,full\ load,min}}{V_{mp,hot}} $$
+
+#### DC conductors
+
+$$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{design} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
+
+where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ at @@DC_CONDUCTOR_TEMP@@ °C, obtained from its value at 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, with $\rho_T = \rho_{20}\,(234.5 + T)/(234.5 + 20)$ (IEC 60228, copper).
+
+#### AC feeders
+
+The design current $I_b$ is the maximum AC current of the inverter. Coordination between protection and conductor:
+
+$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1.45\,I_z $$
+
+@@AC_DROP_TITLE@@:
+
+$$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
+
+#### Short circuit
+
+The breaking capacity of each circuit breaker must be at least the prospective short-circuit current at its point of installation, and the let-through energy must not exceed what the conductor withstands:
+
+$$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
+
+#### Earthing
+
+In the TT arrangement the earth electrode resistance of the exposed conductive parts must satisfy $R_A \leq U_L / I_{\Delta n}$. The other arrangements do not use this criterion: the report states what must be verified instead.

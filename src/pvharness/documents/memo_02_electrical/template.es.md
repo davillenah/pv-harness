@@ -4,7 +4,7 @@ marcadores del diseño eléctrico integral, de la selección de módulos (MS_) y
 La plantilla no contiene datos del proyecto, solo marcadores.
 -->
 
-# Introducción
+# Objeto y alcance
 
 ## Objeto
 
@@ -38,13 +38,13 @@ La memoria abarca el sistema eléctrico desde los módulos hasta el punto de con
 
 Los análisis anteriores se desarrollan en memorias complementarias específicas.
 
-# Normativa de referencia
+# Normativa y planos eléctricos asociados
 
 | **Norma** | **Aplicación** |
 |---|---|
 @@CLAUSE_ED_STANDARDS@@
 
-# Datos de diseño
+# Datos de entrada
 
 Los datos de partida provienen del módulo adoptado (FV-MC-02), de su implantación sobre la estructura (FV-MC-01), de las condiciones de diseño del sitio y de los equipos candidatos.
 
@@ -80,132 +80,7 @@ Los datos de partida provienen del módulo adoptado (FV-MC-02), de su implantaci
 | Corriente diferencial nominal | @@PE_RCD_MA@@ mA |
 | Tensión de contacto límite convencional | @@PE_TOUCH_V@@ V |
 
-# Metodología general de cálculo
-
-El diseño eléctrico no se obtiene de la potencia total del generador, sino de la compatibilidad de cada eslabón con el siguiente: el generador con el inversor, cada string con la entrada a la que se conecta, cada conductor con la corriente que transporta y con su protección, cada protección con la corriente de falla que debe interrumpir, y cada masa con el dispositivo que la desconecta ante una falla.
-
-## Objetivo de la metodología
-
-La metodología compara configuraciones alternativas de inversores según la relación entre potencia continua y alterna, el máximo de entrada fotovoltaica y el recorte anual de energía, y adopta la que mejor responde a los requerimientos del proyecto; determina luego el número de módulos por string que respeta los límites de tensión y de corriente del inversor, dimensiona los conductores y protecciones de continua y de alterna que corresponden a esa configuración, y define la protección de las personas según el esquema de conexión a tierra.
-
-## Secuencia general
-
-La secuencia de cálculo de cada parte es la siguiente:
-
-![Secuencia de cálculo de la selección de los inversores](./assets/inverter_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figura 1. Secuencia de cálculo de la selección de los inversores.
-:::
-
-@@CLAUSE_INV_SEQUENCE@@
-
-![Secuencia de cálculo del diseño eléctrico de corriente continua](./assets/dc_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figura 2. Secuencia de cálculo del diseño eléctrico de corriente continua.
-:::
-
-![Secuencia de cálculo del diseño eléctrico de corriente alterna](./assets/ac_sequence.png){ width=100% }
-
-::: {custom-style="Anexo"}
-Figura 3. Secuencia de cálculo del diseño eléctrico de corriente alterna.
-:::
-
-Cada etapa utiliza los resultados de la anterior: el inversor adoptado fija los límites de entrada; el número de módulos por string define la tensión y la corriente por entrada, que determinan la sección y las protecciones de continua; la corriente de salida de los inversores dimensiona los alimentadores de alterna y sus protecciones; la corriente de cortocircuito fija el poder de corte; y el esquema de conexión a tierra define cómo se protegen las personas.
-
-## Variables empleadas
-
-| **Símbolo** | **Descripción** | **Unidad** |
-|---|---|---|
-| $P_{DC}$, $P_{AC}$ | Potencia del generador en STC y potencia nominal de alterna | kWp, kW |
-| $r$ | Relación DC/AC | - |
-| $G_T$ | Irradiancia en el plano del generador | W/m² |
-| $T_c$ | Temperatura de celda | °C |
-| $k_{DC}$ | Factor de pérdidas de continua | - |
-| $\eta$ | Rendimiento europeo del inversor | - |
-| $\gamma$, $\gamma_{V_{oc}}$ | Coeficientes de temperatura de la potencia y de la tensión | %/°C |
-| $n$ | Módulos por string | - |
-| $V_{oc}$, $V_{mp}$ | Tensión de circuito abierto y de máxima potencia | V |
-| $I_{sc}$, $I_{mp}$ | Corriente de cortocircuito y de máxima potencia | A |
-| $\rho$ | Resistividad del cobre a @@DC_CONDUCTOR_TEMP@@ °C | Ω·mm²/m |
-| $L$ | Longitud del circuito | m |
-| $S$ | Sección del conductor | mm² |
-| $\Delta V$ | Caída de tensión | V, % |
-| $I_b$ | Corriente de proyecto de alterna | A |
-| $I_n$ | Corriente nominal de la protección | A |
-| $I_z$ | Capacidad de corriente del conductor | A |
-| $I_2$ | Corriente de funcionamiento convencional | A |
-| $R$ | Resistencia del conductor de alterna a 90 °C | Ω/km |
-| $I_{cc}$ | Corriente de cortocircuito presunta | kA |
-| $I_{cu}$ | Poder de corte último del interruptor | kA |
-| $k$ | Factor del material y la aislación del conductor | A·s$^{1/2}$/mm² |
-| $R_A$ | Resistencia de puesta a tierra de las masas | Ω |
-| $I_{\Delta n}$ | Corriente diferencial nominal | A |
-| $U_L$ | Tensión de contacto límite convencional | V |
-| $N_g$ | Densidad de descargas a tierra | 1/(km²·año) |
-| $R_1$, $R_T$ | Riesgo de pérdida de vidas humanas y riesgo tolerable | 1/año |
-
-## Modelos y criterios adoptados
-
-| **Modelo / criterio** | **Aplicación** |
-|---|---|
-| Relación DC/AC | Dimensionamiento del inversor |
-| Perfil horario del día medio | Estimación del recorte de potencia |
-| Corrección de tensión por temperatura | Tensión del módulo en frío y en calor |
-| $I_b \leq I_n \leq I_z$ | Coordinación entre protección y conductor de alterna |
-| $I_{cu} \geq I_{cc}$ | Poder de corte de las protecciones |
-| Esquema de conexión a tierra | Dispositivo de protección contra contactos indirectos |
-| Evaluación del riesgo por rayo | Necesidad de protección contra el rayo |
-@@CLAUSE_INV_METHOD@@
-
-El perfil horario se obtiene con el modelo de transposición de la memoria FV-MC-01 y se complementa con un caso de irradiancia instantánea @@INV_BOOST_PCT@@ % mayor, que representa el efecto de reflexión de nubes. Las verificaciones de tensión adoptan las temperaturas más desfavorables de cada caso, y el límite de caída de tensión de alterna del @@AC_DV_LIMIT@@ % asegura el rendimiento del sistema.
-
-## Formulación de los cálculos
-
-### Relación DC/AC y recorte de potencia
-
-$$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
-
-Se verifica además que $P_{DC,STC} \leq P_{DC,máx}$ del inversor. Se estima el perfil horario medio de cada mes (inclinación de @@INV_TILT@@°, acimut de @@INV_AZIMUTH@@°); la potencia continua en cada hora es
-
-$$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
-
-con $k_{DC} = @@INV_K_DC@@$ (suciedad, desajuste, cables de continua y otras pérdidas, de acuerdo con el criterio de proyecto) y un rendimiento del inversor de @@INV_EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que el caso con irradiancia @@INV_BOOST_PCT@@ % mayor se presenta como sensibilidad: no es una cota superior del recorte en los picos.
-
-### Longitud del string
-
-Máximo por tensión (condición de frío) y mínimo por el rango de operación (condición de calor):
-
-$$ n_{máx} \leq \frac{V_{dc,máx}}{V_{oc,frío}} \qquad n_{máx} \leq \frac{V_{MPPT,máx}}{V_{mp,frío}} \qquad n_{mín} \geq \frac{V_{MPPT,plena\ carga,mín}}{V_{mp,caliente}} $$
-
-### Conductores de continua
-
-$$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{diseño} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
-
-siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ a @@DC_CONDUCTOR_TEMP@@ °C, obtenida de su valor a 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, con $\rho_T = \rho_{20}\,(234{,}5 + T)/(234{,}5 + 20)$ (IEC 60228, cobre).
-
-### Alimentadores de alterna
-
-La corriente de proyecto $I_b$ es la corriente máxima de alterna del inversor. Coordinación entre protección y conductor:
-
-$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1{,}45\,I_z $$
-
-@@AC_DROP_TITLE@@:
-
-$$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
-
-### Cortocircuito
-
-El poder de corte de cada interruptor debe ser al menos la corriente de cortocircuito presunta en su punto de instalación, y la energía específica que deja pasar no debe superar la que soporta el conductor:
-
-$$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
-
-### Puesta a tierra
-
-En el esquema TT la resistencia de puesta a tierra de las masas debe cumplir $R_A \leq U_L / I_{\Delta n}$. Los demás esquemas no usan este criterio: la memoria indica en su lugar lo que debe verificarse.
-
-# Desarrollo del cálculo
+# Selección de equipamiento
 
 ## Evaluación y selección del equipamiento principal
 
@@ -304,13 +179,13 @@ La pérdida anual por recorte proviene de perfiles del día medio, que no contie
 | Sistema de alterna | - | @@AC_GRID@@ | - |
 | Corriente nominal / máxima de salida | $I_{AC,nom}$ / $I_{AC,máx}$ | @@AC_I_NOM@@ / @@AC_I_MAX@@ | A |
 
-## Parte I. Ingeniería de corriente continua
+# Ingeniería de corriente continua
 
-### Corrección de tensiones del módulo por temperatura
+## Corrección de tensiones del módulo por temperatura
 
 Valores corregidos por temperatura: $V_{oc}$ a @@DC_T_MIN@@ °C = @@DC_VOC_COLD@@ V; $V_{mp}$ a @@DC_T_MIN@@ °C = @@DC_VMP_COLD@@ V; $V_{mp}$ con celda a @@DC_T_CELL@@ °C = @@DC_VMP_HOT@@ V.
 
-### Acotación del número de módulos en serie
+## Acotación del número de módulos en serie
 
 | **Verificación** | **Resultado** |
 |---|---|
@@ -329,7 +204,7 @@ Figura 5. Tensión del string frente a la ventana de operación del inversor.
 
 @@DC_WINDOW_COMMENT@@
 
-### Verificación eléctrica de los strings
+## Verificación eléctrica de los strings
 
 Los módulos se numeran del 1 al @@DC_N@@ a lo largo de los @@DC_STRUCTURE_LENGTH@@ m de la estructura, con un paso de @@DC_PITCH@@ m. @@DC_INVERTER_PLACEMENT@@
 
@@ -347,13 +222,13 @@ Los strings se numeran a lo largo de la estructura y se conducen hacia los inver
 
 @@DC_WIRING@@
 
-### Corrientes por MPPT
+## Corrientes por MPPT
 
 @@DC_TABLE_MPPT@@
 
 @@DC_MPPT_COMMENT@@
 
-### Dimensionamiento de cables de continua
+## Dimensionamiento de cables de continua
 
 Conductor solar de cobre estañado, doble aislación, con resistencia a la intemperie y a los rayos UV, para 1,5 kV CC (tipo H1Z2Z2-K según EN 50618).
 
@@ -367,7 +242,7 @@ Conductor solar de cobre estañado, doble aislación, con resistencia a la intem
 Figura 7. Caída de tensión de cada string con cable de @@DC_SECTION@@ mm².
 :::
 
-### Protecciones de continua
+## Protecciones de continua
 
 | **Elemento** | **Criterio** |
 |---|---|
@@ -377,9 +252,9 @@ Figura 7. Caída de tensión de cada string con cable de @@DC_SECTION@@ mm².
 | Conectores | Tipo MC4 compatible, de la misma marca y modelo en cada par, con la corriente y la tensión nominales del conductor |
 | Identificación | Cada string con etiqueta de polaridad, número y tensión en ambos extremos |
 
-## Parte II. Ingeniería de corriente alterna y acoplamiento
+# Ingeniería de corriente alterna y acoplamiento
 
-### Relación de sobredimensionamiento DC/AC
+## Relación de sobredimensionamiento DC/AC
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -402,7 +277,7 @@ Figura 8. Potencia de continua del día medio de diciembre y de junio frente a l
 
 @@INV_PEAK_COMMENT@@
 
-### Dimensionamiento del conductor de evacuación
+## Dimensionamiento del conductor de evacuación
 
 | **Verificación** | **Resultado** |
 |---|---|
@@ -424,7 +299,7 @@ Figura 9. Caída de tensión del alimentador de @@AC_SECTION@@ mm² con @@AC_I_M
 
 @@AC_FEEDER_COMMENT@@
 
-### Protecciones en el tablero de generación
+## Protecciones en el tablero de generación
 
 @@AC_BOARD_CONNECTION@@
 
@@ -436,7 +311,9 @@ Figura 10. @@CLAUSE_AC_DIAGRAM@@.
 
 @@CLAUSE_AC_NOTE@@
 
-## Parte III. Verificación de cortocircuito y selectividad de protecciones
+# Cortocircuito, canalizaciones, puesta a tierra y comunicaciones
+
+## Verificación de cortocircuito y selectividad de protecciones
 
 ### Corriente de cortocircuito presunta
 
@@ -450,7 +327,7 @@ El dispositivo de protección de cabecera del tablero tiene un poder de corte de
 
 @@OPEN_SELECTIVITY@@
 
-## Parte IV. Dimensionamiento de canalizaciones
+## Dimensionamiento de canalizaciones
 
 ### Tendido
 
@@ -460,7 +337,7 @@ Los alimentadores van en bandeja metálica desde los inversores a +@@AC_INVERTER
 
 @@OPEN_RACEWAYS@@
 
-## Parte V. Puesta a tierra y protección contra el rayo
+## Puesta a tierra y protección contra el rayo
 
 @@PE_CLAUSE_EARTH_INTRO@@
 
@@ -485,7 +362,7 @@ La protección contra contactos indirectos depende del esquema de conexión a ti
 
 @@OPEN_LIGHTNING@@
 
-## Parte VI. Comunicaciones, monitoreo y control de inyección
+## Comunicaciones, monitoreo y control de inyección
 
 ### Medición y control de inyección
 
@@ -637,3 +514,128 @@ La ubicación de los inversores y las longitudes de los strings se confirmarán 
 | $I_b$, $I_n$, $I_z$ | Corrientes de proyecto, de la protección y del conductor | A |
 | $I_{cc}$, $I_{cu}$ | Corriente de cortocircuito y poder de corte | kA |
 | $R_A$ | Resistencia de puesta a tierra | Ω |
+
+## Anexo D - Metodología general de cálculo
+
+El diseño eléctrico no se obtiene de la potencia total del generador, sino de la compatibilidad de cada eslabón con el siguiente: el generador con el inversor, cada string con la entrada a la que se conecta, cada conductor con la corriente que transporta y con su protección, cada protección con la corriente de falla que debe interrumpir, y cada masa con el dispositivo que la desconecta ante una falla.
+
+### Objetivo de la metodología
+
+La metodología compara configuraciones alternativas de inversores según la relación entre potencia continua y alterna, el máximo de entrada fotovoltaica y el recorte anual de energía, y adopta la que mejor responde a los requerimientos del proyecto; determina luego el número de módulos por string que respeta los límites de tensión y de corriente del inversor, dimensiona los conductores y protecciones de continua y de alterna que corresponden a esa configuración, y define la protección de las personas según el esquema de conexión a tierra.
+
+### Secuencia general
+
+La secuencia de cálculo de cada parte es la siguiente:
+
+![Secuencia de cálculo de la selección de los inversores](./assets/inverter_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figura 1. Secuencia de cálculo de la selección de los inversores.
+:::
+
+@@CLAUSE_INV_SEQUENCE@@
+
+![Secuencia de cálculo del diseño eléctrico de corriente continua](./assets/dc_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figura 2. Secuencia de cálculo del diseño eléctrico de corriente continua.
+:::
+
+![Secuencia de cálculo del diseño eléctrico de corriente alterna](./assets/ac_sequence.png){ width=100% }
+
+::: {custom-style="Anexo"}
+Figura 3. Secuencia de cálculo del diseño eléctrico de corriente alterna.
+:::
+
+Cada etapa utiliza los resultados de la anterior: el inversor adoptado fija los límites de entrada; el número de módulos por string define la tensión y la corriente por entrada, que determinan la sección y las protecciones de continua; la corriente de salida de los inversores dimensiona los alimentadores de alterna y sus protecciones; la corriente de cortocircuito fija el poder de corte; y el esquema de conexión a tierra define cómo se protegen las personas.
+
+### Variables empleadas
+
+| **Símbolo** | **Descripción** | **Unidad** |
+|---|---|---|
+| $P_{DC}$, $P_{AC}$ | Potencia del generador en STC y potencia nominal de alterna | kWp, kW |
+| $r$ | Relación DC/AC | - |
+| $G_T$ | Irradiancia en el plano del generador | W/m² |
+| $T_c$ | Temperatura de celda | °C |
+| $k_{DC}$ | Factor de pérdidas de continua | - |
+| $\eta$ | Rendimiento europeo del inversor | - |
+| $\gamma$, $\gamma_{V_{oc}}$ | Coeficientes de temperatura de la potencia y de la tensión | %/°C |
+| $n$ | Módulos por string | - |
+| $V_{oc}$, $V_{mp}$ | Tensión de circuito abierto y de máxima potencia | V |
+| $I_{sc}$, $I_{mp}$ | Corriente de cortocircuito y de máxima potencia | A |
+| $\rho$ | Resistividad del cobre a @@DC_CONDUCTOR_TEMP@@ °C | Ω·mm²/m |
+| $L$ | Longitud del circuito | m |
+| $S$ | Sección del conductor | mm² |
+| $\Delta V$ | Caída de tensión | V, % |
+| $I_b$ | Corriente de proyecto de alterna | A |
+| $I_n$ | Corriente nominal de la protección | A |
+| $I_z$ | Capacidad de corriente del conductor | A |
+| $I_2$ | Corriente de funcionamiento convencional | A |
+| $R$ | Resistencia del conductor de alterna a 90 °C | Ω/km |
+| $I_{cc}$ | Corriente de cortocircuito presunta | kA |
+| $I_{cu}$ | Poder de corte último del interruptor | kA |
+| $k$ | Factor del material y la aislación del conductor | A·s$^{1/2}$/mm² |
+| $R_A$ | Resistencia de puesta a tierra de las masas | Ω |
+| $I_{\Delta n}$ | Corriente diferencial nominal | A |
+| $U_L$ | Tensión de contacto límite convencional | V |
+| $N_g$ | Densidad de descargas a tierra | 1/(km²·año) |
+| $R_1$, $R_T$ | Riesgo de pérdida de vidas humanas y riesgo tolerable | 1/año |
+
+### Modelos y criterios adoptados
+
+| **Modelo / criterio** | **Aplicación** |
+|---|---|
+| Relación DC/AC | Dimensionamiento del inversor |
+| Perfil horario del día medio | Estimación del recorte de potencia |
+| Corrección de tensión por temperatura | Tensión del módulo en frío y en calor |
+| $I_b \leq I_n \leq I_z$ | Coordinación entre protección y conductor de alterna |
+| $I_{cu} \geq I_{cc}$ | Poder de corte de las protecciones |
+| Esquema de conexión a tierra | Dispositivo de protección contra contactos indirectos |
+| Evaluación del riesgo por rayo | Necesidad de protección contra el rayo |
+@@CLAUSE_INV_METHOD@@
+
+El perfil horario se obtiene con el modelo de transposición de la memoria FV-MC-01 y se complementa con un caso de irradiancia instantánea @@INV_BOOST_PCT@@ % mayor, que representa el efecto de reflexión de nubes. Las verificaciones de tensión adoptan las temperaturas más desfavorables de cada caso, y el límite de caída de tensión de alterna del @@AC_DV_LIMIT@@ % asegura el rendimiento del sistema.
+
+### Formulación de los cálculos
+
+#### Relación DC/AC y recorte de potencia
+
+$$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
+
+Se verifica además que $P_{DC,STC} \leq P_{DC,máx}$ del inversor. Se estima el perfil horario medio de cada mes (inclinación de @@INV_TILT@@°, acimut de @@INV_AZIMUTH@@°); la potencia continua en cada hora es
+
+$$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
+
+con $k_{DC} = @@INV_K_DC@@$ (suciedad, desajuste, cables de continua y otras pérdidas, de acuerdo con el criterio de proyecto) y un rendimiento del inversor de @@INV_EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que el caso con irradiancia @@INV_BOOST_PCT@@ % mayor se presenta como sensibilidad: no es una cota superior del recorte en los picos.
+
+#### Longitud del string
+
+Máximo por tensión (condición de frío) y mínimo por el rango de operación (condición de calor):
+
+$$ n_{máx} \leq \frac{V_{dc,máx}}{V_{oc,frío}} \qquad n_{máx} \leq \frac{V_{MPPT,máx}}{V_{mp,frío}} \qquad n_{mín} \geq \frac{V_{MPPT,plena\ carga,mín}}{V_{mp,caliente}} $$
+
+#### Conductores de continua
+
+$$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{diseño} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
+
+siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ a @@DC_CONDUCTOR_TEMP@@ °C, obtenida de su valor a 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, con $\rho_T = \rho_{20}\,(234{,}5 + T)/(234{,}5 + 20)$ (IEC 60228, cobre).
+
+#### Alimentadores de alterna
+
+La corriente de proyecto $I_b$ es la corriente máxima de alterna del inversor. Coordinación entre protección y conductor:
+
+$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1{,}45\,I_z $$
+
+@@AC_DROP_TITLE@@:
+
+$$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
+
+#### Cortocircuito
+
+El poder de corte de cada interruptor debe ser al menos la corriente de cortocircuito presunta en su punto de instalación, y la energía específica que deja pasar no debe superar la que soporta el conductor:
+
+$$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
+
+#### Puesta a tierra
+
+En el esquema TT la resistencia de puesta a tierra de las masas debe cumplir $R_A \leq U_L / I_{\Delta n}$. Los demás esquemas no usan este criterio: la memoria indica en su lugar lo que debe verificarse.

@@ -219,3 +219,6 @@ The user's reference memos (FV-MC-01 to 03 of a real project) are the target for
 
 ## 2026-12-12: leapfrog wiring of the DC strings
 Optional `dc.cable.wiring: leapfrog` with the declared cable per module of each jump: both ends of a string stand at the inverter, so the circuit length is twice the run to the near end plus the jumps. FV-MC-02 explains the wiring (module turned 180°, manual check, cable of the module) only for that variant. Tests: 1103 OK.
+
+## 2026-12-12: FV-MC-01 to 03 take the chapters of the reference memos
+The three memo templates (es, en) now follow the chapter order of the reference memos: FV-MC-01 site, monthly resource, solar geometry, layout, horizon, uncertainty; FV-MC-02 standards, input data, equipment selection, DC engineering, AC engineering and coupling, short-circuit, raceways, earthing and communications; FV-MC-03 input data, first-year production, indicators and monthly balance, probabilistic scenarios. The general methodology of FV-MC-02 and FV-MC-03 moved to Annex D, the sections were not changed and no calculation changed. FV-MC-04 stays as it is (structural, other harness by the communication contract). Nothing is written to the reference projects. Both languages checked on the ground example.
