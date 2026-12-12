@@ -120,7 +120,7 @@ Each stage uses earlier results: the plane losses and the shade between rows ent
 | IEC 61724-1 | Performance indicators |
 | ASHRAE incidence model | Incidence angle loss |
 | Sun profile angle over parallel rows | Shade between rows |
-| Quadratic combination of uncertainties | P50, P75, P90 and P99 values |
+| Quadratic combination of uncertainties | Declared exceedance levels (P50, P75, P90) |
 | Linear degradation | Production over @@YEARS@@ years |
 | Sinusoidal daily profile | Energy used according to load use |
 
@@ -140,7 +140,7 @@ Monthly energy is calculated with the irradiation on the array plane and a month
 
 $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
 
-The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C.
+The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NOCT = @@NOCT@@ °C. It is the thermal model of the solar-resource memo (module NMOT plus the rise of the mounting): here it is applied to the mean day of each month, weighted by the irradiance of every hour, and there to the extreme design condition.
 
 Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conductor losses from PV-CR-02 (parts I and II); efficiency and power limit clipping from PV-CR-02 (equipment selection). Soiling and mismatch losses are project criteria.
 
