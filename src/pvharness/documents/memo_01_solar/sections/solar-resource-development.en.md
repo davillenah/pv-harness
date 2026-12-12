@@ -70,7 +70,22 @@ The theoretical day length is a fundamental parameter for estimating the solar e
 
 ### Solar path on the critical dates
 
-The sun altitude at solar noon is $\alpha_s = 90^\circ - |\phi - \delta|$, with $\phi$ the latitude and $\delta$ the declination of the day. Sunrise and sunset follow from the hour angle $\omega_s$, corrected by the difference between the site longitude and the standard meridian and by the equation of time (Spencer, 1971). The solstices and the equinoxes set the extremes of the path through the year.
+The sun altitude at solar noon is $\alpha_s = 90^\circ - |\phi - \delta|$. Solar noon, sunrise and sunset are given in the official time of the time zone of the site:
+
+$$ t_{noon} = 12 - \frac{L_{loc} - L_{ref}}{15} - \frac{E_t}{60} \qquad t_{rise,set} = t_{noon} \mp \frac{\omega_s}{15} $$
+
+$$ E_t = 229.18\,(0.000075 + 0.001868\cos B - 0.032077\sin B - 0.014615\cos 2B - 0.04089\sin 2B) \qquad B = \frac{360\,(n-1)}{365} $$
+
+Where:
+
+- $t_{noon}$: official time of solar noon, in h.
+- $t_{rise,set}$: official time of sunrise (−) and sunset (+), in h.
+- $\phi$ and $\delta$: latitude of the site and declination of the day, in degrees.
+- $L_{loc}$ and $L_{ref}$: longitude of the site and of the standard meridian of the zone, in degrees (positive east).
+- $E_t$: equation of time (Spencer, 1971), in minutes, with $n$ the day number of the year.
+- $\omega_s$: sunset hour angle, in degrees.
+
+The solstices and the equinoxes set the extremes of the annual path, and the table summarises them.
 
 @@CRITICAL_DATES_TABLE@@
 
@@ -196,7 +211,7 @@ This factor corrects the beam component according to the actual geometry of the 
 
 #### Plane with any azimuth
 
-The closed expression above is valid only for planes facing the equator. The project plane has an azimuth of $@@AZIMUTH@@^\circ$ and the method must hold for any orientation.
+The closed expression above is valid only for planes facing the equator. The project plane has an azimuth of $@@AZIMUTH@@^\circ$ and the method must hold for any orientation, so the factor is always obtained by hourly integration; the closed expression is kept as a check when the plane faces the equator.
 
 For the adopted configuration the factor $\bar{R}_b$ is therefore determined by hourly integration over the mean day of each month:
 
@@ -246,7 +261,7 @@ The factor $\bar{R}_b$ is integrated between sunrise and sunset $(-\omega_s \le 
 
 $$ dt = \frac{d\omega}{15} \quad [\text{h}] $$
 
-where $\omega$ is the hour angle expressed in solar time.
+where $\omega$ is the hour angle in degrees (the quotient $d\omega/15$ converts it to hours) and $d\omega = 2\omega_s/(n-1)$ the angular step, with $n$ the number of points.
 
 The beam component is counted only when the Sun is above the horizon $(\cos\theta_z > @@MIN_COS_ZENITH@@)$ and the plane receives irradiation on its front face $(\cos\theta > 0)$. Outside these conditions the contribution is taken as zero.
 
@@ -288,7 +303,7 @@ Where:
 
 - **$\bar{H}_{bn}$:** mean daily direct normal irradiation (daily DNI).
 - **$I_b$:** hourly beam irradiance on the horizontal.
-- **$\cos\theta_z$:** cosine of the zenith angle; the hours with $\cos\theta_z$ below the declared minimum are not integrated.
+- **$\cos\theta_z$:** cosine of the zenith angle; the hours with $\cos\theta_z$ below the declared minimum (@@MIN_COS_ZENITH@@) are not integrated, to avoid the singularity of the quotient with the Sun on the horizon.
 
 The isotropic model assumes that diffuse irradiation is uniformly distributed over the sky hemisphere, so it does not explicitly represent circumsolar or horizon brightening.
 
@@ -358,13 +373,17 @@ The results are summarized below.
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-The results show the influence of the orientation on the available resource: the project azimuth $(A = @@AZIMUTH@@^\circ)$ @@AZIMUTH_EFFECT@@ with respect to the orientation facing the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
+@@AZIMUTH_SENTENCE@@
 
 Regarding tilt, annual irradiation stays within $@@PLATEAU_TOLERANCE_PCT@@\;\%$ of the maximum between $\beta = @@PLATEAU_TILT_MIN@@^\circ$ and $\beta = @@PLATEAU_TILT_MAX@@^\circ$.
 
 @@CLAUSE_TILT_CHOICE@@
 
 Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$.
+
+| **$\rho$** | @@ROW_ALBEDO_SENS_HEADER@@ |
+| :--- | @@ROW_ALBEDO_SENS_ALIGN@@ |
+| **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_ALBEDO_SENS_POA@@ |
 
 ### Verification of the consistency of the algorithm
 

@@ -49,6 +49,16 @@ To ease the reading of the document and the interpretation of the equations, the
 | $G_{sc}$ | Solar constant | kW/m² |
 | $\bar R$ | Global transposition factor | - |
 | $\bar{H}_{T}$ | Irradiation on the tilted plane | kWh/m²·day |
+| $\bar{H}_{bn}$ | Direct normal irradiation | kWh/m²·day |
+| $\rho$ | Ground albedo | - |
+| $d_m$ | Days of the month | d |
+| $\alpha_s$ | Solar altitude | ° |
+| $a$, $b$ | Coefficients of the Collares-Pereira and Rabl correlation | - |
+| $P$ | Relative use of the theoretical optimum | % |
+| $\bar{H}_{T,opt}$ | Irradiation on the plane of the theoretical optimum | kWh/m²·day |
+| $b_0$ | Coefficient of the ASHRAE incidence angle model | - |
+| $L_{loc}$, $L_{ref}$ | Longitude of the site and of the standard meridian | ° |
+| $E_t$ | Equation of time | min |
 
 ## Mathematical models adopted
 

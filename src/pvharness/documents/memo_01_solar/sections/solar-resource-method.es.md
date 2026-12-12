@@ -49,6 +49,16 @@ Con el fin de facilitar la lectura del documento y la interpretación de las ecu
 | $G_{sc}$ | Constante solar | kW/m² |
 | $\bar R$ | Factor global de transposición | - |
 | $\bar{H}_{T}$ | Irradiación sobre plano inclinado | kWh/m²·día |
+| $\bar{H}_{bn}$ | Irradiación directa normal | kWh/m²·día |
+| $\rho$ | Albedo del terreno | - |
+| $d_m$ | Días del mes | d |
+| $\alpha_s$ | Altura solar | ° |
+| $a$, $b$ | Coeficientes de la correlación de Collares-Pereira y Rabl | - |
+| $P$ | Aprovechamiento relativo respecto del óptimo teórico | % |
+| $\bar{H}_{T,opt}$ | Irradiación sobre el plano del óptimo teórico | kWh/m²·día |
+| $b_0$ | Coeficiente del modelo ASHRAE de ángulo de incidencia | - |
+| $L_{loc}$, $L_{ref}$ | Longitud del sitio y del meridiano estándar | ° |
+| $E_t$ | Ecuación del tiempo | min |
 
 ## Modelos matemáticos adoptados
 

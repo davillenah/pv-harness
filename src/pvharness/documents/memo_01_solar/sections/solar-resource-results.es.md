@@ -18,7 +18,7 @@ La tabla siguiente resume las principales variables intervinientes y los resulta
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_POA@@ |
 
-Los resultados muestran el comportamiento estacional del recurso solar para la latitud analizada, con el máximo en @@PEAK_MONTH@@ y el mínimo en @@CRITICAL_MONTH@@.
+Los resultados muestran el comportamiento estacional del recurso solar para la latitud analizada, con el máximo de la irradiación sobre el plano del generador en @@PEAK_MONTH@@ y el mínimo en @@CRITICAL_MONTH@@.
 
 El factor de transposición anual de la inclinación adoptada es $@@TRANSPOSITION_FACTOR_ANNUAL@@$ respecto de una superficie horizontal.
 

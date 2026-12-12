@@ -70,7 +70,22 @@ La duración teórica del día constituye un parámetro fundamental para la esti
 
 ### Trayectoria solar en fechas críticas
 
-La altura del Sol al mediodía solar es $\alpha_s = 90^\circ - |\phi - \delta|$, con $\phi$ la latitud y $\delta$ la declinación del día. La salida y la puesta del Sol surgen del ángulo horario $\omega_s$, corregido por la diferencia entre la longitud del sitio y la del meridiano estándar y por la ecuación del tiempo (Spencer, 1971). Los solsticios y los equinoccios fijan los extremos de la trayectoria a lo largo del año.
+La altura del Sol al mediodía solar es $\alpha_s = 90^\circ - |\phi - \delta|$. El mediodía solar, la salida y la puesta del Sol se expresan en la hora oficial del huso horario del sitio:
+
+$$ t_{med} = 12 - \frac{L_{loc} - L_{ref}}{15} - \frac{E_t}{60} \qquad t_{sal,pue} = t_{med} \mp \frac{\omega_s}{15} $$
+
+$$ E_t = 229{,}18\,(0{,}000075 + 0{,}001868\cos B - 0{,}032077\sin B - 0{,}014615\cos 2B - 0{,}04089\sin 2B) \qquad B = \frac{360\,(n-1)}{365} $$
+
+Donde:
+
+- $t_{med}$: hora oficial del mediodía solar, en h.
+- $t_{sal,pue}$: hora oficial de la salida (−) y de la puesta (+) del Sol, en h.
+- $\phi$ y $\delta$: latitud del sitio y declinación del día, en grados.
+- $L_{loc}$ y $L_{ref}$: longitud del sitio y del meridiano estándar del huso, en grados (positivas al este).
+- $E_t$: ecuación del tiempo (Spencer, 1971), en minutos, con $n$ el número de día del año.
+- $\omega_s$: ángulo horario de puesta del Sol, en grados.
+
+Los solsticios y los equinoccios fijan los extremos de la trayectoria anual, y la tabla los resume.
 
 @@CRITICAL_DATES_TABLE@@
 
@@ -196,7 +211,7 @@ El factor anterior permite corregir la componente directa de la radiación en fu
 
 #### Plano con cualquier acimut
 
-La expresión cerrada anterior es válida únicamente para planos orientados al ecuador. El plano del proyecto presenta un acimut de $@@AZIMUTH@@^\circ$ y el método debe valer para cualquier orientación.
+La expresión cerrada anterior es válida únicamente para planos orientados al ecuador. El plano del proyecto presenta un acimut de $@@AZIMUTH@@^\circ$ y el método debe valer para cualquier orientación, por lo que el factor se obtiene siempre por integración horaria; la expresión cerrada se conserva como verificación cuando el plano mira al ecuador.
 
 Por este motivo, para la configuración adoptada el factor $\bar{R}_b$ se determina por integración horaria a lo largo del día medio de cada mes:
 
@@ -246,7 +261,7 @@ La integración del factor $\bar{R}_b$ se realiza entre la salida y la puesta de
 
 $$ dt = \frac{d\omega}{15} \quad [\text{h}] $$
 
-donde $\omega$ corresponde al ángulo horario expresado en hora solar.
+donde $\omega$ es el ángulo horario en grados (el cociente $d\omega/15$ lo convierte en horas) y $d\omega = 2\omega_s/(n-1)$ el paso angular, con $n$ el número de puntos.
 
 La componente directa únicamente se computa cuando el Sol se encuentra por encima del horizonte $(\cos\theta_z > @@MIN_COS_ZENITH@@)$ y el plano recibe irradiación por su cara frontal $(\cos\theta > 0)$. Fuera de dichas condiciones la contribución se considera nula.
 
@@ -288,7 +303,7 @@ Donde:
 
 - **$\bar{H}_{bn}$:** irradiación directa normal media diaria (DNI diaria).
 - **$I_b$:** irradiancia directa horizontal horaria.
-- **$\cos\theta_z$:** coseno del ángulo cenital; las horas con $\cos\theta_z$ menor que el mínimo declarado no se integran.
+- **$\cos\theta_z$:** coseno del ángulo cenital; las horas con $\cos\theta_z$ menor que el mínimo declarado (@@MIN_COS_ZENITH@@) no se integran, para evitar la singularidad del cociente con el Sol en el horizonte.
 
 El modelo isotrópico supone que la irradiación difusa se distribuye de manera uniforme sobre el hemisferio celeste, por lo que no representa explícitamente el brillo circunsolar ni el brillo del horizonte.
 
@@ -358,13 +373,17 @@ Los resultados se resumen a continuación.
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
-Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = @@AZIMUTH@@^\circ)$ @@AZIMUTH_EFFECT@@ respecto de la orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$.
+@@AZIMUTH_SENTENCE@@
 
 En relación con la inclinación, la irradiación anual se mantiene dentro del $@@PLATEAU_TOLERANCE_PCT@@\;\%$ del máximo entre $\beta = @@PLATEAU_TILT_MIN@@^\circ$ y $\beta = @@PLATEAU_TILT_MAX@@^\circ$.
 
 @@CLAUSE_TILT_CHOICE@@
 
 Por último, el análisis de sensibilidad muestra que una variación del albedo entre $\rho = @@ALBEDO_SENS_MIN@@$ y $\rho = @@ALBEDO_SENS_MAX@@$ modifica la irradiación anual sobre el plano de captación en aproximadamente $@@ALBEDO_EFFECT_PCT@@\;\%$.
+
+| **$\rho$** | @@ROW_ALBEDO_SENS_HEADER@@ |
+| :--- | @@ROW_ALBEDO_SENS_ALIGN@@ |
+| **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_ALBEDO_SENS_POA@@ |
 
 ### Verificación de la consistencia del algoritmo
 

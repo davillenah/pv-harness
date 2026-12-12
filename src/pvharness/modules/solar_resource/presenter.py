@@ -56,6 +56,13 @@ class Presenter:
         kind = "none" if round(abs(loss), 1) == 0 else ("loss" if loss > 0 else "gain")
         return effect[kind].replace("@LOSS@", number(abs(loss), 1))
 
+    def _azimuth_sentence(self, loss):
+        """The whole sentence on the adopted azimuth: it collapses when the project already faces the equator."""
+        said, p = words(), self.p
+        same = round(abs(loss), 1) == 0 and p.azimuth_key == p.equator_azimuth
+        return said["azimuth_same" if same else "azimuth_different"].format(
+            azimuth=number(p.azimuth_key, 0), equator=number(p.equator_azimuth, 0), effect=self._azimuth_effect(loss))
+
     def _deviation(self):
         """Signed deviation of the adopted azimuth from that normal, in (-180, 180]."""
         raw = (self.p.plane.azimuth - self._normal()) % 360
@@ -248,6 +255,7 @@ class Presenter:
             "UTILIZATION_PCT": number(s.utilization_pct, 1),
             "UTILIZATION_LOSS_PCT": number(100 - s.utilization_pct, 1),
             "TILT_FLAT_NOTE": self._flat_note(tilt),
+            **self._albedo_table(albedo),
             "ROW_TILT_SENS_ALIGN": align(p.tilt_sweep), "ROW_AZIMUTH_SENS_ALIGN": align(p.azimuth_sweep),
             "ROW_TILT_SENS_HEADER": header(p.tilt_sweep, p.tilt_key),
             "ROW_TILT_SENS_POA": row(tilt, p.tilt_key),
@@ -255,8 +263,7 @@ class Presenter:
             "ROW_AZIMUTH_SENS_HEADER": header(p.azimuth_sweep, p.azimuth_key),
             "ROW_AZIMUTH_SENS_POA": row(azimuth, p.azimuth_key),
             "ROW_AZIMUTH_SENS_RELATIVE": row(azimuth, p.azimuth_key, 1, 100 / azimuth[str(p.equator_azimuth)]),
-            "AZIMUTH_LOSS_PCT": number(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100, 1),
-            "AZIMUTH_EFFECT": self._azimuth_effect(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100),
+            **self._azimuth_texts(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100),
             "AZIMUTH_EQUATOR": str(p.equator_azimuth),
             "TILT_LOSS_PCT": tilt_loss,
             "ALBEDO_EFFECT_PCT": number(span / albedo[str(p.plane.albedo)] * 100, 1),
@@ -264,6 +271,18 @@ class Presenter:
             "UTILIZATION_AT_AZIMUTH_PCT": number(tilt[str(p.tilt_key)] / tilt[best_tilt] * 100, 1),
             "PLATEAU_TILT_MIN": str(min(plateau)), "PLATEAU_TILT_MAX": str(max(plateau)),
         }
+
+    def _albedo_table(self, albedo):
+        """Header, alignment and values of the albedo sweep; the adopted albedo in bold."""
+        keys, adopted = self.p.albedo_sweep, self.p.plane.albedo
+        mark = lambda key, text: bold(text) if key == adopted else text
+        return {"ROW_ALBEDO_SENS_ALIGN": cells([":---:"] * len(keys)),
+                "ROW_ALBEDO_SENS_HEADER": cells([mark(k, number(k, 2)) for k in keys]),
+                "ROW_ALBEDO_SENS_POA": cells([mark(k, number(albedo[str(k)])) for k in keys])}
+
+    def _azimuth_texts(self, loss):
+        return {"AZIMUTH_LOSS_PCT": number(loss, 1), "AZIMUTH_SENTENCE": self._azimuth_sentence(loss),
+                "AZIMUTH_EFFECT": self._azimuth_effect(loss)}
 
     def _flat_note(self, tilt):
         """The horizontal plane of the sweep against the global horizontal irradiation of the series."""

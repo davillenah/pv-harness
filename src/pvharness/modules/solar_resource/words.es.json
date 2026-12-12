@@ -59,7 +59,7 @@
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigura {NUMBER}. Emplazamiento del proyecto.\n:::",
   "site_annex": "### Emplazamiento\n\n![Emplazamiento del proyecto](./assets/{IMAGE})\n\n",
-  "critical_dates": {"headers": ["**Evento astronómico**", "**Fecha**", "**Declinación ($\\delta$)**", "**Altura solar al mediodía ($\\alpha_s$)**", "**Salida / puesta del Sol (hora local)**", "**Duración del día**"], "events": {"dec_solstice": {"name": "Solsticio de diciembre", "date": "21 dic"}, "mar_equinox": {"name": "Equinoccio de marzo", "date": "21 mar"}, "jun_solstice": {"name": "Solsticio de junio", "date": "21 jun"}, "sep_equinox": {"name": "Equinoccio de septiembre", "date": "21 sep"}}},
+  "critical_dates": {"headers": ["**Evento astronómico**", "**Fecha**", "**Declinación ($\\delta$)**", "**Altura solar al mediodía ($\\alpha_s$)**", "**Salida / puesta del Sol (hora oficial)**", "**Duración del día**"], "events": {"dec_solstice": {"name": "Solsticio de diciembre", "date": "21 dic"}, "mar_equinox": {"name": "Equinoccio de marzo", "date": "21 mar"}, "jun_solstice": {"name": "Solsticio de junio", "date": "21 jun"}, "sep_equinox": {"name": "Equinoccio de septiembre", "date": "21 sep"}}},
   "azimuth_effect": {
     "loss": "produce una disminución de $@LOSS@\\;\\%$",
     "gain": "produce un aumento de $@LOSS@\\;\\%$",
@@ -142,5 +142,7 @@
       "EF": "hielo perpetuo"
     }
   },
-  "flat_note": "Con $\\beta = 0^\\circ$ el resultado es {gap} % inferior a la irradiación global horizontal de la serie, porque la integración horaria no cuenta las horas con el Sol por debajo del límite $\\cos\\theta_z > {cos_zenith}$."
+  "flat_note": "Con $\\beta = 0^\\circ$ el resultado es {gap} % inferior a la irradiación global horizontal de la serie, porque la integración horaria no cuenta las horas con el Sol por debajo del límite $\\cos\\theta_z > {cos_zenith}$.",
+  "azimuth_same": "Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = {azimuth}^\\circ)$ es el de la orientación hacia el ecuador y, por lo tanto, la mejor de las orientaciones evaluadas; el recurso cae al apartarse de ella.",
+  "azimuth_different": "Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = {azimuth}^\\circ)$ {effect} respecto de la orientación hacia el ecuador $(A = {equator}^\\circ)$."
 }

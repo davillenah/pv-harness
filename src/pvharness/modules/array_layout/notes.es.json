@@ -1,5 +1,5 @@
 {
   "pitch_declared": "Filas separadas: {rows} filas con un paso de {pitch} m, dato del proyecto.",
-  "pitch_hours": "Filas separadas: {rows} filas con un paso de {pitch} m, el necesario para que no haya sombra entre filas hasta {hours} h antes y después del mediodía solar en el solsticio de invierno.",
+  "pitch_hours": "Filas separadas: {rows} filas con un paso de {pitch} m, el necesario para que no haya sombra entre filas hasta {hours} h antes y después del mediodía solar en el solsticio de invierno.\n\nEl paso resulta de la profundidad horizontal de una fila más la sombra que proyecta su borde alto:\n\n$$ p = l_{{\\perp}}\\cos\\beta + l_{{\\perp}}\\sin\\beta \\cdot k_s $$\n\nDonde:\n\n- $p$: paso entre los bordes delanteros de filas consecutivas, en m.\n- $l_{{\\perp}}$: lado del módulo transversal a la fila, en m, y $\\beta$ la inclinación.\n- $k_s$: longitud de la sombra por metro de altura, a {hours} h del mediodía solar del solsticio de invierno, calculada con la latitud del sitio y el acimut del plano.",
   "plane": "Plano propio de {area}: inclinación {tilt}°, acimut {azimuth}°."
 }

@@ -18,7 +18,7 @@ The following table summarizes the main variables involved and the final results
 | **$\bar{R}_{b}$** | @@ROW_BEAM_FACTOR@@ |
 | **$\bar{H}_{T}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_POA@@ |
 
-The results show the seasonal behaviour of the solar resource at this latitude, with the maximum in @@PEAK_MONTH@@ and the minimum in @@CRITICAL_MONTH@@.
+The results show the seasonal behaviour of the solar resource at this latitude, with the maximum of the irradiation on the array plane in @@PEAK_MONTH@@ and the minimum in @@CRITICAL_MONTH@@.
 
 The annual transposition factor of the adopted tilt is $@@TRANSPOSITION_FACTOR_ANNUAL@@$ with respect to a horizontal surface.
 

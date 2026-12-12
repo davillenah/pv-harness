@@ -4,4 +4,4 @@
 |---|---|
 | Number of modules | @@TOTAL_COUNT@@ |
 | Peak power | @@TOTAL_KWP@@ kWp |
-| Azimuth / initial tilt | @@AZIMUTH@@° / @@TILT@@° |
+| Adopted azimuth / tilt | @@AZIMUTH@@° / @@TILT@@° |
