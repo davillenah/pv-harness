@@ -88,7 +88,7 @@
       "exceeds_ratio": "it exceeds the recommended DC/AC ratio of {limit}",
       "redundancy": "it offers redundancy, since if one unit fails the system keeps operating with part of the power",
       "inverter_plan": "inverter {index}: {lengths}",
-      "adopted": "**Option {id}: {units} × {model}** is adopted ({ac} kW AC), with the following connection features:",
+      "adopted": "**Option {id}: {units} × {model}** is adopted ({ac} kW AC).",
       "unit_result": "{units} × {brand} {model} (three phase)",
       "load": "{name}, {power} kW",
       "below": "below",

@@ -32,7 +32,7 @@
     "none": "El proyecto no declara cargas de diseño del sitio: la comparación con las acciones de viento y nieve queda para el estudio de cargas."
   },
   "load_warning": {
-    "declared": "> **Nota:** la capacidad del módulo está verificada solo contra las cargas declaradas; el estudio de cargas puede exigir un módulo, una fijación o una inclinación distintos.",
+    "declared": "> **Nota:** la capacidad del módulo está verificada solo contra las cargas declaradas; el estudio de cargas de la memoria FV-MC-04 puede exigir un módulo, una fijación o una inclinación distintos.",
     "none": "> **Advertencia:** la capacidad del módulo frente a las acciones locales del viento y la nieve no queda verificada en esta memoria y podría ser insuficiente; el estudio de cargas puede obligar a modificar el módulo, su fijación o la inclinación."
   },
   "warnings": {

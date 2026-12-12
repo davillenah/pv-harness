@@ -32,7 +32,7 @@
     "none": "The project declares no design loads of the site: the comparison with wind and snow actions is left to the load study."
   },
   "load_warning": {
-    "declared": "> **Note:** the capacity of the module is verified only against the declared loads; the load study may require another module, fixing or tilt.",
+    "declared": "> **Note:** the capacity of the module is verified only against the declared loads; the load study of report PV-CR-04 may require another module, fixing or tilt.",
     "none": "> **Warning:** the capacity of the module against the local wind and snow actions is not verified in this report and could be insufficient; the load study may force a change of module, of its fixing or of the tilt."
   },
   "warnings": {

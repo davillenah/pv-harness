@@ -175,7 +175,7 @@
       "exceeds_ratio": "supera la relación DC/AC de {limit} recomendada",
       "redundancy": "ofrece redundancia, ya que ante la falla de una unidad el sistema sigue operando con parte de la potencia",
       "inverter_plan": "inversor {index}: {lengths}",
-      "adopted": "Se adopta la **opción {id}: {units} × {model}** ({ac} kW de alterna), con las siguientes características de conexión:",
+      "adopted": "Se adopta la **opción {id}: {units} × {model}** ({ac} kW de alterna).",
       "unit_short": "{units} × {model}",
       "unit_result": "{units} × {brand} {model} (trifásico)",
       "load": "{name} de {power} kW",
