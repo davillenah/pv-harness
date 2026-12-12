@@ -332,7 +332,7 @@ La energía mensual se calcula con la irradiación en el plano del generador y u
 
 $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
 
-La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NOCT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NOCT = @@NOCT@@ °C. Es el mismo modelo térmico de la memoria del recurso solar (NMOT del módulo y sobreelevación de la instalación): aquí se aplica a la jornada media de cada mes, ponderada por la irradiancia de cada hora, y allí a la condición extrema de diseño.
+La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NMOT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NMOT = @@NOCT@@ °C. Es el modelo NMOT de la memoria del recurso solar; aquí se aplica a la jornada media de cada mes, ponderada por la irradiancia de cada hora, con una sobreelevación de @@DAY_RISE@@ °C declarada para la jornada media, y allí a la condición extrema de diseño con la sobreelevación del montaje de las bases de diseño.
 
 Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOURCE@@; las de conductores de continua y de alterna, de FV-MC-02 (partes I y II); el rendimiento y el recorte por límite de potencia, de FV-MC-02 (selección de equipos). Las pérdidas por suciedad y desajuste son criterios de proyecto.
 

@@ -16,8 +16,6 @@ The installation under analysis corresponds to:
 * **Province / State:** @@PROVINCE@@
 * **Country:** @@COUNTRY@@
 
-The site is located in a region with climate conditions suitable for photovoltaic applications.
-
 @@SITE_FIGURE@@
 
 ## Geographic location

@@ -66,7 +66,7 @@
     "none": "does not change the resource"
   },
   "climate": {
-    "intro": "The climate of the site is classified with the Köppen-Geiger criteria of Peel, Finlayson and McMahon (2007, Table 1), from the monthly mean temperatures and the declared monthly mean precipitation ({SOURCE}). The site is of type **{CODE}**: {NAME}.",
+    "intro": "The climate of the site is classified with the Köppen-Geiger criteria of Peel, Finlayson and McMahon (2007, Table 1), from the monthly mean temperatures and the declared monthly mean precipitation ({SOURCE}). The site is of type **{CODE}**: {NAME}. For group B, the aridity threshold $P_{{threshold}}$, in cm, is $2\\,MAT$, $2\\,MAT+28$ or $2\\,MAT+14$ according to whether at least 70 % of the annual precipitation falls in winter, in summer or in neither case, and the climate is arid if $MAP < 10\\,P_{{threshold}}$ (Peel et al., 2007).",
     "open": "The climate classification of the site stays open: the monthly mean precipitation and its source are not declared (input `meteo.precipitation_mm`).",
     "headers": [
       "Variable",
@@ -142,7 +142,7 @@
       "EF": "frost"
     }
   },
-  "flat_note": "With $\\beta = 0^\\circ$ the result is {gap} % below the global horizontal irradiation of the series, because the hourly integration does not count the hours with the Sun below the limit $\\cos\\theta_z > {cos_zenith}$.",
+  "flat_note": "With $\\beta = 0^\\circ$ the result is {gap} % below the global horizontal irradiation of the series, because the hourly integration, which is the adopted calculation, does not count the hours with the Sun below the limit $\\cos\\theta_z > {cos_zenith}$; the closed form, which has no such limit, would give exactly the global horizontal.",
   "azimuth_same": "The results show the influence of the orientation on the available resource: the project azimuth $(A = {azimuth}^\\circ)$ is that of the orientation towards the equator and, therefore, the best of the orientations evaluated; the resource falls when moving away from it.",
   "azimuth_different": "The results show the influence of the orientation on the available resource: the project azimuth $(A = {azimuth}^\\circ)$ {effect} relative to the orientation towards the equator $(A = {equator}^\\circ)$."
 }

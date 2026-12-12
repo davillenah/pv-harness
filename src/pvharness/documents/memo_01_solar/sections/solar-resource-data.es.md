@@ -16,8 +16,6 @@ La instalación objeto de análisis corresponde a:
 * **Provincia / Estado:** @@PROVINCE@@
 * **País:** @@COUNTRY@@
 
-El emplazamiento se encuentra localizado en una región con condiciones climáticas aptas para aplicaciones fotovoltaicas.
-
 @@SITE_FIGURE@@
 
 ## Ubicación geográfica

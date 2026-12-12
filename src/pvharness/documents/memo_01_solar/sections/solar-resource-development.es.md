@@ -213,7 +213,7 @@ El factor anterior permite corregir la componente directa de la radiación en fu
 
 La expresión cerrada anterior es válida únicamente para planos orientados al ecuador. El plano del proyecto presenta un acimut de $@@AZIMUTH@@^\circ$ y el método debe valer para cualquier orientación, por lo que el factor se obtiene siempre por integración horaria; la expresión cerrada se conserva como verificación cuando el plano mira al ecuador.
 
-Por este motivo, para la configuración adoptada el factor $\bar{R}_b$ se determina por integración horaria a lo largo del día medio de cada mes:
+El factor $\bar{R}_b$ se determina por integración horaria a lo largo del día medio de cada mes:
 
 $$
 \bar{R}_{b} =
@@ -261,7 +261,7 @@ La integración del factor $\bar{R}_b$ se realiza entre la salida y la puesta de
 
 $$ dt = \frac{d\omega}{15} \quad [\text{h}] $$
 
-donde $\omega$ es el ángulo horario en grados (el cociente $d\omega/15$ lo convierte en horas) y $d\omega = 2\omega_s/(n-1)$ el paso angular, con $n$ el número de puntos.
+donde $\omega$ es el ángulo horario en grados (el cociente $d\omega/15$ lo convierte en horas) y $d\omega = 2\omega_s/(N_p-1)$ el paso angular, con $N_p$ el número de puntos de integración.
 
 La componente directa únicamente se computa cuando el Sol se encuentra por encima del horizonte $(\cos\theta_z > @@MIN_COS_ZENITH@@)$ y el plano recibe irradiación por su cara frontal $(\cos\theta > 0)$. Fuera de dichas condiciones la contribución se considera nula.
 
@@ -368,7 +368,7 @@ Para ello se mantuvo constante la inclinación adoptada y se evaluó la respuest
 
 Los resultados se resumen a continuación.
 
-| **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
+| **$A$ (hacia el Este) $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
 | :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
@@ -387,4 +387,4 @@ Por último, el análisis de sensibilidad muestra que una variación del albedo 
 
 ### Verificación de la consistencia del algoritmo
 
-Para el caso particular de orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$, la integración horaria utilizada para cualquier acimut reproduce la formulación analítica cerrada de Liu y Jordan con una desviación media anual de $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ en $\bar{H}_T$. Esto confirma la consistencia matemática del procedimiento numérico: la expresión cerrada es la verificación interna y la integración horaria es el cálculo adoptado.
+Para el caso particular de orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$, la integración horaria utilizada para cualquier acimut reproduce la formulación analítica cerrada de Liu y Jordan con una desviación media anual de $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ en $\bar{H}_T$. Esa diferencia mide el efecto de la discretización horaria y del límite $\cos\theta_z$, que la expresión cerrada no tiene; la expresión cerrada es la verificación interna y la integración horaria es el cálculo adoptado.

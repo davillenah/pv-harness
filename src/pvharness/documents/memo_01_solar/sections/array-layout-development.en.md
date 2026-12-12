@@ -1,4 +1,4 @@
-### Comparison of arrangements
+## Comparison of arrangements
 
 Three arrangements are compared, with tilt $\beta = @@TILT@@^\circ$ towards an azimuth of @@AZIMUTH@@°. Options A and B use the module adopted in PV-CR-02; option C is included as a reference with a smaller module.
 
@@ -18,7 +18,7 @@ Figure 2. @@CLAUSE_PLAN_CAPTION@@.
 
 > **Note.** The side overhang corresponds to the module in @@ADOPTED_ORIENTATION@@ position on @@CLAUSE_WIDTH_BASIS@@. @@CLAUSE_WIND_EDGES@@
 
-### Adopted arrangement
+## Adopted arrangement
 
 **Option @@ADOPTED_OPTION@@** is adopted, corresponding to the arrangement that installs more power with the module adopted in PV-CR-02: @@ADOPTED_COUNT@@ modules of @@MODULE_POWER@@ Wp in @@ADOPTED_ORIENTATION@@ arrangement, **@@ADOPTED_KWP@@ kWp**.
 
@@ -39,6 +39,6 @@ Figure 2. @@CLAUSE_PLAN_CAPTION@@.
 
 @@CLAUSE_WIND_OVERHANG@@
 
-### Implantation areas
+## Implantation areas
 
 @@TABLE_AREAS@@

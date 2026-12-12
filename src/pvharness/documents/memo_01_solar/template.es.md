@@ -47,7 +47,7 @@ La presente memoria establece la caracterización solarimétrica, térmica y geo
 
 La temperatura de celda en frío $T_{cel,min}$ es un dato de las bases de diseño: corresponde a la irradiancia pico de @@DB_PEAK_IRRADIANCE@@ W/m² con el aire frío, y por eso es mayor que $T_{amb,min}$, que se da sin irradiancia.
 
-Con el modelo NMOT, la temperatura máxima de celda se obtiene sumando a la ambiente máxima el calentamiento por la irradiancia, medido en el ensayo NMOT del módulo, y la sobreelevación del montaje.:
+Con el modelo NMOT, la temperatura máxima de celda se obtiene sumando a la ambiente máxima el calentamiento por la irradiancia, medido en el ensayo NMOT del módulo, y la sobreelevación del montaje:
 
 $$ T_{cel,max} = T_{amb,max} + \frac{NMOT - T_{NMOT}}{G_{NMOT}} \cdot G + \Delta T_{mont} $$
 
@@ -136,6 +136,7 @@ Donde:
 | Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-03 |
 | Geometría de montaje ($\beta$ / $A$ / altitud $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | FV-MC-04 |
 | Velocidad básica del viento ($V$) | @@WA_BASIC_SPEED@@@@GW_BASIC_SPEED@@ m/s | FV-MC-04 |
+| Paso entre filas ($p$) | @@AL_ADOPTED_ROW_PITCH@@ m | FV-MC-04 |
 | Profundidad proyectada del campo ($B_{proy}$) | @@AL_ADOPTED_PROJECTED_WIDTH@@ m | FV-MC-04 |
 | Cantidad de módulos / potencia pico | @@AL_ADOPTED_COUNT@@ / @@AL_ADOPTED_KWP@@ kWp | FV-MC-02 |
 

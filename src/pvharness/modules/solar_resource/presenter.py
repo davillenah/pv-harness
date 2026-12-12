@@ -101,7 +101,7 @@ class Presenter:
             "ALTITUDE": str(p.location["altitude_m"]),
             "TILT": number(p.plane.tilt, 0), "AZIMUTH": number(p.plane.azimuth, 0),
             "AZIMUTH_CARDINAL": compass_point(p.plane.azimuth, text["compass"]),
-            "AZIMUTH_DUFFIE": number(surface_azimuth(p.plane.azimuth), 0), "ALBEDO": number(p.plane.albedo, 2),
+            "AZIMUTH_DUFFIE": ("±180" if abs(surface_azimuth(p.plane.azimuth)) == 180 else number(surface_azimuth(p.plane.azimuth), 0)), "ALBEDO": number(p.plane.albedo, 2),
             "MOUNT_HEIGHT": compact(p.array["mount_height_m"]),
             "STRUCTURE_BEARING": number(p.structure_bearing, 2),
             "STRUCTURE_NORMAL": number(self._normal(), 2),
@@ -226,7 +226,7 @@ class Presenter:
             total = s.months[month].plane.total
             values.update({f"{prefix}_MONTH": names[month], f"{prefix}_MONTH_CAP": names[month].capitalize(),
                            f"{prefix}_POA_DAILY": number(total),
-                           f"{prefix}_POA_MONTH": number(total * self.days[month], 0)})
+                           f"{prefix}_POA_MONTH": number(total * self.days[month], 1)})
         return values
 
     def _sensitivity(self):
@@ -234,7 +234,7 @@ class Presenter:
         tilt, azimuth, albedo = s.tilt_sensitivity, s.azimuth_sensitivity, s.albedo_sensitivity
         tilt_max = max(tilt.values())
         best_tilt = max(tilt, key=tilt.get)
-        plateau = [int(k) for k, v in tilt.items() if (1 - v / tilt_max) * 100 <= p.method.plateau_tolerance_pct]
+        plateau = [int(k) for k, v in tilt.items() if round((1 - v / tilt_max) * 100, 1) <= p.method.plateau_tolerance_pct]
         keys = p.albedo_sweep
         span = abs(albedo[str(keys[-1])] - albedo[str(keys[0])])
         tilt_loss = number(100 - tilt[str(p.tilt_key)] / tilt_max * 100, 1)

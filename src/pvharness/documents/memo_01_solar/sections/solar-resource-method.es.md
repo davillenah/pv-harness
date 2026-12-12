@@ -28,6 +28,7 @@ Con el fin de facilitar la lectura del documento y la interpretación de las ecu
 | $\beta$ | Inclinación de los módulos | ° |
 | $A$ | Acimut del plano (desde el Norte hacia el Este) | ° |
 | $\gamma$ | Acimut en convención Duffie–Beckman $(\gamma = A - 180^\circ$, cero hacia el sur, este negativo y oeste positivo$)$ | ° |
+| $\gamma_s$ | Acimut solar, en la misma convención que $\gamma$ | ° |
 | $n$ | Día medio mensual | - |
 | $\delta$ | Declinación solar | ° |
 | $\omega_{s}$ | Ángulo horario de puesta del sol | ° |
@@ -73,6 +74,6 @@ Cada formulación se emplea para una etapa específica del cálculo, según se r
 | **@@CLAUSE_MODEL_SOURCE_LABEL@@** | Obtención de la irradiación global horizontal media mensual. |
 | **Collares-Pereira y Rabl (1979)** | Determinación de la fracción difusa y de la distribución horaria de la irradiación global. |
 | **Liu y Jordan (1963)** | Descomposición difusa y modelo isotrópico de transposición al plano inclinado. |
-| **Integración horaria propia** | Determinación del factor geométrico de transposición para acimuts distintos de cero. |
+| **Integración horaria propia** | Determinación del factor geométrico de transposición para cualquier acimut. |
 
 Cada uno de los modelos anteriores ha sido ampliamente validado en la bibliografía especializada y constituye parte de las metodologías tradicionalmente utilizadas en ingeniería fotovoltaica.

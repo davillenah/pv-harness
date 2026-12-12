@@ -1,4 +1,4 @@
-### Resumen
+## Resumen
 
 | **Resultado** | **Valor** |
 |---|---|

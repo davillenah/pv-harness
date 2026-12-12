@@ -1,10 +1,10 @@
 @@CLAUSE_METHOD_GOAL@@
 
-### Objetivo de la metodología
+## Objetivo de la metodología
 
 @@CLAUSE_METHOD_OBJECTIVE@@
 
-### Secuencia general
+## Secuencia de la implantación
 
 La secuencia de cálculo adoptada es la siguiente:
 
@@ -16,7 +16,7 @@ Figura 1. Secuencia de cálculo de la implantación del generador.
 
 Cada etapa utiliza los resultados de la anterior: la geometría de cada disposición determina la cantidad de módulos y, con ella, la potencia pico.
 
-### Variables empleadas
+## Variables de la implantación
 
 | **Símbolo** | **Descripción** | **Unidad** |
 |---|---|---|
@@ -26,7 +26,7 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 | $N_{m}$ | Cantidad de módulos | - |
 | $P_{pico}$ | Potencia pico del generador | kWp |
 
-### Modelos y criterios adoptados
+## Modelos y criterios adoptados
 
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
@@ -35,9 +35,9 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 
 La separación entre módulos y la inclinación son datos de proyecto@@CLAUSE_WIND_TILT_CHECK@@
 
-### Formulación de los cálculos
+## Formulación de los cálculos
 
-#### Disposición de los módulos
+### Disposición de los módulos
 
 @@CLAUSE_ARRANGEMENT@@
 
@@ -53,7 +53,7 @@ $$ N_{m} = \left\lfloor \frac{L + g}{l_{\parallel} + g} \right\rfloor $$
 
 $$ v = \max\left(0, \frac{B_{proy} - W}{2}\right) $$
 
-### Alcance de la metodología
+## Alcance de la metodología
 
 La presente memoria define la implantación y la potencia pico del generador. No comprende:
 

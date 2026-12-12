@@ -30,6 +30,7 @@
     },
     "array-layout": {
       "AL_ADOPTED_PROJECTED_WIDTH": "–",
+      "AL_ADOPTED_ROW_PITCH": "–",
       "AL_ADOPTED_COUNT": "–",
       "AL_ADOPTED_KWP": "–"
     },

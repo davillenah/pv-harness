@@ -66,7 +66,7 @@
     "none": "no modifica el recurso"
   },
   "climate": {
-    "intro": "La clasificación climática del sitio se determina con los criterios de Köppen-Geiger de Peel, Finlayson y McMahon (2007, Tabla 1), a partir de las temperaturas medias mensuales y de la precipitación media mensual declarada ({SOURCE}). El emplazamiento corresponde al tipo **{CODE}**: {NAME}.",
+    "intro": "La clasificación climática del sitio se determina con los criterios de Köppen-Geiger de Peel, Finlayson y McMahon (2007, Tabla 1), a partir de las temperaturas medias mensuales y de la precipitación media mensual declarada ({SOURCE}). El emplazamiento corresponde al tipo **{CODE}**: {NAME}. Para el grupo B, el umbral de aridez $P_{{umbral}}$, en cm, es $2\\,T_{{m,anual}}$, $2\\,T_{{m,anual}}+28$ o $2\\,T_{{m,anual}}+14$ según que al menos el 70 % de la precipitación anual caiga en invierno, en verano o en ninguno de los dos casos, y el clima es árido si $P_{{anual}} < 10\\,P_{{umbral}}$ (Peel et al., 2007).",
     "open": "La clasificación climática del sitio queda abierta: falta declarar la precipitación media mensual con su fuente (entrada `meteo.precipitation_mm`).",
     "headers": [
       "Variable",
@@ -142,7 +142,7 @@
       "EF": "hielo perpetuo"
     }
   },
-  "flat_note": "Con $\\beta = 0^\\circ$ el resultado es {gap} % inferior a la irradiación global horizontal de la serie, porque la integración horaria no cuenta las horas con el Sol por debajo del límite $\\cos\\theta_z > {cos_zenith}$.",
+  "flat_note": "Con $\\beta = 0^\\circ$ el resultado es {gap} % inferior a la irradiación global horizontal de la serie, porque la integración horaria, que es el cálculo adoptado, no cuenta las horas con el Sol por debajo del límite $\\cos\\theta_z > {cos_zenith}$; la expresión cerrada, que no tiene ese límite, daría exactamente la global horizontal.",
   "azimuth_same": "Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = {azimuth}^\\circ)$ es el de la orientación hacia el ecuador y, por lo tanto, la mejor de las orientaciones evaluadas; el recurso cae al apartarse de ella.",
   "azimuth_different": "Los resultados muestran la influencia de la orientación sobre el recurso disponible: el acimut del proyecto $(A = {azimuth}^\\circ)$ {effect} respecto de la orientación hacia el ecuador $(A = {equator}^\\circ)$."
 }

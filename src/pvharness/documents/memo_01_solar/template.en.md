@@ -135,6 +135,7 @@ Where:
 | Solar resource uncertainty ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | PV-CR-03 |
 | Mounting geometry ($\beta$ / $A$ / altitude $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | PV-CR-04 |
 | Basic wind speed ($V$) | @@WA_BASIC_SPEED@@@@GW_BASIC_SPEED@@ m/s | PV-CR-04 |
+| Row pitch ($p$) | @@AL_ADOPTED_ROW_PITCH@@ m | PV-CR-04 |
 | Projected depth of the array ($B_{proj}$) | @@AL_ADOPTED_PROJECTED_WIDTH@@ m | PV-CR-04 |
 | Number of modules / peak power | @@AL_ADOPTED_COUNT@@ / @@AL_ADOPTED_KWP@@ kWp | PV-CR-02 |
 

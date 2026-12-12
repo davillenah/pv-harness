@@ -213,7 +213,7 @@ This factor corrects the beam component according to the actual geometry of the 
 
 The closed expression above is valid only for planes facing the equator. The project plane has an azimuth of $@@AZIMUTH@@^\circ$ and the method must hold for any orientation, so the factor is always obtained by hourly integration; the closed expression is kept as a check when the plane faces the equator.
 
-For the adopted configuration the factor $\bar{R}_b$ is therefore determined by hourly integration over the mean day of each month:
+The factor $\bar{R}_b$ is determined by hourly integration over the mean day of each month:
 
 $$
 \bar{R}_{b} =
@@ -261,7 +261,7 @@ The factor $\bar{R}_b$ is integrated between sunrise and sunset $(-\omega_s \le 
 
 $$ dt = \frac{d\omega}{15} \quad [\text{h}] $$
 
-where $\omega$ is the hour angle in degrees (the quotient $d\omega/15$ converts it to hours) and $d\omega = 2\omega_s/(n-1)$ the angular step, with $n$ the number of points.
+where $\omega$ is the hour angle in degrees (the quotient $d\omega/15$ converts it to hours) and $d\omega = 2\omega_s/(N_p-1)$ the angular step, with $N_p$ the number of integration points.
 
 The beam component is counted only when the Sun is above the horizon $(\cos\theta_z > @@MIN_COS_ZENITH@@)$ and the plane receives irradiation on its front face $(\cos\theta > 0)$. Outside these conditions the contribution is taken as zero.
 
@@ -368,7 +368,7 @@ The adopted tilt was kept constant and the response of the model to different de
 
 The results are summarized below.
 
-| **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
+| **$A$ (towards the East) $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
 | :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
@@ -387,4 +387,4 @@ Finally, the sensitivity analysis shows that a variation of albedo between $\rho
 
 ### Verification of the consistency of the algorithm
 
-For the particular case of the orientation towards the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$, the hourly integration used for any azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$. This confirms the mathematical consistency of the numerical procedure: the closed form is the internal check and the hourly integration is the adopted calculation.
+For the particular case of the orientation towards the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$, the hourly integration used for any azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$. That difference measures the effect of the hourly discretisation and of the $\cos\theta_z$ limit, which the closed form does not have; the closed form is the internal check and the hourly integration is the adopted calculation.

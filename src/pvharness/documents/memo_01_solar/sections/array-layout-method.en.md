@@ -1,10 +1,10 @@
 @@CLAUSE_METHOD_GOAL@@
 
-### Purpose of the methodology
+## Purpose of the methodology
 
 @@CLAUSE_METHOD_OBJECTIVE@@
 
-### General sequence
+## Sequence of the placement
 
 The calculation sequence adopted is the following:
 
@@ -16,7 +16,7 @@ Figure 1. Calculation sequence of the array placement.
 
 Each stage uses the results of the previous one: the geometry of each arrangement determines the number of modules and, with it, the peak power.
 
-### Variables used
+## Variables of the placement
 
 | **Symbol** | **Description** | **Unit** |
 |---|---|---|
@@ -26,7 +26,7 @@ Each stage uses the results of the previous one: the geometry of each arrangemen
 | $N_{m}$ | Number of modules | - |
 | $P_{pico}$ | Array peak power | kWp |
 
-### Models and criteria adopted
+## Models and criteria adopted
 
 | **Model / criterion** | **Application** |
 |---|---|
@@ -35,9 +35,9 @@ Each stage uses the results of the previous one: the geometry of each arrangemen
 
 The gap between modules and the tilt are project data@@CLAUSE_WIND_TILT_CHECK@@
 
-### Formulation
+## Formulation
 
-#### Module arrangement
+### Module arrangement
 
 @@CLAUSE_ARRANGEMENT@@
 
@@ -53,7 +53,7 @@ $$ N_{m} = \left\lfloor \frac{L + g}{l_{\parallel} + g} \right\rfloor $$
 
 $$ v = \max\left(0, \frac{B_{proj} - W}{2}\right) $$
 
-### Scope of the methodology
+## Scope of the methodology
 
 This report defines the placement and peak power of the array. It does not include:
 

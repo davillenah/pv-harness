@@ -1,4 +1,4 @@
-### Comparación de disposiciones
+## Comparación de disposiciones
 
 Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia el acimut de @@AZIMUTH@@°. Las opciones A y B emplean el módulo adoptado en FV-MC-02; la opción C se incluye como referencia con un módulo de menor formato.
 
@@ -18,7 +18,7 @@ Figura 2. @@CLAUSE_PLAN_CAPTION@@.
 
 > **Nota.** El vuelo lateral corresponde al módulo en posición @@ADOPTED_ORIENTATION@@ sobre @@CLAUSE_WIDTH_BASIS@@. @@CLAUSE_WIND_EDGES@@
 
-### Disposición adoptada
+## Disposición adoptada
 
 Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición que instala más potencia con el módulo adoptado en FV-MC-02: @@ADOPTED_COUNT@@ módulos de @@MODULE_POWER@@ Wp en disposición @@ADOPTED_ORIENTATION@@, **@@ADOPTED_KWP@@ kWp**.
 
@@ -39,6 +39,6 @@ Se adopta la **Opción @@ADOPTED_OPTION@@**, correspondiente a la disposición q
 
 @@CLAUSE_WIND_OVERHANG@@
 
-### Áreas de implantación
+## Áreas de implantación
 
 @@TABLE_AREAS@@

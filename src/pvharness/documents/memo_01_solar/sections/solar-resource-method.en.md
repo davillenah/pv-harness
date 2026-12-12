@@ -28,6 +28,7 @@ To ease the reading of the document and the interpretation of the equations, the
 | $\beta$ | Module tilt | ° |
 | $A$ | Plane azimuth (from North towards East) | ° |
 | $\gamma$ | Azimuth in the Duffie–Beckman convention $(\gamma = A - 180^\circ$, zero towards the south, east negative and west positive$)$ | ° |
+| $\gamma_s$ | Solar azimuth, in the same convention as $\gamma$ | ° |
 | $n$ | Monthly mean day | - |
 | $\delta$ | Solar declination | ° |
 | $\omega_{s}$ | Sunset hour angle | ° |
@@ -73,6 +74,6 @@ Each formulation is used for a specific stage of the calculation, as summarized 
 | **@@CLAUSE_MODEL_SOURCE_LABEL@@** | Monthly mean global horizontal irradiation. |
 | **Collares-Pereira and Rabl (1979)** | Diffuse fraction and hourly distribution of global irradiation. |
 | **Liu and Jordan (1963)** | Diffuse decomposition and isotropic model of transposition to the tilted plane. |
-| **Own hourly integration** | Geometric transposition factor for non-zero azimuths. |
+| **Own hourly integration** | Geometric transposition factor for any azimuth. |
 
 Each of these models has been widely validated in the specialized literature and is part of the methodologies traditionally used in photovoltaic engineering.

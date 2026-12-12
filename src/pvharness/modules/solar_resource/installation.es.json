@@ -17,7 +17,7 @@
         "model_source_label": "Serie sintética (sin base de datos)",
         "source_tool_note": "Cada valor mensual declarado es una irradiación acumulada en $\\text{{kWh/m}}^2\\cdot\\text{{mes}}$; el valor medio diario de cada mes se obtiene dividiendo dicho acumulado por la cantidad de días calendario correspondientes (considerando {FEBRUARY_DAYS} días para febrero).",
         "source_short": "una serie sintética (no proviene de ninguna base de datos)",
-        "source_reference": "- Sin fuente de datos externa: las series de irradiación y temperatura son sintéticas y ficticias.",
+        "source_reference": "",
         "source_annex": "{DATA_SOURCE} (sintética y ficticia; sin base de datos)",
         "source_basis": "La serie sintética se adopta solo como dato de entrada de ejemplo, sin afirmar resolución espacial ni período. No tiene validez para ningún emplazamiento real."
       }

@@ -17,7 +17,7 @@
         "model_source_label": "Synthetic series (no database)",
         "source_tool_note": "Every declared monthly value is an accumulated irradiation in $\\text{{kWh/m}}^2\\cdot\\text{{month}}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking {FEBRUARY_DAYS} days for February).",
         "source_short": "a synthetic series (not from any database)",
-        "source_reference": "- No external data source: the irradiation and temperature series are synthetic and fictitious.",
+        "source_reference": "",
         "source_annex": "{DATA_SOURCE} (synthetic, fictitious; no database)",
         "source_basis": "The synthetic series is adopted only as an example input, with no claim of spatial resolution or period. It carries no validity for any real site."
       }

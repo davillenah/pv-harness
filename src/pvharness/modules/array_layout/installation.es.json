@@ -50,8 +50,8 @@
         "WIND_TILT_INPUT": "La inclinación se toma como dato de partida y se valida en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_TILT_CHECK": "; la inclinación se valida frente al viento en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_EDGES": "Su fijación y el efecto del viento sobre los bordes se analizan en el estudio de la acción del viento (memoria FV-MC-04).",
-        "WIND_OVERHANG": "La disposición adoptada se verifica frente a la acción del viento, junto con la inclinación, en el estudio de la acción del viento (memoria FV-MC-04).",
-        "WIND_PENDING": "Queda pendiente la verificación de la inclinación y de la resistencia frente al viento (memoria FV-MC-04); si no se cumpliera, la implantación deberá revisarse a partir de esta memoria."
+        "WIND_OVERHANG": "La disposición adoptada se verifica frente a la acción del viento, junto con la inclinación, en el estudio de la acción del viento (memoria FV-MC-04), que informa sus excedencias como asuntos abiertos.",
+        "WIND_PENDING": "La verificación de la inclinación y de la resistencia frente al viento se desarrolla en la memoria FV-MC-04, que informa como asuntos abiertos lo que no se cumple; en ese caso la implantación o el módulo deben revisarse a partir de esta memoria."
       },
       "absent": {
         "RESULT_CONSUMERS": "Estos resultados son datos de entrada del cálculo de las sombras, de la selección de inversores y del diseño eléctrico.",
