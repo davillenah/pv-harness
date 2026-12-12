@@ -235,6 +235,12 @@ Where:
 
 The theoretical day length is a fundamental parameter for estimating the solar energy available along the year.
 
+### Solar path on the critical dates
+
+The sun altitude at solar noon is $\alpha_s = 90^\circ - |\phi - \delta|$, with $\phi$ the latitude and $\delta$ the declination of the day. Sunrise and sunset follow from the hour angle $\omega_s$, corrected by the difference between the site longitude and the standard meridian and by the equation of time (Spencer, 1971). The solstices and the equinoxes set the extremes of the path through the year.
+
+@@CRITICAL_DATES_TABLE@@
+
 ### Sun path chart
 
 The apparent path of the Sun is shown in the sun path chart of Figure @@FIG_SUN_PATH@@: for the mean day of each month, the solar altitude $\alpha_s = \arcsin(\cos\theta_z)$ against the azimuth measured from geographic North, with the lines of equal solar hour $(\omega = 15^\circ\,(h - 12))$. The dashed line marks the azimuth of the adopted plane.

@@ -59,6 +59,7 @@
   },
   "site_figure": "![](./assets/{IMAGE}){{ width=50% }}\n\n::: {{custom-style=\"Anexo\"}}\nFigure {NUMBER}. Project site.\n:::",
   "site_annex": "### Project site\n\n![Project site](./assets/{IMAGE})\n\n",
+  "critical_dates": {"headers": ["**Astronomical event**", "**Date**", "**Declination ($\\delta$)**", "**Solar noon altitude ($\\alpha_s$)**", "**Sunrise / sunset (local time)**", "**Day length**"], "events": {"dec_solstice": {"name": "December solstice", "date": "21 Dec"}, "mar_equinox": {"name": "March equinox", "date": "21 Mar"}, "jun_solstice": {"name": "June solstice", "date": "21 Jun"}, "sep_equinox": {"name": "September equinox", "date": "21 Sep"}}},
   "azimuth_effect": {
     "loss": "produces a decrease of $@LOSS@\\;\\%$",
     "gain": "produces an increase of $@LOSS@\\;\\%$",

@@ -4,7 +4,7 @@ from pathlib import Path
 from pvharness.core import clauses, language
 from pvharness.core.formatting import bold, cells, number
 from pvharness.core.storage import read_json
-from pvharness.modules.solar_resource.domain import surface_azimuth
+from pvharness.modules.solar_resource.domain import critical_dates, surface_azimuth
 
 LATEX_PERCENT = r"\;\%"
 
@@ -38,7 +38,7 @@ class Presenter:
     def markers(self):
         values = {}
         for part in (self._monthly, self._summary, self._sensitivity, self._verification, self._inputs,
-                     self._figures, self._climate):
+                     self._figures, self._climate, self._critical_dates):
             values.update(part())
         values.update(clauses.render(words()["clauses"], values))  # a project may replace each one in its inputs
         return values
@@ -164,6 +164,22 @@ class Presenter:
             "BEAM_SHARE_PCT": number(beam_share, 0),
             "DIFFUSE_SHARE_PCT": number(100 - beam_share, 0),
         }
+
+    def _critical_dates(self):
+        """Table of the sun on the solstices and the equinoxes, from the pure geometry."""
+        said = words()["critical_dates"]
+
+        def clock(hours):
+            minutes = round(hours * 60)
+            return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+        rows = [said["headers"], ["---"] * len(said["headers"])]
+        for found in critical_dates(self.p.latitude, self.p.longitude, self.p.standard_meridian):
+            event = said["events"][found.key]
+            rows.append([f"**{event['name']}**", event["date"], f"${number(found.declination)}^\\circ$",
+                         f"{number(found.noon_altitude, 1)}°", f"{clock(found.sunrise_h)} / {clock(found.sunset_h)}",
+                         f"{number(found.day_length_h, 1)} h"])
+        return {"CRITICAL_DATES_TABLE": "\n".join(f"| {cells(row)} |" for row in rows)}
 
     def _climate(self):
         """Koppen-Geiger type with the variables that decided it, or the open matter without precipitation."""

@@ -245,6 +245,12 @@ Donde:
 
 La duración teórica del día constituye un parámetro fundamental para la estimación de la energía solar disponible a lo largo del año.
 
+### Trayectoria solar en fechas críticas
+
+La altura del Sol al mediodía solar es $\alpha_s = 90^\circ - |\phi - \delta|$, con $\phi$ la latitud y $\delta$ la declinación del día. La salida y la puesta del Sol surgen del ángulo horario $\omega_s$, corregido por la diferencia entre la longitud del sitio y la del meridiano estándar y por la ecuación del tiempo (Spencer, 1971). Los solsticios y los equinoccios fijan los extremos de la trayectoria a lo largo del año.
+
+@@CRITICAL_DATES_TABLE@@
+
 ### Carta solar
 
 La trayectoria aparente del Sol se representa en la carta solar de la Figura @@FIG_SUN_PATH@@: para el día medio de cada mes, la altura solar $\alpha_s = \arcsin(\cos\theta_z)$ en función del acimut medido desde el Norte geográfico, con las líneas de igual hora solar $(\omega = 15^\circ\,(h - 12))$. La línea discontinua indica el acimut del plano adoptado.

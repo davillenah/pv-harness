@@ -213,3 +213,6 @@ The delivery auditor read the three memos of the ground example and answered NOT
 
 ## 2026-12-11: CHG-227 round 2, MC-02 audit items
 One short-circuit level in the memo (the head breaking capacity is stated, the calculated total is compared with it and the summary row shows both); the export controller is an open matter only while its response time is not declared; on the ground the lightning structure is the array field of the layout (occupied length, rows by pitch, high edge height) and the example mounts at 0.6 m; the hot Vmp uses beta_Vmp = gamma_Pmax - alpha_Isc (R-093, secondary). Tests: 1098 OK.
+
+## 2026-12-11: FV-MC-01 follows the reference memo, first slice
+The user's reference memos (FV-MC-01 to 03 of a real project) are the target format for every PV project, with variants by clauses. First slice of FV-MC-01: table of the sun on the solstices and equinoxes (declination, noon altitude, sunrise and sunset in local time with the equation of time, day length), calculated by the pure `critical_dates`. Checked against the reference values. Tests: 1099 OK. Next: chapter order of FV-MC-01, then FV-MC-02 and FV-MC-03.

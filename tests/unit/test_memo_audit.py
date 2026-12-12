@@ -53,5 +53,21 @@ class MppVoltageCoefficientTest(unittest.TestCase):
         self.assertEqual(mpp_voltage_coefficient(SimpleNamespace(g_pmax_pct=-0.35, g_isc_pct=None)), -0.35)
 
 
+
+class CriticalDatesTest(unittest.TestCase):
+    """The sun on the solstices and the equinoxes, against the reference memo of a site at 34.4 S."""
+
+    def test_the_solstices_of_a_southern_site(self):
+        from pvharness.modules.solar_resource.domain import critical_dates
+        found = {d.key: d for d in critical_dates(-34.4412, -58.6970, -45.0)}
+        summer, winter = found["dec_solstice"], found["jun_solstice"]
+        self.assertAlmostEqual(summer.noon_altitude, 79.0, delta=0.1)
+        self.assertAlmostEqual(winter.noon_altitude, 32.1, delta=0.1)
+        self.assertAlmostEqual(summer.day_length_h, 14.3, delta=0.1)
+        self.assertAlmostEqual(winter.day_length_h, 9.7, delta=0.1)
+        self.assertAlmostEqual(summer.sunrise_h, 5 + 43 / 60, delta=0.03)
+        self.assertAlmostEqual(summer.sunset_h, 20 + 2 / 60, delta=0.03)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -58,6 +58,40 @@ def surface_azimuth(azimuth):
     return gamma - 360 if gamma > 180 else gamma
 
 
+# Day numbers of the critical dates: summer and winter solstice and the two equinoxes of the southern hemisphere
+# are the same dates as the northern ones with the seasons swapped; the table lists them by date.
+CRITICAL_DATES = (("dec_solstice", 355), ("mar_equinox", 80), ("jun_solstice", 172), ("sep_equinox", 264))
+
+
+@dataclass(frozen=True)
+class CriticalDate:
+    key: str
+    declination: float
+    noon_altitude: float
+    sunrise_h: float  # local standard time, hours
+    sunset_h: float
+    day_length_h: float
+
+
+def equation_of_time_min(day_number):
+    """Spencer (1971), minutes."""
+    b = math.radians(360.0 * (day_number - 1) / 365.0)
+    return 229.18 * (0.000075 + 0.001868 * math.cos(b) - 0.032077 * math.sin(b)
+                     - 0.014615 * math.cos(2 * b) - 0.04089 * math.sin(2 * b))
+
+
+def critical_dates(latitude, longitude, standard_meridian):
+    """Sun at solar noon, sunrise and sunset, in local standard time, on the solstices and the equinoxes."""
+    rows = []
+    for key, n in CRITICAL_DATES:
+        dec = declination(n)
+        ws = sunset_angle(latitude, dec)
+        noon = 12.0 - (longitude - standard_meridian) / 15.0 - equation_of_time_min(n) / 60.0
+        half = ws / 15.0
+        rows.append(CriticalDate(key, dec, 90.0 - abs(latitude - dec), noon - half, noon + half, 2 * half))
+    return tuple(rows)
+
+
 def sunset_angle(latitude, dec):
     cosine = -math.tan(np.radians(latitude)) * math.tan(np.radians(dec))
     return math.degrees(math.acos(min(1.0, max(-1.0, cosine))))
