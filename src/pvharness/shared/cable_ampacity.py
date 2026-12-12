@@ -63,10 +63,16 @@ def feeder_ampacity(tables, insulation, method, section, ambient_c, circuits=1):
 
     ``circuits`` is the number of circuits that run bunched in the same route; one circuit has no reduction.
     """
+    base, ambient, grouping = feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits)
+    return base * ambient * grouping
+
+
+def feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits=1):
+    """(table value at 30 C, ambient factor, grouping factor): the three numbers whose product is the ampacity."""
     by_section = tables.base_a.get((insulation, method))
     if by_section is None or section not in by_section:
         raise ParameterError(f"the cable table has no ampacity for {insulation} method {method} at {section} mm2")
     grouping = 1.0 if circuits <= 1 else next((f for n, f in tables.grouping if n >= circuits), None)
     if grouping is None:
         raise ParameterError(f"the cable table has no grouping factor for {circuits} circuits")
-    return by_section[section] * _interpolated(tables.factors[insulation], ambient_c, "ambient") * grouping
+    return by_section[section], _interpolated(tables.factors[insulation], ambient_c, "ambient"), grouping

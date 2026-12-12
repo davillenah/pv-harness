@@ -409,7 +409,10 @@
       "breaker_margin": 1.25,
       "curve": "C",
       "short_circuit_ka": 6,
-      "inverter_fault_factor": 1.2
+      "inverter_fault_factor": 1.2,
+      "conventional_current_factor": 1.45,
+      "overload_limit_factor": 1.45,
+      "overload_source": "IEC 60898-1 (conventional tripping current of the breaker) and IEC 60364-4-43 (I2 limited to 1,45 Iz)"
     },
     "metering": {
       "ct_primaries_a": [

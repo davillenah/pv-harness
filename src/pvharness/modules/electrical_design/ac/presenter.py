@@ -13,6 +13,15 @@ def _isolation(units):
     return words[{1: "one", 2: "two"}.get(units, "many")]
 
 
+def _in_math(value):
+    """A number inside a formula: the decimal comma of a language needs braces so that it is not a separator."""
+    return compact(value).replace(",", "{,}")
+
+
+def _words(key):
+    return read_json(Path(__file__).parent / f"words.{language.current()}.json")[key]
+
+
 class Presenter:
     def __init__(self, parameters, context, study):
         self.p, self.context, self.study = parameters, context, study
@@ -35,6 +44,22 @@ class Presenter:
                     ct=f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}",
                     ct_count=phrases.by_phases(__file__, context.source.phases)["CT_COUNT"])  # same count as the table
 
+    def _ampacity_note(self):
+        """How the ampacity is built, when it comes from the stored tables; nothing when the project declares it."""
+        parts = self.study.ampacity_parts
+        if parts is None:
+            return ""
+        how = self.p.feeder.install
+        return _words("ampacity_note").format(base=compact(parts[0]), ambient=compact(how.ambient_c),
+                                              kt=number(parts[1]), kg=number(parts[2]), circuits=how.circuits)
+
+    def _overload(self):
+        study, protection = self.study, self.p.protection
+        return _words("overload").format(k2=_in_math(protection.conventional_current_factor),
+                                         i2=number(study.i2_a, 1), k=_in_math(protection.overload_limit_factor),
+                                         limit=number(study.i2_limit_a, 1),
+                                         result=self.text["yes" if study.i2_a <= study.i2_limit_a else "no"])
+
     def markers(self):
         p, study, context = self.p, self.study, self.context
         common = self._common()
@@ -47,6 +72,9 @@ class Presenter:
             "I_MAX": number(context.source.iac_max_a, 1), "L": common["length"], "CONDUCTOR": p.feeder.conductor,
             "SECTION": common["section"], "R_TEMP": compact(p.feeder.resistance_temperature_c),
             "RESISTANCE": number(study.cable.resistance_ohm_km), "AMPACITY": compact(study.cable.ampacity_a),
+            "AMPACITY_NOTE": self._ampacity_note(), "OVERLOAD": self._overload(),
+            "OVERLOAD_FACTOR": _in_math(p.protection.overload_limit_factor), "OVERLOAD_SOURCE": p.protection.overload_source,
+            "I2": number(study.i2_a, 1), "I2_LIMIT": number(study.i2_limit_a, 1),
             "BREAKER": common["breaker"], "CURVE": p.protection.curve,
             "COORDINATION": self.text["yes" if study.coordinated else "no"],
             "DV_V": number(study.drop_v), "DV_PCT": number(study.drop_pct), "DV_LIMIT": common["limit"],

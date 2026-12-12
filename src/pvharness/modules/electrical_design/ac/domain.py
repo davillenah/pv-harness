@@ -31,6 +31,9 @@ class Study:
     drop_ok: bool
     load_current_a: float
     ct_primary_a: float
+    i2_a: float = 0.0  # conventional operating current of the breaker
+    i2_limit_a: float = 0.0  # what the conductor allows
+    ampacity_parts: object = None  # (ampacity at 30 C, ambient factor, grouping factor) when read from the tables
 
 
 def rating(ratings, required, what):
@@ -140,7 +143,14 @@ def run(parameters, source):
     metered = max(load_current, source.units * source.iac_max_a) if source.export else load_current
     primary = rating(metering.ct_primaries_a, metered * metering.ct_margin, "current transformer")
     drop_v = voltage_drop(source.iac_max_a, feeder.length_m, cable.resistance_ohm_km, source.phases)
+    i2 = breaker * protection.conventional_current_factor
+    i2_limit = cable.ampacity_a * protection.overload_limit_factor
+    parts = None
+    if feeder.install is not None and not any(c.ampacity_a is not None for c in feeder.cables):
+        how = feeder.install
+        parts = cable_ampacity.feeder_ampacity_parts(parameters.tables, how.insulation, how.method, cable.section_mm2,
+                                                     how.ambient_c, how.circuits)
     return Study(breaker, main, cable, drop_v,
                  drop_pct(cable, source.iac_max_a), drop_pct(cable, source.iac_nom_a),
-                 source.iac_max_a <= breaker <= cable.ampacity_a,
-                 drop_pct(cable, source.iac_max_a) <= feeder.max_drop_pct, load_current, primary)
+                 source.iac_max_a <= breaker <= cable.ampacity_a and i2 <= i2_limit,
+                 drop_pct(cable, source.iac_max_a) <= feeder.max_drop_pct, load_current, primary, i2, i2_limit, parts)

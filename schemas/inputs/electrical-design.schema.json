@@ -1256,11 +1256,20 @@
         "type": "number"
        }
       },
+      "conventional_current_factor": {
+       "type": "number"
+      },
       "curve": {
        "type": "string"
       },
       "inverter_fault_factor": {
        "type": "number"
+      },
+      "overload_limit_factor": {
+       "type": "number"
+      },
+      "overload_source": {
+       "type": "string"
       },
       "rcd_ma": {
        "type": "number"
@@ -1276,8 +1285,11 @@
      "required": [
       "breaker_margin",
       "breaker_ratings_a",
+      "conventional_current_factor",
       "curve",
       "inverter_fault_factor",
+      "overload_limit_factor",
+      "overload_source",
       "short_circuit_ka"
      ]
     },

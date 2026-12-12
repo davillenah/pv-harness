@@ -41,7 +41,9 @@ def feeder_raw(cables=None, **feeder):
             "insulation": "XLPE", "method": "C", "ambient_c": 40}
     return {"feeder": dict(base, **feeder),
             "protection": {"breaker_ratings_a": [63, 80, 100, 125], "breaker_margin": 1.25, "curve": "C",
-                           "short_circuit_ka": 10, "inverter_fault_factor": 1.2},
+                           "short_circuit_ka": 10, "inverter_fault_factor": 1.2,
+                           "conventional_current_factor": 1.45, "overload_limit_factor": 1.45,
+                           "overload_source": "IEC 60898-1 and IEC 60364-4-43"},
             "metering": {"ct_primaries_a": [100, 200, 500], "ct_secondary_a": 5, "ct_margin": 1.25},
             "nominal_voltage_v": 380, "output_text": {}}
 
@@ -59,6 +61,36 @@ class DerivedFeederAmpacityTest(unittest.TestCase):
     def test_pvc_and_the_method_change_the_value(self):
         self.assertAlmostEqual(self.resolved(insulation="PVC", ambient_c=30)[0].ampacity_a, 96)
         self.assertAlmostEqual(self.resolved(method="E", ambient_c=30)[0].ampacity_a, 127)
+
+    def test_the_conventional_current_is_checked_against_the_conductor(self):
+        study = domain.run(replace(parameters.parse(feeder_raw()), tables=cable_tables.load_feeder()), SOURCE)
+        self.assertAlmostEqual(study.i2_a, study.breaker_a * 1.45)
+        self.assertAlmostEqual(study.i2_limit_a, study.cable.ampacity_a * 1.45)
+
+    def test_a_breaker_whose_i2_exceeds_the_limit_is_not_coordinated(self):
+        raw = feeder_raw()
+        raw["protection"]["conventional_current_factor"] = 1.6
+        raw["protection"]["overload_limit_factor"] = 1.45
+        raw["protection"]["breaker_ratings_a"] = [63, 125]
+        raw["feeder"]["cables"] = [{"section_mm2": 25, "resistance_ohm_km": 0.927, "ampacity_a": 64}]
+        for key in ("insulation", "method", "ambient_c"):
+            del raw["feeder"][key]
+        study = domain.run(parameters.parse(raw), SOURCE)
+        self.assertGreater(study.i2_a, study.i2_limit_a)
+        self.assertFalse(study.coordinated)
+
+    def test_the_limits_of_the_overload_check_are_required_inputs(self):
+        raw = feeder_raw()
+        del raw["protection"]["overload_limit_factor"]
+        with self.assertRaises(ParameterError):
+            parameters.parse(raw)
+
+    def test_the_ampacity_parts_multiply_to_the_ampacity(self):
+        p = parameters.parse(feeder_raw())
+        tables = cable_tables.load_feeder()
+        study = domain.run(replace(p, tables=tables), SOURCE)
+        base, ambient, grouping = study.ampacity_parts
+        self.assertAlmostEqual(base * ambient * grouping, study.cable.ampacity_a)
 
     def test_bunched_circuits_reduce_the_value(self):
         self.assertAlmostEqual(self.resolved(ambient_c=30, circuits=3)[0].ampacity_a, 119 * 0.7)

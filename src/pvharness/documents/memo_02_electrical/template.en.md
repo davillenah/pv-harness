@@ -284,9 +284,9 @@ Figure 8. Mean-day DC power in December and June against the inverter capacity.
 | Inverters | @@AC_UNITS@@ × @@AC_POWER@@ kW, nominal current @@AC_I_NOM@@ A and maximum @@AC_I_MAX@@ A each |
 | Design current | @@AC_I_MAX@@ A |
 | Adopted cross-section | @@AC_SECTION@@ mm² @@AC_SECTION_NOTE@@ |
-| Current-carrying capacity (with temperature and grouping factors) | @@AC_AMPACITY@@ A |
+| Current-carrying capacity (with temperature and grouping factors) | @@AC_AMPACITY@@ A@@AC_AMPACITY_NOTE@@ |
 | @@AC_POLES@@ thermal-magnetic circuit breaker adopted | @@AC_BREAKER@@ A, curve @@AC_CURVE@@ |
-| $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@ |
+| $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@@@AC_OVERLOAD@@ |
 | Voltage drop (@@AC_L@@ m) | @@AC_DV_V@@ V = @@AC_DV_PCT@@ % (limit @@AC_DV_LIMIT@@ %): @@AC_DROP_RESULT@@ |
 
 @@AC_ISOLATION@@
@@ -624,7 +624,9 @@ where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\
 
 The design current $I_b$ is the maximum AC current of the inverter. Coordination between protection and conductor:
 
-$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1.45\,I_z $$
+$$ I_b \leq I_n \leq I_z \qquad I_2 \leq @@AC_OVERLOAD_FACTOR@@\,I_z $$
+
+(conventional $I_2$ of the breaker and the limit of the standard: @@AC_OVERLOAD_SOURCE@@).
 
 @@AC_DROP_TITLE@@:
 

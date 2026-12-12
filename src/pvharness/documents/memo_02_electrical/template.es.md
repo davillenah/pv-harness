@@ -284,9 +284,9 @@ Figura 8. Potencia de continua del día medio de diciembre y de junio frente a l
 | Inversores | @@AC_UNITS@@ × @@AC_POWER@@ kW, corriente nominal @@AC_I_NOM@@ A y máxima @@AC_I_MAX@@ A cada uno |
 | Corriente de proyecto | @@AC_I_MAX@@ A |
 | Sección adoptada | @@AC_SECTION@@ mm² @@AC_SECTION_NOTE@@ |
-| Capacidad de corriente (con factores de temperatura y agrupamiento) | @@AC_AMPACITY@@ A |
+| Capacidad de corriente (con factores de temperatura y agrupamiento) | @@AC_AMPACITY@@ A@@AC_AMPACITY_NOTE@@ |
 | Interruptor termomagnético @@AC_POLES@@ adoptado | @@AC_BREAKER@@ A, curva @@AC_CURVE@@ |
-| $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@ |
+| $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@@@AC_OVERLOAD@@ |
 | Caída de tensión (@@AC_L@@ m) | @@AC_DV_V@@ V = @@AC_DV_PCT@@ % (límite @@AC_DV_LIMIT@@ %): @@AC_DROP_RESULT@@ |
 
 @@AC_ISOLATION@@
@@ -624,7 +624,9 @@ siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\
 
 La corriente de proyecto $I_b$ es la corriente máxima de alterna del inversor. Coordinación entre protección y conductor:
 
-$$ I_b \leq I_n \leq I_z \qquad I_2 \leq 1{,}45\,I_z $$
+$$ I_b \leq I_n \leq I_z \qquad I_2 \leq @@AC_OVERLOAD_FACTOR@@\,I_z $$
+
+($I_2$ convencional del interruptor y límite de la norma: @@AC_OVERLOAD_SOURCE@@).
 
 @@AC_DROP_TITLE@@:
 

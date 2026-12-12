@@ -41,6 +41,9 @@ class Protection:
     curve: str
     short_circuit_ka: float
     inverter_fault_factor: float
+    conventional_current_factor: float  # I2 / In of the breaker, from its product standard
+    overload_limit_factor: float  # I2 / Iz that the wiring regulation allows
+    overload_source: str
 
 
 @dataclass(frozen=True)
@@ -159,7 +162,9 @@ def parse(raw):
                feeder.number("max_drop_pct", 0.1, 10), cables, _install(feeder, cables)),
         Protection(tuple(sorted(protection.series("breaker_ratings_a"))), protection.number("breaker_margin", 1, 2),
                    protection.text("curve"),
-                   protection.number("short_circuit_ka", 0.1), protection.number("inverter_fault_factor", 1, 5)),
+                   protection.number("short_circuit_ka", 0.1), protection.number("inverter_fault_factor", 1, 5),
+                   protection.number("conventional_current_factor", 1, 2), protection.number("overload_limit_factor", 1, 2),
+                   protection.text("overload_source")),
         Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
                  metering.number("ct_margin", 1, 3)),
         root.number("nominal_voltage_v", 100),

@@ -1,5 +1,7 @@
 {
   "one": "El inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero.",
   "two": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar al otro.",
-  "many": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar a los demás."
+  "many": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar a los demás.",
+  "ampacity_note": " (= {base} A a 30 °C × {kt} por una temperatura ambiente de {ambient} °C × {kg} por agrupamiento de {circuits} circuito(s))",
+  "overload": "; $I_2 = {k2}\\,I_n = {i2}$ A $\\leq {k}\\,I_z = {limit}$ A: {result}"
 }
