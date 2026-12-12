@@ -127,7 +127,7 @@ class ReferenceChaptersTest(unittest.TestCase):
         "memo_01_solar": {"es": ("Objeto y alcance", "Normativa y fuentes",
                                   "Caracterización geográfica y climática del emplazamiento",
                                   "Caracterización mensual del recurso solar",
-                                  "Geometría solar, brújula de acimut y disco de irradiación",
+                                  "Geometría solar y transposición al plano del generador",
                                   "Implantación del generador y separación entre filas",
                                   "Análisis de horizonte y sombras cercanas",
                                   "Incertidumbre solarimétrica y rendimiento base")},

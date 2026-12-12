@@ -23,6 +23,7 @@
   },
   "markers": {
     "energy-yield": {
+      "EY_OPEN_WIND": "",
       "EY_SIG_IRRADIANCE": "–",
       "EY_MEMO_YR": "–",
       "EY_INC_INCIDENCE_LOSS": "–",

@@ -29,6 +29,7 @@ CAPTION = re.compile(r"^(Figura|Figure|Tabla|Table) (\d+|\x01[^\x02]*\x02)\.", r
 CAPTION_BLOCK = '::: {custom-style="Anexo"}'
 FIGURE_MARKER = "FIG_"  # a marker that gives the number of one figure of its part
 FIGURE_WORD = re.compile(r"\b(Figura|Figure) (\d+)\b")
+BLANK_RUNS = re.compile(r"\n{3,}")
 TOKEN = re.compile(r"\x01([^\x1f\x02]*)\x1f(\d+)\x02")
 
 
@@ -208,7 +209,7 @@ def render(document, build, language, mark):
         text = templating.render(read_text(document.template_for(language)), markers(document, build, language))
     except TemplateError as error:
         raise TemplateError(f"{document.id}: {error}") from error
-    text = mark(renumber(text))
+    text = mark(BLANK_RUNS.sub("\n\n", renumber(text)))  # the clauses of an absent part leave runs of blank lines
     write_text(target / REPORT_FILE, text)
     _copy_figures(document, build, text, target)
     return target

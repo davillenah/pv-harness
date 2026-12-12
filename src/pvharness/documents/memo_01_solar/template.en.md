@@ -60,19 +60,23 @@ Where:
 
 The basic wind speed $V$ is the design gust of the wind code adopted in PV-CR-04, at the height and with the recurrence that code defines. For the thermal model a separate wind speed at the height of the modules of @@DB_WIND_SPEED@@ m/s is used, low because the unfavourable case for the cell temperature is little wind.
 
+@@EY_OPEN_WIND@@
+
 # Monthly characterisation of the solar resource
+
+@@EY_RESOURCE@@
 
 ## Calculation methodology of the solar resource
 
 @@SR_METHOD@@
 
-@@SR_RESULTS@@
-
-@@EY_RESOURCE@@
-
-# Solar geometry, azimuth compass and irradiation disc
+# Solar geometry and transposition to the array plane
 
 @@SR_DEVELOPMENT@@
+
+## Monthly results of the solar resource
+
+@@SR_RESULTS@@
 
 ## Surface planes
 

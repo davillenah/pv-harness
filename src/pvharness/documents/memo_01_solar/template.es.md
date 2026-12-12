@@ -61,19 +61,23 @@ Donde:
 
 La velocidad básica del viento $V$ es la ráfaga de diseño del reglamento de acción del viento adoptado en FV-MC-04, a la altura y con la recurrencia que ese reglamento define. Para el modelo térmico se emplea aparte la velocidad de viento a la altura de los módulos de @@DB_WIND_SPEED@@ m/s, baja porque el caso desfavorable para la temperatura de celda es el de poco viento.
 
+@@EY_OPEN_WIND@@
+
 # Caracterización mensual del recurso solar
+
+@@EY_RESOURCE@@
 
 ## Metodología de cálculo del recurso solar
 
 @@SR_METHOD@@
 
-@@SR_RESULTS@@
-
-@@EY_RESOURCE@@
-
-# Geometría solar, brújula de acimut y disco de irradiación
+# Geometría solar y transposición al plano del generador
 
 @@SR_DEVELOPMENT@@
+
+## Resultados mensuales del recurso solar
+
+@@SR_RESULTS@@
 
 ## Planos de las superficies
 
