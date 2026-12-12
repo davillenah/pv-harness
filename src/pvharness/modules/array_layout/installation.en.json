@@ -101,7 +101,7 @@
         "ADOPTED_SCOPE": ""
       },
       "several": {
-        "ADOPTED_SCOPE": " for the reference area; the {ZONE_COUNT} implantation areas together hold {TOTAL_COUNT} modules and **{TOTAL_KWP} kWp**"
+        "ADOPTED_SCOPE": ", calculated on the reference geometry; each implantation area is sized with its own geometry and the {ZONE_COUNT} areas together hold {TOTAL_COUNT} modules and **{TOTAL_KWP} kWp**"
       }
     }
   }

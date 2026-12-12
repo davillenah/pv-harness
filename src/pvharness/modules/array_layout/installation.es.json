@@ -101,7 +101,7 @@
         "ADOPTED_SCOPE": ""
       },
       "several": {
-        "ADOPTED_SCOPE": " para el área de referencia; las {ZONE_COUNT} áreas de implantación suman {TOTAL_COUNT} módulos y **{TOTAL_KWP} kWp**"
+        "ADOPTED_SCOPE": ", calculados sobre la geometría de referencia; cada área de implantación se dimensiona con su geometría propia y las {ZONE_COUNT} áreas suman {TOTAL_COUNT} módulos y **{TOTAL_KWP} kWp**"
       }
     }
   }
