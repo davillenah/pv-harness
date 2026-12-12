@@ -30,6 +30,11 @@ class ExportingExampleTest(unittest.TestCase):
         above = "above the" in text and "kW of AC power" in text and "not above" not in text
         self.assertEqual("not an assurance" in row, above)
 
+    def test_an_inverter_without_a_battery_input_lists_no_battery_rows(self):
+        self.assertNotIn("Battery inputs", self.en["electrical-design"])
+        self.assertNotIn("Entradas de batería / rango", self.es["electrical-design"])
+        self.assertNotIn("Charge / discharge current", self.en["electrical-design"])
+
     def test_the_export_sections_state_the_declared_limit(self):
         self.assertIn("The declared export limit is 40 kW", self.en["electrical-design"])
         self.assertIn("El límite de inyección declarado es de 40 kW", self.es["electrical-design"])

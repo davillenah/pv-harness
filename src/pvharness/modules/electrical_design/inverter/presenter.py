@@ -37,7 +37,10 @@ class Presenter:
         inverters = self.p.inverters
         rows = [table_row(f"**{self.text['inverter_header']}**", *[f"**{i.model}**" for i in inverters]),
                 "|---|" + ":---:|" * len(inverters)]
+        has_battery = any(i.data.get("battery_inputs", 0) for i in inverters)
         for label, template in self.text["inverter_rows"]:
+            if "{battery_" in template and not has_battery:
+                continue  # an inverter without a battery input has no battery characteristics to list
             rows.append(table_row(label, *[template.format(protection=i.protection,
                                                            **{k: compact(v) for k, v in i.data.items()})
                                            for i in inverters]))
