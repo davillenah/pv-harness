@@ -43,7 +43,7 @@ Only the direct component is deducted on shaded modules, since the diffuse compo
 
 ### Row-to-row shading
 
-With a single row and no other rows in front, there is no row-to-row shading. The row has a height difference of @@EDGE_RISE@@ m between its edges (@@CHORD@@ m · sin @@TILT@@°), with no objects in front.
+With the modules installed in a single plane and no other rows in front, there is no row-to-row shading. The plane has a height difference of @@EDGE_RISE@@ m between its edges (@@CHORD@@ m · sin @@TILT@@°), with no objects in front.
 
 ### Obstacle shadows
 

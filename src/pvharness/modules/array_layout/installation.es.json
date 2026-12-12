@@ -20,7 +20,13 @@
         "PLAN_CAPTION": "Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura",
         "ANNEX_AREA": "| Superficie de la estructura | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |",
-        "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "MODEL_ROW_SEVERAL": "| Filas separadas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
+        "ARRANGEMENT_SEVERAL": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo de la estructura, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
+        "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
+        "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
+        "OVERHANG_SEVERAL": "donde $F$ es la cantidad de filas, $p$ el paso entre los bordes delanteros de filas consecutivas, $l_{{\\perp}}$ el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la estructura, es:",
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       },
       "ground": {
         "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre el área disponible.",
@@ -40,8 +46,34 @@
         "ANNEX_AREA": "| Superficie disponible | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |",
         "DEPTH_FORMULA": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+      },
+      "flat-roof": {
+        "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre la cubierta.",
+        "DATA_INTRO": "Los datos de partida son las dimensiones de la cubierta de referencia o de las áreas definidas para el proyecto, la orientación del generador y las medidas del módulo adoptado.",
+        "AVAILABLE_HEADING": "## Cubierta disponible",
+        "AVAILABLE_ROWS": "| Longitud de la cubierta | {AVAILABLE_LENGTH} m | Cliente |\n| Ancho de la cubierta | {AVAILABLE_WIDTH} m | Cliente |\n| Superficie de la franja | {STRIP_AREA} m² | Cálculo |\n| Tipo de montaje | {MOUNTING_TYPE} | Bases de diseño |",
+        "METHOD_GOAL": "La implantación determina cuántos módulos caben en la longitud de la cubierta y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
+        "METHOD_OBJECTIVE": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la cubierta disponible.",
+        "VARIABLE_SIZES": "| $L$ | Longitud de la cubierta | m |\n| $W$ | Ancho de la cubierta | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Lados del módulo paralelo y transversal a la cubierta | m |",
+        "MODEL_ROW": "| Disposición en una fila | Cantidad de módulos a lo largo de la cubierta |",
+        "ARRANGEMENT": "Los módulos se disponen en una sola fila a lo largo de la cubierta. Si el lado del módulo paralelo a la cubierta es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en la longitud $L$ es:",
+        "ARRANGEMENT_LIMIT": "Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
+        "TRANSVERSE": "El ancho que ocupa cada módulo transversalmente a la cubierta, proyectado sobre el plano horizontal, es:",
+        "OVERHANG": "donde $l_{{\\perp}}$ es el lado del módulo transversal a la cubierta y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la cubierta, es:",
+        "WIDTH_BASIS": "una cubierta de {AVAILABLE_WIDTH} m",
+        "PLAN_CAPTION": "Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la cubierta",
+        "ANNEX_AREA": "| Superficie de la cubierta | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
+        "ANNEX_VARIABLES": "| $L$ | Longitud de la cubierta | m |\n| $W$ | Ancho de la cubierta | m |",
+        "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "MODEL_ROW_SEVERAL": "| Filas separadas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
+        "ARRANGEMENT_SEVERAL": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo de la cubierta, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
+        "ARRANGEMENT_LIMIT_SEVERAL": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
+        "TRANSVERSE_SEVERAL": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
+        "OVERHANG_SEVERAL": "donde $F$ es la cantidad de filas, $p$ el paso entre los bordes delanteros de filas consecutivas, $l_{{\\perp}}$ el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la cubierta, es:",
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       }
-    }
+    },
+    "several_from": "ADOPTED_ROWS"
   },
   "module:wind-action|ground-wind": {
     "options": {

@@ -4,7 +4,7 @@ The purpose of this study is to quantify the energy losses caused by shadows on 
 
 A photovoltaic module produces energy in proportion to the radiation it receives. When an object casts its shadow on part of the array, that part stops receiving the direct component of the radiation, and the power loss can be greater than the shaded area because the cells are connected in series. In addition, when the sun rays strike the glass at oblique angles a larger fraction is reflected, which is the incidence angle loss.
 
-In this project the modules are installed in a single row at a height of @@STRUCTURE_HEIGHT@@ m, so there is no mutual shading between rows and no usual ground-level obstacles. @@SITE_OBSERVATION@@
+In this project the modules are installed in a single plane at a height of @@STRUCTURE_HEIGHT@@ m, so there is no mutual shading between rows and no usual ground-level obstacles. @@SITE_OBSERVATION@@
 
 The final result of the study is the annual energy loss due to shading and incidence angle, and the minimum distance at which future obstacles must be located.
 
@@ -14,7 +14,7 @@ The geometry of the array and the features of its immediate surroundings are sum
 
 | **Parameter** | **Value** |
 |---|---|
-| Arrangement | A single row of @@MODULE_COUNT@@ modules along @@STRUCTURE_LENGTH@@ m, on the existing structure at a height of @@STRUCTURE_HEIGHT@@ m |
+| Arrangement | @@MODULE_COUNT@@ modules along @@STRUCTURE_LENGTH@@ m, on the existing structure at a height of @@STRUCTURE_HEIGHT@@ m |
 | Tilt / azimuth | @@TILT@@° / @@AZIMUTH@@° (North towards East) |
 | Row axis | Bearing @@ROW_BEARING@@° (perpendicular to the array azimuth) |
 | Module | @@MODULE_SIZE_MM@@ mm, @@ORIENTATION_DETAIL@@ |
@@ -73,7 +73,7 @@ Only the direct component is deducted on shaded modules, since the diffuse compo
 
 ### Row-to-row shading
 
-With a single row and no other rows in front, there is no row-to-row shading. The row has a height difference of @@EDGE_RISE@@ m between its edges (@@CHORD@@ m · sin @@TILT@@°), with no objects in front.
+With the modules installed in a single plane and no other rows in front, there is no row-to-row shading. The plane has a height difference of @@EDGE_RISE@@ m between its edges (@@CHORD@@ m · sin @@TILT@@°), with no objects in front.
 
 ### Obstacle shadows
 
@@ -144,7 +144,7 @@ Any equipment or structure installed in the future (masts, luminaires, antennas)
 
 | **Loss** | **Value** |
 |---|---|
-| Row-to-row shading | 0 % (single row) |
+| Row-to-row shading | 0 % (single plane) |
 | Shadow of @@OBSTACLE_PLURAL@@ (estimated height between @@HEIGHT_LOW@@ and @@HEIGHT_HIGH@@ m above the modules) | @@LOSS_LOW@@ % to @@LOSS_HIGH@@ % |
 | Incidence angle loss | @@INCIDENCE_PCT@@ % |
 | Horizon | No relevant obstructions, except @@OBSTACLES@@ |

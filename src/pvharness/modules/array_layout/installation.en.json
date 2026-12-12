@@ -20,7 +20,13 @@
         "PLAN_CAPTION": "Plan of the photovoltaic array and detail of the module overhang relative to the structure",
         "ANNEX_AREA": "| Structure area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |",
-        "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$"
+        "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "MODEL_ROW_SEVERAL": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
+        "ARRANGEMENT_SEVERAL": "The modules are arranged in {ADOPTED_ROWS} rows along the structure, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
+        "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
+        "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
+        "OVERHANG_SEVERAL": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:",
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       },
       "ground": {
         "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the available area.",
@@ -35,13 +41,39 @@
         "ARRANGEMENT_LIMIT": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
         "OVERHANG": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the area width $W$, is:",
-        "WIDTH_BASIS": "an area {AVAILABLE_WIDTH} m wide",
+        "WIDTH_BASIS": "a roof {AVAILABLE_WIDTH} m wide",
         "PLAN_CAPTION": "Plan of the photovoltaic array and detail of the module overhang relative to the area",
         "ANNEX_AREA": "| Available area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
         "ANNEX_VARIABLES": "| $L$ | Area length | m |\n| $W$ | Area width | m |",
         "DEPTH_FORMULA": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
+      },
+      "flat-roof": {
+        "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the roof.",
+        "DATA_INTRO": "The input data are the dimensions of the reference roof or of the areas defined for the project, the orientation of the array and the dimensions of the adopted module.",
+        "AVAILABLE_HEADING": "## Available roof",
+        "AVAILABLE_ROWS": "| Roof length | {AVAILABLE_LENGTH} m | Client |\n| Roof width | {AVAILABLE_WIDTH} m | Client |\n| Strip area | {STRIP_AREA} m² | Calculation |\n| Mounting type | {MOUNTING_TYPE} | Design basis |",
+        "METHOD_GOAL": "The placement determines how many modules fit along the roof and how far they overhang its width, according to the chosen arrangement.",
+        "METHOD_OBJECTIVE": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available roof.",
+        "VARIABLE_SIZES": "| $L$ | Roof length | m |\n| $W$ | Roof width | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Module sides parallel and transverse to the roof | m |",
+        "MODEL_ROW": "| Single-row arrangement | Number of modules along the roof |",
+        "ARRANGEMENT": "The modules are arranged in a single row along the roof. If the module side parallel to the roof is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in the length $L$ is:",
+        "ARRANGEMENT_LIMIT": "This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
+        "TRANSVERSE": "The width each module occupies transverse to the roof, projected on the horizontal plane, is:",
+        "OVERHANG": "where $l_{{\\perp}}$ is the module side transverse to the roof and $\\beta$ the tilt. The overhang per side, relative to the roof width $W$, is:",
+        "WIDTH_BASIS": "a roof {AVAILABLE_WIDTH} m wide",
+        "PLAN_CAPTION": "Plan of the photovoltaic array and detail of the module overhang relative to the roof",
+        "ANNEX_AREA": "| Roof area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
+        "ANNEX_VARIABLES": "| $L$ | Roof length | m |\n| $W$ | Roof width | m |",
+        "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$",
+        "MODEL_ROW_SEVERAL": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
+        "ARRANGEMENT_SEVERAL": "The modules are arranged in {ADOPTED_ROWS} rows along the roof, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
+        "ARRANGEMENT_LIMIT_SEVERAL": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
+        "TRANSVERSE_SEVERAL": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
+        "OVERHANG_SEVERAL": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the roof width $W$, is:",
+        "DEPTH_FORMULA_SEVERAL": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       }
-    }
+    },
+    "several_from": "ADOPTED_ROWS"
   },
   "module:wind-action|ground-wind": {
     "options": {

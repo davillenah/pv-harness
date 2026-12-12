@@ -74,7 +74,7 @@ class Presenter:
             "ADOPTED_OPTION": chosen.key,
             "ADOPTED_ORIENTATION": self.text["orientation_short"][chosen.orientation],
             "ADOPTED_COUNT": str(result.count), "ADOPTED_KWP": number(result.kwp),
-            "ADOPTED_PITCH_MM": grouped(chosen.pitch_m * 1000, 0),
+            "ADOPTED_PITCH_MM": str(round(chosen.pitch_m * 1000)),
             "ADOPTED_OCCUPIED": number(result.occupied_length_m, 1),
             "ADOPTED_PROJECTED_WIDTH": number(result.projected_width_m),
             "ADOPTED_OVERHANG": number(result.overhang_m), "ADOPTED_RISE": number(self.study.high_edge_rise_m),

@@ -41,7 +41,7 @@ class GroundWordingTest(unittest.TestCase):
     def test_a_pitched_roof_keeps_its_structure_wording_and_open_matter(self):
         texts, blockers = reports("residential-pitched-roof", "en")
         self.assertIn("Structure length", texts["array-layout"])
-        self.assertIn("single row", texts["array-layout"])
+        self.assertIn("arranged in 2 rows along the structure", texts["array-layout"])
         self.assertTrue([b for b in blockers["array-layout"] if WORDING["en"] in b])
 
 

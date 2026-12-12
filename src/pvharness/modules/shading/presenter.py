@@ -28,7 +28,7 @@ class Presenter:
             "WINTER_ELEVATION": number(study.winter_elevation, 1),
             "SUN_HIGH": number(study.winter_elevation, 0),
             "SUN_LOW": number(study.winter_elevation - p.low_sun_margin_deg, 0),
-            "INCIDENCE_PCT": number(study.incidence_pct, 1),
+            "INCIDENCE_PCT": number(study.incidence_pct, 1), "ROW_LOSS": "0",
             "HEIGHT_LOW": compact(low.height_m), "HEIGHT_HIGH": compact(high.height_m),
             "LOSS_LOW": number(low.loss_pct, 1), "LOSS_HIGH": number(high.loss_pct, 1),
             "HEIGHT_WORST": compact(worst.height_m), "LOSS_WORST": number(worst.loss_pct, 1),

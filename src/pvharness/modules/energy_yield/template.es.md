@@ -196,25 +196,13 @@ La irradiación anual sobre el plano del generador difiere de la horizontal en *
 
 ### Parte II. Sombras entre filas
 
-| **Parámetro** | **Valor** |
-|---|---|
-| Inclinación / acimut | @@ROW_TILT@@° / @@ROW_AZIMUTH@@° (Norte hacia el Este) |
-| Filas | @@ROW_ROWS@@ |
-| Paso entre filas | @@ROW_PITCH@@ m |
-| Fondo proyectado de una fila | @@ROW_DEPTH@@ m |
-| Longitud inclinada de una fila | @@ROW_SLOPE@@ m |
+@@ROW_PARAMS@@
 
 @@ROW_TABLE_MONTHS@@
 
 @@ROW_RESULT_SENTENCE@@
 
-![Pérdida mensual por sombra entre filas](./assets/row_shading_loss.png){ width=75% }
-
-::: {custom-style="Anexo"}
-Figura 3. Pérdida mensual por sombra entre filas.
-:::
-
-El cálculo es geométrico. No incluye el efecto eléctrico de la sombra parcial, la radiación difusa que ocultan las filas, el terreno en pendiente ni obstáculos del entorno.
+@@ROW_FIGURE@@
 
 ### Parte III. Pérdidas del sistema y Performance Ratio
 

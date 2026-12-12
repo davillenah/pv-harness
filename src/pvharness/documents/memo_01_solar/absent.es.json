@@ -20,7 +20,7 @@
     "EY_RESOURCE": "",
     "EY_UNCERTAINTY": "",
     "SP_METHOD": "Esta instalación no declara superficies con planos propios: el generador se calcula con el plano adoptado en la geometría solar de esta memoria.",
-    "EY_PLANE": "Las pérdidas del plano no se evalúan en esta instalación: no se emite la memoria de producción FV-MC-03."
+    "EY_PLANE": ""
   },
   "markers": {
     "energy-yield": {
@@ -28,10 +28,11 @@
       "EY_SIG_IRRADIANCE": "–",
       "EY_MEMO_YR": "–",
       "EY_INC_INCIDENCE_LOSS": {"text": "–", "unless": ["shading"]},
-      "EY_ROW_ANNUAL_LOSS": "–"
+      "EY_ROW_ANNUAL_LOSS": {"text": "–", "unless": ["shading"]}
     },
     "shading": {
-      "SH_INCIDENCE_PCT": ""
+      "SH_INCIDENCE_PCT": "",
+      "SH_ROW_LOSS": ""
     },
     "array-layout": {
       "AL_ADOPTED_PROJECTED_WIDTH": "–",

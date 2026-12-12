@@ -20,7 +20,7 @@
     "EY_RESOURCE": "",
     "EY_UNCERTAINTY": "",
     "SP_METHOD": "This installation declares no surfaces with their own planes: the array is calculated with the plane adopted in the solar geometry of this report.",
-    "EY_PLANE": "The losses of the plane are not evaluated for this installation: the production report PV-CR-03 is not issued."
+    "EY_PLANE": ""
   },
   "markers": {
     "energy-yield": {
@@ -28,10 +28,11 @@
       "EY_SIG_IRRADIANCE": "–",
       "EY_MEMO_YR": "–",
       "EY_INC_INCIDENCE_LOSS": {"text": "–", "unless": ["shading"]},
-      "EY_ROW_ANNUAL_LOSS": "–"
+      "EY_ROW_ANNUAL_LOSS": {"text": "–", "unless": ["shading"]}
     },
     "shading": {
-      "SH_INCIDENCE_PCT": ""
+      "SH_INCIDENCE_PCT": "",
+      "SH_ROW_LOSS": ""
     },
     "array-layout": {
       "AL_ADOPTED_PROJECTED_WIDTH": "–",

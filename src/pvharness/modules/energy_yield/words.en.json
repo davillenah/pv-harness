@@ -17,7 +17,9 @@
       "ANNUAL_LOSS": "–",
       "RESULT_SENTENCE": "The installation is not laid out in separate parallel rows: there is no shade between rows to evaluate.",
       "CONCLUSION": "There is no shade between rows: the installation is not laid out in separate parallel rows.",
-      "TABLE_MONTHS": ""
+      "TABLE_MONTHS": "",
+      "PARAMS": "",
+      "FIGURE": ""
     }
   },
   "rows_figure_absent": "No separate parallel rows: the shade between rows does not apply.",

@@ -1,6 +1,6 @@
 | **Loss** | **Value** |
 |---|---|
-| Row-to-row shading | 0 % (single row) |
+| Row-to-row shading | 0 % (single plane) |
 | Shadow of @@OBSTACLE_PLURAL@@ (estimated height between @@HEIGHT_LOW@@ and @@HEIGHT_HIGH@@ m above the modules) | @@LOSS_LOW@@ % to @@LOSS_HIGH@@ % |
 | Incidence angle loss | @@INCIDENCE_PCT@@ % |
 | Horizon | No relevant obstructions, except @@OBSTACLES@@ |

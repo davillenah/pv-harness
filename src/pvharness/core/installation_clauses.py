@@ -9,6 +9,9 @@ A dimension named ``module:<id>`` is not a property of the installation but of t
 sentence name a memo only when the memo is issued. Several modules may stand for the same memo: ``module:a|b`` is
 present when any of them runs (the wind action of a roof and that of a ground array).
 
+A dimension may name ``several_from``, a marker holding a count: for a value above 1 each clause ``NAME_SEVERAL`` of the
+chosen option replaces ``NAME`` (the wording of a layout of one row and that of a layout of several rows).
+
 The dimension ``project:synthetic_data`` has the options ``yes`` and ``no``: a project with invented data must not
 claim a real source for them.
 """
@@ -20,6 +23,18 @@ from pvharness.core.storage import read_json
 MODULE_PREFIX, PRESENT, ABSENT = "module:", "present", "absent"
 SYNTHETIC_DIMENSION = "project:synthetic_data"
 PLACEHOLDER_COUNTRY = "XX"  # the code the invented examples use: the generic wording is the intended one
+
+
+SEVERAL_SUFFIX = "_SEVERAL"
+
+
+def _several(wording, group, values):
+    """The clauses of a count above one replace the ones of a single item."""
+    marker = group.get("several_from")
+    if not marker or not str(values.get(marker, "")).isdigit() or int(values[marker]) < 2:
+        return {name: text for name, text in wording.items() if not name.endswith(SEVERAL_SUFFIX)}
+    return {name[:-len(SEVERAL_SUFFIX)] if name.endswith(SEVERAL_SUFFIX) else name: text for name, text in wording.items()
+            if name.endswith(SEVERAL_SUFFIX) or name + SEVERAL_SUFFIX not in wording}
 
 
 def markers(manifest, installation, language, values, system_type="on-grid", modules_present=(), synthetic=False):
@@ -46,4 +61,5 @@ def markers(manifest, installation, language, values, system_type="on-grid", mod
                 matters.append(MESSAGES[language]["generic"].format(value=value))
             value = group["fallback"]
         wording.update(group["options"][value])
+        wording = _several(wording, group, values)
     return clauses.render(wording, values), matters

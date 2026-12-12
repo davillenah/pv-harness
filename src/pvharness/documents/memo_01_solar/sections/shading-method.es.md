@@ -43,7 +43,7 @@ Se descuenta únicamente la componente directa en los módulos sombreados, ya qu
 
 ### Sombreado entre filas
 
-Al existir una única fila, sin otras filas delante, no hay sombra entre filas. La fila tiene un desnivel de @@EDGE_RISE@@ m entre sus bordes (@@CHORD@@ m · sen @@TILT@@°), sin objetos por delante.
+Al instalarse los módulos en un único plano, sin otras filas delante, no hay sombra entre filas. El plano tiene un desnivel de @@EDGE_RISE@@ m entre sus bordes (@@CHORD@@ m · sen @@TILT@@°), sin objetos por delante.
 
 ### Sombras de obstáculos
 

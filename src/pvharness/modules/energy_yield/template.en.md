@@ -196,25 +196,13 @@ The annual irradiation on the array plane differs from the horizontal one by **@
 
 ### Part II. Shade between rows
 
-| **Parameter** | **Value** |
-|---|---|
-| Tilt / azimuth | @@ROW_TILT@@° / @@ROW_AZIMUTH@@° (North towards East) |
-| Rows | @@ROW_ROWS@@ |
-| Row pitch | @@ROW_PITCH@@ m |
-| Projected depth of a row | @@ROW_DEPTH@@ m |
-| Inclined length of a row | @@ROW_SLOPE@@ m |
+@@ROW_PARAMS@@
 
 @@ROW_TABLE_MONTHS@@
 
 @@ROW_RESULT_SENTENCE@@
 
-![Monthly loss by shade between rows](./assets/row_shading_loss.png){ width=75% }
-
-::: {custom-style="Anexo"}
-Figure 3. Monthly loss by shade between rows.
-:::
-
-The calculation is geometric. It does not include the electrical effect of partial shade, the diffuse radiation hidden by the rows, sloping ground or obstacles of the surroundings.
+@@ROW_FIGURE@@
 
 ### Part III. System losses and Performance Ratio
 

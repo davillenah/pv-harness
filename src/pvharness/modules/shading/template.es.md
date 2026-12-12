@@ -14,7 +14,7 @@ El presente estudio tiene por objeto cuantificar las pérdidas de energía que s
 
 Un módulo fotovoltaico produce energía proporcional a la radiación que recibe. Cuando un objeto proyecta su sombra sobre una parte del campo, esa parte deja de recibir la componente directa de la radiación, y la pérdida de potencia puede ser mayor que la superficie sombreada debido a la conexión en serie de las celdas. Por otra parte, cuando los rayos solares inciden con ángulos oblicuos sobre el vidrio, una fracción mayor se refleja, lo que constituye la pérdida por ángulo de incidencia.
 
-En este proyecto los módulos se instalan en una única fila a @@STRUCTURE_HEIGHT@@ m de altura, por lo que no existe sombreado mutuo entre filas ni obstáculos habituales a nivel de suelo. @@SITE_OBSERVATION@@
+En este proyecto los módulos se instalan en un único plano, a @@STRUCTURE_HEIGHT@@ m de altura, por lo que no existe sombreado mutuo entre filas ni obstáculos habituales a nivel de suelo. @@SITE_OBSERVATION@@
 
 El resultado final del estudio es la pérdida anual de energía por sombras y por ángulo de incidencia, y la distancia mínima a la que deben ubicarse futuros obstáculos.
 
@@ -24,7 +24,7 @@ La geometría del generador y las características del entorno inmediato se resu
 
 | **Parámetro** | **Valor** |
 |---|---|
-| Disposición | Una sola fila de @@MODULE_COUNT@@ módulos a lo largo de @@STRUCTURE_LENGTH@@ m, sobre la estructura existente a @@STRUCTURE_HEIGHT@@ m |
+| Disposición | @@MODULE_COUNT@@ módulos a lo largo de @@STRUCTURE_LENGTH@@ m, sobre la estructura existente a @@STRUCTURE_HEIGHT@@ m |
 | Inclinación / acimut | @@TILT@@° / @@AZIMUTH@@° (Norte hacia el Este) |
 | Eje de la fila | Rumbo @@ROW_BEARING@@° (perpendicular al acimut del generador) |
 | Módulo | @@MODULE_SIZE_MM@@ mm, @@ORIENTATION_DETAIL@@ |
@@ -83,7 +83,7 @@ Se descuenta únicamente la componente directa en los módulos sombreados, ya qu
 
 ### Sombreado entre filas
 
-Al existir una única fila, sin otras filas delante, no hay sombra entre filas. La fila tiene un desnivel de @@EDGE_RISE@@ m entre sus bordes (@@CHORD@@ m · sen @@TILT@@°), sin objetos por delante.
+Al instalarse los módulos en un único plano, sin otras filas delante, no hay sombra entre filas. El plano tiene un desnivel de @@EDGE_RISE@@ m entre sus bordes (@@CHORD@@ m · sen @@TILT@@°), sin objetos por delante.
 
 ### Sombras de obstáculos
 
@@ -154,7 +154,7 @@ Todo equipo o estructura a instalar en el futuro (mástiles, luminarias, antenas
 
 | **Pérdida** | **Valor** |
 |---|---|
-| Sombreado entre filas | 0 % (fila única) |
+| Sombreado entre filas | 0 % (plano único) |
 | Sombra de @@OBSTACLE_PLURAL@@ (altura estimada entre @@HEIGHT_LOW@@ y @@HEIGHT_HIGH@@ m sobre los módulos) | @@LOSS_LOW@@ % a @@LOSS_HIGH@@ % |
 | Pérdida por ángulo de incidencia | @@INCIDENCE_PCT@@ % |
 | Horizonte | Sin obstrucciones relevantes, salvo @@OBSTACLES@@ |

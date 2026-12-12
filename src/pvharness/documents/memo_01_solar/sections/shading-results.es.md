@@ -1,6 +1,6 @@
 | **Pérdida** | **Valor** |
 |---|---|
-| Sombreado entre filas | 0 % (fila única) |
+| Sombreado entre filas | 0 % (plano único) |
 | Sombra de @@OBSTACLE_PLURAL@@ (altura estimada entre @@HEIGHT_LOW@@ y @@HEIGHT_HIGH@@ m sobre los módulos) | @@LOSS_LOW@@ % a @@LOSS_HIGH@@ % |
 | Pérdida por ángulo de incidencia | @@INCIDENCE_PCT@@ % |
 | Horizonte | Sin obstrucciones relevantes, salvo @@OBSTACLES@@ |

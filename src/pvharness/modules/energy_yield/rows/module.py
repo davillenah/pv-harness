@@ -43,11 +43,16 @@ class RowShadingModule(Module):
         table += [table_row(name, "–" if value is None else number(value))
                   for name, value in zip(words["months"], monthly)]
         studied = results.annual_pct is not None
-        return {"TILT": each(lambda s: compact(round(s.tilt_deg, 2))),
-                "AZIMUTH": each(lambda s: compact(round(s.azimuth_deg, 2))),
-                "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: row_pitch(s.rows.pitch_m)),
-                "DEPTH": each(lambda s: number(s.rows.depth_m)), "SLOPE": each(lambda s: number(s.rows.slope_m)),
-                "ANNUAL_LOSS": number(results.annual_pct) if studied else "–",
+        values = {"TILT": each(lambda s: compact(round(s.tilt_deg, 2))), "AZIMUTH": each(lambda s: compact(round(s.azimuth_deg, 2))),
+                  "ROWS": each(lambda s: str(s.rows.count)), "PITCH": each(lambda s: row_pitch(s.rows.pitch_m)),
+                  "DEPTH": each(lambda s: number(s.rows.depth_m)), "SLOPE": each(lambda s: number(s.rows.slope_m))}
+        return {"PARAMS": words["params_block"].format(**{k.lower(): v for k, v in values.items()}),
+                "FIGURE": words["figure_block"], **values,
+                **self._outcome(words, results, studied, table)}
+
+    def _outcome(self, words, results, studied, table):
+        """The result sentences and the monthly table."""
+        return {"ANNUAL_LOSS": number(results.annual_pct) if studied else "–",
                 "RESULT_SENTENCE": words["result"].format(loss=number(results.annual_pct)) if studied else words["no_result"],
                 "CONCLUSION": words["conclusion"].format(loss=number(results.annual_pct), deduction=words["deducted"])
                 if studied else words["not_deducted"], "TABLE_MONTHS": "\n".join(table)}
