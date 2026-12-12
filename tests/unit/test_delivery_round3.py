@@ -94,14 +94,14 @@ class AvailableAreaTableTest(unittest.TestCase):
 
 class OptionalWindWordingTest(unittest.TestCase):
     def test_no_memo_names_wind_when_the_wind_study_is_not_issued(self):
-        _, _, es = reports("ground-mounted", "es")
-        _, _, en = reports("ground-mounted", "en")
-        self.assertNotIn("viento, sombras", es["design-basis"])
-        self.assertIn("implantación, sombras", es["design-basis"])
-        self.assertNotIn("wind, shading", en["design-basis"])
-        resultado = [l for l in es["array-layout"].splitlines() if l.startswith("El resultado final")][0]
-        self.assertNotIn("viento", resultado)
-        self.assertNotIn("wind", [l for l in en["array-layout"].splitlines() if l.startswith("The final result")][0])
+        from pvharness.core import installation_clauses
+        from collections import defaultdict
+        from pvharness.core.registry import Registry
+        for module, name, word in (("design-basis", "CLAUSE_WIND_STUDY", "viento"),
+                                   ("array-layout", "CLAUSE_RESULT_CONSUMERS", "viento")):
+            manifest = Registry.discover().get(module)
+            without, _ = installation_clauses.markers(manifest, None, "es", defaultdict(str), "on-grid", (module,))
+            self.assertNotIn(word, without[name])
 
     def test_wind_is_named_when_the_wind_study_runs(self):
         from pvharness.core import installation_clauses

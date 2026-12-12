@@ -23,7 +23,7 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 @@CLAUSE_VARIABLE_SIZES@@
 | $g$ | Separación entre módulos | m |
 | $\beta$ | Inclinación del generador | ° |
-| $N$ | Cantidad de módulos | - |
+| $N_{m}$ | Cantidad de módulos | - |
 | $P_{pico}$ | Potencia pico del generador | kWp |
 
 ### Modelos y criterios adoptados
@@ -41,25 +41,24 @@ La separación entre módulos y la inclinación son datos de proyecto@@CLAUSE_WI
 
 @@CLAUSE_ARRANGEMENT@@
 
-$$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
+$$ N_{m} = \left\lfloor \frac{L + g}{l_{\parallel} + g} \right\rfloor $$
 
 @@CLAUSE_ARRANGEMENT_LIMIT@@
 
 @@CLAUSE_TRANSVERSE@@
 
-$$ b_{proy} = b \cdot \cos\beta $$
+@@CLAUSE_DEPTH_FORMULA@@
 
 @@CLAUSE_OVERHANG@@
 
-$$ v = \max\left(0, \frac{b_{proy} - W}{2}\right) $$
+$$ v = \max\left(0, \frac{B_{proy} - W}{2}\right) $$
 
 ### Alcance de la metodología
 
 La presente memoria define la implantación y la potencia pico del generador. No comprende:
 
 - la verificación del viento y de la inclinación;
-- el cálculo de sombras;
 - la selección de inversores;
 - la estimación de la producción.
 
-Los análisis anteriores se desarrollan en memorias complementarias específicas.
+El cálculo de sombras se desarrolla en el capítulo de horizonte y sombras de esta memoria, y los demás análisis en memorias complementarias específicas.

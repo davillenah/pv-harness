@@ -64,7 +64,7 @@ The value of $@@SOLAR_CONSTANT_W@@\;W/m^2$ (Duffie and Beckman, 2013) is adopted
 
 @@CLAUSE_SOURCE_ORIGIN@@
 
-The tool delivers the accumulated monthly irradiation in $\text{kWh/m}^2\cdot\text{month}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking @@FEBRUARY_DAYS@@ days for February).
+@@CLAUSE_SOURCE_TOOL_NOTE@@
 
 @@CLAUSE_SOURCE_BASIS@@
 

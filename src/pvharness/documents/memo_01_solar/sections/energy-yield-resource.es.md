@@ -1,6 +1,6 @@
 ## Recurso solar mensual y temperatura ambiente
 
-Valores medios mensuales de la base de datos seleccionada, tal como los publica la memoria de recurso solar:
+Valores medios mensuales del recurso solar y de la temperatura ambiente:
 
 @@MEMO_RESOURCE_TABLE@@
 

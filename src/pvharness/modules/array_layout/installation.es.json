@@ -10,16 +10,17 @@
         "AVAILABLE_ROWS": "| Longitud de la estructura | {AVAILABLE_LENGTH} m | Cliente |\n| Ancho de la estructura | {AVAILABLE_WIDTH} m | Cliente |\n| Superficie de la franja | {STRIP_AREA} m² | Cálculo |\n| Tipo de montaje | {MOUNTING_TYPE} | Bases de diseño |",
         "METHOD_GOAL": "La implantación determina cuántos módulos caben en la longitud de la estructura y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
         "METHOD_OBJECTIVE": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha la estructura disponible.",
-        "VARIABLE_SIZES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |\n| $a$, $b$ | Lados del módulo paralelo y transversal a la estructura | m |",
+        "VARIABLE_SIZES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Lados del módulo paralelo y transversal a la estructura | m |",
         "MODEL_ROW": "| Disposición en una fila | Cantidad de módulos a lo largo de la estructura |",
-        "ARRANGEMENT": "Los módulos se disponen en una sola fila a lo largo de la estructura. Si el lado del módulo paralelo a la estructura es $a$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en la longitud $L$ es:",
-        "ARRANGEMENT_LIMIT": "Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño FV-MC-01.",
+        "ARRANGEMENT": "Los módulos se disponen en una sola fila a lo largo de la estructura. Si el lado del módulo paralelo a la estructura es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en la longitud $L$ es:",
+        "ARRANGEMENT_LIMIT": "Esta es la cantidad geométrica máxima. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
         "TRANSVERSE": "El ancho que ocupa cada módulo transversalmente a la estructura, proyectado sobre el plano horizontal, es:",
-        "OVERHANG": "donde $b$ es el lado del módulo transversal a la estructura y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la estructura, es:",
+        "OVERHANG": "donde $l_{{\\perp}}$ es el lado del módulo transversal a la estructura y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ de la estructura, es:",
         "WIDTH_BASIS": "una estructura de {AVAILABLE_WIDTH} m",
         "PLAN_CAPTION": "Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto de la estructura",
         "ANNEX_AREA": "| Superficie de la estructura | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
-        "ANNEX_VARIABLES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |"
+        "ANNEX_VARIABLES": "| $L$ | Longitud de la estructura | m |\n| $W$ | Ancho de la estructura | m |",
+        "DEPTH_FORMULA": "$$ B_{{proy}} = l_{{\\perp}} \\cdot \\cos\\beta $$"
       },
       "ground": {
         "RESULT_INTRO": "El resultado final de la memoria es la cantidad de módulos, la potencia pico del generador y su distribución sobre el área disponible.",
@@ -28,27 +29,28 @@
         "AVAILABLE_ROWS": "| Longitud del área | {AVAILABLE_LENGTH} m | Bases de diseño |\n| Ancho del área | {AVAILABLE_WIDTH} m | Bases de diseño |\n| Superficie del área | {STRIP_AREA} m² | Cálculo |\n| Tipo de montaje | {MOUNTING_TYPE} | Bases de diseño |",
         "METHOD_GOAL": "La implantación determina cuántas filas caben en el área, cuántos módulos caben a lo largo de cada fila y cuánto sobresalen respecto de su ancho, según la disposición elegida.",
         "METHOD_OBJECTIVE": "La metodología compara disposiciones de los módulos, apaisada y vertical, y adopta la que mejor aprovecha el área disponible.",
-        "VARIABLE_SIZES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |\n| $a$, $b$ | Lados del módulo paralelo y transversal a las filas | m |",
+        "VARIABLE_SIZES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Lados del módulo paralelo y transversal a las filas | m |",
         "MODEL_ROW": "| Filas separadas ({ADOPTED_ROWS} adoptadas) | Cantidad de módulos a lo largo de cada fila |",
-        "ARRANGEMENT": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo del área, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $a$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
-        "ARRANGEMENT_LIMIT": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño FV-MC-01.",
-        "TRANSVERSE": "El ancho que ocupa cada módulo transversalmente a la fila, proyectado sobre el plano horizontal, es:",
-        "OVERHANG": "donde $b$ es el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ del área, es:",
+        "ARRANGEMENT": "Los módulos se disponen en {ADOPTED_ROWS} filas a lo largo del área, con un paso de {ADOPTED_ROW_PITCH} m entre los bordes delanteros de filas consecutivas. Si el lado del módulo paralelo a las filas es $l_{{\\parallel}}$ (en m) y la separación entre módulos es $g$, la cantidad que cabe en cada fila de longitud $L$ es:",
+        "ARRANGEMENT_LIMIT": "Esta es la cantidad geométrica máxima de cada fila; el total es la cantidad de filas por ese valor. De ella se descuentan las posiciones necesarias para la holgura en los extremos, los cortes de dilatación y los pasos de mantenimiento definidos en las bases de diseño.",
+        "TRANSVERSE": "El ancho que ocupa el campo transversalmente a las filas, proyectado sobre el plano horizontal, es:",
+        "OVERHANG": "donde $F$ es la cantidad de filas, $p$ el paso entre los bordes delanteros de filas consecutivas, $l_{{\\perp}}$ el lado del módulo transversal a la fila y $\\beta$ la inclinación. El vuelo por lado, respecto del ancho $W$ del área, es:",
         "WIDTH_BASIS": "un área de {AVAILABLE_WIDTH} m",
         "PLAN_CAPTION": "Planta del campo fotovoltaico y detalle del vuelo de los módulos respecto del área",
         "ANNEX_AREA": "| Superficie disponible | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
-        "ANNEX_VARIABLES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |"
+        "ANNEX_VARIABLES": "| $L$ | Longitud del área | m |\n| $W$ | Ancho del área | m |",
+        "DEPTH_FORMULA": "$$ B_{{proy}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       }
     }
   },
-  "module:wind-action": {
+  "module:wind-action|ground-wind": {
     "options": {
       "present": {
         "RESULT_CONSUMERS": "Estos resultados son datos de entrada del cálculo del viento, de las sombras, de la selección de inversores y del diseño eléctrico.",
         "WIND_TILT_INPUT": "La inclinación se toma como dato de partida y se valida en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_TILT_CHECK": "; la inclinación se valida frente al viento en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_EDGES": "Su fijación y el efecto del viento sobre los bordes se analizan en el estudio de la acción del viento (memoria FV-MC-04).",
-        "WIND_OVERHANG": "El voladizo de {ADOPTED_OVERHANG} m por lado de la disposición adoptada condiciona la acción del viento sobre el generador, que se verifica en el estudio de la acción del viento junto con la inclinación.",
+        "WIND_OVERHANG": "La disposición adoptada se verifica frente a la acción del viento, junto con la inclinación, en el estudio de la acción del viento (memoria FV-MC-04).",
         "WIND_PENDING": "Queda pendiente la verificación de la inclinación y de la resistencia frente al viento (memoria FV-MC-04); si no se cumpliera, la implantación deberá revisarse a partir de esta memoria."
       },
       "absent": {
@@ -56,7 +58,7 @@
         "WIND_TILT_INPUT": "La inclinación se toma como dato de partida: el estudio de la acción del viento no se emite en este proyecto.",
         "WIND_TILT_CHECK": "; la inclinación no se valida frente al viento, porque el estudio de la acción del viento no se emite en este proyecto.",
         "WIND_EDGES": "La fijación y el efecto del viento sobre los bordes no se analizan: el estudio de la acción del viento no se emite en este proyecto.",
-        "WIND_OVERHANG": "El voladizo de {ADOPTED_OVERHANG} m por lado de la disposición adoptada condiciona la acción del viento sobre el generador, que no se verifica en este proyecto: el estudio de la acción del viento no se emite.",
+        "WIND_OVERHANG": "La verificación de la disposición adoptada frente al viento no forma parte de las memorias emitidas.",
         "WIND_PENDING": "La verificación de la inclinación y de la resistencia frente al viento no forma parte de las memorias emitidas: debe resolverse aparte y, si no se cumpliera, la implantación deberá revisarse a partir de esta memoria."
       }
     }

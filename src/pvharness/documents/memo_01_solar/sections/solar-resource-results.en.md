@@ -8,7 +8,7 @@ The following table summarizes the main variables involved and the final results
 | **$\delta$ $[^\circ]$** | @@ROW_DECLINATION@@ |
 | **$\omega_{s}$ $[^\circ]$** | @@ROW_SUNSET_ANGLE@@ |
 | **$N$ $[\text{h}]$** | @@ROW_DAY_LENGTH@@ |
-| **$\bar{H}_{0}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_EXTRATERRESTRIAL@@ |
+| **$\bar{H}_{o}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_EXTRATERRESTRIAL@@ |
 | **$\bar{H}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_GHI@@ |
 | **$\bar{K}_{T}$** | @@ROW_CLEARNESS_INDEX@@ |
 | **$\bar{H}_{d}$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_DIFFUSE_HORIZONTAL@@ |

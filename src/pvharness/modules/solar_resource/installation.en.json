@@ -3,17 +3,19 @@
     "undeclared": "no",
     "options": {
       "no": {
-        "source_origin": "The monthly mean values of global horizontal irradiation ($\bar{{H}}$) and ambient temperature ($T_{{amb}}$) are obtained from the **{DATA_SOURCE}** satellite database of the _Joint Research Centre_ of the European Commission ({DATA_TOOL}, *Monthly radiation* tool / MRcalc), corresponding to the average of the period **{DATA_PERIOD}** for the exact site coordinates.",
+        "source_origin": "The monthly mean values of global horizontal irradiation ($\\bar{{H}}$) and ambient temperature ($T_{{amb}}$) are obtained from the **{DATA_SOURCE}** satellite database of the _Joint Research Centre_ of the European Commission ({DATA_TOOL}, *Monthly radiation* tool / MRcalc), corresponding to the average of the period **{DATA_PERIOD}** for the exact site coordinates.",
         "source_processing": "Processing the {DATA_SOURCE} database for the site coordinates gives the mean daily global horizontal irradiation representative of each month of the year.",
         "model_source_label": "{DATA_SOURCE} (JRC)",
+        "source_tool_note": "The tool delivers the accumulated monthly irradiation in $\\text{{kWh/m}}^2\\cdot\\text{{month}}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking {FEBRUARY_DAYS} days for February).",
         "source_short": "{DATA_SOURCE} ({DATA_PERIOD} average)",
         "source_reference": "- Joint Research Centre (EC). *{DATA_TOOL}, {DATA_SOURCE} database*.",
         "source_annex": "{DATA_SOURCE} ({DATA_PERIOD})"
       },
       "yes": {
-        "source_origin": "The monthly mean values of global horizontal irradiation ($\bar{{H}}$) and ambient temperature ($T_{{amb}}$) are a **synthetic, fictitious series** declared in the project inputs ({DATA_SOURCE}). They do not come from any database, satellite product or measurement, and no data source is claimed for them.",
+        "source_origin": "The monthly mean values of global horizontal irradiation ($\\bar{{H}}$) and ambient temperature ($T_{{amb}}$) are a **synthetic, fictitious series** declared in the project inputs ({DATA_SOURCE}). They do not come from any database, satellite product or measurement, and no data source is claimed for them.",
         "source_processing": "The synthetic series declared for the site coordinates gives the mean daily global horizontal irradiation representative of each month of the year.",
         "model_source_label": "Synthetic series (no database)",
+        "source_tool_note": "Every declared monthly value is an accumulated irradiation in $\\text{{kWh/m}}^2\\cdot\\text{{month}}$; the mean daily value of each month is obtained by dividing that total by the corresponding number of calendar days (taking {FEBRUARY_DAYS} days for February).",
         "source_short": "a synthetic series (not from any database)",
         "source_reference": "- No external data source: the irradiation and temperature series are synthetic and fictitious.",
         "source_annex": "{DATA_SOURCE} (synthetic, fictitious; no database)",

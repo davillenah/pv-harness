@@ -22,7 +22,7 @@ The codes applied are those of the country of the site, as cited in each section
 
 | **Input parameter** | **Origin** | **Adopted value** |
 |---|---|---|
-| Tilt and azimuth of the plane ($\beta$ / $\gamma$) | PV-CR-01 | @@SR_TILT@@° / @@SR_AZIMUTH@@° |
+| Tilt and azimuth of the plane ($\beta$ / $A$) | PV-CR-01 | @@SR_TILT@@° / @@SR_AZIMUTH@@° |
 | Altitude of the site ($z$) | PV-CR-01 | @@SR_ALTITUDE@@ m |
 | Selected module | PV-CR-02 | @@MS_SELECTED_BRAND@@ @@MS_SELECTED_MODEL@@ |
 | Number of modules and arrangement | PV-CR-02 | @@MS_SELECTED_COUNT@@ u (@@MS_SELECTED_CONFIGURATION@@) |

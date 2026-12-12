@@ -52,7 +52,7 @@ Each stage uses the results of the previous one: the geometry of each arrangemen
 @@CLAUSE_VARIABLE_SIZES@@
 | $g$ | Gap between modules | m |
 | $\beta$ | Array tilt | ° |
-| $N$ | Number of modules | - |
+| $N_{m}$ | Number of modules | - |
 | $P_{pico}$ | Array peak power | kWp |
 
 ## Models and criteria adopted
@@ -70,17 +70,17 @@ The gap between modules and the tilt are project data@@CLAUSE_WIND_TILT_CHECK@@
 
 @@CLAUSE_ARRANGEMENT@@
 
-$$ N = \left\lfloor \frac{L + g}{a + g} \right\rfloor $$
+$$ N_{m} = \left\lfloor \frac{L + g}{l_{\parallel} + g} \right\rfloor $$
 
 @@CLAUSE_ARRANGEMENT_LIMIT@@
 
 @@CLAUSE_TRANSVERSE@@
 
-$$ b_{proy} = b \cdot \cos\beta $$
+@@CLAUSE_DEPTH_FORMULA@@
 
 @@CLAUSE_OVERHANG@@
 
-$$ v = \max\left(0, \frac{b_{proy} - W}{2}\right) $$
+$$ v = \max\left(0, \frac{B_{proj} - W}{2}\right) $$
 
 ## Scope of the methodology
 
@@ -189,6 +189,6 @@ The adopted implantation holds @@TOTAL_COUNT@@ modules of @@MODULE_POWER@@ Wp, w
 | **Variable** | **Description** | **Unit** |
 |---|---|---|
 @@CLAUSE_ANNEX_VARIABLES@@
-| $N$ | Number of modules | - |
+| $N_{m}$ | Number of modules | - |
 | $P_{pico}$ | Peak power | kWp |
 | $\beta$ | Tilt | ° |

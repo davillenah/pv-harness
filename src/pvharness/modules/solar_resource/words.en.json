@@ -3,9 +3,9 @@
     "source_basis": "**{DATA_SOURCE}** is adopted as the design database: a series of {DATA_YEARS} years with a declared spatial resolution of about ${DATA_RESOLUTION_KM}\\text{{ km}}$. Its validity for the site must be justified against local sources.",
     "source_comparison": "The model developed gives a value of $\\bar{{H}}_T$ that differs by ${POA_DIFF_PVGIS_PCT}\\;\\%$ from the native hourly calculation of PVGIS $({POA_DAILY}\\text{{ against }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{day}})$. The comparison with local sources is pending.",
     "local_reference": "- Local irradiation sources: still to be added.",
-    "mount_height": "- **Mounting height:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+    "mount_height": "- **Mounting height of the modules above the ground (project datum):** {MOUNT_HEIGHT} m",
     "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the equator points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure {FIG_DISC}).",
-    "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed separately.",
+    "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed in the horizon and shading chapter.",
     "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
     "tilt_choice": "An angle of $\\beta = {TILT}^\\circ$ is adopted, as declared in the project. This configuration reduces annual capture by ${TILT_LOSS_PCT}\\;\\%$ with respect to the maximum for the same azimuth."
   },
@@ -115,7 +115,7 @@
         "Aridity threshold",
         "$P_{threshold}$",
         "pthreshold",
-        "cm"
+        "mm"
       ]
     ],
     "names": {
@@ -141,5 +141,6 @@
       "ET": "tundra",
       "EF": "frost"
     }
-  }
+  },
+  "flat_note": "With $\\beta = 0^\\circ$ the result is {gap} % below the global horizontal irradiation of the series, because the hourly integration does not count the hours with the Sun below the limit $\\cos\\theta_z > {cos_zenith}$."
 }

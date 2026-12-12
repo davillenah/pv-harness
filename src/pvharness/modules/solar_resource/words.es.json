@@ -3,9 +3,9 @@
     "source_basis": "Se adopta **{DATA_SOURCE}** como base de diseño: serie de {DATA_YEARS} años con una resolución espacial declarada de aproximadamente ${DATA_RESOLUTION_KM}\\text{{ km}}$. Su validez para el emplazamiento debe justificarse con fuentes locales.",
     "source_comparison": "El modelo desarrollado arroja un valor de $\\bar{{H}}_T$ que difiere en un ${POA_DIFF_PVGIS_PCT}\\;\\%$ del cálculo horario nativo de PVGIS $({POA_DAILY}\\text{{ frente a }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{día}})$. La comparación con fuentes locales queda pendiente.",
     "local_reference": "- Fuentes locales de irradiación: pendientes de incorporar.",
-    "mount_height": "- **Altura de montaje:** $\\approx {MOUNT_HEIGHT}\\text{{ m}}$",
+    "mount_height": "- **Altura de montaje de los módulos sobre el terreno (dato de proyecto):** {MOUNT_HEIGHT} m",
     "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el ecuador apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura {FIG_DISC}).",
-    "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan por separado.",
+    "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan en el capítulo de horizonte y sombras.",
     "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
     "tilt_choice": "Se adopta un ángulo de $\\beta = {TILT}^\\circ$, declarado en el proyecto. Esta configuración reduce la captación anual en ${TILT_LOSS_PCT}\\;\\%$ respecto del máximo correspondiente a ese mismo acimut."
   },
@@ -77,45 +77,45 @@
     "rows": [
       [
         "Temperatura media anual",
-        "$MAT$",
+        "$T_{m,anual}$",
         "mat",
         "°C"
       ],
       [
         "Precipitación media anual",
-        "$MAP$",
+        "$P_{anual}$",
         "map",
         "mm"
       ],
       [
         "Temperatura del mes más cálido",
-        "$T_{hot}$",
+        "$T_{cál}$",
         "thot",
         "°C"
       ],
       [
         "Temperatura del mes más frío",
-        "$T_{cold}$",
+        "$T_{frío}$",
         "tcold",
         "°C"
       ],
       [
         "Meses con temperatura media superior a 10 °C",
-        "$T_{mon10}$",
+        "$n_{10}$",
         "tmon10",
         "-"
       ],
       [
         "Precipitación del mes más seco",
-        "$P_{dry}$",
+        "$P_{seco}$",
         "pdry",
         "mm"
       ],
       [
         "Umbral de aridez",
-        "$P_{threshold}$",
+        "$P_{umbral}$",
         "pthreshold",
-        "cm"
+        "mm"
       ]
     ],
     "names": {
@@ -141,5 +141,6 @@
       "ET": "tundra",
       "EF": "hielo perpetuo"
     }
-  }
+  },
+  "flat_note": "Con $\\beta = 0^\\circ$ el resultado es {gap} % inferior a la irradiación global horizontal de la serie, porque la integración horaria no cuenta las horas con el Sol por debajo del límite $\\cos\\theta_z > {cos_zenith}$."
 }

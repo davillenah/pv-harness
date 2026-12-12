@@ -124,7 +124,7 @@ class ReferenceChaptersTest(unittest.TestCase):
     """The three memos follow the chapters of the reference memos (FV-MC-01 to 03), in both languages."""
 
     CHAPTERS = {
-        "memo_01_solar": {"es": ("Objeto y alcance", "Normativa, fuentes y documentación gráfica asociada",
+        "memo_01_solar": {"es": ("Objeto y alcance", "Normativa y fuentes",
                                   "Caracterización geográfica y climática del emplazamiento",
                                   "Caracterización mensual del recurso solar",
                                   "Geometría solar, brújula de acimut y disco de irradiación",

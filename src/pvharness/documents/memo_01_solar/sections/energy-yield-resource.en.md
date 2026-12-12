@@ -1,6 +1,6 @@
 ## Monthly solar resource and ambient temperature
 
-Monthly mean values of the selected database, as published by the solar resource report:
+Monthly mean values of the solar resource and of the ambient temperature:
 
 @@MEMO_RESOURCE_TABLE@@
 

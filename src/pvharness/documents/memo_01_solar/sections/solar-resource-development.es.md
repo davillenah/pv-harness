@@ -150,13 +150,13 @@ Donde:
 
 * **$\bar{K}_{d}$:** fracción difusa media mensual (adimensional).
 * **$\omega_{s}$:** ángulo horario de puesta del Sol para el día promedio del mes, en grados $(^\circ)$. El argumento de la función coseno debe evaluarse también en grados sexagesimales.
-* **$\bar{K}_{T}$:** índice de claridad atmosférico medio mensual $(\bar{H} / \bar{H}_0$, adimensional).
+* **$\bar{K}_{T}$:** índice de claridad atmosférico medio mensual $(\bar{H} / \bar{H}_{o}$, adimensional).
 
 ### Componentes difusa y directa horizontal
 
 Una vez determinada la fracción difusa, la irradiación difusa horizontal media diaria $(\bar{H}_d)$ y la componente directa horizontal $(\bar{H}_b)$ se obtienen respectivamente mediante:
 
-$$ \bar{H}_{d} = \bar{K}_{d} \cdot \bar{H} $$
+$$ \bar{H}_{d} = \bar{K}_{d} \cdot \bar{H} \qquad \bar{H}_{b} = \bar{H} - \bar{H}_{d} $$
 
 Donde:
 
@@ -222,7 +222,7 @@ Donde:
 - **$\omega$:** ángulo horario solar.
 - **$n_N$:** componente horizontal Norte del vector solar, $n_{N} = \sin\delta\cos\phi - \cos\delta\sin\phi\cos\omega$.
 - **$n_E$:** componente horizontal Este del vector solar, $n_{E} = -\cos\delta\sin\omega$.
-- **$\cos\theta_z$:** cosseno del ángulo cenital solar, $\sin\phi\sin\delta + \cos\phi\cos\delta\cos\omega$.
+- **$\cos\theta_z$:** coseno del ángulo cenital solar, $\sin\phi\sin\delta + \cos\phi\cos\delta\cos\omega$.
 - **$\theta_z$:** ángulo cenital solar.
 - **$\theta$:** ángulo de incidencia solar sobre el plano de captación.
 
@@ -252,7 +252,6 @@ La componente directa únicamente se computa cuando el Sol se encuentra por enci
 
 Este procedimiento evita singularidades numéricas en las proximidades del horizonte y garantiza que solo se contabilice la radiación efectivamente incidente sobre la superficie de captación.
 
-<!-- La expresión cerrada se conserva como referencia para la orientación hacia el ecuador y como verificación interna del procedimiento horario (apartado «Verificación de los resultados»). -->
 
 ### Irradiación total sobre el plano inclinado
 
@@ -275,6 +274,9 @@ Donde:
 - **$\bar{H}_{d}$:** irradiación difusa horizontal media diaria.
 - **$\beta$:** inclinación del módulo fotovoltaico.
 - **$\bar{H}$:** irradiación global horizontal media diaria.
+- **$\rho$:** albedo del terreno.
+
+La ecuación anterior integra simultáneamente los efectos de la orientación, inclinación y reflexión del terreno sobre la irradiación incidente en el plano de captación.
 
 ### Irradiación directa normal
 
@@ -287,9 +289,6 @@ Donde:
 - **$\bar{H}_{bn}$:** irradiación directa normal media diaria (DNI diaria).
 - **$I_b$:** irradiancia directa horizontal horaria.
 - **$\cos\theta_z$:** coseno del ángulo cenital; las horas con $\cos\theta_z$ menor que el mínimo declarado no se integran.
-- **$\rho$:** albedo del terreno.
-
-La ecuación anterior integra simultáneamente los efectos de la orientación, inclinación y reflexión del terreno sobre la irradiación incidente en el plano de captación.
 
 El modelo isotrópico supone que la irradiación difusa se distribuye de manera uniforme sobre el hemisferio celeste, por lo que no representa explícitamente el brillo circunsolar ni el brillo del horizonte.
 
@@ -342,9 +341,11 @@ Con el objetivo de cuantificar el efecto de la inclinación sobre el recurso dis
 Los resultados obtenidos permiten visualizar la sensibilidad energética asociada a la inclinación del generador fotovoltaico.
 
 | **$\beta$ $[^\circ]$** | @@ROW_TILT_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_TILT_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_TILT_SENS_POA@@ |
 | **Relativo al máximo $[\%]$** | @@ROW_TILT_SENS_RELATIVE@@ |
+
+@@TILT_FLAT_NOTE@@
 
 De manera análoga, se analizó la influencia de la orientación del plano de captación sobre la irradiación anual disponible.
 
@@ -353,7 +354,7 @@ Para ello se mantuvo constante la inclinación adoptada y se evaluó la respuest
 Los resultados se resumen a continuación.
 
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
@@ -365,22 +366,6 @@ En relación con la inclinación, la irradiación anual se mantiene dentro del $
 
 Por último, el análisis de sensibilidad muestra que una variación del albedo entre $\rho = @@ALBEDO_SENS_MIN@@$ y $\rho = @@ALBEDO_SENS_MAX@@$ modifica la irradiación anual sobre el plano de captación en aproximadamente $@@ALBEDO_EFFECT_PCT@@\;\%$.
 
-<!--
-### Verificación y contraste de resultados
+### Verificación de la consistencia del algoritmo
 
-Con el objeto de validar tanto el algoritmo de cálculo como la representatividad de la base meteorológica adoptada, se efectuaron dos verificaciones independientes:
-
-#### 1. Consistencia interna del algoritmo de transposición
-Para el caso particular de orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$, la integración horaria utilizada para planos con acimut no nulo reproduce la formulación analítica cerrada de Liu y Jordan con una desviación media anual de apenas $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ en $\bar{H}_T$, confirmando la consistencia matemática del procedimiento numérico.
-
-#### 2. Sensibilidad frente a fuentes meteorológicas alternativas
-Finalmente, se evaluó la irradiación anual sobre el plano de diseño $(\beta = @@TILT@@^\circ,\ A = @@AZIMUTH@@^\circ)$ utilizando distintas bases climáticas disponibles para el emplazamiento y comparando contra el algoritmo de transposición interno de PVGIS:
-
-| **Base meteorológica y método de transposición** | $\bar{H}$ $[\text{kWh/m}^2\cdot\text{día}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{año}]$ | **Diferencia vs. adoptado $[\%]$** |
-| :--- | :---: | :---: | :---: | :---: |
-| **@@DATA_SOURCE@@ (modelo propio, adoptado)** | @@ROW_COMPARE_ADOPTED@@ |
-| @@DATA_SOURCE@@ (transposición horaria de PVGIS) | @@ROW_COMPARE_PVGIS@@ |
-| NASA POWER (modelo propio) | @@ROW_COMPARE_NASA@@ |
-
-@@CLAUSE_SOURCE_COMPARISON@@
--->
+Para el caso particular de orientación hacia el ecuador $(A = @@AZIMUTH_EQUATOR@@^\circ)$, la integración horaria utilizada para cualquier acimut reproduce la formulación analítica cerrada de Liu y Jordan con una desviación media anual de $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ en $\bar{H}_T$. Esto confirma la consistencia matemática del procedimiento numérico: la expresión cerrada es la verificación interna y la integración horaria es el cálculo adoptado.

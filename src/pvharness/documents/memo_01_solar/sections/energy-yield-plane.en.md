@@ -1,17 +1,32 @@
 ## Incidence angle model
 
-The ASHRAE model is applied to the direct radiation of each hour of the mean day of each month, and the loss is referred to the total irradiation on the plane:
+The ASHRAE model (Souka and Safwat, 1966) is applied to the direct radiation of each hour of the mean day of each month, and the loss is referred to the total irradiation on the plane:
 
 $$ IAM = 1 - b_0\left(\frac{1}{\cos\theta} - 1\right) $$
 
+Where:
+
+- $IAM$: incidence angle modifier, dimensionless (1 at normal incidence).
+- $\theta$: angle of incidence of the direct radiation on the array plane, in degrees.
+- $b_0$: coefficient of the ASHRAE model, declared for the adopted module.
+
 ## Model of the shade between rows
 
-Long parallel rows on a horizontal surface are considered, with one module in depth. For the mean day of each month the inclined part of a row shaded by the previous one is calculated hour by hour from the sun profile angle, and the direct radiation of that part is deducted. The first row receives no shade.
+Long parallel rows on a horizontal surface are considered, with one module in depth. For the mean day of each month the inclined part of a row shaded by the previous one is calculated hour by hour from the sun profile angle, and the direct radiation of that part is deducted. The first row receives no shade, so the loss of the field is that of a shaded row weighted by $(F-1)/F$.
 
+The shaded fraction $f_s$ of the inclined length of a row is:
 
-## Transposition to the array plane
+$$ f_s = 1 - \frac{\tan\varepsilon_p \cdot p}{l\,(\sin\beta + \tan\varepsilon_p \cos\beta)} \qquad \varepsilon_p = \arctan\frac{\sin\alpha_s}{\cos\alpha_s\,\cos(\gamma_s - \gamma)} $$
 
-The annual irradiation on the array plane differs from the horizontal one by **@@MEMO_TRANSPOSITION_GAIN@@ %**, according to the adopted tilt and azimuth and the transposition model of the solar resource report.
+Where:
+
+- $f_s$: share of the inclined length of the rear row in shade, between 0 and 1.
+- $\varepsilon_p$: sun profile angle, the one its projection on the plane perpendicular to the rows makes with the horizontal, in degrees.
+- $p$: pitch between the leading edges of consecutive rows, in m.
+- $l$: inclined length of a row, in m.
+- $\beta$: tilt of the plane, in degrees.
+- $\alpha_s$, $\gamma_s$: sun altitude and azimuth, and $\gamma$ the plane azimuth, in degrees.
+- $F$: number of rows of the field.
 
 ## Incidence angle and obstacle loss
 
@@ -32,6 +47,8 @@ The annual irradiation on the array plane differs from the horizontal one by **@
 | Row pitch | @@ROW_PITCH@@ m |
 | Projected depth of a row | @@ROW_DEPTH@@ m |
 | Inclined length of a row | @@ROW_SLOPE@@ m |
+
+The monthly losses are those of the whole field: the first row receives no shade and the others do.
 
 @@ROW_TABLE_MONTHS@@
 

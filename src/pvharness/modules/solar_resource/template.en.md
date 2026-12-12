@@ -497,7 +497,7 @@ To quantify the effect of tilt on the available resource, the annual irradiation
 The results show the energy sensitivity associated with the tilt of the photovoltaic array.
 
 | **$\beta$ $[^\circ]$** | @@ROW_TILT_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_TILT_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_TILT_SENS_POA@@ |
 | **Relative to maximum $[\%]$** | @@ROW_TILT_SENS_RELATIVE@@ |
 
@@ -508,7 +508,7 @@ The adopted tilt was kept constant and the response of the model to different de
 The results are summarized below.
 
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 

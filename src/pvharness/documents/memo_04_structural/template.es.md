@@ -22,7 +22,7 @@ Los reglamentos aplicados son los del país del emplazamiento, según se citan e
 
 | **Parámetro de entrada** | **Origen** | **Valor adoptado** |
 |---|---|---|
-| Inclinación y acimut del plano ($\beta$ / $\gamma$) | FV-MC-01 | @@SR_TILT@@° / @@SR_AZIMUTH@@° |
+| Inclinación y acimut del plano ($\beta$ / $A$) | FV-MC-01 | @@SR_TILT@@° / @@SR_AZIMUTH@@° |
 | Altitud del emplazamiento ($z$) | FV-MC-01 | @@SR_ALTITUDE@@ m |
 | Módulo seleccionado | FV-MC-02 | @@MS_SELECTED_BRAND@@ @@MS_SELECTED_MODEL@@ |
 | Cantidad de módulos y disposición | FV-MC-02 | @@MS_SELECTED_COUNT@@ u (@@MS_SELECTED_CONFIGURATION@@) |

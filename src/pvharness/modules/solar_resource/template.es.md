@@ -399,7 +399,7 @@ Donde:
 - **$\omega$:** ángulo horario solar.
 - **$n_N$:** componente horizontal Norte del vector solar, $n_{N} = \sin\delta\cos\phi - \cos\delta\sin\phi\cos\omega$.
 - **$n_E$:** componente horizontal Este del vector solar, $n_{E} = -\cos\delta\sin\omega$.
-- **$\cos\theta_z$:** cosseno del ángulo cenital solar, $\sin\phi\sin\delta + \cos\phi\cos\delta\cos\omega$.
+- **$\cos\theta_z$:** coseno del ángulo cenital solar, $\sin\phi\sin\delta + \cos\phi\cos\delta\cos\omega$.
 - **$\theta_z$:** ángulo cenital solar.
 - **$\theta$:** ángulo de incidencia solar sobre el plano de captación.
 
@@ -507,7 +507,7 @@ Con el objetivo de cuantificar el efecto de la inclinación sobre el recurso dis
 Los resultados obtenidos permiten visualizar la sensibilidad energética asociada a la inclinación del generador fotovoltaico.
 
 | **$\beta$ $[^\circ]$** | @@ROW_TILT_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_TILT_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_TILT_SENS_POA@@ |
 | **Relativo al máximo $[\%]$** | @@ROW_TILT_SENS_RELATIVE@@ |
 
@@ -518,7 +518,7 @@ Para ello se mantuvo constante la inclinación adoptada y se evaluó la respuest
 Los resultados se resumen a continuación.
 
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{día}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relativo a $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 

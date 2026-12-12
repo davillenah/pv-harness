@@ -10,16 +10,17 @@
         "AVAILABLE_ROWS": "| Structure length | {AVAILABLE_LENGTH} m | Client |\n| Structure width | {AVAILABLE_WIDTH} m | Client |\n| Strip area | {STRIP_AREA} m² | Calculation |\n| Mounting type | {MOUNTING_TYPE} | Design basis |",
         "METHOD_GOAL": "The placement determines how many modules fit along the structure and how far they overhang its width, according to the chosen arrangement.",
         "METHOD_OBJECTIVE": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available structure.",
-        "VARIABLE_SIZES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |\n| $a$, $b$ | Module sides parallel and transverse to the structure | m |",
+        "VARIABLE_SIZES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Module sides parallel and transverse to the structure | m |",
         "MODEL_ROW": "| Single-row arrangement | Number of modules along the structure |",
-        "ARRANGEMENT": "The modules are arranged in a single row along the structure. If the module side parallel to the structure is $a$ (in m) and the gap between modules is $g$, the number that fits in the length $L$ is:",
-        "ARRANGEMENT_LIMIT": "This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report PV-CR-01 are deducted from it.",
+        "ARRANGEMENT": "The modules are arranged in a single row along the structure. If the module side parallel to the structure is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in the length $L$ is:",
+        "ARRANGEMENT_LIMIT": "This is the geometric maximum. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
         "TRANSVERSE": "The width each module occupies transverse to the structure, projected on the horizontal plane, is:",
-        "OVERHANG": "where $b$ is the module side transverse to the structure and $\\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:",
+        "OVERHANG": "where $l_{{\\perp}}$ is the module side transverse to the structure and $\\beta$ the tilt. The overhang per side, relative to the structure width $W$, is:",
         "WIDTH_BASIS": "a structure {AVAILABLE_WIDTH} m wide",
         "PLAN_CAPTION": "Plan of the photovoltaic array and detail of the module overhang relative to the structure",
         "ANNEX_AREA": "| Structure area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
-        "ANNEX_VARIABLES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |"
+        "ANNEX_VARIABLES": "| $L$ | Structure length | m |\n| $W$ | Structure width | m |",
+        "DEPTH_FORMULA": "$$ B_{{proj}} = l_{{\\perp}} \\cdot \\cos\\beta $$"
       },
       "ground": {
         "RESULT_INTRO": "The final result of the report is the number of modules, the peak power of the array and its distribution on the available area.",
@@ -28,27 +29,28 @@
         "AVAILABLE_ROWS": "| Area length | {AVAILABLE_LENGTH} m | Design basis |\n| Area width | {AVAILABLE_WIDTH} m | Design basis |\n| Area | {STRIP_AREA} m² | Calculation |\n| Mounting type | {MOUNTING_TYPE} | Design basis |",
         "METHOD_GOAL": "The placement determines how many rows fit in the area, how many modules fit along each row and how far they overhang its width, according to the chosen arrangement.",
         "METHOD_OBJECTIVE": "The methodology compares module arrangements, landscape and portrait, and adopts the one that makes the best use of the available area.",
-        "VARIABLE_SIZES": "| $L$ | Area length | m |\n| $W$ | Area width | m |\n| $a$, $b$ | Module sides parallel and transverse to the rows | m |",
+        "VARIABLE_SIZES": "| $L$ | Area length | m |\n| $W$ | Area width | m |\n| $l_{{\\parallel}}$, $l_{{\\perp}}$ | Module sides parallel and transverse to the rows | m |",
         "MODEL_ROW": "| Spaced rows ({ADOPTED_ROWS} adopted) | Number of modules along each row |",
-        "ARRANGEMENT": "The modules are arranged in {ADOPTED_ROWS} rows along the area, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $a$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
-        "ARRANGEMENT_LIMIT": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis report PV-CR-01 are deducted from it.",
-        "TRANSVERSE": "The width each module occupies transverse to the row, projected on the horizontal plane, is:",
-        "OVERHANG": "where $b$ is the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the area width $W$, is:",
+        "ARRANGEMENT": "The modules are arranged in {ADOPTED_ROWS} rows along the area, at a pitch of {ADOPTED_ROW_PITCH} m between the front edges of consecutive rows. If the module side parallel to the rows is $l_{{\\parallel}}$ (in m) and the gap between modules is $g$, the number that fits in each row of length $L$ is:",
+        "ARRANGEMENT_LIMIT": "This is the geometric maximum of each row; the total is the number of rows times that value. The positions needed for end clearance, expansion breaks and maintenance passages defined in the design basis are deducted from it.",
+        "TRANSVERSE": "The width the field occupies transverse to the rows, projected on the horizontal plane, is:",
+        "OVERHANG": "where $F$ is the number of rows, $p$ the pitch between the front edges of consecutive rows, $l_{{\\perp}}$ the module side transverse to the row and $\\beta$ the tilt. The overhang per side, relative to the area width $W$, is:",
         "WIDTH_BASIS": "an area {AVAILABLE_WIDTH} m wide",
         "PLAN_CAPTION": "Plan of the photovoltaic array and detail of the module overhang relative to the area",
         "ANNEX_AREA": "| Available area | {AVAILABLE_LENGTH} m × {AVAILABLE_WIDTH} m ({STRIP_AREA} m²) |",
-        "ANNEX_VARIABLES": "| $L$ | Area length | m |\n| $W$ | Area width | m |"
+        "ANNEX_VARIABLES": "| $L$ | Area length | m |\n| $W$ | Area width | m |",
+        "DEPTH_FORMULA": "$$ B_{{proj}} = (F - 1)\\,p + l_{{\\perp}} \\cdot \\cos\\beta $$"
       }
     }
   },
-  "module:wind-action": {
+  "module:wind-action|ground-wind": {
     "options": {
       "present": {
         "RESULT_CONSUMERS": "These results are input data for the wind and shading calculations, inverter selection and electrical design.",
         "WIND_TILT_INPUT": "The tilt is taken as input and is validated in the wind action study (report PV-CR-04).",
         "WIND_TILT_CHECK": "; the tilt is validated against wind in the wind action study (report PV-CR-04).",
         "WIND_EDGES": "Its fixing and the effect of wind on the edges are analysed in the wind action study (report PV-CR-04).",
-        "WIND_OVERHANG": "The overhang of {ADOPTED_OVERHANG} m per side of the adopted arrangement conditions the wind action on the array, which is verified in the wind action study together with the tilt.",
+        "WIND_OVERHANG": "The adopted arrangement is checked against the wind action, together with the tilt, in the wind action study (report PV-CR-04).",
         "WIND_PENDING": "The verification of the tilt and of the wind resistance is pending (report PV-CR-04); if it is not met, the placement must be reviewed starting from this report."
       },
       "absent": {
@@ -56,7 +58,7 @@
         "WIND_TILT_INPUT": "The tilt is taken as input: the wind action study is not issued in this project.",
         "WIND_TILT_CHECK": "; the tilt is not validated against wind, because the wind action study is not issued in this project.",
         "WIND_EDGES": "Its fixing and the effect of wind on the edges are not analysed: the wind action study is not issued in this project.",
-        "WIND_OVERHANG": "The overhang of {ADOPTED_OVERHANG} m per side of the adopted arrangement conditions the wind action on the array, which is not verified in this project: the wind action study is not issued.",
+        "WIND_OVERHANG": "The check of the adopted arrangement against wind is not part of the issued reports.",
         "WIND_PENDING": "The verification of the tilt and of the wind resistance is not part of the reports issued: it must be solved separately and, if it is not met, the placement must be reviewed starting from this report."
       }
     }

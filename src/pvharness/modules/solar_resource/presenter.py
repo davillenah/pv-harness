@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from pvharness.core import clauses, language
-from pvharness.core.formatting import bold, cells, number
+from pvharness.core.formatting import bold, cells, compact, number
 from pvharness.core.storage import read_json
 from pvharness.modules.solar_resource.domain import critical_dates, surface_azimuth
 
@@ -95,7 +95,7 @@ class Presenter:
             "TILT": number(p.plane.tilt, 0), "AZIMUTH": number(p.plane.azimuth, 0),
             "AZIMUTH_CARDINAL": compass_point(p.plane.azimuth, text["compass"]),
             "AZIMUTH_DUFFIE": number(surface_azimuth(p.plane.azimuth), 0), "ALBEDO": number(p.plane.albedo, 2),
-            "MOUNT_HEIGHT": str(p.array["mount_height_m"]),
+            "MOUNT_HEIGHT": compact(p.array["mount_height_m"]),
             "STRUCTURE_BEARING": number(p.structure_bearing, 2),
             "STRUCTURE_NORMAL": number(self._normal(), 2),
             "AZIMUTH_DEVIATION": number(self._deviation(), 2),
@@ -195,8 +195,8 @@ class Presenter:
             name = f"{names['A']}, {names[code]}"
         else:
             name = f"{names[code[0]]}, {names[code[1]]}, {names[code[2]]}"
-        decimals = {"tmon10": 0, "map": 0}
-        rows = [[label, symbol, number(getattr(climate.indices, key), decimals.get(key, 1)), unit]
+        decimals, scale = {"tmon10": 0, "map": 0, "pthreshold": 0}, {"pthreshold": 10}  # the threshold is kept in cm
+        rows = [[label, symbol, number(getattr(climate.indices, key) * scale.get(key, 1), decimals.get(key, 1)), unit]
                 for label, symbol, key, unit in said["rows"]]
         table = "\n".join(f"| {cells(row)} |" for row in [said["headers"], ["---"] * 4] + rows)
         source = self.p.meteo.get("precipitation_source", "")
@@ -235,6 +235,9 @@ class Presenter:
         def header(sweep, adopted):
             return cells([bold(str(k)) if k == adopted else str(k) for k in sweep])
 
+        def align(sweep):
+            return cells([":---:"] * len(sweep))
+
         def row(values, adopted, decimals=2, scale=1.0):
             texts = ((k, number(v * scale, decimals)) for k, v in values.items())
             return cells([bold(text) if k == str(adopted) else text for k, text in texts])
@@ -244,6 +247,8 @@ class Presenter:
             "AZIMUTH_OPTIMUM": number(s.optimum.azimuth, 0),
             "UTILIZATION_PCT": number(s.utilization_pct, 1),
             "UTILIZATION_LOSS_PCT": number(100 - s.utilization_pct, 1),
+            "TILT_FLAT_NOTE": self._flat_note(tilt),
+            "ROW_TILT_SENS_ALIGN": align(p.tilt_sweep), "ROW_AZIMUTH_SENS_ALIGN": align(p.azimuth_sweep),
             "ROW_TILT_SENS_HEADER": header(p.tilt_sweep, p.tilt_key),
             "ROW_TILT_SENS_POA": row(tilt, p.tilt_key),
             "ROW_TILT_SENS_RELATIVE": row(tilt, p.tilt_key, 1, 100 / tilt_max),
@@ -259,6 +264,14 @@ class Presenter:
             "UTILIZATION_AT_AZIMUTH_PCT": number(tilt[str(p.tilt_key)] / tilt[best_tilt] * 100, 1),
             "PLATEAU_TILT_MIN": str(min(plateau)), "PLATEAU_TILT_MAX": str(max(plateau)),
         }
+
+    def _flat_note(self, tilt):
+        """The horizontal plane of the sweep against the global horizontal irradiation of the series."""
+        if "0" not in tilt and "0.0" not in tilt:
+            return ""
+        flat = tilt.get("0", tilt.get("0.0"))
+        gap = (1 - flat / self.study.annual.ghi_daily) * 100
+        return words()["flat_note"].format(gap=number(gap, 1), cos_zenith=number(self.p.method.min_cos_zenith, 2))
 
     def _verification(self):
         s, annual = self.study, self.study.annual

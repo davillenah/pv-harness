@@ -150,13 +150,13 @@ Where:
 
 * **$\bar{K}_{d}$:** monthly mean diffuse fraction (dimensionless).
 * **$\omega_{s}$:** sunset hour angle for the mean day of the month, in degrees $(^\circ)$. The argument of the cosine must also be evaluated in degrees.
-* **$\bar{K}_{T}$:** monthly mean clearness index $(\bar{H} / \bar{H}_0$, dimensionless).
+* **$\bar{K}_{T}$:** monthly mean clearness index $(\bar{H} / \bar{H}_{o}$, dimensionless).
 
 ### Diffuse and beam horizontal components
 
 Once the diffuse fraction is determined, the mean daily diffuse horizontal irradiation $(\bar{H}_d)$ and the horizontal beam component $(\bar{H}_b)$ are obtained respectively with:
 
-$$ \bar{H}_{d} = \bar{K}_{d} \cdot \bar{H} $$
+$$ \bar{H}_{d} = \bar{K}_{d} \cdot \bar{H} \qquad \bar{H}_{b} = \bar{H} - \bar{H}_{d} $$
 
 Where:
 
@@ -252,7 +252,6 @@ The beam component is counted only when the Sun is above the horizon $(\cos\thet
 
 This procedure avoids numerical singularities near the horizon and guarantees that only radiation actually incident on the collector surface is counted.
 
-<!-- The closed expression is kept as a reference for the orientation facing the equator and as an internal check of the hourly procedure (section «Verification of results»). -->
 
 ### Total irradiation on the tilted plane
 
@@ -275,6 +274,9 @@ Where:
 - **$\bar{H}_{d}$:** mean daily diffuse horizontal irradiation.
 - **$\beta$:** tilt of the photovoltaic module.
 - **$\bar{H}$:** mean daily global horizontal irradiation.
+- **$\rho$:** ground albedo.
+
+This equation brings together the effects of orientation, tilt and ground reflection on the irradiation incident on the collector plane.
 
 ### Direct normal irradiation
 
@@ -287,9 +289,6 @@ Where:
 - **$\bar{H}_{bn}$:** mean daily direct normal irradiation (daily DNI).
 - **$I_b$:** hourly beam irradiance on the horizontal.
 - **$\cos\theta_z$:** cosine of the zenith angle; the hours with $\cos\theta_z$ below the declared minimum are not integrated.
-- **$\rho$:** ground albedo.
-
-This equation brings together the effects of orientation, tilt and ground reflection on the irradiation incident on the collector plane.
 
 The isotropic model assumes that diffuse irradiation is uniformly distributed over the sky hemisphere, so it does not explicitly represent circumsolar or horizon brightening.
 
@@ -342,9 +341,11 @@ To quantify the effect of tilt on the available resource, the annual irradiation
 The results show the energy sensitivity associated with the tilt of the photovoltaic array.
 
 | **$\beta$ $[^\circ]$** | @@ROW_TILT_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_TILT_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_TILT_SENS_POA@@ |
 | **Relative to maximum $[\%]$** | @@ROW_TILT_SENS_RELATIVE@@ |
+
+@@TILT_FLAT_NOTE@@
 
 Likewise, the influence of the orientation of the collector plane on the available annual irradiation was analysed.
 
@@ -353,7 +354,7 @@ The adopted tilt was kept constant and the response of the model to different de
 The results are summarized below.
 
 | **$A$ $[^\circ]$** | @@ROW_AZIMUTH_SENS_HEADER@@ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | @@ROW_AZIMUTH_SENS_ALIGN@@ |
 | **$\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$** | @@ROW_AZIMUTH_SENS_POA@@ |
 | **Relative to $A = @@AZIMUTH_EQUATOR@@^\circ$ $[\%]$** | @@ROW_AZIMUTH_SENS_RELATIVE@@ |
 
@@ -365,22 +366,6 @@ Regarding tilt, annual irradiation stays within $@@PLATEAU_TOLERANCE_PCT@@\;\%$ 
 
 Finally, the sensitivity analysis shows that a variation of albedo between $\rho = @@ALBEDO_SENS_MIN@@$ and $\rho = @@ALBEDO_SENS_MAX@@$ changes the annual irradiation on the collector plane by about $@@ALBEDO_EFFECT_PCT@@\;\%$.
 
-<!--
-### Verification and comparison of results
+### Verification of the consistency of the algorithm
 
-To validate both the calculation algorithm and the representativeness of the adopted meteorological database, two independent verifications were made:
-
-#### 1. Internal consistency of the transposition algorithm
-For the particular case of due North orientation $(A = 0^\circ)$, the hourly integration used for planes with non-zero azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of only $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$, confirming the mathematical consistency of the numerical procedure.
-
-#### 2. Sensitivity to alternative meteorological sources
-Finally, the annual irradiation on the design plane $(\beta = @@TILT@@^\circ,\ A = @@AZIMUTH@@^\circ)$ was assessed with different climate databases available for the site and compared with the internal transposition algorithm of PVGIS:
-
-| **Meteorological database and transposition method** | $\bar{H}$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{day}]$ | $\bar{H}_T$ $[\text{kWh/m}^2\cdot\text{year}]$ | **Difference vs. adopted $[\%]$** |
-| :--- | :---: | :---: | :---: | :---: |
-| **@@DATA_SOURCE@@ (own model, adopted)** | @@ROW_COMPARE_ADOPTED@@ |
-| @@DATA_SOURCE@@ (PVGIS hourly transposition) | @@ROW_COMPARE_PVGIS@@ |
-| NASA POWER (own model) | @@ROW_COMPARE_NASA@@ |
-
-@@CLAUSE_SOURCE_COMPARISON@@
--->
+For the particular case of the orientation towards the equator $(A = @@AZIMUTH_EQUATOR@@^\circ)$, the hourly integration used for any azimuth reproduces the closed analytical formulation of Liu and Jordan with a mean annual deviation of $@@CLOSED_FORM_DEVIATION_PCT@@\;\%$ in $\bar{H}_T$. This confirms the mathematical consistency of the numerical procedure: the closed form is the internal check and the hourly integration is the adopted calculation.

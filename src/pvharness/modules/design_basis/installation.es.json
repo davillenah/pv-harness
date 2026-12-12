@@ -15,7 +15,7 @@
       }
     }
   },
-  "module:wind-action": {
+  "module:wind-action|ground-wind": {
     "options": {
       "present": {"WIND_STUDY": "viento, "},
       "absent": {"WIND_STUDY": ""}

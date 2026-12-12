@@ -188,10 +188,17 @@ class ModulesPresentTest(unittest.TestCase):
         self.assertNotIn("wind-action", pipeline.present)
 
     def test_array_layout_does_not_send_the_reader_to_a_wind_study_that_is_not_issued(self):
-        for code in ("en", "es"):
-            _, _, texts = reports("ground-mounted", code, modules=("wind-action",))
-            self.assertNotIn("FV-MC-04", texts["array-layout"])
-            self.assertIn("no se emite" if code == "es" else "not issued", texts["array-layout"])
+        manifest = self.manifest("array-layout")
+        for code, memo, said in (("en", "PV-CR-04", "not issued"), ("es", "FV-MC-04", "no se emite")):
+            without, _ = installation_clauses.markers(manifest, None, code, defaultdict(str, ADOPTED_OVERHANG="0"),
+                                                      "on-grid", ("array-layout",))
+            self.assertNotIn(memo, without["CLAUSE_WIND_EDGES"])
+            self.assertIn(said, without["CLAUSE_WIND_EDGES"])
+
+    def test_the_wind_of_a_ground_array_counts_as_the_wind_study_of_the_memos(self):
+        for code, memo in (("en", "PV-CR-04"), ("es", "FV-MC-04")):
+            _, _, texts = reports("ground-mounted", code)
+            self.assertIn(memo, texts["array-layout"])
 
     def test_the_production_memo_names_the_loss_parts_that_ran(self):
         _, _, ground = reports("ground-mounted", "en")

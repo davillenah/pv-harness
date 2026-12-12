@@ -6,7 +6,8 @@ generic option used, and stated as an open matter, for a value without wording o
 
 A dimension named ``module:<id>`` is not a property of the installation but of the project: its options are
 ``present`` and ``absent`` according to whether that module is one of the modules the project runs. It lets a
-sentence name a memo only when the memo is issued.
+sentence name a memo only when the memo is issued. Several modules may stand for the same memo: ``module:a|b`` is
+present when any of them runs (the wind action of a roof and that of a ground array).
 
 The dimension ``project:synthetic_data`` has the options ``yes`` and ``no``: a project with invented data must not
 claim a real source for them.
@@ -32,7 +33,7 @@ def markers(manifest, installation, language, values, system_type="on-grid", mod
             wording.update(group["options"]["yes" if synthetic else "no"])
             continue
         if dimension.startswith(MODULE_PREFIX):
-            present = dimension[len(MODULE_PREFIX):] in modules_present
+            present = any(name in modules_present for name in dimension[len(MODULE_PREFIX):].split("|"))
             wording.update(group["options"][PRESENT if present else ABSENT])
             continue
         value = getattr(installation, dimension) if installation else group["undeclared"]

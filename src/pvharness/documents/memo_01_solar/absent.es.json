@@ -28,6 +28,11 @@
       "EY_INC_INCIDENCE_LOSS": "–",
       "EY_ROW_ANNUAL_LOSS": "–"
     },
+    "array-layout": {
+      "AL_ADOPTED_PROJECTED_WIDTH": "–",
+      "AL_ADOPTED_COUNT": "–",
+      "AL_ADOPTED_KWP": "–"
+    },
     "wind-action": {
       "WA_BASIC_SPEED": {"text": "–", "unless": ["ground-wind"]}
     },
