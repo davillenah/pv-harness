@@ -23,7 +23,7 @@ La presente memoria establece la caracterización solarimétrica, térmica y geo
 | Spencer (1971) | Ecuación del tiempo |
 | Souka y Safwat (1966), modelo ASHRAE | Modificador del ángulo de incidencia |
 | IEC 61724-1 | Desempeño de sistemas fotovoltaicos: monitoreo e indicadores |
-| Base de datos meteorológicos | @@SR_CLAUSE_SOURCE_ANNEX@@ |
+| Datos meteorológicos | @@SR_CLAUSE_SOURCE_ANNEX@@ |
 
 # Caracterización geográfica y climática del emplazamiento
 
@@ -79,14 +79,6 @@ La velocidad básica del viento $V$ es la ráfaga de diseño del reglamento de a
 
 @@SR_RESULTS@@
 
-## Planos de las superficies
-
-@@SP_METHOD@@
-
-@@SP_DEVELOPMENT@@
-
-@@SP_RESULTS@@
-
 # Implantación del generador y separación entre filas
 
 @@AL_METHOD@@
@@ -94,6 +86,14 @@ La velocidad básica del viento $V$ es la ráfaga de diseño del reglamento de a
 @@AL_DEVELOPMENT@@
 
 @@AL_RESULTS@@
+
+## Planos de las superficies
+
+@@SP_METHOD@@
+
+@@SP_DEVELOPMENT@@
+
+@@SP_RESULTS@@
 
 @@TG_METHOD@@
 
@@ -117,7 +117,7 @@ La velocidad básica del viento $V$ es la ráfaga de diseño del reglamento de a
 
 # Incertidumbre solarimétrica y rendimiento base
 
-La incertidumbre típica del recurso solar, $\sigma_{irr}$, es un dato declarado del proyecto: **@@EY_SIG_IRRADIANCE@@ %**. Esta memoria no la desglosa en la de la fuente de datos y la variabilidad interanual; en FV-MC-03 se combina en cuadratura con las incertidumbres del modelo, de las pérdidas y de la variabilidad interanual de la producción.
+@@EY_UNCERTAINTY@@
 
 El rendimiento de referencia del plano del generador, según IEC 61724-1, es el cociente entre la irradiación sobre el plano y la irradiancia de referencia:
 
@@ -125,7 +125,7 @@ $$ Y_r = \frac{H_{POA}}{G_{STC}} $$
 
 Donde:
 
-- $Y_r$: rendimiento de referencia, en kWh/kWp·año, que vale **@@EY_MEMO_YR@@ kWh/kWp·año**.
+- $Y_r$: rendimiento de referencia, en kWh/kWp·año, que vale **@@SR_POA_ANNUAL@@ kWh/kWp·año**.
 - $H_{POA}$: irradiación anual sobre el plano del generador, en kWh/m²·año.
 - $G_{STC}$: irradiancia de referencia de las condiciones estándar de ensayo, 1 kW/m².
 
@@ -135,14 +135,14 @@ Donde:
 |---|---|---|
 | Temperaturas ambiente de diseño ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | FV-MC-02 |
 | Irradiación anual en el plano del generador ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·año | FV-MC-03 |
-| Pérdida por ángulo de incidencia | @@EY_INC_INCIDENCE_LOSS@@ % | FV-MC-03 |
+| Pérdida por ángulo de incidencia | @@EY_INC_INCIDENCE_LOSS@@@@SH_INCIDENCE_PCT@@ % | FV-MC-03 |
 | Pérdida anual por sombra entre filas | @@EY_ROW_ANNUAL_LOSS@@ % | FV-MC-03 |
 | Incertidumbre del recurso solar ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | FV-MC-03 |
 | Geometría de montaje ($\beta$ / $A$ / altitud $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | FV-MC-04 |
 | Velocidad básica del viento ($V$) | @@WA_BASIC_SPEED@@@@GW_BASIC_SPEED@@ m/s | FV-MC-04 |
 | Paso entre filas ($p$) | @@AL_ADOPTED_ROW_PITCH@@ m | FV-MC-04 |
 | Profundidad proyectada del campo ($B_{proy}$) | @@AL_ADOPTED_PROJECTED_WIDTH@@ m | FV-MC-04 |
-| Cantidad de módulos / potencia pico | @@AL_ADOPTED_COUNT@@ / @@AL_ADOPTED_KWP@@ kWp | FV-MC-02 |
+| Cantidad de módulos / potencia pico | @@AL_TOTAL_COUNT@@ / @@AL_TOTAL_KWP@@ kWp | FV-MC-02 |
 
 # Conclusiones
 

@@ -32,7 +32,7 @@ def parse(reader):
 
 def shadow_reach(latitude, azimuth, hour):
     """Length of shadow behind a row, per metre of height, at a solar hour from noon of the winter solstice."""
-    declination = -SOLSTICE_DECLINATION_DEG if latitude >= 0 else SOLSTICE_DECLINATION_DEG
+    declination = solar_geometry.winter_solstice_declination(latitude)
     east, north, up = solar_geometry.sun_components(latitude, declination, hour * DEGREES_PER_HOUR)
     if up <= 0:
         raise ParameterError(f"row_spacing.no_shade_hours: the sun is below the horizon {abs(hour)} h from noon")

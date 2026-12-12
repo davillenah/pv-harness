@@ -1,0 +1,1 @@
+The standard uncertainty of the solar resource, $\sigma_{irr}$, is a declared project datum: **@@SIG_IRRADIANCE@@ %**. This report does not split it into that of the data source and the year-to-year variability; in PV-CR-03 it is combined in quadrature with the uncertainties of the model, the losses and the year-to-year variability of production.

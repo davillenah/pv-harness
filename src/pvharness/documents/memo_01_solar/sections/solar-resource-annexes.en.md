@@ -11,6 +11,4 @@
 | Albedo | @@ALBEDO@@ |
 | Data source | @@CLAUSE_SOURCE_ANNEX@@ |
 
-## Annex B - Graphic evidence
-
-@@SITE_ANNEX@@
+@@SITE_ANNEX_TITLED@@

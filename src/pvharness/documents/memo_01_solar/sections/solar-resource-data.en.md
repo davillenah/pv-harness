@@ -1,9 +1,5 @@
 The geographic location of the project is the starting point of the whole analysis.
 
-The position of the site on the Earth determines the apparent path of the Sun along the year and, consequently, the amount of energy available to a photovoltaic installation.
-
-The orientation and tilt of the modules also directly influence the amount of radiation that can finally be captured and converted into electricity.
-
 The design and location parameters given below are adopted for this calculation report.
 
 ## Site

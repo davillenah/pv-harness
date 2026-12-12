@@ -31,7 +31,7 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
 @@CLAUSE_MODEL_ROW@@
-| Proyección horizontal | Ancho ocupado transversalmente y voladizo |
+| Proyección horizontal | Ancho ocupado transversalmente y vuelo |
 
 La separación entre módulos y la inclinación son datos de proyecto@@CLAUSE_WIND_TILT_CHECK@@
 

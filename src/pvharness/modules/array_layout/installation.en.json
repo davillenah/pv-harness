@@ -55,11 +55,11 @@
       },
       "absent": {
         "RESULT_CONSUMERS": "These results are input data for the shading calculation, inverter selection and electrical design.",
-        "WIND_TILT_INPUT": "The tilt is taken as input: the wind action study is not issued in this project.",
-        "WIND_TILT_CHECK": "; the tilt is not validated against wind, because the wind action study is not issued in this project.",
-        "WIND_EDGES": "Its fixing and the effect of wind on the edges are not analysed: the wind action study is not issued in this project.",
-        "WIND_OVERHANG": "The check of the adopted arrangement against wind is not part of the issued reports.",
-        "WIND_PENDING": "The verification of the tilt and of the wind resistance is not part of the reports issued: it must be solved separately and, if it is not met, the placement must be reviewed starting from this report."
+        "WIND_TILT_INPUT": "The tilt is taken as input: the wind action is not calculated for this mounting type and stays an open matter in report PV-CR-04.",
+        "WIND_TILT_CHECK": "; the tilt is not validated against wind, because the wind action is not calculated for this mounting type (open matter in report PV-CR-04).",
+        "WIND_EDGES": "Its fixing and the effect of wind on the edges are not analysed: the wind action is not calculated for this mounting type and stays an open matter in report PV-CR-04.",
+        "WIND_OVERHANG": "The check of the adopted arrangement against wind stays an open matter in report PV-CR-04.",
+        "WIND_PENDING": "The verification of the tilt and of the wind resistance is an open matter of report PV-CR-04; until it is solved the placement cannot be taken as verified."
       }
     }
   }

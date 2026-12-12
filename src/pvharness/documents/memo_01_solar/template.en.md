@@ -22,7 +22,7 @@ This report sets the solar, thermal and geometric characterisation of the site. 
 | Spencer (1971) | Equation of time |
 | Souka and Safwat (1966), ASHRAE model | Incidence angle modifier |
 | IEC 61724-1 | Photovoltaic system performance: monitoring and indicators |
-| Meteorological database | @@SR_CLAUSE_SOURCE_ANNEX@@ |
+| Meteorological data | @@SR_CLAUSE_SOURCE_ANNEX@@ |
 
 # Geographical and climatic characterisation of the site
 
@@ -78,14 +78,6 @@ The basic wind speed $V$ is the design gust of the wind code adopted in PV-CR-04
 
 @@SR_RESULTS@@
 
-## Surface planes
-
-@@SP_METHOD@@
-
-@@SP_DEVELOPMENT@@
-
-@@SP_RESULTS@@
-
 # Array layout and spacing between rows
 
 @@AL_METHOD@@
@@ -93,6 +85,14 @@ The basic wind speed $V$ is the design gust of the wind code adopted in PV-CR-04
 @@AL_DEVELOPMENT@@
 
 @@AL_RESULTS@@
+
+## Surface planes
+
+@@SP_METHOD@@
+
+@@SP_DEVELOPMENT@@
+
+@@SP_RESULTS@@
 
 @@TG_METHOD@@
 
@@ -116,7 +116,7 @@ The basic wind speed $V$ is the design gust of the wind code adopted in PV-CR-04
 
 # Solar resource uncertainty and base yield
 
-The standard uncertainty of the solar resource, $\sigma_{irr}$, is a declared project datum: **@@EY_SIG_IRRADIANCE@@ %**. This report does not split it into that of the data source and the year-to-year variability; in PV-CR-03 it is combined in quadrature with the uncertainties of the model, the losses and the year-to-year variability of production.
+@@EY_UNCERTAINTY@@
 
 The reference yield of the array plane, according to IEC 61724-1, is the quotient of the irradiation on the plane and the reference irradiance:
 
@@ -124,7 +124,7 @@ $$ Y_r = \frac{H_{POA}}{G_{STC}} $$
 
 Where:
 
-- $Y_r$: reference yield, in kWh/kWp·year, equal to **@@EY_MEMO_YR@@ kWh/kWp·year**.
+- $Y_r$: reference yield, in kWh/kWp·year, equal to **@@SR_POA_ANNUAL@@ kWh/kWp·year**.
 - $H_{POA}$: annual irradiation on the array plane, in kWh/m²·year.
 - $G_{STC}$: reference irradiance of the standard test conditions, 1 kW/m².
 
@@ -134,14 +134,14 @@ Where:
 |---|---|---|
 | Design ambient temperatures ($T_{amb,min}$ / $T_{amb,max}$) | @@DB_AMBIENT_MIN@@ °C / @@DB_AMBIENT_MAX@@ °C | PV-CR-02 |
 | Annual irradiation on the array plane ($H_{POA}$) | @@SR_POA_ANNUAL@@ kWh/m²·year | PV-CR-03 |
-| Incidence angle loss | @@EY_INC_INCIDENCE_LOSS@@ % | PV-CR-03 |
+| Incidence angle loss | @@EY_INC_INCIDENCE_LOSS@@@@SH_INCIDENCE_PCT@@ % | PV-CR-03 |
 | Annual loss by shade between rows | @@EY_ROW_ANNUAL_LOSS@@ % | PV-CR-03 |
 | Solar resource uncertainty ($\sigma_{irr}$) | @@EY_SIG_IRRADIANCE@@ % | PV-CR-03 |
 | Mounting geometry ($\beta$ / $A$ / altitude $z$) | @@SR_TILT@@° / @@SR_AZIMUTH@@° / @@SR_ALTITUDE@@ m | PV-CR-04 |
 | Basic wind speed ($V$) | @@WA_BASIC_SPEED@@@@GW_BASIC_SPEED@@ m/s | PV-CR-04 |
 | Row pitch ($p$) | @@AL_ADOPTED_ROW_PITCH@@ m | PV-CR-04 |
 | Projected depth of the array ($B_{proj}$) | @@AL_ADOPTED_PROJECTED_WIDTH@@ m | PV-CR-04 |
-| Number of modules / peak power | @@AL_ADOPTED_COUNT@@ / @@AL_ADOPTED_KWP@@ kWp | PV-CR-02 |
+| Number of modules / peak power | @@AL_TOTAL_COUNT@@ / @@AL_TOTAL_KWP@@ kWp | PV-CR-02 |
 
 # Conclusions
 

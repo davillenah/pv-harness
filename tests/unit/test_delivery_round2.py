@@ -173,9 +173,10 @@ class ModulesPresentTest(unittest.TestCase):
                                                       ("array-layout",))
             for name in ("CLAUSE_WIND_TILT_INPUT", "CLAUSE_WIND_EDGES", "CLAUSE_WIND_PENDING"):
                 self.assertIn(memo, with_wind[name])
-                self.assertNotIn(memo, without[name])
-        self.assertIn("not issued", installation_clauses.markers(manifest, None, "en", defaultdict(str, ADOPTED_OVERHANG="0"),
-                                                                  "on-grid", ())[0]["CLAUSE_WIND_EDGES"])
+                self.assertIn(memo, without[name])  # the structural memo is issued and holds the open matter
+                self.assertNotEqual(with_wind[name], without[name])
+        self.assertIn("not calculated", installation_clauses.markers(manifest, None, "en", defaultdict(str, ADOPTED_OVERHANG="0"),
+                                                                      "on-grid", ())[0]["CLAUSE_WIND_EDGES"])
 
     def test_existing_modules_need_no_change_and_the_default_is_no_module(self):
         manifest = self.manifest("module-fit")
@@ -189,10 +190,10 @@ class ModulesPresentTest(unittest.TestCase):
 
     def test_array_layout_does_not_send_the_reader_to_a_wind_study_that_is_not_issued(self):
         manifest = self.manifest("array-layout")
-        for code, memo, said in (("en", "PV-CR-04", "not issued"), ("es", "FV-MC-04", "no se emite")):
+        for code, memo, said in (("en", "PV-CR-04", "not calculated"), ("es", "FV-MC-04", "no se calcula")):
             without, _ = installation_clauses.markers(manifest, None, code, defaultdict(str, ADOPTED_OVERHANG="0"),
                                                       "on-grid", ("array-layout",))
-            self.assertNotIn(memo, without["CLAUSE_WIND_EDGES"])
+            self.assertIn(memo, without["CLAUSE_WIND_EDGES"])
             self.assertIn(said, without["CLAUSE_WIND_EDGES"])
 
     def test_the_wind_of_a_ground_array_counts_as_the_wind_study_of_the_memos(self):

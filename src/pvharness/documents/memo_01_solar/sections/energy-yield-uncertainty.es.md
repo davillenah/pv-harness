@@ -1,0 +1,1 @@
+La incertidumbre típica del recurso solar, $\sigma_{irr}$, es un dato declarado del proyecto: **@@SIG_IRRADIANCE@@ %**. Esta memoria no la desglosa en la de la fuente de datos y la variabilidad interanual; en FV-MC-03 se combina en cuadratura con las incertidumbres del modelo, de las pérdidas y de la variabilidad interanual de la producción.

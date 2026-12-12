@@ -1,4 +1,4 @@
-### Sombras de @@OBSTACLES_LOCATED@@
+## Sombras de @@OBSTACLES_LOCATED@@
 
 | **Altura del tope del @@OBSTACLE@@ sobre los módulos** | **Pérdida anual de energía** | **Módulos afectados** |
 |:---:|:---:|:---:|
@@ -26,11 +26,11 @@ Figura 4. Pérdida anual de energía según la altura del tope de @@OBSTACLES@@ 
 
 > **Nota.** Las posiciones de @@OBSTACLES@@ se midieron sobre la imagen aérea, con escala tomada de la longitud de la estructura, y su altura es desconocida. Los resultados se presentan para distintas alturas hipotéticas hasta que se releve la altura real.
 
-### Pérdida por ángulo de incidencia
+## Pérdida por ángulo de incidencia
 
 La pérdida anual es de @@INCIDENCE_PCT@@ % de la energía incidente.
 
-### Distancia mínima libre de sombra
+## Distancia mínima libre de sombra
 
 | **Altura del obstáculo sobre los módulos** | **Distancia mínima (sol a @@SUN_HIGH@@°)** | **Distancia mínima (sol a @@SUN_LOW@@°)** |
 |:---:|:---:|:---:|

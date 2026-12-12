@@ -197,9 +197,6 @@
   },
   "structure_height_m": {
    "type": "number"
-  },
-  "winter_declination_deg": {
-   "type": "number"
   }
  },
  "required": [
@@ -213,8 +210,7 @@
   "min_cos_zenith",
   "obstacles",
   "output_text",
-  "structure_height_m",
-  "winter_declination_deg"
+  "structure_height_m"
  ],
  "additionalProperties": false
 }

@@ -1,9 +1,5 @@
 La ubicación geográfica del proyecto constituye el punto de partida de todo el análisis.
 
-La posición del emplazamiento sobre la superficie terrestre determina la trayectoria aparente del Sol a lo largo del año y, en consecuencia, la cantidad de energía disponible para una instalación fotovoltaica.
-
-Asimismo, la orientación y la inclinación de los módulos influyen directamente sobre la cantidad de radiación que finalmente puede ser captada y convertida en energía eléctrica.
-
 Para el desarrollo de la presente memoria de cálculo se adoptan los parámetros de diseño y ubicación indicados a continuación.
 
 ## Emplazamiento

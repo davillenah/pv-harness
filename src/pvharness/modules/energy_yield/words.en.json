@@ -99,7 +99,7 @@
     "bifacial": "The module is monofacial ({source}): its back face is opaque and there is no bifacial gain to consider."
   },
   "wind": {
-    "text": "The monthly mean wind speed at the site ({source}) is reported as climate data; the thermal model of the memo does not use it as a variable.",
+    "text": "The monthly mean wind speed at the site ({source}) is reported as climate data; the thermal model of the equipment and production reports does not use it as a variable.",
     "headers": [
       "Month",
       "Mean wind speed [m/s]"

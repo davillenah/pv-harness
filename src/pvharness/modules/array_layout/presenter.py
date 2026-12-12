@@ -82,5 +82,5 @@ class Presenter:
             "ADOPTED_BREAKS": str(result.expansion_breaks), "ADOPTED_WALKWAYS": str(result.walkways),
             "ADOPTED_END_CLEARANCE": number(result.end_clearance_m),
             "ADOPTED_ROWS": str(result.rows),
-            "ADOPTED_ROW_PITCH": row_pitch(row_depth_and_step(result, self.context.geometry)[1]),
+            "ADOPTED_ROW_PITCH": (row_pitch(row_depth_and_step(result, self.context.geometry)[1]) if result.rows > 1 else "–"),
         }

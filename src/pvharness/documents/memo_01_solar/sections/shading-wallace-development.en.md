@@ -1,8 +1,8 @@
-### Obstacle profile
+## Obstacle profile
 
 @@PROFILE_NOTE@@
 
-### Sun path chart
+## Sun path chart
 
 @@ABACUS@@
 
@@ -14,13 +14,13 @@ Figure 3. Sun path chart with the obstacle profile seen from the first module.
 
 @@ABACUS_COMMENT@@
 
-### Reference table
+## Reference table
 
 @@TABLE_INTRO@@
 
 @@TABLE_REFERENCE@@
 
-### Losses by module group
+## Losses by module group
 
 @@GROUP_COMMENT@@
 
@@ -32,14 +32,14 @@ Figure 3. Sun path chart with the obstacle profile seen from the first module.
 Figure 4. Shading loss according to the position along the array (Wallace method).
 :::
 
-### Array loss
+## Array loss
 
 The array loss is the average of the group losses, weighted by their number of modules.
 
 @@TABLE_HEIGHTS@@
 
 <!--
-### Verification of the procedure
+## Verification of the procedure
 
 @@VALIDATION@@
 -->

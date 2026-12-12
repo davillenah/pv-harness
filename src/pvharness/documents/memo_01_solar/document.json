@@ -30,6 +30,7 @@
      "sections": {"SW_METHOD": "shading-wallace-method", "SW_DEVELOPMENT": "shading-wallace-development",
                   "SW_CONCLUSIONS": "shading-wallace-conclusions"}},
     {"module": "energy-yield", "prefix": "EY_", "quoted": true,
-     "sections": {"EY_PLANE": "energy-yield-plane", "EY_RESOURCE": "energy-yield-resource"}}
+     "sections": {"EY_PLANE": "energy-yield-plane", "EY_RESOURCE": "energy-yield-resource",
+                  "EY_UNCERTAINTY": "energy-yield-uncertainty"}}
   ]
 }

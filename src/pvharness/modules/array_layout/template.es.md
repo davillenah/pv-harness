@@ -70,7 +70,7 @@ Cada etapa utiliza los resultados de la anterior: la geometría de cada disposic
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
 @@CLAUSE_MODEL_ROW@@
-| Proyección horizontal | Ancho ocupado transversalmente y voladizo |
+| Proyección horizontal | Ancho ocupado transversalmente y vuelo |
 
 La separación entre módulos y la inclinación son datos de proyecto@@CLAUSE_WIND_TILT_CHECK@@
 
@@ -114,8 +114,8 @@ Se comparan tres disposiciones, con inclinación $\beta = @@TILT@@^\circ$ hacia 
 @@ROWS_OPTIONS@@
 
 - **Opción A (apaisada):** presenta un vuelo de @@LANDSCAPE_OVERHANG@@ m por lado sobre el ancho de @@AVAILABLE_WIDTH@@ m, con la menor superficie expuesta al viento, y alcanza el @@LANDSCAPE_SHARE_PCT@@ % de la potencia de la opción B.
-- **Opción B (vertical):** presenta un voladizo de @@PORTRAIT_OVERHANG@@ m por lado.
-- **Opción C (vertical, módulo menor):** voladizo de @@REFERENCE_OVERHANG@@ m por lado y @@REFERENCE_KWP@@ kWp.
+- **Opción B (vertical):** presenta un vuelo de @@PORTRAIT_OVERHANG@@ m por lado.
+- **Opción C (vertical, módulo menor):** vuelo de @@REFERENCE_OVERHANG@@ m por lado y @@REFERENCE_KWP@@ kWp.
 
 ![@@CLAUSE_PLAN_CAPTION@@](./assets/pv_field_plan.png){ width=90% }
 

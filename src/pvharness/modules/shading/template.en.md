@@ -50,7 +50,7 @@ The position of the Sun is obtained with the solar geometry model of report PV-C
 
 | **Symbol** | **Description** | **Unit** |
 |---|---|---|
-| $\gamma_s$ | Solar elevation | ° |
+| $\alpha_s$ | Solar elevation | ° |
 | $A_s$ | Solar azimuth | ° |
 | $\theta$ | Angle of incidence on the module | ° |
 | $b_0$ | ASHRAE model coefficient | - |
@@ -89,9 +89,9 @@ $$ IAM = 1 - b_0\left(\frac{1}{\cos\theta} - 1\right) \qquad b_0 = @@B0@@ $$
 
 An obstacle of height $h$ above the module plane casts no shadow if it is at a distance
 
-$$ d \geq \frac{h}{\tan \gamma_s} $$
+$$ d \geq \frac{h}{\tan \alpha_s} $$
 
-where $\gamma_s$ is the solar elevation. At noon on the winter solstice it is @@WINTER_ELEVATION@@°.
+where $\alpha_s$ is the solar elevation. At noon on the winter solstice it is @@WINTER_ELEVATION@@°.
 
 ## Scope of the methodology
 
@@ -159,7 +159,7 @@ Figure 5. Summary of geometric and shading losses.
 
 The array has no module-to-module shading. The only obstructions identified are @@OBSTACLES_COUNTED@@, whose height is unknown: depending on it the annual energy loss ranges between @@LOSS_LOW@@ % and @@LOSS_HIGH@@ % (up to @@LOSS_WORST@@ % if the top were @@HEIGHT_WORST@@ m above the modules). The incidence angle loss is @@INCIDENCE_PCT@@ %.
 
-It is recommended to survey the exact height and position of @@OBSTACLES@@. If they turn out to be higher than @@HEIGHT_REVIEW@@ m above the modules, the string design at the @@SECTOR@@ should be confirmed: modules 1 to @@LAST_MODULE_REVIEW@@ would be affected and should belong to strings with the same degree of shading, or be given their own MPPT. The DC design (PV-CR-02, part I) must consider this condition when grouping the first modules at the @@SECTOR@@ into strings and MPPT inputs.
+It is recommended to survey the exact height and position of @@OBSTACLES@@. If they turn out to be higher than @@HEIGHT_REVIEW@@ m above the modules, the string design at the @@SECTOR@@ should be confirmed: @@AFFECTED_REVIEW@@ modules would be affected, up to module @@LAST_MODULE_REVIEW@@, and should belong to strings with the same degree of shading, or be given their own MPPT. The DC design (PV-CR-02, part I) must consider this condition when grouping the first modules at the @@SECTOR@@ into strings and MPPT inputs.
 
 The results do not consider electrical mismatch effects under partial shading; the modules have bypass diodes that limit the loss to the shaded substrings.
 
@@ -206,7 +206,7 @@ The results do not consider electrical mismatch effects under partial shading; t
 
 | **Variable** | **Description** | **Unit** |
 |---|---|---|
-| $\gamma_s$ | Solar elevation | ° |
+| $\alpha_s$ | Solar elevation | ° |
 | $A_s$ | Solar azimuth | ° |
 | $\theta$ | Angle of incidence on the module | ° |
 | $b_0$ | ASHRAE model coefficient | - |

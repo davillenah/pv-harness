@@ -1,4 +1,4 @@
-### Shadows of @@OBSTACLES_LOCATED@@
+## Shadows of @@OBSTACLES_LOCATED@@
 
 | **Height of the @@OBSTACLE@@ top above the modules** | **Annual energy loss** | **Modules affected** |
 |:---:|:---:|:---:|
@@ -26,11 +26,11 @@ Figure 4. Annual energy loss according to the height of the top of @@OBSTACLES@@
 
 > **Note.** The positions of @@OBSTACLES@@ were measured on the aerial image, with the scale taken from the length of the structure, and their height is unknown. Results are given for different assumed heights until the actual height is surveyed.
 
-### Incidence angle loss
+## Incidence angle loss
 
 The annual loss is @@INCIDENCE_PCT@@ % of the incident energy.
 
-### Minimum shadow-free distance
+## Minimum shadow-free distance
 
 | **Obstacle height above the modules** | **Minimum distance (Sun at @@SUN_HIGH@@°)** | **Minimum distance (Sun at @@SUN_LOW@@°)** |
 |:---:|:---:|:---:|

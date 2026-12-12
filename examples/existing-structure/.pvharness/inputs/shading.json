@@ -35,7 +35,6 @@
     6
   ],
   "low_sun_margin_deg": 10,
-  "winter_declination_deg": -23.45,
   "groups": 4,
   "output_text": {
     "figure": {

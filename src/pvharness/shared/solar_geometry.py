@@ -9,6 +9,14 @@ import math
 import numpy as np
 
 
+SOLSTICE_DECLINATION_DEG = 23.45
+
+
+def winter_solstice_declination(latitude_deg):
+    """Declination of the winter solstice of the hemisphere of the site: the Sun is lowest at noon."""
+    return -SOLSTICE_DECLINATION_DEG if latitude_deg >= 0 else SOLSTICE_DECLINATION_DEG
+
+
 def declination(day_number):
     """Cooper (1969), degrees."""
     return 23.45 * math.sin(np.radians(360.0 * (284 + day_number) / 365.0))

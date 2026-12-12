@@ -1,4 +1,4 @@
-Para la configuración adoptada $(\beta = @@TILT@@^\circ$, $A = @@AZIMUTH@@^\circ)$, el emplazamiento presenta una irradiación media sobre el plano de captación de **@@POA_DAILY@@ kWh/m²·día** (@@POA_ANNUAL@@ kWh/m²·año), equivalente a @@POA_DAILY@@ HSP promedio. La orientación e inclinación seleccionadas aprovechan el **@@UTILIZATION_PCT@@ %** del recurso disponible en la configuración óptima teórica para el emplazamiento (β = @@TILT_OPTIMUM@@°, A = @@AZIMUTH_OPTIMUM@@°), con una ganancia de **+@@TILT_GAIN_PCT@@ %** respecto de un plano horizontal. Si se compara únicamente con el mismo acimut adoptado (A = @@AZIMUTH@@°), el máximo anual es de @@POA_MAX_AT_AZIMUTH@@ kWh/m²·día (β = @@TILT_MAX_AT_AZIMUTH@@°), y la inclinación de @@TILT@@° aprovecha el @@UTILIZATION_AT_AZIMUTH_PCT@@ % de ese máximo.
+Para la configuración adoptada $(\beta = @@TILT@@^\circ$, $A = @@AZIMUTH@@^\circ)$, el emplazamiento presenta una irradiación media sobre el plano de captación de **@@POA_DAILY@@ kWh/m²·día** (@@POA_ANNUAL@@ kWh/m²·año), equivalente a @@POA_DAILY@@ HSP promedio. La orientación e inclinación seleccionadas aprovechan el **@@UTILIZATION_PCT@@ %** del recurso disponible en la configuración óptima teórica para el emplazamiento (β = @@TILT_OPTIMUM@@°, A = @@AZIMUTH_OPTIMUM@@°), con una ganancia de **+@@TILT_GAIN_PCT@@ %** respecto de un plano horizontal.@@SAME_AZIMUTH_NOTE@@
 
 El mes crítico es @@CRITICAL_MONTH@@ (**@@CRITICAL_POA_DAILY@@ kWh/m²·día**) y el de máximo recurso es @@PEAK_MONTH@@ (**@@PEAK_POA_DAILY@@ kWh/m²·día**).
 
@@ -6,8 +6,6 @@ Los valores obtenidos corresponden a la irradiación incidente sobre el plano de
 
 Hipótesis de diseño adoptadas: inclinación $\beta = @@TILT@@^\circ$; albedo $\rho = @@ALBEDO@@$; acimut $A = @@AZIMUTH@@^\circ$ medido desde el Norte hacia el Este; valores de $\bar H$ de @@CLAUSE_SOURCE_SHORT@@.
 
-La geometría adoptada es la base de cálculo de la implantación desarrollada en esta memoria y de las memorias posteriores de ingeniería; su verificación frente al viento corresponde a la memoria de la acción del viento.
-
-En consecuencia, el emplazamiento dispone de un recurso solar de @@POA_ANNUAL@@ kWh/m²·año sobre el plano de captación adoptado.
+La geometría adoptada es la base de cálculo de la implantación desarrollada en esta memoria y de las memorias posteriores de ingeniería.
 
 La irradiación determinada en la presente memoria constituye la condición de borde energética utilizada para el dimensionamiento del sistema fotovoltaico y para la estimación de la producción eléctrica desarrollada en las memorias posteriores del proyecto.

@@ -118,7 +118,7 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 | `obstacles[]` | m | vertical cylinders: position from the start of the structure and radius |
 | `heights_m`, `estimated_heights_m` | m | obstacle tops studied and the expected range |
 | `incidence_b0`, `min_cos_zenith` | - | ASHRAE coefficient and low-sun cut |
-| `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `winter_declination_deg`, `groups` | m, deg, - | distance table and grouping |
+| `structure_height_m`, `distance_heights_m`, `low_sun_margin_deg`, `groups` | m, deg, - | distance table and grouping |
 
 ## Plane losses (`energy-yield.site`)
 | Parameter | Meaning |

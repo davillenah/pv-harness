@@ -26,7 +26,6 @@ class Parameters:
     structure_height_m: float
     distance_heights_m: tuple
     low_sun_margin_deg: float
-    winter_declination_deg: float
     groups: int
     text: dict
 
@@ -45,5 +44,5 @@ def parse(raw):
     return Parameters(obstacles, heights, estimated, design, root.number("incidence_b0", 0, 0.5),
                       root.number("min_cos_zenith", 0.001, 0.5), root.number("structure_height_m", 0),
                       tuple(root.series("distance_heights_m")), root.number("low_sun_margin_deg", 0, 30),
-                      root.number("winter_declination_deg", -24, 24), root.integer("groups", 1, 100),
+                      root.integer("groups", 1, 100),
                       root.section("output_text").data)

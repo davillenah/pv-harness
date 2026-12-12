@@ -1,10 +1,10 @@
 La energía que pierde un generador por sombras no depende solo de la superficie sombreada, sino del momento del año y del día en que la sombra aparece. El método de Wallace resuelve esta dependencia con un ábaco que reparte la trayectoria anual del Sol en celdas con un peso conocido.
 
-### Objetivo de la metodología
+## Objetivo de la metodología
 
 La metodología determina el porcentaje de la irradiación global anual que pierde la superficie por efecto de los obstáculos del entorno.
 
-### Secuencia general
+## Secuencia del ábaco de asoleamiento
 
 La secuencia de cálculo adoptada es la siguiente:
 
@@ -16,7 +16,7 @@ Figura 2. Secuencia del método de Wallace para el cálculo de pérdidas por som
 
 Cada etapa utiliza los resultados de la anterior: el perfil de obstáculos se superpone al ábaco, la fracción cubierta de cada celda se pondera con la tabla de referencia y la suma de las contribuciones da la pérdida total.
 
-### Variables empleadas
+## Variables del ábaco de asoleamiento
 
 | **Símbolo** | **Descripción** | **Unidad** |
 |---|---|---|
@@ -27,7 +27,7 @@ Cada etapa utiliza los resultados de la anterior: el perfil de obstáculos se su
 | $T_{ij}$ | Porcentaje de irradiación anual de la celda | % |
 | $P$ | Pérdida anual por sombras | % |
 
-### Modelos y criterios adoptados
+## Modelos y criterios adoptados
 
 | **Modelo / criterio** | **Aplicación** |
 |---|---|
@@ -36,7 +36,7 @@ Cada etapa utiliza los resultados de la anterior: el perfil de obstáculos se su
 | Celdas A–D × 1–14 | Reparto anual de la trayectoria solar |
 | Factor de llenado en cuartos | Fracción de celda cubierta |
 
-### Formulación de los cálculos
+## Formulación del ábaco de asoleamiento
 
 Las coordenadas de un punto del obstáculo, respecto de un origen ubicado en el módulo, se convierten a acimut y elevación mediante
 
@@ -46,7 +46,7 @@ Para cada celda del ábaco se calcula la fracción cubierta $f_{ij}$ y la pérdi
 
 $$ P = \sum_{i,j} f_{ij} \cdot T_{ij} $$
 
-### Alcance de la metodología
+## Alcance de la metodología
 
 La presente memoria determina la pérdida por sombras del generador con el método de Wallace.
 

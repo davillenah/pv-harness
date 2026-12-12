@@ -75,7 +75,8 @@ class Presenter:
         return {"FIG_AZIMUTH": str(first), "FIG_SEQUENCE": str(first + 1), "FIG_SUN_PATH": str(first + 2),
                 "FIG_DISC": str(first + 3), "FIG_MONTHLY": str(first + 4),
                 "SITE_FIGURE": text["site_figure"].format(IMAGE=image, NUMBER=1) if image else "",
-                "SITE_ANNEX": text["site_annex"].format(IMAGE=image) if image else ""}
+                "SITE_ANNEX": text["site_annex"].format(IMAGE=image) if image else "",
+                "SITE_ANNEX_TITLED": text["annex_title"] + text["site_annex"].format(IMAGE=image) if image else ""}
 
     def _mean(self, getter):
         return sum(getter(m) * d for m, d in zip(self.study.months, self.days)) / 365.0
@@ -202,7 +203,7 @@ class Presenter:
             name = f"{names['A']}, {names[code]}"
         else:
             name = f"{names[code[0]]}, {names[code[1]]}, {names[code[2]]}"
-        decimals, scale = {"tmon10": 0, "map": 0, "pthreshold": 0}, {"pthreshold": 10}  # the threshold is kept in cm
+        decimals, scale = {"tmon10": 0, "map": 0}, {}
         rows = [[label, symbol, number(getattr(climate.indices, key) * scale.get(key, 1), decimals.get(key, 1)), unit]
                 for label, symbol, key, unit in said["rows"]]
         table = "\n".join(f"| {cells(row)} |" for row in [said["headers"], ["---"] * 4] + rows)
@@ -263,6 +264,8 @@ class Presenter:
             "ROW_AZIMUTH_SENS_HEADER": header(p.azimuth_sweep, p.azimuth_key),
             "ROW_AZIMUTH_SENS_POA": row(azimuth, p.azimuth_key),
             "ROW_AZIMUTH_SENS_RELATIVE": row(azimuth, p.azimuth_key, 1, 100 / azimuth[str(p.equator_azimuth)]),
+            "SAME_AZIMUTH_NOTE": self._same_azimuth_note(number(tilt[best_tilt]), number(float(best_tilt), 0),
+                                                         number(tilt[str(p.tilt_key)] / tilt[best_tilt] * 100, 1)),
             **self._azimuth_texts(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100),
             "AZIMUTH_EQUATOR": str(p.equator_azimuth),
             "TILT_LOSS_PCT": tilt_loss,
@@ -271,6 +274,13 @@ class Presenter:
             "UTILIZATION_AT_AZIMUTH_PCT": number(tilt[str(p.tilt_key)] / tilt[best_tilt] * 100, 1),
             "PLATEAU_TILT_MIN": str(min(plateau)), "PLATEAU_TILT_MAX": str(max(plateau)),
         }
+
+    def _same_azimuth_note(self, maximum, tilt_max, utilization):
+        """The comparison at the adopted azimuth, which says nothing new when the optimum already has that azimuth."""
+        if self.study.optimum.azimuth == self.p.plane.azimuth:
+            return ""
+        return words()["same_azimuth_note"].format(az=number(self.p.plane.azimuth, 0), max=maximum, tilt_max=tilt_max,
+                                                    tilt=number(self.p.plane.tilt, 0), util=utilization)
 
     def _albedo_table(self, albedo):
         """Header, alignment and values of the albedo sweep; the adopted albedo in bold."""

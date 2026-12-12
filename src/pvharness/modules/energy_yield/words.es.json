@@ -99,7 +99,7 @@
     "bifacial": "El módulo es monofacial ({source}): su cara posterior es opaca y no hay ganancia bifacial que considerar."
   },
   "wind": {
-    "text": "La velocidad media mensual del viento en el sitio ({source}) se informa como dato del clima; el modelo térmico de la memoria no la usa como variable.",
+    "text": "La velocidad media mensual del viento en el sitio ({source}) se informa como dato del clima; el modelo térmico de las memorias de equipamiento y producción no la usa como variable.",
     "headers": [
       "Mes",
       "Velocidad media del viento [m/s]"

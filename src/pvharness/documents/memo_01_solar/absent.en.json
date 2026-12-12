@@ -18,6 +18,7 @@
     "SW_DEVELOPMENT": "",
     "SW_CONCLUSIONS": "",
     "EY_RESOURCE": "",
+    "EY_UNCERTAINTY": "",
     "SP_METHOD": "This installation declares no surfaces with their own planes: the array is calculated with the plane adopted in the solar geometry of this report.",
     "EY_PLANE": "The losses of the plane are not evaluated for this installation: the production report PV-CR-03 is not issued."
   },
@@ -26,14 +27,17 @@
       "EY_OPEN_WIND": "",
       "EY_SIG_IRRADIANCE": "–",
       "EY_MEMO_YR": "–",
-      "EY_INC_INCIDENCE_LOSS": "–",
+      "EY_INC_INCIDENCE_LOSS": {"text": "–", "unless": ["shading"]},
       "EY_ROW_ANNUAL_LOSS": "–"
+    },
+    "shading": {
+      "SH_INCIDENCE_PCT": ""
     },
     "array-layout": {
       "AL_ADOPTED_PROJECTED_WIDTH": "–",
       "AL_ADOPTED_ROW_PITCH": "–",
-      "AL_ADOPTED_COUNT": "–",
-      "AL_ADOPTED_KWP": "–"
+      "AL_TOTAL_COUNT": "–",
+      "AL_TOTAL_KWP": "–"
     },
     "wind-action": {
       "WA_BASIC_SPEED": {"text": "–", "unless": ["ground-wind"]}

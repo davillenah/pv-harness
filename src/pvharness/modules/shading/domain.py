@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from pvharness.shared.incidence import day, incidence_loss
+from pvharness.shared.solar_geometry import winter_solstice_declination
 
 
 @dataclass(frozen=True)
@@ -118,7 +119,7 @@ def clear_distance(height, elevation_deg):
 
 def run(parameters, site):
     days = [(day(site, m, parameters.min_cos_zenith), m["days"]) for m in site.months]
-    elevation = 90 - abs(site.latitude - parameters.winter_declination_deg)
+    elevation = 90 - abs(site.latitude - winter_solstice_declination(site.latitude))
     low = elevation - parameters.low_sun_margin_deg
     distances = tuple((h, clear_distance(h, elevation), clear_distance(h, low))
                       for h in parameters.distance_heights_m)

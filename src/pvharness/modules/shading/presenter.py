@@ -32,7 +32,7 @@ class Presenter:
             "HEIGHT_LOW": compact(low.height_m), "HEIGHT_HIGH": compact(high.height_m),
             "LOSS_LOW": number(low.loss_pct, 1), "LOSS_HIGH": number(high.loss_pct, 1),
             "HEIGHT_WORST": compact(worst.height_m), "LOSS_WORST": number(worst.loss_pct, 1),
-            "HEIGHT_REVIEW": compact(review.height_m), "LAST_MODULE_REVIEW": str(review.last_module),
+            "HEIGHT_REVIEW": compact(review.height_m), "LAST_MODULE_REVIEW": str(review.last_module), "AFFECTED_REVIEW": str(review.affected),
         }
         values["ROWS_HEIGHTS"] = "\n".join(
             table_row(f"{compact(r.height_m)} m", f"{number(r.loss_pct)} %",

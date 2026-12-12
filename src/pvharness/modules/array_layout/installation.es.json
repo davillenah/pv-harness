@@ -55,11 +55,11 @@
       },
       "absent": {
         "RESULT_CONSUMERS": "Estos resultados son datos de entrada del cálculo de las sombras, de la selección de inversores y del diseño eléctrico.",
-        "WIND_TILT_INPUT": "La inclinación se toma como dato de partida: el estudio de la acción del viento no se emite en este proyecto.",
-        "WIND_TILT_CHECK": "; la inclinación no se valida frente al viento, porque el estudio de la acción del viento no se emite en este proyecto.",
-        "WIND_EDGES": "La fijación y el efecto del viento sobre los bordes no se analizan: el estudio de la acción del viento no se emite en este proyecto.",
-        "WIND_OVERHANG": "La verificación de la disposición adoptada frente al viento no forma parte de las memorias emitidas.",
-        "WIND_PENDING": "La verificación de la inclinación y de la resistencia frente al viento no forma parte de las memorias emitidas: debe resolverse aparte y, si no se cumpliera, la implantación deberá revisarse a partir de esta memoria."
+        "WIND_TILT_INPUT": "La inclinación se toma como dato de partida: la acción del viento no se calcula para este tipo de montaje y queda como asunto abierto en la memoria FV-MC-04.",
+        "WIND_TILT_CHECK": "; la inclinación no se valida frente al viento, porque la acción del viento no se calcula para este tipo de montaje (asunto abierto en la memoria FV-MC-04).",
+        "WIND_EDGES": "La fijación y el efecto del viento sobre los bordes no se analizan: la acción del viento no se calcula para este tipo de montaje y queda como asunto abierto en la memoria FV-MC-04.",
+        "WIND_OVERHANG": "La verificación de la disposición adoptada frente al viento queda como asunto abierto en la memoria FV-MC-04.",
+        "WIND_PENDING": "La verificación de la inclinación y de la resistencia frente al viento es un asunto abierto de la memoria FV-MC-04; hasta resolverla, la implantación no puede darse por verificada."
       }
     }
   }
