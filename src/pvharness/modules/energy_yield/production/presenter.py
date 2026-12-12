@@ -83,6 +83,7 @@ class Presenter:
             "SIG_MODEL": number(p.uncertainty_pct["model_pct"], 1),
             "SIG_LOSSES": number(p.uncertainty_pct["losses_pct"], 1),
             "SIG_YEAR": number(p.uncertainty_pct["variability_pct"], 1),
+            "EXCEEDANCE_Z": "; ".join(f"{name}: z = {number(z, 3)}" for name, z in p.exceedance),
         }
 
     def _boost_comment(self, clipped, system):

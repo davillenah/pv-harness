@@ -21,7 +21,7 @@ def parsed(emissions):
 
 
 def results(p, energy=1000.0, accumulated=20000.0):
-    study = SimpleNamespace(energy=energy, accumulated=accumulated)
+    study = SimpleNamespace(energy=energy, accumulated=accumulated, yearly=(energy * 0.8, energy * 0.7))
     production = SimpleNamespace(parameters=p, results=SimpleNamespace(study=study))
     return SimpleNamespace(of=lambda name: production)
 
@@ -35,7 +35,7 @@ class EmissionsTest(unittest.TestCase):
         self.assertNotIn("co2", presenter.open_topics(found))
         with language.use("en"):
             text = presenter._co2(presenter.words(), found)
-        self.assertIn("avoids 0.5 t", text)  # 1000 kWh x 0.5 kg/kWh
+        self.assertIn("avoids 0.4 t", text)  # 800 kWh of the first year, after its degradation, x 0.5 kg/kWh
         self.assertIn("10 t", text)  # 20000 kWh x 0.5 kg/kWh
         self.assertIn("grid operator, year 2025", text)
 

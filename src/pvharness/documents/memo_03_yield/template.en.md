@@ -130,6 +130,8 @@ Figure 6. Reference and final yields and monthly Performance Ratio.
 
 ## Uncertainty and exceedance levels
 
+The combined uncertainty is $\sigma$ = @@SIGMA@@ % (quadratic sum of the solar resource, @@SIG_IRRADIANCE@@ %; the model, @@SIG_MODEL@@ %; the losses, @@SIG_LOSSES@@ %; and the interannual variability, @@SIG_YEAR@@ %). Each level is $E_{Pxx} = E_{P50}\,(1 - z\,\sigma)$ with the normal distribution: @@EXCEEDANCE_Z@@.
+
 @@TABLE_EXCEEDANCE@@
 
 ![Annual production according to the exceedance probability](./assets/exceedance_probabilities.png){ width=70% }
@@ -213,7 +215,8 @@ Figure 10. Energy used according to the daily operating hours of the load.
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- ASHRAE. Incidence angle modifier model.
+- Souka, A. F. and Safwat, H. H. (1966). *Determination of the optimum orientations for the double-exposure, flat-plate collector and its reflectors*. Solar Energy 10(4): ASHRAE incidence angle modifier model.
+- IEC 61215-2. *Terrestrial photovoltaic (PV) modules – Design qualification and type approval – Test procedures*: NMOT of the module.
 - Reports PV-CR-01 and PV-CR-02 of this project.
 
 # Annexes

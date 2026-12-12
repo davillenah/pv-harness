@@ -260,6 +260,8 @@ Figura 6. Rendimientos de referencia y final y Performance Ratio mensual.
 
 ### Incertidumbre y escenarios probabilísticos
 
+La incertidumbre combinada es $\sigma$ = @@SIGMA@@ % (suma cuadrática del recurso solar, @@SIG_IRRADIANCE@@ %; el modelo, @@SIG_MODEL@@ %; las pérdidas, @@SIG_LOSSES@@ %; y la variabilidad interanual, @@SIG_YEAR@@ %). Cada nivel resulta $E_{Pxx} = E_{P50}\,(1 - z\,\sigma)$ con la distribución normal: @@EXCEEDANCE_Z@@.
+
 @@TABLE_EXCEEDANCE@@
 
 ![Producción anual según la probabilidad de excedencia](./assets/exceedance_probabilities.png){ width=70% }

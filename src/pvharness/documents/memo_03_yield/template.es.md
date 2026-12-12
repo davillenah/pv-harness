@@ -130,6 +130,8 @@ Figura 6. Rendimientos de referencia y final y Performance Ratio mensual.
 
 ## Incertidumbre y niveles de excedencia
 
+La incertidumbre combinada es $\sigma$ = @@SIGMA@@ % (suma cuadrática del recurso solar, @@SIG_IRRADIANCE@@ %; el modelo, @@SIG_MODEL@@ %; las pérdidas, @@SIG_LOSSES@@ %; y la variabilidad interanual, @@SIG_YEAR@@ %). Cada nivel resulta $E_{Pxx} = E_{P50}\,(1 - z\,\sigma)$ con la distribución normal: @@EXCEEDANCE_Z@@.
+
 @@TABLE_EXCEEDANCE@@
 
 ![Producción anual según la probabilidad de excedencia](./assets/exceedance_probabilities.png){ width=70% }
@@ -213,7 +215,8 @@ Figura 10. Energía aprovechada según las horas diarias de operación de la car
 
 - IEC 61724-1. *Photovoltaic system performance – Monitoring*.
 - IEC 61853. *Photovoltaic module performance testing and energy rating*.
-- ASHRAE. Modelo del modificador del ángulo de incidencia.
+- Souka, A. F. y Safwat, H. H. (1966). *Determination of the optimum orientations for the double-exposure, flat-plate collector and its reflectors*. Solar Energy 10(4): modelo ASHRAE del modificador del ángulo de incidencia.
+- IEC 61215-2. *Terrestrial photovoltaic (PV) modules – Design qualification and type approval – Test procedures*: NMOT del módulo.
 - Memorias FV-MC-01 y FV-MC-02 de este proyecto.
 
 # Anexos

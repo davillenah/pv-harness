@@ -70,7 +70,7 @@ def _co2(said, results):
     study, factor = production.results.study, production.parameters.emissions
     years = production.parameters.degradation.years
     return said["co2"].format(factor=number(factor.factor_kg_kwh, 3), source=factor.source, year=factor.year,
-                              energy=grouped(study.energy), first=number(study.energy * factor.factor_kg_kwh / 1000, 1),
+                              energy=grouped(study.yearly[0]), first=number(study.yearly[0] * factor.factor_kg_kwh / 1000, 1),
                               years=years, accumulated=grouped(study.accumulated),
                               total=grouped(study.accumulated * factor.factor_kg_kwh / 1000))
 

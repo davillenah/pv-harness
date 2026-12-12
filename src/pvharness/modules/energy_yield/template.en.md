@@ -260,6 +260,8 @@ Figure 6. Reference and final yields and monthly Performance Ratio.
 
 ### Uncertainty and probabilistic scenarios
 
+The combined uncertainty is $\sigma$ = @@SIGMA@@ % (quadratic sum of the solar resource, @@SIG_IRRADIANCE@@ %; the model, @@SIG_MODEL@@ %; the losses, @@SIG_LOSSES@@ %; and the interannual variability, @@SIG_YEAR@@ %). Each level is $E_{Pxx} = E_{P50}\,(1 - z\,\sigma)$ with the normal distribution: @@EXCEEDANCE_Z@@.
+
 @@TABLE_EXCEEDANCE@@
 
 ![Annual production according to the exceedance probability](./assets/exceedance_probabilities.png){ width=70% }
