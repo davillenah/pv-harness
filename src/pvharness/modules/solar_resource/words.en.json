@@ -3,7 +3,7 @@
     "source_basis": "**{DATA_SOURCE}** is adopted as the design database: a series of {DATA_YEARS} years with a declared spatial resolution of about ${DATA_RESOLUTION_KM}\\text{{ km}}$. Its validity for the site must be justified against local sources.",
     "source_comparison": "The model developed gives a value of $\\bar{{H}}_T$ that differs by ${POA_DIFF_PVGIS_PCT}\\;\\%$ from the native hourly calculation of PVGIS $({POA_DAILY}\\text{{ against }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{day}})$. The comparison with local sources is pending.",
     "local_reference": "- Local irradiation sources: still to be added.",
-    "mount_height": "- **Mounting height of the modules above the ground (project datum):** {MOUNT_HEIGHT} m",
+    "mount_height": "- **Mounting height of the lower edge of the modules (project datum):** {MOUNT_HEIGHT} m",
     "azimuth_basis": "The reference axis declared in the project has a bearing of ${STRUCTURE_BEARING}^\\circ$, so its normal towards the equator points to ${STRUCTURE_NORMAL}^\\circ$. The adopted azimuth $({AZIMUTH}^\\circ)$ deviates ${AZIMUTH_DEVIATION}^\\circ$ from that normal (Figure {FIG_AZIMUTH}).",
     "azimuth_scope": "**Scope:** The mechanical verification of the support and its mounting height $({MOUNT_HEIGHT}\\text{{ m}})$ are outside the scope of this document. For this energy analysis only the angles $\\beta$ and $A$ intervene; shade is assessed in the horizon and shading chapter.",
     "tilt_reason": "The geometric loss of ${UTILIZATION_LOSS_PCT}\\;\\%$ with respect to the theoretical optimum corresponds to the adopted tilt of ${TILT}^\\circ$.",
@@ -67,7 +67,7 @@
     "none": "does not change the resource"
   },
   "climate": {
-    "intro": "The climate of the site is classified with the Köppen-Geiger criteria of Peel, Finlayson and McMahon (2007, Table 1), from the monthly mean temperatures and the declared monthly mean precipitation ({SOURCE}). The site is of type **{CODE}**: {NAME}. For group B, the aridity threshold $P_{{threshold}}$, in cm, is $2\\,MAT$, $2\\,MAT+28$ or $2\\,MAT+14$ according to whether at least 70 % of the annual precipitation falls in winter, in summer or in neither case, and the climate is arid if $MAP < 10\\,P_{{threshold}}$ (Peel et al., 2007).",
+    "intro": "The climate of the site is classified with the Köppen-Geiger criteria of Peel, Finlayson and McMahon (2007, Table 1), from the monthly mean temperatures and the declared monthly mean precipitation ({SOURCE}). The site is of type **{CODE}**: {NAME}. For group B, the aridity threshold $P_{{threshold}}$, in cm, is $2\\,MAT$, $2\\,MAT+28$ or $2\\,MAT+14$ according to whether at least 70 % of the annual precipitation falls in winter, in summer or in neither case, and the climate is arid if $MAP < 10\\,P_{{threshold}}$; it is desert (BW) if $MAP < 5\\,P_{{threshold}}$ and steppe (BS) otherwise, and hot (h) or cold (k) according to whether the mean annual temperature is at least 18 °C or lower (Peel et al., 2007).",
     "open": "The climate classification of the site stays open: the monthly mean precipitation and its source are not declared (input `meteo.precipitation_mm`).",
     "headers": [
       "Variable",

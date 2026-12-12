@@ -237,7 +237,7 @@ class Presenter:
         best_tilt = max(tilt, key=tilt.get)
         plateau = [int(k) for k, v in tilt.items() if round((1 - v / tilt_max) * 100, 1) <= p.method.plateau_tolerance_pct]
         keys = p.albedo_sweep
-        span = abs(albedo[str(keys[-1])] - albedo[str(keys[0])])
+        span = abs(round(albedo[str(keys[-1])], 2) - round(albedo[str(keys[0])], 2))  # of the values the table prints
         tilt_loss = number(100 - tilt[str(p.tilt_key)] / tilt_max * 100, 1)
 
         def header(sweep, adopted):
@@ -269,7 +269,7 @@ class Presenter:
             **self._azimuth_texts(100 - azimuth[str(p.azimuth_key)] / azimuth[str(p.equator_azimuth)] * 100),
             "AZIMUTH_EQUATOR": str(p.equator_azimuth),
             "TILT_LOSS_PCT": tilt_loss,
-            "ALBEDO_EFFECT_PCT": number(span / albedo[str(p.plane.albedo)] * 100, 1),
+            "ALBEDO_EFFECT_PCT": number(span / round(albedo[str(p.plane.albedo)], 2) * 100, 1),
             "TILT_MAX_AT_AZIMUTH": number(float(best_tilt), 0), "POA_MAX_AT_AZIMUTH": number(tilt[best_tilt]),
             "UTILIZATION_AT_AZIMUTH_PCT": number(tilt[str(p.tilt_key)] / tilt[best_tilt] * 100, 1),
             "PLATEAU_TILT_MIN": str(min(plateau)), "PLATEAU_TILT_MAX": str(max(plateau)),

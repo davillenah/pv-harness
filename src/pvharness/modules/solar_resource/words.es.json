@@ -3,7 +3,7 @@
     "source_basis": "Se adopta **{DATA_SOURCE}** como base de diseño: serie de {DATA_YEARS} años con una resolución espacial declarada de aproximadamente ${DATA_RESOLUTION_KM}\\text{{ km}}$. Su validez para el emplazamiento debe justificarse con fuentes locales.",
     "source_comparison": "El modelo desarrollado arroja un valor de $\\bar{{H}}_T$ que difiere en un ${POA_DIFF_PVGIS_PCT}\\;\\%$ del cálculo horario nativo de PVGIS $({POA_DAILY}\\text{{ frente a }}{POA_PVGIS}\\text{{ kWh/m}}^2\\cdot\\text{{día}})$. La comparación con fuentes locales queda pendiente.",
     "local_reference": "- Fuentes locales de irradiación: pendientes de incorporar.",
-    "mount_height": "- **Altura de montaje de los módulos sobre el terreno (dato de proyecto):** {MOUNT_HEIGHT} m",
+    "mount_height": "- **Altura de montaje del borde inferior de los módulos (dato de proyecto):** {MOUNT_HEIGHT} m",
     "azimuth_basis": "El eje de referencia declarado en el proyecto tiene un rumbo de ${STRUCTURE_BEARING}^\\circ$, por lo que su normal hacia el ecuador apunta a ${STRUCTURE_NORMAL}^\\circ$. El acimut adoptado $({AZIMUTH}^\\circ)$ se desvía ${AZIMUTH_DEVIATION}^\\circ$ de esa normal (Figura {FIG_AZIMUTH}).",
     "azimuth_scope": "**Alcance:** La verificación mecánica del soporte y su altura de montaje $({MOUNT_HEIGHT}\\text{{ m}})$ quedan fuera del alcance de este documento. A los fines del presente análisis energético solo intervienen los ángulos $\\beta$ y $A$; las sombras se evalúan en el capítulo de horizonte y sombras.",
     "tilt_reason": "La pérdida geométrica del ${UTILIZATION_LOSS_PCT}\\;\\%$ respecto del óptimo teórico corresponde a la inclinación adoptada de ${TILT}^\\circ$.",
@@ -67,7 +67,7 @@
     "none": "no modifica el recurso"
   },
   "climate": {
-    "intro": "La clasificación climática del sitio se determina con los criterios de Köppen-Geiger de Peel, Finlayson y McMahon (2007, Tabla 1), a partir de las temperaturas medias mensuales y de la precipitación media mensual declarada ({SOURCE}). El emplazamiento corresponde al tipo **{CODE}**: {NAME}. Para el grupo B, el umbral de aridez $P_{{umbral}}$, en cm, es $2\\,T_{{m,anual}}$, $2\\,T_{{m,anual}}+28$ o $2\\,T_{{m,anual}}+14$ según que al menos el 70 % de la precipitación anual caiga en invierno, en verano o en ninguno de los dos casos, y el clima es árido si $P_{{anual}} < 10\\,P_{{umbral}}$ (Peel et al., 2007).",
+    "intro": "La clasificación climática del sitio se determina con los criterios de Köppen-Geiger de Peel, Finlayson y McMahon (2007, Tabla 1), a partir de las temperaturas medias mensuales y de la precipitación media mensual declarada ({SOURCE}). El emplazamiento corresponde al tipo **{CODE}**: {NAME}. Para el grupo B, el umbral de aridez $P_{{umbral}}$, en cm, es $2\\,T_{{m,anual}}$, $2\\,T_{{m,anual}}+28$ o $2\\,T_{{m,anual}}+14$ según que al menos el 70 % de la precipitación anual caiga en invierno, en verano o en ninguno de los dos casos, y el clima es árido si $P_{{anual}} < 10\\,P_{{umbral}}$; es desértico (BW) si $P_{{anual}} < 5\\,P_{{umbral}}$ y estepario (BS) en otro caso, y cálido (h) o frío (k) según que $T_{{m,anual}}$ sea al menos 18 °C o menor (Peel et al., 2007).",
     "open": "La clasificación climática del sitio queda abierta: falta declarar la precipitación media mensual con su fuente (entrada `meteo.precipitation_mm`).",
     "headers": [
       "Variable",

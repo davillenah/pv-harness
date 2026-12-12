@@ -14,7 +14,7 @@
       "PITCH": "–",
       "DEPTH": "–",
       "SLOPE": "–",
-      "ANNUAL_LOSS": "–",
+      "ANNUAL_LOSS": "0",
       "RESULT_SENTENCE": "La instalación no se dispone en filas paralelas separadas: no hay sombra entre filas que evaluar.",
       "CONCLUSION": "No hay sombra entre filas: la instalación no se dispone en filas paralelas separadas.",
       "TABLE_MONTHS": "",
