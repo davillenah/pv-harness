@@ -36,7 +36,7 @@ if __name__ == "__main__":
 
 
 def feeder_raw(cables=None, **feeder):
-    base = {"length_m": 50, "conductor": "copper", "resistance_temperature_c": 90, "max_drop_pct": 3.0,
+    base = {"length_m": 50, "conductor": "copper", "resistance_temperature_c": 90, "max_drop_pct": 3.0, "max_drop_source": "test",
             "cables": cables or [{"section_mm2": 25, "resistance_ohm_km": 0.927, "ampacity_a": None}],
             "insulation": "XLPE", "method": "C", "ambient_c": 40}
     return {"feeder": dict(base, **feeder),

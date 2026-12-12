@@ -46,6 +46,7 @@ class Losses:
 class Parameters:
     losses: Losses
     max_dc_ac: float
+    max_dc_ac_source: str
     specification: dict
     inverters: tuple
     configurations: tuple
@@ -109,5 +110,5 @@ def parse(raw):
     return Parameters(
         Losses(losses.number("dc_factor", 0.5, 1), losses.number("cell_rise_k", 0, 20),
                losses.number("irradiance_boost", 1, 1.5)),
-        max_ratio, root.section("specification").data, inverters, configurations,
+        max_ratio, root.text("max_dc_ac_source"), root.section("specification").data, inverters, configurations,
         root.section("output_text").data, min_ratio, _sensitivity(root))

@@ -32,6 +32,7 @@ class Feeder:
     max_drop_pct: float
     cables: tuple
     install: object = None  # Install; needed when a cable does not declare its ampacity
+    max_drop_source: str = ""  # where the limit comes from: a standard or the declared design criterion
 
 
 @dataclass(frozen=True)
@@ -159,7 +160,8 @@ def parse(raw):
     cables = tuple(sorted((_cable(item) for item in feeder.items("cables")), key=lambda c: c.section_mm2))
     return Parameters(
         Feeder(feeder.number("length_m", 0.1), feeder.text("conductor"), feeder.number("resistance_temperature_c", 0),
-               feeder.number("max_drop_pct", 0.1, 10), cables, _install(feeder, cables)),
+               feeder.number("max_drop_pct", 0.1, 10), cables, _install(feeder, cables),
+               feeder.text("max_drop_source")),
         Protection(tuple(sorted(protection.series("breaker_ratings_a"))), protection.number("breaker_margin", 1, 2),
                    protection.text("curve"),
                    protection.number("short_circuit_ka", 0.1), protection.number("inverter_fault_factor", 1, 5),

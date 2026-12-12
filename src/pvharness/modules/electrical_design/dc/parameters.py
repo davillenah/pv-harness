@@ -21,6 +21,7 @@ class Cable:
     bonding_section_mm2: float
     installation: str = "free_air"
     leapfrog_extra_m: object = None  # metres of cable per module of a leapfrog string; None: series wiring
+    max_drop_source: str = ""  # where the limit comes from: a standard or the declared design criterion
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,7 @@ def parse(raw):
         Cable(_declared(cable), cable.number("max_drop_pct", 0.1, 10),
               _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
-              *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable)),
+              *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable),
+              cable.text("max_drop_source")),
         root.section("output_text").data,
         inverter_position.parse(root.raw("inverter_position", None), "electrical-design.dc.inverter_position"))

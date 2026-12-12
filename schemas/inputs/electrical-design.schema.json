@@ -191,6 +191,9 @@
     "max_dc_ac": {
      "type": "number"
     },
+    "max_dc_ac_source": {
+     "type": "string"
+    },
     "min_dc_ac": {
      "type": "number"
     },
@@ -490,6 +493,7 @@
     "inverters",
     "losses",
     "max_dc_ac",
+    "max_dc_ac_source",
     "output_text",
     "specification"
    ],
@@ -528,6 +532,9 @@
       "max_drop_pct": {
        "type": "number"
       },
+      "max_drop_source": {
+       "type": "string"
+      },
       "minimum_section_mm2": {
        "type": "number"
       },
@@ -555,6 +562,7 @@
       "conductor_temperature_c",
       "extra_length_m",
       "max_drop_pct",
+      "max_drop_source",
       "minimum_section_mm2",
       "resistivity_ohm_mm2_m",
       "sections_mm2",
@@ -1038,6 +1046,9 @@
       "max_drop_pct": {
        "type": "number"
       },
+      "max_drop_source": {
+       "type": "string"
+      },
       "method": {
        "type": "string"
       },
@@ -1051,6 +1062,7 @@
       "conductor",
       "length_m",
       "max_drop_pct",
+      "max_drop_source",
       "resistance_temperature_c"
      ]
     },

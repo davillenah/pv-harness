@@ -149,7 +149,7 @@ class Presenter:
             "N_MIN_FULL": str(bounds.min_full_load), "N_MIN_MPPT": str(bounds.min_mppt),
             "RHO": number(domain.hot_resistivity(cable), 4), "RHO20": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.conductor_temperature_c),
             "ISC_DESIGN": number(study.design_current_a), "SECTION": compact(study.section_mm2),
-            "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1),
+            "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1), "DROP_SOURCE": cable.max_drop_source,
             "BONDING_SECTION": compact(cable.bonding_section_mm2),
             "INVERTER_HEIGHT": compact(self.p.position.height_m),
             "INVERTER_LOCATION": self.p.position.description[0].upper() + self.p.position.description[1:],

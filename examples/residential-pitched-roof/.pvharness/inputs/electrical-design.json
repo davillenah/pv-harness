@@ -242,7 +242,8 @@
         "future": "Preparado, sin banco en esta etapa",
         "no_export": "flujo neto\n(excedente a la red)"
       }
-    }
+    },
+    "max_dc_ac_source": "criterio de diseño adoptado por el proyectista, contrastado con el recorte de energía de la tabla de sensibilidad y con los límites de entrada del inversor"
   },
   "dc": {
     "cable": {
@@ -259,7 +260,8 @@
       "minimum_section_mm2": 6,
       "ampacity_30c_a": 60,
       "temperature_factor": 0.58,
-      "bonding_section_mm2": 6
+      "bonding_section_mm2": 6,
+      "max_drop_source": "criterio de diseño adoptado por el proyectista; la IEC 62548 exige considerar la caída de tensión sin fijar un límite numérico"
     },
     "output_text": {
       "inverter_sentence": "Inversor adoptado en la selección de equipos: {units} × {brand} {model}.",
@@ -391,7 +393,8 @@
           "resistance_ohm_km": 1.47,
           "ampacity_a": 85
         }
-      ]
+      ],
+      "max_drop_source": "criterio de diseño adoptado por el proyectista, a verificar con el reglamento de instalaciones que rija en el sitio"
     },
     "protection": {
       "breaker_ratings_a": [
@@ -412,7 +415,7 @@
       "inverter_fault_factor": 1.2,
       "conventional_current_factor": 1.45,
       "overload_limit_factor": 1.45,
-      "overload_source": "IEC 60898-1 (conventional tripping current of the breaker) and IEC 60364-4-43 (I2 limited to 1,45 Iz)"
+      "overload_source": "IEC 60898-1 (corriente convencional de actuación del interruptor) e IEC 60364-4-43 (I2 limitada a 1,45 Iz)"
     },
     "metering": {
       "ct_primaries_a": [

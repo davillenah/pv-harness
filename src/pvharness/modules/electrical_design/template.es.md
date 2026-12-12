@@ -242,6 +242,8 @@ La tabla evalúa el modelo de inversor adoptado con la cantidad de unidades que 
 
 @@INV_TABLE_SENSITIVITY@@
 
+La relación DC/AC máxima admitida es @@INV_MAX_DC_AC@@; origen: @@INV_MAX_DC_AC_SOURCE@@.
+
 La pérdida anual por recorte proviene de perfiles del día medio, que no contienen los picos de irradiancia: subestima el recorte en los picos y no debe leerse como la pérdida en el pico.
 
 ### Justificación de la selección del inversor
@@ -352,6 +354,8 @@ Conductor solar de cobre estañado, doble aislación, con resistencia a la intem
 
 @@DC_TABLE_SECTIONS@@
 
+El límite de caída de tensión en continua es de @@DC_DV_MAX@@ %; origen: @@DC_DROP_SOURCE@@.
+
 @@DC_SECTION_COMMENT@@
 
 ![Caída de tensión de cada string con cable de @@DC_SECTION@@ mm²](./assets/string_voltage_drop.png){ width=75% }
@@ -406,6 +410,8 @@ Figura 8. Potencia de continua del día medio de diciembre y de junio frente a l
 | Interruptor termomagnético @@AC_POLES@@ adoptado | @@AC_BREAKER@@ A, curva @@AC_CURVE@@ |
 | $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@@@AC_OVERLOAD@@ |
 | Caída de tensión (@@AC_L@@ m) | @@AC_DV_V@@ V = @@AC_DV_PCT@@ % (límite @@AC_DV_LIMIT@@ %): @@AC_DROP_RESULT@@ |
+
+El límite de caída de tensión en alterna es de @@AC_DV_LIMIT@@ %; origen: @@AC_DROP_SOURCE@@.
 
 @@AC_ISOLATION@@
 

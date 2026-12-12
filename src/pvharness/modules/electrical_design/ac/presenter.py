@@ -72,7 +72,7 @@ class Presenter:
             "I_MAX": number(context.source.iac_max_a, 1), "L": common["length"], "CONDUCTOR": p.feeder.conductor,
             "SECTION": common["section"], "R_TEMP": compact(p.feeder.resistance_temperature_c),
             "RESISTANCE": number(study.cable.resistance_ohm_km), "AMPACITY": compact(study.cable.ampacity_a),
-            "AMPACITY_NOTE": self._ampacity_note(), "OVERLOAD": self._overload(),
+            "DROP_SOURCE": p.feeder.max_drop_source, "AMPACITY_NOTE": self._ampacity_note(), "OVERLOAD": self._overload(),
             "OVERLOAD_FACTOR": _in_math(p.protection.overload_limit_factor), "OVERLOAD_SOURCE": p.protection.overload_source,
             "I2": number(study.i2_a, 1), "I2_LIMIT": number(study.i2_limit_a, 1),
             "BREAKER": common["breaker"], "CURVE": p.protection.curve,

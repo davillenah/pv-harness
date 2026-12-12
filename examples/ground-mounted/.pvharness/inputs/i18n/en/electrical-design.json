@@ -154,7 +154,8 @@
         "future": "Ready, no bank at this stage",
         "no_export": "net flow\n(surplus to the grid)"
       }
-    }
+    },
+    "max_dc_ac_source": "design criterion adopted by the designer, checked against the energy clipping of the sensitivity table and the input limits of the inverter"
   },
   "dc": {
     "output_text": {
@@ -256,6 +257,9 @@
         "drop": "Voltage drop [%]",
         "drop_title": "Voltage drop per string ({section} mm²)"
       }
+    },
+    "cable": {
+      "max_drop_source": "design criterion adopted by the designer; IEC 62548 requires the voltage drop to be considered but sets no numeric limit"
     }
   },
   "earthing": {
@@ -265,7 +269,8 @@
   },
   "ac": {
     "feeder": {
-      "conductor": "Copper, XLPE insulation"
+      "conductor": "Copper, XLPE insulation",
+      "max_drop_source": "design criterion adopted by the designer, to be checked against the installation regulation in force at the site"
     },
     "output_text": {
       "load": "{name}, {power} kW",
@@ -350,6 +355,9 @@
       "meter": "Three-phase power meter",
       "meter_class": "0.5S",
       "requirement_source": "invented requirement of the example"
+    },
+    "protection": {
+      "overload_source": "IEC 60898-1 (conventional tripping current of the breaker) and IEC 60364-4-43 (I2 limited to 1,45 Iz)"
     }
   }
 }

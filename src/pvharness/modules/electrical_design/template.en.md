@@ -242,6 +242,8 @@ The table evaluates the adopted inverter model with the number of units that bri
 
 @@INV_TABLE_SENSITIVITY@@
 
+The maximum DC/AC ratio allowed is @@INV_MAX_DC_AC@@; origin: @@INV_MAX_DC_AC_SOURCE@@.
+
 The annual clipping loss comes from mean-day profiles, which do not contain the peaks of irradiance: it underestimates the clipping at the peaks and must not be read as the peak loss.
 
 ### Justification of the inverter selection
@@ -352,6 +354,8 @@ Tinned copper solar conductor, double insulation, weather and UV resistant, for 
 
 @@DC_TABLE_SECTIONS@@
 
+The DC voltage drop limit is @@DC_DV_MAX@@ %; origin: @@DC_DROP_SOURCE@@.
+
 @@DC_SECTION_COMMENT@@
 
 ![Voltage drop of each string with @@DC_SECTION@@ mm² cable](./assets/string_voltage_drop.png){ width=75% }
@@ -406,6 +410,8 @@ Figure 8. Mean-day DC power in December and June against the inverter capacity.
 | @@AC_POLES@@ thermal-magnetic circuit breaker adopted | @@AC_BREAKER@@ A, curve @@AC_CURVE@@ |
 | $I_b \leq I_n \leq I_z$ | @@AC_I_MAX@@ ≤ @@AC_BREAKER@@ ≤ @@AC_AMPACITY@@ A: @@AC_COORDINATION@@@@AC_OVERLOAD@@ |
 | Voltage drop (@@AC_L@@ m) | @@AC_DV_V@@ V = @@AC_DV_PCT@@ % (limit @@AC_DV_LIMIT@@ %): @@AC_DROP_RESULT@@ |
+
+The AC voltage drop limit is @@AC_DV_LIMIT@@ %; origin: @@AC_DROP_SOURCE@@.
 
 @@AC_ISOLATION@@
 

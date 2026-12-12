@@ -64,7 +64,7 @@ class ExtraCableLengthTest(unittest.TestCase):
     """The extra cable of a string is derived from the heights unless the user declares it; it is never asked."""
 
     def parsed(self, extra):
-        raw = {"cable": {"extra_length_m": extra, "max_drop_pct": 1.5, "resistivity_ohm_mm2_m": 0.0172,
+        raw = {"cable": {"extra_length_m": extra, "max_drop_pct": 1.5, "max_drop_source": "test", "resistivity_ohm_mm2_m": 0.0172,
                          "conductor_temperature_c": 90, "ambient_under_modules_c": 60, "sections_mm2": [4, 6, 10],
                          "minimum_section_mm2": 4, "ampacity_30c_a": 30, "temperature_factor": 0.71,
                          "bonding_section_mm2": 4},
@@ -100,7 +100,7 @@ class ExtraCableLengthTest(unittest.TestCase):
 
 
 def cable_raw(**changes):
-    cable = {"extra_length_m": None, "max_drop_pct": 1.5, "resistivity_ohm_mm2_m": 0.0172, "conductor_temperature_c": 120,
+    cable = {"extra_length_m": None, "max_drop_pct": 1.5, "max_drop_source": "test", "resistivity_ohm_mm2_m": 0.0172, "conductor_temperature_c": 120,
              "ambient_under_modules_c": 60, "sections_mm2": [4, 6, 10, 16, 25], "minimum_section_mm2": 4,
              "ampacity_30c_a": None, "temperature_factor": None, "bonding_section_mm2": 4, "installation": "free_air"}
     return {"cable": dict(cable, **changes), "output_text": {},
