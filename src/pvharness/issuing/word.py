@@ -4,13 +4,14 @@ Pandoc leaves tables without borders, images aligned left and the table of conte
 client's documents carry bordered tables with a repeated header, centred figures and captions, and the contents on a
 page of their own. The code of the document is written in the headers and footers inherited from the template."""
 import json
+import os
 import re
 import shutil
 import subprocess
 import zipfile
 from pathlib import Path
 
-from pvharness.core.errors import HarnessError
+from pvharness.core.errors import HarnessError, ProjectError
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 DOCUMENT_ID = re.compile(r"^[A-Z]{1,3}-[A-Z]{2,4}-\d+")
@@ -174,6 +175,19 @@ def rebase(text, parent):
     return RELATIVE_LINK.sub(lambda m: m.group(1) + parent + "/", text)
 
 
+MAX_PATH = 259  # Windows without long paths: 260 characters, the last one the terminating null
+
+
+def check_length(path, limit=MAX_PATH if os.name == "nt" else None):
+    """Refuse, with the reason, a file whose full path Windows (or Word) cannot open; it would fail as 'not found'."""
+    if limit is None:
+        return
+    length = len(str(Path(path).resolve()))
+    if length > limit:
+        raise ProjectError(f"{path}: the path has {length} characters and Windows accepts {limit}; move the job to a "
+                           "shorter folder or shorten the titles ('editables.titles')")
+
+
 def export(folder, destination, values, words, settings, work):
     """Write ``<code>-<title>.docx`` from the editor project in ``folder``; returns its path."""
     if not shutil.which("pandoc"):
@@ -192,6 +206,7 @@ def export(folder, destination, values, words, settings, work):
         source.write_text(text + "\n\n", encoding="utf-8")
         sources.append(str(source))
     docx = Path(destination) / f"{values['code']}-{title}.docx"
+    check_length(docx)
     docx.parent.mkdir(parents=True, exist_ok=True)
     command = ["pandoc", *sources, "-f", "markdown-implicit_figures", "-o", str(docx), "--toc", "--toc-depth=2",
                "--metadata", f"toc-title={words['toc_title']}", "--metadata", f"lang={words['locale']}",

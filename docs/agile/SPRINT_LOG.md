@@ -249,3 +249,9 @@ refuses a section left out (CHG-237); chapter links in subfolders are rebased at
 number (column in the table and CSV) and `issue` writes their quantities in the rows of the quotation sheet that name
 them, through Excel, reporting changes, pending items and items missing from the sheet (CHG-238). Every memo, the
 specification and the lists ship translated cover wording (CHG-240). Excel fill checked on this machine.
+
+## 2026-12-14: CHG-242, the job folder given by the coordinator
+`run --job` and `issue --job`: the coordinator says where the client's job is on every call (its US-021), the project
+keeps nothing about it. Checked end to end through the coordinator on a copy of `ground-mounted`: tree, memos, Word and
+PDF issued, nothing hidden in the job. Found and fixed: a deep job path (263 characters) made Word fail as "file not
+found"; the issue now names the length. CHG-236 and CHG-241 paused by the user.

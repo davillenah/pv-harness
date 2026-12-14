@@ -45,6 +45,16 @@ def _add_issue(commands):
     issue.add_argument("--preliminary", action="store_true", help="issue a project whose status is still a draft")
     issue.add_argument("--only", nargs="+", choices=("documents", "drawings", "quotation", "reference"))
     issue.add_argument("--no-office", action="store_true", help="do not use Word or Excel (no PDF, quotation not blanked)")
+    issue.add_argument("--job", help="job folder given by the caller; default: the parent of the project's 'editables' root")
+
+
+def _at_job(project, job, language):
+    """The project with the editable tree of the job folder the caller gave (``--job``), or as it is."""
+    if not job:
+        return project
+    from dataclasses import replace
+    from pvharness.core import editables
+    return replace(project, editables=editables.for_job(project.editables, job, language or project.language))
 
 
 def _layout(arguments):
@@ -55,7 +65,7 @@ def _layout(arguments):
 
 def _issue(arguments):
     from pvharness.issuing import issue
-    project = Project.load(arguments.project)
+    project = _at_job(Project.load(arguments.project), arguments.job, None)
     done = issue.run(project, arguments.code, arguments.rev, arguments.preliminary,
                      False if arguments.no_office else None, only=arguments.only)
     print(f"issue: {done.folder}")
@@ -165,6 +175,7 @@ def build_parser():
     run.add_argument("--offline", action="store_true", help="use only cached external data")
     run.add_argument("--all", action="store_true", help="calculate every module again, even the unchanged ones")
     run.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES), help="report language")
+    run.add_argument("--job", help="job folder given by the caller: the memos are written in its editable tree")
     _add_project_files(commands)
     simulation = commands.add_parser("simulate", help="run the design, in the language the user chose, into the next numbered simulation folder")
     simulation.add_argument("project", help="project directory")
@@ -203,7 +214,7 @@ def _modules(arguments):
 
 
 def _run(arguments):
-    project = Project.load(arguments.project)
+    project = _at_job(Project.load(arguments.project), arguments.job, arguments.lang)
     registry = Registry.discover(*project.plugin_directories)
     transport = OfflineTransport() if arguments.offline else None
     pipeline = Pipeline(project, registry, draw_figures=not arguments.no_figures, transport=transport,

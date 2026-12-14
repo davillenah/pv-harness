@@ -21,8 +21,8 @@ import json
 import re
 import shutil
 import zipfile
-from dataclasses import dataclass, field
-from pathlib import Path
+from dataclasses import dataclass, field, replace
+from pathlib import Path, PurePosixPath
 
 from pvharness.core.documents import CAPTION_BLOCK
 from pvharness.core.errors import ProjectError
@@ -114,6 +114,28 @@ def layout(language):
     if not path.is_file():
         raise ProjectError(f"no editable layout for language {language!r}")
     return read_json(path)
+
+
+def editable_folder(language):
+    """The editable tree inside a job folder, as the layout of ``language`` names it (the parent of the memo folder)."""
+    words = layout(language)
+    for relative in words["tree"]:
+        path = PurePosixPath(relative)
+        if path.name == words["folders"]["memo"] and len(path.parts) > 1:
+            return path.parent.as_posix()
+    raise ProjectError(f"the layout of {language!r} names no editable tree")
+
+
+def for_job(settings, job, language):
+    """``settings`` with the editable tree of a job folder given by whoever calls the harness (the coordinator).
+
+    The harness does not keep where the job lives: the caller says it on every call (``--job``). A project that
+    declares no ``editables`` gets the default settings; one that does keeps its covers, templates and chapters."""
+    job = Path(job)
+    if not job.is_dir():
+        raise ProjectError(f"{job}: the job folder does not exist; create it first ('layout')")
+    root = (job / editable_folder(language)).resolve()
+    return Settings(root) if settings is None else replace(settings, root=root)
 
 
 def numbers_headings(template):

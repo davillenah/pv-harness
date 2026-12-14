@@ -298,5 +298,56 @@ class IssueTest(unittest.TestCase):
             self.assertIn("pageBreakBefore", body)
 
 
+class JobGivenByTheCallerTest(unittest.TestCase):
+    """The coordinator says on every call where the job is (``--job``); the project file does not keep it."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+
+    def test_the_editable_tree_is_named_by_the_layout_of_the_language(self):
+        self.assertEqual(editables.editable_folder("es"), "02_Editables")
+        self.assertEqual(editables.editable_folder("en"), "02_Editables")
+
+    def test_a_project_without_editables_gets_the_tree_of_the_job(self):
+        job = self.root / "job"
+        job.mkdir()
+        settings = editables.for_job(None, job, "es")
+        self.assertEqual(settings.root, (job / "02_Editables").resolve())
+
+    def test_the_job_replaces_only_the_root_of_what_the_project_declares(self):
+        project = project_with_editables(self.root, metadata={"company": "X"}, caption_style="Pie")
+        job = self.root / "elsewhere"
+        job.mkdir()
+        settings = editables.for_job(project.editables, job, "es")
+        self.assertEqual(settings.root, (job / "02_Editables").resolve())
+        self.assertEqual((settings.metadata, settings.caption_style), ({"company": "X"}, "Pie"))
+
+    def test_a_missing_job_folder_is_refused_and_never_created(self):
+        with self.assertRaisesRegex(ProjectError, "does not exist"):
+            editables.for_job(None, self.root / "missing", "es")
+        self.assertFalse((self.root / "missing").exists())
+
+    def test_the_command_line_gives_the_job_to_the_project(self):
+        from pvharness import cli
+        project = project_with_editables(self.root)
+        job = self.root / "job"
+        job.mkdir()
+        moved = cli._at_job(project, str(job), "es")
+        self.assertEqual(moved.editables.root, (job / "02_Editables").resolve())
+        self.assertIs(cli._at_job(project, None, "es"), project)
+        arguments = cli.build_parser().parse_args(["issue", "p", "--job", str(job)])
+        self.assertEqual(arguments.job, str(job))
+        self.assertEqual(cli.build_parser().parse_args(["run", "p", "--job", "j"]).job, "j")
+
+
+class PathLengthTest(unittest.TestCase):
+    def test_a_path_windows_cannot_open_is_refused_with_the_reason(self):
+        from pvharness.issuing import word
+        word.check_length(Path("C:/short.docx"), 259)
+        with self.assertRaisesRegex(ProjectError, "characters and Windows accepts 40"):
+            word.check_length(Path("C:/" + "x" * 50 + ".docx"), 40)
+
+
 if __name__ == "__main__":
     unittest.main()

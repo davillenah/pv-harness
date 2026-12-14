@@ -83,6 +83,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/<language>/photovoltaic` |
 | Create the folder tree of a delivery job | `python harness.py layout <job> [--lang en]` (see `docs/delivery-layout.md`) |
 | Issue a revision to the client (Word, PDF, drawings, quotation) | `python harness.py issue <project> --code TAREA-UBICACION-SO --rev 0` |
+| Run or issue into the job folder the coordinator gives | `python harness.py run <project> --job <job>` / `issue <project> --job <job>` |
 
 ## Languages
 Spanish is the default. Every language has its own `template.<language>.md` (`template.es.md`, `template.en.md`) and `inputs/i18n/en/`. See `docs/architecture.md`.

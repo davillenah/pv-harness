@@ -76,6 +76,18 @@ The client's tender template splits the specification into chapter files. Declar
   only while they hold what the harness wrote (hashes in `.pvharness/published/editables.json`); the template copy is
   never rewritten. A simulation never writes in the editable tree.
 
+## Job given by the caller (`--job`)
+In a coordinated project the coordinator, not this harness, knows where the client's job is: it keeps the job of
+each language in its own project file and gives it on every call. `run <project> --job <job>` writes the editable
+documents in `<job>/02_Editables/` (the folder the layout of the language names), and `issue <project> --job <job>`
+issues the revision in `<job>/03_Entregables/`. The project file then needs no `editables.root`: when it declares an
+`editables` block, the job replaces only its root and keeps the covers, Word templates, titles and chapters. The job
+folder must exist (`layout` creates it); nothing about it is stored in `.pvharness/`. Without `--job`, the root of
+`editables` is used as before.
+
+On Windows without long paths a file of more than 259 characters cannot be written; the issue refuses it with the
+length and asks for a shorter job folder or shorter titles (`editables.titles`), instead of failing as "not found".
+
 ## Issue
 
 `python harness.py issue <project> --code TAREA-UBICACION-SO --rev 0 [--preliminary] [--only documents drawings
