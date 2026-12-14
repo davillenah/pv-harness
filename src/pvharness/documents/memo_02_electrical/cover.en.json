@@ -1,0 +1,14 @@
+{
+  "category": "Calculation Report - PV-CR-02",
+  "title": "PV-CR-02: Integrated Electrical Design (DC + AC) and Equipment Selection",
+  "description": "Selection of modules and inverters, string configuration, DC and AC conductors and protections, short circuit and earthing.",
+  "keywords": [
+    "PV-CR-02",
+    "Electrical",
+    "Strings",
+    "Inverter",
+    "Conductors",
+    "Protection",
+    "Earthing"
+  ]
+}

@@ -81,6 +81,8 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Revise a simulation inside its own folder | `python harness.py simulate ../00-projects/<project>/<language>/photovoltaic --revise NNN [--reason "..."]` |
 | Show, record or decide the council proposal | `python harness.py council ../00-projects/<project>/<language>/photovoltaic [propose <file> \| decide accepted]` |
 | Tell whether the documents may be issued | `python harness.py status ../00-projects/<project>/<language>/photovoltaic` |
+| Create the folder tree of a delivery job | `python harness.py layout <job> [--lang en]` (see `docs/delivery-layout.md`) |
+| Issue a revision to the client (Word, PDF, drawings, quotation) | `python harness.py issue <project> --code TAREA-UBICACION-SO --rev 0` |
 
 ## Languages
 Spanish is the default. Every language has its own `template.<language>.md` (`template.es.md`, `template.en.md`) and `inputs/i18n/en/`. See `docs/architecture.md`.

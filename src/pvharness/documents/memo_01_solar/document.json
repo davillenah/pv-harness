@@ -2,7 +2,7 @@
   "id": "memo-01-solar",
   "title": "Solar resource, climate and solar geometry (FV-MC-01 / PV-CR-01)",
   "delivery": {
-    "es": ["01_Recurso_Solar_y_Geometria", "FV-MC-01_Recurso_Solar_Climatologia_y_Geometria_Solar"],
+    "es": ["01_Recurso_Solar", "FV-MC-01_Recurso_Solar_Climatologia_y_Geometria_Solar"],
     "en": ["01_Solar_Resource_and_Geometry", "PV-CR-01_Solar_Resource_Climate_and_Solar_Geometry"]
   },
   "parts": [

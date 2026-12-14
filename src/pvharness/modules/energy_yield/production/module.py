@@ -111,6 +111,7 @@ class SizingProductionModule(Module):
                 Output("production.exceedance", study.exceedance, "kWh/year"),
                 Output("production.accumulated", study.accumulated, "kWh"),
                 Output("production.degradation", dict(first_year_pct=p.degradation.first_year_pct,
+                                                      first_year_applied_pct=domain.first_year_applied_pct(p),
                                                       annual_pct=p.degradation.annual_pct,
                                                       years=p.degradation.years,
                                                       last_year_kwh=study.yearly[-1]), "%"),

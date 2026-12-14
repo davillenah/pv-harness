@@ -14,6 +14,7 @@ class Material:
     quantity: object
     unit: str
     state: str
+    item: str = ""  # number of the item in the bill of materials and the quotation sheet ("1.01"); may be blank
 
 
 @dataclass(frozen=True)
@@ -63,7 +64,7 @@ def materials(items, facts):
     for item in items:
         quantity, state = resolve(item["quantity"], facts)
         rows.append(Material(item["category"], item["description"].format(**facts),
-                             item["specification"].format(**facts), quantity, item["unit"], state))
+                             item["specification"].format(**facts), quantity, item["unit"], state, item.get("item", "")))
     return tuple(rows)
 
 

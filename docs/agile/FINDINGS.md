@@ -107,3 +107,31 @@ The ten invented sites were run through `pv-harness`, handed by the coordinator 
 ## FND-024 Ground mounted wind coefficients are large for single module rows (December 2026)
 
 With CIRSOC 102-2025 article 4.5.5, a small array (four rows, every row in zone 2) with one module in portrait per row (Lc = 1.9 m) at 30° and a natural frequency of 2.4 Hz (Ns ≈ 0.1) gets GCgn = 4.6 static + 4.2 dynamic = 8.8 on a module at 1 % damping. At V = 45 m/s that is about 8 kPa, far above the rear test load of a common module (2400 Pa / 1.5). The dynamic part dominates below Ns = 0.2 and only falls with a higher frequency, more damping (√(0.01/β)) or a larger effective area; article 6.4.5 allows a wind tunnel test down to 65 % of these values. The example now shows this as an open matter instead of hiding it.
+
+## FND-025 What a reference PV project showed the harness did not check (December 2026)
+
+A read-only review of a delivered reference project (the format every PV project of the user will follow) found its
+arithmetic right and its criteria incomplete. The harness already covered the hot Vmp coefficient, the conductor
+temperature of the DC drop, the TT/TN families and the inverter comparison. It missed: a TT arrangement bonded to the
+supply earth (really TN), an AC drop taken at 20 °C, the bifacial gain of the design current (fixed, CHG-228); the
+tie feeder fed from both ends, derating for covered trays, the justification of the equipment against alternatives,
+arc fault detection and RCD type, the acceptance tolerance and the minimum load of a zero-export design (CHG-229 to
+CHG-234). Most inconsistencies of the reference came from the same value typed by hand in several documents, which a
+single set of inputs avoids.
+
+## FND-026 How a real job is delivered (December 2026)
+
+A second read-only review of the reference job, now close to delivery, showed what the harness lacked to deliver it
+alone: the memos live in an editable tree with one folder per memo (figures, cover metadata, index and the client's
+Word template, plus the project file of the Markdown editor), and an issue script turns them into Word and PDF with
+the client code in the file names and the headers, copies drawings and reference documents and blanks the client copy
+of the quotation sheet. The client's Word template numbers its headings, so the Markdown must not; it styles figure
+captions as `caption`, while the harness used `Anexo` (an annex heading in that template), and pandoc printed the
+alternative text of every figure as a second caption. All three are handled when the editable tree is written
+(CHG-235). The structural data sheet, the chapters of the specification and the quotation sheet remain (CHG-236 to
+CHG-238).
+
+## FND-027 The specification only reads the wind of an existing structure (December 2026)
+Running the specification on the `ground-mounted` example (CHG-239) showed that it takes its wind loads and the rear
+test load of the module from `wind-action` only. `ground-wind` publishes pressures per module (`ground_wind.module_check`)
+and no global uplift, so a ground-mounted specification states the wind as not studied although it was. CHG-241.

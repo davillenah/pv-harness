@@ -282,6 +282,33 @@
     "https://energy.sandia.gov/wp-content/gallery/uploads/043535.pdf",
     "https://forum.solar-electric.com/discussion/comment/366971"
    ]
+  },
+  {
+   "id": "R-094",
+   "date": "2026-12-14",
+   "topic": "Word export through pandoc",
+   "question": "Can a pandoc reference.docx give table borders, the contents on their own page and centred figures without post-processing the XML, and can LibreOffice update the contents when it converts to PDF?",
+   "finding": "Search results only, not read in primary pages. Pandoc writes tables with the style 'Table'; a reference.docx may carry borders in it, but one report says borders set there were not applied (pandoc issue 3275). No pandoc 3.x option puts the contents on a page of their own; Lua filters that emit a raw OpenXML page break exist (pandoc-ext/pagebreak). Figures and captions are centred through the styles 'Figure', 'Captioned Figure' and 'Image Caption'. soffice --headless --convert-to pdf does not update the contents field; a UNO macro is needed. Adopted: XML post-processing with lxml (proven on the user's reference issue) and Word for the PDF.",
+   "status": "secondary",
+   "sources": [
+    "https://github.com/jgm/pandoc/issues/3275",
+    "https://github.com/pandoc-ext/pagebreak/blob/main/pagebreak.lua",
+    "https://github.com/jgm/pandoc/discussions/10609",
+    "https://ask.libreoffice.org/t/updating-table-of-contents-toc-with-command-line/56010"
+   ]
+  },
+  {
+   "id": "R-095",
+   "date": "2026-12-14",
+   "topic": "Markdown editor project file",
+   "question": "What keys does the Zettlr .ztr-directory project file hold and how does an export use them?",
+   "finding": "Not documented officially; an issue shows {sorting, project, icon}. Project settings (title used as export file name and title, files exported in the listed order, CSL and templates) are documented as user interface only. Export profiles are pandoc defaults files. Adopted: the key set observed in the user's own projects (sorting, project.title, project.profiles, project.files, cslStyle, templates, icon, color).",
+   "status": "secondary",
+   "sources": [
+    "https://github.com/Zettlr/Zettlr/issues/4252",
+    "https://docs.zettlr.com/en/file-manager/projects.html",
+    "https://docs.zettlr.com/en/export/defaults-files.html"
+   ]
   }
  ]
 }

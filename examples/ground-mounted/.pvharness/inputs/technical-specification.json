@@ -1,0 +1,68 @@
+{
+  "clause_options": {
+    "grid": "export",
+    "storage": "none",
+    "support": "ground",
+    "region": "international"
+  },
+  "terms": {
+    "module_product_warranty_years": 12,
+    "module_power_warranty_years": 25,
+    "inverter_warranty_years": 5,
+    "works_warranty_years": 1,
+    "execution_days": null
+  },
+  "owner_requirements": {
+    "max_earth_resistance_ohm": null,
+    "earth_requirement_confirmed": false,
+    "short_circuit_confirmed": false
+  },
+  "output_text": {
+    "undefined": "a definir",
+    "term_headers": [
+      "Concepto",
+      "Valor"
+    ],
+    "terms": {
+      "module_product_warranty_years": [
+        "Garantía de producto de los módulos",
+        "años"
+      ],
+      "module_power_warranty_years": [
+        "Garantía de potencia de los módulos",
+        "años"
+      ],
+      "inverter_warranty_years": [
+        "Garantía de los inversores",
+        "años"
+      ],
+      "works_warranty_years": [
+        "Garantía de la obra",
+        "años"
+      ],
+      "execution_days": [
+        "Plazo de ejecución",
+        "días corridos"
+      ]
+    },
+    "issue": {
+      "draft": "Este pliego es un borrador: no debe licitarse mientras queden condiciones abiertas (Anexo B).",
+      "issuable": "Este pliego puede emitirse para licitación."
+    },
+    "earth_source": {
+      "arrangement": "límite que surge del esquema de conexión a tierra",
+      "owner": "exigencia del propietario, más estricta que la del esquema de conexión"
+    },
+    "no_conditions": "No quedan condiciones abiertas.",
+    "conditions": {
+      "module_wind": "**Viento:** el módulo de referencia no acredita la carga de ensayo posterior de {REAR_TEST} kPa.",
+      "short_circuit": "**Cortocircuito:** confirmar con la distribuidora la corriente de cortocircuito en el punto de conexión ({SHORT_CIRCUIT} kA en las memorias).",
+      "earth": "**Puesta a tierra:** confirmar la exigencia del propietario de {EARTH_LIMIT} Ω.",
+      "terms": "**Plazos y garantías:** quedan {TERMS} términos contractuales por definir.",
+      "no_lists": "**Listados:** no se generó el listado de materiales y cables.",
+      "lists": "**Listados:** quedan {LISTS} ítems del listado de materiales y cables por definir.",
+      "no_compliance": "**Cumplimiento:** no se verificó el cumplimiento de los requisitos del pliego del cliente.",
+      "compliance": "**Cumplimiento:** quedan {REQUIREMENTS} requisitos del cliente por resolver."
+    }
+  }
+}

@@ -88,7 +88,7 @@ class Presenter:
         return self.text["result"]["unknown" if ok is None else "ok" if ok else "fail"]
 
     def _verification(self):
-        c, zones = self.s.capacity, self.s.zones
+        c = self.s.capacity
         design = lambda value: "-" if value is None else number(value)
         load = lambda value: "-" if value is None else grouped(value)
         edge = c.suction_by_zone["B"]

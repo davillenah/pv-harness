@@ -2,6 +2,6 @@
   "one": "The inverter has its own feeder, circuit breaker and isolation at the switchboard.",
   "two": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the other.",
   "many": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the others.",
-  "ampacity_note": " (= {base} A at 30 °C × {kt} for an ambient of {ambient} °C × {kg} for grouping of {circuits} circuit(s))",
+  "ampacity_note": " (= {base} A at 30 °C × {kt} for an ambient of {ambient} °C × {kg} for grouping of {circuits} circuit(s); IEC 60364-5-52, method {method}, {insulation} insulation)",
   "overload": "; $I_2 = {k2}\\,I_n = {i2}$ A $\\leq {k}\\,I_z = {limit}$ A: {result}"
 }

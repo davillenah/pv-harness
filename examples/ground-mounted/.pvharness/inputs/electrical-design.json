@@ -267,7 +267,8 @@
       "ampacity_30c_a": 60,
       "temperature_factor": 0.58,
       "bonding_section_mm2": 6,
-      "max_drop_source": "criterio de diseño adoptado por el proyectista; la IEC 62548 exige considerar la caída de tensión sin fijar un límite numérico"
+      "max_drop_source": "criterio de diseño adoptado por el proyectista; la IEC 62548 exige considerar la caída de tensión sin fijar un límite numérico",
+      "ampacity_source": "dato de catálogo del cable solar según EN 50618 (valor ficticio del ejemplo)"
     },
     "output_text": {
       "inverter_sentence": "Inversor adoptado en la selección de equipos: {units} × {brand} {model}.",
@@ -286,7 +287,7 @@
       "mppt_free": " En cada inversor quedan {free} MPPT libres, como reserva.",
       "section_ok": "La sección de **{section} mm²** cumple con la caída de tensión máxima de {limit} % en el string más desfavorable ({drop} %).",
       "section_fail": "**Ninguna sección disponible cumple la caída de tensión máxima de {limit} %**; la mayor ({section} mm²) alcanza {drop} %.",
-      "ampacity": " En cuanto a la capacidad de corriente, se adopta de forma conservadora la capacidad de {minimum} mm²: {ampacity} A a 30 °C, con un factor de {factor} por temperatura ambiente de {under} °C bajo los módulos: $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
+      "ampacity": " La capacidad de corriente del conductor solar de {minimum} mm², la menor de las secciones consideradas, es de {ampacity} A a 30 °C ({source}); con el factor de {factor} por la temperatura ambiente de {under} °C bajo los módulos resulta $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A, y las secciones mayores solo la aumentan.",
       "greater": "mayor",
       "lower": "**menor**",
       "drop_note": "\n\nEl valor de caída de tensión ponderado por potencia se traslada a FV-MC-03 como pérdida en conductores de continua.",
@@ -418,26 +419,26 @@
       "cables": [
         {
           "section_mm2": 16,
-          "resistance_ohm_km": 1.47,
-          "ampacity_a": 85
+          "resistance_ohm_km": 1.47
         },
         {
           "section_mm2": 25,
-          "resistance_ohm_km": 0.927,
-          "ampacity_a": 110
+          "resistance_ohm_km": 0.927
         },
         {
           "section_mm2": 35,
-          "resistance_ohm_km": 0.668,
-          "ampacity_a": 140
+          "resistance_ohm_km": 0.668
         },
         {
           "section_mm2": 50,
-          "resistance_ohm_km": 0.494,
-          "ampacity_a": 170
+          "resistance_ohm_km": 0.494
         }
       ],
-      "max_drop_source": "criterio de diseño adoptado por el proyectista, a verificar con el reglamento de instalaciones que rija en el sitio"
+      "max_drop_source": "criterio de diseño adoptado por el proyectista, a verificar con el reglamento de instalaciones que rija en el sitio",
+      "insulation": "XLPE",
+      "method": "E",
+      "ambient_c": 30,
+      "circuits": 1
     },
     "protection": {
       "breaker_ratings_a": [
@@ -478,7 +479,7 @@
       "feeder_fail": "**Con {length} m, la caída de tensión ({drop} %) supera el límite del {limit} %.**",
       "board": "Los alimentadores se conectan en el tablero de la instalación mediante un interruptor general de {main} A ({units} × {breaker} A). La potencia de generación es de {ac} kW y el consumo considerado de {load} kW.",
       "metering": "Un medidor con {ct_count} CT de relación {ct} A en la acometida mide el consumo de {load} kW a {voltage} V ({current} A).",
-      "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A cumplen para un recorrido de {length} m, un poder de corte de cabecera de {icc} kA y el esquema {earthing}.",
+      "conclusion_ok": "El alimentador de {section} mm² y la protección de {breaker} A cumplen para un recorrido de {length} m y el esquema {earthing}.",
       "conclusion_fail": "**El alimentador de {section} mm² con protección de {breaker} A no cumple todas las verificaciones**; debe ampliarse el catálogo de conductores o protecciones.",
       "figure": {
         "sequence": [

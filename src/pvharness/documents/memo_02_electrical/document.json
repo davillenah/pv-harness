@@ -2,7 +2,7 @@
   "id": "memo-02-electrical",
   "title": "Integrated electrical design (DC + AC) and equipment selection (FV-MC-02 / PV-CR-02)",
   "delivery": {
-    "es": ["02_Diseno_Electrico_Integral", "FV-MC-02_Calculo_Electrico_Integral_CC_CA"],
+    "es": ["02_Calculo_Electrico", "FV-MC-02_Calculo_Electrico_Integral_y_Seleccion_de_Equipamiento"],
     "en": ["02_Electrical_Design", "PV-CR-02_Integrated_Electrical_Design_DC_AC"]
   },
   "parts": [

@@ -44,14 +44,14 @@
   "verdict_pass": "The {passed} calculated checks of the table meet their limits{site}.",
   "verdict_fail": "{count} checks do not meet their limits ({items}): the design must be revised before it is issued.",
   "verdict_site": "; {count} depends on site measurements and is marked as such",
-  "verdict_open": "; {count} remain open until their calculation method is added, and the report cannot be issued while they are",
-  "open_blocker": "Integrated electrical design, open check: {check}. Its calculation method is missing in the harness (backlog).",
+  "verdict_open": "; {count} remain open until their input data are declared, and the report cannot be issued while they are",
+  "open_blocker": "Integrated electrical design, open check: {check}. Its input data are missing in the project.",
   "open": {
     "short_circuit": {
       "stage": "protection",
       "check": "Breaking capacity against the total short-circuit current ($I_{cu} \\geq I_{cc,total}$) and thermal stress of the conductors ($I^2t \\leq k^2 S^2$)",
       "limit": "IEC 60909-0 / IEC 60364-4-43",
-      "text": "Until their calculation method is added, the following remain open: the total short-circuit current at the connection point according to IEC 60909-0 (contribution of the grid, calculated with the service entrance data, plus the contribution of the inverters declared in their datasheets), the check of the breaking capacity of each circuit breaker against it and the thermal stress of the conductors ($I^2t \\leq k^2 S^2$, with the let-through energy of the circuit breaker given by its manufacturer). None of these checks is taken as met."
+      "text": "Until their input data are declared (the short-circuit current available at the service entrance or the transformers that feed it, the breaking capacity of each circuit breaker and its let-through energy), the following remain open: the total short-circuit current at the connection point according to IEC 60909-0 (contribution of the grid plus the contribution of the inverters declared in their datasheets), the check of the breaking capacity of each circuit breaker against it and the thermal stress of the conductors ($I^2t \\leq k^2 S^2$). None of these checks is taken as met."
     },
     "selectivity": {
       "stage": "protection",
@@ -63,13 +63,13 @@
       "stage": "raceway",
       "check": "Fill of the DC and AC raceways",
       "limit": "Fill limit of the applicable regulation",
-      "text": "The sizing of the raceways (trays and conduits for DC, AC and communications) is open until its calculation method is added: the fill is obtained from the outer diameters of the cables declared by their manufacturer and compared with the fill limit of the applicable regulation, with the grouping factors of the adopted arrangement."
+      "text": "The sizing of the raceways (trays and conduits for DC, AC and communications) is open until its input data are declared: the outer diameters of the cables given by their manufacturer, the dimensions of each raceway and the fill limit of the applicable regulation, with its source. The fill is compared with that limit, with the grouping factors of the adopted arrangement."
     },
     "lightning": {
       "stage": "lightning",
       "check": "Lightning risk assessment ($R_1 \\leq R_T$) and separation distance ($s$)",
       "limit": "IEC 62305-2 / IEC 62305-3",
-      "text": "The lightning risk assessment is open until its calculation method is added: according to IEC 62305-2 the components of the risk of loss of human life $R_1$ are calculated with the ground flash density $N_g$ of the site and compared with the tolerable risk $R_T$; if an external protection system exists, the separation distance $s$ is calculated according to IEC 62305-3. The coordination of the DC and AC surge protective devices is verified with their catalogue data."
+      "text": "The lightning risk assessment is open until its input data are declared: the ground flash density $N_g$ of the site, the dimensions of the structure, the installation factors and the tolerable risk $R_T$. With them, according to IEC 62305-2, the components of the risk of loss of human life $R_1$ are calculated and compared with $R_T$; if an external protection system exists, the separation distance $s$ is calculated according to IEC 62305-3. The coordination of the DC and AC surge protective devices is verified with their catalogue data."
     },
     "communications": {
       "stage": "control",
@@ -82,7 +82,12 @@
     "title": "Use of each verified limit",
     "axis": "Calculated value against its limit (%)"
   },
-  "basis_of_fault": {"assumed": "While the short-circuit current available at the connection point is not known (it must be requested from the utility or calculated with the service entrance data), that value is adopted as the prospective current, a conservative assumption: the inverter and generation breakers are selected with a breaking capacity of not less than {icc} kA and, if the available current proved higher, they must be reviewed.", "calculated": "The short-circuit current at the switchboard is calculated in the next section from the contribution of the network and that of the inverters, {total} kA, and is compared with that breaking capacity and with that of the inverter and generation breakers.", "assumed_row": "{icc} kA (assumption: breaking capacity of the upstream protection; confirm with the utility)", "calculated_row": "{total} kA calculated (network {network} kA + inverters {inverters} kA), against {icc} kA of the upstream protection"},
+  "basis_of_fault": {
+    "assumed": "While the short-circuit current available at the connection point is not known (it must be requested from the utility or calculated with the service entrance data), that value is adopted as the prospective current, a conservative assumption: the inverter and generation breakers are selected with a breaking capacity of not less than {icc} kA and, if the available current proved higher, they must be reviewed.",
+    "calculated": "The short-circuit current at the switchboard is calculated in the next section from the contribution of the network and that of the inverters, {total} kA, and is compared with that breaking capacity and with that of the inverter and generation breakers.",
+    "assumed_row": "{icc} kA (assumption: breaking capacity of the upstream protection; confirm with the utility)",
+    "calculated_row": "{total} kA calculated (network {network} kA + inverters {inverters} kA), against {icc} kA of the upstream protection"
+  },
   "fault": {
     "intro": "The total short-circuit current at the board adds the contribution of the network ({network}{source}) and that of every inverter, each with its rated current times the contribution factor of its datasheet. The breakers of the inverters and of generation, and the head breaker of the board, must have a breaking capacity $I_{{cu}}$ not lower than it. The feeder withstands the fault if the let-through energy of its protection does not exceed what the conductor admits (IEC 60364-4-43, 434.5.2; adiabatic heating, valid up to 5 s): $I^2t \\leq k^2 S^2$, that is $S \\geq \\sqrt{{I^2t}}/k$, with $k = \\sqrt{{Q_c(B+20)/\\rho_{{20}}\\,\\ln\\left(1+(\\theta_f-\\theta_i)/(B+\\theta_i)\\right)}}$ (IEC 60364-5-54, Annex A) for a {material} conductor with {insulation} insulation between its initial and final temperatures of Table 43A. The let-through energy is {energy}.",
     "basis": {

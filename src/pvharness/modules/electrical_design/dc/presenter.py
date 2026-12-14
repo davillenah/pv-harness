@@ -31,7 +31,7 @@ class Presenter:
                       isc=number(study.design_current_a))
         if cable.ampacity_30c_a is not None:
             return self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
-                             ampacity=number(cable.ampacity_30c_a, 0), **values)
+                             ampacity=number(cable.ampacity_30c_a, 0), source=cable.ampacity_source, **values)
         return self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
                          method=self.text[f"installation_{cable.installation}"], temp=compact(cable.conductor_temperature_c),
                          **values)
@@ -102,6 +102,12 @@ class Presenter:
             "VOC_USE_PCT": number(use, 0),
         }
 
+    def _current_factor(self, conditions):
+        """The factor of the design current, with the rear-side gain of a bifacial module when it is declared."""
+        factor = latex(compact(conditions["current_factor"]))
+        gain = self.p.cable.bifacial_gain_pct
+        return f"{factor} \\cdot {latex(compact(1 + gain / 100))}" if gain else factor
+
     def _catalogue(self):
         sheet, unit, conditions = self.context.datasheet, self.context.unit, self.context.conditions
         electrical, inverter = self.context.electrical, self.inverter
@@ -113,7 +119,7 @@ class Presenter:
             "ISC": number(sheet["isc_a"]), "G_PMAX": number(sheet["g_pmax_pct"]),
             "G_VOC": number(sheet["g_voc_pct"]), "FUSE": number(sheet["series_fuse_a"], 0),
             "SYSTEM_V": grouped(sheet["max_voltage_v"]), "T_MAX": compact(conditions["ambient_max_c"]),
-            "T_MIN": compact(conditions["ambient_min_c"]), "CURRENT_FACTOR": latex(compact(conditions["current_factor"])),
+            "T_MIN": compact(conditions["ambient_min_c"]), "CURRENT_FACTOR": self._current_factor(conditions),
             "T_CELL": number(electrical["tc_max"], 1), "VOC_COLD": number(electrical["voc_cold"], 1),
             "VMP_COLD": number(electrical["vmp_cold"], 1), "VMP_HOT": number(electrical["vmp_hot"], 1),
             "INVERTER_SENTENCE": self._say("inverter_sentence", **names),
@@ -149,7 +155,7 @@ class Presenter:
             "N_MIN_FULL": str(bounds.min_full_load), "N_MIN_MPPT": str(bounds.min_mppt),
             "RHO": number(domain.hot_resistivity(cable), 4), "RHO20": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.conductor_temperature_c),
             "ISC_DESIGN": number(study.design_current_a), "SECTION": compact(study.section_mm2),
-            "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1), "DROP_SOURCE": cable.max_drop_source,
+            "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1), "DROP_SOURCE": cable.max_drop_source, "LOSS": number(study.loss_pct),
             "BONDING_SECTION": compact(cable.bonding_section_mm2),
             "INVERTER_HEIGHT": compact(self.p.position.height_m),
             "INVERTER_LOCATION": self.p.position.description[0].upper() + self.p.position.description[1:],

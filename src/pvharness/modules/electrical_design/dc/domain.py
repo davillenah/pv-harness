@@ -217,13 +217,14 @@ def run(parameters, site):
     strings = build_strings(site, cable, inverter_x, extra_length(site, cable, parameters.position.height_m))
     paired = channels(strings, module)
     worst = {s: max(item.drops[s] for item in strings) for s in cable.sections_mm2}
-    design = module.isc_a * site.current_factor
+    rear = 1 + getattr(cable, "bifacial_gain_pct", 0.0) / 100  # bifacial modules carry more current than their STC Isc
+    design = module.isc_a * rear * site.current_factor
     found = {s: capacity(cable, site.cable_tables, s) for s in cable.sections_mm2}
     section = choose_section(worst, cable, {s: c[2] for s, c in found.items()}, design)
     base, factor, ampacity = found[section]
     power = sum(s.kwp for s in strings)
     loss = sum(s.drops[section] * s.kwp for s in strings) / power
-    reverse = (inverter.strings_per_mppt - 1) * module.isc_a
+    reverse = (inverter.strings_per_mppt - 1) * module.isc_a * rear
     return Study(
         bounds, strings, paired, section, worst, design, ampacity, loss, inverter_x, reverse,
         all(bounds.min_full_load <= s.modules <= bounds.maximum for s in strings),

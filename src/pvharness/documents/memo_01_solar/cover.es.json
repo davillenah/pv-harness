@@ -1,0 +1,14 @@
+{
+  "category": "Memoria de Cálculo - FV-MC-01",
+  "title": "FV-MC-01: Recurso Solar, Climatología y Geometría Solar",
+  "description": "Caracterización climática y solarimétrica del emplazamiento, geometría solar, inclinación y acimut del generador, disposición de los módulos y estudio de sombras.",
+  "keywords": [
+    "FV-MC-01",
+    "Recurso solar",
+    "GHI",
+    "DNI",
+    "DHI",
+    "Geometría solar",
+    "Sombras"
+  ]
+}

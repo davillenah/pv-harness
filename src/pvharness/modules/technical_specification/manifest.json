@@ -1,5 +1,6 @@
 {
   "id": "technical-specification",
+  "kind": "specification",
   "version": "1.0.0",
   "title": "Technical specification for tendering (FV-PET-01)",
   "question": "What must the supplier deliver?",

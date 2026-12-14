@@ -37,5 +37,6 @@
       "Mean PV [kW]",
       "Self-consumption [kW]"
     ]
-  }
+  },
+  "degradation_lid": "The declared first-year degradation ({declared} %) includes the light-induced degradation ({lid} %), which the loss cascade already holds: the table applies only the rest ({applied} %)."
 }

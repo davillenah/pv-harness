@@ -22,6 +22,9 @@ class Cable:
     installation: str = "free_air"
     leapfrog_extra_m: object = None  # metres of cable per module of a leapfrog string; None: series wiring
     max_drop_source: str = ""  # where the limit comes from: a standard or the declared design criterion
+    ampacity_source: str = ""  # origin of a declared ampacity and its factor (catalogue, standard); empty when read from tables
+    bifacial_gain_pct: float = 0.0  # rear-side increase of the module short-circuit current (IEC 62548-1); 0: monofacial
+    bifacial_gain_source: str = ""
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,11 @@ def _ampacity(cable):
                                  f"{CONDUCTOR_C} C cable; declare ampacity_30c_a and temperature_factor for another")
         return None, None
     return cable.number("ampacity_30c_a", 1), cable.number("temperature_factor", 0.1, 1)
+
+
+def _ampacity_source(cable):
+    """The origin of a declared ampacity is required: a number without its source is not accepted."""
+    return cable.text("ampacity_source") if cable.raw("ampacity_30c_a", None) is not None else ""
 
 
 def _installation(cable):
@@ -81,6 +89,17 @@ def _leapfrog(cable):
     return cable.number("leapfrog_extra_m_per_module", 0.01, 10)
 
 
+def _bifacial(cable):
+    """Rear-side gain of the short-circuit current of a bifacial module, with where it comes from."""
+    if cable.raw("bifacial_current_gain_pct", None) is None:
+        return 0.0, ""
+    gain = cable.number("bifacial_current_gain_pct", 0, 50)
+    if gain and not cable.raw("bifacial_current_gain_source", ""):
+        raise ParameterError("electrical-design.dc.cable.bifacial_current_gain_source: required with "
+                             "bifacial_current_gain_pct")
+    return gain, cable.raw("bifacial_current_gain_source", "")
+
+
 def parse(raw):
     root = ParameterReader(raw, "electrical-design.dc")
     cable = root.section("cable")
@@ -93,6 +112,6 @@ def parse(raw):
               _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
               *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable),
-              cable.text("max_drop_source")),
+              cable.text("max_drop_source"), _ampacity_source(cable), *_bifacial(cable)),
         root.section("output_text").data,
         inverter_position.parse(root.raw("inverter_position", None), "electrical-design.dc.inverter_position"))

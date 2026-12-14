@@ -24,7 +24,18 @@ def _items(reader, key, required):
     return tuple(items)
 
 
+def _numbers(materials, text):
+    """Item numbers link the lists with the quotation sheet: unique, and with a header for their column."""
+    numbers = [str(m["item"]) for m in materials if m.get("item")]
+    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
+    if repeated:
+        raise ParameterError(f"materials: repeated item {', '.join(repeated)}")
+    if numbers and not text.get("item_header"):
+        raise ParameterError("output_text.item_header: give the header of the item column")
+
+
 def parse(raw):
     reader = ParameterReader(raw, "equipment-lists")
-    return Parameters(_items(reader, "materials", MATERIAL_KEYS), _items(reader, "extra_cables", CABLE_KEYS),
-                      reader.raw("output_text"))
+    materials, text = _items(reader, "materials", MATERIAL_KEYS), reader.raw("output_text")
+    _numbers(materials, text)
+    return Parameters(materials, _items(reader, "extra_cables", CABLE_KEYS), text)

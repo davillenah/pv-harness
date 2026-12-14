@@ -1,9 +1,11 @@
 import copy
 import math
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from pvharness.core.errors import ParameterError
+from pvharness.knowledge import cable_tables
 from pvharness.modules.electrical_design.ac import domain, parameters
 from pvharness.core.storage import read_json
 
@@ -20,7 +22,7 @@ def parsed(fault=FAULT, **ac):
     if fault is not None:
         raw["fault"] = dict(fault)
     raw.update(ac)
-    return parameters.parse(raw)
+    return replace(parameters.parse(raw), tables=cable_tables.load_feeder())
 
 
 class FaultCheckTest(unittest.TestCase):

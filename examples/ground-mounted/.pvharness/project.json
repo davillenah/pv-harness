@@ -20,7 +20,9 @@
     "ground-wind",
     "electrical-design",
     "energy-yield",
-    "economic-evaluation"
+    "economic-evaluation",
+    "equipment-lists",
+    "technical-specification"
   ],
   "publish": {},
   "synthetic_data": true

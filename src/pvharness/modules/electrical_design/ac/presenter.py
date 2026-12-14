@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from pvharness.core import language
-from pvharness.core.formatting import compact, number
+from pvharness.core.formatting import compact, number, power_kw
 from pvharness.core.storage import read_json
 from pvharness.modules.electrical_design.ac import checks
 from pvharness.shared import export_limit, phrases
@@ -35,8 +35,8 @@ class Presenter:
         return dict(length=compact(p.feeder.length_m), drop=number(study.drop_pct),
                     limit=compact(p.feeder.max_drop_pct), section=compact(study.cable.section_mm2),
                     breaker=compact(study.breaker_a), main=compact(study.main_breaker_a),
-                    units=context.source.units, ac=number(context.ac_power_kw, 0),
-                    load=number(context.source.load_kw, 0), icc=compact(p.protection.short_circuit_ka),
+                    units=context.source.units, ac=power_kw(context.ac_power_kw),
+                    load=power_kw(context.source.load_kw), icc=compact(p.protection.short_circuit_ka),
                     earthing=context.earthing_system, voltage=compact(p.nominal_voltage_v),
                     current=number(study.load_current_a, 0),
                     efficiency=compact(round(context.source.load_efficiency * 100, 1)),
@@ -51,7 +51,8 @@ class Presenter:
             return ""
         how = self.p.feeder.install
         return _words("ampacity_note").format(base=compact(parts[0]), ambient=compact(how.ambient_c),
-                                              kt=number(parts[1]), kg=number(parts[2]), circuits=how.circuits)
+                                              kt=number(parts[1]), kg=number(parts[2]), circuits=how.circuits,
+                                              method=how.method, insulation=how.insulation)
 
     def _overload(self):
         study, protection = self.study, self.p.protection
@@ -72,7 +73,7 @@ class Presenter:
             "I_MAX": number(context.source.iac_max_a, 1), "L": common["length"], "CONDUCTOR": p.feeder.conductor,
             "SECTION": common["section"], "R_TEMP": compact(p.feeder.resistance_temperature_c),
             "RESISTANCE": number(study.cable.resistance_ohm_km), "AMPACITY": compact(study.cable.ampacity_a),
-            "DROP_SOURCE": p.feeder.max_drop_source, "AMPACITY_NOTE": self._ampacity_note(), "OVERLOAD": self._overload(),
+            "DROP_SOURCE": p.feeder.max_drop_source, "LOSS": number(study.loss_pct), "AMPACITY_NOTE": self._ampacity_note(), "OVERLOAD": self._overload(),
             "OVERLOAD_FACTOR": _in_math(p.protection.overload_limit_factor), "OVERLOAD_SOURCE": p.protection.overload_source,
             "I2": number(study.i2_a, 1), "I2_LIMIT": number(study.i2_limit_a, 1),
             "BREAKER": common["breaker"], "CURVE": p.protection.curve,

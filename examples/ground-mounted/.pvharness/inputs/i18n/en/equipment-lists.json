@@ -1,0 +1,94 @@
+{
+  "materials": [
+    {
+      "category": "Generator",
+      "description": "PV module {module_brand} {module_model}",
+      "specification": "{module_power} Wp, IEC 61215 and IEC 61730"
+    },
+    {
+      "category": "Conversion",
+      "description": "Inverter {inverter_brand} {inverter_model}",
+      "specification": "{inverter_power} kW, three-phase"
+    },
+    {
+      "category": "Structure",
+      "description": "Ground support structure",
+      "specification": "Galvanised steel, as per the structural memo",
+      "unit": "ls"
+    },
+    {
+      "category": "Direct current",
+      "description": "Single-core copper solar cable, both polarities",
+      "specification": "{dc_section} mm², with a 10 % allowance over the route"
+    },
+    {
+      "category": "Direct current",
+      "description": "String connector pair",
+      "specification": "Same brand and model in each pair",
+      "unit": "pair"
+    },
+    {
+      "category": "Alternating current",
+      "description": "Main generation breaker",
+      "specification": "{main_breaker} A"
+    },
+    {
+      "category": "Earthing",
+      "description": "Earth rod and protective conductor",
+      "specification": "As per the soil study",
+      "unit": "ls"
+    }
+  ],
+  "extra_cables": [
+    {
+      "service": "Earthing",
+      "origin": "Structure",
+      "destination": "Earth rod",
+      "cable": "Bare copper"
+    }
+  ],
+  "output_text": {
+    "undefined": "to be defined",
+    "blocker": "**Lists:** {count} items remain to be defined before purchase.",
+    "material_headers": [
+      "Category",
+      "Description",
+      "Specification",
+      "Quantity",
+      "Unit",
+      "Source"
+    ],
+    "cable_headers": [
+      "Code",
+      "Service",
+      "Origin",
+      "Destination",
+      "Cable",
+      "Section",
+      "Length (m)",
+      "Source"
+    ],
+    "state": {
+      "calculated": "calculated",
+      "estimated": "estimated",
+      "pending": "to be defined"
+    },
+    "cables": {
+      "dc": {
+        "service": "String {string}",
+        "origin": "Modules {first} to {last}",
+        "destination": "Inverter",
+        "cable": "Single-core copper solar",
+        "section": "{dc_section} mm²"
+      },
+      "ac": {
+        "service": "Feeder of inverter {inverter}",
+        "origin": "Inverter {inverter}",
+        "destination": "Generation board",
+        "cable": "Copper",
+        "section": "{ac_section} mm²"
+      }
+    },
+    "item_header": "Item"
+  }
+}

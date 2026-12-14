@@ -1,0 +1,12 @@
+{
+  "category": "Quantities and Quotation - PV-BOM-01",
+  "title": "PV-BOM-01: Equipment and Cable List",
+  "description": "Equipment, materials and cables of the system with their quantities and origin, as the basis of the quotation sheet and the purchase.",
+  "keywords": [
+    "PV-BOM-01",
+    "Bill of materials",
+    "Quantities",
+    "Cables",
+    "Quotation"
+  ]
+}

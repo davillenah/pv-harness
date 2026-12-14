@@ -1,0 +1,50 @@
+{
+  "output_text": {
+    "undefined": "to be defined",
+    "term_headers": [
+      "Item",
+      "Value"
+    ],
+    "terms": {
+      "module_product_warranty_years": [
+        "Module product warranty",
+        "years"
+      ],
+      "module_power_warranty_years": [
+        "Module power warranty",
+        "years"
+      ],
+      "inverter_warranty_years": [
+        "Inverter warranty",
+        "years"
+      ],
+      "works_warranty_years": [
+        "Works warranty",
+        "years"
+      ],
+      "execution_days": [
+        "Execution period",
+        "calendar days"
+      ]
+    },
+    "issue": {
+      "draft": "This specification is a draft: it must not be tendered while conditions remain open (Annex B).",
+      "issuable": "This specification may be issued for tender."
+    },
+    "earth_source": {
+      "arrangement": "the limit set by the earthing arrangement",
+      "owner": "the owner requirement, stricter than that of the earthing arrangement"
+    },
+    "no_conditions": "No condition remains open.",
+    "conditions": {
+      "module_wind": "**Wind:** the reference module does not prove the rear test load of {REAR_TEST} kPa.",
+      "short_circuit": "**Short circuit:** confirm with the distribution company the short-circuit current at the connection point ({SHORT_CIRCUIT} kA in the memos).",
+      "earth": "**Earthing:** confirm the owner requirement of {EARTH_LIMIT} Ω.",
+      "terms": "**Terms and warranties:** {TERMS} contract terms remain to be defined.",
+      "no_lists": "**Lists:** the equipment and cable list was not produced.",
+      "lists": "**Lists:** {LISTS} items of the equipment and cable list remain to be defined.",
+      "no_compliance": "**Compliance:** the requirements of the client's specification were not checked.",
+      "compliance": "**Compliance:** {REQUIREMENTS} client requirements remain to be resolved."
+    }
+  }
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pvharness.core import language
 from pvharness.core.storage import read_json
-from pvharness.core.formatting import compact, grouped, join_and, number, table_row
+from pvharness.core.formatting import power_kw, compact, grouped, join_and, number, table_row
 from pvharness.modules.electrical_design.inverter import domain
 from pvharness.shared import export_limit, phrases
 
@@ -53,16 +53,16 @@ class Presenter:
             c = e.configuration
             name = self._say("configuration_name", units=c.units, model=c.inverter.model, modules=e.modules)
             rows.append(table_row(
-                key, name, number(e.dc_kwp), number(e.ac_kw, 0), number(e.ratio), number(e.dc_max_kw, 0),
+                key, name, number(e.dc_kwp), power_kw(e.ac_kw), number(e.ratio), power_kw(e.dc_max_kw),
                 self.text["yes"] if e.within_input_limit else self.text["no"],
                 number(e.nominal.clipping_pct, 1) + " %", number(e.boosted.clipping_pct, 1) + " %"))
         return "\n".join(rows)
 
     def _assessment(self, e):
         c = e.configuration
-        values = dict(kwp=number(e.dc_kwp), dc_max=number(e.dc_max_kw, 0), ratio=number(e.ratio),
+        values = dict(kwp=number(e.dc_kwp), dc_max=power_kw(e.dc_max_kw), ratio=number(e.ratio),
                       limit=number(self.p.max_dc_ac, 1), removed=e.removed, modules=e.modules,
-                      ac=number(e.ac_kw, 0), ac_max=number(c.units * c.inverter.value("pac_max_kw"), 0),
+                      ac=power_kw(e.ac_kw), ac_max=power_kw(c.units * c.inverter.value("pac_max_kw")),
                       clipping=number(e.nominal.clipping_pct, 1))
         if not e.within_input_limit:
             parts = [self._say("exceeds_input", **values)]
@@ -84,9 +84,9 @@ class Presenter:
         chosen, unit = self.chosen, self.unit
         units = chosen.configuration.units
         return dict(id=self.study.adopted, units=units, model=unit.model, brand=unit.brand,
-                    ac=number(chosen.ac_kw, 0), ac_max=number(units * unit.value("pac_max_kw"), 0),
-                    ratio=number(chosen.ratio), modules=chosen.modules, load=number(self.p.load.power_kw, 0),
-                    power=number(unit.value("pac_nom_kw"), 0), clipping=number(chosen.nominal.clipping_pct, 1))
+                    ac=power_kw(chosen.ac_kw), ac_max=power_kw(units * unit.value("pac_max_kw")),
+                    ratio=number(chosen.ratio), modules=chosen.modules, load=power_kw(self.p.load.power_kw),
+                    power=power_kw(unit.value("pac_nom_kw")), clipping=number(chosen.nominal.clipping_pct, 1))
 
     def _specification(self):
         spec, unit, sheet = self.p.specification, self.unit, self.context.datasheet
@@ -123,7 +123,7 @@ class Presenter:
         chosen, context = self.chosen, self.context
         peak = self._peak_dc_kw()
         key = "peak_condition_above" if peak > chosen.ac_kw else "peak_condition_within"
-        return self._relation(key, peak=number(peak, 1), ac=number(chosen.ac_kw, 1), dc_max=number(chosen.dc_max_kw, 0),
+        return self._relation(key, peak=number(peak, 1), ac=number(chosen.ac_kw, 1), dc_max=power_kw(chosen.dc_max_kw),
                               cell=compact(context.cold_cell_c), irradiance=grouped(context.peak_irradiance_w_m2),
                               clipping=number(chosen.nominal.clipping_pct, 1))
 
@@ -136,7 +136,7 @@ class Presenter:
             e = row.evaluation
             rows.append(table_row(
                 ", ".join(number(r, 2) for r in row.targets) or words["sensitivity_none"], str(e.configuration.units),
-                number(e.ac_kw, 0), number(e.ratio), words["sensitivity_yes" if e.within_input_limit else "sensitivity_no"],
+                power_kw(e.ac_kw), number(e.ratio), words["sensitivity_yes" if e.within_input_limit else "sensitivity_no"],
                 grouped(e.nominal.energy_kwh), number(e.nominal.clipping_pct, 1),
                 words["sensitivity_adopted"] if row.adopted else words["sensitivity_none"]))
         return "\n".join(rows)
@@ -171,7 +171,7 @@ class Presenter:
     def markers(self):
         p, study, chosen, unit = self.p, self.study, self.chosen, self.unit
         sheet, context = self.context.datasheet, self.context
-        load_kw = number(p.load.power_kw, 0)
+        load_kw = power_kw(p.load.power_kw)
         values = {
             **phrases.by_phases(__file__, context.phases),
             "N": str(context.generator.modules), "MAX_DC_AC": number(p.max_dc_ac, 2), "BOOST_SOURCE": p.losses.irradiance_boost_source,
@@ -194,7 +194,7 @@ class Presenter:
             "LIST_CONFIGURATIONS": "\n".join(self._say("bullet", id=k, assessment=self._assessment(e))
                                              for k, e in study.evaluations.items()),
             "PLAN": self._plan(), "RATIO": number(chosen.ratio), "IAC_NOM": number(study.iac_nom_a, 1),
-            "IAC_MAX": number(study.iac_max_a, 1), "UNIT_PDC_MAX": number(unit.value("pdc_max_kw"), 0),
+            "IAC_MAX": number(study.iac_max_a, 1), "UNIT_PDC_MAX": power_kw(unit.value("pdc_max_kw")),
             "DC_USE_PCT": number(study.unit_dc_use_pct, 0), "COLD_DC": number(study.unit_cold_dc_kw, 1),
             "COLD_CELL": compact(context.cold_cell_c),
             "PEAK_IRRADIANCE": grouped(context.peak_irradiance_w_m2),

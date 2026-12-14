@@ -56,6 +56,9 @@
      },
      "unit": {
       "type": "string"
+     },
+     "item": {
+      "type": "string"
      }
     },
     "additionalProperties": false,
@@ -173,6 +176,9 @@
      "additionalProperties": false
     },
     "undefined": {
+     "type": "string"
+    },
+    "item_header": {
      "type": "string"
     }
    },

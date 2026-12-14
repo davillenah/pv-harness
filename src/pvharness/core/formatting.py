@@ -61,3 +61,8 @@ def cells(values):
 def table_row(*values):
     """Complete Markdown table row."""
     return "| " + " | ".join(str(v) for v in values) + " |"
+
+
+def power_kw(value):
+    """A power in kW: whole when large, with its decimal below 10 kW so that 8,5 is not read as 8."""
+    return compact(round(value, 1)) if value < 10 else number(value, 0)

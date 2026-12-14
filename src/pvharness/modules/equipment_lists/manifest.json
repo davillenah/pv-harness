@@ -1,6 +1,7 @@
 {
   "reference_structure_only": true,
   "id": "equipment-lists",
+  "kind": "lists",
   "version": "1.0.0",
   "title": "Equipment and cable lists (FV-LM-01)",
   "question": "What equipment and quantities does the design need?",

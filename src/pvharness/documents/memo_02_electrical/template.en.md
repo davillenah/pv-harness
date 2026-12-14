@@ -429,6 +429,8 @@ Figure 11. Use of each verified limit: calculated value against its limit; open 
 | Dimensions and unit weight of the module | @@MS_SELECTED_LENGTH@@ × @@MS_SELECTED_WIDTH@@ × @@MS_SELECTED_THICKNESS@@ mm / @@MS_SELECTED_WEIGHT@@ kg | PV-CR-04 |
 | Inverters ($P_{ac,nom}$) | @@INV_UNITS_SHORT@@ (@@INV_AC_POWER@@ kW) | PV-CR-03 |
 | Maximum voltage drop in DC and AC | $\Delta V_{dc}$ = @@DC_WORST_DROP@@ % / $\Delta V_{ac}$ = @@AC_DV_PCT@@ % | PV-CR-03 |
+| DC cable loss, weighted by power | @@DC_LOSS@@ % | PV-CR-03 |
+| AC cable loss, at rated current | @@AC_LOSS@@ % | PV-CR-03 |
 
 # Conclusions
 

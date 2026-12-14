@@ -70,6 +70,13 @@ Each simulation writes a brief for the solution council, has its own debate, whi
 force, and stays a draft until the user accepts the proposal (`python harness.py council <project>`).
 Projects may be on-grid, off-grid or hybrid: see `docs/project-setup.md` for what each covers.
 
+## Delivery of a real job
+With `editables` in the project file every run writes the memos, the specification and the lists in the editable
+tree of the job (one folder per memo with figures, cover, index, the client's Word template and the Markdown editor
+project). `python harness.py layout <job>` creates the job tree and `python harness.py issue <project> --code ... --rev N`
+issues `03_Entregables/Rev_N_<date>/` with Word and PDF documents, drawings, quotation and reference documents. See
+`docs/delivery-layout.md`.
+
 ## Design handover and lists
 The pipeline also writes equipment and cable lists. `python harness.py handoff ../00-projects/<project>/<language>/photovoltaic --profile cad-bim`
 exports the design for the independent drawing and BIM harness: see `docs/handover.md`.

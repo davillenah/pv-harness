@@ -36,6 +36,7 @@ class Manifest:
     maturity: str = "production"  # a module without the key predates it and counts as production
     critical_inputs: tuple = ()  # dotted paths of inputs that must carry a documented origin (provenance)
     deferred: tuple = ()  # outputs published only when no other module of the project publishes them
+    kind: str = "memo"  # where it goes in the editable tree of a delivery project: memo, specification or lists
 
     def template_for(self, language, prefix=""):
         """The template of the language.
@@ -87,7 +88,7 @@ def load_manifest(path):
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()}, data.get("installation", {}),
                     bool(data.get("reference_structure_only", False)), tuple(data.get("may_omit", ())),
                     data.get("question", ""), data.get("maturity", "production"),
-                    tuple(data.get("critical_inputs", ())), deferred)
+                    tuple(data.get("critical_inputs", ())), deferred, data.get("kind", "memo"))
 
 
 class Registry:

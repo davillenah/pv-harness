@@ -283,7 +283,7 @@ def chosen(project, languages=None):
 def _assemble(project, registry, number, stage, previous, draw_figures, transport, languages):
     """Run the whole pipeline in the chosen languages into the staging folder; nothing outside it is touched."""
     internal = ensure_internal(stage)
-    isolated = replace(project, publish={})
+    isolated = replace(project, publish={}, editables=None)  # a simulation never writes in the editable tree
     reports, statuses, modules = None, {}, {}
     for language in languages:
         build = internal / "build" / language

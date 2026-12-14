@@ -20,7 +20,7 @@ DESIGN = {"electrical-design", "energy-yield", "economic-evaluation"}
 EXPECTED = {  # example: (modules calculated, modules without a method)
     "residential-pitched-roof": (BASE | DESIGN | {SITE, "surface-planes"}, set()),
     "commercial-flat-roof": (BASE | DESIGN | {SITE}, set()),
-    "ground-mounted": (BASE | DESIGN | {SITE, "ground-wind"}, set()),
+    "ground-mounted": (BASE | DESIGN | {SITE, "ground-wind", "equipment-lists", "technical-specification"}, set()),
     "carport": (BASE, {"shading"}),
     "existing-structure": (BASE | {"shading"}, set()),
     "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"}, set()),
@@ -58,7 +58,7 @@ class ExampleSimulationTest(unittest.TestCase):
             folders = sorted(p.name for p in (done.directory / "es").glob("0*"))
             # the solar and structural memos are written; without an electrical memo the module fit and selection
             # are delivered on their own; the layout is part of FV-MC-01
-            self.assertEqual(folders, ["01_Recurso_Solar_y_Geometria", "02_Ajuste_Fisico_de_Modulos",
+            self.assertEqual(folders, ["01_Recurso_Solar", "02_Ajuste_Fisico_de_Modulos",
                                        "02_Seleccion_de_Modulos", "04_Calculo_Estructural"])
             self.assertIn("mounting carport", (done.directory / ".pvharness" / "council" / "brief.md")
                           .read_text(encoding="utf-8"))

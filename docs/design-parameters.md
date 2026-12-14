@@ -140,6 +140,8 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 
 ## Supply checks (optional)
 `electrical-design.earthing.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
+`electrical-design.dc.cable.bifacial_current_gain_pct` with `bifacial_current_gain_source` (optional): rear-side increase of the module short-circuit current of a bifacial module (IEC 62548-1, from the bifaciality of the datasheet and the rear irradiance of the site); it raises the DC design current and the reverse current. Omitted: monofacial.
+`electrical-design.earthing.masses_on_supply_earth` (survey fact, true or false): with a TT arrangement, masses bonded to the earth of the supply neutral make the arrangement TN; it stays an open matter until the survey defines it.
 `electrical-design.ac.fault_voltage_factor` and `electrical-design.ac.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |
 |---|---|

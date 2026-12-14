@@ -34,6 +34,37 @@ LIBRARY = ROOT / LIBRARY_FOLDER
 STANDARDS = ROOT / "knowledge" / "standards"
 
 
+def _add_issue(commands):
+    layout = commands.add_parser("layout", help="create the folder tree of a delivery job (editables, deliverables)")
+    layout.add_argument("job", help="job folder")
+    layout.add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES))
+    issue = commands.add_parser("issue", help="issue a revision of the job to the client (Word, PDF, drawings, quotation)")
+    issue.add_argument("project", help="photovoltaic project directory, already run, with an 'editables' tree")
+    issue.add_argument("--code", help="client code TASK-LOCATION-SO; default: the placeholder of the language")
+    issue.add_argument("--rev", default="0", help="revision number")
+    issue.add_argument("--preliminary", action="store_true", help="issue a project whose status is still a draft")
+    issue.add_argument("--only", nargs="+", choices=("documents", "drawings", "quotation", "reference"))
+    issue.add_argument("--no-office", action="store_true", help="do not use Word or Excel (no PDF, quotation not blanked)")
+
+
+def _layout(arguments):
+    from pvharness.core import editables
+    created = editables.scaffold(arguments.job, arguments.lang)
+    print(f"created {len(created)} folders and files in {arguments.job}")
+
+
+def _issue(arguments):
+    from pvharness.issuing import issue
+    project = Project.load(arguments.project)
+    done = issue.run(project, arguments.code, arguments.rev, arguments.preliminary,
+                     False if arguments.no_office else None, only=arguments.only)
+    print(f"issue: {done.folder}")
+    print(f"  documents {len(done.documents)} Word, {len(done.pdfs)} PDF; drawings {len(done.drawings)}; "
+          f"quotation {len(done.quotation)}; reference {len(done.reference)} folders")
+    for warning in done.warnings:
+        print("  WARNING: " + warning)
+
+
 def _add_library(commands):
     library = commands.add_parser("library", help="private standards and documents the experts learn from")
     library.add_argument("--root", default=str(LIBRARY))
@@ -152,6 +183,7 @@ def build_parser():
     schemas.add_argument("project", help="project directory")
     check = commands.add_parser("validate", help="validate an exchange envelope or exchange file")
     check.add_argument("file")
+    _add_issue(commands)
     _add_library(commands)
     _add_standards(commands)
     for add_commands in (_add_council, _add_questionnaire):
@@ -419,7 +451,8 @@ def _knowledge(arguments):
 
 HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "import": _import, "show": _show_subject, "new": _new, "simulate": _simulate, "status": _status, "missing": _missing,
             "schemas": _schemas, "validate": _validate, "library": _library, "standards": _standards, "knowledge": _knowledge,
-            "council": _council, "questionnaire": _questionnaire, "migrate": _migrate}
+            "council": _council, "questionnaire": _questionnaire, "migrate": _migrate,
+            "layout": _layout, "issue": _issue}
 
 
 def main(argv=None):

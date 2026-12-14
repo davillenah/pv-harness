@@ -11,9 +11,19 @@ class Presenter:
         self.p, self.design, self.study = parameters, design, study
         self.text = parameters.text
 
+    def numbered(self):
+        return any(m.item for m in self.study.materials)
+
     def material_rows(self):
-        return [[m.category, m.description, m.specification, quantity_text(m.quantity, self.text["undefined"]),
+        rows = [[m.category, m.description, m.specification, quantity_text(m.quantity, self.text["undefined"]),
                  m.unit, self.text["state"][m.state]] for m in self.study.materials]
+        if self.numbered():  # the item number links each row with the quotation sheet
+            rows = [[m.item or "–"] + row for m, row in zip(self.study.materials, rows)]
+        return rows
+
+    def material_headers(self):
+        headers = list(self.text["material_headers"])
+        return [self.text["item_header"]] + headers if self.numbered() else headers
 
     def cable_rows(self):
         missing = self.text["undefined"]
@@ -31,6 +41,6 @@ class Presenter:
             "N": str(facts["modules"]), "KWP": number(facts["kwp"]), "INVERTERS": str(facts["inverters"]),
             "STRINGS": str(facts["strings"]), "DC_TOTAL": grouped(self.study.dc_total_m),
             "AC_TOTAL": grouped(self.study.ac_total_m), "PENDING": str(self.study.pending),
-            "TABLE_MATERIALS": self._table(self.text["material_headers"], self.material_rows()),
+            "TABLE_MATERIALS": self._table(self.material_headers(), self.material_rows()),
             "TABLE_CABLES": self._table(self.text["cable_headers"], self.cable_rows()),
         }

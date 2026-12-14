@@ -76,8 +76,8 @@
     "rows_axis": "Pérdida [%]"
   },
   "open": {
-    "low_light": "La pérdida por irradiancia baja queda abierta hasta incorporar su método: se obtiene de la eficiencia relativa del módulo a baja irradiancia (por ejemplo a 200 W/m²) ensayada según IEC 61853-1, que debe declararse desde su hoja de datos; mientras tanto no se descuenta por separado.",
-    "lid_quality": "La degradación inducida por la luz (LID) y la tolerancia de potencia del módulo quedan abiertas hasta declararse desde su hoja de datos e incorporar su tratamiento en la cascada de pérdidas; no se descuentan por separado.",
+    "low_light": "La pérdida por irradiancia baja queda abierta hasta declarar la eficiencia relativa del módulo a baja irradiancia (por ejemplo a 200 W/m²), ensayada según IEC 61853-1, desde su hoja de datos; mientras tanto no se descuenta por separado.",
+    "lid_quality": "La degradación inducida por la luz (LID) y la tolerancia de potencia del módulo quedan abiertas hasta declararse desde su hoja de datos; no se descuentan por separado.",
     "availability": "La indisponibilidad operativa (cortes de red y mantenimiento) y el consumo auxiliar del inversor y del monitoreo quedan abiertos como pérdidas propias: hasta declararse con su fuente forman parte de las otras pérdidas de proyecto.",
     "bifacial": "La ganancia bifacial queda abierta hasta incorporar un modelo de irradiancia posterior (factor de vista con el albedo, la altura y el paso de las filas) y declarar el factor de bifacialidad del módulo; la producción no la incluye.",
     "wind": "La velocidad media mensual del viento no se declaró en los datos de entrada del proyecto.",

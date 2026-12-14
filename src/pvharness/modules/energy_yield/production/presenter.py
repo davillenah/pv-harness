@@ -119,9 +119,14 @@ class Presenter:
     def _degradation_note(self):
         """Says what year 1 of the degradation table is: the P50 production with the first-year degradation applied."""
         degradation, study = self.p.degradation, self.study
-        return wording.words()["degradation_note"].format(
-            energy=grouped(study.energy), first=compact(degradation.first_year_pct),
+        applied = domain.first_year_applied_pct(self.p)
+        note = wording.words()["degradation_note"].format(
+            energy=grouped(study.energy), first=compact(applied),
             annual=compact(degradation.annual_pct), year1=grouped(study.yearly[0]))
+        if applied == degradation.first_year_pct:
+            return note
+        return note + " " + wording.words()["degradation_lid"].format(
+            declared=compact(degradation.first_year_pct), lid=compact(self.p.losses.lid_pct), applied=compact(applied))
 
     def markers(self):
         study, system = self.study, self.context.system
@@ -130,6 +135,7 @@ class Presenter:
         values = {
             "ANNUAL_PLANE": grouped(study.plane_yearly), "ANNUAL_PLANE_PLAIN": f"{study.plane_yearly:.0f}", "E0": grouped(study.energy), "PR": number(study.pr, 3),
             "YIELD": grouped(study.specific_yield), "P90": grouped(study.exceedance["P90"]),
+            "CABLE_LOSS_DC": number(system.dc_loss_pct), "CABLE_LOSS_AC": number(system.ac_loss_pct),
             "SIGMA": number(study.sigma_pct, 1), "PEAK_DC_KW": number(system.peak_dc_kw, 1),
             "EFFECTIVE_KW": number(study.effective_ac_kw, 1),
             "EFFECTIVE_BOOST_KW": number(study.effective_boost_kw, 1),

@@ -44,14 +44,14 @@
   "verdict_pass": "Las {passed} verificaciones calculadas del cuadro cumplen sus límites{site}.",
   "verdict_fail": "{count} verificaciones no cumplen sus límites ({items}): el diseño debe revisarse antes de emitirse.",
   "verdict_site": "; {count} depende de mediciones en obra y queda indicada como tal",
-  "verdict_open": "; {count} quedan abiertas hasta incorporar su método de cálculo, y la memoria no puede emitirse mientras lo estén",
-  "open_blocker": "Memoria eléctrica integral, verificación abierta: {check}. Falta su método de cálculo en el harness (backlog).",
+  "verdict_open": "; {count} quedan abiertas hasta declarar sus datos de entrada, y la memoria no puede emitirse mientras lo estén",
+  "open_blocker": "Memoria eléctrica integral, verificación abierta: {check}. Faltan sus datos de entrada en el proyecto.",
   "open": {
     "short_circuit": {
       "stage": "protection",
       "check": "Poder de corte frente a la corriente de cortocircuito total ($I_{cu} \\geq I_{cc,total}$) y solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$)",
       "limit": "IEC 60909-0 / IEC 60364-4-43",
-      "text": "Quedan abiertas, hasta incorporar su método de cálculo, la corriente de cortocircuito total en el punto de conexión según IEC 60909-0 (aporte de la red, calculado con los datos de la acometida, más el aporte de los inversores declarado en sus hojas de datos), la verificación del poder de corte de cada interruptor frente a ella y la solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$, con la energía específica pasante del interruptor según su fabricante). Ninguna de estas verificaciones se da por cumplida."
+      "text": "Quedan abiertas, hasta declarar sus datos de entrada (la corriente de cortocircuito disponible en la acometida o los transformadores que la alimentan, el poder de corte de cada interruptor y su energía específica pasante), la corriente de cortocircuito total en el punto de conexión según IEC 60909-0 (aporte de la red más el aporte de los inversores declarado en sus hojas de datos), la verificación del poder de corte de cada interruptor frente a ella y la solicitación térmica de los conductores ($I^2t \\leq k^2 S^2$). Ninguna de estas verificaciones se da por cumplida."
     },
     "selectivity": {
       "stage": "protection",
@@ -63,13 +63,13 @@
       "stage": "raceway",
       "check": "Ocupación de las canalizaciones de continua y de alterna",
       "limit": "Límite de ocupación del reglamento aplicable",
-      "text": "El dimensionamiento de las canalizaciones (bandejas y caños de continua, de alterna y de comunicaciones) queda abierto hasta incorporar su método de cálculo: la ocupación se obtiene de los diámetros exteriores de los cables declarados por su fabricante y se compara con el límite de ocupación del reglamento aplicable, con los factores de agrupamiento que correspondan a la disposición adoptada."
+      "text": "El dimensionamiento de las canalizaciones (bandejas y caños de continua, de alterna y de comunicaciones) queda abierto hasta declarar sus datos de entrada: los diámetros exteriores de los cables según su fabricante, las dimensiones de cada canalización y el límite de ocupación del reglamento aplicable, con su fuente. La ocupación se compara con ese límite, con los factores de agrupamiento que correspondan a la disposición adoptada."
     },
     "lightning": {
       "stage": "lightning",
       "check": "Evaluación del riesgo por rayo ($R_1 \\leq R_T$) y distancia de separación ($s$)",
       "limit": "IEC 62305-2 / IEC 62305-3",
-      "text": "La evaluación del riesgo por rayo queda abierta hasta incorporar su método de cálculo: según IEC 62305-2 se calculan los componentes del riesgo de pérdida de vidas humanas $R_1$ con la densidad de descargas a tierra $N_g$ del sitio y se comparan con el riesgo tolerable $R_T$; si existe un sistema externo de protección, la distancia de separación $s$ se calcula según IEC 62305-3. La coordinación de los descargadores de continua y de alterna se verifica con sus datos de catálogo."
+      "text": "La evaluación del riesgo por rayo queda abierta hasta declarar sus datos de entrada: la densidad de descargas a tierra $N_g$ del sitio, las dimensiones de la estructura, los factores de la instalación y el riesgo tolerable $R_T$. Con ellos, según IEC 62305-2, se calculan los componentes del riesgo de pérdida de vidas humanas $R_1$ y se comparan con $R_T$; si existe un sistema externo de protección, la distancia de separación $s$ se calcula según IEC 62305-3. La coordinación de los descargadores de continua y de alterna se verifica con sus datos de catálogo."
     },
     "communications": {
       "stage": "control",
@@ -82,7 +82,12 @@
     "title": "Utilización de cada límite verificado",
     "axis": "Valor calculado respecto de su límite (%)"
   },
-  "basis_of_fault": {"assumed": "Mientras no se conozca la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida, se adopta ese valor como corriente presunta, hipótesis conservadora: los interruptores de los inversores y de generación se seleccionan con poder de corte no menor que {icc} kA y, si la corriente disponible resultara mayor, deben revisarse.", "calculated": "La corriente de cortocircuito en el tablero se calcula en la sección siguiente con el aporte de la red y el de los inversores, {total} kA, y se compara con ese poder de corte y con el de los interruptores de los inversores y de generación.", "assumed_row": "{icc} kA (hipótesis: poder de corte de la protección de cabecera; confirmar con la distribuidora)", "calculated_row": "{total} kA calculada (red {network} kA + inversores {inverters} kA), frente a {icc} kA de la protección de cabecera"},
+  "basis_of_fault": {
+    "assumed": "Mientras no se conozca la corriente de cortocircuito disponible en el punto de conexión, que debe solicitarse a la distribuidora o calcularse con los datos de la acometida, se adopta ese valor como corriente presunta, hipótesis conservadora: los interruptores de los inversores y de generación se seleccionan con poder de corte no menor que {icc} kA y, si la corriente disponible resultara mayor, deben revisarse.",
+    "calculated": "La corriente de cortocircuito en el tablero se calcula en la sección siguiente con el aporte de la red y el de los inversores, {total} kA, y se compara con ese poder de corte y con el de los interruptores de los inversores y de generación.",
+    "assumed_row": "{icc} kA (hipótesis: poder de corte de la protección de cabecera; confirmar con la distribuidora)",
+    "calculated_row": "{total} kA calculada (red {network} kA + inversores {inverters} kA), frente a {icc} kA de la protección de cabecera"
+  },
   "fault": {
     "intro": "La corriente de cortocircuito total en el tablero suma el aporte de la red ({network}{source}) y el de todos los inversores, cada uno con su corriente nominal multiplicada por el factor de aporte de su hoja de datos. Los interruptores de los inversores y de generación, y la protección de cabecera del tablero, deben tener un poder de corte $I_{{cu}}$ no menor que ella. El alimentador soporta la falla si la energía específica que deja pasar su protección no supera la que admite el conductor (IEC 60364-4-43, 434.5.2; calentamiento adiabático, válido hasta 5 s): $I^2t \\leq k^2 S^2$, es decir $S \\geq \\sqrt{{I^2t}}/k$, con $k = \\sqrt{{Q_c(B+20)/\\rho_{{20}}\\,\\ln\\left(1+(\\theta_f-\\theta_i)/(B+\\theta_i)\\right)}}$ (IEC 60364-5-54, Anexo A) para un conductor de {material} con aislación {insulation} entre sus temperaturas inicial y final de la Tabla 43A. La energía específica es {energy}.",
     "basis": {

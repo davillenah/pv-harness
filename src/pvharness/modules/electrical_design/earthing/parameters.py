@@ -53,6 +53,7 @@ class Parameters:
     touch_voltage_v: float
     required_earth_ohm: object = None  # a stricter requirement of the owner or the specification
     lightning: object = None  # Lightning; None: the lightning risk stays open
+    masses_on_supply_earth: object = None  # survey fact: the masses join the earth of the supply neutral; None: unknown
 
 
 def _lightning(root):
@@ -109,4 +110,12 @@ def parse(raw):
     required = None if root.raw("required_earth_resistance_ohm", None) is None \
         else root.number("required_earth_resistance_ohm", 0.1, 10000)
     return Parameters(root.text("earthing_system"), root.number("rcd_ma", 1), root.number("touch_voltage_v", 1), required,
-                      _lightning(root))
+                      _lightning(root), _flag(root, "masses_on_supply_earth"))
+
+
+def _flag(root, key):
+    """An optional yes/no fact of the survey; None when it is not declared."""
+    value = root.raw(key, None)
+    if value is not None and not isinstance(value, bool):
+        raise ParameterError(f"electrical-design.earthing.{key}: true or false")
+    return value

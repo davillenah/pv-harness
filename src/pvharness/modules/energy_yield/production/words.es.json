@@ -37,5 +37,6 @@
       "Fotovoltaica media [kW]",
       "Autoconsumo [kW]"
     ]
-  }
+  },
+  "degradation_lid": "La degradación del primer año declarada ({declared} %) incluye la degradación inducida por la luz ({lid} %), que ya está en la cascada de pérdidas: el cuadro descuenta solo el resto ({applied} %)."
 }

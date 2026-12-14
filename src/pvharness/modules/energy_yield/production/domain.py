@@ -65,6 +65,14 @@ def curtailment(system, energy, energy_day=None, profile_kw=()):
     return Curtailment(system.export_limit_kw, energy, energy * system.curtailed_pct / 100, system.curtailed_pct)
 
 
+def first_year_applied_pct(parameters):
+    """First-year degradation left to apply: a data sheet's first-year figure includes the light-induced degradation,
+    which the loss cascade already holds, so it is not counted twice."""
+    lid = parameters.losses.lid_pct
+    first = parameters.degradation.first_year_pct
+    return first if lid is None else max(first - lid, 0.0)
+
+
 @dataclass(frozen=True)
 class Study:
     fixed_losses: tuple
@@ -291,7 +299,7 @@ def run(parameters, system, load_kw=None):
     ideal = system.kwp * system.poa_daily * 365
     sigma = math.sqrt(sum(v * v for v in parameters.uncertainty_pct.values()))
     degradation = parameters.degradation
-    yearly = tuple(energy * (1 - (degradation.first_year_pct + degradation.annual_pct * (year - 1)) / 100)
+    yearly = tuple(energy * (1 - (first_year_applied_pct(parameters) + degradation.annual_pct * (year - 1)) / 100)
                    for year in range(1, degradation.years + 1))
 
     def effective(peak):

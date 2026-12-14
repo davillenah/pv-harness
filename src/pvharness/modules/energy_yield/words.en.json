@@ -76,8 +76,8 @@
     "rows_axis": "Loss [%]"
   },
   "open": {
-    "low_light": "The low irradiance loss is open until its method is added: it comes from the relative efficiency of the module at low irradiance (for instance at 200 W/m²) tested according to IEC 61853-1, which must be declared from its datasheet; meanwhile it is not deducted separately.",
-    "lid_quality": "The light induced degradation (LID) and the power tolerance of the module are open until they are declared from its datasheet and their treatment is added to the loss chain; they are not deducted separately.",
+    "low_light": "The low irradiance loss is open until the relative efficiency of the module at low irradiance (for instance at 200 W/m²), tested according to IEC 61853-1, is declared from its datasheet; meanwhile it is not deducted separately.",
+    "lid_quality": "The light induced degradation (LID) and the power tolerance of the module are open until they are declared from its datasheet; they are not deducted separately.",
     "availability": "The operational unavailability (grid outages and maintenance) and the auxiliary consumption of the inverter and monitoring are open as losses of their own: until they are declared with their source they are part of the other project losses.",
     "bifacial": "The bifacial gain is open until a rear irradiance model (view factor with the albedo, height and pitch of the rows) is added and the bifaciality factor of the module is declared; the production does not include it.",
     "wind": "The monthly mean wind speed was not declared in the input data of the project.",

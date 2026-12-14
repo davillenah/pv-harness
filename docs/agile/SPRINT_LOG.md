@@ -222,3 +222,30 @@ Optional `dc.cable.wiring: leapfrog` with the declared cable per module of each 
 
 ## 2026-12-12: FV-MC-01 to 03 take the chapters of the reference memos
 The three memo templates (es, en) now follow the chapter order of the reference memos: FV-MC-01 site, monthly resource, solar geometry, layout, horizon, uncertainty; FV-MC-02 standards, input data, equipment selection, DC engineering, AC engineering and coupling, short-circuit, raceways, earthing and communications; FV-MC-03 input data, first-year production, indicators and monthly balance, probabilistic scenarios. The general methodology of FV-MC-02 and FV-MC-03 moved to Annex D, the sections were not changed and no calculation changed. FV-MC-04 stays as it is (structural, other harness by the communication contract). Nothing is written to the reference projects. Both languages checked on the ground example.
+
+## 2026-12-13: criteria from the review of a reference project (CHG-228)
+Read-only review of a reference PV project (nothing written to it). Added: open matter for a TT arrangement bonded to
+the supply earth, open matter for an AC drop with the resistance below the service temperature, bifacial gain of the DC
+design and reverse currents. No golden file changed (the examples declare 90 °C and no bifacial gain). Open items
+CHG-229 to CHG-234 (FND-025). Also fixed the tests and schema that the uncommitted feeder-ampacity work had left behind.
+
+## 2026-12-14: delivery layout of a real job (CHG-235, US-026)
+Read-only review of the reference job close to delivery (FND-026). New `core/editables.py`: with `editables` in the
+project file each memo is written in `02_Editables/01_Calculos_y_Memorias/<folder>/` with assets, cover, index, the
+client's Word template and the editor project; specification and lists go to `03_Pliego` and
+`04_Computo_y_Cotizacion` (`kind` in manifests and documents). Heading numbers are removed when the template numbers
+them, captions take the client's style and lose the duplicated alternative text, user edits of the cover are kept,
+simulations never write there. New `issuing/` package and commands `layout` and `issue`: Word with pandoc and the
+client's template (contents on their own page, bordered tables, centred figures, code in headers), PDF through Word,
+drawings, quotation (Excel), reference documents, `Rev_<rev>_<date>` folders reused, draft refused unless
+`--preliminary`. Memo folders renamed as in the reference (`01_Recurso_Solar`, `02_Calculo_Electrico`). Checked end
+to end on a copy of an example with the client's template: five memos to Word and PDF. Open: CHG-236 to CHG-240.
+
+## 2026-12-14: specification chapters, quotation quantities, cover wording (CHG-237 to CHG-240, US-027)
+`ground-mounted` now runs the lists and the specification in Spanish and English (CHG-239); this showed that the
+specification ignores the wind of `ground-wind` (FND-027, CHG-241). `editables.specification.chapters` splits the
+specification into the chapter files of the client's tender template, keeps the client's and the user's chapters and
+refuses a section left out (CHG-237); chapter links in subfolders are rebased at issue. Materials take an `item`
+number (column in the table and CSV) and `issue` writes their quantities in the rows of the quotation sheet that name
+them, through Excel, reporting changes, pending items and items missing from the sheet (CHG-238). Every memo, the
+specification and the lists ship translated cover wording (CHG-240). Excel fill checked on this machine.

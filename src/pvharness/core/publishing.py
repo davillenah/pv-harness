@@ -3,6 +3,7 @@ import json
 import shutil
 from pathlib import Path
 
+from pvharness.core import editables
 from pvharness.core.errors import HarnessError
 from pvharness.core.hidden import INTERNAL
 from pvharness.core.language import DEFAULT
@@ -51,8 +52,12 @@ def deliver(project, build_directory, delivery):
     return [report]
 
 
-def publish(project, module_id, build_directory, template, language=DEFAULT, delivery=None):
-    """Copy report, record and figures to the paths listed under ``publish`` in project.json."""
+def publish(project, module_id, build_directory, template, language=DEFAULT, delivery=None, kind="memo"):
+    """Copy report, record and figures to the paths listed under ``publish`` in project.json, or to the editable
+    tree of a delivery project when it declares one."""
+    if project.editables and delivery:
+        return editables.write(project, project.editables, build_directory, module_id, kind, delivery, language,
+                               Path(template).parent)
     if project.deliver and delivery:
         return deliver(project, build_directory, delivery)
     targets = project.publish.get(module_id)

@@ -42,6 +42,10 @@ ALLOWED = {
         'assets of a build or of a delivery: written output, not assets read from the project',
     ('core/publishing.py', 'source = build_directory / "assets"'):
         'assets of a build or of a delivery: written output, not assets read from the project',
+    ('core/editables.py', 'assets = Path(build_directory) / "assets"'):
+        'assets of a build or of a delivery: written output, not assets read from the project',
+    ('core/editables.py', 'shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)'):
+        'assets of a build or of a delivery: written output, not assets read from the project',
     ('core/scaffold.py', 'return [f"Describe the installation in `{PROJECT_FILE}`, section `installation`.", "", *choices,'):
         'creates a new project: it writes, it does not read',
     ('core/simulation.py', 'assets = build / manifest.id / "assets"'):

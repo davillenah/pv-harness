@@ -50,6 +50,7 @@ class Document:
     delivery: dict = field(default_factory=dict)  # language -> (folder, name)
     open: dict = field(default_factory=dict)  # language -> open matters of the document itself (a method it lacks)
     requires: tuple = ()  # modules that must run for the document to be issued; empty: its first part
+    kind: str = "memo"  # where it goes in the editable tree of a delivery project
 
     @property
     def modules(self):
@@ -87,7 +88,7 @@ def load_document(path):
     return Document(data["id"], data["title"], Path(path).parent, parts,
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()},
                     {k: tuple(v) for k, v in data.get("open", {}).items()},
-                    tuple(data.get("requires", (parts[0].module,))))
+                    tuple(data.get("requires", (parts[0].module,))), data.get("kind", "memo"))
 
 
 def discover(directory=BUILTIN_DOCUMENTS):

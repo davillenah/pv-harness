@@ -103,7 +103,7 @@ class DegradationYearOneTest(unittest.TestCase):
     def test_year_one_is_defined_once_in_every_memo(self):
         published, texts, _ = outputs("ground-mounted")
         energy = f"{published['production.annual']:,.0f}"
-        year_one = f"{published['production.annual'] * (1 - published['production.degradation']['first_year_pct'] / 100):,.0f}"
+        year_one = f"{published['production.annual'] * (1 - published['production.degradation']['first_year_applied_pct'] / 100):,.0f}"
         production = texts["energy-yield"]
         self.assertIn(f"P50 production of {energy} kWh, before degradation", production)
         self.assertIn(f"so year 1 is {year_one} kWh", production)

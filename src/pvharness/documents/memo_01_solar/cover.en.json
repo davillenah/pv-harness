@@ -1,0 +1,14 @@
+{
+  "category": "Calculation Report - PV-CR-01",
+  "title": "PV-CR-01: Solar Resource, Climate and Solar Geometry",
+  "description": "Climate and solar resource of the site, solar geometry, tilt and azimuth of the array, module layout and shading study.",
+  "keywords": [
+    "PV-CR-01",
+    "Solar resource",
+    "GHI",
+    "DNI",
+    "DHI",
+    "Solar geometry",
+    "Shading"
+  ]
+}

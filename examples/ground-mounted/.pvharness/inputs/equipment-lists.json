@@ -1,0 +1,121 @@
+{
+  "materials": [
+    {
+      "category": "Generador",
+      "description": "Módulo fotovoltaico {module_brand} {module_model}",
+      "specification": "{module_power} Wp, IEC 61215 e IEC 61730",
+      "quantity": "modules",
+      "unit": "u",
+      "item": "1.01"
+    },
+    {
+      "category": "Conversión",
+      "description": "Inversor {inverter_brand} {inverter_model}",
+      "specification": "{inverter_power} kW, trifásico",
+      "quantity": "inverters",
+      "unit": "u",
+      "item": "2.01"
+    },
+    {
+      "category": "Estructura",
+      "description": "Estructura de soporte sobre suelo",
+      "specification": "Acero galvanizado, según memoria estructural",
+      "quantity": 1,
+      "unit": "gl",
+      "item": "3.01"
+    },
+    {
+      "item": "4.01",
+      "category": "Continua",
+      "description": "Cable solar unipolar de cobre, ambas polaridades",
+      "specification": "{dc_section} mm², con 10 % de reserva sobre la traza",
+      "quantity": {
+        "of": "dc_cable_m",
+        "times": 1.1
+      },
+      "unit": "m"
+    },
+    {
+      "category": "Continua",
+      "description": "Par de conectores de string",
+      "specification": "Misma marca y modelo en cada par",
+      "quantity": {
+        "of": "strings",
+        "times": 2
+      },
+      "unit": "par",
+      "item": "4.02"
+    },
+    {
+      "category": "Alterna",
+      "description": "Interruptor general de generación",
+      "specification": "{main_breaker} A",
+      "quantity": 1,
+      "unit": "u",
+      "item": "5.01"
+    },
+    {
+      "category": "Puesta a tierra",
+      "description": "Jabalina y conductor de protección",
+      "specification": "Según estudio de suelo",
+      "quantity": null,
+      "unit": "gl",
+      "item": "6.01"
+    }
+  ],
+  "extra_cables": [
+    {
+      "code": "PE-01",
+      "service": "Puesta a tierra",
+      "origin": "Estructura",
+      "destination": "Jabalina",
+      "cable": "Cobre desnudo",
+      "section": "35 mm²",
+      "length_m": null
+    }
+  ],
+  "output_text": {
+    "undefined": "a definir",
+    "blocker": "**Listados:** quedan {count} ítems por definir antes de comprar.",
+    "material_headers": [
+      "Rubro",
+      "Descripción",
+      "Especificación",
+      "Cantidad",
+      "Unidad",
+      "Origen"
+    ],
+    "cable_headers": [
+      "Código",
+      "Servicio",
+      "Origen",
+      "Destino",
+      "Cable",
+      "Sección",
+      "Longitud (m)",
+      "Origen"
+    ],
+    "state": {
+      "calculated": "calculada",
+      "estimated": "estimada",
+      "pending": "a definir"
+    },
+    "cables": {
+      "dc": {
+        "service": "String {string}",
+        "origin": "Módulos {first} a {last}",
+        "destination": "Inversor",
+        "cable": "Solar unipolar de cobre",
+        "section": "{dc_section} mm²"
+      },
+      "ac": {
+        "service": "Alimentador del inversor {inverter}",
+        "origin": "Inversor {inverter}",
+        "destination": "Tablero de generación",
+        "cable": "Cobre",
+        "section": "{ac_section} mm²"
+      }
+    },
+    "item_header": "Ítem"
+  }
+}

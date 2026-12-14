@@ -66,7 +66,7 @@ class ExtraCableLengthTest(unittest.TestCase):
     def parsed(self, extra):
         raw = {"cable": {"extra_length_m": extra, "max_drop_pct": 1.5, "max_drop_source": "test", "resistivity_ohm_mm2_m": 0.0172,
                          "conductor_temperature_c": 90, "ambient_under_modules_c": 60, "sections_mm2": [4, 6, 10],
-                         "minimum_section_mm2": 4, "ampacity_30c_a": 30, "temperature_factor": 0.71,
+                         "minimum_section_mm2": 4, "ampacity_30c_a": 30, "temperature_factor": 0.71, "ampacity_source": "test",
                          "bonding_section_mm2": 4},
                "output_text": {},
                "inverter_position": {"ratio_of_length": 0.5, "description": "centre", "height_m": 1.5}}
@@ -140,9 +140,26 @@ class DerivedAmpacityTest(unittest.TestCase):
         study = self.run_with(factor=20.0)
         self.assertEqual((study.section_mm2, study.ampacity_ok), (25, False))
 
+    def test_a_declared_ampacity_without_its_source_is_refused(self):
+        with self.assertRaises(ParameterError):
+            self.run_with(ampacity_30c_a=30, temperature_factor=0.5)
+
     def test_the_declared_pair_still_wins(self):
-        study = self.run_with(ampacity_30c_a=30, temperature_factor=0.5)
+        study = self.run_with(ampacity_30c_a=30, temperature_factor=0.5, ampacity_source="test")
         self.assertEqual((study.ampacity_a, study.ampacity_base_a, study.ampacity_factor), (15, 30, 0.5))
+
+    def test_a_bifacial_gain_raises_the_design_and_reverse_currents(self):
+        plain = self.run_with()
+        rear = self.run_with(bifacial_current_gain_pct=10, bifacial_current_gain_source="test")
+        self.assertAlmostEqual(rear.design_current_a, plain.design_current_a * 1.1)
+        self.assertAlmostEqual(rear.reverse_current_a, plain.reverse_current_a * 1.1)
+
+    def test_a_bifacial_gain_without_its_source_is_refused(self):
+        with self.assertRaises(ParameterError):
+            parameters.parse(cable_raw(bifacial_current_gain_pct=10))
+
+    def test_without_a_bifacial_gain_nothing_changes(self):
+        self.assertEqual(parameters.parse(cable_raw()).cable.bifacial_gain_pct, 0.0)
 
     def test_half_a_declaration_is_refused(self):
         with self.assertRaises(ParameterError):

@@ -168,7 +168,7 @@
       "mppt_free": " Each inverter keeps {free} free MPPT as a reserve.",
       "section_ok": "The **{section} mm²** cross-section meets the maximum voltage drop of {limit} % in the most unfavourable string ({drop} %).",
       "section_fail": "**No available cross-section meets the maximum voltage drop of {limit} %**; the largest ({section} mm²) reaches {drop} %.",
-      "ampacity": " Regarding current-carrying capacity, the capacity of {minimum} mm² is adopted conservatively: {ampacity} A at 30 °C, with a factor of {factor} for an ambient temperature of {under} °C under the modules: $I_z = {iz}$ A, {relation} than the design current of {isc} A.",
+      "ampacity": " The current-carrying capacity of the {minimum} mm² solar conductor, the smallest of the sections considered, is {ampacity} A at 30 °C ({source}); with the factor of {factor} for the ambient temperature of {under} °C under the modules it gives $I_z = {iz}$ A, {relation} than the design current of {isc} A, and the larger sections only increase it.",
       "greater": "greater",
       "lower": "**lower**",
       "drop_note": "\n\nThe power-weighted voltage drop is passed to PV-CR-03 as the DC conductor loss.",
@@ -254,7 +254,8 @@
       }
     },
     "cable": {
-      "max_drop_source": "design criterion adopted by the designer; IEC 62548 requires the voltage drop to be considered but sets no numeric limit"
+      "max_drop_source": "design criterion adopted by the designer; IEC 62548 requires the voltage drop to be considered but sets no numeric limit",
+      "ampacity_source": "catalogue value of the solar cable according to EN 50618 (fictitious value of the example)"
     }
   },
   "earthing": {},
@@ -271,7 +272,7 @@
       "feeder_fail": "**With {length} m, the voltage drop ({drop} %) exceeds the {limit} % limit.**",
       "board": "The feeders connect at the switchboard of the installation through a {main} A main breaker ({units} × {breaker} A). The generation power is {ac} kW and the demand considered {load} kW.",
       "metering": "A meter with {ct_count} CT of ratio {ct} A at the service entrance measures the {load} kW demand at {voltage} V ({current} A).",
-      "conclusion_ok": "The {section} mm² feeder and {breaker} A protection meet a run of {length} m, a head breaking capacity of {icc} kA and the {earthing} earthing arrangement.",
+      "conclusion_ok": "The {section} mm² feeder and {breaker} A protection meet a run of {length} m and the {earthing} earthing arrangement.",
       "conclusion_fail": "**The {section} mm² feeder with a {breaker} A protection does not meet all the verifications**; the catalogue of conductors or protections must be extended.",
       "figure": {
         "sequence": [

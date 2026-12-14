@@ -51,19 +51,6 @@
        }
       }
      },
-     "required": [
-      "ac_circuits",
-      "documents",
-      "grid_interface",
-      "inverters",
-      "mounting",
-      "scope_exclusions",
-      "standards",
-      "structure_label",
-      "surge",
-      "tests",
-      "works"
-     ],
      "additionalProperties": false
     },
     "conditions": {
@@ -195,7 +182,6 @@
     }
    },
    "required": [
-    "clauses",
     "conditions",
     "earth_source",
     "issue",
@@ -212,9 +198,7 @@
     "earth_requirement_confirmed": {
      "type": "boolean"
     },
-    "max_earth_resistance_ohm": {
-     "type": "number"
-    },
+    "max_earth_resistance_ohm": {},
     "short_circuit_confirmed": {
      "type": "boolean"
     }
@@ -241,6 +225,30 @@
     "module_power_warranty_years",
     "module_product_warranty_years",
     "works_warranty_years"
+   ],
+   "additionalProperties": false
+  },
+  "clause_options": {
+   "type": "object",
+   "properties": {
+    "grid": {
+     "type": "string"
+    },
+    "storage": {
+     "type": "string"
+    },
+    "support": {
+     "type": "string"
+    },
+    "region": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "grid",
+    "storage",
+    "support",
+    "region"
    ],
    "additionalProperties": false
   }

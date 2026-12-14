@@ -429,6 +429,8 @@ Figura 11. Utilización de cada límite verificado: valor calculado respecto de 
 | Dimensiones y peso unitario del módulo | @@MS_SELECTED_LENGTH@@ × @@MS_SELECTED_WIDTH@@ × @@MS_SELECTED_THICKNESS@@ mm / @@MS_SELECTED_WEIGHT@@ kg | FV-MC-04 |
 | Inversores ($P_{ac,nom}$) | @@INV_UNITS_SHORT@@ (@@INV_AC_POWER@@ kW) | FV-MC-03 |
 | Caída de tensión máxima en continua y en alterna | $\Delta V_{cc}$ = @@DC_WORST_DROP@@ % / $\Delta V_{ca}$ = @@AC_DV_PCT@@ % | FV-MC-03 |
+| Pérdida de conductores de continua, ponderada por potencia | @@DC_LOSS@@ % | FV-MC-03 |
+| Pérdida de conductores de alterna, a corriente nominal | @@AC_LOSS@@ % | FV-MC-03 |
 
 # Conclusiones
 

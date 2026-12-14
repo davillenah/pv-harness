@@ -1,10 +1,10 @@
 """A project holds the data of one job; the engine and the modules hold none."""
 import os
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from pvharness.core import installation
+from pvharness.core import editables, installation
 from pvharness.core.errors import ProjectError
 from pvharness.core.hidden import INTERNAL, ensure_internal
 from pvharness.core.parameters import ParameterReader
@@ -32,6 +32,12 @@ def _flag(reader, key):
     return value
 
 
+def _issue(raw):
+    if not isinstance(raw, dict):
+        raise ProjectError("project.issue: give an object (see docs/delivery-layout.md)")
+    return raw
+
+
 @dataclass(frozen=True)
 class Project:
     id: str
@@ -47,6 +53,8 @@ class Project:
     deliver: bool = False  # every report is also written in view, in its delivery folder (the memoria de cálculo)
     template_prefix: str = ""  # optional set of templates, e.g. "AR-": modules without that set use their default
     language: str = "es"  # the language the user chose for what is delivered
+    editables: object = None  # core.editables.Settings: the editable tree of a delivery project
+    issue: dict = field(default_factory=dict)  # how the job is issued to the client (core.issuing)
 
     @classmethod
     def load(cls, directory):
@@ -68,7 +76,8 @@ class Project:
                    tuple(directory / p for p in reader.raw("plugin_directories", [])),
                    reader.raw("publish", {}), directory, system,
                    installation.parse(reader.raw("installation", None), system), _flag(reader, "synthetic_data"),
-                   _flag(reader, "deliver"), reader.text("template_prefix", ""), reader.text("language", "es"))
+                   _flag(reader, "deliver"), reader.text("template_prefix", ""), reader.text("language", "es"),
+                   editables.Settings.parse(reader.raw("editables", None), directory), _issue(reader.raw("issue", {})))
 
     @property
     def home(self):

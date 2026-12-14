@@ -18,6 +18,7 @@ WRITERS = {
     "core/council.py": "proposals and decisions of the council (H-13)",
     "core/derived_cache.py": "cache of derived values (H-18)",
     "core/documents.py": "build folder of each document written from the modules (H-09)",
+    "core/editables.py": "editable tree of a delivery job: documents, cover, index, editor project (CHG-235)",
     "core/exporting.py": "exports of the 3D model (H-17)",
     "core/handover.py": "handoff envelope for another discipline (H-08)",
     "core/hidden.py": "creates and hides the folder of the harness (H-03)",
@@ -27,6 +28,9 @@ WRITERS = {
     "core/services.py": "cache of web responses (H-18)",
     "core/simulation.py": "numbered simulation folders (H-14)",
     "core/storage.py": "the writer functions themselves",
+    "issuing/issue.py": "revision folders of an issued job (CHG-235)",
+    "issuing/office.py": "temporary PowerShell script that drives Word and Excel (CHG-235)",
+    "issuing/word.py": "Word documents of an issued job and their temporary sources (CHG-235)",
     "knowledge/library.py": "private library of standards, not a project",
     "knowledge/repository.py": "knowledge base of the harness, not a project",
 }

@@ -122,7 +122,7 @@ class Pipeline:
                 continue
             manifest = self.registry.get(report.module_id)
             publish(self.project, report.module_id, self.build / report.module_id, manifest.template, self.language,
-                    manifest.delivery.get(self.language))
+                    manifest.delivery.get(self.language), manifest.kind)
 
     def _settle(self):
         ledger = DesignLedger(self.project)
@@ -205,12 +205,13 @@ class Pipeline:
             report.changed = changed_outputs(before.get(report.module_id), report.envelope)
             if report.module_id not in owned:
                 report.published = publish(self.project, report.module_id, self.build / report.module_id,
-                                           manifest.template, self.language, manifest.delivery.get(self.language))
+                                           manifest.template, self.language, manifest.delivery.get(self.language),
+                                           manifest.kind)
         for document in self.issued(reports):
             target = documents.render(document, self.build, self.language,
                                       lambda text: synthetic.mark(self.project, text, self.language)[0])
             publish(self.project, document.id, target, document.template, self.language,
-                    document.delivery.get(self.language))
+                    document.delivery.get(self.language), document.kind)
         self._write_exchange(reports)
         self._write_status(reports)
         return reports
