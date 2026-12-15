@@ -124,9 +124,16 @@ def resolved_cables(parameters):
         tables, how.insulation, how.method, c.section_mm2, how.ambient_c, how.circuits)) for c in feeder.cables)
 
 
+def exposed(cables, feeder):
+    """A feeder in direct sunlight carries the additional factor on every ampacity (AEA 90364-7-771, 771.16.2.3.2)."""
+    if not feeder.sun_exposed:
+        return cables
+    return tuple(replace(c, ampacity_a=c.ampacity_a * feeder.sun_factor) for c in cables)
+
+
 def run(parameters, source):
     feeder, protection, metering = parameters.feeder, parameters.protection, parameters.metering
-    cables = resolved_cables(parameters)
+    cables = exposed(resolved_cables(parameters), feeder)
     breaker = rating(protection.breaker_ratings_a, source.iac_max_a * protection.breaker_margin, "feeder breaker")
     main = rating(protection.breaker_ratings_a, source.units * source.iac_max_a * protection.breaker_margin,
                   "main breaker")

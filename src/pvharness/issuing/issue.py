@@ -33,6 +33,7 @@ class Issue:
     drawings: list = field(default_factory=list)
     quotation: list = field(default_factory=list)
     reference: list = field(default_factory=list)
+    datasheets: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
 
 
@@ -134,6 +135,44 @@ def forbidden(folder):
     return [p for p in Path(folder).rglob("*") if p.is_file() and (p.suffix.lower() in LEFT_OUT or p.name.startswith("."))]
 
 
+DATASHEET_TYPES = (".pdf",)
+
+
+def copy_datasheets(job, words, destination):
+    """The datasheets of the main equipment the user keeps in the input folder, issued as an annex of the memos."""
+    issue = words["issue"]
+    source = job / issue["inputs"] / issue["datasheets"]
+    found = sorted(p for p in source.iterdir() if p.is_file() and p.suffix.lower() in DATASHEET_TYPES) \
+        if source.is_dir() else []
+    if not found:
+        return []
+    annex = destination / issue["datasheet_annex"]
+    annex.mkdir(parents=True, exist_ok=True)
+    written = []
+    for path in found:
+        shutil.copyfile(path, annex / path.name)
+        written.append(annex / path.name)
+    return written
+
+
+def issue_documents(done, root, job, words, settings, values, tender, use_office):
+    """Word (and PDF) of every editable document, with the datasheet annex of the memos."""
+    names = words["issue"]
+    with tempfile.TemporaryDirectory() as work:
+        for kind, source in editor_folders(root, words):
+            destination = tender / names["tender_folders"][kind]
+            done.documents.append(word.export(source, destination, values, words, settings, work))
+    done.datasheets = copy_datasheets(job, words, tender / names["tender_folders"]["memo"])
+    if not done.datasheets:
+        done.warnings.append("no datasheet (PDF) in the datasheets folder of the input information: the memos are "
+                             "issued without that annex")
+    if use_office:
+        office.to_pdf(done.documents)
+        done.pdfs = [d.with_suffix(".pdf") for d in done.documents if d.with_suffix(".pdf").is_file()]
+    else:
+        done.warnings.append("Word not available: the documents were issued without PDF")
+
+
 def run(project, code=None, revision="0", preliminary=False, use_office=None, today=None, only=None):
     """Issue the job of ``project``; returns an Issue with what was written."""
     words = editables.layout(project.language)
@@ -155,15 +194,7 @@ def run(project, code=None, revision="0", preliminary=False, use_office=None, to
     done = Issue(folder)
     values = {"code": code, "task": code.split("-")[0]}
     if "documents" in only:
-        with tempfile.TemporaryDirectory() as work:
-            for kind, source in editor_folders(root, words):
-                destination = tender / names["tender_folders"][kind]
-                done.documents.append(word.export(source, destination, values, words, settings, work))
-        if use_office:
-            office.to_pdf(done.documents)
-            done.pdfs = [d.with_suffix(".pdf") for d in done.documents if d.with_suffix(".pdf").is_file()]
-        else:
-            done.warnings.append("Word not available: the documents were issued without PDF")
+        issue_documents(done, root, job, words, settings, values, tender, use_office)
     if "drawings" in only:
         done.drawings = copy_drawings(root, words, code, tender / names["tender_folders"]["drawings"])
         if not done.drawings:

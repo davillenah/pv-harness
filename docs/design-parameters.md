@@ -141,6 +141,8 @@ Module test loads are `candidates[].rear_test_load_pa` and `front_test_load_pa` 
 ## Supply checks (optional)
 `electrical-design.earthing.required_earth_resistance_ohm`: a requirement stricter than the electrical limit stays an open matter.
 `electrical-design.dc.cable.bifacial_current_gain_pct` with `bifacial_current_gain_source` (optional): rear-side increase of the module short-circuit current of a bifacial module (IEC 62548-1, from the bifaciality of the datasheet and the rear irradiance of the site); it raises the DC design current and the reverse current. Omitted: monofacial.
+
+`electrical-design.dc.cable.sun_exposed` and `electrical-design.ac.feeder.sun_exposed` (optional, `true` or `false`, default `false`): the string cables or the AC feeder run directly exposed to solar radiation (outside the shade of the modules, on an open tray). The ampacity then carries the additional factor of AEA 90364-7-771, 771.16.2.3.2, read from `knowledge/standards/aea-90364-7-771` (0.85, pending review), and the memo states it. The symmetry factor of the same clause applies only to cables in parallel, which the AC feeder of this harness does not model (see CHG-247).
 `electrical-design.earthing.masses_on_supply_earth` (survey fact, true or false): with a TT arrangement, masses bonded to the earth of the supply neutral make the arrangement TN; it stays an open matter until the survey defines it.
 `electrical-design.ac.fault_voltage_factor` and `electrical-design.ac.transformer_impedance_tolerance_pct` are needed for the fault current to be an upper bound.
 | Parameter | Meaning |

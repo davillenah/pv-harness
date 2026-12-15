@@ -1,0 +1,58 @@
+{
+ "id": "sun-and-parallel-factors",
+ "title": "Additional ampacity factors: cables in direct sunlight and symmetry of cables in parallel",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   112
+  ],
+  "clause": "771.16.2.3.2 (printed page 101)"
+ },
+ "read_from": "text layer of the private document",
+ "status": "pending review",
+ "keywords": [
+  "ampacity",
+  "sun",
+  "solar radiation",
+  "parallel",
+  "symmetry",
+  "correction factor"
+ ],
+ "rules": [
+  "Cables directly exposed to solar radiation: an additional correction factor of 0.85 on the admissible current.",
+  "Cables in parallel: the grouping factor of Table 771.16.IV and a symmetry factor fs.",
+  "fs = 1 for 2 or 4 single-core cables per phase laid as 771.12.3.13.1 shows.",
+  "fs = 0.8 for 3 cables per phase, for 2 or 4 not laid that way, and for multicore cables in parallel whatever their number.",
+  "Recommended: the fewest cables in parallel, preferably not more than four per phase."
+ ],
+ "grids": [
+  {
+   "name": "factors",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "sun_factor",
+     0.85
+    ],
+    [
+     "symmetry_factor_reduced",
+     0.8
+    ],
+    [
+     "symmetry_factor_symmetric",
+     1.0
+    ],
+    [
+     "single_core_symmetric_per_phase",
+     [
+      2,
+      4
+     ]
+    ]
+   ]
+  }
+ ]
+}

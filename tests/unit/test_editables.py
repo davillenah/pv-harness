@@ -278,6 +278,20 @@ class IssueTest(unittest.TestCase):
             self.assertEqual(sorted(p.parent.name for p in done.quotation), ["03_Documentacion_interna", "04_Cotizaciones"])
             self.assertTrue(any("Excel not available" in w for w in done.warnings))
 
+    def test_the_datasheets_of_the_input_folder_are_issued_as_an_annex_of_the_memos(self):
+        from pvharness.issuing import issue
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self._job(root)
+            words = editables.layout("es")
+            sheets = root / "01_Informacion_de_Entrada" / "05_Hojas_de_Datos"
+            self.assertTrue(sheets.is_dir())  # the job tree has the folder from the start
+            self.assertEqual(issue.copy_datasheets(root, words, root / "out"), [])
+            (sheets / "Modulo.pdf").write_bytes(b"%PDF")
+            (sheets / "notes.txt").write_text("x", encoding="utf-8")
+            written = issue.copy_datasheets(root, words, root / "out")
+            self.assertEqual([(p.parent.name, p.name) for p in written], [("Anexo_Hojas_de_Datos", "Modulo.pdf")])
+
     @unittest.skipUnless(shutil.which("pandoc"), "pandoc not installed")
     def test_a_memo_becomes_a_word_document_with_the_code(self):
         try:

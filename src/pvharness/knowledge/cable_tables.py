@@ -38,3 +38,13 @@ def load_feeder(standards=None):
                for name, column in (("PVC", 1), ("XLPE", 2))}
     grouping = standards.table("iec-60364-5-52", "grouping-factors")["grids"][0]["rows"]
     return FeederTables(base, factors, tuple((row[0], row[1]) for row in grouping))
+
+
+def load_sun_factor(standards=None):
+    """Additional factor of a cable in direct sunlight, from ``aea-90364-7-771`` (771.16.2.3.2)."""
+    standards = standards or Standards(STANDARDS)
+    rows = standards.table("aea-90364-7-771", "sun-and-parallel-factors")["grids"][0]["rows"]
+    value = dict((name, v) for name, v in rows).get("sun_factor")
+    if not isinstance(value, (int, float)) or not 0 < value <= 1:
+        raise KnowledgeError("aea-90364-7-771 sun-and-parallel-factors: no valid sun_factor")
+    return float(value)

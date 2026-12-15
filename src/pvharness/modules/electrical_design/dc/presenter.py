@@ -29,12 +29,20 @@ class Presenter:
         values = dict(under=compact(cable.ambient_under_modules_c), factor=number(study.ampacity_factor),
                       iz=number(study.ampacity_a, 1), relation=self.text["greater" if study.ampacity_ok else "lower"],
                       isc=number(study.design_current_a))
+        sun = self._sun_note()
         if cable.ampacity_30c_a is not None:
-            return self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
+            return sun + self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
                              ampacity=number(cable.ampacity_30c_a, 0), source=cable.ampacity_source, **values)
-        return self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
+        return sun + self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
                          method=self.text[f"installation_{cable.installation}"], temp=compact(cable.conductor_temperature_c),
                          **values)
+
+    def _sun_note(self):
+        """The cable runs in direct sunlight: the factor is stated before the ampacity sentence, which includes it."""
+        if not self.p.cable.sun_exposed:
+            return ""
+        said = read_json(Path(__file__).parent / f"words.{language.current()}.json")["sun_factor"]
+        return " " + said.format(factor=number(self.p.cable.sun_factor))
 
     def _table(self, headers, rows):
         return "\n".join([table_row(*[f"**{h}**" for h in headers]),

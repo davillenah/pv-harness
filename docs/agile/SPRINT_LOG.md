@@ -267,3 +267,8 @@ the specification states where its wind loads come from. Open differences: CHG-2
 the blank wording of an old project from the example without touching a value; done on the reference project, which now
 stops at 13 inputs only the owner can give (listed in CHG-246). Adding the schema keys blank was tried and dropped: the
 schema joins every installation and blank optional keys break complete projects. Tests: 1171 OK.
+
+## 2026-12-15: owner decisions CHG-244 and CHG-249
+The memos keep their annexes and the issue adds the equipment datasheets as an annex of the memos. Cables declared in
+direct sunlight (DC strings, AC feeder) carry the 0.85 of AEA 90364-7-771, 771.16.2.3.2, read from the stored standard
+and stated in the memo. Tests added: `test_sun_factor`, datasheet annex in `test_editables`.

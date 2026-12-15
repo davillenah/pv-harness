@@ -71,7 +71,7 @@ def _issue(arguments):
                      False if arguments.no_office else None, only=arguments.only)
     print(f"issue: {done.folder}")
     print(f"  documents {len(done.documents)} Word, {len(done.pdfs)} PDF; drawings {len(done.drawings)}; "
-          f"quotation {len(done.quotation)}; reference {len(done.reference)} folders")
+          f"quotation {len(done.quotation)}; datasheets {len(done.datasheets)}; reference {len(done.reference)} folders")
     for warning in done.warnings:
         print("  WARNING: " + warning)
 

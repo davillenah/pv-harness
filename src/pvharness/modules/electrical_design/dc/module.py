@@ -46,7 +46,10 @@ def positioned(p, requirements):
 
 class DcDesignModule(Module):
     def parse(self, raw):
-        return parameters.parse(raw)
+        p = parameters.parse(raw)
+        if p.cable.sun_exposed:  # the factor of the stored standard, so the study and the memo state the same one
+            p = replace(p, cable=replace(p.cable, sun_factor=cable_tables.load_sun_factor()))
+        return p
 
     def compute(self, p, requirements):
         gathered = context.build(requirements)

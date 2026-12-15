@@ -33,6 +33,8 @@ class Feeder:
     cables: tuple
     install: object = None  # Install; needed when a cable does not declare its ampacity
     max_drop_source: str = ""  # where the limit comes from: a standard or the declared design criterion
+    sun_exposed: bool = False  # the feeder runs in direct sunlight: an additional ampacity factor (AEA 90364-7-771)
+    sun_factor: float = 1.0  # that factor, set by the module from the stored standard when the feeder is exposed
 
 
 @dataclass(frozen=True)
@@ -118,6 +120,13 @@ def _install(feeder, cables):
     return Install(insulation, method, feeder.number("ambient_c", -10, 80), feeder.integer("circuits", 1, 20, 1))
 
 
+def _sun(feeder):
+    value = feeder.raw("sun_exposed", False)
+    if not isinstance(value, bool):
+        raise ParameterError("electrical-design.ac.feeder.sun_exposed: true or false")
+    return value
+
+
 def _transformers(root):
     if root.raw("supply_transformers", None) is None:
         return ()
@@ -161,7 +170,7 @@ def parse(raw):
     return Parameters(
         Feeder(feeder.number("length_m", 0.1), feeder.text("conductor"), feeder.number("resistance_temperature_c", 0),
                feeder.number("max_drop_pct", 0.1, 10), cables, _install(feeder, cables),
-               feeder.text("max_drop_source")),
+               feeder.text("max_drop_source"), _sun(feeder)),
         Protection(tuple(sorted(protection.series("breaker_ratings_a"))), protection.number("breaker_margin", 1, 2),
                    protection.text("curve"),
                    protection.number("short_circuit_ka", 0.1), protection.number("inverter_fault_factor", 1, 5),

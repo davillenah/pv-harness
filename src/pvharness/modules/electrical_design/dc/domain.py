@@ -193,13 +193,14 @@ def channels(strings, module):
 
 def capacity(cable, tables, section):
     """(ampacity at its base, factor, ampacity) of a section: the declared pair, or read from the stored tables."""
+    sun = cable.sun_factor if cable.sun_exposed else 1.0
     if cable.ampacity_30c_a is not None:
-        return cable.ampacity_30c_a, cable.temperature_factor, cable.ampacity_30c_a * cable.temperature_factor
+        return cable.ampacity_30c_a, cable.temperature_factor, cable.ampacity_30c_a * cable.temperature_factor * sun
     if tables is None:
         raise ParameterError("electrical-design.dc: the ampacity is not declared and no cable table was given")
     base = ampacity_tables.base_ampacity(tables, cable.installation, section)
     factor = ampacity_tables.temperature_factor(tables, cable.ambient_under_modules_c)
-    return base, factor, base * factor
+    return base, factor, base * factor * sun
 
 
 def choose_section(worst, cable, ampacities, design):

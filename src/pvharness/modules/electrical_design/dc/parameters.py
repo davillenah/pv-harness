@@ -25,6 +25,8 @@ class Cable:
     ampacity_source: str = ""  # origin of a declared ampacity and its factor (catalogue, standard); empty when read from tables
     bifacial_gain_pct: float = 0.0  # rear-side increase of the module short-circuit current (IEC 62548-1); 0: monofacial
     bifacial_gain_source: str = ""
+    sun_exposed: bool = False  # runs in direct sunlight: an additional ampacity factor (AEA 90364-7-771)
+    sun_factor: float = 1.0  # that factor, set by the module from the stored standard when the cable is exposed
 
 
 @dataclass(frozen=True)
@@ -89,6 +91,13 @@ def _leapfrog(cable):
     return cable.number("leapfrog_extra_m_per_module", 0.01, 10)
 
 
+def _sun(cable):
+    value = cable.raw("sun_exposed", False)
+    if not isinstance(value, bool):
+        raise ParameterError("electrical-design.dc.cable.sun_exposed: true or false")
+    return value
+
+
 def _bifacial(cable):
     """Rear-side gain of the short-circuit current of a bifacial module, with where it comes from."""
     if cable.raw("bifacial_current_gain_pct", None) is None:
@@ -112,6 +121,6 @@ def parse(raw):
               _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
               *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable),
-              cable.text("max_drop_source"), _ampacity_source(cable), *_bifacial(cable)),
+              cable.text("max_drop_source"), _ampacity_source(cable), *_bifacial(cable), _sun(cable)),
         root.section("output_text").data,
         inverter_position.parse(root.raw("inverter_position", None), "electrical-design.dc.inverter_position"))

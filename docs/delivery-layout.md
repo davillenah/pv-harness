@@ -12,7 +12,7 @@ metadata, Word templates, titles and header patterns are project data.
 ```text
 <job>/
     00_Plantillas_Cliente/        client templates: Word template, quotation sheet, title blocks
-    01_Informacion_de_Entrada/    01_Fotos, 02_Planos_del_Cliente, 03_Especificaciones, 04_Referencias
+    01_Informacion_de_Entrada/    01_Fotos, 02_Planos_del_Cliente, 03_Especificaciones, 04_Referencias, 05_Hojas_de_Datos
     02_Editables/                 01_Calculos_y_Memorias, 02_Planos, 03_Pliego, 04_Computo_y_Cotizacion,
                                   05_Cronograma, 06_Modelo_3D, 07_Scripts, 08_Simbolos
     03_Entregables/               Rev_<rev>_<date>/ per issue
@@ -123,3 +123,10 @@ quotation reference] [--no-office]`
   user and the council approve a real issue).
 
 Requires pandoc and lxml; Word and Excel through PowerShell when present (`--no-office` skips them).
+
+## Datasheet annex
+The datasheets of the main equipment (modules, inverters, protections) that the user keeps as PDF in
+`01_Informacion_de_Entrada/05_Hojas_de_Datos` are issued with the memos, in `02_Memorias/Anexo_Hojas_de_Datos`
+(`05_Datasheets` and `Annex_Datasheets` in English). With none there the issue warns that the memos go without that
+annex. The memos keep their own annexes (input data, graphic evidence, verification tables): decided by the owner,
+CHG-244.

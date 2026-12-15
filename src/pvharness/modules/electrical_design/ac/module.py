@@ -44,7 +44,10 @@ def gather(r):
 
 class AcDesignModule(Module):
     def parse(self, raw):
-        return parameters.parse(raw)
+        p = parameters.parse(raw)
+        if p.feeder.sun_exposed:  # the factor of the stored standard, so the study and the memo state the same one
+            p = replace(p, feeder=replace(p.feeder, sun_factor=cable_tables.load_sun_factor()))
+        return p
 
     def compute(self, p, requirements):
         context = gather(requirements)

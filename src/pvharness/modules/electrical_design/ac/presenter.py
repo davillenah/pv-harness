@@ -46,11 +46,12 @@ class Presenter:
 
     def _ampacity_note(self):
         """How the ampacity is built, when it comes from the stored tables; nothing when the project declares it."""
-        parts = self.study.ampacity_parts
+        parts, feeder = self.study.ampacity_parts, self.p.feeder
+        sun = _words("sun_factor").format(factor=number(feeder.sun_factor)) if feeder.sun_exposed else ""
         if parts is None:
-            return ""
-        how = self.p.feeder.install
-        return _words("ampacity_note").format(base=compact(parts[0]), ambient=compact(how.ambient_c),
+            return _words("sun_declared").format(factor=number(feeder.sun_factor)) if feeder.sun_exposed else ""
+        how = feeder.install
+        return _words("ampacity_note").replace("{sun}", sun).format(base=compact(parts[0]), ambient=compact(how.ambient_c),
                                               kt=number(parts[1]), kg=number(parts[2]), circuits=how.circuits,
                                               method=how.method, insulation=how.insulation)
 
