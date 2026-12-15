@@ -1,0 +1,79 @@
+{
+ "id": "max-disconnection-times-terminal-circuits",
+ "title": "Maximum disconnection times for protection against indirect contact by automatic disconnection in terminal circuits (Table 771.18.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   135
+  ],
+  "clause": "771.18.4.3 (printed page 124)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.18.I"
+ ],
+ "grids": [
+  {
+   "name": "771.18.I: Maximum disconnection time (s) by earthing scheme, phase voltage U0 and current type",
+   "columns": [
+    "Earthing scheme",
+    "50 V < U0 <= 120 V: ac",
+    "50 V < U0 <= 120 V: dc",
+    "120 V < U0 <= 230 V: ac",
+    "120 V < U0 <= 230 V: dc",
+    "230 V < U0 <= 400 V: ac",
+    "230 V < U0 <= 400 V: dc"
+   ],
+   "rows": [
+    [
+     "TN",
+     0.4,
+     "a)",
+     0.2,
+     5.0,
+     0.06,
+     0.2
+    ],
+    [
+     "TT",
+     0.2,
+     "(merged with the TN row above: a)",
+     0.06,
+     0.2,
+     0.01,
+     0.02
+    ],
+    [
+     "IT",
+     "See 771.3.3.3 and 771-H.5 (one merged cell across all voltage ranges)",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Applies, whatever the earthing scheme, to indirect-contact protection by automatic disconnection in terminal circuits. The values come from the presumed maximum contact-voltage curves (for 24 V ac) in Chapter 41 of AEA 90364 and are for a phase voltage U0. Times are in seconds.",
+  "a) Disconnection may be required for reasons other than protection against electric shock. The 'a)' cell in the dc column of the first voltage range is one merged cell covering both TN and TT.",
+  "The IT row is not a time: it refers to 771.3.3.3 and 771-H.5, in a cell merged across all columns.",
+  "Note 1: for sectional circuits in TT schemes, disconnection times less than or equal to 1 s are admitted; for TN schemes, also for sectional circuits, times less than or equal to 5 s.",
+  "Text below the table: in the TT scheme, indirect-contact protection by automatic disconnection may use only residual-current devices, not overcurrent devices, because those would work only if the earth resistances Rb (supply neutral) and Ra (installation protection) were very low, which is hard to obtain and cannot be guaranteed over time.",
+  "Duplicate: the same table is stored in disconnection-times.json (read, not edited; its values agree with this file)."
+ ],
+ "verification": [
+  {
+   "old": "all 12 time values, voltage ranges and the 'a)' and IT merged cells",
+   "new": "confirmed unchanged; merged cells now explicit",
+   "page": 135
+  },
+  {
+   "old": "title 'Tables 771.18.I'",
+   "new": "descriptive English title; file and id renamed from table-771-18-I",
+   "page": 135
+  }
+ ]
+}

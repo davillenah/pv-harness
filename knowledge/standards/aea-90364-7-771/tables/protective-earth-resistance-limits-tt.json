@@ -1,0 +1,133 @@
+{
+ "id": "protective-earth-resistance-limits-tt",
+ "title": "Table 771.3.I - Maximum protective earth resistance Ra by rated residual current of the RCD (TT scheme)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   20
+  ],
+  "clause": "771.3.3.1 (printed page 9)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.3.I",
+  "TT scheme",
+  "earth resistance",
+  "Ra",
+  "RCD",
+  "residual current",
+  "UL 24 V",
+  "UL 50 V"
+ ],
+ "grids": [
+  {
+   "name": "771.3.I: Maximum earth resistance Ra of the exposed conductive parts by RCD rated residual current (IDn)",
+   "columns": [
+    "Sensitivity",
+    "Rated residual current IDn of the RCD",
+    "Column 1: max Ra (ohm) for UL 50 V",
+    "Column 2: max Ra (ohm) for UL 24 V",
+    "Column 3: max Ra permitted (ohm)"
+   ],
+   "rows": [
+    [
+     "Low",
+     "20 A",
+     "2.5",
+     "1.2",
+     "0.6"
+    ],
+    [
+     "Low",
+     "10 A",
+     "5",
+     "2.4",
+     "1.2"
+    ],
+    [
+     "Low",
+     "5 A",
+     "10",
+     "4.8",
+     "2.4"
+    ],
+    [
+     "Low",
+     "3 A",
+     "17",
+     "8",
+     "4"
+    ],
+    [
+     "Medium",
+     "1 A",
+     "50",
+     "24",
+     "12"
+    ],
+    [
+     "Medium",
+     "500 mA",
+     "100",
+     "48",
+     "24"
+    ],
+    [
+     "Medium",
+     "300 mA",
+     "167",
+     "80",
+     "40"
+    ],
+    [
+     "Medium",
+     "100 mA",
+     "500",
+     "240",
+     "40"
+    ],
+    [
+     "High",
+     "30 mA inclusive and below",
+     "Up to 1666",
+     "800",
+     "40"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.3.3.1: the TT scheme has one point of the supply system (usually the neutral) connected directly to an earth electrode (service earth) by the supplier; the exposed conductive parts of the installation are connected through a PE conductor and an earthing conductor to another earth electrode (protective earth), electrically independent of the service earth.",
+  "771.3.3.1: where the distribution company makes a supplementary earthing adjacent to the building to reinforce the neutral earthing, it must be treated as service earth and keep a minimum distance of 10 equivalent radii from the protective earth (example: Table 771.3.II).",
+  "Note 1: the concept of 'an earth electrode' in the building does not exclude multiple electrodes or additional earthings in the building, all interconnected by an insulated or bare bonding conductor.",
+  "Table 771.3.I gives, for each rated residual current IDn of the RCD, the maximum earth resistance of the exposed conductive parts so that their potential does not permanently exceed UL = 50 V and UL = 24 V. Law 19587 (Decrees 351/79 and 911/96) sets the contact limit voltage UL at 24 V, which is why this value is adopted by this Regulation.",
+  "Because in practice the values used must be lower, to allow for occasional variations, the maximum values are those of column 3. Column 1 (UL = 50 V, the conventional contact limit voltage adopted by IEC 60364 for dry and wet environments) is given for information only.",
+  "For this Section of the Regulation the permanent maximum value of the protective earth resistance must be 40 ohm or less.",
+  "In premises without fire risk with BA4 or BA5 personnel, where RCDs with IDn > 300 mA are used for protection against indirect contact (see 771.18.4.3 b.2), earth electrodes shall be made with resistances equal to or less than the values of column 3 of Table 771.3.I.",
+  "Note 2: the table corresponds to Table 53 C of 531.2.4.2.2 of this Regulation.",
+  "Table layout: sensitivity 'Low' groups the rows 20 A, 10 A, 5 A, 3 A; 'Medium' groups 1 A, 500 mA, 300 mA, 100 mA; 'High' is the single row 'Up to 30 mA inclusive'. Column 3 values are printed in bold. The 30 mA row reads 'Up to 1666' in column 1 as printed."
+ ],
+ "verification": [
+  {
+   "old": "title 'Table 771.3.I'",
+   "new": "descriptive English title",
+   "page": 20
+  },
+  {
+   "old": "clause 'printed pages 9'",
+   "new": "'printed page 9'",
+   "page": 20
+  },
+  {
+   "old": "notes paraphrased (clause text, Exception, Notes 1 and 2)",
+   "new": "faithful English renderings; clause text on TT scheme and UL 24 V/50 V basis added",
+   "page": 20
+  },
+  {
+   "old": "all 27 table values",
+   "new": "unchanged, checked against the image (20 A 2.5/1.2/0.6 ... 30 mA up to 1666/800/40)",
+   "page": 20
+  }
+ ]
+}

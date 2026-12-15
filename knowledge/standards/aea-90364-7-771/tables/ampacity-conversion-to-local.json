@@ -1,0 +1,67 @@
+{
+ "id": "ampacity-conversion-to-local",
+ "title": "Conversion of IEC 60364-5-52 ampacities to the local reference conditions (771.16.2)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   103,
+   104
+  ],
+  "clause": "771.16.2, 771.16.2.1.1 to 771.16.2.1.5 (printed pages 92, 93)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "reference ambient",
+  "40 C",
+  "conversion"
+ ],
+ "rules": [
+  "Reference ambient adopted by this standard: air 40 C; buried cables or ducts: soil 25 C and thermal resistivity 1 K m/W. IEC 60364 uses air 30 C, soil 20 C and 2.5 K m/W, so its tables were converted with the factors below (771.16.2).",
+  "The 40 C regional ambient applies to the low voltage concession area of the national electricity regulator; the calculation ambient is the temperature of the place without the heat of the equipment being sized (771.16.2.1.1 note and 771.16.2.1.2).",
+  "Conductor limit in continuous service at 100 % load: 70 C for PVC or thermoplastic, 90 C for XLPE, EPR or thermosetting (771.16.2.1.3).",
+  "Conductor limit in short circuit for up to 5 s: 160 C for PVC or thermoplastic, 250 C for XLPE, EPR or thermosetting (771.16.2.1.4).",
+  "Ambient different from the reference is accepted only for permanent reasons (location, altitude, underground or cave installation); cooling by fans or air conditioning is not accepted. A lower ambient is allowed only if the failure of the cooling equipment takes the installation out of service (771.16.2.1.5 note 1).",
+  "Other ambient temperatures: use Tables 771.16.II.a, VII and IX on the values of Tables I, III, V, VI and VIII; grouping: Table 771.16.II.b (771.16.2.1.5).",
+  "The factors of Tables 771.16.II.a and IV do not include solar or infrared radiation; for cables exposed to it compute the ampacity with IEC 60287 and justify it in the calculation memo (771.16.2.1.5 and its note 2).",
+  "Grouping factors are averages for the whole range of sizes and installation types, valid for similar, equally loaded cables; take care with the smallest cables of a mixed group (771.16.2.1.5 notes 3 and 4)."
+ ],
+ "grids": [
+  {
+   "name": "conversion factors",
+   "columns": [
+    "conversion",
+    "PVC",
+    "XLPE or EPR"
+   ],
+   "rows": [
+    [
+     "air 30 C to 40 C",
+     0.87,
+     0.91
+    ],
+    [
+     "soil 20 C to 25 C",
+     0.95,
+     0.96
+    ],
+    [
+     "soil 2.5 to 1 K m/W",
+     1.18,
+     1.18
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Each factor converts the IEC ampacity to the local reference condition: air x0.87 (PVC) or x0.91 (XLPE or EPR); soil temperature x0.95 (PVC) or x0.96 (XLPE or EPR); soil resistivity x1.18, printed once for buried cables or cables in buried ducts and not split by insulation.",
+  "Previous note 'whether the 1.18 applies to both insulations is to be checked' removed: the page prints one factor without an insulation distinction."
+ ],
+ "verification": [
+  "Numeric check: 0.87, 0.91, 0.95, 0.96, 1.18 match page 103: no numeric corrections.",
+  "source.pages 103 -> 103,104: the 70/90 C and 160/250 C limits and the solar radiation rule are printed on page 104 (printed page 93), not 103.",
+  "source.clause 771.16.2 (printed 92) -> 771.16.2 to 771.16.2.1.5 (printed 92, 93).",
+  "Note on soil factor applicability replaced: it is printed once for both insulations.",
+  "Added rules: reference temperatures, regional ambient, permanence of ambient difference, grouping notes."
+ ]
+}

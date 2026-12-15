@@ -1,0 +1,397 @@
+{
+ "id": "conduit-fill",
+ "title": "Maximum number of conductors per steel conduit (Table 771.12.IX) and conduit rules",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   94,
+   95
+  ],
+  "clause": "771.12.3.13.4 (printed pages 83, 84)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "conduit fill",
+  "raceway",
+  "conduit"
+ ],
+ "rules": [
+  "Circular conduits: the minimum inner diameter follows the number, section and outer diameter (with insulation) of the conductors, per Table 771.12.IX.",
+  "Cases not covered by Table 771.12.IX and non-circular raceways: total area of the conductors including insulation at most 35 % of the smallest inner section of the raceway.",
+  "Non-metallic conduit, straight run without bends, one conductor or single-core cable per conduit (for example wall, slab, column or beam crossings): inner diameter at least 1.5 times the largest outer diameter of the conductor or cable (fire insulation added later is not considered).",
+  "Main and sectional circuits: minimum inner diameter 15 mm for circular conduit (RL 19 and RS 19), minimum section 200 mm2 for other shapes.",
+  "Final circuits, general or special use: minimum inner diameter 13 mm for circular conduit (RL 16 and RS 16), minimum section 150 mm2 for other shapes.",
+  "A single insulated conductor or single-core cable inside a metal conduit is not permitted.",
+  "Box minimum sizes follow the quantity and section of conductors and devices (Tables 771.12.X, XI, XII).",
+  "Table 771.12.IX note: for semi-heavy conduit the table is based on Series 2 of IRAM-IAS U 500 2005."
+ ],
+ "grids": [
+  {
+   "name": "conductors per conduit (Table 771.12.IX)",
+   "columns": [
+    "conduit",
+    "inner area mm2",
+    "1.5",
+    "2.5",
+    "4",
+    "6",
+    "10",
+    "16",
+    "25",
+    "35",
+    "50",
+    "70"
+   ],
+   "rows": [
+    [
+     "RS 16",
+     132,
+     "4+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RL 16",
+     154,
+     "5+PE",
+     "3+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RS 19",
+     177,
+     "6+PE",
+     "4+PE",
+     "3+PE",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RL 19",
+     227,
+     "7+PE",
+     "5+PE",
+     "4+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RS 22",
+     255,
+     "9+PE",
+     "6+PE",
+     "4+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RL 22",
+     314,
+     "11+PE",
+     "7+PE",
+     "5+PE",
+     "3+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RS 25",
+     346,
+     "13+PE",
+     "9+PE",
+     "6+PE",
+     "3+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RL 25",
+     416,
+     null,
+     "10+PE",
+     "7+PE",
+     "4+PE",
+     "2+PE",
+     "2+PE",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RS 32",
+     616,
+     null,
+     "15+PE",
+     "11+PE",
+     "6+PE",
+     "4+PE",
+     "3+PE",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RL 32",
+     661,
+     null,
+     null,
+     "12+PE",
+     "7+PE",
+     "4+PE",
+     "3+PE",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RS 38",
+     908,
+     null,
+     null,
+     null,
+     "9+PE",
+     "6+PE",
+     "4+PE",
+     "2+PE",
+     "2+PE",
+     null,
+     null
+    ],
+    [
+     "RL 38",
+     962,
+     null,
+     null,
+     null,
+     "10+PE",
+     "7+PE",
+     "5+PE",
+     "3+PE",
+     "2+PE",
+     null,
+     null
+    ],
+    [
+     "RS 51",
+     1662,
+     null,
+     null,
+     null,
+     "18+PE",
+     "12+PE",
+     "9+PE",
+     "5+PE",
+     "4+PE",
+     "3+PE",
+     "2+PE"
+    ],
+    [
+     "RL 51",
+     1810,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "9+PE",
+     "6+PE",
+     "4+PE",
+     "3+PE",
+     "2+PE"
+    ]
+   ]
+  },
+  {
+   "name": "conductor outer diameter and area (header rows of Table 771.12.IX)",
+   "columns": [
+    "section mm2",
+    "max outer diameter mm",
+    "area mm2"
+   ],
+   "rows": [
+    [
+     1.5,
+     3.5,
+     9.62
+    ],
+    [
+     2.5,
+     4.2,
+     13.85
+    ],
+    [
+     4,
+     4.8,
+     18.1
+    ],
+    [
+     6,
+     6.3,
+     31.17
+    ],
+    [
+     10,
+     7.6,
+     45.36
+    ],
+    [
+     16,
+     8.8,
+     60.82
+    ],
+    [
+     25,
+     11,
+     95.03
+    ],
+    [
+     35,
+     12.5,
+     122.72
+    ],
+    [
+     50,
+     14.5,
+     165.13
+    ],
+    [
+     70,
+     17,
+     226.98
+    ]
+   ]
+  },
+  {
+   "name": "usable volume of flush boxes (Table 771.12.X)",
+   "columns": [
+    "box",
+    "volume cm3",
+    "usable volume cm3"
+   ],
+   "rows": [
+    [
+     "rectangular 5x10",
+     240,
+     120
+    ],
+    [
+     "square 10x10",
+     400,
+     200
+    ],
+    [
+     "large octagonal",
+     250,
+     120
+    ],
+    [
+     "small octagonal",
+     155,
+     75
+    ]
+   ]
+  },
+  {
+   "name": "volume taken by each conductor passing or branching in a box (Table 771.12.XI)",
+   "columns": [
+    "section mm2",
+    "minimum volume cm3"
+   ],
+   "rows": [
+    [
+     1.5,
+     6
+    ],
+    [
+     2.5,
+     8.5
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     6,
+     20
+    ],
+    [
+     10,
+     25
+    ]
+   ]
+  },
+  {
+   "name": "typical volume taken by devices (Table 771.12.XII)",
+   "columns": [
+    "device",
+    "typical volume cm3"
+   ],
+   "rows": [
+    [
+     "single-pole switch",
+     "6 to 25"
+    ],
+    [
+     "socket 2P+T, 10 A",
+     "18 to 38"
+    ],
+    [
+     "socket 2P+T, 20 A",
+     "32 to 40"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "RL light steel, RS semi-heavy steel (IRAM). Blank cells in Table 771.12.IX mean the combination is not given, stored as null; on page 95 the same combinations are printed '-'.",
+  "The RL 51 cells for 6 and 10 mm2 are blank in the printed table (page 94) while RS 51 shows 18+PE and 12+PE; they are kept null, probably an omission of the standard.",
+  "Tray width and C channel fill rules were moved to conduits-trays-and-routes, where their pages are listed (pages 76 to 82)."
+ ],
+ "verification": [
+  "Numeric check: all 14 conduit rows x 10 section columns (pages 94 and 95), the diameters and areas of the 10 sections match: no numeric corrections.",
+  "Rule corrected: 'Minimum conduit RL/RS 19 for main and distribution lines, RL/RS 16 for final circuits' -> minimum inner diameter 15 mm (RL 19, RS 19) and 200 mm2 for other shapes for main and sectional circuits; 13 mm (RL 16, RS 16) and 150 mm2 for final circuits (page 94).",
+  "Rule moved out (verified, not wrong): tray rule (771.12.3.9.2, pages 78) and C channel rule 45 %/35 % (771.12.3.10.2, page 82); both now in conduits-trays-and-routes.",
+  "Added: 1.5 x diameter rule for single non-metallic conduit, ban on a single conductor in metal conduit, Tables 771.12.X, XI, XII (page 95)."
+ ]
+}

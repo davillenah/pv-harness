@@ -1,0 +1,48 @@
+{
+ "id": "parallel-cable-arrangement",
+ "title": "Cables in parallel: allowed circuits, drawn tray arrangements and symmetry factor (771.12.3.13.1 and 771.16.2.3.2)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   92,
+   111,
+   112
+  ],
+  "clause": "771.12.3.13.1 (printed page 81); 771.16.2.3.2 (printed pages 100, 101)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "parallel",
+  "cables per phase",
+  "symmetry factor",
+  "tray",
+  "arrangement"
+ ],
+ "rules": [
+  "Circuits (main, sectional and final) are not to be made with conductors in parallel. Only if the current exceeds the maximum ampacity of the conductors may parallel branches be made, respecting the protection conditions of Chapter 43 and the laying conditions of Chapter 52 (771.12.3.13.1, page 92).",
+  "If laid on a cable tray, the physical arrangement must follow one of the drawn patterns. Numbers 1, 2, 3 are the phase conductors L1, L2, L3, N is the neutral; each circle is one cable.",
+  "Two cables per phase, arrangement A (two tiers): bottom row, left to right, 2 3 N N 3 2; a phase 1 cable rests in each of the two hollows above the pairs (2,3) and (3,2), so the top row shows 1 and 1.",
+  "Two cables per phase, arrangement B (two tiers, neutrals outside): bottom row N 2 3 3 2 N; a phase 1 cable above the pair (2,3) and another above the pair (3,2).",
+  "Two cables per phase, arrangement C (one row): 1 2 3 N N 3 2 1.",
+  "Two cables per phase, arrangement D (one row, neutrals outside): N 1 2 3 3 2 1 N.",
+  "Four cables per phase, arrangement E (two tiers): bottom row N 2 3 3 2 N N 2 3 3 2 N with four phase 1 cables on top, one above each of the pairs (2,3), (3,2), (2,3), (3,2).",
+  "Four cables per phase, arrangement F (one row): N 1 2 3 3 2 1 N N 1 2 3 3 2 1 N.",
+  "Every drawn pattern is mirror symmetric around its centre; the text says the arrangement must follow 'some' of these configurations. Note on page 92: for the symmetry factor of these arrangements see 771.16.2.3.2.",
+  "Ampacity of several cables in parallel needs two factors: the grouping factor of Table 771.16.IV and a symmetry factor fs that accounts for unequal current sharing between single-core conductors (771.16.2.3.2, page 112).",
+  "Use as few parallel cables as possible; not more than four cables per phase is advisable (page 112).",
+  "fs = 1 for the configurations of 771.12.3.13.1 with 2 or 4 cables per phase (page 112).",
+  "fs = 0.8 if the configurations for 2 or 4 cables per phase are not respected, or when 3 cables per phase are used (page 112).",
+  "fs = 0.8 for parallel multicore cables, whatever the number of cables (page 112).",
+  "Table 771.16.IV note 5 (page 111): a group of n parallel cables may be treated as n/2 circuits of two loaded conductors or n/3 circuits of three loaded conductors."
+ ],
+ "grids": [],
+ "notes": [
+  "The drawings carry no dimensions; positions are as seen from left to right in the image.",
+  "Page 112 also prints the additional factor 0.85 for cables exposed to direct solar radiation and the ambient correction reference (Table 771.16.II.a); these are kept in sun-and-parallel-factors, not repeated here.",
+  "Table 771.16.IV values (grouping) are stored in another file."
+ ],
+ "verification": [
+  "New file: arrangements read from the drawings on page 92; factors read from pages 111 and 112."
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "switchboard-factors",
+ "title": "Switchboards: assigned diversity, PE and bonding sections (Tables 771.20.I to 771.20.IV)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   162,
+   166,
+   167
+  ],
+  "clause": "771.20 (printed pages 151, 155, 156)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "switchboard",
+  "diversity",
+  "PE",
+  "bonding"
+ ],
+ "rules": [
+  "Assigned diversity factor of a board (771.20.4.1): ratio of the maximum sum at any instant of the expected currents in all main circuits considered to the sum of the rated currents of all main circuits of the board or chosen part. If the maker or designer defines a factor, it is used for the heating test per 8.2.1 of IEC 60439-1.",
+  "Table 771.20.I applies to boards to IEC 60439-1 operable only by persons BA4 or BA5, when actual currents are unknown. Table 771.20.II applies to boards also to IEC 60439-3 (operable by persons BA1 and by BA4 or BA5); the number of main circuits is then the number of outgoing circuits connected to each phase or line of the supply.",
+  "PE or PEN section in boards with external conductors to connect (a7): not below Table 771.20.III, or calculated with the formula of 771-C.3.1.1 using disconnection times between 0.2 s and 0.5 s, or by test (the fault loop impedance after the IEC 60439-1 8.2.4.2 test must meet the trip condition, and trip conditions must avoid a temperature rise that could damage the PE or its continuity). Non-standard results go to the next larger standard section.",
+  "Table 771.20.III is valid only when the PE or PEN has the same material as the line conductors; otherwise use equivalent conductance. It assumes neutral current not above 30 % of line current; for heavy PEN currents (for example large fluorescent lighting) the PEN may need the same or higher ampacity than the line conductors by special agreement.",
+  "PEN in boards: at least 10 mm2 Cu or 16 mm2 Al; need not be insulated inside the board; structural parts must not be used as PEN, but copper or aluminium mounting rails may.",
+  "Bonding of metal parts of the board without electrical devices fixed on them: bond to the earth bar or metal structure with a bonding conductor per 771-C.8.1.1 (half the largest PE of the board, minimum 6 mm2 Cu, may be limited to 25 mm2 Cu). With electrical devices fixed on them (for example doors): PE to the earth bar sized per Table 771.20.IV from the largest rated current Ie of the device, never below 6 mm2; flexible or braided; green and yellow if insulated.",
+  "Table 771.20.IV also governs the bonding conductor for device exposed parts that cannot be connected to the protective circuit by their fixing (a10), keeping the minimum for doors."
+ ],
+ "grids": [
+  {
+   "name": "diversity, IEC 60439-1 (771.20.I)",
+   "columns": [
+    "main circuits",
+    "factor"
+   ],
+   "rows": [
+    [
+     "2 and 3",
+     0.9
+    ],
+    [
+     "4 and 5",
+     0.8
+    ],
+    [
+     "6 to 9",
+     0.7
+    ],
+    [
+     "10 or more",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "diversity, IEC 60439-3 (771.20.II)",
+   "columns": [
+    "main circuits",
+    "factor"
+   ],
+   "rows": [
+    [
+     "2 and 3",
+     0.8
+    ],
+    [
+     "4 and 5",
+     0.7
+    ],
+    [
+     "6 to 9",
+     0.6
+    ],
+    [
+     "10 or more",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "PE section in switchboards (771.20.III)",
+   "columns": [
+    "line section S mm2",
+    "minimum PE mm2"
+   ],
+   "rows": [
+    [
+     "S <= 16",
+     "S"
+    ],
+    [
+     "16 < S <= 35",
+     16
+    ],
+    [
+     "35 < S <= 400",
+     "S/2"
+    ],
+    [
+     "400 < S <= 800",
+     200
+    ],
+    [
+     "S > 800",
+     "S/4"
+    ]
+   ]
+  },
+  {
+   "name": "copper bonding conductor (771.20.IV)",
+   "columns": [
+    "rated current Ie A",
+    "minimum section mm2"
+   ],
+   "rows": [
+    [
+     "Ie <= 20",
+     "S"
+    ],
+    [
+     "20 < Ie <= 25",
+     2.5
+    ],
+    [
+     "25 < Ie <= 32",
+     4
+    ],
+    [
+     "32 < Ie <= 63",
+     6
+    ],
+    [
+     "Ie > 63",
+     10
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Table 771.20.IV: the S in the first row is the minimum section of the line conductor in mm2 (footnote of the page).",
+  "Table 771.20.III first row is printed 'S <= 16' with result S; the other ranges are 16 < S <= 35, 35 < S <= 400, 400 < S <= 800 and S > 800.",
+  "File pages 163 to 165 (printed 152 to 154) are not part of this file and were not read here."
+ ],
+ "verification": [
+  "No numeric correction: Tables 771.20.I and 771.20.II (p162), 771.20.III (p166) and 771.20.IV (p167) read cell by cell and match (factors 0.9/0.8/0.7/0.6 and 0.8/0.7/0.6/0.5; PE rows S, 16, S/2, 200, S/4; bonding S, 2.5, 4, 6, 10 mm2).",
+  "Rules added from the page text: definition of assigned diversity, applicability of Tables I and II, formula alternative and trip times 0.2 to 0.5 s, same-material condition, 30 % neutral assumption, PEN conditions, bonding of doors with a 6 mm2 minimum (p162, 166, 167).",
+  "Note added: S in Table 771.20.IV first row means minimum line conductor section (p167)."
+ ]
+}

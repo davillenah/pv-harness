@@ -1,0 +1,267 @@
+{
+ "id": "ampacity-xlpe-f-g",
+ "title": "Admissible current of XLPE single-core cables at 40 C, methods F and G (Table 771.16.III, XLPE part)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   110
+  ],
+  "clause": "771.16.2.3.1, Table 771.16.III (printed page 99)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "single core",
+  "method F",
+  "method G"
+ ],
+ "rules": [
+  "Method F: perforated or ladder tray, single-core cables in contact (2x1x, 3x1x trefoil, 3x1x flat). Method G: single-core cables separated by at least one diameter De (3x1x horizontal, 3x1x vertical).",
+  "Ambient 40 C, XLPE or thermosetting insulation, IRAM 2178 and 62266."
+ ],
+ "grids": [
+  {
+   "name": "copper",
+   "columns": [
+    "section mm2",
+    "F two single core",
+    "F three single core trefoil",
+    "F three single core flat",
+    "G three single core horizontal",
+    "G three single core vertical"
+   ],
+   "rows": [
+    [
+     25,
+     147,
+     123,
+     128,
+     166,
+     147
+    ],
+    [
+     35,
+     182,
+     154,
+     160,
+     206,
+     183
+    ],
+    [
+     50,
+     220,
+     188,
+     197,
+     250,
+     224
+    ],
+    [
+     70,
+     282,
+     244,
+     254,
+     321,
+     289
+    ],
+    [
+     95,
+     343,
+     298,
+     311,
+     391,
+     354
+    ],
+    [
+     120,
+     398,
+     349,
+     364,
+     455,
+     413
+    ],
+    [
+     150,
+     459,
+     404,
+     422,
+     525,
+     480
+    ],
+    [
+     185,
+     523,
+     464,
+     485,
+     602,
+     551
+    ],
+    [
+     240,
+     618,
+     552,
+     577,
+     711,
+     654
+    ],
+    [
+     300,
+     713,
+     640,
+     670,
+     821,
+     758
+    ],
+    [
+     400,
+     855,
+     749,
+     790,
+     987,
+     917
+    ],
+    [
+     500,
+     986,
+     861,
+     908,
+     1140,
+     1064
+    ],
+    [
+     630,
+     1141,
+     990,
+     1047,
+     1323,
+     1239
+    ]
+   ]
+  },
+  {
+   "name": "aluminium",
+   "columns": [
+    "section mm2",
+    "F two single core",
+    "F three single core trefoil",
+    "F three single core flat",
+    "G three single core horizontal",
+    "G three single core vertical"
+   ],
+   "rows": [
+    [
+     25,
+     110,
+     94,
+     97,
+     126,
+     111
+    ],
+    [
+     35,
+     137,
+     117,
+     123,
+     157,
+     139
+    ],
+    [
+     50,
+     167,
+     145,
+     150,
+     191,
+     171
+    ],
+    [
+     70,
+     216,
+     187,
+     196,
+     247,
+     222
+    ],
+    [
+     95,
+     263,
+     230,
+     240,
+     302,
+     273
+    ],
+    [
+     120,
+     307,
+     269,
+     280,
+     352,
+     319
+    ],
+    [
+     150,
+     354,
+     312,
+     326,
+     408,
+     371
+    ],
+    [
+     185,
+     407,
+     359,
+     376,
+     469,
+     428
+    ],
+    [
+     240,
+     482,
+     429,
+     448,
+     556,
+     511
+    ],
+    [
+     300,
+     558,
+     498,
+     520,
+     644,
+     593
+    ],
+    [
+     400,
+     673,
+     603,
+     632,
+     779,
+     721
+    ],
+    [
+     500,
+     779,
+     701,
+     733,
+     902,
+     838
+    ],
+    [
+     630,
+     906,
+     818,
+     857,
+     1050,
+     980
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Table 771.16.III note (page 110, printed 99): Flexible (class 5 of IEC 60228 or IRAM NM 280) conductors: multiply the tabulated values by 0.95 (the tables assume rigid class 2 conductors).",
+  "The note is printed after this table and refers to Table 771.16.III as a whole; see flexible-conductor-factor."
+ ],
+ "verification": [
+  "Numeric check: copper 13 rows x 5 and aluminium 13 rows x 5 match page 110: no numeric corrections.",
+  "Note 'Rigid conductors; flexible (class 5): multiply by 0.95' rewritten with the printed classes (IEC 60228 class 2 and 5, IRAM NM 280)."
+ ]
+}

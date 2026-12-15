@@ -1,0 +1,372 @@
+{
+ "id": "ampacity-direct-buried-d2-copper",
+ "title": "Admissible current of copper cables directly buried, method D2, 25 C soil, 1 K m/W (Table 771.16.VI)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   115,
+   116
+  ],
+  "clause": "771.16.2.3.4 (printed pages 104, 105)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "buried",
+  "direct",
+  "D2"
+ ],
+ "rules": [
+  "Circuit of three single-core cables in mutual contact or one multicore cable directly buried at 0.7 m depth, copper or aluminium, IRAM 2178 or 62266, soil 25 C and 1 K m/W (771.16.2.3.4).",
+  "Single-core cables directly buried and separated by at least one diameter may use a correction factor of 1.07 (771.16.2.3.4 note).",
+  "Column layouts: column 1 (1x) single-core cables, three in contact or five in a row; columns 2 and 4 are drawn without cover, columns 3 and 5 are drawn under a roof-shaped or arched cover; columns 2 and 3 are two-loaded-conductor cables (2x), columns 4 and 5 three-loaded-conductor cables (3x). The pictures carry no text explaining the covers."
+ ],
+ "grids": [
+  {
+   "name": "copper PVC",
+   "columns": [
+    "section mm2",
+    "single core (column 1)",
+    "two loaded (column 2)",
+    "two loaded (column 3)",
+    "three loaded (column 4)",
+    "three loaded (column 5)"
+   ],
+   "rows": [
+    [
+     1.5,
+     30,
+     29,
+     25,
+     25,
+     20
+    ],
+    [
+     2.5,
+     39,
+     39,
+     33,
+     34,
+     27
+    ],
+    [
+     4,
+     50,
+     51,
+     43,
+     44,
+     35
+    ],
+    [
+     6,
+     63,
+     65,
+     53,
+     55,
+     44
+    ],
+    [
+     10,
+     84,
+     88,
+     71,
+     74,
+     58
+    ],
+    [
+     16,
+     108,
+     112,
+     91,
+     95,
+     75
+    ],
+    [
+     25,
+     140,
+     144,
+     117,
+     123,
+     96
+    ],
+    [
+     35,
+     168,
+     173,
+     140,
+     147,
+     115
+    ],
+    [
+     50,
+     198,
+     "207*",
+     "166*",
+     173,
+     137
+    ],
+    [
+     70,
+     243,
+     "254*",
+     "205*",
+     211,
+     169
+    ],
+    [
+     95,
+     291,
+     "306*",
+     "242*",
+     254,
+     201
+    ],
+    [
+     120,
+     331,
+     "350*",
+     "276*",
+     290,
+     228
+    ],
+    [
+     150,
+     372,
+     "393*",
+     "312*",
+     325,
+     258
+    ],
+    [
+     185,
+     420,
+     "445*",
+     "350*",
+     369,
+     289
+    ],
+    [
+     240,
+     487,
+     "519*",
+     "405*",
+     428,
+     333
+    ],
+    [
+     300,
+     552,
+     "587*",
+     "457*",
+     484,
+     377
+    ],
+    [
+     400,
+     631,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     500,
+     726,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     630,
+     823,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "copper XLPE",
+   "columns": [
+    "section mm2",
+    "single core (column 1)",
+    "two loaded (column 2)",
+    "two loaded (column 3)",
+    "three loaded (column 4)",
+    "three loaded (column 5)"
+   ],
+   "rows": [
+    [
+     1.5,
+     34,
+     34,
+     29,
+     29,
+     25
+    ],
+    [
+     2.5,
+     45,
+     46,
+     39,
+     39,
+     33
+    ],
+    [
+     4,
+     56,
+     60,
+     50,
+     51,
+     42
+    ],
+    [
+     6,
+     70,
+     76,
+     63,
+     64,
+     52
+    ],
+    [
+     10,
+     94,
+     102,
+     83,
+     87,
+     69
+    ],
+    [
+     16,
+     121,
+     135,
+     106,
+     113,
+     89
+    ],
+    [
+     25,
+     157,
+     175,
+     137,
+     148,
+     114
+    ],
+    [
+     35,
+     189,
+     210,
+     165,
+     177,
+     138
+    ],
+    [
+     50,
+     231,
+     "251*",
+     "196*",
+     209,
+     163
+    ],
+    [
+     70,
+     280,
+     "307*",
+     "241*",
+     256,
+     202
+    ],
+    [
+     95,
+     327,
+     "369*",
+     "285*",
+     308,
+     239
+    ],
+    [
+     120,
+     379,
+     "420*",
+     "325*",
+     351,
+     272
+    ],
+    [
+     150,
+     424,
+     "472*",
+     "367*",
+     393,
+     307
+    ],
+    [
+     185,
+     473,
+     "535*",
+     "411*",
+     447,
+     344
+    ],
+    [
+     240,
+     555,
+     "623*",
+     "475*",
+     519,
+     398
+    ],
+    [
+     300,
+     624,
+     "704*",
+     "537*",
+     586,
+     449
+    ],
+    [
+     400,
+     710,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     500,
+     825,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     630,
+     941,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The five columns follow the 1x, 2x, 2x, 3x, 3x headings printed in the table.",
+  "* two-core cables are generally made up to 35 mm2; values for 2 x 50 mm2 to 2 x 300 mm2 correspond to three-core cables with the third core unused or used as PE.",
+  "Note 1: averages, dispersion generally below 5 %.",
+  "Note 2: Flexible (class 5 of IEC 60228 or IRAM NM 280) conductors: multiply the tabulated values by 0.95 (the tables assume rigid class 2 conductors).",
+  "Note 3: values are for balanced single-phase or three-phase circuits.",
+  "Note 4: for four-core cables use the three-core values.",
+  "Note 5: values were calculated with IEC 60287 for conductor temperatures of 70 C (PVC or thermoplastic) and 90 C (XLPE or thermosetting).",
+  "400, 500 and 630 mm2 are tabulated only for single-core cables (column 1); other cells are printed ---, stored as null.",
+  "The aluminium counterpart is in ampacity-direct-buried-d2-aluminium."
+ ],
+ "verification": [
+  "Numeric check: copper PVC (18 rows x 5, page 115) and copper XLPE (18 rows x 5, page 116) and every * mark match the images: no numeric corrections.",
+  "Added: single-core 1.07 factor, depth 0.7 m, notes 1 to 5, layout description."
+ ]
+}

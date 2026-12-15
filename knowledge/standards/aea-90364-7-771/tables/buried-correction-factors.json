@@ -1,0 +1,319 @@
+{
+ "id": "buried-correction-factors",
+ "title": "Correction factors for buried cables (Table 771.16.VII)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   119,
+   120
+  ],
+  "clause": "771.16.2.3.5 (printed pages 108, 109)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "buried",
+  "soil",
+  "thermal resistivity",
+  "grouping"
+ ],
+ "rules": [
+  "Applicable to directly buried cables and to cables in buried ducts (771.16.2.3.5).",
+  "Note 1: the factors are averages for the conductor sizes and installation forms of Table 771.16.VI; precision is about +-5 %.",
+  "Note 2: the factors apply to cables and ducts buried up to a depth of 0.7 m.",
+  "Table b applies to ducts (method D1) and to directly buried cables (method D2) relative to 1 K m/W.",
+  "Table c: number of circuits of directly buried cables; separation a is measured between inner edges; drawn groups: two-core cables, three-core cables, two single-core cables side by side, and three single-core cables in trefoil.",
+  "Table d1: one multicore cable per duct, ducts separated by a between inner edges. Table d2: one single-core cable per non-metallic duct, circuits of two or three cables, ducts separated by a between inner edges."
+ ],
+ "grids": [
+  {
+   "name": "a) soil temperature, relative to 25 C",
+   "columns": [
+    "soil C",
+    "PVC",
+    "XLPE or EPR"
+   ],
+   "rows": [
+    [
+     10,
+     1.16,
+     1.11
+    ],
+    [
+     20,
+     1.05,
+     1.04
+    ],
+    [
+     25,
+     1,
+     1
+    ],
+    [
+     30,
+     0.94,
+     0.97
+    ],
+    [
+     35,
+     0.88,
+     0.93
+    ],
+    [
+     40,
+     0.81,
+     0.89
+    ],
+    [
+     45,
+     0.75,
+     0.83
+    ],
+    [
+     50,
+     0.66,
+     0.79
+    ],
+    [
+     55,
+     0.58,
+     0.74
+    ],
+    [
+     60,
+     0.47,
+     0.68
+    ],
+    [
+     65,
+     null,
+     0.63
+    ],
+    [
+     70,
+     null,
+     0.55
+    ],
+    [
+     75,
+     null,
+     0.48
+    ],
+    [
+     80,
+     null,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "b) soil thermal resistivity, relative to 1 K m/W",
+   "columns": [
+    "K m/W",
+    "soil type",
+    "in ducts",
+    "direct buried"
+   ],
+   "rows": [
+    [
+     0.5,
+     "very moist soil",
+     1.08,
+     1.25
+    ],
+    [
+     0.8,
+     "moist soil",
+     1.02,
+     1.08
+    ],
+    [
+     1,
+     "normal dry soil",
+     1.0,
+     1.0
+    ],
+    [
+     1.5,
+     "very dry soil",
+     0.93,
+     0.85
+    ],
+    [
+     2,
+     "70 % soil and 30 % sand, both very dry",
+     0.89,
+     0.75
+    ],
+    [
+     2.5,
+     "70 % sand and 30 % soil, both very dry",
+     0.85,
+     0.67
+    ],
+    [
+     3,
+     "very dry sand",
+     0.81,
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "c) circuits directly buried",
+   "columns": [
+    "circuits",
+    "touching",
+    "one diameter",
+    "0.125 m",
+    "0.25 m",
+    "0.5 m"
+   ],
+   "rows": [
+    [
+     2,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.9
+    ],
+    [
+     3,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    [
+     4,
+     0.6,
+     0.6,
+     0.7,
+     0.75,
+     0.8
+    ],
+    [
+     5,
+     0.55,
+     0.55,
+     0.65,
+     0.7,
+     0.8
+    ],
+    [
+     6,
+     0.5,
+     0.55,
+     0.6,
+     0.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "d1) one multicore cable per duct",
+   "columns": [
+    "ducts",
+    "touching",
+    "0.25 m",
+    "0.5 m",
+    "1.0 m"
+   ],
+   "rows": [
+    [
+     2,
+     0.85,
+     0.9,
+     0.95,
+     0.95
+    ],
+    [
+     3,
+     0.75,
+     0.85,
+     0.9,
+     0.95
+    ],
+    [
+     4,
+     0.7,
+     0.8,
+     0.85,
+     0.9
+    ],
+    [
+     5,
+     0.65,
+     0.8,
+     0.85,
+     0.9
+    ],
+    [
+     6,
+     0.6,
+     0.8,
+     0.8,
+     0.9
+    ]
+   ]
+  },
+  {
+   "name": "d2) single-core cables in non-metallic ducts",
+   "columns": [
+    "circuits",
+    "touching",
+    "0.25 m",
+    "0.5 m",
+    "1.0 m"
+   ],
+   "rows": [
+    [
+     2,
+     0.8,
+     0.9,
+     0.9,
+     0.95
+    ],
+    [
+     3,
+     0.7,
+     0.8,
+     0.85,
+     0.9
+    ],
+    [
+     4,
+     0.65,
+     0.75,
+     0.8,
+     0.9
+    ],
+    [
+     5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    [
+     6,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Soil temperature factors (a) are printed for 10 to 80 C; PVC is printed --- (stored null) from 65 C upwards.",
+  "Soil type names in table b are translated from the printed headings."
+ ],
+ "verification": [
+  "Numeric check: table a (14 rows x 2), b (7 columns x 2 rows), c (5 x 5), d1 (5 x 4) and d2 (5 x 4) match pages 119 and 120: no numeric corrections.",
+  "Added: soil type for each resistivity in table b (new column), notes 1 and 2 of page 119, separation definitions of c, d1 and d2 and the drawn groups.",
+  "Rule 'about 5 % precision, for depths of 0.7 m' restated as +-5 % and 'up to a depth of 0.7 m' (printed)."
+ ]
+}

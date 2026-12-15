@@ -6,8 +6,9 @@
  "source_file": "library/standards/AEA_90364-7-771.pdf",
  "sha256": "f1702ab49144290ef8401a2cfc5eb9d896d2f7a2194185b56cdb47207ca47927",
  "pages": 269,
- "note": "Extracted data from the text layer and the page images of the private copy; values pending review by a licensed professional.",
+ "note": "Every table of the standard read from the page images by two readers and checked by two verifiers (2026-12-15); values pending review by a licensed professional.",
  "pending": [
-  "First study (2026-12-15) covered the tables a photovoltaic and low-voltage design uses; still to read from the page images: raceway and tray fill (771.12.II to XV), buried ampacity tables 771.16.V and VI and the PVC parts of 771.16.III, Tables 771.3.II, 771.16.VIII to XI, 771.16.XIII, 771.18.II, 771.20.I to IV, 771-C.I, 771-C.VIII and IX, 771-H.VII to XV and Annexes 771-I, J and L."
+  "Clause text is recorded only where it qualifies a table; drawings are described, not transcribed (Figure 771.16.I busbar k2 chart, figures of 771.12).",
+  "Misprints of the document kept as printed, with a note: Table 771-H.IV row 13000 A column 1; 771-H.VII 35 mm2 80 A curve B 6000 A; 771-H.VIII 35 mm2 80 A curve D 1500 A; Table 771-C.VI rows PVC 70 C and mineral PVC; RL 51 cells of Table 771.12.IX."
  ]
 }

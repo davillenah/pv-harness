@@ -1,0 +1,138 @@
+{
+ "id": "electrode-equivalent-radius",
+ "title": "Ten times the equivalent radius of IRAM 2309 and 2310 earth rods (Table 771.3.II)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   21,
+   22
+  ],
+  "clause": "771.3.3.1 (printed pages 10, 11)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "earth rod",
+  "electrode",
+  "equivalent radius",
+  "separation"
+ ],
+ "rules": [
+  "Equivalent radius Re ~ l / ln(l/d), with l the rod length and d the rod diameter, both in m (Note 4 of 771.3.3.1, page of Figure 771.3.A).",
+  "For IRAM 2309 and 2310 cylindrical rods, the installation earth must be more than ten (10) times the equivalent radius of the longest rod away from the service earth, in any direction, to count as a remote (independent) earth in a TT scheme (771.3.3.1; also Note 6 for the supplementary service earth required by some distributors).",
+  "For other configurations (mesh, plates, strips) the equivalent radius must be computed for the layout adopted (Note 5)."
+ ],
+ "grids": [
+  {
+   "name": "Table 771.3.II, equivalent radius for IRAM 2309 and 2310 rods",
+   "columns": [
+    "rod",
+    "outer diameter mm",
+    "length m",
+    "10 Re m"
+   ],
+   "rows": [
+    [
+     "1/2 in",
+     12.6,
+     1.5,
+     3.2
+    ],
+    [
+     "1/2 in",
+     12.6,
+     2.0,
+     4.0
+    ],
+    [
+     "1/2 in",
+     12.6,
+     3.0,
+     5.4
+    ],
+    [
+     "1/2 in",
+     12.6,
+     4.5,
+     7.6
+    ],
+    [
+     "1/2 in",
+     12.6,
+     6.0,
+     9.8
+    ],
+    [
+     "5/8 in",
+     14.6,
+     1.5,
+     3.2
+    ],
+    [
+     "5/8 in",
+     14.6,
+     2.0,
+     4.0
+    ],
+    [
+     "5/8 in",
+     14.6,
+     3.0,
+     5.6
+    ],
+    [
+     "5/8 in",
+     14.6,
+     4.5,
+     7.8
+    ],
+    [
+     "5/8 in",
+     14.6,
+     6.0,
+     10.0
+    ],
+    [
+     "3/4 in",
+     16.2,
+     1.5,
+     3.4
+    ],
+    [
+     "3/4 in",
+     16.2,
+     2.0,
+     4.2
+    ],
+    [
+     "3/4 in",
+     16.2,
+     3.0,
+     5.8
+    ],
+    [
+     "3/4 in",
+     16.2,
+     4.5,
+     8.0
+    ],
+    [
+     "3/4 in",
+     16.2,
+     6.0,
+     10.2
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The rule previously cited 771.18.5.3 for the 10 Re distance; that clause is not on pages 21 and 22; the distance is stated in 771.3.3.1 on printed page 10. Not checked against 771.18.5.3.",
+  "Note 3 (page 21): an independent earth is one far enough from other earths that its potential is not sensibly affected by the currents between earth and the other electrodes (IEV 195-02-02).",
+  "Printed 10 Re values agree with Re = l / ln(l/d) to about 0.1 m (for example 1/2 in rod, 1.5 m gives 3.1 against 3.2 printed; 6.0 m gives 9.7 against 9.8); stored as printed."
+ ],
+ "verification": [
+  "No numeric correction: all 15 rows (3 rod types x 5 lengths) of Table 771.3.II match the page (p22).",
+  "Rule corrected: the 10 Re distance is stated in 771.3.3.1 (p21) for the rod of greatest length; clause citation 771.18.5.3 removed because it is not on the pages read (p21).",
+  "Added Notes 3, 5 and 6 of p21."
+ ]
+}

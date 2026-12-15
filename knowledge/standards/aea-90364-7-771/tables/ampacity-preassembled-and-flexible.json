@@ -1,0 +1,248 @@
+{
+ "id": "ampacity-preassembled-and-flexible",
+ "title": "Preassembled aerial cables and flexible cables or cords (Tables 771.16.VIII to XI)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   121,
+   122
+  ],
+  "clause": "771.16.2.3.6 and 771.16.2.3.7 (printed pages 110, 111)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "preassembled",
+  "aerial bundle",
+  "flexible cord",
+  "ampacity"
+ ],
+ "rules": [
+  "Table VIII: ampacity of cables in preassembled low voltage aerial lines, ambient 40 C, exposed to the sun and with no wind, conductors at 90 C.",
+  "Table X: group reduction applies to preassembled cables laid in air, separated by between one quarter of a diameter and one diameter, in one plane, horizontal or vertical; the diameter of a preassembled cable is that of its circumscribed circle.",
+  "Flexible cables or cords (IRAM NM 247-5 and IRAM NM 287-4 under study): 300/500 V insulation, so not permitted in fixed installations (450/750 V minimum there) and fire behaviour is below that required for fixed wiring; the values are for connecting mobile or portable equipment only (771.16.2.3.7 note 1).",
+  "Table XI values assume multicore cables with neutral feed balanced loads (note 2)."
+ ],
+ "grids": [
+  {
+   "name": "Table 771.16.VIII ampacity A",
+   "columns": [
+    "section mm2",
+    "copper bipolar",
+    "copper tetrapolar",
+    "aluminium bipolar",
+    "aluminium tetrapolar"
+   ],
+   "rows": [
+    [
+     4,
+     45,
+     35,
+     null,
+     null
+    ],
+    [
+     6,
+     55,
+     45,
+     null,
+     null
+    ],
+    [
+     10,
+     70,
+     55,
+     null,
+     null
+    ],
+    [
+     16,
+     null,
+     75,
+     75,
+     60
+    ],
+    [
+     25,
+     null,
+     null,
+     96,
+     76
+    ],
+    [
+     35,
+     null,
+     null,
+     117,
+     96
+    ],
+    [
+     50,
+     null,
+     null,
+     145,
+     117
+    ],
+    [
+     70,
+     null,
+     null,
+     null,
+     152
+    ],
+    [
+     95,
+     null,
+     null,
+     null,
+     200
+    ],
+    [
+     120,
+     null,
+     null,
+     null,
+     250
+    ],
+    [
+     150,
+     null,
+     null,
+     null,
+     305
+    ],
+    [
+     185,
+     null,
+     null,
+     null,
+     380
+    ]
+   ]
+  },
+  {
+   "name": "Table 771.16.IX ambient temperature correction",
+   "columns": [
+    "ambient C",
+    "factor"
+   ],
+   "rows": [
+    [
+     20,
+     1.18
+    ],
+    [
+     25,
+     1.14
+    ],
+    [
+     30,
+     1.1
+    ],
+    [
+     35,
+     1.05
+    ],
+    [
+     40,
+     1.0
+    ],
+    [
+     45,
+     0.95
+    ],
+    [
+     50,
+     0.89
+    ]
+   ]
+  },
+  {
+   "name": "Table 771.16.X grouping of preassembled cables",
+   "columns": [
+    "number of cables",
+    "factor"
+   ],
+   "rows": [
+    [
+     1,
+     1.0
+    ],
+    [
+     2,
+     0.89
+    ],
+    [
+     3,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "Table 771.16.XI flexible cables in air at 40 C",
+   "columns": [
+    "nominal section mm2 (cores x section)",
+    "ampacity A"
+   ],
+   "rows": [
+    [
+     "3 x 2.5",
+     16
+    ],
+    [
+     "4 x 2.5",
+     16
+    ],
+    [
+     "5 x 2.5",
+     16
+    ],
+    [
+     "3 x 4",
+     22
+    ],
+    [
+     "4 x 4",
+     22
+    ],
+    [
+     "5 x 4",
+     22
+    ],
+    [
+     "3 x 6",
+     30
+    ],
+    [
+     "4 x 6",
+     30
+    ],
+    [
+     "5 x 6",
+     30
+    ],
+    [
+     "3 x 10",
+     40
+    ],
+    [
+     "4 x 10",
+     40
+    ],
+    [
+     "5 x 10",
+     40
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Cells printed ------- in Table VIII (not tabulated) are stored as null: copper above 10 mm2 bipolar and above 16 mm2 tetrapolar, aluminium below 16 mm2 and bipolar above 50 mm2.",
+  "Table VIII does not state the insulation; the 90 C header says copper conductors at 90 C and aluminium at 90 C.",
+  "Page 122 continues with 771.16.2.3.8 (copper busbars, 35 C ambient and 65 C busbar temperature), whose table is on page 123; not part of this file.",
+  "Table IX also appears in the text as the correction to apply to Table VIII at ambient other than 40 C (771.16.2.1.5)."
+ ],
+ "verification": [
+  "New file: all values read from the images of pages 121 and 122."
+ ]
+}

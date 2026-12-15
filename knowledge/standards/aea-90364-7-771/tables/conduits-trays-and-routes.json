@@ -1,0 +1,757 @@
+{
+ "id": "conduits-trays-and-routes",
+ "title": "Raceway requirements: conduits, trays, bends, buried ducts, identification and clearances (Tables 771.12.II to 771.12.XV)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   67,
+   68,
+   71,
+   72,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   95,
+   97,
+   98,
+   99
+  ],
+  "clause": "771.12 (printed pages 56, 57, 60, 61, 64, 65 to 71, 84, 86, 87, 88)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "tray",
+  "conduit",
+  "bending radius",
+  "buried duct",
+  "colour",
+  "clearance"
+ ],
+ "rules": [
+  "Trays carry only sheathed cables for a nominal voltage of at least 0.6/1 kV, single or multicore, to IRAM 2178, 2268 or 62266. Flexible cords (IRAM NM 247-5, 2188) are not allowed, nor insulated conductors NM 247-3 / 62267 as live conductors (a green-yellow one only as protective conductor) (771.12.3.9.2).",
+  "Wire-mesh trays: only control and signalling cables and power cables up to 4x16 mm2 (771.12.3.9.2).",
+  "Trays must not be used in lift shafts or where they may be physically damaged (771.12.3.9.1).",
+  "Metal trays are not protective conductors but are bonded to earth: a PE conductor runs inside, with at least one earth connection per whole tray section or fraction and one per accessory (771.12.3.9.2).",
+  "Tray supports: each 3 m section on at least two points 1.5 m apart (up to 2 m if justified). Cables are fixed every 2 m (multicore) or 1.5 m (single-core). Clear space of at least 0.2 m above the tray top edge, 0.6 m horizontal clear space per 1.2 m of total tray width, 0.3 m between tray lines (down to 0.2 m with correction factors), at most 1.5 m between a tray and the equipment it feeds (771.12.3.9.2).",
+  "Tray width = sum of the outer diameters of all cables plus spacing per the ampacity method, plus at least 20 % spare; one layer only (trefoil or square groups of single-core cables count as one layer). Trays holding only control and signalling cables may be filled to 40 % of the useful section, for side height up to 100 mm (771.12.3.9.2).",
+  "Mounting heights where no qualified personnel (BA1 to BA3): 2.2 m indoors, 3.5 m outdoors, 4 m with vehicle traffic; lower heights are allowed for qualified (BA5) or instructed (BA4) personnel, except dwellings and offices, with impact protection. Vertical trays need covers up to at least 2.2 m above the finished floor (771.12.3.9.3).",
+  "Outdoors in sun: IRAM 2178 / 62266 cables and NM 247-3 / 62267 conductors on trays must be shielded from ultraviolet radiation with a removable louvred cover fixed at four points per cover section, unless the cable is marked UV resistant; PVC cables are not UV resistant (771.12.3.9.3 and note, pages 79, 80, 81).",
+  "Solid-bottom trays outdoors or in damp rooms: slope of at least 1 % to drain points (771.12.3.9.3).",
+  "Metal trunking or ducts (Table 771.12.IV) and insulating ones (Table 771.12.V): protection against solar radiation class LOW inside buildings fully shielded, class HIGH outdoors or where direct, reflected or intermittent sun is possible (item 7.2).",
+  "Direct buried cables: trench bottom firm, smooth, stone free; at least 0.7 m deep; mechanical protection with bricks or covers per Figure 771.12.H; armour earthed at both ends at least; red or red-white warning tape 'PELIGRO ELECTRICO' 20 cm from the ground surface along the whole trench (771.12.4.2.1).",
+  "Buried ducts: slope at least 1 % towards inspection chambers, at least 0.7 m of backfill above the duct, access at each change of direction and at most every 25 m on straight runs unless justified in the project memo (771.12.4.2.2 and 771.12.4.2.4). Underground cables beneath buildings: duct extends at least 0.30 m beyond the building perimeter; crossing internal roads: concrete-protected ducts with at least one spare (771.12.4.2.3).",
+  "Buried splices and branches watertight, at least IP67 (771.12.4.2.5). Minimum distances to independent services in the same route: power to signalling or control 0.2 m, power to telecommunications 0.2 m, telecommunications to signalling 0.2 m, power to other services 0.5 m; a closed brick row or other fire-resistant dielectric barrier at least 0.05 m thick if not kept (771.12.4.3).",
+  "At most three bends between two consecutive boxes; interior angle not below 90 degrees for circular conduits; at least 10 outer diameters between two consecutive bends (771.12.3.8.5). A bend is a direction change with an interior angle between 90 and 135 degrees. Junction boxes at least every 12 m on straight horizontal runs and every 15 m on vertical runs (771.12.3.8.3).",
+  "No overhead lines across chimneys, sports fields, swimming pools, fountains, artificial lakes and similar places (771.12.5.3).",
+  "C channel (771.12.3.10.1): inner dimensions at most 50 mm base x 50 mm height; larger or without lid it is treated as a solid-bottom tray; lid removable with tools; allowed where maximum voltage is 400 V between lines or 230 V to earth; not allowed concealed (without access points), in hazardous areas, or enamel-only protected ferrous channels in severe corrosion.",
+  "C channel supports: external, at most every 3 m and within 60 cm of every box or end; joints with at least two fixings; with columns up to 3 m apart the joint needs four fixings. Supports sized for luminaires, channel, conduits and cables plus 80 kg at mid-span (771.12.3.10.1).",
+  "C channel wiring: insulated conductors NM 247-3 / 62267 only in channels with lid; tray-type cables (IRAM 2178, 2268, 62266) in any channel. PE always green-yellow insulated. Fill at most 45 % if joint couplings are outside the profile, 35 % if inside; splices accessible through a removable lid and not above 75 % of the cross-section at that point (771.12.3.10.2).",
+  "Insulating conduits (Tables 771.12.II wet works and 771.12.III dry works): minimum run length 3 m, non flame-propagating; see grids for the IEC 61386-1 classification."
+ ],
+ "grids": [
+  {
+   "name": "tray clearances (Table 771.12.VI)",
+   "columns": [
+    "from",
+    "distance m",
+    "direction"
+   ],
+   "rows": [
+    [
+     "floor",
+     2.2,
+     "vertical"
+    ],
+    [
+     "any normally accessible point (windows, balconies, mezzanines, platforms, stairs)",
+     1.25,
+     "any direction"
+    ]
+   ]
+  },
+  {
+   "name": "minimum bending radius mm (Table 771.12.VII)",
+   "columns": [
+    "outer diameter mm",
+    "bendable and bendable self-recovering, corrugated (not smooth inside)",
+    "bendable and bendable self-recovering, smooth inside",
+    "rigid insulating",
+    "rigid metallic"
+   ],
+   "rows": [
+    [
+     16,
+     48,
+     96,
+     48,
+     96
+    ],
+    [
+     20,
+     60,
+     120,
+     60,
+     120
+    ],
+    [
+     25,
+     75,
+     150,
+     75,
+     150
+    ],
+    [
+     32,
+     96,
+     192,
+     null,
+     null
+    ],
+    [
+     40,
+     160,
+     300,
+     null,
+     null
+    ],
+    [
+     50,
+     200,
+     480,
+     null,
+     null
+    ],
+    [
+     63,
+     252,
+     600,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "conductor identification (Table 771.12.XIII)",
+   "columns": [
+    "conductor",
+    "mark",
+    "colour"
+   ],
+   "rows": [
+    [
+     "line 1 (phase R)",
+     "L1",
+     "brown"
+    ],
+    [
+     "line 2 (phase S)",
+     "L2",
+     "black"
+    ],
+    [
+     "line 3 (phase T)",
+     "L3",
+     "red"
+    ],
+    [
+     "neutral",
+     "N",
+     "light blue"
+    ],
+    [
+     "protective",
+     "PE",
+     "green-yellow"
+    ]
+   ]
+  },
+  {
+   "name": "buried duct inner diameter mm (Table 771.12.XIV)",
+   "columns": [
+    "cable outer diameter d mm",
+    "one cable",
+    "two cables",
+    "three cables"
+   ],
+   "rows": [
+    [
+     "d <= 25",
+     "50",
+     "3 d, at least 50",
+     "3 d, at least 50"
+    ],
+    [
+     "25 < d <= 66",
+     "100",
+     "2.5 d, at least 100",
+     "3 d, at least 100"
+    ],
+    [
+     "d > 66",
+     "1.5 d",
+     "2.5 d",
+     "3 d"
+    ]
+   ]
+  },
+  {
+   "name": "overhead lines and drops (Table 771.12.XV)",
+   "columns": [
+    "from",
+    "direction",
+    "m"
+   ],
+   "rows": [
+    [
+     "walkable roof",
+     "upward",
+     3.5
+    ],
+    [
+     "walkable roof",
+     "downward",
+     1.25
+    ],
+    [
+     "window or similar",
+     "upward from the sill (lower part of the window)",
+     2.5
+    ],
+    [
+     "window or similar",
+     "downward from the sill",
+     1.25
+    ],
+    [
+     "window or similar",
+     "sideways from the frame",
+     1.25
+    ],
+    [
+     "ground",
+     "service drops to dwellings",
+     4.0
+    ],
+    [
+     "ground",
+     "service drops to dwellings crossing vehicle roads",
+     4.3
+    ],
+    [
+     "fixed access such as chimney cleaning from outside",
+     "upward",
+     2.5
+    ],
+    [
+     "fixed access such as chimney cleaning from outside",
+     "downward",
+     1.25
+    ],
+    [
+     "telecommunications installations",
+     "upward",
+     1.0
+    ],
+    [
+     "telecommunications installations",
+     "downward",
+     1.0
+    ],
+    [
+     "telecommunications installations",
+     "sideways",
+     1.0
+    ],
+    [
+     "trees and antennas",
+     "within a radius of",
+     1.0
+    ],
+    [
+     "maximum span",
+     "length",
+     30.0
+    ]
+   ]
+  },
+  {
+   "name": "insulating conduits in wet works (Table 771.12.II)",
+   "columns": [
+    "characteristic",
+    "requirement",
+    "IEC 61386-1 digit",
+    "classification"
+   ],
+   "rows": [
+    [
+     "series",
+     "metric (for example 20, 25, 30 mm) or inch (3/4, 1, 1 1/4)",
+     null,
+     null
+    ],
+    [
+     "minimum run length",
+     "3 m",
+     null,
+     null
+    ],
+    [
+     "compression resistance",
+     "750 N over 0.05 m at 20 C (medium)",
+     1,
+     "3"
+    ],
+    [
+     "impact resistance",
+     "mass 2 kg dropped from 0.1 m (medium)",
+     2,
+     "3"
+    ],
+    [
+     "minimum installation and service temperature",
+     "-5 C",
+     3,
+     "2X"
+    ],
+    [
+     "maximum installation and service temperature",
+     "60 C for masonry or poured concrete when the setting temperature does not exceed 60 C",
+     4,
+     "X1"
+    ],
+    [
+     "maximum installation and service temperature",
+     "90 C for concrete poured with accelerators when the setting temperature exceeds 60 C",
+     4,
+     "X2"
+    ],
+    [
+     "bending resistance",
+     "rigid",
+     5,
+     "1"
+    ],
+    [
+     "bending resistance",
+     "bendable",
+     5,
+     "2"
+    ],
+    [
+     "bending resistance",
+     "bendable, transversally self-recovering",
+     5,
+     "3"
+    ],
+    [
+     "bending resistance",
+     "flexible",
+     5,
+     "4"
+    ],
+    [
+     "dielectric strength",
+     "no conduction at 50 Hz, 2000 V for 15 minutes, leakage below 100 mA",
+     6,
+     "2"
+    ],
+    [
+     "connection accessories",
+     "at least IP5X against solids; secure retention giving at least 250 N tensile strength; dust seal",
+     7,
+     "5"
+    ],
+    [
+     "connection accessories",
+     "at least IPX4 against water, all directions",
+     8,
+     "4"
+    ],
+    [
+     "corrosion resistance",
+     "not applicable",
+     9,
+     null
+    ],
+    [
+     "tensile strength",
+     "at least 250 N (light)",
+     10,
+     "2"
+    ],
+    [
+     "flame propagation",
+     "non flame-propagating",
+     11,
+     "1"
+    ],
+    [
+     "suspended loads",
+     "20 N for 48 h (very light)",
+     12,
+     "1"
+    ],
+    [
+     "fire resistance",
+     "under study",
+     13,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "insulating conduits in dry works (Table 771.12.III)",
+   "columns": [
+    "characteristic",
+    "requirement",
+    "IEC 61386-1 digit",
+    "classification"
+   ],
+   "rows": [
+    [
+     "series",
+     "metric (for example 20, 25, 30 mm) or inch (3/4, 1, 1 1/4)",
+     null,
+     null
+    ],
+    [
+     "minimum run length",
+     "3 m",
+     null,
+     null
+    ],
+    [
+     "compression resistance",
+     "320 N over 0.05 m at 20 C (light)",
+     1,
+     "2"
+    ],
+    [
+     "impact resistance",
+     "mass 2 kg dropped from 0.1 m (medium)",
+     2,
+     "3"
+    ],
+    [
+     "minimum installation and service temperature",
+     "-5 C",
+     3,
+     "2X"
+    ],
+    [
+     "maximum installation and service temperature",
+     "60 C",
+     4,
+     "X1"
+    ],
+    [
+     "bending resistance",
+     "rigid",
+     5,
+     "1"
+    ],
+    [
+     "bending resistance",
+     "bendable",
+     5,
+     "2"
+    ],
+    [
+     "bending resistance",
+     "bendable, transversally self-recovering",
+     5,
+     "3"
+    ],
+    [
+     "bending resistance",
+     "flexible",
+     5,
+     "4"
+    ],
+    [
+     "dielectric strength",
+     "no conduction at 50 Hz, 2000 V for 15 minutes, leakage below 100 mA",
+     6,
+     "2"
+    ],
+    [
+     "connection accessories",
+     "at least IP5X against solids; secure retention giving at least 250 N tensile strength; dust seal",
+     7,
+     "5"
+    ],
+    [
+     "connection accessories",
+     "at least IPX4 against water, all directions",
+     8,
+     "4"
+    ],
+    [
+     "corrosion resistance",
+     "not applicable",
+     9,
+     null
+    ],
+    [
+     "tensile strength",
+     "at least 250 N (light)",
+     10,
+     "2"
+    ],
+    [
+     "flame propagation",
+     "non flame-propagating",
+     11,
+     "1"
+    ],
+    [
+     "suspended loads",
+     "20 N for 48 h (very light)",
+     12,
+     "1"
+    ],
+    [
+     "fire resistance",
+     "under study",
+     13,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "metal trunking or ducts (Table 771.12.IV)",
+   "columns": [
+    "item",
+    "requirement"
+   ],
+   "rows": [
+    [
+     "electrical characteristic",
+     "electrical continuity: YES"
+    ],
+    [
+     "mechanical strength",
+     "MEDIUM"
+    ],
+    [
+     "temperature classification",
+     "-5 C"
+    ],
+    [
+     "flame propagation",
+     "non-propagating"
+    ],
+    [
+     "IP minimum (IRAM 2444), inside buildings and damp rooms",
+     "IP413"
+    ],
+    [
+     "IP, bathrooms",
+     "see Section 701"
+    ],
+    [
+     "IP, outdoors without water jets",
+     "IP543"
+    ],
+    [
+     "IP, wet rooms without water jets",
+     "IP543"
+    ],
+    [
+     "IP, outdoors or wet rooms with water jets",
+     "IPX53 or IPX63"
+    ],
+    [
+     "IP, rooms with corrosive vapours",
+     "IP653"
+    ],
+    [
+     "IP, dusty rooms",
+     "IP613"
+    ],
+    [
+     "IP, hazardous locations",
+     "see Section 760 (under study)"
+    ],
+    [
+     "corrosion protection, general",
+     "MEDIUM (internal and external)"
+    ],
+    [
+     "corrosion protection, hazardous or corrosive vapours",
+     "HIGH (internal and external)"
+    ],
+    [
+     "solar radiation, inside buildings fully shielded",
+     "LOW"
+    ],
+    [
+     "solar radiation, outdoors or possible direct, reflected or intermittent sun",
+     "HIGH"
+    ],
+    [
+     "cover or lid removable without tools",
+     "YES"
+    ]
+   ]
+  },
+  {
+   "name": "insulating trunking or ducts (Table 771.12.V)",
+   "columns": [
+    "item",
+    "requirement"
+   ],
+   "rows": [
+    [
+     "electrical characteristic",
+     "electrical insulation: YES"
+    ],
+    [
+     "mechanical strength",
+     "MEDIUM"
+    ],
+    [
+     "temperature classification",
+     "-5 C"
+    ],
+    [
+     "flame propagation",
+     "non-propagating"
+    ],
+    [
+     "IP minimum (IRAM 2444), inside buildings and damp rooms",
+     "IP413"
+    ],
+    [
+     "IP, bathrooms",
+     "see Section 701"
+    ],
+    [
+     "IP, outdoors without water jets",
+     "IP543"
+    ],
+    [
+     "IP, wet rooms without water jets",
+     "IP543"
+    ],
+    [
+     "IP, outdoors or wet rooms with water jets",
+     "IPX53 or IPX63"
+    ],
+    [
+     "IP, rooms with corrosive vapours",
+     "IP653"
+    ],
+    [
+     "IP, dusty rooms",
+     "IP613"
+    ],
+    [
+     "IP, hazardous locations",
+     "see Section 760 (under study)"
+    ],
+    [
+     "corrosion protection, general",
+     "MEDIUM (internal and external)"
+    ],
+    [
+     "corrosion protection, hazardous or corrosive vapours",
+     "HIGH (internal and external)"
+    ],
+    [
+     "solar radiation, inside buildings fully shielded",
+     "LOW"
+    ],
+    [
+     "solar radiation, outdoors or possible direct, reflected or intermittent sun",
+     "HIGH"
+    ],
+    [
+     "cover or lid removable without tools",
+     "YES"
+    ]
+   ]
+  },
+  {
+   "name": "factory-made bends, minimum and maximum radius mm (Table 771.12.VIII)",
+   "columns": [
+    "nominal diameter",
+    "IRAM designation",
+    "minimum radius",
+    "maximum radius"
+   ],
+   "rows": [
+    [
+     "5/8 in",
+     "CL/CR 16",
+     35,
+     45
+    ],
+    [
+     "3/4 in",
+     "CL/CR 19",
+     42,
+     52
+    ],
+    [
+     "7/8 in",
+     "CL/CR 22",
+     50,
+     55
+    ],
+    [
+     "1 in",
+     "CL/CR 25",
+     59,
+     69
+    ],
+    [
+     "1 1/4 in",
+     "CL/CR 32",
+     74,
+     84
+    ],
+    [
+     "1 1/2 in",
+     "CL/CR 38",
+     90,
+     100
+    ],
+    [
+     "2 in",
+     "CL/CR 51",
+     120,
+     130
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Table 771.12.VI note 7: in premises with exclusive access of BA4 or BA5 personnel these tray distances may be smaller.",
+  "Table 771.12.VII (page 75) applies to circular conduits; bends in non-circular ducts use the accessories of the system. Bendable-conduit blanks '--' are stored as null.",
+  "Table 771.12.VIII note: CL = smooth bend, CR = threaded bend; for light or semi-heavy conduit.",
+  "Insulating conduit tables (II and III) differ only in compression resistance (750 N medium for wet works, 320 N light for dry works) and in maximum temperature classification.",
+  "Figure 771.12.H (page 97) shows three covers for direct buried cables: half-pipe of cement over sand, triangular cement tile over sand, and whole bricks across the trench 0.1 m above the cable under 0.6 m of cover (0.7 m to the cable); brick minimum size 0.25 x 0.09 x 0.05 m. Allowed ampacity: Table 771.16.VI.",
+  "Buried metal ducts: cast iron or hot-dip galvanised steel with epoxy paint; complete circuits with their protective conductor in the same duct. Synthetic ducts to IEC 61386-24 (IRAM 62386-24 under study); unplasticised PVC to IRAM 13350 is accepted as an exception with mechanical impact protection or 5 cm of 1:5 lean concrete all around (771.12.4.2.2).",
+  "Conduit material requirements of Tables 771.12.II, III, IV and V are now stored as grids; the page 67 and 68 sub-clauses 771.12.3.3.1 to 771.12.3.3.4 are not otherwise transcribed."
+ ],
+ "verification": [
+  "Numeric check against the images: Table VI (2.2 m and 1.25 m), VII (7 rows x 4), XIII (5 rows), XIV (3 rows x 3), XV listed values all match: no numeric corrections.",
+  "Correction: warning tape '0.2 m above' the cable -> 20 cm from the ground surface along the trench (page 97 says 'a 20 cm de la superficie').",
+  "Correction: tray earthing 'at least one bond per 3 m section' -> at least one earth connection per whole tray section or fraction and one per accessory (page 77).",
+  "Correction: tray heights 2.2 / 3.5 / 4 m apply where no qualified personnel (BA1 to BA3); reduction allowed for BA4/BA5 (page 79).",
+  "Correction: 'PVC cables are not UV resistant and need protection outdoors' now states the louvred removable cover requirement and the exception (pages 79, 80).",
+  "Correction: 'access at most every 25 m (771.12.4.2.2 and 4)' -> 771.12.4.2.4, at each change of direction and at most every 25 m on straight runs (page 98); added page 98 to source.",
+  "Correction: tray 40 % fill limit holds only for control, command and signalling cables on trays with side height up to 100 mm (page 78).",
+  "Correction: tray rule solar item 'Metallic trays and conduits outdoors ... class ALTA' -> Table IV/V item 7.2 (HIGH) for trunking or ducts outdoors or with possible direct sun; item 7.1 LOW inside (pages 71, 72).",
+  "Overhead lines table: telecommunications 'any' 1.0 m -> upward, downward, sideways 1.0 m; added the chimney-cleaning access rows (2.5 m up, 1.25 m down) missing from the first reading (page 99).",
+  "Added: Tables II, III, IV, V, VIII, factory-made bends, box notes, C channel rules (pages 81, 82), tray rules (pages 76 to 80), bends rule detail, source.pages extended (76 to 82, 98).",
+  "Tray width and C channel fill rules moved here from conduit-fill."
+ ]
+}

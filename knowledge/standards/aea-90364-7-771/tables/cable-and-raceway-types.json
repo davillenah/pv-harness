@@ -1,0 +1,205 @@
+{
+ "id": "cable-and-raceway-types",
+ "title": "Permitted raceways, conductors and cables by external influences and installation type (Table 771.12.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   62,
+   63,
+   64
+  ],
+  "clause": "771.12.2; 771.12.2.1; 771.12.2.2; Notes to Table 771.12.I (printed pages 51 to 53)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.12.I"
+ ],
+ "grids": [
+  {
+   "name": "771.12.I: Classification by external influence, Columns 1 to 3 (file page 63)",
+   "columns": [
+    "External influence",
+    "Column 1 (adopt this column if any of the conditions below occurs)",
+    "Column 2 (adopt this column if any of the conditions below occurs)",
+    "Column 3 (independently of evacuation conditions, capacity of persons and building design, adopt this column if any of the conditions below occurs)"
+   ],
+   "rows": [
+    [
+     "Evacuation conditions during an emergency",
+     "BD2; BD3 and BD4",
+     "BD1",
+     "-"
+    ],
+    [
+     "Capacity of persons",
+     "BA2 (in premises) and BA3",
+     "BA1; BA2 (in dwellings); BA4 and BA5",
+     "-"
+    ],
+    [
+     "Building design",
+     "CB2",
+     "CB1",
+     "-"
+    ],
+    [
+     "Construction material",
+     "CA1",
+     "CA1",
+     "CA2"
+    ],
+    [
+     "Stored material",
+     "BE4",
+     "BE1",
+     "BE2 and BE3"
+    ]
+   ]
+  },
+  {
+   "name": "771.12.I: Raceway, conductor and cable types (file pages 63 and 64, continuation on 64)",
+   "columns": [
+    "Installation type",
+    "Raceway type",
+    "Raceway material",
+    "Column 1 conductor or cable",
+    "Column 2 conductor or cable",
+    "Column 3 conductor or cable"
+   ],
+   "rows": [
+    [
+     "Fixed, indoors",
+     "Cable trays (bandejas portacables)",
+     "Insulating material with non-flame-propagating characteristics but with emission of opaque smoke and toxic gases or gases with halogen content",
+     "NO",
+     "IRAM 2178; IRAM 62266; IRAM 2268; cables for communications or data transmission; IRAM NM 247-3 (note 1); IRAM 62267 (note 1); bare rigid wire IRAM 2004 or bare semi-rigid wire IRAM NM 280 class 2 only as protective conductor PE [Column 2 cell is one merged cell across both cable-tray rows]",
+     "See Chapters 42 and 52 of AEA 90364 and Section 760 (under study) [Column 3 cell is one merged cell across both cable-tray rows]"
+    ],
+    [
+     "Fixed, indoors",
+     "Cable trays (bandejas portacables)",
+     "Metal or insulating material with non-flame-propagating characteristics, low emission of opaque smoke and toxic gases, halogen-free",
+     "IRAM 62266; IRAM 62267 (note 2); cables for communications or data transmission of type LS0H (note 3); bare rigid wire IRAM 2004 or bare semi-rigid wire IRAM NM 280 class 2 only as protective conductor PE",
+     "(merged with the row above)",
+     "(merged with the row above)"
+    ],
+    [
+     "Fixed, indoors",
+     "Conduits, ducts or cable trunking with removable cover (canerias, conductos o cablecanales con tapa removible)",
+     "Insulating material with non-flame-propagating characteristics but with emission of opaque smoke and toxic gases or gases with halogen content",
+     "NO",
+     "IRAM NM 247-3; IRAM 2178; IRAM 62266; IRAM 62267; IRAM 2268; cables for communications or data transmission",
+     "See Chapters 42 and 52 of AEA 90364 and Section 760 (under study)"
+    ],
+    [
+     "Fixed, indoors",
+     "Conduits, ducts or cable trunking with removable cover",
+     "Metal or insulating material with non-flame-propagating characteristics, low emission of opaque smoke and toxic gases, halogen-free",
+     "IRAM 62266; IRAM 62267; cables for communications or data transmission of type LS0H (note 3)",
+     "IRAM NM 247-3; IRAM 2178; IRAM 62266; IRAM 62267; IRAM 2268; cables for communications or data transmission",
+     "See Chapters 42 and 52 of AEA 90364 and Section 760 (under study)"
+    ],
+    [
+     "Portable or mobile appliances",
+     "No raceway",
+     "No raceway",
+     "IRAM NM 247-5; IRAM 2188; IRAM 2178 class 4 or class 5",
+     "(merged with Column 1: the entry applies to Columns 1 and 2)",
+     "See Chapters 42 and 52 of AEA 90364 and applicable sections of Part 7"
+    ],
+    [
+     "Overhead (outdoors only), distribution with pre-assembled line",
+     "-",
+     "-",
+     "IRAM 2263",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ],
+    [
+     "Overhead (outdoors only), distribution on insulators",
+     "-",
+     "-",
+     "IRAM 63002",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ],
+    [
+     "Overhead (outdoors only), distribution with guide support or stay",
+     "-",
+     "-",
+     "IRAM 2178; IRAM 62266; IRAM 2268; cables for communications or data transmission",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ],
+    [
+     "Overhead (outdoors only), service connections",
+     "-",
+     "-",
+     "IRAM 2164; IRAM 63001",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ],
+    [
+     "Underground",
+     "Underground",
+     "Directly buried",
+     "IRAM 2178; IRAM 62266; IRAM 2268; cables for communications or data transmission; IRAM 2004 or IRAM NM 280 class 2 only as earthing conductor or as earth electrode (dispersor), which must comply with Annex 771-C",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ],
+    [
+     "Underground",
+     "Underground",
+     "Inside buried conduits or pipes",
+     "IRAM 2178; IRAM 62266; IRAM 2268; IRAM NM 247-3 (note 1); IRAM 62267 (note 1); cables for communications or data transmission",
+     "(merged: the entry spans Columns 1 to 3)",
+     "(merged: the entry spans Columns 1 to 3)"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.12.I: the table runs over file pages 63 (printed 52) and 64 (printed 53); the Notes to Table 771.12.I are on file page 62 (printed 51) and Note 6 on file page 64.",
+  "Merged cells: on file page 63 the Column 2 and Column 3 cells of the two cable-tray rows are single cells each. The Portable-appliance row has one cable entry spanning Columns 1 and 2 and a separate Column 3 entry. The overhead and underground rows have one cable entry spanning the three columns. Merged cells are stored in the first column of the span and marked in the others.",
+  "Footnote 1) under the table: for runs in cable trays or inside buried conduits, cables to IRAM NM 247-3 and IRAM 62267 are permitted only if used as protective conductor. Printed as 'IRAM NM -247-3' on page 64, apparently a misprint for IRAM NM 247-3.",
+  "Footnote 2): for runs in cable trays, cables built to IRAM 62267 are permitted only if used as protective conductor.",
+  "Footnote 3): telecommunication or data cables of this type must simultaneously meet IRAM NM IEC 60332-3-24 or IEC 60332-3-24, IEC 60754 (gases emitted in combustion), IEC 61034 (smoke density) and CEI 20-37-7 or NES 713 (toxicity index).",
+  "Notes 1 to 5 to the table (file page 62): Note 1, metal cable trays in vertical risers (771.12.3.12): the combustible material per metre of tray affects fire propagation; up to 1.5 dm3 of synthetic material per metre for category C cables (IRAM NM IEC 60332-3-24 or IEC 60332-3-24), up to 3.5 dm3 per metre for category B (60332-3-23), up to 7 dm3 per metre for category A (60332-3-22). If exceeded, options: a) distribute the cables in several trays separated by fireproof partitions that prevent fire spreading between sectors; b) distribute them in several trays separated by a distance that avoids propagation; c) use another raceway; d) turn an open riser into a closed one (771.12.3.12.2) and, in horizontal-property buildings, also seal the floor openings per note 6. For insulating raceways, the volume per metre of the raceway is added to the combustible volume of the cables.",
+  "Note 2: where cables with non-propagation of fire, low smoke emission and absence of halogens (LS0H) are required, visible raceways (pipes, trunking, ducts) must meet the same requirements; tests use insulating raceway systems containing the maximum number of non-flame-propagating LS0H cables recommended by Table 771.12.IX, and the raceway volume is added to the cable volume.",
+  "Note 3: approximate combustible volume per metre of an unarmoured insulated conductor or cable: V [dm3/m] = pi x (De [mm])^2 / 4000 - sum(conductor sections [mm2]) / 1000, De being the outside diameter. Example: multicore 3 x 35 mm2 with De 27 mm gives 3.14159 x 27 x 27 / 4000 - (3 x 35) / 1000 = 0.47 dm3/m.",
+  "Note 4: an installation is totally buried when the cable end terminals reach buried interconnection boxes or buried utilisation elements, or have a maximum run in air of 2.5 m; any other case falls in the remaining categories.",
+  "Note 5: installations not totally buried (note 4) where cables or synthetic raceways run more than 2.5 m in air may act as fire propagators; power or control cables to IRAM 2178 or IRAM 2268 and weak-signal cables must then meet at least the non-propagation test for category C (IRAM NM IEC 60332-3-24 or IEC 60332-3-24). If LS0H raceways and cables are required, power and control cables must meet IRAM 62266, weak-signal cables must simultaneously meet IRAM NM IEC 60332-3-24 or IEC 60332-3-24, IEC 60754, IEC 61034 and CEI 20-37-7 or NES 713, and the raceways note 2.",
+  "Note 6 (file page 64): provide the means to seal the openings between floors of the building; sealing materials must have fire resistance at least equal to that of the material removed in building the riser or air chamber, or per the specified fire-resistance grade (see also 771.12.3.12 and Part 5, Chapter 52). Where the pipes, trunking, ducts or trays are non-metallic, the tests for non-propagation of fire, low smoke emission and absence of halogens must be carried out on them and on the cables or conductors inside.",
+  "Clause 771.12.2.1 (file page 61): Column 2 applies to dwellings, offices and commercial premises with low public traffic, normal people (BA1) and easy evacuation (BD1); the solutions of Columns 1 and 3 may be used optionally at the designer's decision (note 2). BD1 is, for this Regulation, a dwelling, commercial premises or office with simultaneous public and staff below 100 persons, in buildings up to 12 floors above ground (basements excluded); the Authorities of Application may change these parameters (note 1).",
+  "Clause 771.12.2.2 (file page 62): Column 1 applies to premises with low occupancy and difficult evacuation (BD2, for example dwellings, commercial premises or offices in basements) and to premises with BA2 and BA3 people (nurseries, kindergartens, schools, hospices, geriatrics, police stations, places of detention and similar where people cannot leave quickly in a fire). Column 2 solutions are insufficient; Column 3 solutions may be used optionally (note 2). These requirements are minimums, supplemented by those of the Authorities of Application (note 1).",
+  "The external-influence codes of the first grid are defined in standard-environmental-and-use-conditions.json (Table 771.11.II). No other file in the folder repeats Table 771.12.I; conduits-trays-and-routes.json stores Tables 771.12.II onwards."
+ ],
+ "verification": [
+  {
+   "old": "source pages [63]",
+   "new": "[62, 63, 64]",
+   "page": "62-64"
+  },
+  {
+   "old": "Column 3 header and Column 1/2 headers absent",
+   "new": "added the header text of Columns 1 to 3",
+   "page": 63
+  },
+  {
+   "old": "merged cells described loosely (Portable row, overhead and underground rows empty strings)",
+   "new": "merged cells marked explicitly in every affected cell",
+   "page": "63, 64"
+  },
+  {
+   "old": "notes of 771.12.I confused footnotes 1) to 3) with Notes 1 to 3",
+   "new": "separated footnotes 1) to 3) (page 64) from Notes 1 to 6 (pages 62, 64)",
+   "page": "62, 64"
+  },
+  {
+   "old": "all raceway and cable standard numbers and external-influence codes",
+   "new": "confirmed unchanged",
+   "page": "63, 64"
+  }
+ ]
+}

@@ -1,0 +1,955 @@
+{
+ "id": "electrification-grades-and-points",
+ "title": "Electrification grades, minimum number of circuits and minimum utilisation points (Tables 771.8.I to 771.8.XI)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "clause": "771.8.1; 771.8.2.1; 771.8.2.2; 771.8.2.3; 771.8.3; 771.8.3.2; 771.8.3.3; 771.8.3.4; 771.8.3.6; 771.8.3.7 (printed pages 26 to 40)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.8.I",
+  "771.8.II",
+  "771.8.III",
+  "771.8.IV",
+  "771.8.V",
+  "771.8.VI",
+  "771.8.VII",
+  "771.8.VIII",
+  "771.8.IX",
+  "771.8.X",
+  "771.8.XI"
+ ],
+ "grids": [
+  {
+   "name": "771.8.I: Summary of the electrification grades of dwellings",
+   "columns": [
+    "Electrification grade",
+    "Surface (application limit)",
+    "Calculated maximum simultaneous power demand (only to determine the grade)"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "up to 60 m2",
+     "up to 3.7 kVA"
+    ],
+    [
+     "Medium",
+     "more than 60 m2 up to 130 m2",
+     "up to 7 kVA"
+    ],
+    [
+     "Elevated",
+     "more than 130 m2 up to 200 m2",
+     "up to 11 kVA"
+    ],
+    [
+     "Superior",
+     "more than 200 m2",
+     "more than 11 kVA"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.II: Summary of the minimum number of circuits of dwellings",
+   "columns": [
+    "Electrification grade",
+    "Minimum number of circuits",
+    "Variant",
+    "IUG",
+    "TUG",
+    "IUE",
+    "TUE",
+    "Free-choice circuit"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "2",
+     "Only",
+     "1",
+     "1",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "a)",
+     "1",
+     "1",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "b)",
+     "1",
+     "1",
+     "---",
+     "1",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "c)",
+     "2",
+     "1",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "d)",
+     "1",
+     "2",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Elevated",
+     "5",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1",
+     "---"
+    ],
+    [
+     "Superior *",
+     "6",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.III: Minimum utilisation points in dwellings and in premises or offices originally designed as dwellings (see text 771.8.2.3.1, 771.8.2.3.2 and 771.8.2.3.3)",
+   "columns": [
+    "Room",
+    "Electrification grade",
+    "IUG",
+    "TUG",
+    "TUE"
+   ],
+   "rows": [
+    [
+     "Living and dining room, office, study, library or similar, in dwellings",
+     "Minimum",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "One outlet every 6 m2 of surface or fraction (minimum two)",
+     "---"
+    ],
+    [
+     "Living and dining room, office, study, library or similar, in dwellings",
+     "Medium",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "One outlet every 6 m2 of surface or fraction (minimum two)",
+     "---"
+    ],
+    [
+     "Living and dining room, office, study, library or similar, in dwellings",
+     "Elevated",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "One outlet every 6 m2 of surface or fraction (minimum two)",
+     "One outlet if the surface of the rooms exceeds 36 m2"
+    ],
+    [
+     "Living and dining room, office, study, library or similar, in dwellings",
+     "Superior",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "One outlet every 6 m2 of surface or fraction (minimum two)",
+     "One outlet if the surface of the rooms exceeds 36 m2"
+    ],
+    [
+     "Bedroom (surface less than 10 m2)",
+     "Minimum, Medium, Elevated, Superior",
+     "One outlet",
+     "Two outlets",
+     "---"
+    ],
+    [
+     "Bedroom (surface 10 m2 or more, up to 36 m2)",
+     "Minimum, Medium, Elevated, Superior",
+     "One outlet",
+     "Three outlets",
+     "---"
+    ],
+    [
+     "Bedroom (surface more than 36 m2)",
+     "Elevated",
+     "Two outlets",
+     "Three outlets",
+     "One outlet"
+    ],
+    [
+     "Bedroom (surface more than 36 m2)",
+     "Superior",
+     "Two outlets",
+     "Three outlets",
+     "One outlet"
+    ],
+    [
+     "Kitchen",
+     "Minimum",
+     "One outlet",
+     "Three outlets plus two socket outlets",
+     "---"
+    ],
+    [
+     "Kitchen",
+     "Medium",
+     "Two outlets",
+     "Three outlets plus two socket outlets",
+     "---"
+    ],
+    [
+     "Kitchen",
+     "Elevated",
+     "Two outlets",
+     "Three outlets plus three socket outlets",
+     "One outlet"
+    ],
+    [
+     "Kitchen",
+     "Superior",
+     "Two outlets",
+     "Four outlets plus three socket outlets",
+     "One outlet"
+    ],
+    [
+     "Bathroom (for toilet see 771.8.5 n)",
+     "Minimum, Medium, Elevated, Superior",
+     "One outlet",
+     "One outlet",
+     "---"
+    ],
+    [
+     "Vestibule, garage, hall, gallery, dressing room, daily dining room or similar",
+     "Minimum",
+     "One outlet",
+     "One outlet",
+     "---"
+    ],
+    [
+     "Vestibule, garage, hall, gallery, dressing room, daily dining room or similar",
+     "Medium, Elevated, Superior",
+     "One outlet",
+     "One outlet every 12 m2 of surface or fraction (minimum one outlet)",
+     "---"
+    ],
+    [
+     "Corridor, balconies, atria or similar",
+     "Minimum",
+     "One outlet every 5 m of length or fraction",
+     "---",
+     "---"
+    ],
+    [
+     "Corridor, balconies, atria or similar",
+     "Medium, Elevated, Superior",
+     "One outlet every 5 m of length or fraction",
+     "One outlet every 5 m of length or fraction (for corridors of length L > 2 m)",
+     "---"
+    ],
+    [
+     "Laundry",
+     "Minimum",
+     "One outlet",
+     "One outlet",
+     "---"
+    ],
+    [
+     "Laundry",
+     "Medium",
+     "One outlet",
+     "Two outlets",
+     "---"
+    ],
+    [
+     "Laundry",
+     "Elevated, Superior",
+     "One outlet",
+     "Two outlets",
+     "One outlet"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.IV: Electrification grade of offices and shops originally designed for that purpose",
+   "columns": [
+    "Electrification grade",
+    "Surface (application limit)",
+    "Calculated maximum simultaneous power demand (only to determine the grade)"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "up to 30 m2",
+     "up to 4.5 kVA"
+    ],
+    [
+     "Medium",
+     "more than 30 m2 up to 75 m2",
+     "up to 7.8 kVA"
+    ],
+    [
+     "Elevated",
+     "more than 75 m2 up to 150 m2",
+     "up to 12.2 kVA"
+    ],
+    [
+     "Superior",
+     "more than 150 m2",
+     "more than 12.2 kVA"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.V: Minimum circuits of offices and shops originally designed for that purpose, by grade and variant",
+   "columns": [
+    "Electrification grade",
+    "Minimum number of circuits",
+    "Variant",
+    "IUG",
+    "TUG",
+    "IUE",
+    "TUE",
+    "Free-choice circuit"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "2",
+     "Only",
+     "1",
+     "1",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "a)",
+     "1",
+     "1",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "b)",
+     "1",
+     "1",
+     "---",
+     "1",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "c)",
+     "2",
+     "1",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "3",
+     "d)",
+     "1",
+     "2",
+     "---",
+     "---",
+     "---"
+    ],
+    [
+     "Elevated",
+     "5",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1",
+     "---"
+    ],
+    [
+     "Superior *",
+     "6",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.VI: Minimum utilisation points in offices and shops originally designed for that purpose (see text 771.8.3.2.3.1 and 771.8.3.2.3.2)",
+   "columns": [
+    "Room",
+    "Electrification grade",
+    "IUG",
+    "TUG",
+    "TUE"
+   ],
+   "rows": [
+    [
+     "General hall",
+     "Minimum",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 9 m2 of surface or fraction (minimum two)",
+     "---"
+    ],
+    [
+     "General hall",
+     "Medium",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 9 m2 of surface or fraction (minimum two)",
+     "---"
+    ],
+    [
+     "General hall",
+     "Elevated and Superior",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 9 m2 of surface or fraction (minimum two)",
+     "One outlet every 18 m of perimeter or fraction"
+    ],
+    [
+     "Meeting room, conference, micro-cinema or similar uses",
+     "Minimum and Medium",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 9 m2 of surface or fraction (minimum two)",
+     "---"
+    ],
+    [
+     "Meeting room, conference, micro-cinema or similar uses",
+     "Elevated and Superior",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 9 m2 of surface or fraction (minimum two)",
+     "One outlet"
+    ],
+    [
+     "Private office",
+     "Minimum and Medium",
+     "One outlet",
+     "Two outlets",
+     "---"
+    ],
+    [
+     "Private office",
+     "Elevated and Superior",
+     "One outlet",
+     "Two outlets",
+     "---"
+    ],
+    [
+     "Kitchen",
+     "Minimum and Medium",
+     "One outlet",
+     "Two outlets",
+     "---"
+    ],
+    [
+     "Kitchen",
+     "Elevated and Superior",
+     "Two outlets",
+     "Three outlets plus one socket outlet for each fixed-location appliance",
+     "One outlet (may be dedicated to a fixed-location appliance)"
+    ],
+    [
+     "Bathroom (for toilet see 771.8.5 n)",
+     "Minimum and Medium",
+     "One outlet",
+     "One outlet",
+     "---"
+    ],
+    [
+     "Bathroom (for toilet see 771.8.5 n)",
+     "Elevated and Superior",
+     "One outlet every 18 m2 of surface or fraction",
+     "Two outlets (one of them free)",
+     "---"
+    ],
+    [
+     "Vestibule or reception",
+     "Minimum and Medium",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "---"
+    ],
+    [
+     "Vestibule or reception",
+     "Elevated and Superior",
+     "One outlet every 9 m2 of surface or fraction (minimum one)",
+     "One outlet every 18 m2 of surface or fraction (minimum one)",
+     "One outlet"
+    ],
+    [
+     "Corridor",
+     "Minimum and Medium",
+     "One outlet every 5 m of length or fraction (minimum one)",
+     "One outlet every 5 m of length or fraction, for corridors of L > 2 m",
+     "---"
+    ],
+    [
+     "Corridor",
+     "Elevated and Superior",
+     "One outlet every 5 m of length or fraction (minimum one)",
+     "One outlet every 5 m of length or fraction, for corridors of L > 2 m",
+     "---"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.VII: Electrification grade of premises for storage, processing or manufacture of non-flammable substances",
+   "columns": [
+    "Electrification grade",
+    "Surface (application limit)"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "up to 300 m2"
+    ],
+    [
+     "Medium",
+     "more than 300 m2 up to 2000 m2"
+    ],
+    [
+     "Elevated",
+     "more than 2000 m2 up to 5000 m2"
+    ],
+    [
+     "Superior",
+     "more than 5000 m2"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.VIII: Minimum circuits of premises for storage, processing or manufacture of non-flammable substances, by grade and variant",
+   "columns": [
+    "Electrification grade",
+    "Minimum number of circuits",
+    "Variant",
+    "IUG",
+    "TUG",
+    "IUE",
+    "TUE"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "3",
+     "a)",
+     "1",
+     "1",
+     null,
+     ""
+    ],
+    [
+     "Minimum",
+     "3",
+     "b)",
+     "1",
+     "1",
+     "---",
+     "1"
+    ],
+    [
+     "Minimum",
+     "3",
+     "c)",
+     "2",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "Minimum",
+     "3",
+     "d)",
+     "1",
+     "2",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "5",
+     "a)",
+     "2",
+     "2",
+     "1",
+     "---"
+    ],
+    [
+     "Medium",
+     "5",
+     "b)",
+     "2",
+     "2",
+     "---",
+     "1"
+    ],
+    [
+     "Elevated",
+     "7",
+     "a)",
+     "4",
+     "2",
+     "---",
+     "1"
+    ],
+    [
+     "Elevated",
+     "7",
+     "b)",
+     "3",
+     "3",
+     "---",
+     "1"
+    ],
+    [
+     "Superior",
+     "11",
+     "a)",
+     "7",
+     "3",
+     "---",
+     "1"
+    ],
+    [
+     "Superior",
+     "11",
+     "b)",
+     "6",
+     "4",
+     "---",
+     "1"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.IX: Electrification grade of premises of other characteristics",
+   "columns": [
+    "Electrification grade",
+    "Surface (application limit)",
+    "Calculated maximum simultaneous power demand (only to determine the grade)"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "up to 300 m2",
+     "up to 6.7 kVA"
+    ],
+    [
+     "Medium",
+     "more than 300 m2 up to 2000 m2",
+     "up to 10 kVA"
+    ],
+    [
+     "Elevated",
+     "more than 2000 m2 up to 5000 m2",
+     "up to 14.5 kVA"
+    ],
+    [
+     "Superior",
+     "more than 5000 m2",
+     "more than 14.5 kVA"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.X: Minimum circuits of premises of other characteristics, by grade and variant",
+   "columns": [
+    "Electrification grade",
+    "Minimum number of circuits",
+    "Variant",
+    "IUG",
+    "TUG",
+    "IUE",
+    "TUE"
+   ],
+   "rows": [
+    [
+     "Minimum",
+     "3",
+     "Only",
+     "2",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "4",
+     "a)",
+     "2",
+     "1",
+     "1",
+     "---"
+    ],
+    [
+     "Medium",
+     "4",
+     "b)",
+     "2",
+     "1",
+     "---",
+     "1"
+    ],
+    [
+     "Medium",
+     "4",
+     "c)",
+     "3",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "Medium",
+     "4",
+     "d)",
+     "2",
+     "2",
+     "---",
+     "---"
+    ],
+    [
+     "Elevated",
+     "6",
+     "Only",
+     "3",
+     "2",
+     "---",
+     "1"
+    ],
+    [
+     "Superior *",
+     "8",
+     "Only",
+     "4",
+     "2",
+     "---",
+     "1"
+    ]
+   ]
+  },
+  {
+   "name": "771.8.XI: Minimum circuits of common spaces forming part of a building, by surface and variant",
+   "columns": [
+    "Surface",
+    "Minimum number of circuits",
+    "Variant",
+    "IUG",
+    "TUG",
+    "IUE",
+    "TUE"
+   ],
+   "rows": [
+    [
+     "Up to 30 m2",
+     "2",
+     "Only",
+     "1",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "More than 30 m2 up to 75 m2",
+     "3",
+     "a)",
+     "1",
+     "1",
+     "1",
+     "---"
+    ],
+    [
+     "More than 30 m2 up to 75 m2",
+     "3",
+     "b)",
+     "1",
+     "1",
+     "---",
+     "1"
+    ],
+    [
+     "More than 30 m2 up to 75 m2",
+     "3",
+     "c)",
+     "2",
+     "1",
+     "---",
+     "---"
+    ],
+    [
+     "More than 30 m2 up to 75 m2",
+     "3",
+     "d)",
+     "1",
+     "2",
+     "---",
+     "---"
+    ],
+    [
+     "More than 75 m2 up to 150 m2",
+     "5",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1"
+    ],
+    [
+     "More than 150 m2",
+     "6 *",
+     "Only",
+     "2",
+     "2",
+     "---",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.8.I (771.8.1.1): the electrification grade serves to determine the minimum number of circuits and utilisation points for non-specific uses (general or special), whose use is not defined a priori but comes from general statistical estimates. The calculated maximum simultaneous power demand (applicable only to determine the grade) is the one determined per 771.9.1, excluding circuits for specific uses, which are treated separately.",
+  "771.8.I (771.8.1.1): the surface to consider (application limit) is the covered surface of the building plus 50 % of the semi-covered surface. The power to be contracted must be agreed between user and distribution company (see 771.9.3.2).",
+  "771.8.I (771.8.1.4): where the building fully matches a classification (dwelling, office or shop) named in this Section, the corresponding table applies in full; the grade results from the calculations and the total load is calculated per 771.9. Where a building belongs to several types simultaneously, it is divided and the table of each type applies; there is then no single grade for the building but one per premises, and the total load is single for the whole building, the sum of the totals of each premises. Where the building has mixed characteristics, a predominant type exists (example: a dwelling with a garage for 4 cars is predominantly a dwelling); the competent authority determines it, or common sense is applied.",
+  "771.8.I (771.8.1.5): the grade is determined by steps: (a) with the surface (covered plus 50 % of semi-covered) predetermine the grade from the corresponding table; (b) identify the minimum utilisation points; (c) assign these points to the type and number of circuits corresponding to the predetermined grade; (d) calculate the maximum simultaneous power demand per 771.9. If the result is equal to or less than the power limit of the grade table for the building type, the process is complete; otherwise it is iterated, predetermining in (a) the next higher grade.",
+  "771.8.I (771.8.2.2), minimum circuits in dwellings (see Table 771.8.II): Minimum: at least two circuits, one general-use lighting and one general-use socket outlets. Medium: at least three circuits, of which at least one lighting and one socket outlets, both general use, and the third a lighting or socket outlet circuit, general or special use indifferently. Elevated: at least five circuits, two general lighting, two general socket outlets and one special-use socket outlets. Superior: at least six circuits, four general use (two lighting and two socket outlets) and one special-use socket outlets; the sixth circuit is free choice. For the classification of circuits and lines see 771.7.",
+  "771.8.II: * the free-choice circuit shall be added to complete the minimum number required by the grade. Free choice refers to the possible use of any of the circuits typified in 771.7.6 a), b) and c) (IUG, TUG, IUE, TUE, MBTF, APM, ATE, MBTS, ACU, ITE and OCE).",
+  "771.8.II: '---' means the circuit type is not required in that variant ('Unica' in the source is rendered 'Only').",
+  "771.8.2.3 Note 1: for this Regulation, dwellings with surfaces below 130 m2 are considered not to have bedrooms over 36 m2. If this were feasible, the minimum utilisation points shall be taken from the 'Elevated' grade.",
+  "771.8.2.3 Note 2: the electrification grades of dwellings known as 'loft' shall be considered according to their total surface.",
+  "771.8.III Note: where socket outlets are required additionally, this must be interpreted as fitting the socket outlet element, which may be located in the socket outlet boxes included in the minimum utilisation points. If the additional socket outlets are installed in separate boxes, then, to compute the maximum number of outlets the circuit allows, each is considered an outlet that adds to the rest of the outlets of the circuit.",
+  "771.8.III: the tables use 'outlet' for 'boca' and 'socket outlet' for 'tomacorriente'; for example, Kitchen 'Three outlets plus two socket outlets' means three TUG outlets plus two socket outlets for fixed appliances.",
+  "771.8.III merged cells, confirmed on the page image (p041): Living and dining room: IUG and TUG values span all four grades; TUE is '---' for Minimum and Medium and one merged cell for Elevated and Superior. Bedroom: values span the four grades (the over-36 m2 row has only Elevated and Superior). Kitchen: IUG 'Two outlets' spans Medium, Elevated and Superior; TUE 'One outlet' spans Elevated and Superior. Bathroom: all values span the four grades. Vestibule, garage, hall etc.: IUG 'One outlet' and TUE '---' span the four grades; TUG is 'One outlet' for Minimum and 'One outlet every 12 m2 of surface or fraction (minimum one outlet)' spans Medium, Elevated and Superior. Corridor, balconies, atria: IUG 'One outlet every 5 m of length or fraction' spans all four grades; TUG is '---' for Minimum and one merged cell for Medium, Elevated and Superior; TUE '---' spans all four. Laundry: IUG spans four grades; TUG 'One outlet' for Minimum, 'Two outlets' spans Medium, Elevated and Superior; TUE '---' for Minimum and Medium, 'One outlet' spans Elevated and Superior. These are transcribed repeated in each grade row they cover.",
+  "771.8.2.3.1 (Minimum): kitchen: one general lighting outlet and three general socket outlets plus two socket outlets, as a minimum, for fixed-location appliances; these two may be installed in different outlets or in the same one (rectangular box 5 x 10). See general criteria 771.8.5.",
+  "771.8.2.3.2 (Medium): kitchen: two general lighting outlets (usable for general or localised lighting) and three general socket outlets plus two socket outlets, as a minimum, for fixed-location appliances, in different outlets or one outlet (box 5 x 10). Vestibule: one general lighting outlet and one general socket outlet per 12 m2 or fraction (minimum one). Corridor: one lighting outlet per 5 m of length or fraction (minimum one) and, for corridors longer than 2 m, one socket outlet per 5 m or fraction (minimum one). Laundry: one general lighting outlet and two general socket outlets.",
+  "771.8.2.3.3 (Elevated and Superior): living and dining room: for surfaces over 36 m2 one special-use socket outlet shall be provided; if this TUE feeds an air conditioning unit it may be located on the exterior walls of the living or dining room according to the load needs. Bedrooms over 36 m2: two general lighting outlets, three general socket outlets and one special-use socket outlet; if the TUE feeds an air conditioning unit it may be located on the exterior walls of the bedroom.",
+  "771.8.2.3.3 kitchen: two general lighting outlets (usable for general or localised lighting), plus: e.1) Elevated: three general socket outlets and one special-use socket outlet, plus three general-use socket outlets, as a minimum, for fixed-location appliances (one of them may be taken from a special-use socket outlet circuit); e.2) Superior: four general socket outlets and one special-use socket outlet, plus three general-use socket outlets, as a minimum, for fixed-location appliances (two of them may be taken from a special-use socket outlet circuit).",
+  "771.8.2.3.3 bathroom: one general lighting outlet (if the bathroom is subdivided, one outlet per enclosure shall be considered) and one general socket outlet; for toilet see 771.8.5 n. Laundry: one general lighting outlet, two general socket outlets and one special-use socket outlet.",
+  "771.8.IV (771.8.3): the numbers of lighting outlets in this subclause are minimums; in all cases a prior lighting project shall be made complying with the minimum illuminance (lux) and uniformity levels required by Law 19587 and its decrees or by the competent authority. Premises may require additional provisions (conduits, wiring, emergency systems) according to their classification, detailed in AEA 90364-7-718 (under study). Premises not covered, such as churches, temples, museums and gymnasiums, where minimum utilisation points may not be required, must comply with the remaining prescriptions of this Regulation (see 771.8.3.6).",
+  "771.8.IV (771.8.3.1): offices and shops established in buildings originally designed as dwellings use the grades (771.8.2.1), minimum circuits (771.8.2.2) and minimum utilisation points (771.8.2.3) of dwellings, hence Tables 771.8.I to 771.8.III.",
+  "771.8.IV (771.8.3.2): applies to commercial or service premises, including those for buying and selling goods, bars, confectioneries, cafeterias, notary offices, restaurants, canteens, real estate offices and premises with similar purposes, in buildings originally designed as offices or premises, including factory offices or attached sales premises. For the classification of lines and circuits see 771.7.",
+  "771.8.IV (771.8.3.2.2), minimum circuits (see Table 771.8.V): Minimum: two circuits, one general lighting and one general socket outlets. Medium: three circuits, at least one lighting and one socket outlets, both general use, and the third a lighting or socket outlets circuit, general or special use indifferently. Elevated: five circuits, two general lighting, two general socket outlets and one special socket outlets. Superior: six circuits, four general use (two lighting and two socket outlets) and one special socket outlets; the sixth is free choice.",
+  "771.8.V: * the free-choice circuit shall be added to complete the minimum number required by the grade; the definition is the same as in 771.8.II (any circuit typified in 771.7.6 a), b) and c)).",
+  "771.8.VI note (771.8.3.2.3.1): if the Medium grade opts for the inclusion of an IUE or TUE circuit, the location of the corresponding utilisation points is left to the designer.",
+  "771.8.VI merged cells, confirmed on the page image (p045): General hall: IUG and TUG values span the three rows (Minimum, Medium, Elevated and Superior); TUE is '---' for Minimum and Medium and 'one outlet every 18 m of perimeter or fraction' for Elevated and Superior. Vestibule or reception: IUG ('one outlet every 9 m2 of surface or fraction, minimum one') and TUG ('one outlet every 18 m2 of surface or fraction, minimum one') each span both grade rows; TUE is '---' for Minimum and Medium and 'One outlet' for Elevated and Superior. Corridor: IUG, TUG and TUE each span both grade rows, so the two rows are identical.",
+  "771.8.3.2.3.2 (Elevated and Superior), kitchen: two general lighting outlets and three general socket outlets; if fixed-location appliances are to be installed, one socket outlet for each is installed, plus one special-use socket outlet that may be dedicated to supplying one of those appliances. Bathroom: one general lighting outlet per 18 m2 of surface and two general socket outlets, one of them free, the other may be dedicated to fixed-location appliances.",
+  "771.8.VII (771.8.3.3): this clause refers exclusively to the application limit of the zones of the building for storage, processing or manufacture of non-flammable substances (fire, combustion and deflagration risks are treated in Chapter 42 of AEA 90364; the classification of a premises as exposed to fire risk shall be determined by the establishment's Hygiene and Safety officer). The subclauses give the surface values to be used by the designer for the lighting calculations, to meet the minimum illuminance and uniformity levels of Decrees 351/79 and 911/96 of Law 19587, also respecting the maximum number of outlets per circuit and the minimum number of circuits prescribed. Office and sales zones refer to 771.8.3.2; dwelling zones (caretakers etc.) to 771.8.2; bathrooms follow AEA 90364-7-701.",
+  "771.8.VII (771.8.3.3.2), minimum circuits (see Table 771.8.VIII): Minimum: three circuits, one general lighting, one general socket outlets, and for the third either a lighting or socket outlets circuit, general or special use. Medium: five circuits, two general lighting, two general socket outlets and the fifth a special-use lighting or socket outlets circuit. Elevated: seven circuits, six general use (at least three IUG and two TUG) and one special-use socket outlets. Superior: eleven circuits, at least ten general use (at least six IUG and three TUG) and one special-use socket outlets. For the classification of lines and circuits see 771.7.",
+  "771.8.VIII (771.8.3.3.3), main hall, Minimum (surfaces up to 300 m2): lighting: luminaire height 2.5 to 3.5 m, one general lighting outlet per 15 m2 or fraction (minimum two); 3.5 to 5 m, one per 25 m2 (minimum two); over 5 m, one per 35 m2 (minimum two). Socket outlets: one general socket outlet per 9 m of perimeter or fraction (minimum two); where construction allows, distributed on the walls of the premises.",
+  "771.8.VIII, Medium (over 300 m2 up to 2000 m2), main hall: lighting: 2.5 to 3.5 m, one per 15 m2 or fraction (minimum 8); 3.5 to 5 m, one per 32 m2 (minimum 8); over 5 m, one per 55 m2 (minimum 8). Socket outlets: one general per 9 m of perimeter or fraction (minimum two) and one special-use per 18 m of perimeter or fraction (minimum one), if this type of circuit has been chosen; distributed on the walls where construction allows.",
+  "771.8.VIII, Elevated (over 2000 m2 up to 5000 m2), main hall: lighting: 2.5 to 3.5 m, one per 15 m2 or fraction (minimum 36); 3.5 to 5 m, one per 32 m2 (minimum 36); over 5 m, one per 55 m2 (minimum 36). Socket outlets: general one per 9 m of perimeter or fraction (minimum two) and special-use one per 18 m of perimeter or fraction (minimum one); distributed on the walls where construction allows.",
+  "771.8.VIII, Superior (over 5000 m2), main hall: lighting: 2.5 to 3.5 m, one per 15 m2 or fraction (minimum 90); 3.5 to 5 m, one per 32 m2 (minimum 90); over 5 m, one per 55 m2 (minimum 90). Socket outlets: general one per 9 m of perimeter or fraction (minimum two) and special-use one per 18 m of perimeter or fraction (minimum one); distributed on the walls where construction allows.",
+  "771.8.VIII cell confirmed on the page image (p047): the TUE cell of Minimum variant a) is printed blank (neither a number nor '---'); stored as null. It is presumably '---' like the other variants without TUE, but this is not printed.",
+  "771.8.3.4 (garages with floors at street level or above, p048): applies to the garage zone (premises where more than three vehicles may be parked at once). Socket outlets and control and protection elements shall be located at least 1.5 m above floor level; exposed installations shall be metallic. Grades, minimum circuits and minimum utilisation points are those of 771.8.3.3.1, 771.8.3.3.2 and 771.8.3.3.3 (Tables 771.8.VII and 771.8.VIII). Garages with floors below street level (771.8.3.5): 'En estudio' (under study).",
+  "771.8.IX (771.8.3.6): premises of other characteristics are those where setting a minimum number of utilisation points is not applicable; this is the prerogative of the electrical designers according to the intended use, noting that the number of points must suffice to reach the minimum illuminance required by the decrees of Law 19587. Applies to premises for temples, auditoriums, conference and congress halls, theatres, cinemas, micro-cinemas, party halls, dance halls, discos, bowling alleys, fixed exhibition halls, museums, casinos, boarding houses, gymnasiums, barracks, covered swimming pools, skating rinks, funeral halls and premises with similar purposes, alone or inside buildings with another main purpose.",
+  "771.8.IX: the clause covers general and special lighting installations and general and special socket outlets, and excludes artistic lighting, acoustic systems and other special-effects installations, fixed or temporary. If the premises, by number of persons and evacuation conditions (classification BD), are considered places of public gathering, conduits, cables, conductors and emergency systems shall meet Section 718 (under study). Office and shop zones refer to 771.8.3.2; dwelling zones (caretakers etc.) to 771.8.2.",
+  "771.8.X: * the free-choice circuit shall be added to complete the minimum number required by the grade (any circuit typified in 771.7.6 a), b) and c)). Table 771.8.X has no free-choice column; the eighth circuit of Superior is the free-choice one.",
+  "771.8.X (771.8.3.6.2) text: Minimum: at least three circuits, two general lighting and one general socket outlets. Medium: at least four circuits, at least two lighting and one socket outlets, both general, and the fourth a lighting or socket outlets circuit, general or special indifferently. Elevated: at least six circuits, three general lighting, two general socket outlets and one special socket outlets. Superior: at least eight circuits, six general use (four lighting and two socket outlets) and one special socket outlets; the eighth is free choice.",
+  "771.8.X: for all grades, at least two of the lighting circuits shall depend on different residual current devices. For the classification of circuits and lines see 771.7.",
+  "771.8.XI: * the free-choice circuit shall be added to complete the minimum number required (any circuit typified in 771.7.6 a), b) and c)).",
+  "771.8.XI (771.8.3.7): common spaces forming part of a building are reception halls, main vestibules or distribution halls, corridors, public transit areas and waiting rooms in shopping centres, hospitals, sanatoriums, outpatient clinics, passenger stations (land at street level and underground, sea, river and air), hotels, hostels and premises with similar purposes. No electrification grade is set (the grade is that of the building) nor a minimum number of utilisation points (designer's prerogative), but the number must suffice to reach the minimum illuminance required by the decrees of Law 19587. The clause covers general and special lighting and general and special socket outlets and excludes other fixed or temporary installations designed for a specific function. 771.8.3.7.1 (grades): not applicable.",
+  "771.8.XI: if the buildings to which these spaces belong are classified BD (number of persons and evacuation conditions), conduits, cables, conductors and emergency systems shall meet Section 718 (under study).",
+  "771.8.XI: emergency lighting shall be provided at least per the requirements of IRAM-AADL J2027. Supply criteria: (a) where emergency luminaires are non-autonomous (supply from a central emergency unit), they are fed by dedicated circuits independent of those of the normal supply; (b) where emergency luminaires are autonomous, they may be fed from the normal lighting circuit of the building zone they serve, or from a dedicated independent lighting circuit. Minimum circuits per Table 771.8.XI, which depend on the surface."
+ ],
+ "verification": [
+  {
+   "old": "771.8.VI Corridor, Minimum and Medium: IUG 'One outlet every 5 m of length or fraction'",
+   "new": "'One outlet every 5 m of length or fraction (minimum one)' (merged cell spans both rows)",
+   "page": 45
+  },
+  {
+   "old": "771.8.VI Corridor, Minimum and Medium: TUG 'One outlet every 5 m of length or fraction'",
+   "new": "'One outlet every 5 m of length or fraction, for corridors of L > 2 m' (merged cell spans both rows)",
+   "page": 45
+  },
+  {
+   "old": "771.8.VIII Minimum a) TUE '' (empty string)",
+   "new": "null (cell printed blank)",
+   "page": 47
+  },
+  {
+   "old": "note 771.8.VII Medium fifth circuit 'one lighting or socket, general or special'",
+   "new": "'special-use lighting or socket outlets circuit'",
+   "page": 46
+  },
+  {
+   "old": "note 771.8.2.3.3 Superior kitchen 'four special socket outlets not used for fixed appliances ... three additional sockets (two may come from a special-use circuit)'",
+   "new": "four general socket outlets and one special-use socket outlet, plus three general-use socket outlets for fixed appliances (two may come from a special-use circuit)",
+   "page": 40
+  },
+  {
+   "old": "note 771.8.2.3.3 Elevated kitchen 'two lighting outlets and general sockets as above; three additional sockets'",
+   "new": "three general socket outlets and one special-use socket outlet, plus three general-use for fixed appliances (one may come from a special-use circuit)",
+   "page": 40
+  },
+  {
+   "old": "note 771.8.2.3 Note 1 'if so, the minimum points must be taken from the Elevated grade'",
+   "new": "faithful: dwellings under 130 m2 are considered to have no bedrooms over 36 m2; if feasible, Elevated points apply",
+   "page": 39
+  },
+  {
+   "old": "note 771.8.VI 'Layout caution ... Verify against the page image'",
+   "new": "merged cells confirmed (Vestibule or reception and Corridor span both grade rows)",
+   "page": 45
+  },
+  {
+   "old": "note 771.8.III 'merged cells repeated'",
+   "new": "confirmed explicitly for each room (laundry and corridor included)",
+   "page": 41
+  },
+  {
+   "old": "source pages 38,39,41,43,45,46,47,49,50,51",
+   "new": "pages extended to 37 to 51 (text pages cited by the notes), printed 26 to 40; garage clause 771.8.3.4 note and 771.8.3 general note added",
+   "page": 48
+  },
+  {
+   "old": "tables 771.8.I, II, III (other rows), IV, V, VII, IX, X, XI and VIII (other cells)",
+   "new": "checked cell by cell, no difference",
+   "page": "38, 39, 41, 43, 46, 47, 49, 50, 51"
+  }
+ ]
+}

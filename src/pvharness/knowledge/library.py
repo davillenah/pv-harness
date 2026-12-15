@@ -20,7 +20,7 @@ DOCUMENT_FOLDERS = ("standards", "documents")
 GUIDE = "README.md"
 BLOCKS = "blocks"
 BLOCK_PAGES = 10
-NEW, CHANGED, STUDIED = "new", "changed", "studied"
+NEW, CHANGED, STUDIED, REFERENCE = "new", "changed", "studied", "reference"
 GUIDE_TEXT = """# Private library
 
 Leave here what the experts must learn, in any language. Nothing in this folder is versioned or published.
@@ -84,8 +84,10 @@ class Library:
                 name = path.relative_to(self.root).as_posix()
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
                 record = index.get(name)
-                status = NEW if record is None else STUDIED if record["digest"] == digest else CHANGED
-                experts = tuple(record["experts"]) if status == STUDIED else ()
+                status = NEW if record is None else CHANGED if record["digest"] != digest \
+                    else REFERENCE if record.get("reference") else STUDIED
+                experts = tuple(record["experts"]) if status == STUDIED \
+                    else (record["reference"],) if status == REFERENCE else ()
                 found.append(Document(name, digest, status, experts))
         return found
 
@@ -97,6 +99,18 @@ class Library:
             raise KnowledgeError(f"{name}: no such document in the library")
         index = self._index()
         index[document.path] = dict(digest=document.digest, experts=sorted({*document.experts, expert}))
+        ensure_internal(self.root)
+        write_json(self.index_path, index)
+
+    def mark_reference(self, name, reason):
+        """A document kept only to be consulted (a symbol catalogue, for example): it is not studied."""
+        if not str(reason).strip():
+            raise KnowledgeError("say why the document is only a reference (--reason)")
+        document = next((d for d in self.documents() if d.path == name.replace("\\", "/")), None)
+        if document is None:
+            raise KnowledgeError(f"{name}: no such document in the library")
+        index = self._index()
+        index[document.path] = dict(digest=document.digest, experts=[], reference=reason)
         ensure_internal(self.root)
         write_json(self.index_path, index)
 

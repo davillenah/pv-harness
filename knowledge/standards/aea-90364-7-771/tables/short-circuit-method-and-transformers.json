@@ -1,0 +1,135 @@
+{
+ "id": "short-circuit-method-and-transformers",
+ "title": "Short-circuit calculation of Annex 771-H and prospective currents of distribution transformers (Table 771-H.II)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   235,
+   236,
+   245
+  ],
+  "clause": "771-H.2, 771-H.2.1, 771-H.2.2 (Table 771-H.II) and the start of 771-H.2.5 (printed pages 224, 225, 234)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "short circuit",
+  "transformer",
+  "impedance"
+ ],
+ "rules": [
+  "Initial symmetrical short-circuit current I''k = c Un / (sqrt(3) Zk) = c Un / (sqrt(3) sqrt(Rk^2 + Xk^2)), with c the voltage factor (1.05 at the fault point), Un the nominal system voltage at the fault and Zk = sqrt((RQt + RT)^2 + (XQt + XT)^2).",
+  "Supply network: ZQt = cQ UnQ^2 / S''kQ / tr^2 with cQ = 1.1 in the example, XQt = 0.995 ZQt, RQt = 0.1 XQt. Transformer: ZT = ukrT/100 x UrT^2 / SrT, RT = PkrT UrT^2 / SrT^2 (equal to PkrT / (3 IrT^2)), XT = sqrt(ZT^2 - RT^2).",
+  "Hypotheses (771-H.2): balanced fault, voltage constant during the short circuit, no arc resistance, bolted fault (R = 0), voltage factors c from Table I of AEA 90909-0, MV network short-circuit power 300 MVA. The tables are based on AEA 90909.",
+  "Worked example (771-H.2.1): 500 kVA distribution transformer, 13.2 kV / 0.4 kV, uk 4 %, losses 6 kW, network 300 MVA: I''k = 1.05 x 380 V / (sqrt(3) x 0.01337 ohm) = 17229 A.",
+  "Residual current device conditional rated short-circuit current Inc and conditional residual short-circuit current IDeltac must always be checked to be equal to or greater than the prospective short-circuit current at the RCD location, and again when an RCD is replaced by another make or type (771-H.2.5, file page 245); alternatively use RCDs mechanically linked to or integrated with the overcurrent device (771.19.2.2.2)."
+ ],
+ "grids": [
+  {
+   "name": "distribution transformers (771-H.II)",
+   "columns": [
+    "S kVA",
+    "I''k kA"
+   ],
+   "rows": [
+    [
+     100,
+     3.568
+    ],
+    [
+     200,
+     7.074
+    ],
+    [
+     315,
+     11.028
+    ],
+    [
+     400,
+     13.899
+    ],
+    [
+     500,
+     17.229
+    ],
+    [
+     630,
+     21.458
+    ],
+    [
+     800,
+     21.768
+    ],
+    [
+     1000,
+     26.838
+    ],
+    [
+     1250,
+     27.876
+    ]
+   ]
+  },
+  {
+   "name": "worked example values (771-H.2.1)",
+   "columns": [
+    "quantity",
+    "value"
+   ],
+   "rows": [
+    [
+     "ZQt ohm",
+     "5.866e-4"
+    ],
+    [
+     "XQt ohm (as printed)",
+     "5.836e-4"
+    ],
+    [
+     "RQt ohm (as printed)",
+     "5.836e-5"
+    ],
+    [
+     "ZT ohm",
+     "0.0128"
+    ],
+    [
+     "RT ohm",
+     "3.84e-3"
+    ],
+    [
+     "XT ohm",
+     "0.0122"
+    ],
+    [
+     "Rk ohm",
+     "3.898e-3"
+    ],
+    [
+     "Xk ohm",
+     "0.01278"
+    ],
+    [
+     "Zk ohm",
+     "0.01337"
+    ],
+    [
+     "I''k A",
+     "17229"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Note 1 of 771-H.2.1: resistance and reactance of cables to IRAM 62266 are similar to IRAM 2178, so the series impedance and its reduction of the short-circuit current can be taken as equivalent; single cables to IRAM NM 247-3 or IRAM 62267 have slightly lower resistance than IRAM 2178 cables but slightly higher reactance because of the spacing in raceways; using the same reduction values is a very small error on the safe side.",
+  "Note 2: short-circuit currents for distribution transformers by this method are in Table 771-H.II. Note 3: Tables 771-H.III to VI give the maximum prospective short-circuit current for several kinds of feeder; the example is on Table 771-H.V.",
+  "In the example the transformer impedance uses UrT = 400 V while the final current uses Un = 380 V; both as printed. The page prints ZQt = 5.866e-4 ohm but XQt = 5.836e-4 and RQt = 5.836e-5 ohm (0.995 x 5.866e-4 = 5.837e-4): rounding, stored as printed.",
+  "Table 771-H.II: the 800 kVA value (21.768 kA) is only slightly above the 630 kVA value (21.458 kA); read as printed on the page.",
+  "The page does not give uk and losses for the other transformer sizes; the Table 771-H.II values are stored as printed without derivation."
+ ],
+ "verification": [
+  "No numeric correction: all 9 transformer values of Table 771-H.II confirmed (p236); example data and results confirmed (p235, 236).",
+  "Rule 'The RCD conditional currents must be at least the prospective short-circuit current (771-H.2)' re-cited: the text is in 771-H.2.5 (file page 245), not in 771-H.2; page 245 added to source.pages.",
+  "Rule completed: cQ = 1.1 used in the example (p235); worked example values and Notes 1 to 3 added (p236)."
+ ]
+}

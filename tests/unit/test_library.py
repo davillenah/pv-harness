@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from pvharness.core.errors import KnowledgeError
-from pvharness.knowledge.library import CHANGED, NEW, STUDIED, Library
+from pvharness.knowledge.library import CHANGED, NEW, REFERENCE, STUDIED, Library
 from pvharness.knowledge.repository import KnowledgeBase
 from tests.support import ROOT
 from tests.unit.test_governance import load_privacy_tool
@@ -29,6 +29,13 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.status(), [("standards/code.txt", CHANGED)])
         with self.assertRaises(KnowledgeError):
             self.library.mark_studied("standards/absent.txt", "expert")
+
+    def test_a_reference_document_is_kept_out_of_the_study_with_its_reason(self):
+        self.library.mark_reference("standards/code.txt", "symbol catalogue")
+        [document] = self.library.documents()
+        self.assertEqual((document.status, document.experts), (REFERENCE, ("symbol catalogue",)))
+        with self.assertRaises(KnowledgeError):
+            self.library.mark_reference("standards/code.txt", " ")
 
     def test_a_document_is_split_in_blocks_of_pages(self):
         blocks = self.library.split("standards/code.txt", 10, extract=lambda path: [f"t{n}" for n in range(23)])

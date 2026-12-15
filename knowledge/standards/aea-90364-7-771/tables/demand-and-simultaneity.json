@@ -1,0 +1,142 @@
+{
+ "id": "demand-and-simultaneity",
+ "title": "Minimum maximum simultaneous power demand and simultaneity coefficients (Tables 771.9.I, 771.9.II, 771.9.III)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   56,
+   57
+  ],
+  "clause": "771.9.1; 771.9.2; 771.9.3; 771.9.4 (printed pages 45 and 46)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.9.I",
+  "771.9.II",
+  "771.9.III"
+ ],
+ "grids": [
+  {
+   "name": "771.9.I: Minimum simultaneous maximum power by circuit",
+   "columns": [
+    "Circuit",
+    "Dwellings (Viviendas)",
+    "Offices and premises (Oficinas y locales)"
+   ],
+   "rows": [
+    [
+     "General-use lighting without derived socket-outlets",
+     "66 % of the result of considering all planned points of use, at 150 VA each",
+     "100 % of the result of considering all planned points of use, at 150 VA each"
+    ],
+    [
+     "General-use lighting with derived socket-outlets",
+     "2200 VA per circuit (one merged cell across both columns)",
+     "(merged)"
+    ],
+    [
+     "Socket-outlets for general use",
+     "2200 VA per circuit (one merged cell across both columns)",
+     "(merged)"
+    ],
+    [
+     "Lighting for special use",
+     "66 % of the result of considering all planned points of use, at 500 VA each",
+     "100 % of the result of considering all planned points of use, at 500 VA each"
+    ],
+    [
+     "Socket-outlets for special use",
+     "3300 VA per circuit (one merged cell across both columns)",
+     "(merged)"
+    ]
+   ]
+  },
+  {
+   "name": "771.9.II: Coefficient by grade",
+   "columns": [
+    "Electrification grade (Grado de electrificacion)",
+    "Simultaneity coefficient"
+   ],
+   "rows": [
+    [
+     "Minimum (Minimo)",
+     1.0
+    ],
+    [
+     "Medium (Medio)",
+     0.9
+    ],
+    [
+     "High (Elevado)",
+     0.8
+    ],
+    [
+     "Superior",
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "771.9.III: Coefficient by number of units",
+   "columns": [
+    "Number of dwellings and premises (units)",
+    "Minimum and Medium grades",
+    "High and Superior grades"
+   ],
+   "rows": [
+    [
+     "2 to 4",
+     0.9,
+     0.7
+    ],
+    [
+     "5 to 15",
+     0.8,
+     0.6
+    ],
+    [
+     "15 to 25",
+     0.6,
+     0.5
+    ],
+    [
+     "> 25",
+     0.5,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.9.I: the values are minimums because the loads to be connected are uncertain (Note 2). If actual consumptions are known and exceed these minimums, the maximum simultaneous demand is calculated from the larger values.",
+  "771.9.I: the 2200 VA and 3300 VA entries are single merged cells spanning the Dwellings and Offices-and-premises columns; the 66 % and 100 % entries are per column.",
+  "771.9.I / 771.9.1: the demand is the sum of the maximum simultaneous power of each general-use and special-use circuit, using at least these values; it serves to determine the electrification grade (and the sizing of conductors, protections, minimum number of circuits and points of use).",
+  "771.9.II: the coefficients may be applied to the result of Table 771.9.I according to the electrification grade. If, after applying the coefficient, the power corresponds to a lower grade, the grade held before applying the coefficient is kept for all purposes.",
+  "771.9.2: the demand of circuits dedicated to specific loads is the sum of their powers multiplied by simultaneity coefficients chosen from the load characteristics and probability of simultaneous operation (no coefficients are tabulated).",
+  "771.9.3.1: total load of a dwelling, office or premises (unit) = demand by electrification grade (771.9.1) plus demand of circuits dedicated to specific loads (771.9.2). 771.9.3.3: when the calculated total load exceeds 7 kVA or 32 A on a single-phase supply line, a three-phase supply is recommended; distributors may define the power from which a supply must be three-phase.",
+  "771.9.III: printed as in the standard, the unit-count ranges '5 to 15' and '15 to 25' share the value 15; the second range is probably meant to start at 16. Stored as printed.",
+  "771.9.III: applies, until the sections on horizontal-property buildings are in force, to the supply branch of buildings of dwellings, or dwellings with some commercial premises (771.9.4.2). The total load of a horizontal-property building is the sum of the total loads of its units plus the common and non-common services.",
+  "771.9.III: for buildings of offices and premises designed as such, simultaneity factors may be close to unity because of concentrated loads such as air-conditioning units and computer centres; the sections covering those buildings are under study.",
+  "771.9.3.2 and the note under Table 771.9.III: the installation must be sized for the loads calculated here; the owner may nevertheless use and contract lower powers according to actual needs.",
+  "771.9.4.1: a building made up of different types of units has a total load equal to the sum of the total loads of each unit type, each calculated per 771.9.3; Table 771.9.III may be used for the main line. Example in the clause: a car showroom with a garage for 15 clients, a spare-parts store and a caretaker dwelling is divided into 4 types (commercial premises, garage, store, dwelling).",
+  "Numeric coefficients are stored as numbers (printed with a decimal comma in the standard)."
+ ],
+ "verification": [
+  {
+   "old": "coefficient cells stored as text strings",
+   "new": "stored as numbers (1.0, 0.9, 0.8, 0.7; 0.9/0.7, 0.8/0.6, 0.6/0.5, 0.5/0.4)",
+   "page": "56, 57"
+  },
+  {
+   "old": "2200 VA / 3300 VA repeated in both columns",
+   "new": "one value with merged-cell marker in the second column",
+   "page": 56
+  },
+  {
+   "old": "all other numbers and labels",
+   "new": "confirmed unchanged",
+   "page": "56, 57"
+  }
+ ]
+}

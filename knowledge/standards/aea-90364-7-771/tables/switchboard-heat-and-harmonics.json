@@ -1,0 +1,307 @@
+{
+ "id": "switchboard-heat-and-harmonics",
+ "title": "Switchboard dissipated power and harmonic examples (Annex 771-H.3 and H.4, Tables 771-H.XII to XV)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251
+  ],
+  "clause": "771-H.3, 771-H.4 (printed pages 234, 235, 236, 237, 238, 239, 240)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "switchboard",
+  "dissipated power",
+  "harmonics",
+  "simultaneity"
+ ],
+ "rules": [
+  "Thermal sizing of boards built in factory or by responsible assemblers: with enclosures to IEC 60670-24 (similar procedure for IEC 62208) the power dissipated by the installed devices must not exceed the maximum power dissipable by the enclosure, a guaranteed value from the maker. Device powers come from the device makers, or else the maximum dissipation allowed by each product standard (Table 771-H.XII for miniature circuit breakers, from Table 15 of IEC 60898).",
+  "Ptot = Pdp + 0.2 Pdp + Pau must not exceed the declared Pde of the enclosure. Pdp is the power of the protective devices taking Ke and K into account; 0.2 Pdp covers connections, outlets, relays, RCDs, switch-disconnectors, etc.; Pau is the power of other devices in the board (pilot lamps, bell transformers, etc.).",
+  "Rated input current Ine: rated current of the input protection and switching device, or the arithmetic sum of those that may be used at the same time. Rated output current Inu: arithmetic sum of the rated currents of the output devices that may be used at the same time. Rated board current Inq = Ine x Ke. Utilisation factor Ke: ratio of the current actually in an input device to its rating, conventionally 0.85 (the designer may take up to 1). Diversity factor K: Inq / Inu, calculated by the installer; if the head device is an RCD or switch-disconnector instead of a thermomagnetic breaker, Inq equals Inu. Without actual currents use Table 771-H.XIII.",
+  "Device power: Pd = power per pole x number of poles (for four-pole thermomagnetic breakers the designer uses 3 or 4 poles); input device weighted by Ke^2 x Pd, outgoing devices by K^2 x Pd. For miniature breakers it is advisable to use the IEC 60898 maximum per pole as a safeguard against later replacement.",
+  "Harmonic examples (771-H.4): three equal single-phase loads of 8 kW, power factor 0.85, 380 V give a line current If = 24000 / (sqrt(3) x 380 x 0.85) = 42.95 A. With 20 % third harmonic the section is chosen by the line current divided by 0.86: 49.94 A, 10 mm2 phases and neutral. With 40 % the section is chosen by the neutral current In = 42.95 x 0.40 x 3 = 51.54 A divided by 0.86 = 59.93 A, 16 mm2. With 80 % the neutral current In = 42.95 x 0.80 x 3 = 103.08 A with factor 1 gives 103.08 A, 35 mm2. All three use Table 771.16.III, multicore copper cables on ladder-type trays."
+ ],
+ "grids": [
+  {
+   "name": "power per pole at rated current, IEC 60898 (771-H.XII)",
+   "columns": [
+    "rated current A",
+    "W per pole"
+   ],
+   "rows": [
+    [
+     "In <= 10",
+     3
+    ],
+    [
+     "10 < In <= 16",
+     3.5
+    ],
+    [
+     "16 < In <= 25",
+     4.5
+    ],
+    [
+     "25 < In <= 32",
+     6
+    ],
+    [
+     "32 < In <= 40",
+     7.5
+    ],
+    [
+     "40 < In <= 50",
+     9
+    ],
+    [
+     "50 < In <= 63",
+     13
+    ],
+    [
+     "63 < In <= 100",
+     15
+    ],
+    [
+     "100 < In <= 125",
+     20
+    ]
+   ]
+  },
+  {
+   "name": "assigned simultaneity, boards to IEC 60670-24 (771-H.XIII)",
+   "columns": [
+    "main circuits",
+    "factor"
+   ],
+   "rows": [
+    [
+     "2 and 3",
+     0.8
+    ],
+    [
+     "4 and 5",
+     0.7
+    ],
+    [
+     "6 to 9",
+     0.6
+    ],
+    [
+     "10 or more",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "harmonic content of equipment, orientation (Table 771-H.XIII, second table of that number, file page 250)",
+   "columns": [
+    "equipment",
+    "3rd harmonic %",
+    "5th harmonic %",
+    "7th harmonic %",
+    "9th harmonic %"
+   ],
+   "rows": [
+    [
+     "passive ballast",
+     20,
+     null,
+     null,
+     null
+    ],
+    [
+     "active ballast",
+     50,
+     11,
+     null,
+     8
+    ],
+    [
+     "variable speed drive",
+     20,
+     40,
+     15,
+     null
+    ],
+    [
+     "IT equipment",
+     85,
+     65,
+     40,
+     20
+    ],
+    [
+     "UPS",
+     5,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Table 771-H.XIV, calculation of Pdp (worked example)",
+   "columns": [
+    "circuit",
+    "power per pole W",
+    "poles",
+    "power per device Pd W",
+    "Ke (input) or K (outputs)",
+    "power with Ke and K W"
+   ],
+   "rows": [
+    [
+     "00 input",
+     4.5,
+     2,
+     9.0,
+     0.85,
+     6.5
+    ],
+    [
+     "01",
+     2.8,
+     2,
+     5.6,
+     0.653,
+     2.39
+    ],
+    [
+     "02",
+     2.8,
+     2,
+     5.6,
+     0.653,
+     2.39
+    ],
+    [
+     "03",
+     2.0,
+     2,
+     4.0,
+     0.653,
+     1.71
+    ],
+    [
+     "04",
+     1.1,
+     2,
+     2.2,
+     0.653,
+     0.94
+    ],
+    [
+     "05",
+     2.0,
+     2,
+     4.0,
+     0.433,
+     0.75
+    ],
+    [
+     "06",
+     2.0,
+     2,
+     4.0,
+     0.433,
+     0.75
+    ],
+    [
+     "07",
+     2.0,
+     2,
+     4.0,
+     0.433,
+     0.75
+    ],
+    [
+     "total Pdp",
+     null,
+     null,
+     null,
+     null,
+     16.17
+    ]
+   ]
+  },
+  {
+   "name": "Table 771-H.XV, calculation of Pau (worked example)",
+   "columns": [
+    "circuit number (as printed)",
+    "accessory",
+    "power per accessory W",
+    "number",
+    "power W"
+   ],
+   "rows": [
+    [
+     "0,8",
+     "safety transformer",
+     5,
+     1,
+     5
+    ],
+    [
+     "total Pau",
+     null,
+     null,
+     null,
+     5
+    ]
+   ]
+  },
+  {
+   "name": "worked examples of 771-H.3",
+   "columns": [
+    "example",
+    "Inq = Ine = Inu A",
+    "Pdp W",
+    "Ptot W",
+    "minimum Pde W"
+   ],
+   "rows": [
+    [
+     "Table H.XIV board (2x40 A input, Ke 0.85)",
+     null,
+     16.17,
+     24.4,
+     25
+    ],
+    [
+     "minimum-electrification dwelling board, 2x40 A 30 mA RCD, B 2x10 and B 2x16, K = 1",
+     26,
+     13,
+     15.6,
+     16
+    ],
+    [
+     "medium-electrification three-phase dwelling board, 4x40 A 30 mA RCD, B 2x16, B 2x16, C 2x16, K = 1",
+     48,
+     21,
+     25.2,
+     26
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The first table numbered 771-H.XIII (page 246) is the assigned diversity factor for boards to IEC 60670-24 and repeats Table 2 of 771.20.4.2 (Table 771.20.II, stored in switchboard-factors); the second table of that number (page 250) is the harmonic orientation data, which the page also calls Table 771.16.XIII in the examples. Numbers as printed.",
+  "Table 771-H.XIV: Ke of the head circuit is 0.85; K of level-1 outputs = Inq / sum of Inu = 34 / 52 = 0.653; K of level-2 outputs = Inu2 x 0.653 / (Inu5 + Inu6 + Inu7) = 13 / 30 = 0.433. The rounded entries add to 16.18 W; the page prints 16.17 W.",
+  "Table 771-H.XV: the circuit number is printed '0,8' and is probably circuit 08 of the single-line diagram (63 VA 220/24 V safety transformer, 5 W). Stored as printed.",
+  "Worked example 1: Ptot = 16.17 + 3.23 + 5 = 24.4 W, so an IEC 60670-24 enclosure with Pde of at least 25 W. Diagram powers per pole: 4.5 W for the 2x40 A input, 2.8 W for 2x20 A, 2.0 W for 2x10 A, 1.1 W for 2x2 A. The page says no curves, selectivity or electrification grade are considered and that it is only a procedure guide."
+ ],
+ "verification": [
+  "No numeric correction: Table 771-H.XII (9 rows, p245), the simultaneity values (first Table 771-H.XIII, p246) and the harmonic percentages (p250) match the page cell by cell.",
+  "source.pages extended: 249 (second example) and 251 (harmonic example 3, 80 %) added.",
+  "Added Tables 771-H.XIV and 771-H.XV, the definitions and formulas of Ine, Inu, Inq, Ke and K, and the worked examples with results (p246 to 249).",
+  "Rule completed: harmonic examples now carry the printed results 49.94 A / 10 mm2, 59.93 A / 16 mm2 and 103.08 A / 35 mm2 (p250, 251)."
+ ]
+}

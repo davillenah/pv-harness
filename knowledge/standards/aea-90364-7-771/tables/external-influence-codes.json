@@ -1,0 +1,114 @@
+{
+ "id": "external-influence-codes",
+ "title": "Nature of the external influence: second letter of the external-influence code (Table 771.10.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   58
+  ],
+  "clause": "771.10 (printed page 47)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.10.I"
+ ],
+ "grids": [
+  {
+   "name": "771.10.I: Second letter of the external-influence code",
+   "columns": [
+    "Letter",
+    "External influence"
+   ],
+   "rows": [
+    [
+     "A",
+     "Temperature"
+    ],
+    [
+     "B",
+     "Climatic conditions: combined influences of temperature and humidity"
+    ],
+    [
+     "C",
+     "Altitude"
+    ],
+    [
+     "D",
+     "Presence of water"
+    ],
+    [
+     "E",
+     "Presence of solid foreign bodies"
+    ],
+    [
+     "F",
+     "Presence of corrosive or polluting substances"
+    ],
+    [
+     "G",
+     "Mechanical stresses (impact)"
+    ],
+    [
+     "H",
+     "Mechanical stresses (vibrations)"
+    ],
+    [
+     "J",
+     "Other mechanical stresses (to be determined)"
+    ],
+    [
+     "K",
+     "Presence of flora and/or mould"
+    ],
+    [
+     "L",
+     "Presence of fauna or insects"
+    ],
+    [
+     "M",
+     "Electromagnetic, electrostatic or ionising influence"
+    ],
+    [
+     "N",
+     "Solar radiation"
+    ],
+    [
+     "P",
+     "Seismic effects"
+    ],
+    [
+     "Q",
+     "Atmospheric discharges, keraunic level"
+    ],
+    [
+     "R",
+     "Air movement"
+    ],
+    [
+     "S",
+     "Wind"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.10.I: each external-influence condition has a code of two capital letters and a number. First letter: A = environment, B = use and users, C = building construction. Second letter: nature of the influence (this table). The number is the class, severity or importance (..1, ..2, ..3, ...).",
+  "Examples in the text: AC2 = environment, altitude, above 2000 m; AD4 = environment, presence of water, splashing or projections.",
+  "Note 1 of 771.10: modern regulations tend to set requirements for building and using electrical equipment according to the external influences of the geographic zone, environment or premises where it will be installed. Protective measures built into equipment are valid only for the external-influence conditions under which the equipment was tested.",
+  "Note 2: this coding is not intended for marking equipment or materials. Note 3: do not confuse it with the AC service factors of switchgear and protective devices in IEC 60947.",
+  "No duplicate of this table was found in other files of the folder (Tables 771.11.I and 771.11.II, the application of these codes, are stored in standard-environmental-and-use-conditions.json)."
+ ],
+ "verification": [
+  {
+   "old": "all 17 letters A to S and their descriptions",
+   "new": "confirmed unchanged",
+   "page": 58
+  },
+  {
+   "old": "title 'Tables 771.10.I'",
+   "new": "descriptive English title; file and id renamed from table-771-10-I",
+   "page": 58
+  }
+ ]
+}

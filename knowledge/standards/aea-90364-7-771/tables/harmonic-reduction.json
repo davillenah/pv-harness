@@ -1,0 +1,68 @@
+{
+ "id": "harmonic-reduction",
+ "title": "Reduction factors for third-harmonic currents (Table 771.16.XIII)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   124,
+   125
+  ],
+  "clause": "771.16.2.4 (printed pages 113, 114)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "harmonic",
+  "neutral",
+  "third harmonic"
+ ],
+ "rules": [
+  "Harmonic distortion is defined as THD per IEV 161-02-23: THD (%) = 100 x rms of harmonics 2 to n divided by the rms of the whole current including the fundamental; and as D per CIGRE: 100 x rms of harmonics 2 to n divided by the rms of the fundamental. Relation: D^2 = THD^2 / (1 - THD^2), or THD^2 = D^2 / (1 + D^2) (fractions, not percent).",
+  "Loads such as fluorescent lighting banks, electromagnetic or electronic ballasts and switched-mode supplies may overload the neutral of a three-phase system.",
+  "Line conductors and neutral are sized from the third harmonic content of the line current: up to 33 % third harmonic, size on the line current and correct the neutral; above 33 %, size on the neutral current and correct the line conductors (Table 771.16.XIII, examples in 771-H.4).",
+  "Table scope (note): balanced three-phase systems and four- or five-conductor cables where the neutral has the same material and section as the phases. Values were derived from third harmonic currents; they also apply if distortion above 10 % from higher harmonics (9th and others) is expected.",
+  "Unbalanced systems with phase imbalance above 50 %: the reductions also apply. If the neutral current is expected to exceed the phase current, size the cable on the neutral current; if the cable is chosen on the neutral current and that current is not significantly larger than the phase current, reduce the ampacity of the three loaded conductors. If the neutral current is expected to exceed the phase current by more than 135 % and the cable was selected on it, no reduction is needed for the phases (they run cooler).",
+  "After the calculation, line and neutral sections must always be equal.",
+  "Harmonic content values are taken from those declared by the manufacturers of the supplied equipment."
+ ],
+ "grids": [
+  {
+   "name": "reduction factor (Table 771.16.XIII)",
+   "columns": [
+    "third harmonic in line current %",
+    "selection by line current",
+    "selection by neutral current"
+   ],
+   "rows": [
+    [
+     "<= 15",
+     1.0,
+     null
+    ],
+    [
+     "15 < h <= 33",
+     0.86,
+     null
+    ],
+    [
+     "33 < h <= 45",
+     null,
+     0.86
+    ],
+    [
+     "> 45",
+     null,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Page 124 also prints Figure 771.16.I (factor k2 for copper busbars, ambient 0 to 65 C and service temperature up to 125 C); it is a chart of busbar sizing, not stored here.",
+  "Table cells printed '-' are stored as null."
+ ],
+ "verification": [
+  "Numeric check: the 4 rows of Table 771.16.XIII (1.00, 0.86, 0.86, 1.00 and the blank cells) match page 125: no numeric corrections.",
+  "Added: THD and D definitions with their relation, sizing criterion at 33 %, full text of the table note, equal line and neutral sections, manufacturer data."
+ ]
+}

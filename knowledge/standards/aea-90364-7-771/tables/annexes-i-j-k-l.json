@@ -1,0 +1,148 @@
+{
+ "id": "annexes-i-j-k-l",
+ "title": "Informative annexes I, J, K and L",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   254,
+   256,
+   257,
+   258,
+   260,
+   261,
+   262
+  ],
+  "clause": "771-I, 771-J, 771-K, 771-L (printed pages 243, 245, 246, 247, 249, 250, 251)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "annex",
+  "safety distance",
+  "voltage bands",
+  "symbols",
+  "energy efficiency"
+ ],
+ "rules": [
+  "Annex I (771-I.1): copper PVC or thermoplastic conductors of 4 and 6 mm2, three loaded conductors, give 24.6 A and 31.6 A in Table 771.16.I after the ambient temperature correction of Table 52-D1 of IEC 60364-5-523; the committee replaced both by rounding up to the next whole number, 25 A and 32 A, to match the preferred ratings 25 A and 32 A of IEC 60898 (referred to 30 C). Reasons given: breaker curves derate slightly at 40 C, the tabulated values are on the safe side, the fraction of an ampere raises conductor temperature by less than 1 C and only shortens cable life marginally, and the tabulated values spare the user the breaker derating tables.",
+  "Annex J, voltage levels (771-J.1, Decree 351/79, 1.1.1): very low voltage (MBT) up to 50 V DC or equal rms AC between phases; low voltage (BT) above 50 V up to 1000 V; medium voltage (MT) above 1000 V up to 33000 V inclusive; high voltage (AT) above 33000 V.",
+  "Annex J, safety voltage (1.1.2): up to 24 V to earth in dry and damp places; in wet places or those wetted by conductive liquids the value is set case by case by the head of the company safety service.",
+  "Annex J, locking out a switching device (1.1.3) does not by itself authorise work on it; the installation must first be made safe (1.1.4): isolate with visible break from every source, lock the isolating devices open, verify absence of voltage, apply earth and short circuit at all points where voltage could arrive, mark and delimit the work area.",
+  "Annex J, live work methods (1.1.6): by contact (BT and MT, insulating tools and elements), at a distance (techniques that keep live points away from the operator) and at potential (lines above 33 kV nominal, operator insulated from earth at the conductor potential).",
+  "Annex J, work without voltage in BT (2.1.3): isolate with the nearest isolating devices; lock them open or, if not possible, place a warning sign 'Prohibido Maniobrar' with the name of the person in charge; verify absence of voltage in each isolated part; discharge the installation; repeat at the work place with earth and short circuit; restore service only after the person in charge checks that earths and short circuits are removed, tools and signs cleared, devices locked closed and personnel instructed.",
+  "Annex J, BT safety equipment (2.1.2) includes insulating gloves, face shields, insulating stools or mats and insulated operating rods, insulating sleeves and caps, voltage detectors, insulated tools, signalling material, portable lamps, safety transformers of 24 V maximum output, 1:1 transformers (autotransformers prohibited) and high-sensitivity residual current devices.",
+  "Annex K: symbols of switching devices based on IEC 60617, identified by the vocabulary numbers of IEC 60050 section 441 (no values); symbols of line, neutral, PE and PEN conductors per IEC 60617-11.",
+  "Annex L: efficient use of electrical energy (no values); the two opportunities for dwellings, offices and shops are economic conductor section and presence and daylight detection for lighting control; further items cover efficient appliances, lamps, cooling (IRAM 2404-3 labelling), motors and drives."
+ ],
+ "grids": [
+  {
+   "name": "minimum safety distances to live parts (771-J, Decree 351/79, 1.1.5)",
+   "columns": [
+    "voltage level",
+    "minimum distance m"
+   ],
+   "rows": [
+    [
+     "0 to 50 V",
+     "none"
+    ],
+    [
+     "50 V to 1 kV",
+     0.8
+    ],
+    [
+     "1 kV to 33 kV",
+     0.8
+    ],
+    [
+     "33 kV to 66 kV",
+     0.9
+    ],
+    [
+     "66 kV to 132 kV",
+     1.5
+    ],
+    [
+     "132 kV to 150 kV",
+     1.65
+    ],
+    [
+     "150 kV to 220 kV",
+     2.1
+    ],
+    [
+     "220 kV to 330 kV",
+     2.9
+    ],
+    [
+     "330 kV to 500 kV",
+     3.6
+    ]
+   ]
+  },
+  {
+   "name": "switching device vocabulary numbers, IEC 60050-441 (Annex 771-K)",
+   "columns": [
+    "device",
+    "number"
+   ],
+   "rows": [
+    [
+     "switch",
+     "441-14-10"
+    ],
+    [
+     "disconnector",
+     null
+    ],
+    [
+     "switch-disconnector",
+     "441-14-12"
+    ],
+    [
+     "fuse combination unit (group)",
+     "441-14-04"
+    ],
+    [
+     "switch with fuses",
+     "441-14-14"
+    ],
+    [
+     "disconnector with fuses",
+     "441-14-15"
+    ],
+    [
+     "switch-disconnector with fuses",
+     "441-14-16"
+    ],
+    [
+     "fuse-switch",
+     "441-14-17"
+    ],
+    [
+     "fuse-disconnector",
+     "441-14-18"
+    ],
+    [
+     "fuse-switch-disconnector",
+     "441-14-19"
+    ],
+    [
+     "circuit breaker",
+     "441-14-20"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Distance table notes: (1) the 0.80 m from 1 kV to 33 kV may be reduced to 0.60 m by placing insulating screens of adequate insulation level on the live objects, when no earthed metal grilles lie between the live element and the operators; (2) for work at a distance, not taken into account for work at potential. On the page the 1 kV to 33 kV entry is marked (1) and the entries from 33 kV upward are marked (2).",
+  "The disconnector has no IEC 60050-441 number printed on the page (cell stored as null). Annex K notes: the fuse may be on either side of the contacts or fixed relative to the device; all devices may be single or multiple break; symbols are based on IEC 60617; numbers refer to IEC 60050 section 441. The page also shows miniature circuit breaker (PIA) symbols 1 and 2, residual current devices that do and do not meet the isolating function, and a contactor with thermal relay and auxiliary contacts (no numbers).",
+  "File pages 255, 259 and 263 are blank pages and hold no data."
+ ],
+ "verification": [
+  "No numeric correction: Annex I currents 24.6 A and 31.6 A rounded to 25 A and 32 A confirmed (p254); every distance of the table (none, 0.80, 0.80, 0.90, 1.50, 1.65, 2.10, 2.90, 3.60 m) and the bands 50 V, 1000 V, 33000 V confirmed (p256).",
+  "Completeness added from p254, 256, 257, 258, 260, 261, 262: safety voltage 24 V, note (2) of the distance table, live-work methods, safety equipment list, lock-out steps, symbol vocabulary numbers, Annex L opportunities.",
+  "Rule MBT wording corrected: 'up to 50 V' now says DC or equal rms AC between phases; BT 'above 50 V up to 1000 V' (p256).",
+  "Pages 255, 259, 263 checked: blank."
+ ]
+}

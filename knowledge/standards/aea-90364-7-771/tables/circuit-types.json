@@ -1,0 +1,152 @@
+{
+ "id": "circuit-types",
+ "title": "Table 771.7.I - Summary of circuit types",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   36
+  ],
+  "clause": "771.7 (printed page 25)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.7.I",
+  "IUG",
+  "TUG",
+  "IUE",
+  "TUE",
+  "MBTF",
+  "APM",
+  "ATE",
+  "MBTS",
+  "ACU",
+  "ITE",
+  "OCE",
+  "circuit types"
+ ],
+ "grids": [
+  {
+   "name": "771.7.I: Circuit types, designation, symbol, maximum outlets and maximum protection rating",
+   "columns": [
+    "Type of circuit",
+    "Designation",
+    "Symbol",
+    "Maximum number of outlets",
+    "Maximum protection rating"
+   ],
+   "rows": [
+    [
+     "General use",
+     "General lighting",
+     "IUG",
+     "15",
+     "16 A"
+    ],
+    [
+     "General use",
+     "General-purpose socket outlets",
+     "TUG",
+     "15",
+     "20 A"
+    ],
+    [
+     "Special use",
+     "Special lighting",
+     "IUE",
+     "12",
+     "32 A"
+    ],
+    [
+     "Special use",
+     "Special socket outlets",
+     "TUE",
+     "12",
+     "32 A"
+    ],
+    [
+     "Specific use",
+     "Supply to functional extra-low voltage sources",
+     "MBTF",
+     "15",
+     "20 A"
+    ],
+    [
+     "Specific use",
+     "Outputs of functional extra-low voltage sources",
+     "----",
+     "No limit",
+     "Designer's responsibility"
+    ],
+    [
+     "Specific use",
+     "Small motor supply",
+     "APM",
+     "15",
+     "25 A"
+    ],
+    [
+     "Specific use",
+     "Stabilised voltage supply",
+     "ATE",
+     "15",
+     "Designer's responsibility"
+    ],
+    [
+     "Specific use",
+     "Extra-low voltage circuit without earthing",
+     "MBTS",
+     "No limit",
+     "Designer's responsibility"
+    ],
+    [
+     "Specific use",
+     "Single-load supply",
+     "ACU",
+     "Not applicable",
+     "Designer's responsibility"
+    ],
+    [
+     "Specific use",
+     "Specific three-phase lighting",
+     "ITE",
+     "12 per phase",
+     "Designer's responsibility"
+    ],
+    [
+     "Specific use",
+     "Other specific circuits",
+     "OCE",
+     "No limit",
+     "Designer's responsibility"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Items I to III of the 771.7 text precede item IV and are on the previous page, which is not in this file's page range; not transcribed here.",
+  "IV. ITE (specific three-phase lighting): in offices and premises with permanent presence of maintenance or operating personnel (BA4 or BA5), specific three-phase circuits from which lighting systems are derived may be used in addition to the IUG or IUE circuits. Only lighting appliances may be connected at the outlets of these circuits, by fixed connections (unions or terminal blocks) or by 2P+T socket outlets of 10 A or 20 A to IRAM 2071, or of 16 A to IRAM-IEC 60309 or IEC 60309. They may be used for lighting outdoors, in semi-covered spaces or inside the building. When used for outdoor lighting, their protections must be exclusive and independent of any other indoor circuit.",
+  "ITE limits: maximum 12 outlets per phase or line, maximum load 10 A per outlet; sizing of the circuit is the designer's responsibility.",
+  "ITE: each three-phase lighting circuit shall be protected by omnipolar devices with all poles protected against overload and short circuit (if a neutral conductor is distributed, the protective device shall be four-pole with the neutral protected). Line and neutral conductors shall be sized taking into account the harmonic content of the load.",
+  "ITE: luminaires shall be distributed adequately between each line conductor and neutral to obtain the best load balance without losing sight of the stroboscopic effect (see Annex 771-A); alternating the lines or phases to which successive boxes or luminaires are connected is recommended. When a four-pole three-phase lighting circuit, besides its four-pole automatic breaker, has single-pole functional control switches, it is recommended to indicate visibly at the place of each such device that the supply comes from a three-phase circuit.",
+  "V. OCE (other specific circuits): specific single-phase or three-phase circuits supplying loads not covered by the preceding descriptions. They have no limitation on number of outlets, output power of each, type of supply, location, connection or devices at the outlet, nor on total circuit power or protection value. The designer determines these characteristics in compliance with the general provisions of this Regulation.",
+  "Table layout: 'General use' groups IUG and TUG, 'Special use' groups IUE and TUE, 'Specific use' groups the remaining rows. 'Designer's responsibility' is printed 'Responsabilidad del proyectista'; the symbol of the 'Outputs of functional extra-low voltage sources' row is printed as a dash line (----)."
+ ],
+ "verification": [
+  {
+   "old": "title 'Summary of circuit types (Table 771.7.I)'",
+   "new": "'Table 771.7.I - Summary of circuit types'",
+   "page": 36
+  },
+  {
+   "old": "notes paraphrased",
+   "new": "faithful renderings; ITE sentence on offices and BA4/BA5 premises added",
+   "page": 36
+  },
+  {
+   "old": "all 12 table rows",
+   "new": "unchanged, checked against the image",
+   "page": 36
+  }
+ ]
+}

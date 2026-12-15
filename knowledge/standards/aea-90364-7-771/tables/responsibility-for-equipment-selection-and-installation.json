@@ -1,0 +1,120 @@
+{
+ "id": "responsibility-for-equipment-selection-and-installation",
+ "title": "Selection and installation of equipment: who designs, installs and is responsible (Table 771.19.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   144
+  ],
+  "clause": "771.19.1 (printed page 133)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.19.I"
+ ],
+ "grids": [
+  {
+   "name": "771.19.I: Selection and installation of equipment",
+   "columns": [
+    "Element",
+    "Design / selection (Proyecto / Eleccion)",
+    "Installation (Montaje)",
+    "Responsibility (Responsabilidad)"
+   ],
+   "rows": [
+    [
+     "Supply line",
+     "Distribution company",
+     "Distribution company",
+     "(*)"
+    ],
+    [
+     "Service box / pillar",
+     "Distribution company",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Meter box",
+     "Distribution company",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Service earth",
+     "Distribution company",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Main line",
+     "Distribution company",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Emergency isolation inserted in the main line (*)",
+     "(*)",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Main switch",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ],
+    [
+     "Protective earthing",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ],
+    [
+     "Sectional circuit",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ],
+    [
+     "Head switch (in sectional boards)",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ],
+    [
+     "Circuit protections",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ],
+    [
+     "Terminal circuits",
+     "Designer / Installer",
+     "Installer",
+     "Designer / Installer (**)"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "(*) As required by the corresponding Authority of Application. In the row 'Emergency isolation inserted in the main line' the element name itself carries (*) and all three assignments are (*).",
+  "(**) This responsibility covers compliance with the prescriptions of the Regulation at the time of its design and execution.",
+  "Note 1: 'distribution company' (empresa distribuidora) also covers cooperatives, Energy Directorates and any other body in charge of electricity distribution.",
+  "Note 2: the assignments in the table may be modified by the corresponding Authority of Application.",
+  "Clause 771.19.1: selection of conducting, switching and protective elements; installation, competence and responsibility. No duplicate of this table was found in other files."
+ ],
+ "verification": [
+  {
+   "old": "all 12 rows and 3 assignment columns",
+   "new": "confirmed unchanged",
+   "page": 144
+  },
+  {
+   "old": "title 'Tables 771.19.I'",
+   "new": "descriptive English title; file and id renamed from table-771-19-I",
+   "page": 144
+  }
+ ]
+}

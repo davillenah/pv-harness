@@ -1,0 +1,337 @@
+{
+ "id": "ampacity-direct-buried-d2-aluminium",
+ "title": "Admissible current of aluminium cables directly buried, method D2, 25 C soil, 1 K m/W (Table 771.16.VI, aluminium part)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   117,
+   118
+  ],
+  "clause": "771.16.2.3.4 (printed pages 106, 107)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "buried",
+  "direct",
+  "D2",
+  "aluminium"
+ ],
+ "rules": [
+  "Same installation as the copper table: three single-core cables in contact or one multicore cable directly buried at 0.7 m, soil 25 C and 1 K m/W, IRAM 2178 or 62266 (771.16.2.3.4).",
+  "Single-core cables directly buried and separated by at least one diameter may use a correction factor of 1.07 (771.16.2.3.4 note, printed page 104).",
+  "Column layouts as in the copper file: 1x single-core cables; columns 2 and 4 drawn without cover; columns 3 and 5 under a roof-shaped or arched cover."
+ ],
+ "grids": [
+  {
+   "name": "aluminium PVC (page 117)",
+   "columns": [
+    "section mm2",
+    "single core (1x)",
+    "two loaded (2x, column 2)",
+    "two loaded (2x, column 3)",
+    "three loaded (3x, column 4)",
+    "three loaded (3x, column 5)"
+   ],
+   "rows": [
+    [
+     4,
+     40,
+     "40*",
+     "33*",
+     34,
+     27
+    ],
+    [
+     6,
+     52,
+     "53*",
+     "40*",
+     45,
+     34
+    ],
+    [
+     10,
+     65,
+     "67*",
+     "54*",
+     57,
+     45
+    ],
+    [
+     16,
+     84,
+     86,
+     70,
+     73,
+     58
+    ],
+    [
+     25,
+     109,
+     112,
+     90,
+     94,
+     74
+    ],
+    [
+     35,
+     130,
+     134,
+     106,
+     113,
+     90
+    ],
+    [
+     50,
+     153,
+     "161*",
+     "127*",
+     135,
+     105
+    ],
+    [
+     70,
+     188,
+     "198*",
+     "157*",
+     168,
+     131
+    ],
+    [
+     95,
+     226,
+     "237*",
+     "186*",
+     202,
+     155
+    ],
+    [
+     120,
+     258,
+     "272*",
+     "212*",
+     231,
+     176
+    ],
+    [
+     150,
+     288,
+     "305*",
+     "239*",
+     260,
+     200
+    ],
+    [
+     185,
+     326,
+     "346*",
+     "269*",
+     294,
+     224
+    ],
+    [
+     240,
+     380,
+     "403*",
+     "311*",
+     341,
+     258
+    ],
+    [
+     300,
+     430,
+     "457*",
+     "351*",
+     386,
+     291
+    ],
+    [
+     400,
+     495,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     500,
+     573,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     630,
+     656,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "aluminium XLPE (page 118)",
+   "columns": [
+    "section mm2",
+    "single core (1x)",
+    "two loaded (2x, column 2)",
+    "two loaded (2x, column 3)",
+    "three loaded (3x, column 4)",
+    "three loaded (3x, column 5)"
+   ],
+   "rows": [
+    [
+     4,
+     46,
+     "47*",
+     "39*",
+     40,
+     33
+    ],
+    [
+     6,
+     60,
+     "62*",
+     "46*",
+     52,
+     41
+    ],
+    [
+     10,
+     75,
+     "79*",
+     "63*",
+     67,
+     53
+    ],
+    [
+     16,
+     98,
+     104,
+     83,
+     88,
+     69
+    ],
+    [
+     25,
+     128,
+     136,
+     105,
+     115,
+     88
+    ],
+    [
+     35,
+     153,
+     163,
+     127,
+     137,
+     106
+    ],
+    [
+     50,
+     180,
+     "194*",
+     "150*",
+     162,
+     127
+    ],
+    [
+     70,
+     221,
+     "239*",
+     "185*",
+     198,
+     156
+    ],
+    [
+     95,
+     265,
+     "286*",
+     "219*",
+     239,
+     186
+    ],
+    [
+     120,
+     302,
+     "326*",
+     "249*",
+     272,
+     211
+    ],
+    [
+     150,
+     338,
+     "366*",
+     "282*",
+     305,
+     238
+    ],
+    [
+     185,
+     384,
+     "415*",
+     "316*",
+     347,
+     267
+    ],
+    [
+     240,
+     448,
+     "484*",
+     "365*",
+     403,
+     308
+    ],
+    [
+     300,
+     507,
+     "547*",
+     "412*",
+     456,
+     349
+    ],
+    [
+     400,
+     583,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     500,
+     679,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     630,
+     782,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "* two-core cables are generally made up in 16, 25 and 35 mm2; the values marked * for 2 x 4 mm2 to 2 x 10 mm2 and for 2 x 50 mm2 to 2 x 300 mm2 correspond to three-core cables with the third core unused or used as PE.",
+  "Note 1: averages, dispersion generally below 5 %.",
+  "Note 2: flexible (class 5 of IEC 60228 or IRAM NM 280) conductors: multiply by 0.95; the tables assume rigid class 2.",
+  "Note 3: balanced single-phase or three-phase circuits. Note 4: four-core cables use the three-core values.",
+  "Note 5: calculated with IEC 60287 for conductor temperatures of 70 C (PVC) and 90 C (XLPE).",
+  "The table starts at 4 mm2 for aluminium; 400, 500 and 630 mm2 are tabulated only in the single-core column; cells printed --- are null."
+ ],
+ "verification": [
+  "New file: values transcribed from pages 117 and 118 and re-read against the images (17 rows x 5 columns per insulation)."
+ ]
+}

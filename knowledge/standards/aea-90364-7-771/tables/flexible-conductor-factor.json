@@ -1,0 +1,57 @@
+{
+ "id": "flexible-conductor-factor",
+ "title": "Reduction factor 0.95 for flexible (class 5) conductors in the ampacity tables",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   110,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118
+  ],
+  "clause": "printed as notes of Tables 771.16.III (771.16.2.3.1), 771.16.V (771.16.2.3.3) and 771.16.VI (771.16.2.3.4); no clause of its own (printed pages 99, 102, 103, 104 to 107)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "flexible",
+  "class 5",
+  "0.95",
+  "ampacity"
+ ],
+ "rules": [
+  "The ampacity tables 771.16.III, 771.16.V and 771.16.VI were calculated for conductors of rigid stranding (class 2 of IEC 60228, or IRAM NM 280). For flexible stranding (class 5 of IEC 60228 or IRAM NM 280) multiply the tabulated ampacity by 0.95.",
+  "Where printed: note after the XLPE F and G page of Table 771.16.III (page 110, printed 99, single note for the table); Nota 2 of Table 771.16.V (pages 113 and 114, printed 102 and 103); Nota 2 of Table 771.16.VI (pages 115 to 118, printed 104 to 107).",
+  "Pages checked without this note: 105 (Table 771.16.I), 107 to 109 (Table 771.16.III parts), 119 to 125, 152. The note is not printed for Table 771.16.I (conductors in conduit, method B1), for Tables 771.16.VIII, X and XI, nor in the text of 771.16.2.3.1 itself."
+ ],
+ "grids": [
+  {
+   "name": "factor",
+   "columns": [
+    "conductor stranding",
+    "factor on tabulated ampacity"
+   ],
+   "rows": [
+    [
+     "rigid, class 2",
+     1.0
+    ],
+    [
+     "flexible, class 5",
+     0.95
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Whether the 0.95 also applies to Table 771.16.I (method B1) is not stated on the page; not assumed.",
+  "Table 771.16.XI (flexible cables and cords) is a separate table with its own values (ampacity-preassembled-and-flexible).",
+  "Not to be confused with the solar factor 0.85 (page 112) or the symmetry factor fs of parallel cables, kept in other files."
+ ],
+ "verification": [
+  "New file: page and clause located by reading pages 103 to 125 and 152; wording of the note is identical on pages 110, 113, 114, 115, 116, 117 and 118."
+ ]
+}

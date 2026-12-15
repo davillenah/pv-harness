@@ -1,0 +1,76 @@
+{
+ "id": "surge-protective-device-installation-conditions",
+ "title": "Conditions for installing surge protective devices (DPS) by lightning level and supply type (Table 771.19.III)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   151
+  ],
+  "clause": "771.19 (overvoltage protection; refers to sections 443 and 534) (printed page 140)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.19.III"
+ ],
+ "grids": [
+  {
+   "name": "771.19.III: DPS installation conditions (Condiciones de instalacion de los DPS)",
+   "columns": [
+    "Supply characteristics of the building or type of building",
+    "Lightning level AQ <= 25 days per year (AQ1)",
+    "Lightning level AQ > 25 days per year (AQ2)"
+   ],
+   "rows": [
+    [
+     "Building equipped with lightning rods (external or primary system)",
+     "Mandatory",
+     "Mandatory"
+    ],
+    [
+     "Building supplied at LV by a wholly or partly overhead network (1)",
+     "Not mandatory (3)",
+     "Mandatory (2)"
+    ],
+    [
+     "Building supplied at LV by a wholly underground network",
+     "Not mandatory (3)",
+     "Not mandatory (3)"
+    ],
+    [
+     "Buildings affected by loss of the installation (unavailable installation) and/or where personal safety is affected by loss of equipment linked to safety (4)",
+     "According to risk analysis",
+     "Mandatory"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Superscripts (1) to (4) are printed inside the cells and are kept in the cell text; the notes are below.",
+  "(1) Not applicable where the overhead lines consist of insulated conductors with a metallic screen connected to earth, or include an earthed conductor.",
+  "(2) Nevertheless, omitting surge protective devices is admitted if a risk analysis per IEC 62305-2 justifies it.",
+  "(3) Surge protective devices may also be necessary to protect electrical or electronic equipment when its cost or unavailability may be critical, according to the risk analysis performed.",
+  "(4) Examples: installations with uninterruptible medical treatments; installations including fire-safety systems, technical alarm systems or social alarm systems.",
+  "Text before the table: designers must consider the IEC 62305 series; the protection systems to analyse are 1) external or primary (air terminals, down conductors, earthing system) and 2) internal or secondary (equipotentiality of all exposed conductive parts and suitable placement, installation and coordination of DPS). Isoceraunic maps and the average annual frequency of direct strikes, from competent bodies such as the national meteorological service, should be used. Sections 443 and 534 of the Regulation summarise when DPS are mandatory.",
+  "Text after the table: when DPS are not mandatory, a risk analysis may be carried out if the cost of the equipment or unavailability of the installation justifies it. When DPS are installed on power circuits, DPS are also recommended on communication and data circuits, connected to the earth bar of the installation.",
+  "771.19.5: adopting protective measures against permanent overvoltages is left to the designer's discretion.",
+  "No duplicate of this table was found in other files."
+ ],
+ "verification": [
+  {
+   "old": "all 12 requirement cells and the footnote markers (1) to (4)",
+   "new": "confirmed unchanged",
+   "page": 151
+  },
+  {
+   "old": "empty clause field",
+   "new": "clause filled from the page",
+   "page": 151
+  },
+  {
+   "old": "title 'Tables 771.19.III'",
+   "new": "descriptive English title; file and id renamed from table-771-19-III",
+   "page": 151
+  }
+ ]
+}

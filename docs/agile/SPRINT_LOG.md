@@ -277,3 +277,9 @@ and stated in the memo. Tests added: `test_sun_factor`, datasheet annex in `test
 CHG-246 and CHG-250 closed, CHG-251 done, CHG-252 opened, FND-030. Optional meter, standard transformers to 600 A in the
 examples, grouping arrangement of the feeder, strings per MPPT chosen by the design.
 
+
+## 2026-12-15: study of AEA 90364-7-771
+Every table of the standard read from the page images and verified: 50 table files in
+`knowledge/standards/aea-90364-7-771/`, pending review by a licensed professional. The 0.95 factor for flexible
+conductors and the symmetry factor of cables in parallel are located. A library document can be kept as a reference
+outside the study (`library reference`); IEC 60617 is one, as a symbol catalogue.

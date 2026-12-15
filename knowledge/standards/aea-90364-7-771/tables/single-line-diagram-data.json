@@ -1,0 +1,84 @@
+{
+ "id": "single-line-diagram-data",
+ "title": "Data to show on single-line diagrams for each device (Table 771.18.II)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   137
+  ],
+  "clause": "771.18 (printed page 126)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "single-line diagram",
+  "data to show",
+  "fuse",
+  "circuit breaker",
+  "residual current device",
+  "switch-disconnector",
+  "conductor"
+ ],
+ "rules": [
+  "Make, type, model, applicable standard and voltage of equipment need not be on the single-line diagram, but must appear elsewhere in the documentation required by the competent authority (for example a materials list).",
+  "Where direct contact is made impossible (by 771.18.3.1 or 771.18.3.2), RCDs with residual current up to 300 mA may protect against indirect contact in sectional circuits or in single-load specific circuits (ACU).",
+  "The circuit so protected must have no branches to outlets, luminaires or switching or protective devices with accessible live points; anything fed from it is a final circuit protected by an RCD of at most 30 mA.",
+  "Circuit protected against indirect contact by an RCD of 300 mA or less with a protective earth resistance of at most 40 ohm is considered protected, since the touch voltage stays under the 24 V stated.",
+  "In premises without fire risk and with permanent presence of persons BA4 or BA5, circuit breakers with built-in or associated residual protection above 300 mA may be used for indirect contact protection and for vertical residual current selectivity, if the disconnection times of Part 4 are met and the maximum earth resistances of Table 771.3.I for each sensitivity in TT are respected."
+ ],
+ "grids": [
+  {
+   "name": "data per device (Table 771.18.II)",
+   "columns": [
+    "line",
+    "fuse",
+    "circuit breaker",
+    "residual current device",
+    "manual switch-disconnector",
+    "conductor"
+   ],
+   "rows": [
+    [
+     1,
+     "rating in A",
+     "rated current in A",
+     "rated or through current in A",
+     "rated current in A",
+     "section in mm2"
+    ],
+    [
+     2,
+     null,
+     "number of poles",
+     "number of poles",
+     "number of poles",
+     "number of conductors"
+    ],
+    [
+     3,
+     "response curve (gG, gC, aM, etc.)",
+     "response curve if applicable (for example B, C or D), see note",
+     "operating leakage current in mA",
+     null,
+     "conductor material"
+    ],
+    [
+     4,
+     "breaking capacity in kA",
+     "breaking capacity in A or kA",
+     "operating time in ms",
+     null,
+     "insulation material"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Footnote of the table: where applicable, add the setting point or adjustment of the protective device (applies to the circuit breaker curve cell).",
+  "Blank cells in the table are stored as null.",
+  "The page also carries Figure 771.18.B, the fault loop of the TT scheme (Rb service earth, Ra installation earth, Id fault current); it holds no values."
+ ],
+ "verification": [
+  "New file: Table 771.18.II (p137) transcribed cell by cell with its footnote and the explanatory text of the page."
+ ]
+}

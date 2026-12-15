@@ -83,6 +83,9 @@ def _add_library(commands):
     done = steps.add_parser("done", help="record that an expert studied a document")
     done.add_argument("document")
     done.add_argument("--by", required=True)
+    reference = steps.add_parser("reference", help="keep a document only to be consulted, never studied")
+    reference.add_argument("document")
+    reference.add_argument("--reason", required=True)
     split = steps.add_parser("split", help="write the text of a document in blocks of pages")
     split.add_argument("document")
     split.add_argument("--pages", type=int, default=BLOCK_PAGES)
@@ -394,6 +397,10 @@ def _library(arguments):
         library.mark_studied(arguments.document, arguments.by)
         print(f"studied: {arguments.document} ({arguments.by})")
         return
+    if arguments.action == "reference":
+        library.mark_reference(arguments.document, arguments.reason)
+        print(f"reference only: {arguments.document}")
+        return
     if arguments.action == "split":
         blocks = library.split(arguments.document, arguments.pages)
         for path in blocks:
@@ -404,7 +411,7 @@ def _library(arguments):
     documents = library.documents()
     for document in documents:
         print(f"[{document.status}] {document.path} {', '.join(document.experts)}".rstrip())
-    pending = sum(d.status != "studied" for d in documents)
+    pending = sum(d.status not in ("studied", "reference") for d in documents)
     print(f"{len(documents)} documents, {pending} to study, in {library.root}")
 
 

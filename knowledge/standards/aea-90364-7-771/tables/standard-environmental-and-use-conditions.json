@@ -1,0 +1,244 @@
+{
+ "id": "standard-environmental-and-use-conditions",
+ "title": "Conventional environmental conditions and conditions of use, by external-influence code (Tables 771.11.I and 771.11.II)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   59,
+   60
+  ],
+  "clause": "771.11.1; 771.11.2 (printed pages 48 and 49)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "771.11.I",
+  "771.11.II"
+ ],
+ "grids": [
+  {
+   "name": "771.11.I: Environmental conditions",
+   "columns": [
+    "Use (Utilizacion)",
+    "Code",
+    "Description"
+   ],
+   "rows": [
+    [
+     "Ambient temperature",
+     "AA4",
+     "-5 to +40 C (Normal)"
+    ],
+    [
+     "Atmospheric humidity",
+     "AB4",
+     "5 % to 95 % (Normal)"
+    ],
+    [
+     "Altitude",
+     "AC1",
+     "Less than or equal to 2000 m"
+    ],
+    [
+     "Presence of water",
+     "AD1",
+     "Negligible"
+    ],
+    [
+     "Presence of solid foreign bodies",
+     "AE1",
+     "Negligible"
+    ],
+    [
+     "Presence of corrosive or polluting substances",
+     "AF1",
+     "Normal"
+    ],
+    [
+     "Impact",
+     "AG1",
+     "Low severity"
+    ],
+    [
+     "Vibration",
+     "AH1",
+     "Low severity"
+    ],
+    [
+     "Presence of flora or mould",
+     "AK1",
+     "No risk (Normal)"
+    ],
+    [
+     "Presence of fauna",
+     "AL1",
+     "No risk (Normal)"
+    ],
+    [
+     "Electromagnetic, electrostatic or ionising influence",
+     "AM1",
+     "Negligible"
+    ],
+    [
+     "Solar radiation",
+     "AN1",
+     "Negligible"
+    ],
+    [
+     "Seismic effects",
+     "AP1",
+     "Negligible"
+    ],
+    [
+     "Atmospheric discharges",
+     "AQ2",
+     "Indirect exposure"
+    ]
+   ]
+  },
+  {
+   "name": "771.11.II: Conditions of use",
+   "columns": [
+    "Use (Utilizacion)",
+    "Code",
+    "Description"
+   ],
+   "rows": [
+    [
+     "Capacity of persons",
+     "BA1",
+     "Normal or ordinary"
+    ],
+    [
+     "Capacity of persons",
+     "BA2",
+     "Children"
+    ],
+    [
+     "Capacity of persons",
+     "BA3",
+     "Persons with different capacities"
+    ],
+    [
+     "Capacity of persons",
+     "BA4",
+     "Instructed in electrical safety"
+    ],
+    [
+     "Capacity of persons",
+     "BA5",
+     "Qualified in electrical safety"
+    ],
+    [
+     "Electrical resistance of the human body",
+     "BB1",
+     "Normal"
+    ],
+    [
+     "Contact of persons with earth potential",
+     "BC2",
+     "Low"
+    ],
+    [
+     "Contact of persons with earth potential",
+     "BC3",
+     "Frequent"
+    ],
+    [
+     "Evacuation conditions in an emergency",
+     "BD1",
+     "Low occupancy density and easy evacuation conditions"
+    ],
+    [
+     "Evacuation conditions in an emergency",
+     "BD2",
+     "Low occupancy density and difficult evacuation conditions"
+    ],
+    [
+     "Evacuation conditions in an emergency",
+     "BD3",
+     "High occupancy density and easy evacuation conditions"
+    ],
+    [
+     "Evacuation conditions in an emergency",
+     "BD4",
+     "High occupancy density and difficult evacuation conditions"
+    ],
+    [
+     "Nature of processed or stored materials",
+     "BE1",
+     "Insignificant risks (Normal)"
+    ],
+    [
+     "Nature of processed or stored materials",
+     "BE2",
+     "Fire risk"
+    ],
+    [
+     "Nature of processed or stored materials",
+     "BE3",
+     "Explosion risk"
+    ],
+    [
+     "Nature of processed or stored materials",
+     "BE4",
+     "Contamination risk"
+    ],
+    [
+     "Construction materials",
+     "CA1",
+     "Non-combustible (Normal)"
+    ],
+    [
+     "Construction materials",
+     "CA2",
+     "Combustible"
+    ],
+    [
+     "Building design",
+     "CB1",
+     "Negligible risk"
+    ],
+    [
+     "Building design",
+     "CB2",
+     "Risk of fire propagation"
+    ],
+    [
+     "Building design",
+     "CB3",
+     "Risk of movement"
+    ],
+    [
+     "Building design",
+     "CB4",
+     "Flexible or unstable structures"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "771.11.1: the classes of Table 771.11.I are conventionally considered normal for most of the territory of Argentina. For special premises (wet, dusty, corrosive, etc.), or zones with extreme climates, seismic effects or particular geographic situations, the particular conditions in the tables of Chapters 32 and 51 of the Regulation must be used, whether set by the Authority of Application or considered by the designer.",
+  "771.11.2: the conditions of use in Table 771.11.II are general; particular cases are set explicitly.",
+  "Note under Table 771.11.II (file page 60, printed page 49): BA1 = ordinary people, not instructed in electrical matters. BA2 = children in dwellings (the Regulation treats dwellings as inhabited by children) and in premises designed for children (nurseries, kindergartens, etc.). BA3 = persons with different capacities (ill, disabled, injured, elderly, or without full physical or intellectual capacity), considered in hospitals, homes, hospices or similar places; by extension also persons deprived of liberty. BA4 = persons instructed in electrical matters (operation and maintenance staff), considered in electrical operating areas or electrical service rooms where suitably trained or supervised persons may act. BA5 = persons qualified in electrical matters (engineers and technicians of the specialty), considered in closed electrical operating areas where persons with technical knowledge or sufficient experience can act and avoid the hazards themselves.",
+  "In Table 771.11.II the Use column is a merged cell over each group of codes; it is repeated here on every row. BD2 is the case used in 771.12.2.2 (dwellings, premises or offices in basements).",
+  "Table 771.11.I is not a duplicate of Table 771.10.I (external-influence-codes.json), which lists only the meaning of the second letter."
+ ],
+ "verification": [
+  {
+   "old": "Table 771.11.I (14 rows) and 771.11.II (21 rows): codes and descriptions",
+   "new": "confirmed unchanged",
+   "page": 59
+  },
+  {
+   "old": "source pages [59]",
+   "new": "[59, 60] (BA1 to BA5 note is on file page 60)",
+   "page": 60
+  },
+  {
+   "old": "title 'Tables 771.11.I, 771.11.II'",
+   "new": "descriptive English title; file and id renamed from table-771-11",
+   "page": 59
+  }
+ ]
+}

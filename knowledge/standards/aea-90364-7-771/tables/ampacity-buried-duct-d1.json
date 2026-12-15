@@ -1,0 +1,284 @@
+{
+ "id": "ampacity-buried-duct-d1",
+ "title": "Admissible current of cables in buried ducts, method D1, 25 C soil, 1 K m/W (Table 771.16.V)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   112,
+   113,
+   114
+  ],
+  "clause": "771.16.2.3.3 (printed pages 101, 102, 103)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "buried",
+  "duct",
+  "D1"
+ ],
+ "rules": [
+  "Circuit of single-core cables or one multicore cable, copper or aluminium, IRAM 2178 or 62266, in ducts directly buried at 0.7 m depth, soil 25 C and 1 K m/W (771.16.2.3.3, printed page 101).",
+  "Column references printed in the table header: PVC two loaded B52-2 D1, PVC three loaded B52-4 D1, XLPE two loaded B52-3 D1, XLPE three loaded B52-5 D1 (copper page only; the aluminium page prints no B52 references).",
+  "The three drawn layouts of every column are: cables in one rectangular duct, cables in one round duct, and a multicore cable in a round duct (drawing detail not transcribed)."
+ ],
+ "grids": [
+  {
+   "name": "copper",
+   "columns": [
+    "section mm2",
+    "PVC two loaded",
+    "PVC three loaded",
+    "XLPE two loaded",
+    "XLPE three loaded"
+   ],
+   "rows": [
+    [
+     1.5,
+     25,
+     20,
+     29,
+     25
+    ],
+    [
+     2.5,
+     33,
+     27,
+     39,
+     33
+    ],
+    [
+     4,
+     43,
+     35,
+     50,
+     42
+    ],
+    [
+     6,
+     53,
+     44,
+     63,
+     52
+    ],
+    [
+     10,
+     71,
+     58,
+     83,
+     69
+    ],
+    [
+     16,
+     91,
+     75,
+     106,
+     89
+    ],
+    [
+     25,
+     117,
+     96,
+     137,
+     114
+    ],
+    [
+     35,
+     140,
+     115,
+     165,
+     138
+    ],
+    [
+     50,
+     "166*",
+     137,
+     "196*",
+     163
+    ],
+    [
+     70,
+     "205*",
+     169,
+     "241*",
+     202
+    ],
+    [
+     95,
+     "242*",
+     201,
+     "285*",
+     239
+    ],
+    [
+     120,
+     "276*",
+     228,
+     "325*",
+     272
+    ],
+    [
+     150,
+     "312*",
+     258,
+     "367*",
+     307
+    ],
+    [
+     185,
+     "350*",
+     289,
+     "411*",
+     344
+    ],
+    [
+     240,
+     "405*",
+     333,
+     "475*",
+     398
+    ],
+    [
+     300,
+     "457*",
+     377,
+     "537*",
+     449
+    ]
+   ]
+  },
+  {
+   "name": "aluminium",
+   "columns": [
+    "section mm2",
+    "PVC two loaded",
+    "PVC three loaded",
+    "XLPE two loaded",
+    "XLPE three loaded"
+   ],
+   "rows": [
+    [
+     2.5,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     33,
+     27,
+     39,
+     33
+    ],
+    [
+     6,
+     40,
+     34,
+     46,
+     41
+    ],
+    [
+     10,
+     54,
+     45,
+     63,
+     53
+    ],
+    [
+     16,
+     70,
+     58,
+     83,
+     69
+    ],
+    [
+     25,
+     90,
+     74,
+     105,
+     88
+    ],
+    [
+     35,
+     106,
+     90,
+     127,
+     106
+    ],
+    [
+     50,
+     "127*",
+     105,
+     "150*",
+     127
+    ],
+    [
+     70,
+     "157*",
+     131,
+     "185*",
+     156
+    ],
+    [
+     95,
+     "186*",
+     155,
+     "219*",
+     186
+    ],
+    [
+     120,
+     "212*",
+     176,
+     "249*",
+     211
+    ],
+    [
+     150,
+     "239*",
+     200,
+     "282*",
+     238
+    ],
+    [
+     185,
+     "269*",
+     224,
+     "316*",
+     267
+    ],
+    [
+     240,
+     "311*",
+     258,
+     "365*",
+     308
+    ],
+    [
+     300,
+     "351*",
+     291,
+     "412*",
+     349
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "* two-core cables are usually made up to 35 mm2; the values marked * for 2 x 50 mm2 to 2 x 300 mm2 correspond to three-core cables with the third core unused or used as PE.",
+  "Note 1: values are averages for the cable types and sections covered; dispersion is generally below 5 %.",
+  "Note 2: Flexible (class 5 of IEC 60228 or IRAM NM 280) conductors: multiply the tabulated values by 0.95 (the tables assume rigid class 2 conductors).",
+  "Note 3: values are for balanced single-phase or three-phase circuits.",
+  "Note 4: for four-core cables use the values given for three-core cables.",
+  "Note 5: two-core cables are generally made up to 2 x 35 mm2.",
+  "Aluminium 2.5 mm2 row is printed as not tabulated (---), stored as null.",
+  "Soil resistivity other than 1 K m/W: Table 771.16.VII b (buried-correction-factors); soil temperature other than 25 C: Table 771.16.VII a."
+ ],
+ "verification": [
+  "Numeric check: all copper (16 rows x 4) and aluminium (14 rows x 4) values and the * marks match pages 113 and 114: no numeric corrections.",
+  "Added (page 112-114): clause reference, column reference codes B52-x D1, notes 1 to 5 and the layout description.",
+  "source.pages 113,114 -> 112,113,114 (clause intro is on page 112)."
+ ]
+}

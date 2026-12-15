@@ -1,0 +1,171 @@
+{
+ "id": "earthing-conductors-and-soil",
+ "title": "Buried earthing conductors, bonding sections and soil resistivity (Annex 771-C, Tables 771-C.I, VIII and IX)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   200,
+   201,
+   204,
+   205,
+   206,
+   207
+  ],
+  "clause": "771-C.2 to 771-C.9 (printed pages 189, 190, 193, 194, 195, 196)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "earthing conductor",
+  "soil resistivity",
+  "bonding",
+  "rod spacing"
+ ],
+ "rules": [
+  "Parallel rods (771-C.2.2.2 Note 2): spacing at least twice the length of the longest rod. Two 3 m rods at 6 m (twice the length) give a resistance about 7 % above the theoretical value; at 15 m (five times) about 3 %. Four 3 m rods at 6 m in a square give about 20 % above theory; at 15 m about 8 %. Interconnection by bare buried conductors lowers the total resistance.",
+  "Connections between earthing conductor and electrode: exothermic weld (for example copper-aluminothermic), pressure connectors, clamps or other mechanical connectors that do not damage the electrode or conductor; tin solder joints are not permitted for lack of mechanical strength (771-C.2.3.2).",
+  "Measuring bar: copper, at least 30 mm x 3 mm x 100 mm, at least 5 holes, sized for the maximum earth fault current; each earth connection has an inspection chamber with a measuring bar (771-C.2.4).",
+  "Minimum PE sizes when not part of the supply cable (771-C.3.1.2): 2.5 mm2 Cu or 16 mm2 Al if mechanically protected; 4 mm2 Cu or 16 mm2 Al if not.",
+  "Main bonding conductors at least half the largest PE of the installation, minimum 6 mm2 Cu, 16 mm2 Al or 50 mm2 steel, and may be limited to 25 mm2 Cu or the equivalent in another metal (771-C.8.1.1).",
+  "Supplementary bonding between two exposed conductive parts: at least the smaller connected PE; between an exposed part and an extraneous conductive part: at least half the PE connected to that part (771-C.8.1.2).",
+  "PE current above 10 mA in permanently connected equipment: PE at least 10 mm2 Cu or 16 mm2 Al throughout, or a second PE of at least the section required for indirect contact up to the point where the PE is at least 10 mm2 Cu or 16 mm2 Al (771-C.7).",
+  "PEN (TN-C) conductors are prohibited in building installations; allowed only in public distribution and where supply is at MV or HV and the user is responsible for the LV transformation, for example between the distribution transformer and the LV main board. Minimum 10 mm2 Cu or 16 mm2 Al for mechanical reasons; extraneous conductive parts may not be PEN; once N and PE are separated they may not be joined again downstream (771-C.4). RCDs are ineffective in TN-C.",
+  "Lightning protection: IEC 62305 series (771-C.2.5.2)."
+ ],
+ "grids": [
+  {
+   "name": "minimum buried earthing conductor (771-C.I)",
+   "columns": [
+    "corrosion",
+    "mechanically protected",
+    "not mechanically protected"
+   ],
+   "rows": [
+    [
+     "protected",
+     "2.5 mm2 Cu / 10 mm2 Fe",
+     "16 mm2 Cu / 16 mm2 Fe"
+    ],
+    [
+     "not protected",
+     "25 mm2 Cu / 50 mm2 Fe",
+     "25 mm2 Cu / 50 mm2 Fe"
+    ]
+   ]
+  },
+  {
+   "name": "soil resistivity ohm m (771-C.VIII)",
+   "columns": [
+    "soil",
+    "most probable",
+    "normal rain > 500 mm/yr",
+    "scarce rain < 500 mm/yr",
+    "saline groundwater"
+   ],
+   "rows": [
+    [
+     "alluvium and light clays",
+     "5",
+     "depends on water level",
+     "depends on water level",
+     "1 to 5"
+    ],
+    [
+     "clays (excluding alluvium)",
+     "10",
+     "5 to 20",
+     "10 to 100",
+     "3 to 10"
+    ],
+    [
+     "marl",
+     "20",
+     "10 to 20",
+     "50 to 300",
+     "3 to 10"
+    ],
+    [
+     "porous calcareous soil",
+     "50",
+     "30 to 100",
+     "50 to 300",
+     "3 to 10"
+    ],
+    [
+     "porous sandstone",
+     "100",
+     "30 to 300",
+     "> 1000",
+     "10 to 30"
+    ],
+    [
+     "quartzite, compact crystalline limestone",
+     "300",
+     "100 to 1000",
+     "> 1000",
+     "30 to 100"
+    ],
+    [
+     "clay slates and slaty shales",
+     "1000",
+     "300 to 3000",
+     "> 1000",
+     "30 to 100"
+    ],
+    [
+     "granite",
+     "1000",
+     "300 to 3000",
+     "> 1000",
+     "30 to 100"
+    ],
+    [
+     "fissile slates, igneous rocks",
+     "2000",
+     "> 1000",
+     "> 1000",
+     "30 to 100"
+    ]
+   ]
+  },
+  {
+   "name": "soil resistivity ohm m (771-C.IX)",
+   "columns": [
+    "soil",
+    "ohm m"
+   ],
+   "rows": [
+    [
+     "marshy ground",
+     "1 to 30"
+    ],
+    [
+     "silt",
+     "20 to 100"
+    ],
+    [
+     "humus",
+     "10 to 150"
+    ],
+    [
+     "moist peat",
+     "5 to 100"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Soil resistivity tables are for orientation only (771-C.9.1).",
+  "Table 771-C.I note: minimum values must be raised if combined with a special earthing needing larger sections; for lightning protection see IEC 62305. For TN schemes where a low fault current is expected in the electrode, the earthing conductor may be sized by 771-C.8.1.1.",
+  "Table 771-C.I: the not-protected-against-corrosion row is one merged cell on the page covering both mechanical protection columns (25 mm2 Cu / 50 mm2 Fe); stored repeated in both columns.",
+  "Table 771-C.VIII: the printed soil 'Greda' is rendered here as marl; the asterisk entry for alluvium and light clays (columns A and B) reads 'according to the water level at the place'. Column labels A (normal and abundant rain, more than 500 mm per year), B (scarce rain and desert conditions, less than 500 mm per year), C (saline groundwater).",
+  "Table 771-C.II and the k tables 771-C.III to 771-C.VII are on file pages 202 to 204 and belong to other files (protective-conductor-sections.json, protective-conductor-k.json)."
+ ],
+ "verification": [
+  "No numeric correction: Table 771-C.I (p200), Table 771-C.VIII (all 9 rows, columns A, B, C and most probable values) and Table 771-C.IX (p207) read cell by cell and match.",
+  "Rule extended: parallel-rod effect now includes the printed 3 % (two rods at 15 m) and 8 % (four rods at 15 m) (p200).",
+  "Rule added: minimum PE 2.5 mm2 Cu or 16 mm2 Al if mechanically protected, 4 mm2 Cu or 16 mm2 Al if not (771-C.3.1.2, file page 204); page 204 added to source.pages.",
+  "PEN rule wording corrected: 'except from the user's own MV/LV transformer to the main board' -> allowed only in public distribution and MV/HV-supplied installations where the user is responsible for the LV transformation, example transformer to LV main board (p205).",
+  "Measuring bar rule completed: sized for the maximum earth fault current, inspection chamber with measuring bar for each earth connection (p201)."
+ ]
+}

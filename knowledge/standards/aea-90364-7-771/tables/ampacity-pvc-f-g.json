@@ -1,0 +1,267 @@
+{
+ "id": "ampacity-pvc-f-g",
+ "title": "Admissible current of PVC or LS0H single-core cables at 40 C, methods F and G (Table 771.16.III, thermoplastic part)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   109
+  ],
+  "clause": "771.16.2.3.1, Table 771.16.III (printed page 98)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "PVC",
+  "method F",
+  "single core"
+ ],
+ "rules": [
+  "Method F: perforated or ladder tray, single-core cables in contact (2x1x two cables; 3x1x trefoil; 3x1x flat). Method G: perforated or ladder tray, single-core cables separated by at least one diameter De (3x1x horizontal; 3x1x vertical).",
+  "Ambient 40 C, PVC or LS0H thermoplastic, IRAM 2178 and 62266."
+ ],
+ "grids": [
+  {
+   "name": "copper",
+   "columns": [
+    "section mm2",
+    "F two single core",
+    "F three trefoil",
+    "F three flat",
+    "G three horizontal",
+    "G three vertical"
+   ],
+   "rows": [
+    [
+     25,
+     114,
+     96,
+     99,
+     127,
+     113
+    ],
+    [
+     35,
+     141,
+     119,
+     124,
+     157,
+     141
+    ],
+    [
+     50,
+     171,
+     145,
+     151,
+     191,
+     171
+    ],
+    [
+     70,
+     218,
+     188,
+     196,
+     244,
+     221
+    ],
+    [
+     95,
+     264,
+     230,
+     239,
+     297,
+     271
+    ],
+    [
+     120,
+     306,
+     268,
+     279,
+     345,
+     315
+    ],
+    [
+     150,
+     353,
+     310,
+     324,
+     397,
+     365
+    ],
+    [
+     185,
+     403,
+     356,
+     371,
+     453,
+     418
+    ],
+    [
+     240,
+     475,
+     422,
+     441,
+     535,
+     495
+    ],
+    [
+     300,
+     547,
+     488,
+     511,
+     617,
+     573
+    ],
+    [
+     400,
+     656,
+     571,
+     599,
+     741,
+     692
+    ],
+    [
+     500,
+     755,
+     652,
+     686,
+     854,
+     800
+    ],
+    [
+     630,
+     874,
+     744,
+     787,
+     990,
+     931
+    ]
+   ]
+  },
+  {
+   "name": "aluminium",
+   "columns": [
+    "section mm2",
+    "F two single core",
+    "F three trefoil",
+    "F three flat",
+    "G three horizontal",
+    "G three vertical"
+   ],
+   "rows": [
+    [
+     25,
+     85,
+     73,
+     76,
+     97,
+     86
+    ],
+    [
+     35,
+     106,
+     91,
+     95,
+     121,
+     108
+    ],
+    [
+     50,
+     130,
+     111,
+     116,
+     147,
+     132
+    ],
+    [
+     70,
+     167,
+     144,
+     151,
+     189,
+     171
+    ],
+    [
+     95,
+     204,
+     177,
+     184,
+     231,
+     210
+    ],
+    [
+     120,
+     238,
+     206,
+     215,
+     268,
+     245
+    ],
+    [
+     150,
+     275,
+     238,
+     250,
+     310,
+     284
+    ],
+    [
+     185,
+     316,
+     274,
+     287,
+     354,
+     327
+    ],
+    [
+     240,
+     374,
+     326,
+     341,
+     419,
+     389
+    ],
+    [
+     300,
+     432,
+     378,
+     396,
+     485,
+     452
+    ],
+    [
+     400,
+     522,
+     458,
+     480,
+     584,
+     547
+    ],
+    [
+     500,
+     604,
+     531,
+     557,
+     674,
+     635
+    ],
+    [
+     630,
+     703,
+     619,
+     649,
+     783,
+     741
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The flexible-conductor 0.95 factor is printed once, after the XLPE F and G table (page 110); it is stored in flexible-conductor-factor and refers to Table 771.16.III as a whole.",
+  "Copper is tabulated from 25 mm2 and aluminium from 25 mm2 up to 630 mm2."
+ ],
+ "verification": [
+  "Numeric check: copper 13 rows x 5 and aluminium 13 rows x 5 match page 109: no numeric corrections.",
+  "Added method descriptions and clause."
+ ]
+}

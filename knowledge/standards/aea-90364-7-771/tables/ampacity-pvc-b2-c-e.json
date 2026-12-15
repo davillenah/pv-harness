@@ -1,0 +1,344 @@
+{
+ "id": "ampacity-pvc-b2-c-e",
+ "title": "Admissible current of PVC or LS0H cables at 40 C, methods B2, C and E (Table 771.16.III, thermoplastic part)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   106,
+   107
+  ],
+  "clause": "771.16.2.3.1, Table 771.16.III (printed pages 95, 96)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "PVC",
+  "method E",
+  "tray"
+ ],
+ "rules": [
+  "Copper or aluminium cables IRAM 2178 or 62266, one circuit of single-core cables or one multicore cable in conduit or on trays in free air, ambient 40 C (771.16.2.3.1).",
+  "Column headings: B2 = conduit embedded in a wall or exposed conduit (2x or 3x loaded); C = unperforated or solid-bottom tray, one multicore cable or single-core cables in contact (2x or 2x1x, 3x or 3x1x); E = perforated or ladder tray, one multicore cable (2x, 3x).",
+  "Tray types (771.16.2.3.1 note 1): ladder or wire-mesh tray, support occupying at most 10 % of the tray surface; perforated tray, holes evenly spread over more than 30 % of the surface; unperforated or solid-bottom tray, holes over less than 30 % of the surface; trays are considered without cover unless stated.",
+  "Note 2 of the clause: the tables derive from Table A52-3 reference methods E and F, using Tables B52-10 to B52-13."
+ ],
+ "grids": [
+  {
+   "name": "copper",
+   "columns": [
+    "section mm2",
+    "B2 two loaded",
+    "B2 three loaded",
+    "C two loaded",
+    "C three loaded",
+    "E two loaded",
+    "E three loaded"
+   ],
+   "rows": [
+    [
+     1.5,
+     14,
+     13,
+     17,
+     15,
+     19,
+     16
+    ],
+    [
+     2.5,
+     20,
+     17,
+     23,
+     21,
+     26,
+     22
+    ],
+    [
+     4,
+     26,
+     23,
+     31,
+     28,
+     35,
+     30
+    ],
+    [
+     6,
+     33,
+     30,
+     40,
+     36,
+     44,
+     37
+    ],
+    [
+     10,
+     45,
+     40,
+     55,
+     50,
+     61,
+     52
+    ],
+    [
+     16,
+     60,
+     54,
+     74,
+     66,
+     82,
+     70
+    ],
+    [
+     25,
+     78,
+     70,
+     97,
+     84,
+     104,
+     88
+    ],
+    [
+     35,
+     97,
+     86,
+     120,
+     104,
+     129,
+     110
+    ],
+    [
+     50,
+     116,
+     103,
+     146,
+     125,
+     157,
+     133
+    ],
+    [
+     70,
+     146,
+     130,
+     185,
+     160,
+     202,
+     171
+    ],
+    [
+     95,
+     175,
+     156,
+     224,
+     194,
+     245,
+     207
+    ],
+    [
+     120,
+     202,
+     179,
+     260,
+     225,
+     285,
+     240
+    ],
+    [
+     150,
+     224,
+     196,
+     299,
+     260,
+     330,
+     278
+    ],
+    [
+     185,
+     256,
+     222,
+     341,
+     297,
+     378,
+     317
+    ],
+    [
+     240,
+     299,
+     258,
+     401,
+     351,
+     447,
+     374
+    ],
+    [
+     300,
+     343,
+     295,
+     461,
+     404,
+     516,
+     432
+    ]
+   ]
+  },
+  {
+   "name": "aluminium",
+   "columns": [
+    "section mm2",
+    "B2 two loaded",
+    "B2 three loaded",
+    "C two loaded",
+    "C three loaded",
+    "E two loaded",
+    "E three loaded"
+   ],
+   "rows": [
+    [
+     2.5,
+     15,
+     13,
+     18,
+     16,
+     20,
+     17
+    ],
+    [
+     4,
+     21,
+     18,
+     24,
+     22,
+     27,
+     23
+    ],
+    [
+     6,
+     26,
+     23,
+     31,
+     28,
+     34,
+     29
+    ],
+    [
+     10,
+     36,
+     31,
+     43,
+     38,
+     47,
+     40
+    ],
+    [
+     16,
+     47,
+     42,
+     57,
+     51,
+     64,
+     53
+    ],
+    [
+     25,
+     62,
+     54,
+     72,
+     64,
+     77,
+     68
+    ],
+    [
+     35,
+     75,
+     67,
+     90,
+     78,
+     97,
+     84
+    ],
+    [
+     50,
+     90,
+     80,
+     109,
+     96,
+     117,
+     102
+    ],
+    [
+     70,
+     114,
+     101,
+     139,
+     122,
+     151,
+     131
+    ],
+    [
+     95,
+     137,
+     121,
+     170,
+     148,
+     183,
+     159
+    ],
+    [
+     120,
+     157,
+     139,
+     197,
+     171,
+     212,
+     184
+    ],
+    [
+     150,
+     175,
+     153,
+     227,
+     197,
+     245,
+     213
+    ],
+    [
+     185,
+     200,
+     173,
+     259,
+     225,
+     280,
+     244
+    ],
+    [
+     240,
+     234,
+     202,
+     306,
+     265,
+     331,
+     287
+    ],
+    [
+     300,
+     268,
+     231,
+     353,
+     305,
+     382,
+     331
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The XLPE counterpart is ampacity-xlpe-b2-c-e (not part of this file).",
+  "The flexible-conductor 0.95 factor is printed after the XLPE F and G pages (Table 771.16.III note, page 110) and is stored in flexible-conductor-factor."
+ ],
+ "verification": [
+  "Numeric check: copper (16 rows x 6) and aluminium (15 rows x 6) match page 107: no numeric corrections.",
+  "source.clause '771.16.2 (printed pages 96)' -> '771.16.2.3.1, Table 771.16.III (printed 95, 96)'; source.pages 107 -> 106,107 (clause text and tray definitions are on page 106).",
+  "Notes replaced: older note described C as 'one multicore or single cores in contact' without the 2x1x/3x1x headings."
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "id": "let-through-energy-and-rcd-breaking-capacity",
+ "title": "Maximum let-through energy of miniature circuit breakers (Tables 771-H.IX and 771-H.X) and minimum breaking capacity of residual current devices (Table 771-H.XI)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   243,
+   244
+  ],
+  "clause": "771-H.2.4 and 771-H.2.5 (printed pages 232, 233)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "let-through energy",
+  "I2t",
+  "energy limiting class",
+  "miniature circuit breaker",
+  "EN 60898",
+  "residual current device",
+  "breaking capacity",
+  "short-circuit protection of RCD"
+ ],
+ "rules": [
+  "I2t of a breaker follows its energy limiting class. For IEC 60898 breakers the class is not marked and the maker must supply curves or a guaranteed value on request; for EN 60898 (modified IEC 60898) the class is printed on the front inside a square.",
+  "The conductor is protected when k2 x S2 is at least I2t (worked example on page 244).",
+  "Worked example: final circuit with IRAM NM 247-3 conductors 2.5 mm2, breaker C16, 6000 A breaking capacity, class 3, 3000 A at the sectional board: I2t = 42000 A2s (Table 771-H.IX), k = 115, S = 2.5 mm2, 115 squared x 2.5 squared = 82656, which is at least 42000, so the conductor is protected. The page labels the conductor IRAM 2183 in the data lines and IRAM NM 247-3 in the statement.",
+  "Residual current devices have a low breaking capacity (at least 500 A or 10 In, whichever is greater, see Table 771-H.XI), so they generally need short-circuit protection (DPCC): short circuits between lines in any earthing scheme, line to earth in TN-S, or medium and low level earth faults in TT with low earth resistance.",
+  "The maker must give the breaking capacity of the RCD, the type of DPCC needed (at least curve, largest rating, breaking capacity) and the short-circuit current the RCD can withstand when protected by it; also the coordination for low earth short circuits above the RCD breaking capacity."
+ ],
+ "grids": [
+  {
+   "name": "Table 771-H.IX, I2t max A2s, breakers up to 16 A (EN 60898)",
+   "columns": [
+    "rated breaking capacity A",
+    "class 1 types B and C",
+    "class 2 type B",
+    "class 2 type C",
+    "class 3 type B",
+    "class 3 type C"
+   ],
+   "rows": [
+    [
+     3000,
+     "no limit specified",
+     31000,
+     37000,
+     15000,
+     18000
+    ],
+    [
+     4500,
+     "no limit specified",
+     60000,
+     75000,
+     25000,
+     30000
+    ],
+    [
+     6000,
+     "no limit specified",
+     100000,
+     120000,
+     35000,
+     42000
+    ],
+    [
+     10000,
+     "no limit specified",
+     240000,
+     290000,
+     70000,
+     84000
+    ]
+   ]
+  },
+  {
+   "name": "Table 771-H.X, I2t max A2s, breakers above 16 A up to 32 A (EN 60898)",
+   "columns": [
+    "rated breaking capacity A",
+    "class 1 types B and C",
+    "class 2 type B",
+    "class 2 type C",
+    "class 3 type B",
+    "class 3 type C"
+   ],
+   "rows": [
+    [
+     3000,
+     "no limit specified",
+     40000,
+     50000,
+     18000,
+     22000
+    ],
+    [
+     4500,
+     "no limit specified",
+     80000,
+     100000,
+     32000,
+     39000
+    ],
+    [
+     6000,
+     "no limit specified",
+     130000,
+     160000,
+     45000,
+     55000
+    ],
+    [
+     10000,
+     "no limit specified",
+     310000,
+     370000,
+     90000,
+     110000
+    ]
+   ]
+  },
+  {
+   "name": "Table 771-H.XI, minimum breaking capacity of residual current devices",
+   "columns": [
+    "poles",
+    "rated (or through) current In A",
+    "rated residual current mA",
+    "breaking capacity A (IEC 61008, IRAM 2301)"
+   ],
+   "rows": [
+    [
+     2,
+     25,
+     10,
+     500
+    ],
+    [
+     2,
+     25,
+     30,
+     500
+    ],
+    [
+     2,
+     40,
+     30,
+     500
+    ],
+    [
+     2,
+     40,
+     300,
+     500
+    ],
+    [
+     2,
+     63,
+     30,
+     630
+    ],
+    [
+     2,
+     63,
+     300,
+     630
+    ],
+    [
+     2,
+     80,
+     30,
+     800
+    ],
+    [
+     2,
+     80,
+     300,
+     800
+    ],
+    [
+     2,
+     100,
+     300,
+     1000
+    ],
+    [
+     4,
+     25,
+     30,
+     500
+    ],
+    [
+     4,
+     25,
+     300,
+     500
+    ],
+    [
+     4,
+     40,
+     30,
+     500
+    ],
+    [
+     4,
+     40,
+     300,
+     500
+    ],
+    [
+     4,
+     63,
+     30,
+     630
+    ],
+    [
+     4,
+     63,
+     300,
+     630
+    ],
+    [
+     4,
+     80,
+     300,
+     800
+    ],
+    [
+     4,
+     100,
+     300,
+     1000
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Table 771-H.XI: the breaking capacity is printed once for each rated current and covers the residual current values listed for it; the rows here repeat it for each residual current. Only the 2-pole 25 A entry lists 10 mA. 100 A (2 and 4 poles) and 4-pole 80 A list only 300 mA; 2-pole 80 A lists 30 and 300 mA.",
+  "The classes of tables IX and X: class 1 has no specified I2t limit for types B and C.",
+  "Page 244 text says RCDs have at least 500 A or 10 In; Table 771-H.XI shows 500 A for 25 and 40 A, 630 A for 63 A, 800 A for 80 A and 1000 A for 100 A, which is 10 In from 63 A upwards.",
+  "Note on page 243: the energy limiting class of an EN 60898 breaker is shown as a number in a square (example shown: 3)."
+ ],
+ "verification": [
+  "New file: Tables 771-H.IX and 771-H.X (p243) and 771-H.XI (p244) transcribed cell by cell, with the worked example (42000 A2s, 115 squared x 2.5 squared = 82656)."
+ ]
+}
