@@ -33,4 +33,4 @@ simulations/
 /library/
 
 # downloaded data of a run (examples and projects)
-.pvharness/cache/
+**/.pvharness/cache/
