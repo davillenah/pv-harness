@@ -167,3 +167,9 @@ the ladder tray the harness gives Iz = 125.1 A and the coordination holds. Compa
 the golden design loaded: annual energy 106.3 against 105.26 MWh (+1.0 %), P90 98.1 against 97.14 MWh, PR 84.7 %
 against 83.3 %, 2973 MWh in 30 years in both; DC/AC 0.60, Voc in winter 701 V, AC drop 0.15 % in both.
 
+## FND-031: the golden DC drops of the shorter strings do not follow from its own data (2026-12-15)
+With the lengths, the resistivity at 60 C and the module current the golden FV-MC-02 states, S1 and S8 (10 mm2) give its
+1.07 % and 1.06 %, but S2/S7 (6 mm2) give about 1.40 % against its 1.28 % and S3/S6 (4 mm2) about 1.65 % against its
+1.42 %, above the 1.5 % limit. The harness therefore keeps 6 mm2 on S3 and S6; the DC compartment of the tray fills
+8.6 % against 8.1 %. Lengths agree within 2 m; the bypass loss (0.18 %), the one-group-out fall (10 modules, 23 %) and
+the AC compartment (19.3 %) agree. To be confirmed by the owner, who signs.
