@@ -25,6 +25,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path, PurePosixPath
 
 from pvharness.core.documents import CAPTION_BLOCK
+from pvharness.core import spelled
 from pvharness.core.errors import ProjectError
 from pvharness.core.hidden import INTERNAL
 from pvharness.core.storage import read_json
@@ -46,6 +47,7 @@ class Settings:
     documents: dict = field(default_factory=dict)  # document id -> cover fields of that document (category, ...)
     caption_style: str = "caption"  # paragraph style of the figure captions in the Word template
     chapters: tuple = ()  # chapter files of the client's tender template, in order (see ``Chapter``)
+    counts_in_words: bool = True  # `dos (2) inversores` in the running text, as a signed delivery writes (CHG-244)
 
     @classmethod
     def parse(cls, raw, directory):
@@ -53,6 +55,8 @@ class Settings:
             return None
         if not isinstance(raw, dict) or not isinstance(raw.get("root"), str) or not raw["root"].strip():
             raise ProjectError("project.editables: give an object with 'root', the editable folder of the job")
+        if not isinstance(raw.get("counts_in_words", True), bool):
+            raise ProjectError("project.editables.counts_in_words: true or false")
         if not isinstance(raw.get("caption_style", "caption"), str):
             raise ProjectError("project.editables.caption_style: give the name of a paragraph style")
         for key in ("metadata", "word_templates", "titles", "documents", "specification"):
@@ -65,7 +69,7 @@ class Settings:
         templates = {key: (directory / value).resolve() for key, value in raw.get("word_templates", {}).items()}
         return cls((directory / raw["root"]).resolve(), dict(raw.get("metadata", {})), templates,
                    dict(raw.get("titles", {})), dict(raw.get("documents", {})), raw.get("caption_style", "caption"),
-                   Chapter.parse_all(raw.get("specification", {}).get("chapters", [])))
+                   Chapter.parse_all(raw.get("specification", {}).get("chapters", [])), raw.get("counts_in_words", True))
 
 
 @dataclass(frozen=True)
@@ -319,6 +323,8 @@ def write(project, settings, build_directory, document_id, kind, delivery, langu
     if numbers_headings(template):
         text = strip_heading_numbers(text)
     text = captions(text, settings.caption_style)
+    if settings.counts_in_words:
+        text = spelled.counts_in_words(text, language, words.get("counted_nouns", {}))
     if kind == "specification" and settings.chapters:
         written, bodies = write_chapters(destination, text, settings.chapters, ledger), [c.file for c in settings.chapters]
     else:

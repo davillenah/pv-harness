@@ -329,13 +329,31 @@ The uncertainty and degradation values are design assumptions and must be checke
 
 $$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
 
-with $G_{STC}$ = 1 kW/m², so that $Y_r$ in kWh/kWp equals the plane irradiation in kWh/m².
+Where:
+
+- $Y_r$: reference yield, @@MEMO_YR@@ kWh/kWp.
+- $H_{POA}$: yearly irradiation on the plane of the array, @@ANNUAL_PLANE@@ kWh/m².
+- $G_{STC}$: reference irradiance, 1 kW/m², so that $Y_r$ in kWh/kWp equals the plane irradiation in kWh/m².
+- $Y_f$: final yield, @@MEMO_YF@@ kWh/kWp.
+- $E$: yearly energy delivered by the system, in kWh.
+- $P_{STC}$: power of the array at standard test conditions, @@KWP@@ kWp.
+- $PR$: Performance Ratio, @@MEMO_PR_IEC@@ %.
 
 #### Losses and Performance Ratio
 
 Monthly energy is calculated with the irradiation on the array plane and a monthly Performance Ratio that combines the thermal losses, calculated month by month, with the remaining losses, multiplicatively:
 
 $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
+
+Where:
+
+- $E_m$: energy of month $m$, in kWh.
+- $P_{STC}$: power of the array, @@KWP@@ kWp.
+- $\bar H_{T,m}$: mean daily irradiation of the month on the plane of the array, in kWh/m².
+- $d_m$: number of days of the month.
+- $PR_m$: Performance Ratio of the month.
+- $L_{t,m}$: thermal loss of the month.
+- $L_i$: each of the other losses, from the table of losses.
 
 The thermal loss is obtained with the cell temperature $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NMOT - 20}{800} \cdot G_{op}$ and the power coefficient of −@@GAMMA@@ %/°C, with NMOT = @@NOCT@@ °C. It is the NMOT model of the solar-resource memo; here it is applied to the mean day of each month, weighted by the irradiance of every hour, with a rise of @@DAY_RISE@@ °C declared for the mean day, and there to the extreme design condition with the mounting rise of the design basis.
 
@@ -346,6 +364,14 @@ Shading and incidence angle losses come @@MEMO_LOSS_SOURCE@@; DC and AC conducto
 The components are combined quadratically:
 
 $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
+
+Where:
+
+- $\sigma$: combined uncertainty, @@SIGMA@@ %.
+- $\sigma_{irr}$, $\sigma_{mod}$, $\sigma_{perd}$ and $\sigma_{var}$: uncertainties of the solar resource, the model, the losses and the year-to-year variability, from the following table.
+- $E_{P50}$: yearly production with an exceedance probability of 50 %, @@E0@@ kWh.
+- $E_{Pxx}$: yearly production with exceedance probability xx.
+- $z$: value of the normal distribution for that probability.
 
 | **Component** | **Uncertainty [%]** |
 |---|:---:|
@@ -359,4 +385,9 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 
 $$ E(n) = E_0 \left[1 - d_1 - d_{annual}\,(n - 1)\right] $$
 
-where $E_0$ is the P50 production before degradation, $d_1$ the degradation of the first year and $d_{annual}$ that of each following year.
+Where:
+
+- $E(n)$: production of year $n$, in kWh.
+- $E_0$: P50 production before degradation, @@E0@@ kWh.
+- $d_1$: degradation of the first year, @@DEGRADATION_FIRST@@ %.
+- $d_{annual}$: degradation of each following year, @@DEGRADATION_ANNUAL@@ %.

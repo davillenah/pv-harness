@@ -329,13 +329,31 @@ Los valores de incertidumbre y de degradación son hipótesis de diseño y deben
 
 $$ Y_r = \frac{H_{POA}}{G_{STC}} \qquad Y_f = \frac{E}{P_{STC}} \qquad PR = \frac{Y_f}{Y_r} = \frac{E}{P_{STC} \cdot H_{POA} / G_{STC}} $$
 
-con $G_{STC}$ = 1 kW/m², de modo que $Y_r$ en kWh/kWp coincide con la irradiación en el plano en kWh/m².
+Donde:
+
+- $Y_r$: rendimiento de referencia, @@MEMO_YR@@ kWh/kWp.
+- $H_{POA}$: irradiación anual sobre el plano del generador, @@ANNUAL_PLANE@@ kWh/m².
+- $G_{STC}$: irradiancia de referencia, 1 kW/m², de modo que $Y_r$ en kWh/kWp coincide con la irradiación en el plano en kWh/m².
+- $Y_f$: rendimiento final, @@MEMO_YF@@ kWh/kWp.
+- $E$: energía anual entregada por el sistema, en kWh.
+- $P_{STC}$: potencia del generador en condiciones estándar de ensayo, @@KWP@@ kWp.
+- $PR$: Performance Ratio, @@MEMO_PR_IEC@@ %.
 
 #### Pérdidas y Performance Ratio
 
 La energía mensual se calcula con la irradiación en el plano del generador y un Performance Ratio mensual que combina las pérdidas térmicas, calculadas mes a mes, con las pérdidas restantes, en forma multiplicativa:
 
 $$ E_m = P_{STC} \cdot \bar H_{T,m} \cdot d_m \cdot PR_m \qquad PR_m = (1 - L_{t,m}) \prod_i (1 - L_i) $$
+
+Donde:
+
+- $E_m$: energía del mes $m$, en kWh.
+- $P_{STC}$: potencia del generador, @@KWP@@ kWp.
+- $\bar H_{T,m}$: irradiación diaria media del mes sobre el plano del generador, en kWh/m².
+- $d_m$: cantidad de días del mes.
+- $PR_m$: Performance Ratio del mes.
+- $L_{t,m}$: pérdida térmica del mes.
+- $L_i$: cada una de las demás pérdidas, de la tabla de pérdidas.
 
 La pérdida térmica se obtiene con la temperatura de celda $T_c = T_{amb} + @@DAY_RISE@@ + \frac{NMOT - 20}{800} \cdot G_{op}$ y el coeficiente de potencia de −@@GAMMA@@ %/°C, con NMOT = @@NOCT@@ °C. Es el modelo NMOT de la memoria del recurso solar; aquí se aplica a la jornada media de cada mes, ponderada por la irradiancia de cada hora, con una sobreelevación de @@DAY_RISE@@ °C declarada para la jornada media, y allí a la condición extrema de diseño con la sobreelevación del montaje de las bases de diseño.
 
@@ -346,6 +364,14 @@ Las pérdidas por sombras y por ángulo de incidencia provienen @@MEMO_LOSS_SOUR
 Las componentes se combinan de forma cuadrática:
 
 $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{var}^2} \qquad E_{Pxx} = E_{P50}\,(1 - z\,\sigma) $$
+
+Donde:
+
+- $\sigma$: incertidumbre combinada, @@SIGMA@@ %.
+- $\sigma_{irr}$, $\sigma_{mod}$, $\sigma_{perd}$ y $\sigma_{var}$: incertidumbres del recurso solar, del modelo, de las pérdidas y de la variabilidad interanual, de la tabla siguiente.
+- $E_{P50}$: producción anual con probabilidad de excedencia del 50 %, @@E0@@ kWh.
+- $E_{Pxx}$: producción anual con probabilidad de excedencia xx.
+- $z$: valor de la distribución normal para esa probabilidad.
 
 | **Componente** | **Incertidumbre [%]** |
 |---|:---:|
@@ -359,4 +385,9 @@ $$ \sigma = \sqrt{\sigma_{irr}^2 + \sigma_{mod}^2 + \sigma_{perd}^2 + \sigma_{va
 
 $$ E(n) = E_0 \left[1 - d_1 - d_{anual}\,(n - 1)\right] $$
 
-siendo $E_0$ la producción P50 antes de la degradación, $d_1$ la degradación del primer año y $d_{anual}$ la de cada año siguiente.
+Donde:
+
+- $E(n)$: producción del año $n$, en kWh.
+- $E_0$: producción P50 antes de la degradación, @@E0@@ kWh.
+- $d_1$: degradación del primer año, @@DEGRADATION_FIRST@@ %.
+- $d_{anual}$: degradación de cada año siguiente, @@DEGRADATION_ANNUAL@@ %.

@@ -610,11 +610,27 @@ The hourly profile is obtained with the transposition model of report PV-CR-01 a
 
 $$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
 
+Where:
+
+- $r$: DC/AC ratio, **@@INV_RATIO@@**, with a maximum admitted of @@INV_MAX_DC_AC@@.
+- $P_{DC,STC}$: power of the array at standard test conditions, @@INV_KWP@@ kWp.
+- $P_{AC,nominal}$: rated AC power of the inverters, @@INV_AC_POWER@@ kW.
+
 It is also verified that $P_{DC,STC} \leq P_{DC,max}$ of the inverter. The mean hourly profile of each month is estimated (tilt @@INV_TILT@@°, azimuth @@INV_AZIMUTH@@°); the DC power in each hour is
 
 $$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
 
-with $k_{DC} = @@INV_K_DC@@$ (soiling, mismatch, DC cables and other losses, according to the project criterion) and an inverter efficiency of @@INV_EFFICIENCY@@ %. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so the case with irradiance @@INV_BOOST_PCT@@ % higher is presented as a sensitivity: it is not an upper bound of the clipping at the peaks.
+Where:
+
+- $P_{DC}$: DC power of the array in each hour, in kW.
+- $N$: number of modules, @@INV_N@@.
+- $P_{STC}$: power of each module at standard test conditions, @@INV_MODULE_POWER@@ Wp.
+- $G_T$: irradiance on the plane of the array in each hour, in W/m².
+- $\gamma$: temperature coefficient of the module power, @@DC_G_PMAX@@ %/°C.
+- $T_c$: cell temperature in each hour, in °C.
+- $k_{DC}$: factor of the DC losses (soiling, mismatch, DC cables and others, according to the project criterion), @@INV_K_DC@@.
+
+An inverter efficiency of @@INV_EFFICIENCY@@ % is adopted. The AC power is limited to the rated power of the equipment and the input power to its DC maximum. The mean profile does not contain the peaks due to cloud reflection, so the case with irradiance @@INV_BOOST_PCT@@ % higher is presented as a sensitivity: it is not an upper bound of the clipping at the peaks.
 
 #### String length
 
@@ -622,11 +638,31 @@ Maximum by voltage (cold condition) and minimum by the operating range (hot cond
 
 $$ n_{max} \leq \frac{V_{dc,max}}{V_{oc,cold}} \qquad n_{max} \leq \frac{V_{MPPT,max}}{V_{mp,cold}} \qquad n_{min} \geq \frac{V_{MPPT,full\ load,min}}{V_{mp,hot}} $$
 
+Where:
+
+- $n_{max}$ and $n_{min}$: largest and smallest number of modules per string, @@DC_N_MAX@@ and @@DC_N_MIN_FULL@@.
+- $V_{dc,max}$: maximum input voltage of the inverter, @@DC_VDC_MAX@@ V.
+- $V_{oc,cold}$: open-circuit voltage of the module at the lowest temperature, @@DC_VOC_COLD@@ V.
+- $V_{MPPT,max}$: highest voltage of the maximum power point tracking range, @@DC_MPPT_HIGH@@ V.
+- $V_{mp,cold}$: maximum power voltage of the module at the lowest temperature, @@DC_VMP_COLD@@ V.
+- $V_{MPPT,full\ load,min}$: lowest full-load input voltage of the inverter, @@DC_VFULL@@ V.
+- $V_{mp,hot}$: maximum power voltage of the module at the highest cell temperature, @@DC_VMP_HOT@@ V.
+
 #### DC conductors
 
 $$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{design} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
 
-where $L$ is the total circuit length (out and return) and $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ at @@DC_CONDUCTOR_TEMP@@ °C, obtained from its value at 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, with $\rho_T = \rho_{20}\,(234.5 + T)/(234.5 + 20)$ (IEC 60228, copper).
+Where:
+
+- $\Delta V$: voltage drop of the string, in V and as a percentage of its voltage.
+- $I_{mp}$: current of the module at its maximum power point, @@DC_IMP@@ A.
+- $\rho$: resistivity of copper at @@DC_CONDUCTOR_TEMP@@ °C, @@DC_RHO@@ Ω·mm²/m, obtained from its value at 20 °C, $\rho_{20}$ = @@DC_RHO20@@ Ω·mm²/m, with $\rho_T = \rho_{20}\,(234.5 + T)/(234.5 + 20)$ (IEC 60228, copper).
+- $L$: total length of the circuit, out and return, in m.
+- $S$: section of the conductor, in mm².
+- $n$: number of modules of the string.
+- $V_{mp}$: voltage of the module at its maximum power point, @@DC_VMP@@ V.
+- $I_{sc}$: short-circuit current of the module, @@DC_ISC@@ A.
+- $I_{z,30°C}$ and $k_T$: table ampacity of the conductor and its factor for the ambient temperature.
 
 #### AC feeders
 
@@ -634,17 +670,39 @@ The design current $I_b$ is the maximum AC current of the inverter. Coordination
 
 $$ I_b \leq I_n \leq I_z \qquad I_2 \leq @@AC_OVERLOAD_FACTOR@@\,I_z $$
 
+Where:
+
+- $I_b$: design current of the circuit, @@AC_I_MAX@@ A.
+- $I_n$: rated current of the breaker, @@AC_BREAKER@@ A.
+- $I_z$: ampacity of the conductor in the conditions of the site, @@AC_AMPACITY@@ A.
+- $I_2$: conventional operating current of the breaker.
+
 (conventional $I_2$ of the breaker and the limit of the standard: @@AC_OVERLOAD_SOURCE@@).
 
 @@AC_DROP_TITLE@@:
 
 $$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
 
+Where:
+
+- $\Delta V$: voltage drop of the feeder, @@AC_DV_V@@ V, that is @@AC_DV_PCT@@ %.
+- $I_b$: design current, @@AC_I_MAX@@ A.
+- $L$: length of the feeder, @@AC_L@@ m.
+- $R$: resistance of the conductor at @@AC_R_TEMP@@ °C, @@AC_RESISTANCE@@ Ω/km.
+
 #### Short circuit
 
 The breaking capacity of each circuit breaker must be at least the prospective short-circuit current at its point of installation, and the let-through energy must not exceed what the conductor withstands:
 
 $$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
+
+Where:
+
+- $I_{cu}$: ultimate breaking capacity of the breaker.
+- $I_{cc}$: prospective short-circuit current at the point of installation, @@AC_ICC@@ kA.
+- $I^2 t$: specific energy the breaker lets through during the fault.
+- $k$: constant of the conductor, after its material and insulation.
+- $S$: section of the conductor, @@AC_SECTION@@ mm².
 
 #### Earthing
 

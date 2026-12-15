@@ -610,11 +610,27 @@ El perfil horario se obtiene con el modelo de transposición de la memoria FV-MC
 
 $$ r = \frac{P_{DC,STC}}{P_{AC,nominal}} $$
 
+Donde:
+
+- $r$: relación DC/AC, que vale **@@INV_RATIO@@**, con un máximo admitido de @@INV_MAX_DC_AC@@.
+- $P_{DC,STC}$: potencia del generador en condiciones estándar de ensayo, @@INV_KWP@@ kWp.
+- $P_{AC,nominal}$: potencia nominal de alterna de los inversores, @@INV_AC_POWER@@ kW.
+
 Se verifica además que $P_{DC,STC} \leq P_{DC,máx}$ del inversor. Se estima el perfil horario medio de cada mes (inclinación de @@INV_TILT@@°, acimut de @@INV_AZIMUTH@@°); la potencia continua en cada hora es
 
 $$ P_{DC} = N \cdot P_{STC} \cdot \frac{G_T}{1000}\left[1 + \frac{\gamma}{100}(T_c - 25)\right] \cdot k_{DC} $$
 
-con $k_{DC} = @@INV_K_DC@@$ (suciedad, desajuste, cables de continua y otras pérdidas, de acuerdo con el criterio de proyecto) y un rendimiento del inversor de @@INV_EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que el caso con irradiancia @@INV_BOOST_PCT@@ % mayor se presenta como sensibilidad: no es una cota superior del recorte en los picos.
+Donde:
+
+- $P_{DC}$: potencia de continua del generador en cada hora, en kW.
+- $N$: cantidad de módulos, @@INV_N@@.
+- $P_{STC}$: potencia de cada módulo en condiciones estándar de ensayo, @@INV_MODULE_POWER@@ Wp.
+- $G_T$: irradiancia sobre el plano del generador en cada hora, en W/m².
+- $\gamma$: coeficiente de temperatura de la potencia del módulo, @@DC_G_PMAX@@ %/°C.
+- $T_c$: temperatura de celda en cada hora, en °C.
+- $k_{DC}$: factor de las pérdidas de continua (suciedad, desajuste, cables de continua y otras, de acuerdo con el criterio de proyecto), @@INV_K_DC@@.
+
+Se adopta un rendimiento del inversor de @@INV_EFFICIENCY@@ %. La potencia de alterna se limita a la potencia nominal del equipo y la de entrada a su máximo de continua. El perfil medio no contiene los picos por reflexión de nubes, por lo que el caso con irradiancia @@INV_BOOST_PCT@@ % mayor se presenta como sensibilidad: no es una cota superior del recorte en los picos.
 
 #### Longitud del string
 
@@ -622,11 +638,31 @@ Máximo por tensión (condición de frío) y mínimo por el rango de operación 
 
 $$ n_{máx} \leq \frac{V_{dc,máx}}{V_{oc,frío}} \qquad n_{máx} \leq \frac{V_{MPPT,máx}}{V_{mp,frío}} \qquad n_{mín} \geq \frac{V_{MPPT,plena\ carga,mín}}{V_{mp,caliente}} $$
 
+Donde:
+
+- $n_{máx}$ y $n_{mín}$: cantidad máxima y mínima de módulos por string, @@DC_N_MAX@@ y @@DC_N_MIN_FULL@@.
+- $V_{dc,máx}$: tensión máxima de entrada del inversor, @@DC_VDC_MAX@@ V.
+- $V_{oc,frío}$: tensión de circuito abierto del módulo a la temperatura mínima, @@DC_VOC_COLD@@ V.
+- $V_{MPPT,máx}$: tensión máxima del rango de seguimiento del punto de máxima potencia, @@DC_MPPT_HIGH@@ V.
+- $V_{mp,frío}$: tensión de máxima potencia del módulo a la temperatura mínima, @@DC_VMP_COLD@@ V.
+- $V_{MPPT,plena\ carga,mín}$: tensión mínima de entrada a plena carga del inversor, @@DC_VFULL@@ V.
+- $V_{mp,caliente}$: tensión de máxima potencia del módulo a la temperatura máxima de celda, @@DC_VMP_HOT@@ V.
+
 #### Conductores de continua
 
 $$ \Delta V = \frac{I_{mp} \cdot \rho \cdot L}{S} \qquad \Delta V\,[\%] = \frac{\Delta V}{n \cdot V_{mp}} \cdot 100 \qquad I_{diseño} = @@DC_CURRENT_FACTOR@@ \cdot I_{sc} = @@DC_ISC_DESIGN@@\;A \qquad I_{z} = I_{z,30°C} \cdot k_T $$
 
-siendo $L$ la longitud total del circuito (ida y vuelta) y $\rho = @@DC_RHO@@\;\Omega\cdot mm^2/m$ a @@DC_CONDUCTOR_TEMP@@ °C, obtenida de su valor a 20 °C, $\rho_{20} = @@DC_RHO20@@\;\Omega\cdot mm^2/m$, con $\rho_T = \rho_{20}\,(234{,}5 + T)/(234{,}5 + 20)$ (IEC 60228, cobre).
+Donde:
+
+- $\Delta V$: caída de tensión del string, en V y en porcentaje de su tensión.
+- $I_{mp}$: corriente del módulo en el punto de máxima potencia, @@DC_IMP@@ A.
+- $\rho$: resistividad del cobre a @@DC_CONDUCTOR_TEMP@@ °C, @@DC_RHO@@ Ω·mm²/m, obtenida de su valor a 20 °C, $\rho_{20}$ = @@DC_RHO20@@ Ω·mm²/m, con $\rho_T = \rho_{20}\,(234{,}5 + T)/(234{,}5 + 20)$ (IEC 60228, cobre).
+- $L$: longitud total del circuito, ida y vuelta, en m.
+- $S$: sección del conductor, en mm².
+- $n$: cantidad de módulos del string.
+- $V_{mp}$: tensión del módulo en el punto de máxima potencia, @@DC_VMP@@ V.
+- $I_{sc}$: corriente de cortocircuito del módulo, @@DC_ISC@@ A.
+- $I_{z,30°C}$ y $k_T$: capacidad de corriente de tabla del conductor y su factor por la temperatura ambiente.
 
 #### Alimentadores de alterna
 
@@ -634,17 +670,39 @@ La corriente de proyecto $I_b$ es la corriente máxima de alterna del inversor. 
 
 $$ I_b \leq I_n \leq I_z \qquad I_2 \leq @@AC_OVERLOAD_FACTOR@@\,I_z $$
 
+Donde:
+
+- $I_b$: corriente de proyecto del circuito, @@AC_I_MAX@@ A.
+- $I_n$: corriente nominal del interruptor, @@AC_BREAKER@@ A.
+- $I_z$: capacidad de corriente del conductor en las condiciones de la obra, @@AC_AMPACITY@@ A.
+- $I_2$: corriente convencional de actuación del interruptor.
+
 ($I_2$ convencional del interruptor y límite de la norma: @@AC_OVERLOAD_SOURCE@@).
 
 @@AC_DROP_TITLE@@:
 
 $$ \Delta V = @@AC_DROP_FACTOR@@\cdot I_b \cdot L \cdot R \qquad \Delta V\,[\%] = \frac{\Delta V}{@@AC_LINE_VOLTAGE@@}\cdot 100 $$
 
+Donde:
+
+- $\Delta V$: caída de tensión del alimentador, @@AC_DV_V@@ V, es decir @@AC_DV_PCT@@ %.
+- $I_b$: corriente de proyecto, @@AC_I_MAX@@ A.
+- $L$: longitud del alimentador, @@AC_L@@ m.
+- $R$: resistencia del conductor a @@AC_R_TEMP@@ °C, @@AC_RESISTANCE@@ Ω/km.
+
 #### Cortocircuito
 
 El poder de corte de cada interruptor debe ser al menos la corriente de cortocircuito presunta en su punto de instalación, y la energía específica que deja pasar no debe superar la que soporta el conductor:
 
 $$ I_{cu} \geq I_{cc} \qquad I^2 t \leq k^2 S^2 $$
+
+Donde:
+
+- $I_{cu}$: poder de corte último del interruptor.
+- $I_{cc}$: corriente de cortocircuito presunta en el punto de instalación, @@AC_ICC@@ kA.
+- $I^2 t$: energía específica que deja pasar el interruptor durante la falla.
+- $k$: constante del conductor, según su material y su aislación.
+- $S$: sección del conductor, @@AC_SECTION@@ mm².
 
 #### Puesta a tierra
 
