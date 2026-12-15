@@ -262,3 +262,8 @@ compared chapter by chapter with the harness (FND-028). It settles the two pause
 `structural-handover` issues FV-HD-01 for the structural engineer and replaces FV-MC-04 (`replaced_by` in the document);
 the specification states where its wind loads come from. Open differences: CHG-244 to CHG-247. Tests: 1168 OK.
 
+## 2026-12-14: reference project brought up to date (CHG-246)
+`missing` reported every filled list of numbers as empty (110 values, 23 really empty): fixed. `migrate --wording` fills
+the blank wording of an old project from the example without touching a value; done on the reference project, which now
+stops at 13 inputs only the owner can give (listed in CHG-246). Adding the schema keys blank was tried and dropped: the
+schema joins every installation and blank optional keys break complete projects. Tests: 1171 OK.
