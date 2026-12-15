@@ -1,0 +1,99 @@
+{
+ "id": "earth-resistance-by-rcd",
+ "title": "Maximum protective earth resistance by residual current device (Table 771.3.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   20,
+   21
+  ],
+  "clause": "771.3.3.1 (printed pages 9-10)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "earth resistance",
+  "TT",
+  "RCD",
+  "Ra"
+ ],
+ "rules": [
+  "Permanent maximum Ra 40 ohm (771.3.3.1, 771.18.4.3).",
+  "Column 3 holds the maximum permitted values; column 1 (UL 50 V) is informational only (IEC 60364 dry and humid environments); UL 24 V is the value adopted by the regulation.",
+  "In locations without fire risk and with BA4 or BA5 personnel, RCDs above 300 mA may be used for indirect contact protection (771.18.4.3 b.2); then earth resistances must reach the column 3 values."
+ ],
+ "grids": [
+  {
+   "name": "Ra",
+   "columns": [
+    "rated residual current",
+    "Ra ohm for UL 50 V",
+    "Ra ohm for UL 24 V",
+    "maximum Ra ohm"
+   ],
+   "rows": [
+    [
+     "20 A",
+     2.5,
+     1.2,
+     0.6
+    ],
+    [
+     "10 A",
+     5,
+     2.4,
+     1.2
+    ],
+    [
+     "5 A",
+     10,
+     4.8,
+     2.4
+    ],
+    [
+     "3 A",
+     17,
+     8,
+     4
+    ],
+    [
+     "1 A",
+     50,
+     24,
+     12
+    ],
+    [
+     "500 mA",
+     100,
+     48,
+     24
+    ],
+    [
+     "300 mA",
+     167,
+     80,
+     40
+    ],
+    [
+     "100 mA",
+     500,
+     240,
+     40
+    ],
+    [
+     "up to 30 mA",
+     1666,
+     800,
+     40
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Rows are grouped by sensitivity: low (20 A, 10 A, 5 A, 3 A), medium (1 A, 500 mA, 300 mA, 100 mA), high (up to 30 mA inclusive).",
+  "The 'up to 30 mA' row prints 'up to 1666' in column 1, stored as 1666 (an upper limit); column 2 is 800 and column 3 is 40, as printed.",
+  "Table note 2: it corresponds to Table 53 C of 531.2.4.2.2 of the regulation.",
+  "Page 21 (printed page 10) has no table data: it holds Figure 771.3.A (TT scheme), the equivalent-radius formula Re ~ l / ln(l/d) and the rule that the protective earth electrode must lie more than 10 equivalent radii away from the service earth (see also Table 771.3.II, not covered by this file).",
+  "All 9 rows compared with the page image; no differences found."
+ ]
+}

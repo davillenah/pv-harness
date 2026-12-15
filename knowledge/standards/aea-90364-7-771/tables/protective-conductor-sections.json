@@ -1,0 +1,53 @@
+{
+ "id": "protective-conductor-sections",
+ "title": "Minimum section of protective and earthing conductors (Table 771.18.III)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   138
+  ],
+  "clause": "771.18.5.1 to 771.18.5.5 (printed page 127)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "protective conductor",
+  "earthing conductor",
+  "PE",
+  "section"
+ ],
+ "rules": [
+  "The earthing arrangement required for dwellings, offices and single-unit premises is TT (771.18.5.1).",
+  "The protective earth electrode resistance must be at most 40 ohm; the page refers to 771.3.3.1 for this limit (771.18.5.2).",
+  "Buried joints between electrode elements use cuproaluminothermic welding, or oval or hexagonal compression if the parts have the same section (771.18.5.2).",
+  "The protective earth electrode is placed more than ten times the equivalent radius of the larger earth electrode away from the nearest utility service earth, to keep the TT arrangement (771.18.5.3).",
+  "The earthing conductor enters the installation through the main board, or if that is impossible through the box or board closest to the electrode; its minimum nominal section is taken from Table 771.18.III (771.18.5.5).",
+  "If the protective conductor material differs from the line conductor material, Table 771-C.II applies (note under Table 771.18.III)."
+ ],
+ "grids": [
+  {
+   "name": "minimum section",
+   "columns": [
+    "line conductor section S mm2",
+    "protective and earthing conductor section mm2"
+   ],
+   "rows": [
+    [
+     "S <= 16",
+     "S"
+    ],
+    [
+     "16 < S <= 35",
+     "16"
+    ],
+    [
+     "S > 35",
+     "S/2"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The table gives the section of the protective conductor S_PE and of the earthing conductor S_PAT for the same line conductor section S."
+ ]
+}

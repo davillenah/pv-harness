@@ -1,0 +1,74 @@
+{
+ "id": "disconnection-times",
+ "title": "Maximum disconnection times for protection against indirect contact by automatic disconnection, final circuits (Table 771.18.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   135
+  ],
+  "clause": "771.18.4.3 (printed page 124)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "disconnection time",
+  "indirect contact",
+  "TT",
+  "TN"
+ ],
+ "rules": [
+  "Distribution (sectional) circuits: TT up to 1 s, TN up to 5 s (note 1).",
+  "In TT only residual current devices provide the automatic disconnection; overcurrent devices are not allowed for this purpose.",
+  "Values were taken from the presumed touch voltage curves for 24 V AC of Chapter 41."
+ ],
+ "grids": [
+  {
+   "name": "times s",
+   "columns": [
+    "system",
+    "50-120 V AC",
+    "50-120 V DC",
+    "120-230 V AC",
+    "120-230 V DC",
+    "230-400 V AC",
+    "230-400 V DC"
+   ],
+   "rows": [
+    [
+     "TN",
+     0.4,
+     "a)",
+     0.2,
+     5,
+     0.06,
+     0.2
+    ],
+    [
+     "TT",
+     0.2,
+     "a)",
+     0.06,
+     0.2,
+     0.01,
+     0.02
+    ],
+    [
+     "IT",
+     "see 771.3.3.3 and 771-H.5",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The previous source page (131, printed page 120) does not hold this table; the table is on file page 135 (printed page 124). Page 131 was checked and contains only direct contact protection text.",
+  "a) disconnection may be required for reasons other than shock protection. Note a) occupies one merged cell covering both 50-120 V DC entries (TN and TT).",
+  "The IT row is not a time: the table refers to 771.3.3.3 and 771-H.5.",
+  "TN and TT rows compared with the page image; no differences in the values."
+ ],
+ "columns_note": "Voltage bands are phase-to-earth voltage U0: 50 V < U0 <= 120 V, 120 V < U0 <= 230 V, 230 V < U0 <= 400 V."
+}

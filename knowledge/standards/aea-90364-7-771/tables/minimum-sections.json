@@ -1,0 +1,84 @@
+{
+ "id": "minimum-sections",
+ "title": "Minimum conductor sections by circuit (Table 771.13.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   100
+  ],
+  "clause": "771.13 a) and b) (printed page 89)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "minimum section",
+  "voltage drop"
+ ],
+ "rules": [
+  "Calculated sections may never be smaller than the minimums of Table 771.13.I, whatever the calculation gives (771.13).",
+  "Voltage drop from the outlet terminals of the main board to any point of use (771.13 b): terminal circuits for lighting (general, special or specific use) 3 %; specific-use circuits feeding only motors 5 % running and 15 % during start.",
+  "Whatever the above, the voltage drop in a sectional circuit never exceeds 1 %; so the value for terminal circuits that do not feed motors is 2 % and for those feeding motors 4 %, counted from the corresponding sectional board. The current used is the maximum simultaneous one.",
+  "Lighting and socket circuits are loaded with their maximum simultaneous demand at the end farthest from the sectional board; where a simultaneity factor was used for the demand, the same factor applies."
+ ],
+ "grids": [
+  {
+   "name": "minimum section mm2",
+   "columns": [
+    "circuit",
+    "section"
+   ],
+   "rows": [
+    [
+     "main lines",
+     4
+    ],
+    [
+     "distribution (sectional) circuits",
+     2.5
+    ],
+    [
+     "final lighting circuits, general use (fixed or through sockets)",
+     1.5
+    ],
+    [
+     "final socket circuits, general use",
+     2.5
+    ],
+    [
+     "final lighting circuits, general use, including general-use sockets",
+     2.5
+    ],
+    [
+     "special use circuit lines",
+     2.5
+    ],
+    [
+     "specific use circuit lines (except MBTF)",
+     2.5
+    ],
+    [
+     "specific use circuit lines (supply to MBTF)",
+     1.5
+    ],
+    [
+     "supplies to effect (switch) interrupters",
+     1.5
+    ],
+    [
+     "returns of effect (switch) interrupters",
+     1.5
+    ],
+    [
+     "protective conductor",
+     2.5
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "MBTF is the Spanish abbreviation for functional extra-low voltage (FELV); the earlier file read it as ELV.",
+  "'Circuitos seccionales' is stored as distribution (sectional) circuits.",
+  "Rows added from the page image: lighting circuits including sockets 2.5, MBTF supply 1.5, effect-switch supplies 1.5 and returns 1.5. Earlier voltage-drop wording 'final circuits 3 %' was narrowed to lighting terminal circuits as printed; the page gives no explicit percent for other terminal circuits except through the 1 % sectional rule (2 % and 4 %).",
+  "Sections in the page are written with two decimals (4,00; 2,50; 1,50 mm2)."
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "id": "protective-conductor-k",
+ "title": "Protective conductors: Table 771-C.II and values of k (Tables 771-C.III to 771-C.VII)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   202,
+   203,
+   204
+  ],
+  "clause": "771-C.3.1 and 771-C.3.2 (printed pages 191 to 193)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "k",
+  "protective conductor",
+  "PE",
+  "short circuit"
+ ],
+ "rules": [
+  "S_PE >= I sqrt(t) / k for 0.1 s <= t < 5 s, I rms prospective fault current, t in s; if the result is not a standard section use the next larger standard section (771-C.3.1.1, page 202).",
+  "The calculated section must also suit the fault-loop impedance conditions (771-C.3.1.1 note 2); account for the current-limiting effect and I2t of the device (note 1) and the maximum permitted connection temperatures (note 4).",
+  "Minimum section of a protective conductor not part of the supply cable: 2.5 mm2 Cu or 16 mm2 Al with mechanical protection; 4 mm2 Cu or 16 mm2 Al without (771-C.3.1.2, page 204).",
+  "A protective conductor common to several circuits is sized either by the worst fault current and trip time among them, or by Table 771-C.II using the largest equivalent line conductor section; when a phase section is chosen for voltage drop, the PE may be chosen from the worst fault current and trip time (771-C.3.1.3).",
+  "If Table 771-C.VII gives a non-standard size, use the next larger standard size."
+ ],
+ "grids": [
+  {
+   "name": "C.II minimum section of protective S_PE and earthing S_PAT conductors (page 202)",
+   "columns": [
+    "line conductor section S mm2",
+    "same material as line conductor",
+    "not the same material as line conductor"
+   ],
+   "rows": [
+    [
+     "S <= 16",
+     "S",
+     "(k1/k2) x S"
+    ],
+    [
+     "16 < S <= 35",
+     "16",
+     "(k1/k2) x 16"
+    ],
+    [
+     "S > 35",
+     "S/2",
+     "(k1/k2) x (S/2)"
+    ]
+   ]
+  },
+  {
+   "name": "C.III insulated protective conductors, not in a cable, not grouped (page 203)",
+   "columns": [
+    "insulation",
+    "initial C",
+    "final C",
+    "Cu",
+    "Al",
+    "steel"
+   ],
+   "rows": [
+    [
+     "PVC 70 C",
+     40,
+     "160/140 (a)",
+     "136/126 (a)",
+     "90/83 (a)",
+     "50/46 (a)"
+    ],
+    [
+     "PVC 90 C",
+     40,
+     "160/140 (a)",
+     "136/126 (a)",
+     "90/83 (a)",
+     "50/46 (a)"
+    ],
+    [
+     "EPR or XLPE 90 C",
+     40,
+     250,
+     170,
+     113,
+     62
+    ],
+    [
+     "rubber 60 C",
+     40,
+     200,
+     153,
+     101,
+     56
+    ],
+    [
+     "rubber 85 C",
+     40,
+     220,
+     160,
+     106,
+     58
+    ],
+    [
+     "silicone rubber",
+     40,
+     350,
+     196,
+     130,
+     71
+    ]
+   ]
+  },
+  {
+   "name": "C.IV bare protective conductor in contact with the cable sheath, not grouped (page 203)",
+   "columns": [
+    "cable sheath",
+    "initial C",
+    "final C",
+    "Cu",
+    "Al",
+    "steel"
+   ],
+   "rows": [
+    [
+     "PVC",
+     40,
+     200,
+     153,
+     101,
+     56
+    ],
+    [
+     "polyethylene",
+     40,
+     150,
+     131,
+     87,
+     48
+    ],
+    [
+     "chlorosulphonated polyethylene",
+     40,
+     220,
+     160,
+     106,
+     58
+    ]
+   ]
+  },
+  {
+   "name": "C.V protective conductor as cable armour, or in a cable, or grouped with other cables or insulated conductors (page 203)",
+   "columns": [
+    "insulation",
+    "initial C",
+    "final C",
+    "Cu",
+    "Al",
+    "steel"
+   ],
+   "rows": [
+    [
+     "PVC 70 C",
+     70,
+     "160/140 (a)",
+     "115/103 (a)",
+     "76/68 (a)",
+     "42/37 (a)"
+    ],
+    [
+     "PVC 90 C",
+     90,
+     "160/140 (a)",
+     "100/86 (a)",
+     "66/57 (a)",
+     "36/31 (a)"
+    ],
+    [
+     "EPR or XLPE 90 C",
+     90,
+     250,
+     143,
+     94,
+     52
+    ],
+    [
+     "rubber 60 C",
+     60,
+     200,
+     141,
+     93,
+     51
+    ],
+    [
+     "rubber 85 C",
+     85,
+     220,
+     134,
+     89,
+     48
+    ],
+    [
+     "silicone rubber",
+     180,
+     350,
+     132,
+     87,
+     47
+    ]
+   ]
+  },
+  {
+   "name": "C.VI conductor used as metallic cable covering such as armour, metal braid, concentric conductor (page 204)",
+   "columns": [
+    "insulation",
+    "initial C",
+    "final C",
+    "Cu",
+    "Al",
+    "lead",
+    "steel"
+   ],
+   "rows": [
+    [
+     "PVC 70 C",
+     60,
+     200,
+     141,
+     93,
+     26,
+     51
+    ],
+    [
+     "PVC 90 C",
+     80,
+     200,
+     128,
+     85,
+     23,
+     46
+    ],
+    [
+     "EPR or XLPE 90 C",
+     80,
+     200,
+     128,
+     85,
+     23,
+     46
+    ],
+    [
+     "rubber 60 C",
+     55,
+     200,
+     144,
+     95,
+     26,
+     52
+    ],
+    [
+     "rubber 85 C",
+     75,
+     220,
+     140,
+     93,
+     26,
+     51
+    ],
+    [
+     "mineral, PVC sheathed (b)",
+     70,
+     200,
+     135,
+     null,
+     null,
+     null
+    ],
+    [
+     "mineral, bare",
+     105,
+     250,
+     135,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "C.VII bare conductors, no risk of damage to any material nearby at the stated temperature (page 204)",
+   "columns": [
+    "conditions",
+    "initial C",
+    "Cu k",
+    "Cu max C",
+    "Al k",
+    "Al max C",
+    "steel k",
+    "steel max C"
+   ],
+   "rows": [
+    [
+     "visible, restricted area",
+     40,
+     224,
+     500,
+     122,
+     300,
+     81,
+     500
+    ],
+    [
+     "normal",
+     40,
+     153,
+     200,
+     101,
+     200,
+     56,
+     200
+    ],
+    [
+     "fire risk",
+     40,
+     131,
+     150,
+     87,
+     150,
+     48,
+     150
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "C.II: k1 is the k of the line conductor from Table 771.19.II; k2 is the k of the protective conductor from Tables 771-C.III to 771-C.VII.",
+  "C.III and C.V (a): the lower value applies to PVC-insulated conductors above 300 mm2. C.III (b) and C.V (b): temperature limits of each insulation are in IEC 60724.",
+  "C.III, C.IV, C.V, C.VI (c): the k value results from Annex A of Chapter 54 of Part 5 of the regulation. The initial temperature in C.III and C.IV is taken as 40 C; with another initial temperature k follows from that annex.",
+  "C.VI (a): temperature limits in IEC 60724. C.VI (b): this value may also be used for bare conductors exposed to direct contact or touching combustible material. A dash (null) means no value.",
+  "C.VII: the temperatures are valid only when they do not impair the quality of the connections.",
+  "Possible misprint, stored as printed: C.VI shows the 70 C PVC row with initial 60 C and k 141, equal to the 60 C rubber row of C.V; the mineral PVC-sheathed row shows final 200 C. Neither is corrected."
+ ]
+}

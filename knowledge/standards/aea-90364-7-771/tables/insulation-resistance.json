@@ -1,0 +1,54 @@
+{
+ "id": "insulation-resistance",
+ "title": "Minimum insulation resistance of circuits (Table 23.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   176
+  ],
+  "clause": "771.23.5.1.1 (printed page 165)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "insulation resistance",
+  "test",
+  "commissioning"
+ ],
+ "grids": [
+  {
+   "name": "Table 23.I insulation resistance (resistance values are minimums, printed as >=)",
+   "columns": [
+    "nominal voltage",
+    "DC test voltage V",
+    "resistance MOhm"
+   ],
+   "rows": [
+    [
+     "SELV / PELV (MBTS / MBTF)",
+     250,
+     0.25
+    ],
+    [
+     "up to 500 V, except the SELV / PELV case",
+     500,
+     0.5
+    ],
+    [
+     "above 500 V",
+     1000,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "rules": [
+  "Minimum insulation resistance is 1000 ohm per volt of applied voltage for each 100 m section of installation or fraction (771.23.5.1.1).",
+  "The applied voltage is the one injected by the test instrument, not the nominal voltage of the installation.",
+  "The measurement is satisfactory if each circuit, with the utilisation equipment disconnected, shows a resistance equal to or above the table value."
+ ],
+ "notes": [
+  "The second row on the page reads 'lower than or equal to 500 V, with the exception of the previous case'.",
+  "The same page (771.23.5.2) describes earth resistance by voltmeter-ammeter: variable resistor 20 to 100 ohm, voltmeter above 40 kohm internal resistance for 0 to 5 V, probe 0.50 m deep at 20 m or more from the earth electrode; the method is not applicable if the voltmeter reads non-zero with the switch open (stray currents). Not tabulated."
+ ]
+}

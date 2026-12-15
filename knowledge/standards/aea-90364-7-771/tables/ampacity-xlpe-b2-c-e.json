@@ -1,0 +1,342 @@
+{
+ "id": "ampacity-xlpe-b2-c-e",
+ "title": "Admissible current of XLPE cables at 40 C ambient, methods B2, C and E (Table 771.16.III, XLPE part)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   107,
+   108
+  ],
+  "clause": "771.16.2.3.1 (printed pages 96-97)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "ampacity",
+  "XLPE",
+  "method E",
+  "tray",
+  "40 C"
+ ],
+ "rules": [
+  "Reference ambient 40 C in air (771.16.2.1).",
+  "Flexible (class 5) conductors: multiply by 0.95."
+ ],
+ "grids": [
+  {
+   "name": "copper",
+   "columns": [
+    "section mm2",
+    "B2 two loaded",
+    "B2 three loaded",
+    "C two loaded",
+    "C three loaded",
+    "E two loaded",
+    "E three loaded"
+   ],
+   "rows": [
+    [
+     1.5,
+     20,
+     18,
+     22,
+     20,
+     24,
+     21
+    ],
+    [
+     2.5,
+     27,
+     24,
+     30,
+     27,
+     33,
+     29
+    ],
+    [
+     4,
+     36,
+     32,
+     41,
+     36,
+     45,
+     38
+    ],
+    [
+     6,
+     46,
+     40,
+     53,
+     47,
+     57,
+     49
+    ],
+    [
+     10,
+     63,
+     55,
+     73,
+     65,
+     78,
+     68
+    ],
+    [
+     16,
+     83,
+     73,
+     97,
+     87,
+     105,
+     91
+    ],
+    [
+     25,
+     108,
+     96,
+     126,
+     108,
+     136,
+     116
+    ],
+    [
+     35,
+     133,
+     116,
+     156,
+     134,
+     168,
+     144
+    ],
+    [
+     50,
+     159,
+     140,
+     190,
+     163,
+     205,
+     175
+    ],
+    [
+     70,
+     201,
+     177,
+     245,
+     208,
+     263,
+     224
+    ],
+    [
+     95,
+     241,
+     212,
+     298,
+     253,
+     320,
+     271
+    ],
+    [
+     120,
+     278,
+     244,
+     348,
+     293,
+     373,
+     315
+    ],
+    [
+     150,
+     304,
+     273,
+     401,
+     338,
+     430,
+     363
+    ],
+    [
+     185,
+     349,
+     309,
+     460,
+     386,
+     493,
+     415
+    ],
+    [
+     240,
+     418,
+     362,
+     545,
+     455,
+     583,
+     490
+    ],
+    [
+     300,
+     484,
+     414,
+     631,
+     524,
+     674,
+     565
+    ]
+   ]
+  },
+  {
+   "name": "aluminium",
+   "columns": [
+    "section mm2",
+    "B2 two loaded",
+    "B2 three loaded",
+    "C two loaded",
+    "C three loaded",
+    "E two loaded",
+    "E three loaded"
+   ],
+   "rows": [
+    [
+     2.5,
+     21,
+     19,
+     24,
+     22,
+     25,
+     22
+    ],
+    [
+     4,
+     28,
+     25,
+     32,
+     29,
+     35,
+     29
+    ],
+    [
+     6,
+     36,
+     32,
+     41,
+     37,
+     45,
+     38
+    ],
+    [
+     10,
+     49,
+     44,
+     56,
+     52,
+     61,
+     53
+    ],
+    [
+     16,
+     66,
+     58,
+     76,
+     69,
+     83,
+     70
+    ],
+    [
+     25,
+     86,
+     76,
+     92,
+     82,
+     98,
+     88
+    ],
+    [
+     35,
+     105,
+     94,
+     115,
+     102,
+     123,
+     109
+    ],
+    [
+     50,
+     126,
+     113,
+     140,
+     124,
+     149,
+     133
+    ],
+    [
+     70,
+     159,
+     142,
+     180,
+     158,
+     192,
+     170
+    ],
+    [
+     95,
+     191,
+     171,
+     219,
+     192,
+     234,
+     207
+    ],
+    [
+     120,
+     220,
+     197,
+     255,
+     223,
+     273,
+     239
+    ],
+    [
+     150,
+     238,
+     218,
+     295,
+     258,
+     315,
+     277
+    ],
+    [
+     185,
+     273,
+     248,
+     338,
+     294,
+     361,
+     316
+    ],
+    [
+     240,
+     326,
+     289,
+     399,
+     348,
+     428,
+     372
+    ],
+    [
+     300,
+     378,
+     331,
+     462,
+     400,
+     494,
+     429
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Table 771.16.III continues on printed page 97 (file page 108); its heading, on printed page 96 (file page 107), gives admissible currents in A for an ambient of 40 C.",
+  "Method B2: conduit embedded in a wall, or conduit on the surface. Method C: unperforated or solid-bottom tray, one multicore cable or single-core cables in contact. Method E: perforated tray or ladder tray, one multicore cable.",
+  "Columns are for two loaded conductors (2x, 2x1x) and three loaded conductors (3x, 3x1x). Insulation XLPE / thermosetting, IRAM 2178 and IRAM 62266.",
+  "The aluminium block starts at 2.5 mm2; copper starts at 1.5 mm2.",
+  "All 15 copper rows and 14 aluminium rows were compared cell by cell with the page image; no differences found.",
+  "The stored rule 'flexible (class 5) conductors: multiply by 0.95' is not on pages 107-108; it comes from another page and was not checked here."
+ ]
+}

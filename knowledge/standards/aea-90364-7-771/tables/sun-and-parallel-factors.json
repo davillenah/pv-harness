@@ -8,8 +8,8 @@
   ],
   "clause": "771.16.2.3.2 (printed page 101)"
  },
- "read_from": "text layer of the private document",
- "status": "pending review",
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
  "keywords": [
   "ampacity",
   "sun",
@@ -54,5 +54,12 @@
     ]
    ]
   }
+ ],
+ "notes": [
+  "Printed page 101 (file page 112) was read as an image; the three paragraphs and factors match the stored rules.",
+  "Symmetry factor fs accounts for uneven current sharing among parallel conductors, which can cause abnormal heating.",
+  "The page refers to 771.12.3.13.1 for the arrangements of 2 and 4 cables per phase; that clause is not on this page and was not checked.",
+  "The same page starts 771.16.2.3.3 (cables in buried ducts, 0.7 m depth, ground 25 C, thermal resistivity 1 K.m/W, Table 771.16.V); not covered by this file.",
+  "The ambient correction factors are referred to Table 771.16.II.a."
  ]
 }

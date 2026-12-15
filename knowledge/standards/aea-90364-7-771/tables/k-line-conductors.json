@@ -1,0 +1,96 @@
+{
+ "id": "k-line-conductors",
+ "title": "Values of k for line conductors (Table 771.19.II)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   145,
+   146,
+   147
+  ],
+  "clause": "771.19.2.2.2 and 771.19.2.2.3 (printed pages 134 to 136)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "k",
+  "short circuit",
+  "adiabatic",
+  "thermal stress"
+ ],
+ "rules": [
+  "S >= I sqrt(t) / k for 0.1 s <= t <= 5 s, equivalent to sqrt(t) >= k S / I; t in seconds, S in mm2, I rms short-circuit current in A (771.19.2.2.2 b and 771.19.2.2.3 2).",
+  "With current-limiting devices or opening times below 0.1 s: k^2 S^2 >= I^2 t, with I^2 t the let-through energy guaranteed by the manufacturer (771.19.2.2.3 1).",
+  "For very short durations (< 0.1 s) with significant asymmetry, the sqrt(t) formula does not apply and k^2 S^2 must exceed I^2 t (771.19.2.2.2 b).",
+  "Breaking capacity of the device at least the maximum prospective short-circuit current at its point (771.19.2.2.2 a); a device with lower capacity is accepted if a coordinated device with enough capacity is installed on the supply side.",
+  "Prospective short-circuit currents are taken from the distributor, by calculation or by measurement (AEA 90909 methods; Annex 771-H as guide)."
+ ],
+ "grids": [
+  {
+   "name": "k",
+   "columns": [
+    "",
+    "PVC <= 300 mm2",
+    "PVC > 300 mm2",
+    "EPR/XLPE",
+    "rubber 60 C",
+    "mineral, PVC",
+    "mineral, bare"
+   ],
+   "rows": [
+    [
+     "initial temperature C",
+     70,
+     70,
+     90,
+     60,
+     70,
+     105
+    ],
+    [
+     "final temperature C",
+     160,
+     140,
+     250,
+     200,
+     160,
+     250
+    ],
+    [
+     "copper",
+     115,
+     103,
+     143,
+     141,
+     115,
+     "135 / 115 (a)"
+    ],
+    [
+     "aluminium",
+     76,
+     68,
+     94,
+     93,
+     null,
+     93
+    ],
+    [
+     "tin-soldered joints in copper",
+     115,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "(a) This value must be used for bare cables exposed to contact.",
+  "The mineral column is split in two sub-columns on the page: PVC-sheathed and bare.",
+  "A dash on the page (stored as null) means no value is given.",
+  "The 'tin-soldered joints in copper' row gives 115 only in the PVC <= 300 mm2 column; all other columns show a dash.",
+  "k values apply to line conductors with insulation of common materials."
+ ]
+}

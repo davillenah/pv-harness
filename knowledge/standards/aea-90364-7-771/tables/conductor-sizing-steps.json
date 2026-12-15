@@ -1,0 +1,122 @@
+{
+ "id": "conductor-sizing-steps",
+ "title": "Summary of the steps to size a conductor (Table 771-H.I)",
+ "source": {
+  "file": "library/standards/AEA_90364-7-771.pdf",
+  "pages": [
+   234
+  ],
+  "clause": "771-H.1, Annex 771-H informative (printed page 223)"
+ },
+ "read_from": "page image",
+ "status": "verified against the page image, pending review by a licensed professional",
+ "keywords": [
+  "overload",
+  "I2",
+  "1.45",
+  "sizing",
+  "coordination"
+ ],
+ "grids": [
+  {
+   "name": "steps (Table 771-H.I)",
+   "columns": [
+    "step",
+    "step clause",
+    "source data",
+    "source clause",
+    "calculation",
+    "result",
+    "remarks"
+   ],
+   "rows": [
+    [
+     "design current I_B, single phase",
+     "771.19.3 a)",
+     "DPMS [VA] of the circuit",
+     "771.9",
+     "I_B = DPMS / 220",
+     "I_B",
+     "single phase circuit"
+    ],
+    [
+     "design current I_B, three phase",
+     "771.19.3 a)",
+     "DPMS [VA] of the circuit",
+     "771.9",
+     "I_B = DPMS / (sqrt(3) x 380)",
+     "I_B",
+     "three phase circuit"
+    ],
+    [
+     "conductor choice by ampacity",
+     "771.19.3 b) and c)",
+     "I_B",
+     "771.19.3 a)",
+     "I_Z >= I_B",
+     "S, I_Z",
+     "take installation conditions into account"
+    ],
+    [
+     "rated current of protective device",
+     "771.19.3 d)",
+     "I_B, I_Z",
+     "771.19.3 a), b) and c)",
+     "I_B <= I_n <= I_Z",
+     "I_n",
+     "take I_r into account for adjustable devices"
+    ],
+    [
+     "overload operation",
+     "771.19.3 e)",
+     "I_Z",
+     "771.19.3 b) and c)",
+     "I_2 <= 1,45 I_Z",
+     "S_1",
+     "if not satisfied change section or insulation"
+    ],
+    [
+     "maximum short-circuit current I''k",
+     "771.19.3 f)",
+     "distributor or transformer power",
+     "771.19.2.2",
+     "calculate or use tables per 771.H.2.2",
+     "I''k",
+     ""
+    ],
+    [
+     "thermal stress check",
+     "771.19.2.2.3",
+     "I''k, I2t, t, S, k",
+     "771.19.2.2.3",
+     "k^2 S^2 >= I^2 t, or S >= I sqrt(t)/k",
+     "S_2",
+     "if S_2 > S_1 then S = S_2"
+    ],
+    [
+     "operation at minimum short-circuit current",
+     "771.19.3 g)",
+     "I''k, S, I_n; fixed curves; instantaneous settings",
+     "771.19.2.2.4",
+     "calculate or use Tables 771-H.VII and 771-H.VIII",
+     "S_3",
+     "if S_3 > S then S = S_3"
+    ],
+    [
+     "voltage drop at the end of the circuit",
+     "771.19.3 h)",
+     "I_B",
+     "771.9 design considerations",
+     "771.19.7 a), b) and c)",
+     "S_4",
+     "if S_4 > S then S = S_4"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "References on the page: DPMS maximum simultaneous power demand of the circuit [VA]; I_B final design current; I_n rated current of the protective device against overload and short circuit; I_Z maximum current of the conductor under installation conditions; I_2 fusing current of the fuse or safe operating current of the overload protection; S final section; S_1 overload-protected section; S_2 short-circuit protected section; S_3 section ensuring operation at minimum short-circuit current; S_4 section meeting voltage drop; t in s between 0.1 and 5 s; I_k min minimum short-circuit current.",
+  "Row 1 of the page is split in two calculation lines (single and three phase) that share the step, clause and source data; they are stored as two rows.",
+  "The page prints the product in the three phase formula as sqrt(3) . 380, stored as sqrt(3) x 380."
+ ]
+}
