@@ -22,7 +22,7 @@ EXPECTED = {  # example: (modules calculated, modules without a method)
     "commercial-flat-roof": (BASE | DESIGN | {SITE}, set()),
     "ground-mounted": (BASE | DESIGN | {SITE, "ground-wind", "equipment-lists", "technical-specification"}, set()),
     "carport": (BASE, {"shading"}),
-    "existing-structure": (BASE | {"shading"}, set()),
+    "existing-structure": (BASE | {"shading", "structural-handover"}, set()),
     "ground-tracker": ({"solar-resource", "design-basis", "module-fit", "module-selection", "tracker-geometry"}, set()),
     "rural-off-grid-roof": (BASE | {"energy-storage", "battery-circuit"}, set()),
 }
@@ -224,7 +224,7 @@ MEMOS = {  # example: the memos issued
     "commercial-flat-roof": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
     "ground-mounted": {"memo-01-solar", "memo-02-electrical", "memo-03-yield", "memo-04-structural"},
     "carport": {"memo-01-solar", "memo-04-structural"},
-    "existing-structure": {"memo-01-solar", "memo-04-structural"},
+    "existing-structure": {"memo-01-solar"},  # the data sheet FV-HD-01 replaces FV-MC-04
     "ground-tracker": {"memo-01-solar", "memo-04-structural"},
     "rural-off-grid-roof": {"memo-01-solar", "memo-04-structural"},
 }
@@ -238,7 +238,8 @@ class ExampleMemosTest(unittest.TestCase):
                     pipeline, reports = run(name, language, temp)
                     self.assertEqual({d.id for d in pipeline.issued(reports)}, expected)
                     status = read_json(pipeline.build / "status.json")
-                    self.assertIn("memo-04-structural", status["blockers"])  # its checks are still open
+                    if "memo-04-structural" in expected:
+                        self.assertIn("memo-04-structural", status["blockers"])  # its checks are still open
                     for memo in expected:
                         text = (pipeline.build / memo / "report.md").read_text(encoding="utf-8")
                         self.assertNotIn("@@", text)

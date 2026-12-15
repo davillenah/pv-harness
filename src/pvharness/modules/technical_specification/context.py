@@ -9,6 +9,7 @@ from pvharness.modules.technical_specification import domain
 class Context:
     design: domain.Design
     values: dict
+    wind_basis: str = "none"  # wind_action, ground_wind, handover or none
 
 
 def _equipment(r):
@@ -35,8 +36,28 @@ WIND_VALUES = ("WIND_SPEED", "EXPOSURE", "SUCTION", "UPLIFT", "DOWNFORCE", "SUCT
                "DOWNFORCE_STRENGTH", "REAR_TEST")
 
 
+def wind_basis(r):
+    """Where the wind loads of the tender come from: the wind action report, the structural report of a
+    ground-mounted array, the structural engineer who receives the data sheet FV-HD-01, or nowhere."""
+    if "wind.design_basis" in r:
+        return "wind_action"
+    if "ground_wind.module_check" in r:
+        return "ground_wind"
+    return "handover" if "handover.structural" in r else "none"
+
+
+def module_capacity(r):
+    """None while the module was not checked against the wind; a ground-mounted array is checked per module."""
+    if "wind.module_capacity_ok" in r:
+        return r["wind.module_capacity_ok"]
+    check = r.get("ground_wind.module_check")
+    if not check or check["down_ok"] is None or check["up_ok"] is None:
+        return None
+    return check["down_ok"] and check["up_ok"]
+
+
 def _wind(r):
-    if "wind.design_basis" not in r:  # the wind action was not studied: the specification says so
+    if "wind.design_basis" not in r:  # the rows of global loads come only from the wind action report
         return dict.fromkeys(WIND_VALUES, "–")
     basis = r["wind.design_basis"]
     return dict(
@@ -62,6 +83,7 @@ def _site(r):
 
 def build(r):
     open_items = r.get("compliance.open_items")
-    design = domain.Design(r.get("wind.module_capacity_ok"), r.get("earthing.max_resistance"), r.get("bom.pending_count"),
-                           None if open_items is None else len(open_items))
-    return Context(design, {**_site(r), **_wind(r), **_equipment(r), **_electrical(r)})
+    basis = wind_basis(r)
+    design = domain.Design(module_capacity(r), r.get("earthing.max_resistance"), r.get("bom.pending_count"),
+                           None if open_items is None else len(open_items), basis == "handover")
+    return Context(design, {**_site(r), **_wind(r), **_equipment(r), **_electrical(r)}, basis)

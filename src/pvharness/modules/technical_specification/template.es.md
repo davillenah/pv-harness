@@ -45,7 +45,7 @@ Ante diferencias entre documentos prevalece la exigencia más estricta, previa c
 | Levantamiento global sobre el generador, resistencia (servicio equivalente) | @@UPLIFT_STRENGTH@@ kN (@@UPLIFT@@ kN) |
 | Presión global hacia abajo, resistencia (servicio equivalente) | @@DOWNFORCE_STRENGTH@@ kN (@@DOWNFORCE@@ kN) |
 
-Las cargas de viento surgen de la memoria de acción del viento, según el reglamento citado en las normas aplicables, como envolvente de sus casos de coeficientes. Las de resistencia se combinan con factor 1,0; las de servicio equivalente sirven para comparar capacidades declaradas a ese nivel.
+@@WIND_SOURCE@@
 
 # Especificaciones de los equipos
 
@@ -53,7 +53,7 @@ Las cargas de viento surgen de la memoria de acción del viento, según el regla
 
 Se requieren @@N@@ módulos de @@MODULE_POWER@@ Wp, tomando como referencia @@MODULE@@ o equivalente aprobado, con las certificaciones indicadas en las normas aplicables y ficha técnica oficial.
 
-El oferente debe acreditar, para el esquema de fijación propuesto, una carga de ensayo posterior no menor que @@REAR_TEST@@ kPa, según la memoria de acción del viento. Un módulo o una fijación que no lo acredite no es aceptable.
+@@MODULE_TEST@@
 
 ## Inversores
 

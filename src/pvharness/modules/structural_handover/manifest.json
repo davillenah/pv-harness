@@ -1,0 +1,30 @@
+{
+  "id": "structural-handover",
+  "kind": "memo",
+  "version": "1.0.0",
+  "title": "Structural data sheet for the structural engineer (FV-HD-01)",
+  "question": "What does the structural engineer receive from the photovoltaic design, and what is left for them to verify?",
+  "entry_point": "pvharness.modules.structural_handover.module:StructuralHandoverModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["04_Interfaz_Estructural", "FV-HD-01_Hoja_de_Datos_para_Ingenieria_Estructural"],
+    "en": ["04_Structural_Interface", "PV-DS-01_Data_Sheet_for_Structural_Engineering"]
+  },
+  "requires": [
+    "layout.module_count",
+    "pv_module.datasheet",
+    "array.tilt",
+    "array.azimuth"
+  ],
+  "optional": [
+    "layout.configuration",
+    "layout.rows",
+    "layout.pitch",
+    "layout.occupied_length",
+    "inverter.unit",
+    "inverter.units"
+  ],
+  "publishes": [
+    "handover.structural"
+  ]
+}

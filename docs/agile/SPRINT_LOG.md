@@ -255,3 +255,10 @@ specification and the lists ship translated cover wording (CHG-240). Excel fill 
 keeps nothing about it. Checked end to end through the coordinator on a copy of `ground-mounted`: tree, memos, Word and
 PDF issued, nothing hidden in the job. Found and fixed: a deep job path (263 characters) made Word fail as "file not
 found"; the issue now names the length. CHG-236 and CHG-241 paused by the user.
+
+## 2026-12-14: golden reference delivery, FV-HD-01 and the wind of the specification (CHG-243, CHG-236, CHG-241)
+The closed reference job was copied, read only, to the coordinator's private project as the golden delivery and
+compared chapter by chapter with the harness (FND-028). It settles the two paused items: new module
+`structural-handover` issues FV-HD-01 for the structural engineer and replaces FV-MC-04 (`replaced_by` in the document);
+the specification states where its wind loads come from. Open differences: CHG-244 to CHG-247. Tests: 1168 OK.
+

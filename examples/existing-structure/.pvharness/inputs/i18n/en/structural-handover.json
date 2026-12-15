@@ -1,0 +1,19 @@
+{
+  "test_load_source": "Manufacturer's installation manual",
+  "closed": [
+    {"item": "Cables", "value": "DC solar cables along the row, laid in the existing tray", "source": "PV-CR-02"}
+  ],
+  "assumptions": [
+    {"item": "Existing structure", "value": "Steel frames every 6 m, not surveyed", "origin": "Owner's drawings"},
+    {"item": "Foundations", "value": "One concrete footing per column, size unknown", "origin": "No information"},
+    {"item": "Environment", "value": "Corrosivity category C3 according to ISO 9223", "origin": "Assumption, to be confirmed on site"}
+  ],
+  "questions": [
+    "What were the original design loads of the structure?",
+    "What is the condition of the structure, its joints and its corrosion protection?",
+    "Is the adopted tilt compatible with the structure? If it changes, the photovoltaic engineering shall be told, because it changes the yield."
+  ],
+  "remarks": [
+    "The data of this example are fictitious."
+  ]
+}

@@ -51,6 +51,7 @@ class Document:
     open: dict = field(default_factory=dict)  # language -> open matters of the document itself (a method it lacks)
     requires: tuple = ()  # modules that must run for the document to be issued; empty: its first part
     kind: str = "memo"  # where it goes in the editable tree of a delivery project
+    replaced_by: tuple = ()  # modules that, when they run, deliver in place of this document
 
     @property
     def modules(self):
@@ -88,7 +89,8 @@ def load_document(path):
     return Document(data["id"], data["title"], Path(path).parent, parts,
                     {k: tuple(v) for k, v in data.get("delivery", {}).items()},
                     {k: tuple(v) for k, v in data.get("open", {}).items()},
-                    tuple(data.get("requires", (parts[0].module,))), data.get("kind", "memo"))
+                    tuple(data.get("requires", (parts[0].module,))), data.get("kind", "memo"),
+                    tuple(data.get("replaced_by", ())))
 
 
 def discover(directory=BUILTIN_DOCUMENTS):
@@ -105,8 +107,8 @@ def owners(documents):
 
 
 def issued(documents, ran):
-    """The documents whose required parts ran; the other parts may be absent."""
-    return [d for d in documents if set(d.requires) <= set(ran)]
+    """The documents whose required parts ran and that no module replacing them ran; the other parts may be absent."""
+    return [d for d in documents if set(d.requires) <= set(ran) and not set(d.replaced_by) & set(ran)]
 
 
 def keep_markers(target, markers):

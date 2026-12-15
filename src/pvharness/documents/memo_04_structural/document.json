@@ -5,6 +5,7 @@
     "es": ["04_Calculo_Estructural", "FV-MC-04_Calculo_Estructural_Viento_y_Nieve"],
     "en": ["04_Structural_Design", "PV-CR-04_Structural_Design_Wind_and_Snow"]
   },
+  "replaced_by": ["structural-handover"],
   "open": {
     "es": ["Memoria estructural, verificación abierta: combinaciones de carga, perfiles soporte, grapas, anclajes, lastres y sobrecarga en cubierta. Falta su método en el harness (backlog CHG-217)."],
     "en": ["Structural report, open check: load combinations, support profiles, clamps, anchors, ballast and load on the roof. Its method is missing in the harness (backlog CHG-217)."]

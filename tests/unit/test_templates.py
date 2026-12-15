@@ -23,6 +23,17 @@ SPECIFICATION_SECTIONS = {
                        "Documents to be delivered", "Schedule and warranties", "Acceptance", "Annexes"),
 }
 
+# a data sheet for another engineer is not a calculation report either: the structure of the reference delivery
+DATA_SHEET = "structural_handover"
+DATA_SHEET_SECTIONS = {
+    "template.es.md": ("Objeto", "Datos cerrados del generador fotovoltaico", "Supuestos de trabajo a verificar",
+                    "Consultas abiertas", "Verificaciones a cargo del ingeniero estructural",
+                    "Información que se deberá devolver a la ingeniería fotovoltaica", "Observaciones"),
+    "template.en.md": ("Purpose", "Closed data of the photovoltaic generator", "Working assumptions to verify",
+                       "Open questions", "Checks by the structural engineer",
+                       "Information to return to the photovoltaic engineering", "Remarks"),
+}
+
 
 def visible(path):
     return re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
@@ -40,6 +51,8 @@ class TemplateFormatTest(unittest.TestCase):
             expected = SECTIONS[name]
             if module == SPECIFICATION:
                 expected = SPECIFICATION_SECTIONS[name]
+            if module == DATA_SHEET:
+                expected = DATA_SHEET_SECTIONS[name]
             found = [title for title in re.findall(r"^# (.+?)\s*$", text, re.M) if title in expected]
             with self.subTest(module=module, template=name):
                 self.assertEqual(tuple(found), expected)

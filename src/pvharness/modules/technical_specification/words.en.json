@@ -2,5 +2,23 @@
   "earth_source_loop": "because the earthing arrangement sets no electrode resistance limit: protection is verified by the fault-loop impedance (Zs × Ia ≤ U0)",
   "conditions": {
     "no_wind": "**Wind:** the wind action was not studied: the wind loads and the capacity of the module remain to be established."
+  },
+  "wind": {
+    "wind_action": {
+      "source": "The wind loads come from the wind action report, according to the regulation named in the applicable standards, as the envelope of its coefficient cases. Strength loads are combined with a factor of 1.0; equivalent service ones serve to compare capacities declared at that level.",
+      "module_test": "For the proposed fixing scheme the bidder must prove a rear test load of at least {rear} kPa, according to the wind action report. A module or fixing that does not prove it is not acceptable."
+    },
+    "ground_wind": {
+      "source": "The wind pressures on the modules and the forces on the supports come from the structural report PV-CR-04, according to the regulation named in the applicable standards. The global loads of this table do not apply to a ground-mounted array and are not given.",
+      "module_test": "For the proposed fixing scheme the bidder must prove front and rear test loads of the module not below the design pressures of the structural report PV-CR-04, times its safety factor. A module or fixing that does not prove it is not acceptable."
+    },
+    "handover": {
+      "source": "The wind loads on the structure and the modules are defined and checked by the structural engineer, with the data of the generator in the data sheet PV-DS-01, according to the regulation named in the applicable standards. This table does not give them.",
+      "module_test": "For the fixing scheme approved by the structural engineer, the bidder must prove that the front and rear test loads of the module cover the wind pressures of that check. A module or fixing that does not prove it is not acceptable."
+    },
+    "none": {
+      "source": "The wind action was not studied: the loads of this table remain to be established.",
+      "module_test": "The rear test load the module must prove remains to be established, because the wind action was not studied."
+    }
   }
 }

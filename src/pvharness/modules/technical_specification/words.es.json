@@ -2,5 +2,23 @@
   "earth_source_loop": "ya que el esquema de conexión no fija un límite de resistencia del electrodo: la protección se verifica con la impedancia del lazo de falla (Zs × Ia ≤ U0)",
   "conditions": {
     "no_wind": "**Viento:** no se estudió la acción del viento: las cargas de viento y la capacidad del módulo quedan por establecer."
+  },
+  "wind": {
+    "wind_action": {
+      "source": "Las cargas de viento surgen de la memoria de acción del viento, según el reglamento citado en las normas aplicables, como envolvente de sus casos de coeficientes. Las de resistencia se combinan con factor 1,0; las de servicio equivalente sirven para comparar capacidades declaradas a ese nivel.",
+      "module_test": "El oferente debe acreditar, para el esquema de fijación propuesto, una carga de ensayo posterior no menor que {rear} kPa, según la memoria de acción del viento. Un módulo o una fijación que no lo acredite no es aceptable."
+    },
+    "ground_wind": {
+      "source": "Las presiones de viento sobre los módulos y las fuerzas en los apoyos surgen de la memoria estructural FV-MC-04, según el reglamento citado en las normas aplicables. Las cargas globales de esta tabla no corresponden a un generador sobre suelo y no se indican.",
+      "module_test": "El oferente debe acreditar, para el esquema de fijación propuesto, cargas de ensayo frontal y posterior del módulo no menores que las presiones de diseño de la memoria estructural FV-MC-04, afectadas por su coeficiente de seguridad. Un módulo o una fijación que no lo acredite no es aceptable."
+    },
+    "handover": {
+      "source": "Las cargas de viento sobre la estructura y los módulos las define y verifica el ingeniero estructural, con los datos del generador de la hoja FV-HD-01, según el reglamento citado en las normas aplicables. Esta tabla no las indica.",
+      "module_test": "El oferente debe acreditar, para el esquema de fijación que apruebe el ingeniero estructural, que las cargas de ensayo frontal y posterior del módulo cubren las presiones de viento de su verificación. Un módulo o una fijación que no lo acredite no es aceptable."
+    },
+    "none": {
+      "source": "No se estudió la acción del viento: las cargas de esta tabla quedan por establecer.",
+      "module_test": "La carga de ensayo posterior que deberá acreditar el módulo queda por establecer, porque no se estudió la acción del viento."
+    }
   }
 }

@@ -51,7 +51,9 @@ class Presenter:
         no_limit = self.study.earth_limit_ohm is None
         source = words()["earth_source_loop"] if no_limit else self.text["earth_source"][
             "owner" if self.study.owner_governs else "arrangement"]
-        return {**self.context.values,
+        wind = words()["wind"][self.context.wind_basis]
+        return {**self.context.values, "WIND_SOURCE": wind["source"], "MODULE_TEST": wind["module_test"].format(
+                    rear=self.context.values["REAR_TEST"]),
                 "EARTH_LIMIT": self._earth_limit(),
                 "EARTH_SOURCE": source,
                 "ISSUE_STATEMENT": self.text["issue"][self.study.issue_state],

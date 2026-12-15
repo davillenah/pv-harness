@@ -1,0 +1,21 @@
+{
+  "test_load_front_pa": 5400,
+  "test_load_rear_pa": 2400,
+  "test_load_source": "Manual de instalación del fabricante",
+  "closed": [
+    {"item": "Cables", "value": "Cables solares de continua a lo largo de la fila, tendidos en la bandeja existente", "source": "FV-MC-02"}
+  ],
+  "assumptions": [
+    {"item": "Estructura existente", "value": "Pórticos de acero cada 6 m, sin relevar", "origin": "Planos del propietario"},
+    {"item": "Bases", "value": "Una base de hormigón por columna, de dimensiones desconocidas", "origin": "Sin información"},
+    {"item": "Ambiente", "value": "Categoría de corrosividad C3 según ISO 9223", "origin": "Supuesto, a confirmar en el sitio"}
+  ],
+  "questions": [
+    "¿Cuáles fueron las cargas de diseño originales de la estructura?",
+    "¿Cuál es el estado de la estructura, de sus uniones y de su protección contra la corrosión?",
+    "¿La inclinación adoptada es compatible con la estructura? Si cambia, se deberá informar a la ingeniería fotovoltaica, porque modifica la producción."
+  ],
+  "remarks": [
+    "Los datos de este ejemplo son ficticios."
+  ]
+}

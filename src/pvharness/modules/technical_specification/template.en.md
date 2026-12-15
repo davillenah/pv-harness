@@ -35,7 +35,7 @@ Where documents differ, the stricter requirement prevails, after written consult
 | Global uplift on the array, strength (equivalent service) | @@UPLIFT_STRENGTH@@ kN (@@UPLIFT@@ kN) |
 | Global downward pressure, strength (equivalent service) | @@DOWNFORCE_STRENGTH@@ kN (@@DOWNFORCE@@ kN) |
 
-The wind loads come from the wind action report, according to the regulation named in the applicable standards, as the envelope of its coefficient cases. Strength loads are combined with a factor of 1.0; equivalent service ones serve to compare capacities declared at that level.
+@@WIND_SOURCE@@
 
 # Equipment specifications
 
@@ -43,7 +43,7 @@ The wind loads come from the wind action report, according to the regulation nam
 
 @@N@@ modules of @@MODULE_POWER@@ Wp are required, taking @@MODULE@@ or an approved equivalent as reference, with the certifications named in the applicable standards and an official datasheet.
 
-For the proposed fixing scheme the bidder must prove a rear test load of at least @@REAR_TEST@@ kPa, according to the wind action report. A module or fixing that does not prove it is not acceptable.
+@@MODULE_TEST@@
 
 ## Inverters
 

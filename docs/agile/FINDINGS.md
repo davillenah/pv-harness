@@ -135,3 +135,18 @@ CHG-238).
 Running the specification on the `ground-mounted` example (CHG-239) showed that it takes its wind loads and the rear
 test load of the module from `wind-action` only. `ground-wind` publishes pressures per module (`ground_wind.module_check`)
 and no global uplift, so a ground-mounted specification states the wind as not studied although it was. CHG-241.
+
+## FND-028 What the closed reference delivery says a PV project is (December 2026)
+The user closed the reference job and asked to take it as the measure of every PV project. Read only; the copy is in
+the coordinator's private project. What it delivers: three calculation memos (solar resource, electrical, energy
+yield) and a data sheet for the structural engineer instead of a structural memo; seven drawings (three civil, four
+electrical) in DXF, PDF and DWG; a specification split into the chapters of the client's tender template; a bill of
+materials with measured quantities and the client's quotation sheet; everything issued with the client code in a
+revision folder. The memos are short and prescriptive: no annexes, no table of closed outputs, no references; every
+equation shows the substituted values and is followed by the meaning and value of each symbol; the structural memo of
+an existing structure is left to the structural engineer, who receives the closed data of the generator, the working
+assumptions, the open questions, the checks expected and what to return. The methods match the harness: cell
+temperature with the NMOT model and a day rise, cold Voc with an irradiance margin, string bounds by floor and ceiling,
+In >= 1.25 Ib and Ib <= In <= Iz, drop formula, tray fill below 40 %, loss cascade, P50/P75/P90 with the combined
+uncertainty, linear degradation and the grid emission factor. Closed: CHG-236 and CHG-241. Open: CHG-244 to CHG-247.
+

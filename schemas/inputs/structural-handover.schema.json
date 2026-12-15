@@ -1,0 +1,83 @@
+{
+ "title": "Inputs of structural-handover",
+ "type": "object",
+ "properties": {
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "item",
+     "origin",
+     "value"
+    ]
+   }
+  },
+  "closed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "source",
+     "value"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "remarks": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "test_load_front_pa": {
+   "type": "number"
+  },
+  "test_load_rear_pa": {
+   "type": "number"
+  },
+  "test_load_source": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "assumptions",
+  "closed",
+  "questions",
+  "remarks",
+  "test_load_front_pa",
+  "test_load_rear_pa",
+  "test_load_source"
+ ],
+ "additionalProperties": false
+}

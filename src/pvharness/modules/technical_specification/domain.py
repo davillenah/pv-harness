@@ -12,6 +12,7 @@ class Design:
     tt_earth_ohm: object  # None: the arrangement has no electrode resistance limit (not TT)
     pending_list_items: object  # None: the lists were not produced
     open_requirements: object  # None: compliance was not studied
+    wind_handed_over: bool = False  # the structural engineer defines the wind loads with the data sheet FV-HD-01
 
 
 @dataclass(frozen=True)
@@ -41,7 +42,7 @@ def run(parameters, design):
     limit, owner_governs = earth_limit(design.tt_earth_ohm, parameters.owner_earth_ohm)
     undefined = sum(value is None for value in parameters.terms.values())
     conditions = (
-        (NO_WIND, design.module_capacity_ok is None),
+        (NO_WIND, design.module_capacity_ok is None and not design.wind_handed_over),
         (MODULE_WIND, design.module_capacity_ok is not None and not design.module_capacity_ok),
         (SHORT_CIRCUIT, not parameters.short_circuit_confirmed),
         (EARTH, owner_governs and not parameters.owner_earth_confirmed),

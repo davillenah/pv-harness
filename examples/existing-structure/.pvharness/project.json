@@ -16,7 +16,8 @@
     "solar-resource",
     "module-selection",
     "array-layout",
-    "shading"
+    "shading",
+    "structural-handover"
   ],
   "publish": {},
   "synthetic_data": true

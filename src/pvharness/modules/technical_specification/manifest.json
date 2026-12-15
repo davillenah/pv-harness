@@ -49,7 +49,9 @@
     "wind.global_uplift",
     "wind.global_downforce",
     "wind.required_rear_test_load",
-    "wind.module_capacity_ok"
+    "wind.module_capacity_ok",
+    "ground_wind.module_check",
+    "handover.structural"
   ],
   "may_omit": [
     "specification.earth_limit"
