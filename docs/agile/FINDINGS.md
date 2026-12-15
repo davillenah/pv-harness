@@ -173,3 +173,10 @@ With the lengths, the resistivity at 60 C and the module current the golden FV-M
 1.42 %, above the 1.5 % limit. The harness therefore keeps 6 mm2 on S3 and S6; the DC compartment of the tray fills
 8.6 % against 8.1 %. Lengths agree within 2 m; the bypass loss (0.18 %), the one-group-out fall (10 modules, 23 %) and
 the AC compartment (19.3 %) agree. To be confirmed by the owner, who signs.
+
+## FND-032: the tilt of the reference project was measured on the 3D model, the golden adopts 45° (2026-12-15)
+
+The project inputs carried a tilt of 46.548°, measured on the 3D model of the support. The signed resource memo of the golden
+adopts 45° (45°, 28° NNE) and its section drawing shows the module at 45°. With 45° the specific yield is 1465 kWh/kWp
+against 1452 in the golden (0.9 %), the performance ratio 84.1 % against 83.3 % and P90/P50 0.923 in both. The input is a
+design choice of the owner: the project now declares the 45° of the golden. The 3D model keeps its own geometry.

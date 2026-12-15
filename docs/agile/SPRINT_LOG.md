@@ -283,3 +283,9 @@ Every table of the standard read from the page images and verified: 50 table fil
 `knowledge/standards/aea-90364-7-771/`, pending review by a licensed professional. The 0.95 factor for flexible
 conductors and the symmetry factor of cables in parallel are located. A library document can be kept as a reference
 outside the study (`library reference`); IEC 60617 is one, as a symbol catalogue.
+
+## 2026-12-15: differences with the golden delivery
+CHG-252, CHG-247 and CHG-244 (second part) closed: section of each string, longer strings shared among the inverters,
+bypass groups with fuses and switch, raceway fill from the DC strings and the inverters, board outside the scope, counts
+in words and the "Donde:" list after every formula. CHG-245 closed with the civil drawings of 291-dwg-module. FND-031
+(golden drops of the shorter strings) and FND-032 (tilt 45° of the golden) recorded.
