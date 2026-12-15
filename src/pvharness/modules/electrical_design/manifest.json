@@ -69,7 +69,8 @@
   ],
   "may_omit": [
     "inverter.export_curtailment",
-    "earthing.max_resistance"
+    "earthing.max_resistance",
+    "ac.ct_ratio"
   ],
   "requires": [
     "solar.monthly",

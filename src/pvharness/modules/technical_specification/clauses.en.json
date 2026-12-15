@@ -26,6 +26,10 @@
     "export": {
       "grid_interface": "Surplus export follows the authorisation of the utility, with the meter it requires.",
       "tests": " The metering of exported energy is also verified."
+    },
+    "self_consumption": {
+      "grid_interface": "No export control nor reverse power relay is foreseen: all the energy generated is consumed in the internal network of the plant.",
+      "tests": " It is also verified that the generation is consumed in the internal network."
     }
   },
   "storage": {

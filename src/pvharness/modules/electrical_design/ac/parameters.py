@@ -5,7 +5,7 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 from pvharness.modules.electrical_design.ac import coordination
 from pvharness.shared import adiabatic
-from pvharness.shared.cable_ampacity import FEEDER_METHODS, INSULATIONS
+from pvharness.shared.cable_ampacity import ARRANGEMENTS, FEEDER_METHODS, INSULATIONS
 
 
 @dataclass(frozen=True)
@@ -22,6 +22,7 @@ class Install:
     method: str
     ambient_c: float
     circuits: int
+    arrangement: str = "bunched"  # column of the grouping table: bunched, single_layer_surface, perforated_tray, ladder
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class Metering:
     ct_primaries_a: tuple
     ct_secondary_a: float
     ct_margin: float
+    export_control: bool = True  # False: no export control, so no meter nor current transformers are sized
 
 
 @dataclass(frozen=True)
@@ -117,7 +119,11 @@ def _install(feeder, cables):
     for value, allowed, key in ((insulation, INSULATIONS, "insulation"), (method, FEEDER_METHODS, "method")):
         if value not in allowed:
             raise ParameterError(f"electrical-design.ac.feeder.{key}: {value!r} is not one of {', '.join(allowed)}")
-    return Install(insulation, method, feeder.number("ambient_c", -10, 80), feeder.integer("circuits", 1, 20, 1))
+    arrangement = feeder.raw("arrangement", "bunched")
+    if arrangement not in ARRANGEMENTS:
+        raise ParameterError(f"electrical-design.ac.feeder.arrangement: {arrangement!r} is not one of {', '.join(ARRANGEMENTS)}")
+    return Install(insulation, method, feeder.number("ambient_c", -10, 80), feeder.integer("circuits", 1, 20, 1),
+                   arrangement)
 
 
 def _sun(feeder):
@@ -163,6 +169,13 @@ def _optional(root, key, low, high):
     return None if root.raw(key, None) is None else root.number(key, low, high)
 
 
+def _export_control(metering):
+    value = metering.data.get("export_control", True)
+    if not isinstance(value, bool):
+        raise ParameterError("electrical-design.ac.metering.export_control: true or false")
+    return value
+
+
 def parse(raw):
     root = ParameterReader(raw, "electrical-design.ac")
     feeder, protection, metering = root.section("feeder"), root.section("protection"), root.section("metering")
@@ -177,7 +190,7 @@ def parse(raw):
                    protection.number("conventional_current_factor", 1, 2), protection.number("overload_limit_factor", 1, 2),
                    protection.text("overload_source")),
         Metering(tuple(sorted(metering.series("ct_primaries_a"))), metering.number("ct_secondary_a", 1),
-                 metering.number("ct_margin", 1, 3)),
+                 metering.number("ct_margin", 1, 3), _export_control(metering)),
         root.number("nominal_voltage_v", 100),
         root.section("output_text").data, _transformers(root), _supply_cable(root),
         _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20),

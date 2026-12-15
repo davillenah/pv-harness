@@ -37,8 +37,7 @@
     "dc.section",
     "dc.voc_cold_max",
     "dc.string_count",
-    "ac.feeder",
-    "ac.ct_ratio"
+    "ac.feeder"
   ],
   "optional": [
     "bom.pending_count",
@@ -51,7 +50,8 @@
     "wind.required_rear_test_load",
     "wind.module_capacity_ok",
     "ground_wind.module_check",
-    "handover.structural"
+    "handover.structural",
+    "ac.ct_ratio"
   ],
   "may_omit": [
     "specification.earth_limit"

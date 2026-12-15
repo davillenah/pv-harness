@@ -106,7 +106,7 @@ def annual_energy(days, months, generator, modules, losses, efficiency, ac_kw, d
 def evaluate(configuration, generator, months, days, losses, limit_kw=None):
     unit = configuration.inverter
     modules = generator.modules - configuration.removed_modules
-    modules -= modules % int(unit.value("strings_per_mppt"))  # strings that share an MPPT are identical
+    modules -= modules % int(unit.value("strings_per_mppt_used"))  # strings that share an MPPT are identical
     ac_kw = configuration.units * unit.value("pac_nom_kw")
     dc_max = configuration.units * unit.value("pdc_max_kw")
     efficiency = unit.value("efficiency_euro_pct") / 100
@@ -189,7 +189,7 @@ def arrangeable(evaluations, generator=None):
         unit = e.configuration.inverter
         try:
             plan = strings.plan(e.modules, strings.Inputs(e.configuration.units, int(unit.value("mppt_used")),
-                                                          int(unit.value("strings_per_mppt"))))
+                                                          int(unit.value("strings_per_mppt_used"))))
         except SelectionError as error:  # a configuration the generator cannot feed is not a candidate
             impossible[key] = str(error)
             continue
@@ -210,7 +210,7 @@ def run(parameters, plane, months, generator, limit_kw=None):
     adopted, eligible = adopt(evaluations, parameters.max_dc_ac, parameters.min_dc_ac)
     chosen = evaluations[adopted]
     unit, units = chosen.configuration.inverter, chosen.configuration.units
-    inputs = strings.Inputs(units, int(unit.value("mppt_used")), int(unit.value("strings_per_mppt")))
+    inputs = strings.Inputs(units, int(unit.value("mppt_used")), int(unit.value("strings_per_mppt_used")))
     plan = strings.plan(chosen.modules, inputs)
     largest = max(sum(inverter) for inverter in plan)
     return Study(evaluations, adopted, eligible, plan, units * unit.value("iac_nom_a"),

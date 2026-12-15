@@ -28,10 +28,10 @@ def build(r):
                            electrical["voc_cold"], electrical["vmp_cold"], electrical["vmp_hot"])
     inverter = domain.Inverter(unit["vdc_max_v"], unit["mppt_min_v"], unit["mppt_max_v"], unit["vfull_min_v"],
                                unit["mppt_current_a"], unit["mppt_isc_a"], int(unit["mppt_count"]),
-                               int(unit["strings_per_mppt"]))
+                               int(unit.get("strings_per_mppt_used", unit["strings_per_mppt"])))
     conditions = r["design.conditions"]
     plan = strings.plan(r["inverter.modules"], strings.Inputs(int(r["inverter.units"]), int(unit["mppt_used"]),
-                                                              int(unit["strings_per_mppt"])))
+                                                              int(unit.get("strings_per_mppt_used", unit["strings_per_mppt"]))))
     frame = r["layout.frame"]
     positions = tuple((p["area"], p["east_m"], p["north_m"]) for p in r["layout.placements"]) \
         if frame["user_defined"] else ()

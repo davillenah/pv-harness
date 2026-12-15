@@ -29,7 +29,7 @@ def _electrical(r):
         VOC_COLD=number(r["dc.voc_cold_max"], 0), AC_SECTION=compact(feeder["section_mm2"]),
         BREAKER=compact(feeder["breaker_a"]), MAIN_BREAKER=compact(feeder["main_breaker_a"]),
         RCD=compact(feeder["rcd_ma"]), SHORT_CIRCUIT=compact(feeder["short_circuit_ka"]),
-        EARTHING=feeder["earthing"], CT=r["ac.ct_ratio"], TT_EARTH=number(r["earthing.max_resistance"], 0) if "earthing.max_resistance" in r else "–")
+        EARTHING=feeder["earthing"], CT=r.get("ac.ct_ratio") or "–", TT_EARTH=number(r["earthing.max_resistance"], 0) if "earthing.max_resistance" in r else "–")
 
 
 WIND_VALUES = ("WIND_SPEED", "EXPOSURE", "SUCTION", "UPLIFT", "DOWNFORCE", "SUCTION_STRENGTH", "UPLIFT_STRENGTH",

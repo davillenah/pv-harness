@@ -30,7 +30,7 @@ class Study:
     coordinated: bool
     drop_ok: bool
     load_current_a: float
-    ct_primary_a: float
+    ct_primary_a: object  # None when the installation has no export control, so no meter
     i2_a: float = 0.0  # conventional operating current of the breaker
     i2_limit_a: float = 0.0  # what the conductor allows
     ampacity_parts: object = None  # (ampacity at 30 C, ambient factor, grouping factor) when read from the tables
@@ -121,7 +121,8 @@ def resolved_cables(parameters):
         raise ParameterError("electrical-design.ac: the ampacity is not declared and no cable table was given")
     how = feeder.install
     return tuple(c if c.ampacity_a is not None else replace(c, ampacity_a=cable_ampacity.feeder_ampacity(
-        tables, how.insulation, how.method, c.section_mm2, how.ambient_c, how.circuits)) for c in feeder.cables)
+        tables, how.insulation, how.method, c.section_mm2, how.ambient_c, how.circuits, how.arrangement))
+        for c in feeder.cables)
 
 
 def exposed(cables, feeder):
@@ -148,7 +149,8 @@ def run(parameters, source):
     supply_va = source.load_kw * 1000 / (source.load_efficiency * source.load_power_factor)
     load_current = supply_va / (phase_factor(source.phases)[1] * parameters.nominal_voltage_v)
     metered = max(load_current, source.units * source.iac_max_a) if source.export else load_current
-    primary = rating(metering.ct_primaries_a, metered * metering.ct_margin, "current transformer")
+    primary = (rating(metering.ct_primaries_a, metered * metering.ct_margin, "current transformer")
+               if metering.export_control else None)
     drop_v = voltage_drop(source.iac_max_a, feeder.length_m, cable.resistance_ohm_km, source.phases)
     i2 = breaker * protection.conventional_current_factor
     i2_limit = cable.ampacity_a * protection.overload_limit_factor
@@ -156,7 +158,7 @@ def run(parameters, source):
     if feeder.install is not None and not any(c.ampacity_a is not None for c in feeder.cables):
         how = feeder.install
         parts = cable_ampacity.feeder_ampacity_parts(parameters.tables, how.insulation, how.method, cable.section_mm2,
-                                                     how.ambient_c, how.circuits)
+                                                     how.ambient_c, how.circuits, how.arrangement)
     return Study(breaker, main, cable, drop_v,
                  drop_pct(cable, source.iac_max_a), drop_pct(cable, source.iac_nom_a),
                  source.iac_max_a <= breaker <= cable.ampacity_a and i2 <= i2_limit,

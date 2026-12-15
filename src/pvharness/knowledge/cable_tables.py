@@ -37,7 +37,10 @@ def load_feeder(standards=None):
     factors = {name: tuple((float(row[0]), float(row[column])) for row in air if row[column] is not None)
                for name, column in (("PVC", 1), ("XLPE", 2))}
     grouping = standards.table("iec-60364-5-52", "grouping-factors")["grids"][0]["rows"]
-    return FeederTables(base, factors, tuple((row[0], row[1]) for row in grouping))
+    columns = {"single_layer_surface": 2, "perforated_tray": 3, "ladder": 4}
+    arrangements = {name: tuple((row[0], row[column]) for row in grouping if row[column] is not None)
+                    for name, column in columns.items()}
+    return FeederTables(base, factors, tuple((row[0], row[1]) for row in grouping), arrangements)
 
 
 def load_sun_factor(standards=None):

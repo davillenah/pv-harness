@@ -78,6 +78,9 @@ def _inverter(reader):
         raise ParameterError(f"inverter {reader.text('id')}: mppt_used exceeds mppt_count")
     if reader.raw("phases", None) is not None:
         data["phases"] = reader.integer("phases", 1)
+    # strings the design connects to each MPPT: a choice, at most the inputs of the data sheet (CHG-251)
+    data["strings_per_mppt_used"] = (reader.integer("strings_per_mppt_used", 1, int(data["strings_per_mppt"]))
+                                     if reader.raw("strings_per_mppt_used", None) is not None else data["strings_per_mppt"])
     return Inverter(reader.text("id"), reader.text("brand"), reader.text("model"), reader.text("protection"), data,
                     _declared(reader, "anti_islanding_reference"), _declared(reader, "dc_rcd_type"))
 

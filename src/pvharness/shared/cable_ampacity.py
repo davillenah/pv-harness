@@ -47,6 +47,7 @@ class FeederTables:
     base_a: dict  # (insulation, method) -> {section mm2: ampacity A}
     factors: dict  # insulation -> ((ambient C, factor), ...) ascending: only the ambients the table gives for it
     grouping: tuple  # ((circuits, factor), ...) for cables bunched together
+    arrangements: dict = None  # arrangement -> ((circuits, factor), ...), IEC 60364-5-52 Table B.52.17 by column
 
 
 def _interpolated(points, value, what):
@@ -58,21 +59,37 @@ def _interpolated(points, value, what):
     return points[-1][1]
 
 
-def feeder_ampacity(tables, insulation, method, section, ambient_c, circuits=1):
+ARRANGEMENTS = ("bunched", "single_layer_surface", "perforated_tray", "ladder")
+
+
+def _grouping(tables, circuits, arrangement):
+    """The grouping factor of the column the arrangement names; beyond its last row a single layer has no further cut."""
+    if circuits <= 1:
+        return 1.0
+    rows = tables.grouping if arrangement == "bunched" else (tables.arrangements or {}).get(arrangement)
+    if rows is None:
+        raise ParameterError(f"the cable table has no grouping column for {arrangement!r}")
+    found = next((f for n, f in rows if n >= circuits), None)
+    if found is None and arrangement != "bunched" and rows and circuits > rows[-1][0]:
+        found = rows[-1][1]
+    return found
+
+
+def feeder_ampacity(tables, insulation, method, section, ambient_c, circuits=1, arrangement="bunched"):
     """Ampacity of a feeder cable: the table value at 30 C, times the ambient factor and the grouping factor.
 
     ``circuits`` is the number of circuits that run bunched in the same route; one circuit has no reduction.
     """
-    base, ambient, grouping = feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits)
+    base, ambient, grouping = feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits, arrangement)
     return base * ambient * grouping
 
 
-def feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits=1):
+def feeder_ampacity_parts(tables, insulation, method, section, ambient_c, circuits=1, arrangement="bunched"):
     """(table value at 30 C, ambient factor, grouping factor): the three numbers whose product is the ampacity."""
     by_section = tables.base_a.get((insulation, method))
     if by_section is None or section not in by_section:
         raise ParameterError(f"the cable table has no ampacity for {insulation} method {method} at {section} mm2")
-    grouping = 1.0 if circuits <= 1 else next((f for n, f in tables.grouping if n >= circuits), None)
+    grouping = _grouping(tables, circuits, arrangement)
     if grouping is None:
         raise ParameterError(f"the cable table has no grouping factor for {circuits} circuits")
     return by_section[section], _interpolated(tables.factors[insulation], ambient_c, "ambient"), grouping

@@ -26,6 +26,10 @@
     "export": {
       "grid_interface": "La inyección de excedentes se realiza según la habilitación de la distribuidora, con el medidor que esta exija.",
       "tests": " Se verifica además la medición de la energía inyectada."
+    },
+    "self_consumption": {
+      "grid_interface": "No se prevé control de inyección ni relé de potencia inversa: toda la energía generada se consume en la red interna de la planta.",
+      "tests": " Se verifica además que la generación se consume en la red interna."
     }
   },
   "storage": {

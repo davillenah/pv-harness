@@ -90,7 +90,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertTrue((target / ".pvharness" / "project.json").is_file())
         code, missing, _ = command("missing", target)
         self.assertEqual(code, 0)
-        self.assertNotIn("0 empty values", missing)
+        self.assertNotRegex(missing, r"(?m)^0 empty values")  # a total such as 1090 is not zero
 
     def test_new_from_a_project_keeps_the_modules_it_holds_data_for(self):
         # a module the installation leaves out (the carport has no shading study) has no input file and is not copied

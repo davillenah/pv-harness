@@ -37,12 +37,14 @@
     "dc.strings",
     "dc.section",
     "ac.feeder",
-    "ac.ct_ratio",
     "structure.geometry"
   ],
   "publishes": [
     "bom.materials",
     "bom.cables",
     "bom.pending_count"
+  ],
+  "optional": [
+    "ac.ct_ratio"
   ]
 }

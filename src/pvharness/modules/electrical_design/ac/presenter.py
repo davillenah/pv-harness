@@ -41,8 +41,14 @@ class Presenter:
                     current=number(study.load_current_a, 0),
                     efficiency=compact(round(context.source.load_efficiency * 100, 1)),
                     pf=number(context.source.load_power_factor),
-                    ct=f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}",
+                    ct="–" if study.ct_primary_a is None else f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}",
                     ct_count=phrases.by_phases(__file__, context.source.phases)["CT_COUNT"])  # same count as the table
+
+    def _metering(self, common):
+        """The meter of the service entrance, or why there is none when the installation has no export control."""
+        if self.study.ct_primary_a is None:
+            return _words("no_metering").format(**common)
+        return self._say("metering", **common) + checks.export_metering(self.context.source, self.study.load_current_a)
 
     def _ampacity_note(self):
         """How the ampacity is built, when it comes from the stored tables; nothing when the project declares it."""
@@ -53,7 +59,8 @@ class Presenter:
         how = feeder.install
         return _words("ampacity_note").replace("{sun}", sun).format(base=compact(parts[0]), ambient=compact(how.ambient_c),
                                               kt=number(parts[1]), kg=number(parts[2]), circuits=how.circuits,
-                                              method=how.method, insulation=how.insulation)
+                                              method=how.method, insulation=how.insulation,
+                                              arrangement=_words(f"arrangement_{how.arrangement}"))
 
     def _overload(self):
         study, protection = self.study, self.p.protection
@@ -84,7 +91,7 @@ class Presenter:
             "FEEDER_COMMENT": self._say("feeder_ok" if study.drop_ok else "feeder_fail", **common),
             "BOARD_CONNECTION": self._say("board", **common), "EARTHING": context.earthing_system,
             "ICC": common["icc"],
-            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._say("metering", **common) + checks.export_metering(context.source, study.load_current_a),
+            "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._metering(common),
             "CT": common["ct"], "ISOLATION": _isolation(context.source.units), "LINE_VOLTAGE": compact(context.source.line_voltage_v),
             "INVERTER_HEIGHT": compact(context.inverter_height_m),
             "CONCLUSION": self._say("conclusion_ok" if passed else "conclusion_fail", **common),

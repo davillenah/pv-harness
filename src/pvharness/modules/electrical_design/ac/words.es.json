@@ -2,8 +2,13 @@
   "one": "El inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero.",
   "two": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar al otro.",
   "many": "Cada inversor tiene su propio alimentador, interruptor y seccionamiento en el tablero, de modo que puede aislarse sin afectar a los demás.",
-  "ampacity_note": " (= {base} A a 30 °C × {kt} por una temperatura ambiente de {ambient} °C × {kg} por agrupamiento de {circuits} circuito(s){sun}; IEC 60364-5-52, método {method}, aislación {insulation})",
+  "ampacity_note": " (= {base} A a 30 °C × {kt} por una temperatura ambiente de {ambient} °C × {kg} por agrupamiento de {circuits} circuito(s) {arrangement}{sun}; IEC 60364-5-52, método {method}, aislación {insulation})",
   "overload": "; $I_2 = {k2}\\,I_n = {i2}$ A $\\leq {k}\\,I_z = {limit}$ A: {result}",
   "sun_factor": " × {factor} por exposición directa a la radiación solar según AEA 90364-7-771, 771.16.2.3.2",
-  "sun_declared": " (incluye un factor de {factor} por exposición directa a la radiación solar, AEA 90364-7-771, 771.16.2.3.2)"
+  "sun_declared": " (incluye un factor de {factor} por exposición directa a la radiación solar, AEA 90364-7-771, 771.16.2.3.2)",
+  "no_metering": "No se instala un medidor ni transformadores de corriente en la acometida: la instalación no tiene control de inyección, porque los {ac} kW de los inversores se consumen en la red interna.",
+  "arrangement_bunched": "agrupados al aire, sobre superficie, embutidos o en canalización",
+  "arrangement_single_layer_surface": "en una capa sobre pared, piso o bandeja no perforada",
+  "arrangement_perforated_tray": "en una capa sobre bandeja perforada",
+  "arrangement_ladder": "en una capa sobre bandeja escalera o grampas"
 }

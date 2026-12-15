@@ -16,7 +16,7 @@ class System:
     load_kw: float
     voltage_v: float
     earthing: str
-    ct_ratio: str
+    ct_ratio: object  # None: no meter at the service entrance
     zero_export: bool = True
     residual_current: bool = True  # an IT arrangement draws none
     battery: bool = True  # a plant that exports and declares no storage shows none
@@ -57,8 +57,9 @@ def draw(text, system, directory, name):
         voltage=f"{system.voltage_v:g}", earthing=system.earthing), "grid", "slate")
     axis.plot([13.2, 13.2], [bottom, 1.25], color=colors["ink"], lw=2)
     axis.plot([13.2, 18.9], [1.25, 1.25], color=colors["ink"], lw=2)
-    axis.add_patch(Circle((14.3, 1.25), 0.3, fc="white", ec=colors["bad"], lw=2))
-    axis.text(14.8, 0.35, text["ct"].format(ct=system.ct_ratio), ha="center", fontsize=8.5, color=colors["bad"])
+    if system.ct_ratio is not None:
+        axis.add_patch(Circle((14.3, 1.25), 0.3, fc="white", ec=colors["bad"], lw=2))
+        axis.text(14.8, 0.35, text["ct"].format(ct=system.ct_ratio), ha="center", fontsize=8.5, color=colors["bad"])
     if system.zero_export:
         diagrams.box(axis, 16.4, 9.0, 5.4, 1.4, text["relay"], text["relay_sub"], "muted", "bad", 8.5)
         axis.plot([14.3, 14.3, 16.4], [1.55, 9.7, 9.7], color=colors["bad"], lw=1, ls=":")

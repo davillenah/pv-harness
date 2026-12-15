@@ -132,6 +132,9 @@
        },
        "weight_kg": {
         "type": "number"
+       },
+       "strings_per_mppt_used": {
+        "type": "integer"
        }
       },
       "additionalProperties": false,
@@ -1069,6 +1072,12 @@
       },
       "resistance_temperature_c": {
        "type": "number"
+      },
+      "arrangement": {
+       "type": "string"
+      },
+      "sun_exposed": {
+       "type": "boolean"
       }
      },
      "additionalProperties": false,
@@ -1095,6 +1104,9 @@
       },
       "ct_secondary_a": {
        "type": "number"
+      },
+      "export_control": {
+       "type": "boolean"
       }
      },
      "additionalProperties": false,

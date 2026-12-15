@@ -2,8 +2,13 @@
   "one": "The inverter has its own feeder, circuit breaker and isolation at the switchboard.",
   "two": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the other.",
   "many": "Each inverter has its own feeder, circuit breaker and isolation at the switchboard, so it can be isolated without affecting the others.",
-  "ampacity_note": " (= {base} A at 30 °C × {kt} for an ambient of {ambient} °C × {kg} for grouping of {circuits} circuit(s){sun}; IEC 60364-5-52, method {method}, {insulation} insulation)",
+  "ampacity_note": " (= {base} A at 30 °C × {kt} for an ambient of {ambient} °C × {kg} for grouping of {circuits} circuit(s) {arrangement}{sun}; IEC 60364-5-52, method {method}, {insulation} insulation)",
   "overload": "; $I_2 = {k2}\\,I_n = {i2}$ A $\\leq {k}\\,I_z = {limit}$ A: {result}",
   "sun_factor": " × {factor} for direct exposure to solar radiation by AEA 90364-7-771, 771.16.2.3.2",
-  "sun_declared": " (it includes a factor of {factor} for direct exposure to solar radiation, AEA 90364-7-771, 771.16.2.3.2)"
+  "sun_declared": " (it includes a factor of {factor} for direct exposure to solar radiation, AEA 90364-7-771, 771.16.2.3.2)",
+  "no_metering": "No meter nor current transformers are installed at the service entrance: the installation has no export control, because the {ac} kW of the inverters are consumed in the internal network.",
+  "arrangement_bunched": "bunched in air, on a surface, embedded or enclosed",
+  "arrangement_single_layer_surface": "in a single layer on a wall, floor or unperforated tray",
+  "arrangement_perforated_tray": "in a single layer on a perforated tray",
+  "arrangement_ladder": "in a single layer on a ladder or cleats"
 }

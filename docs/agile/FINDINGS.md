@@ -157,3 +157,13 @@ P90/P50 0.923 in both, PR 85.1 % against 83.3 %. The gap is the design data of t
 design: 60 modules and 37.5 kWp against 72.5 kWp, one 30 kW inverter against two of 60 kW, a 25 mm2 feeder against
 4 x 35 mm2, and a meter the golden does not have (CHG-250). Clauses of the AEA cited in the owner's answer were
 checked against the text: the voltage-drop limits are in 771.13 b) and the overload coordination in 771.19.2.1.
+
+## FND-030: the grouping factor ignored how the feeders are laid (2026-12-15)
+The AC feeder always took the column of cables bunched in air of IEC 60364-5-52 Table B.52.17 (0.80 for two
+circuits). Two multicore cables on a ladder tray take 0.87 (0.88 on a perforated tray), so the reference feeder of
+4 x 35 mm2 read Iz = 115 A and failed against its 125 A breaker, where the golden delivery passes. The feeder now
+declares its `arrangement` (bunched, single_layer_surface, perforated_tray, ladder); bunched stays the default. With
+the ladder tray the harness gives Iz = 125.1 A and the coordination holds. Comparison of the reference project with
+the golden design loaded: annual energy 106.3 against 105.26 MWh (+1.0 %), P90 98.1 against 97.14 MWh, PR 84.7 %
+against 83.3 %, 2973 MWh in 30 years in both; DC/AC 0.60, Voc in winter 701 V, AC drop 0.15 % in both.
+

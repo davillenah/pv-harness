@@ -31,6 +31,13 @@ class Results:
     fault: object = None  # domain.FaultStudy, or None while its data are missing
 
 
+def ct_ratio(p, study):
+    """The ratio of the meter transformers, or None when the installation has no export control."""
+    if study.ct_primary_a is None:
+        return None
+    return f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}"
+
+
 def gather(r):
     unit, load, grid, units = r["inverter.unit"], r["load.profile"], r["grid.profile"], r["inverter.units"]
     source = domain.Source(units, unit["iac_nom_a"], unit["iac_max_a"], grid["line_voltage_v"], load["power_kw"],
@@ -64,8 +71,9 @@ class AcDesignModule(Module):
                       coordinated=study.coordinated and study.drop_ok)
         found = [Output("ac.loss_pct", study.loss_pct, "%"),
                 Output("ac.drop_max_pct", study.drop_pct, "%"),
-                Output("ac.feeder", feeder, "-"),
-                Output("ac.ct_ratio", f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}", "A")]
+                Output("ac.feeder", feeder, "-")]
+        if study.ct_primary_a is not None:  # no meter without export control (CHG-250)
+            found.append(Output("ac.ct_ratio", ct_ratio(p, study), "A"))
         return found
 
     def markers(self, p, results):

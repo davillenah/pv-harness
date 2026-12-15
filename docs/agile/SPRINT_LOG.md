@@ -272,3 +272,8 @@ schema joins every installation and blank optional keys break complete projects.
 The memos keep their annexes and the issue adds the equipment datasheets as an annex of the memos. Cables declared in
 direct sunlight (DC strings, AC feeder) carry the 0.85 of AEA 90364-7-771, 771.16.2.3.2, read from the stored standard
 and stated in the memo. Tests added: `test_sun_factor`, datasheet annex in `test_editables`.
+
+## 2026-12-15: reference project against the golden delivery
+CHG-246 and CHG-250 closed, CHG-251 done, CHG-252 opened, FND-030. Optional meter, standard transformers to 600 A in the
+examples, grouping arrangement of the feeder, strings per MPPT chosen by the design.
+
