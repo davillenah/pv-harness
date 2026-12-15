@@ -309,6 +309,23 @@
     "https://docs.zettlr.com/en/file-manager/projects.html",
     "https://docs.zettlr.com/en/export/defaults-files.html"
    ]
+  },
+  {
+   "id": "R-096",
+   "date": "2026-12-15",
+   "topic": "PV practice: gap survey of documents and studies",
+   "question": "Which documents, studies and calculations does international PV practice require or expect from feasibility to decommissioning, and which does the harness lack",
+   "finding": "Two research agents (secondary sources, standards not read). Expected and missing in the harness: grid connection study (load flow, voltage rise, P-Q, harmonics; IEEE 1547, EN 50549); IEC 62446-1 commissioning forms (insulation, I-V, thermography) and as-built set; O&M manual; bifacial rear irradiance (pvlib infinite sheds / view factors); ASTM E2848 capacity test and IEC 61724-1 monitoring; NFPA 855 / UL 9540A for storage and firefighter access; IEEE 1584 arc flash; grid-connected storage dispatch and battery degradation; MV collection; hourly cable losses; snow, spectral and LeTID losses; P90 debt sizing with DSCR; warranty and serial register; ITP and decommissioning plan; glare (FAA, SGHAT) near airports; LCA (ISO 14040/14044); NEC 690.12 rapid shutdown; terrain-following trackers. Already covered, contrary to the agents: soiling, mismatch, LID, yearly degradation, clipping, availability, IAM, SAPM thermal model, backtracking, P50/P75/P90, LCOE/NPV/IRR; lightning risk and touch/step in the earthing harness; short circuit and reactive compensation in the LV harness.",
+   "sources": [
+    "https://webstore.iec.ch/publication/24057",
+    "https://pvlib-python.readthedocs.io/en/latest/user_guide/bifacial.html",
+    "https://store.astm.org/e2848-13r23.html",
+    "https://www.ul.com/thecodeauthority/knowledge/understanding-ul-9540a-nfpa-855",
+    "https://iea-pvps.org/wp-content/uploads/2021/01/Executive-Summary-IEA-PVPS-T13-18_2020-Uncertainties-in-Yield-Assessments-and-PV-LCOE.pdf",
+    "https://www.faa.gov/sites/faa.gov/files/airports/environmental/FAA-Airport-Solar-Guide-2018.pdf"
+   ],
+   "status": "secondary",
+   "backlog": "CHG-253 to CHG-271"
   }
  ]
 }
