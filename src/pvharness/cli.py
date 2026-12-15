@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KNOWLEDGE = ROOT / "knowledge" / "research"  # a folder: one file per theme
 PROFILES = ROOT / "handoffs"
 INPUT_SCHEMAS = ROOT / "schemas" / "inputs"
+WORDING_MODEL = ROOT / "examples" / "ground-mounted"  # the wording of new inputs comes from this example
 LIBRARY = ROOT / LIBRARY_FOLDER
 STANDARDS = ROOT / "knowledge" / "standards"
 
@@ -118,7 +119,9 @@ def _add_questionnaire(commands):
 
 
 def _add_project_files(commands):
-    commands.add_parser("migrate", help="hide the project file, inputs and questionnaire data of an old project")         .add_argument("project", help="project directory")
+    migrate = commands.add_parser("migrate", help="bring an old project up to date: hidden folder and composite modules")
+    migrate.add_argument("project", help="project directory")
+    migrate.add_argument("--wording", action="store_true", help="also fill the blank wording from the example of the harness")
     showing = commands.add_parser("show", help="print, as JSON, what this harness knows about a project (read-only)")
     showing.add_argument("project", help="project directory")
     showing.add_argument("what", choices=SUBJECTS)
@@ -241,12 +244,15 @@ def _migrate(arguments):
     directory = Path(arguments.project)
     moved = migration.migrate(directory) if Project.has_visible_document(directory) else []
     merged = migration.merge_composites(directory)
-    if not moved and not merged:
+    worded = migration.fill_new_wording(directory, WORDING_MODEL) if arguments.wording else {}
+    if not moved and not merged and not worded:
         raise ProjectError(f"{directory}: the project is up to date; there is nothing to migrate")
     if moved:
         print("moved into the hidden folder: " + ", ".join(moved))
     if merged:
         print("merged into composite modules: " + ", ".join(merged))
+    for path, count in worded.items():
+        print(f"wording of {path} taken from the example: {count} texts")
 
 
 def _show_subject(arguments):

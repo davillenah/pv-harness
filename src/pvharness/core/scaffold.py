@@ -29,12 +29,38 @@ def from_schema(schema, wording=False):
     return "" if wording and kind == "string" else None
 
 
+def fill_wording(current, model):
+    """``current`` with the blank or absent wording (``WORDING`` sections) taken from ``model``; text already written and
+    design values are never changed. Returns the new value and the count of texts filled."""
+    count = 0
+
+    def is_blank(value):
+        return value in (None, "") or isinstance(value, list) and all(v in (None, "") for v in value)
+
+    def fill(value, source, inside):
+        nonlocal count
+        if isinstance(source, dict) and (inside or isinstance(value, dict)):
+            out = dict(value) if isinstance(value, dict) else {}
+            for key, item in source.items():
+                if inside or key in WORDING:
+                    out[key] = fill(out.get(key), item, True)
+                elif isinstance(out.get(key), dict):
+                    out[key] = fill(out[key], item, False)
+            return out
+        if inside and is_blank(value):
+            count += 1
+            return source
+        return value
+
+    return fill(current, model, False), count
+
+
 def pending(value, path):
     """Paths of the values still to be filled in."""
     if isinstance(value, dict):
         return [p for key, item in value.items() for p in pending(item, f"{path}.{key}")]
     if isinstance(value, list):
-        return [p for index, item in enumerate(value) for p in pending(item, f"{path}[{index}]")] or [path]
+        return [p for index, item in enumerate(value) for p in pending(item, f"{path}[{index}]")] if value else [path]
     return [path] if value in (None, "") else []
 
 

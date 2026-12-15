@@ -84,6 +84,10 @@ class Creation(unittest.TestCase):
         self.assertIn("- [ ] `m.output_text.t`", pending)
         self.assertEqual(2, count)
 
+    def test_a_filled_list_is_not_pending_and_an_empty_one_is(self):
+        self.assertEqual([], scaffold.pending({"a": [1, 2], "b": [{"c": 3}]}, "m"))
+        self.assertEqual(["m.a", "m.b[1]", "m.c[0].d"], scaffold.pending({"a": [], "b": [1, None], "c": [{"d": ""}]}, "m"))
+
     def test_a_directory_that_is_not_empty_is_refused(self):
         (self.root / "x.txt").write_text("x", encoding="utf-8")
         with self.assertRaises(ProjectError):

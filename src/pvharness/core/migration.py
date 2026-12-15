@@ -3,6 +3,7 @@ modules that became sections of one composite module (CHG-203)."""
 import shutil
 from pathlib import Path
 
+from pvharness.core import scaffold
 from pvharness.core.errors import ProjectError
 from pvharness.core.hidden import INTERNAL, ensure_internal
 from pvharness.core.project import PROJECT_FILE, Project
@@ -93,3 +94,21 @@ def merge_composites(directory):
     if merged:
         write_json(project_file, data)
     return merged
+
+
+def fill_new_wording(directory, model):
+    """Give the blank wording of each input file, and of its translations, the text of the same module in the project
+    ``model`` (an example of the harness). Returns ``{file: texts filled}``."""
+    project, model, filled = Project.load(directory), Path(model), {}
+    for module_id in project.modules:
+        pairs = [(Project.inputs_file(project.directory, module_id), Project.inputs_file(model, module_id))]
+        pairs += [(path, Project.translation_file(model, path.parent.name, module_id))
+                  for path in Project.translation_files(project.directory) if path.stem == module_id]
+        for file, source in pairs:
+            if not file.is_file() or not source.is_file():
+                continue
+            text, count = scaffold.fill_wording(read_json(file), read_json(source))
+            if count:
+                write_json(file, text)
+                filled[file.relative_to(project.directory).as_posix()] = count
+    return filled
