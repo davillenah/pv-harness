@@ -1,0 +1,33 @@
+{
+  "reference": {
+    "irradiance_wm2": 800,
+    "cell_temperature_c": 45,
+    "source": "Criterion adopted in this fictitious example"
+  },
+  "tolerance": {
+    "voc_pct": 5,
+    "isc_pct": 5,
+    "source": "Criterion adopted in this fictitious example"
+  },
+  "insulation": {
+    "basis": "voc_cold_max",
+    "rows": [
+      {
+        "up_to_v": 120,
+        "test_voltage_v": 250,
+        "min_mohm": 0.5
+      },
+      {
+        "up_to_v": 500,
+        "test_voltage_v": 500,
+        "min_mohm": 1
+      },
+      {
+        "up_to_v": 1500,
+        "test_voltage_v": 1000,
+        "min_mohm": 1
+      }
+    ],
+    "source": "IEC 62446-1, from a secondary source; to be checked against the text of the standard"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "blank": " ",
+  "string_headers": ["String", "Inverter / MPPT", "Modules in series", "Expected Voc [V]", "Voc band [V]", "Expected Isc [A]", "Isc band [A]", "Polarity", "Measured Voc [V]", "Measured Isc [A]"],
+  "insulation_headers": ["System voltage [V]", "Test voltage [V]", "Minimum resistance [MΩ]"],
+  "insulation_record_headers": ["String", "Positive to earth [MΩ]", "Negative to earth [MΩ]", "Result"],
+  "basis": {
+    "voc_cold_max": "the highest open-circuit voltage of a string at the lowest cell temperature (PV-CR-02)",
+    "voc_stc": "{factor} times the open-circuit voltage of the string at standard test conditions"
+  },
+  "applied": "The test is made at {test} V DC and an insulation resistance of at least {minimum} MΩ is accepted.",
+  "no_row": "No row of the insulation test table covers the system voltage of {voltage} V: complete the table with its source."
+}

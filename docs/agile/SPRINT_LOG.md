@@ -289,3 +289,9 @@ CHG-252, CHG-247 and CHG-244 (second part) closed: section of each string, longe
 bypass groups with fuses and switch, raceway fill from the DC strings and the inverters, board outside the scope, counts
 in words and the "Donde:" list after every formula. CHG-245 closed with the civil drawings of 291-dwg-module. FND-031
 (golden drops of the shorter strings) and FND-032 (tilt 45° of the golden) recorded.
+
+## 2026-12-15: commissioning protocol (CHG-254)
+
+- New module `commissioning` (FV-PM-01, PV-COM-01): test sequence of IEC 62446-1 category 1, expected Voc and Isc per string with tolerance bands and blank measurement columns, insulation test voltage and minimum resistance selected by the system voltage (`dc.voc_cold_max` or a factor of the STC string Voc). Reference conditions, tolerances and the test table are inputs with their source.
+- Ground-mounted example runs it in both languages; checked by hand: S1 670.2 V and 11.14 A at 800 W/m2 and 45 C; 773.6 V selects the 1000 V row.
+- 1225 tests OK.

@@ -22,7 +22,8 @@
     "energy-yield",
     "economic-evaluation",
     "equipment-lists",
-    "technical-specification"
+    "technical-specification",
+    "commissioning"
   ],
   "publish": {},
   "synthetic_data": true

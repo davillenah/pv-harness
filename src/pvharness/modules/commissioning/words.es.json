@@ -1,0 +1,12 @@
+{
+  "blank": " ",
+  "string_headers": ["String", "Inversor / MPPT", "Módulos en serie", "Voc esperada [V]", "Banda Voc [V]", "Isc esperada [A]", "Banda Isc [A]", "Polaridad", "Voc medida [V]", "Isc medida [A]"],
+  "insulation_headers": ["Tensión del sistema [V]", "Tensión de ensayo [V]", "Resistencia mínima [MΩ]"],
+  "insulation_record_headers": ["String", "Positivo a tierra [MΩ]", "Negativo a tierra [MΩ]", "Resultado"],
+  "basis": {
+    "voc_cold_max": "la tensión de circuito abierto máxima del string a la temperatura mínima de la celda (FV-MC-02)",
+    "voc_stc": "{factor} veces la tensión de circuito abierto del string en condiciones estándar"
+  },
+  "applied": "Corresponde ensayar a {test} V de continua y aceptar una resistencia de aislación de al menos {minimum} MΩ.",
+  "no_row": "Ninguna fila de la tabla de ensayo de aislación cubre la tensión del sistema de {voltage} V: complete la tabla con su fuente."
+}

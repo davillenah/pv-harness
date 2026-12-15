@@ -1,0 +1,6 @@
+{
+  "category": "Commissioning - PV-COM-01",
+  "title": "PV-COM-01: Commissioning Protocol",
+  "description": "Commissioning tests of the system to IEC 62446-1, with the expected values of each string and the record sheets to be filled in on site.",
+  "keywords": ["PV-COM-01", "Commissioning", "IEC 62446-1", "Tests", "Insulation"]
+}

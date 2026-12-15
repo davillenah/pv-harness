@@ -219,3 +219,11 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
   absent): the column of IEC 60364-5-52 Table B.52.17 that gives the grouping factor of `circuits`.
 - `electrical-design.inverter.inverters[].strings_per_mppt_used` (integer, at most `strings_per_mppt`): the strings
   the design connects to each MPPT; the data sheet value when absent.
+
+## Commissioning protocol (`commissioning`, FV-PM-01, CHG-254)
+| Parameter | Meaning |
+|---|---|
+| `reference` | Irradiance and cell temperature for which the expected string values are tabulated, and their `source`. |
+| `tolerance` | Accepted deviation of the measured Voc and Isc, in percent, and their `source`. |
+| `insulation.basis` | `voc_cold_max` (the highest string Voc at the lowest cell temperature, from FV-MC-02) or `voc_stc` with `factor` times the string Voc at STC: the system voltage that selects the test row. |
+| `insulation.rows` | Test table in rising order: `up_to_v`, `test_voltage_v`, `min_mohm`; and its `source`. No row covering the system voltage blocks the issue. |

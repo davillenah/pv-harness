@@ -1,0 +1,42 @@
+{
+  "id": "commissioning",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Commissioning protocol (FV-PM-01)",
+  "question": "Which tests prove the installed system, and what values must each string show?",
+  "entry_point": "pvharness.modules.commissioning.module:CommissioningModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "17_Puesta_en_Marcha",
+      "FV-PM-01_Protocolo_de_Puesta_en_Marcha"
+    ],
+    "en": [
+      "17_Commissioning",
+      "PV-COM-01_Commissioning_Protocol"
+    ]
+  },
+  "installation": {
+    "method": {
+      "inverter": [
+        "string"
+      ]
+    }
+  },
+  "requires": [
+    "pv_module.datasheet",
+    "dc.strings",
+    "dc.voc_cold_max",
+    "inverter.unit",
+    "inverter.units",
+    "earthing.system"
+  ],
+  "publishes": [
+    "commissioning.strings",
+    "commissioning.insulation"
+  ]
+}

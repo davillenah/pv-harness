@@ -1,0 +1,95 @@
+{
+ "title": "Inputs of commissioning",
+ "type": "object",
+ "properties": {
+  "insulation": {
+   "type": "object",
+   "properties": {
+    "basis": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "min_mohm": {
+        "type": "number"
+       },
+       "test_voltage_v": {
+        "type": "number"
+       },
+       "up_to_v": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "min_mohm",
+       "test_voltage_v",
+       "up_to_v"
+      ]
+     }
+    },
+    "source": {
+     "type": "string"
+    },
+    "factor": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "basis",
+    "rows",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "reference": {
+   "type": "object",
+   "properties": {
+    "cell_temperature_c": {
+     "type": "number"
+    },
+    "irradiance_wm2": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "cell_temperature_c",
+    "irradiance_wm2",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "tolerance": {
+   "type": "object",
+   "properties": {
+    "isc_pct": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "voc_pct": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "isc_pct",
+    "source",
+    "voc_pct"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "insulation",
+  "reference",
+  "tolerance"
+ ],
+ "additionalProperties": false
+}
