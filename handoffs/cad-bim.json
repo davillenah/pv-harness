@@ -10,5 +10,7 @@
   ],
   "may_omit": ["grid.profile", "load.profile", "inverter.unit", "inverter.units", "dc.strings", "dc.inverter_position",
                "dc.section", "ac.feeder", "ac.ct_ratio"],
-  "optional": ["layout.areas", "shading.obstacles", "wind.zones", "wind.global_uplift", "wind.self_weight", "structure.posts"]
+  "optional": ["layout.areas", "shading.obstacles", "wind.zones", "wind.global_uplift", "wind.self_weight", "structure.posts",
+               "earthing.system", "earthing.family", "earthing.max_resistance", "protection.rcd_ma",
+               "dc.bonding_section"]
 }

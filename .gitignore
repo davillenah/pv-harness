@@ -31,3 +31,6 @@ simulaciones/
 simulations/
 # private standards and documents for the experts, and what they learn from them
 /library/
+
+# downloaded data of a run (examples and projects)
+.pvharness/cache/

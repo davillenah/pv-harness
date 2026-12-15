@@ -62,6 +62,7 @@ class DcDesignModule(Module):
         return [Output("dc.loss_pct", study.loss_pct, "%"),
                 Output("dc.inverter_height", p.position.height_m, "m", "input"),
                 Output("dc.section", study.section_mm2, "mm2"),
+                Output("dc.bonding_section", p.cable.bonding_section_mm2, "mm2", "input"),
                 Output("dc.voc_cold_max", max(s.voc_cold_v for s in study.strings), "V"),
                 Output("dc.drop_max_pct", study.worst_drop[study.section_mm2], "%"),
                 Output("dc.checks", dict(voltages_ok=study.voltages_ok, currents_ok=study.currents_ok,
