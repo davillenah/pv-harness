@@ -4,7 +4,7 @@ None of the limits is a harness value: the selectivity limit comes from the manu
 breakers, the fill limit from the regulation that applies (with its source) and the response time from the utility.
 """
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.core.errors import ParameterError
 
@@ -79,11 +79,38 @@ def parse_raceways(reader):
         kind = item.text("kind")
         if kind not in ("conduit", "tray"):
             raise ParameterError(f"electrical-design.ac.raceways.kind: {kind!r} is not one of conduit, tray")
-        cables = tuple((cable.number("diameter_mm", 1, 200), cable.integer("count", 1, 500)) for cable in item.items("cables"))
+        cables = tuple((cable.number("diameter_mm", 1, 200), _count(cable)) for cable in item.items("cables"))
         sizes = ({"inner_diameter_mm": item.number("inner_diameter_mm", 5, 500)} if kind == "conduit" else
                  {"width_mm": item.number("width_mm", 20, 2000), "depth_mm": item.number("depth_mm", 10, 500)})
         found.append(Raceway(item.text("name"), kind, cables, item.number("fill_limit_pct", 1, 100),
                              item.text("limit_source"), **sizes))
+    return tuple(found)
+
+
+def _count(cable):
+    """How many cables of a kind: a declared number, or what the design gives (CHG-247): `dc_section_mm2` counts the
+    two conductors of every string of that section, `per_inverter` counts that many cables for each inverter."""
+    if cable.raw("dc_section_mm2", None) is not None:
+        return ("dc", cable.number("dc_section_mm2", 1, 400))
+    if cable.raw("per_inverter", None) is not None:
+        return ("inverter", cable.integer("per_inverter", 1, 20))
+    return cable.integer("count", 1, 500)
+
+
+def resolved(raceways, strings, inverters):
+    """The raceways with every count derived from the design: the strings published by the DC design (with their
+    section) and the number of inverters."""
+    def count(value):
+        if not isinstance(value, tuple):
+            return value
+        kind, amount = value
+        if kind == "inverter":
+            return amount * inverters
+        return 2 * sum(1 for s in strings if s.get("section_mm2") == amount)
+    found = []
+    for r in raceways:
+        cables = tuple((diameter, count(n)) for diameter, n in r.cables)
+        found.append(replace(r, cables=tuple(c for c in cables if c[1])))
     return tuple(found)
 
 

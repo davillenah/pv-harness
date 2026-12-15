@@ -45,6 +45,7 @@
     "bom.pending_count"
   ],
   "optional": [
-    "ac.ct_ratio"
+    "ac.ct_ratio",
+    "dc.bypass"
   ]
 }

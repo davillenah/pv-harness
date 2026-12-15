@@ -78,6 +78,8 @@ def string_cables(strings, wording, facts):
     rows = []
     for item in strings:
         values = dict(facts, **item, first=item["modules"][0], last=item["modules"][-1])
+        if item.get("section_mm2"):  # each string may have its own section (CHG-252)
+            values["dc_section"] = item["section_mm2"]
         rows.append(_cable(f"DC-{item['string']}", wording, values, item["circuit_length_m"] / 2, CALCULATED))
     return tuple(rows)
 

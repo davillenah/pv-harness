@@ -10,5 +10,8 @@
   "arrangement_bunched": "bunched in air, on a surface, embedded or enclosed",
   "arrangement_single_layer_surface": "in a single layer on a wall, floor or unperforated tray",
   "arrangement_perforated_tray": "in a single layer on a perforated tray",
-  "arrangement_ladder": "in a single layer on a ladder or cleats"
+  "arrangement_ladder": "in a single layer on a ladder or cleats",
+  "board_external": "There is no generation switchboard of its own: each inverter is connected by its own circuit, of at most {length} m, to its circuit breaker of {breaker} A, mounted inside the {board}. The Contractor supplies the {units} breakers, mounts them in the {board} and connects the inverter circuits to them. The scope of this project in AC ends at the outlet of those breakers; the {board} and the connection of the outlet of the breakers to its busbars belong to another project, which must provide the space for the breakers and for a type 2 AC surge protective device with its back-up fuses.",
+  "generation_board": "the generation switchboard",
+  "board_named": "the {board}"
 }

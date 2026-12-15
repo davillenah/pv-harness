@@ -1,8 +1,32 @@
 {
   "leapfrog": "Cada string se conecta en salto de rana (*leapfrog*): partiendo del extremo más cercano al inversor, el cableado avanza por los módulos impares hasta el extremo lejano y regresa por los pares, de modo que el positivo y el negativo terminan juntos junto al inversor y no hace falta un cable de retorno a lo largo de la fila. La longitud de cada circuito es el doble de la distancia entre el inversor y el extremo cercano del string, más @@EXTRA@@ m de bajadas y conexionado, más @@PER_MODULE@@ m por módulo por el cable adicional de cada salto. Los módulos de la vuelta se montan girados 180° en su plano, de modo que cada salto une el positivo de un módulo con el negativo del módulo siguiente al vecino; antes del montaje se verifica en el manual de instalación del módulo que admite esa posición, en particular su caja de conexiones y sus drenajes. Los módulos deben pedirse con cables de salida de longitud suficiente para el salto, o se agrega en cada salto una extensión con conectores del mismo modelo que los del módulo.",
   "sun_factor": "Los cables de strings que corren expuestos en forma directa a la radiación solar llevan un factor de corrección adicional de {factor} en su corriente admisible (AEA 90364-7-771, 771.16.2.3.2), incluido en el valor que sigue.",
-  "ampacity_derived": " La capacidad de corriente del conductor solar de {section} mm², la sección adoptada, es de {base} A a la temperatura de referencia de la tabla de cables fotovoltaicos de la biblioteca de normas, tendido {method} y con el conductor a {temp} °C; con el factor de {factor} por la temperatura ambiente de {under} °C bajo los módulos resulta $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
+  "ampacity_derived": " La capacidad de corriente del conductor solar de {section} mm², {which}, es de {base} A a la temperatura de referencia de la tabla de cables fotovoltaicos de la biblioteca de normas, tendido {method} y con el conductor a {temp} °C; con el factor de {factor} por la temperatura ambiente de {under} °C bajo los módulos resulta $I_z = {iz}$ A, {relation} que la corriente de diseño de {isc} A.",
   "installation_free_air": "solo y al aire libre",
   "installation_surface": "solo y sobre una superficie",
-  "installation_adjacent_surface": "junto a otro cable sobre una superficie"
+  "installation_adjacent_surface": "junto a otro cable sobre una superficie",
+  "string_headers_per_string": [
+    "String",
+    "Inversor / MPPT",
+    "Módulos",
+    "N°",
+    "Voc frío [V]",
+    "Vmp caliente [V]",
+    "Vmp frío [V]",
+    "kWp",
+    "Longitud del circuito [m]",
+    "Sección",
+    "ΔV [%]"
+  ],
+  "section_per_string": "Cada string lleva la menor sección que cumple la caída de tensión máxima de {limit} % y la corriente de diseño: {counts}. La caída máxima de un string con su sección es de {drop} %.",
+  "section_count": "{count} strings con {section} mm²",
+  "adopted_single": "la sección adoptada",
+  "adopted_smallest": "la menor de las secciones adoptadas (las mayores solo la aumentan)",
+  "bypass": "Cada string se conecta en serie de forma adyacente y se divide en grupos de {per_group} módulos, contados desde el extremo cercano al inversor; los módulos que sobran se suman al grupo del extremo lejano. Resultan {groups} grupos en total, cada uno con su propia caja de bypass, que permite sacarlo del string para hacer mantenimiento o reemplazar un módulo sin cortar el resto. Desde el inversor, el conductor positivo recorre la fila como troncal y pasa por las cajas, donde se conectan el inicio y el fin de cada grupo; a la salida del último grupo, el conductor negativo regresa al inversor a lo largo de todo el string como cable de retorno. El retorno se tiende junto al troncal, para que el lazo que forman los conductores sea lo más chico posible y se reduzcan las sobretensiones inducidas por descargas atmosféricas cercanas (IEC 62548 e IEC 62305-4).\n\nEl inicio y el fin de cada grupo se llevan hasta su caja con extensiones de cable solar, con conectores del mismo modelo que los del módulo, de {extension} m por grupo, lo que suma {extension_total} m. La longitud de cada circuito es el doble de la distancia entre el inversor y el extremo lejano del string, por el troncal y el retorno, más {extra} m de bajadas y conexionado, más las extensiones de sus grupos.\n\nCada caja contiene un conmutador de corriente continua I-0-II de {switch} A, apto para maniobra bajo carga, y dos seccionadores portafusibles con fusibles gPV de {fuse} A según IEC 60269-6, en el inicio y el fin del grupo ({source}). {switch_check} {fuse_check} Para sacar un grupo de servicio, primero se lleva su conmutador a la posición II y recién después se abren sus portafusibles, que no se maniobran con carga.\n\n{outage} Los {fuses} fusibles, de {fuse_w} W cada uno con la corriente del módulo, y los contactos de los {boxes} conmutadores, de {switch_w} W cada uno, agregan una pérdida de {loss} % de la potencia del campo, que se suma a la de los cables ({cable_loss} %).",
+  "bypass_switch_ok": "El conmutador de {switch} A supera la corriente de diseño del string, de {design} A.",
+  "bypass_switch_fail": "**El conmutador de {switch} A no alcanza la corriente de diseño del string, de {design} A.**",
+  "bypass_fuse_ok": "El fusible de {fuse} A no es menor que la corriente de diseño ({design} A), por lo que no actúa en operación normal, y no supera el fusible máximo en serie del módulo, de {series} A.",
+  "bypass_fuse_fail": "**El fusible de {fuse} A debe quedar entre la corriente de diseño ({design} A) y el fusible máximo en serie del módulo ({series} A).**",
+  "bypass_outage_ok": "Con un grupo fuera de servicio, el string queda con al menos {left} módulos y su tensión baja como máximo un {fall} %, por lo que se mantiene dentro de la ventana de operación del MPPT.",
+  "bypass_outage_fail": "**Con un grupo fuera de servicio, un string queda con {left} módulos, por debajo de los {minimum} que necesita la ventana de operación del MPPT.**"
 }

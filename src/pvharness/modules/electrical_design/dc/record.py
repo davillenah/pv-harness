@@ -3,7 +3,7 @@
 
 def _string(s):
     return dict(inverter=s.inverter, mppt=s.mppt, id=s.id, modules=s.modules, first=s.first, last=s.last, length_m=s.length_m,
-                voc_cold=s.voc_cold_v, vmp_hot=s.vmp_hot_v, vmp_cold=s.vmp_cold_v, vmp_stc=s.vmp_stc_v, kwp=s.kwp,
+                voc_cold=s.voc_cold_v, vmp_hot=s.vmp_hot_v, vmp_cold=s.vmp_cold_v, vmp_stc=s.vmp_stc_v, kwp=s.kwp, section_mm2=s.section_mm2,
                 drops={f"{section:g}": dict(pct=value) for section, value in s.drops.items()})
 
 

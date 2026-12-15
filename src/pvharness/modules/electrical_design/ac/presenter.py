@@ -44,6 +44,16 @@ class Presenter:
                     ct="–" if study.ct_primary_a is None else f"{study.ct_primary_a:g}/{p.metering.ct_secondary_a:g}",
                     ct_count=phrases.by_phases(__file__, context.source.phases)["CT_COUNT"])  # same count as the table
 
+    def _board(self, common):
+        """How the feeders end: in this project's generation board, or each at its own breaker inside another
+        project's board (CHG-247)."""
+        if self.p.board is None:
+            return self._say("board", **common)
+        return _words("board_external").format(board=self.p.board, **common)
+
+    def _generation_board(self):
+        return _words("generation_board") if self.p.board is None else _words("board_named").format(board=self.p.board)
+
     def _metering(self, common):
         """The meter of the service entrance, or why there is none when the installation has no export control."""
         if self.study.ct_primary_a is None:
@@ -89,7 +99,7 @@ class Presenter:
             "DV_V": number(study.drop_v), "DV_PCT": number(study.drop_pct), "DV_LIMIT": common["limit"],
             "DROP_RESULT": self.text["yes" if study.drop_ok else "no"],
             "FEEDER_COMMENT": self._say("feeder_ok" if study.drop_ok else "feeder_fail", **common),
-            "BOARD_CONNECTION": self._say("board", **common), "EARTHING": context.earthing_system,
+            "BOARD_CONNECTION": self._board(common), "GENERATION_BOARD": self._generation_board(), "EARTHING": context.earthing_system,
             "ICC": common["icc"],
             "ICC_FACTOR": compact(p.protection.inverter_fault_factor), "METERING": self._metering(common),
             "CT": common["ct"], "ISOLATION": _isolation(context.source.units), "LINE_VOLTAGE": compact(context.source.line_voltage_v),

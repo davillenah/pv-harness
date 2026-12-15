@@ -13,7 +13,7 @@ class Presenter:
         self.p, self.context, self.study = parameters, context, study
         self.text = parameters.text
         self.module, self.inverter = context.site.module, context.site.inverter
-        plan = context.site.string_plan
+        plan = study.plan or context.site.string_plan
         found = plans.distinct_lengths(plan)
         self.lengths = f" {self.text['and_word']} ".join(str(n) for n in found)
         self.longest, self.shortest = found[0], found[-1]
@@ -39,7 +39,8 @@ class Presenter:
         if cable.ampacity_30c_a is not None:
             return sun + self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
                              ampacity=number(cable.ampacity_30c_a, 0), source=cable.ampacity_source, **values)
-        return sun + self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
+        which = self._word("adopted_smallest" if study.per_string else "adopted_single")
+        return sun + self._say("ampacity_derived", section=compact(study.sections[0]), which=which, base=number(study.ampacity_base_a, 0),
                          method=self._word(f"installation_{cable.installation}"), temp=compact(cable.conductor_temperature_c),
                          **values)
 
@@ -54,14 +55,23 @@ class Presenter:
         return "\n".join([table_row(*[f"**{h}**" for h in headers]),
                           "|" + "|".join([":---:"] * len(headers)) + "|"] + [table_row(*row) for row in rows])
 
+    def _sections(self):
+        return domain.joined(self.study.sections, self.text["and_word"])
+
+    def _string_rows(self):
+        study = self.study
+        rows = [[s.id, f"{s.inverter} / {s.mppt}", f"{s.first}–{s.last}", s.modules, grouped(s.voc_cold_v),
+                 grouped(s.vmp_hot_v), grouped(s.vmp_cold_v), number(s.kwp), number(s.length_m, 0),
+                 number(s.drops[s.section_mm2])] for s in study.strings]
+        if not study.per_string:
+            return [h.format(section=compact(study.section_mm2)) for h in self.text["string_headers"]], rows
+        rows = [row[:-1] + [f"{compact(s.section_mm2)} mm²", row[-1]] for row, s in zip(rows, study.strings)]
+        return self._word("string_headers_per_string"), rows
+
     def _tables(self):
-        study, section = self.study, self.study.section_mm2
+        study = self.study
         limit = number(self.p.cable.max_drop_pct, 1)
-        strings = self._table(
-            [h.format(section=compact(section)) for h in self.text["string_headers"]],
-            [[s.id, f"{s.inverter} / {s.mppt}", f"{s.first}–{s.last}", s.modules, grouped(s.voc_cold_v),
-              grouped(s.vmp_hot_v), grouped(s.vmp_cold_v), number(s.kwp), number(s.length_m, 0),
-              number(s.drops[section])] for s in study.strings])
+        strings = self._table(*self._string_rows())
         sections = self._table(
             [h.format(limit=limit) for h in self.text["section_headers"]],
             [[f"{compact(s)} mm²", number(v), self.text["yes"] if v <= self.p.cable.max_drop_pct
@@ -85,14 +95,19 @@ class Presenter:
         per_mppt = inverter.strings_per_mppt
         units = len(self.context.site.string_plan)
         use = self.longest * module.voc_cold_v / inverter.vdc_max_v * 100
-        section = compact(study.section_mm2)
-        drop = number(study.worst_drop[study.section_mm2])
+        section = self._sections()
+        drop = number(study.drop_max_pct)
         free = inverter.mppt_count - max(c.mppt for c in study.channels)
         mppt = self._say("mppt_ok" if study.currents_ok else "mppt_fail", count=per_mppt,
                          imp=number(per_mppt * module.imp_a), isc=number(per_mppt * module.isc_a))
         ampacity = self._ampacity_sentence()
         sized = self._say("section_ok" if study.drop_ok else "section_fail", section=section,
                           limit=number(cable.max_drop_pct, 1), drop=drop)
+        if study.per_string:
+            said = [self._say("section_count", count=sum(s.section_mm2 == x for s in study.strings), section=compact(x))
+                    for x in study.sections]
+            counts = f"{', '.join(said[:-1])} {self.text['and_word']} {said[-1]}"
+            sized = self._say("section_per_string", limit=number(cable.max_drop_pct, 1), counts=counts, drop=drop)
         fuse = dict(count=per_mppt, reverse=number(study.reverse_current_a), fuse=number(module.series_fuse_a, 0))
         passed = study.voltages_ok and study.currents_ok
         return {
@@ -149,12 +164,30 @@ class Presenter:
 
     def _wiring(self):
         """Paragraph of the leapfrog wiring; empty for strings wired one module after the other."""
+        if getattr(self.p.cable, "bypass", None) is not None:
+            return self._bypass()
         per_module = self.p.cable.leapfrog_extra_m
         if per_module is None:
             return ""
         said = read_json(Path(__file__).parent / f"words.{language.current()}.json")["leapfrog"]
         extra = domain.extra_length(self.context.site, self.p.cable, self.p.position.height_m)
         return said.replace("@@EXTRA@@", number(extra, 1)).replace("@@PER_MODULE@@", number(per_module, 1))
+
+    def _bypass(self):
+        """Paragraphs of the strings wired in groups with bypass boxes (CHG-247)."""
+        box, found, study = self.p.cable.bypass, self.study.bypass, self.study
+        values = dict(switch=compact(box.switch_rating_a), fuse=compact(box.fuse_rating_a),
+                      design=number(study.design_current_a), series=compact(self.module.series_fuse_a),
+                      left=found.least_left, fall=number(found.voltage_fall_pct, 0), minimum=study.limits.min_mppt)
+        checks = {key: self._say(f"bypass_{key}_{'ok' if ok else 'fail'}", **values)
+                  for key, ok in (("switch", found.switch_ok), ("fuse", found.fuse_ok), ("outage", found.outage_ok))}
+        extra = domain.extra_length(self.context.site, self.p.cable, self.p.position.height_m)
+        return self._say("bypass", per_group=box.modules_per_group, groups=found.groups, extension=compact(box.extension_m_per_group),
+                         extension_total=number(found.extension_m, 0), extra=number(extra, 1), source=box.source,
+                         switch_check=checks["switch"], fuse_check=checks["fuse"], outage=checks["outage"],
+                         fuses=found.fuses, boxes=found.boxes, fuse_w=number(box.fuse_loss_w, 1),
+                         switch_w=number(box.switch_loss_w, 1), loss=number(found.loss_pct), cable_loss=number(study.cable_loss_pct),
+                         **{k: v for k, v in values.items() if k in ("switch", "fuse")})
 
     def markers(self):
         study, cable, bounds = self.study, self.p.cable, self.study.limits
@@ -167,9 +200,9 @@ class Presenter:
             "STRING_COUNT": str(len(study.strings)), "N_MAX": str(bounds.maximum),
             "N_MAX_VOLTAGE": str(bounds.max_by_voltage), "N_MAX_MPPT": str(bounds.max_by_mppt),
             "N_MIN_FULL": str(bounds.min_full_load), "N_MIN_MPPT": str(bounds.min_mppt),
-            "RHO": number(domain.hot_resistivity(cable), 4), "RHO20": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.conductor_temperature_c),
-            "ISC_DESIGN": number(study.design_current_a), "SECTION": compact(study.section_mm2),
-            "WORST_DROP": number(study.worst_drop[study.section_mm2]), "DV_MAX": number(cable.max_drop_pct, 1), "DROP_SOURCE": cable.max_drop_source, "LOSS": number(study.loss_pct),
+            "RHO": number(domain.hot_resistivity(cable), 4), "RHO20": number(cable.resistivity, 4), "CONDUCTOR_TEMP": compact(cable.resistance_temperature_c),
+            "ISC_DESIGN": number(study.design_current_a), "SECTION": self._sections(),
+            "WORST_DROP": number(study.drop_max_pct), "DV_MAX": number(cable.max_drop_pct, 1), "DROP_SOURCE": cable.max_drop_source, "LOSS": number(study.loss_pct),
             "BONDING_SECTION": compact(cable.bonding_section_mm2),
             "INVERTER_HEIGHT": compact(self.p.position.height_m),
             "INVERTER_LOCATION": self.p.position.description[0].upper() + self.p.position.description[1:],

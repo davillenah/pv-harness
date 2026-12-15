@@ -45,7 +45,7 @@ def resolved(topic, results):
         return False
     return {"short_circuit": fault_of(results) is not None,
             "selectivity": p.selectivity is not None and fault_of(results) is not None,
-            "raceways": bool(p.raceways),
+            "raceways": bool(p.raceways),  # declared; the counts are resolved by the AC design
             "communications": p.communications is not None}.get(topic, False)
 
 
@@ -79,7 +79,7 @@ def _dc_checks(solved, marks):
                   f"≤ {number(inverter.mppt_current_a, 0)} A / {number(inverter.mppt_isc_a, 0)} A",
                   status(study.currents_ok), max(imp / inverter.mppt_current_a, isc / inverter.mppt_isc_a)),
             Check("dc", "drop", f"{marks['DC_WORST_DROP']} %", f"≤ {number(limit, 1)} %", status(study.drop_ok),
-                  study.worst_drop[study.section_mm2] / limit),
+                  study.drop_max_pct / limit),
             Check("dc", "ampacity", f"{number(study.ampacity_a, 1)} A", f"≥ {number(study.design_current_a)} A",
                   status(study.ampacity_ok), study.design_current_a / study.ampacity_a)]
 
@@ -101,10 +101,11 @@ def _coordination_checks(solved):
         found.append(Check("protection", "selectivity", f"{number(fault.total_ka, 1)} kA", f"≤ {compact(p.selectivity.limit_ka)} kA",
                            status(coordination.selectivity_ok(p.selectivity, fault.total_ka)),
                            fault.total_ka / p.selectivity.limit_ka))
-    if p.raceways:
-        worst = max(p.raceways, key=lambda r: r.fill_pct / r.fill_limit_pct)
+    raceways = solved.results.raceways
+    if raceways:
+        worst = max(raceways, key=lambda r: r.fill_pct / r.fill_limit_pct)
         found.append(Check("raceway", "fill", f"{number(worst.fill_pct, 1)} %", f"≤ {compact(worst.fill_limit_pct)} %",
-                           status(all(r.ok for r in p.raceways)), worst.fill_pct / worst.fill_limit_pct))
+                           status(all(r.ok for r in raceways)), worst.fill_pct / worst.fill_limit_pct))
     if p.communications is not None:
         c = p.communications
         found.append(Check("control", "response", f"{compact(c.response_time_s)} s", f"≤ {compact(c.required_response_time_s)} s",
@@ -121,7 +122,7 @@ def selectivity_text(results, said):
 
 
 def raceways_text(results, said):
-    w, raceways = said["raceways"], results.of("ac").parameters.raceways
+    w, raceways = said["raceways"], results.of("ac").results.raceways
     rows = [table_row(*[f"**{h}**" for h in w["headers"]]), "|:---|:---:|:---:|:---:|:---:|:---:|:---:|"]
     for r in raceways:
         size = (w["conduit"].format(diameter=compact(r.inner_diameter_mm)) if r.kind == "conduit" else

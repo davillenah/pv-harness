@@ -8,6 +8,20 @@ from pvharness.shared.cable_ampacity import CONDUCTOR_C, INSTALLATIONS
 
 
 @dataclass(frozen=True)
+class Bypass:
+    """Strings split into groups, each with its own bypass box (CHG-247). The positive runs the row as a trunk through
+    every box and the negative returns along the whole string; every box holds a changeover switch I-0-II and two gPV
+    fuse holders. Ratings and losses are catalogue values with their source."""
+    modules_per_group: int
+    extension_m_per_group: float
+    switch_rating_a: float
+    fuse_rating_a: float
+    fuse_loss_w: float  # each fuse at the module current
+    switch_loss_w: float  # contacts of each switch at the module current
+    source: str
+
+
+@dataclass(frozen=True)
 class Cable:
     extra_length_m: object  # metres the user declares for each string, or None: the design derives it from the heights
     max_drop_pct: float
@@ -27,6 +41,13 @@ class Cable:
     bifacial_gain_source: str = ""
     sun_exposed: bool = False  # runs in direct sunlight: an additional ampacity factor (AEA 90364-7-771)
     sun_factor: float = 1.0  # that factor, set by the module from the stored standard when the cable is exposed
+    sizing: str = "uniform"  # one section for every string, or `per_string`: each string its own (CHG-252)
+    bypass: object = None  # Bypass when the strings are wired in groups with bypass boxes
+    drop_temperature_c: object = None  # of the conductor in service, for the voltage drop; None: conductor_temperature_c
+
+    @property
+    def resistance_temperature_c(self):
+        return self.conductor_temperature_c if self.drop_temperature_c is None else self.drop_temperature_c
 
 
 @dataclass(frozen=True)
@@ -84,11 +105,23 @@ def _leapfrog(cable):
     other module on the way out and the rest on the way back, both ends at the inverter); the second needs the cable
     each jump adds per module."""
     wiring = cable.text("wiring", "series")
-    if wiring not in ("series", "leapfrog"):
-        raise ParameterError(f"electrical-design.dc.cable.wiring: {wiring!r} is not series or leapfrog")
-    if wiring == "series":
+    if wiring not in WIRINGS:
+        raise ParameterError(f"electrical-design.dc.cable.wiring: {wiring!r} is not one of {', '.join(WIRINGS)}")
+    if wiring != "leapfrog":
         return None
     return cable.number("leapfrog_extra_m_per_module", 0.01, 10)
+
+
+WIRINGS = ("series", "leapfrog", "bypass_groups")
+
+
+def _bypass(cable):
+    if cable.text("wiring", "series") != "bypass_groups":
+        return None
+    box = cable.section("bypass")
+    return Bypass(box.integer("modules_per_group", 1, 20), box.number("extension_m_per_group", 0, 50),
+                  box.number("switch_rating_a", 1, 1000), box.number("fuse_rating_a", 1, 1000),
+                  box.number("fuse_loss_w", 0, 50), box.number("switch_loss_w", 0, 50), box.text("source"))
 
 
 def _sun(cable):
@@ -109,6 +142,16 @@ def _bifacial(cable):
     return gain, cable.raw("bifacial_current_gain_source", "")
 
 
+SIZINGS = ("uniform", "per_string")
+
+
+def _sizing(cable):
+    value = cable.text("sizing", "uniform")
+    if value not in SIZINGS:
+        raise ParameterError(f"electrical-design.dc.cable.sizing: {value!r} is not one of {', '.join(SIZINGS)}")
+    return value
+
+
 def parse(raw):
     root = ParameterReader(raw, "electrical-design.dc")
     cable = root.section("cable")
@@ -121,6 +164,9 @@ def parse(raw):
               _rho20(cable), cable.number("conductor_temperature_c", 0, 120),
               cable.number("ambient_under_modules_c", 0, 100), sections, minimum,
               *_ampacity(cable), cable.number("bonding_section_mm2", 1), _installation(cable), _leapfrog(cable),
-              cable.text("max_drop_source"), _ampacity_source(cable), *_bifacial(cable), _sun(cable)),
+              cable.text("max_drop_source"), _ampacity_source(cable), *_bifacial(cable), _sun(cable),
+              sizing=_sizing(cable), bypass=_bypass(cable),
+              drop_temperature_c=None if cable.raw("drop_temperature_c", None) is None
+              else cable.number("drop_temperature_c", 0, 120)),
         root.section("output_text").data,
         inverter_position.parse(root.raw("inverter_position", None), "electrical-design.dc.inverter_position"))

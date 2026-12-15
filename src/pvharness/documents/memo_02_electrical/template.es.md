@@ -305,7 +305,7 @@ Figura 9. Caída de tensión del alimentador de @@AC_SECTION@@ mm² con @@AC_I_M
 
 @@AC_FEEDER_COMMENT@@
 
-## Protecciones en el tablero de generación
+## Protecciones de los circuitos de alterna
 
 @@AC_BOARD_CONNECTION@@
 
@@ -354,7 +354,7 @@ La protección contra contactos indirectos depende del esquema de conexión a ti
 - Marcos de los módulos y rieles unidos entre sí y a la malla de puesta a tierra con conductor de cobre de al menos @@DC_BONDING_SECTION@@ mm², con puentes en las juntas de dilatación.
 @@CLAUSE_AC_EARTH_GRID@@
 @@CLAUSE_AC_EARTH_BONDING@@
-- Descargadores de sobretensión tipo II en el tablero de generación.
+- Descargadores de sobretensión tipo II en @@AC_GENERATION_BOARD@@.
 
 ### Protección diferencial
 
@@ -396,7 +396,7 @@ Figura 11. Utilización de cada límite verificado: valor calculado respecto de 
 
 1. **Tendido de los strings.** Los conductores positivo y negativo de un mismo string se tienden juntos, de modo que ambos terminales queden contiguos y se reduzca la superficie del lazo inductivo.
 2. **Ubicación de los inversores.** @@DC_INVERTER_LOCATION@@, a +@@DC_INVERTER_HEIGHT@@ m sobre el nivel de piso, respetando las distancias libres de ventilación y las condiciones de instalación de su manual.
-3. **Señalización.** En el tablero de continua, en el tablero de generación y en el tablero de conexión se coloca cartelería indeleble que advierte la presencia de dos fuentes de alimentación y la necesidad de aislar ambas antes de intervenir.
+3. **Señalización.** En el tablero de continua, en @@AC_GENERATION_BOARD@@ y en el tablero de conexión se coloca cartelería indeleble que advierte la presencia de dos fuentes de alimentación y la necesidad de aislar ambas antes de intervenir.
 4. **Ensayos previos a la puesta en servicio.** Verificación de polaridad y de $V_{oc}$ de cada string, medición de la corriente de cortocircuito, medición de la resistencia de aislación (≥ 1 MΩ a @@DC_VDC_MAX@@ V), comprobación de la continuidad de la equipotencialidad y de los conductores de protección, medición de la resistencia de puesta a tierra y ensayo de disparo de los dispositivos diferenciales.
 
 # Resultados

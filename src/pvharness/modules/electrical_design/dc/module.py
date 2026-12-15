@@ -28,6 +28,7 @@ class Results:
 def design_data(parameters, study, parameters_plan):
     """Which modules form every string and where the inverters stand."""
     strings = [dict(string=s.id, inverter=s.inverter, mppt=s.mppt, circuit_length_m=round(s.length_m, 3),
+                    section_mm2=s.section_mm2,
                     modules=[module_id(n) for n in range(s.first, s.last + 1)]) for s in study.strings]
     position = dict(along_m=round(study.inverter_x_m, 3), height_m=parameters.position.height_m)
     return [Output("dc.strings", strings, "-"), Output("dc.inverter_position", position, "m"),
@@ -64,12 +65,16 @@ class DcDesignModule(Module):
                 Output("dc.section", study.section_mm2, "mm2"),
                 Output("dc.bonding_section", p.cable.bonding_section_mm2, "mm2", "input"),
                 Output("dc.voc_cold_max", max(s.voc_cold_v for s in study.strings), "V"),
-                Output("dc.drop_max_pct", study.worst_drop[study.section_mm2], "%"),
+                Output("dc.drop_max_pct", study.drop_max_pct, "%"),
                 Output("dc.checks", dict(voltages_ok=study.voltages_ok, currents_ok=study.currents_ok,
                                          drop_ok=study.drop_ok, ampacity_ok=study.ampacity_ok,
                                          fuses_needed=study.fuses_needed), "-"),
                 Output("dc.string_count", len(study.strings), "-"),
-                *design_data(p, study, results.context.site.string_plan)]
+                *([Output("dc.bypass", dict(boxes=study.bypass.boxes, fuses=study.bypass.fuses,
+                                            extension_m=study.bypass.extension_m,
+                                            switch_a=p.cable.bypass.switch_rating_a, fuse_a=p.cable.bypass.fuse_rating_a,
+                                            loss_pct=study.bypass.loss_pct), "-")] if study.bypass else []),
+                *design_data(p, study, study.plan)]
 
     def markers(self, p, results):
         return Presenter(results.parameters, results.context, results.study).markers()
@@ -93,6 +98,10 @@ class DcDesignModule(Module):
                   (study.drop_ok, "no cable section meets the voltage drop limit."),
                   (study.ampacity_ok, "cable ampacity is below the design current."),
                   (not study.fuses_needed, "string fuses are required."))
+        if study.bypass is not None:
+            checks += ((study.bypass.switch_ok, "bypass switch rating is below the design current."),
+                       (study.bypass.fuse_ok, "bypass fuse rating is outside design current and module series fuse."),
+                       (study.bypass.outage_ok, "a string with one group out leaves the MPPT window."))
         found = [message for passed, message in checks if not passed]
         mixed = domain.spanning(results.context.site, study.strings)
         if mixed:

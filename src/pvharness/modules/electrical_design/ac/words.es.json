@@ -10,5 +10,8 @@
   "arrangement_bunched": "agrupados al aire, sobre superficie, embutidos o en canalización",
   "arrangement_single_layer_surface": "en una capa sobre pared, piso o bandeja no perforada",
   "arrangement_perforated_tray": "en una capa sobre bandeja perforada",
-  "arrangement_ladder": "en una capa sobre bandeja escalera o grampas"
+  "arrangement_ladder": "en una capa sobre bandeja escalera o grampas",
+  "board_external": "No hay un tablero de generación propio: cada inversor se conecta mediante su propio circuito, de {length} m como máximo, a su interruptor automático de {breaker} A, montado dentro del {board}. El Contratista provee los {units} interruptores, los monta en el {board} y conecta en ellos los circuitos de los inversores. El límite del presente proyecto en alterna es la salida de esos interruptores; el {board} y la conexión de la salida de los interruptores a sus barras forman parte de otro proyecto, que debe prever el espacio para los interruptores y para un descargador de sobretensiones tipo 2 de alterna con sus fusibles de respaldo.",
+  "generation_board": "el tablero de generación",
+  "board_named": "el {board}"
 }

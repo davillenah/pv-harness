@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from pvharness.contracts.envelope import Output
 from pvharness.core.module import Module
 from pvharness.knowledge import cable_tables
-from pvharness.modules.electrical_design.ac import checks, domain, figures, parameters, record
+from pvharness.modules.electrical_design.ac import checks, coordination, domain, figures, parameters, record
 from pvharness.modules.electrical_design.ac.presenter import Presenter
 
 
@@ -29,6 +29,7 @@ class Results:
     context: Context
     study: domain.Study
     fault: object = None  # domain.FaultStudy, or None while its data are missing
+    raceways: tuple = ()  # with the cable counts the design gives (CHG-247)
 
 
 def ct_ratio(p, study):
@@ -60,7 +61,8 @@ class AcDesignModule(Module):
         context = gather(requirements)
         p = replace(p, tables=cable_tables.load_feeder())
         study = domain.run(p, context.source)
-        return Results(context, study, domain.fault_study(p, context.source, study.cable))
+        raceways = coordination.resolved(p.raceways, requirements.get("dc.strings", ()), context.source.units)
+        return Results(context, study, domain.fault_study(p, context.source, study.cable), raceways)
 
     def outputs(self, p, results):
         study = results.study

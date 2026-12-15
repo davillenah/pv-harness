@@ -100,6 +100,19 @@ class Parameters:
     raceways: tuple = ()  # coordination.Raceway; empty: raceway fill stays open
     communications: object = None  # coordination.Communications; None: the architecture stays open
     tables: object = None  # stored feeder tables (`shared.cable_ampacity.FeederTables`), set by the module
+    board: object = None  # name of another project's board holding the inverter breakers; None: own generation board
+
+
+def _board(root):
+    """`board.external: true` (CHG-247): there is no generation board of this project; each inverter feeds its own
+    breaker inside another project's board, named by `board.name`, and the scope ends at the outlet of those breakers."""
+    if root.raw("board", None) is None:
+        return None
+    board = root.section("board")
+    external = board.raw("external", False)
+    if not isinstance(external, bool):
+        raise ParameterError("electrical-design.ac.board.external: true or false")
+    return board.text("name") if external else None
 
 
 def _cable(reader):
@@ -195,4 +208,4 @@ def parse(raw):
         root.section("output_text").data, _transformers(root), _supply_cable(root),
         _optional(root, "fault_voltage_factor", 1, 1.2), _optional(root, "transformer_impedance_tolerance_pct", 0, 20),
         _fault(root), coordination.parse_selectivity(root), coordination.parse_raceways(root),
-        coordination.parse_communications(root))
+        coordination.parse_communications(root), board=_board(root))

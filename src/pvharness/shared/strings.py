@@ -18,16 +18,19 @@ class Inputs:
 
 
 def plan(modules, inputs):
-    """String lengths per inverter. Strings sharing an MPPT are identical and lengths differ at most by one."""
+    """String lengths per inverter. Strings sharing an MPPT are identical and lengths differ at most by one; the
+    longer strings are shared out among the inverters, so their DC power differs at most by one string step."""
     if modules % inputs.strings_per_mppt:
         raise SelectionError(f"{modules} modules cannot be split in identical strings per MPPT")
     channels = inputs.inverters * inputs.mppt_per_inverter
     base, extra = divmod(modules // inputs.strings_per_mppt, channels)
     if base < 1:
         raise SelectionError(f"{modules} modules are too few for {channels} MPPT inputs")
-    lengths = [base + 1] * extra + [base] * (channels - extra)
     size = inputs.mppt_per_inverter
-    return tuple(tuple(n for n in lengths[i * size:(i + 1) * size] for _ in range(inputs.strings_per_mppt))
+    share, rest = divmod(extra, inputs.inverters)
+    longer = [share + (i < rest) for i in range(inputs.inverters)]
+    return tuple(tuple(n for n in [base + 1] * longer[i] + [base] * (size - longer[i])
+                       for _ in range(inputs.strings_per_mppt))
                  for i in range(inputs.inverters))
 
 

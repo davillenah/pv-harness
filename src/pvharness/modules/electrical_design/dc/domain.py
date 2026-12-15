@@ -1,6 +1,6 @@
 """String voltages, currents, cable sizing and protections. Pure functions."""
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.core.errors import ParameterError
 from pvharness.shared import adiabatic
@@ -76,6 +76,7 @@ class String:
     vmp_stc_v: float
     kwp: float
     drops: dict
+    section_mm2: float = 0.0  # adopted for this string; the same for all unless each string is sized on its own
 
 
 @dataclass(frozen=True)
@@ -86,6 +87,20 @@ class Channel:
     kwp: float
     imp_a: float
     isc_a: float
+
+
+@dataclass(frozen=True)
+class BypassStudy:
+    groups: int
+    boxes: int
+    fuses: int
+    extension_m: float
+    loss_pct: float  # of the fuses and switch contacts, over the power of the field
+    switch_ok: bool
+    fuse_ok: bool
+    outage_ok: bool  # a string with its largest group out stays in the MPPT window
+    least_left: int  # modules left in the string that loses its largest group
+    voltage_fall_pct: float  # largest fall of a string voltage with a group out
 
 
 @dataclass(frozen=True)
@@ -107,6 +122,15 @@ class Study:
     fuses_needed: bool
     ampacity_base_a: float = 0.0  # at the base ambient of the table or at 30 C when declared
     ampacity_factor: float = 1.0  # for the ambient under the modules
+    drop_max_pct: float = 0.0  # largest drop of a string with its adopted section
+    sections: tuple = ()  # adopted sections, smallest first
+    bypass: object = None  # BypassStudy for strings wired in groups
+    plan: tuple = ()  # string lengths per inverter, in the order along the structure
+    cable_loss_pct: float = 0.0  # of the conductors alone; `loss_pct` adds the bypass boxes
+
+    @property
+    def per_string(self):
+        return len(self.sections) > 1
 
 
 def limits(module, inverter):
@@ -158,7 +182,25 @@ def extra_length(site, cable, inverter_height_m):
 
 def hot_resistivity(cable):
     """Resistivity of the declared value at 20 °C, brought to the conductor temperature of the cable (CHG-114)."""
-    return adiabatic.resistivity_at(cable.resistivity, cable.conductor_temperature_c, CONDUCTOR)
+    return adiabatic.resistivity_at(cable.resistivity, cable.resistance_temperature_c, CONDUCTOR)
+
+
+def groups(modules, per_group):
+    """Groups of a string: all of `per_group` modules, the remainder joined to the far group."""
+    return max(1, modules // per_group)
+
+
+def bypass_study(cable, strings, module, design, bounds):
+    box, field_w = cable.bypass, sum(s.kwp for s in strings) * 1000
+    count = sum(groups(s.modules, box.modules_per_group) for s in strings)
+    loss = (2 * count * box.fuse_loss_w + count * box.switch_loss_w) / field_w * 100
+    largest = lambda s: box.modules_per_group + s.modules % box.modules_per_group if s.modules >= box.modules_per_group \
+        else s.modules
+    left = min(s.modules - largest(s) for s in strings)
+    fall = max(largest(s) / s.modules for s in strings) * 100
+    return BypassStudy(count, count, 2 * count, count * box.extension_m_per_group, loss,
+                       box.switch_rating_a >= design, design <= box.fuse_rating_a <= module.series_fuse_a,
+                       left >= bounds.min_mppt, left, fall)
 
 
 def build_strings(site, cable, inverter_x, extra=0.0):
@@ -170,8 +212,12 @@ def build_strings(site, cable, inverter_x, extra=0.0):
         for index, count in enumerate(lengths):
             last = first + count - 1
             leapfrog = cable.leapfrog_extra_m is not None
-            length = sum(string_ends(site, inverter_x, first, last, leapfrog)) + extra \
-                + (count * cable.leapfrog_extra_m if leapfrog else 0.0)
+            ends = string_ends(site, inverter_x, first, last, leapfrog)
+            if cable.bypass is not None:  # trunk out to the far end through every box and return along the string
+                length = 2 * max(ends) + extra + groups(count, cable.bypass.modules_per_group) \
+                    * cable.bypass.extension_m_per_group
+            else:
+                length = sum(ends) + extra + (count * cable.leapfrog_extra_m if leapfrog else 0.0)
             vmp = count * module.vmp_v
             drops = {s: (module.imp_a * rho * length / s) / vmp * 100 for s in cable.sections_mm2}
             strings.append(String(f"S{len(strings) + 1}", inverter, index // per_mppt + 1, count, first, last, length,
@@ -211,23 +257,56 @@ def choose_section(worst, cable, ampacities, design):
     return next((s for s in capable if worst[s] <= cable.max_drop_pct), (capable or usable)[-1])
 
 
+def joined(sections, and_word):
+    """`4, 6 y 10` for the adopted sections, or the single one."""
+    said = [f"{s:g}" for s in sections]
+    return said[0] if len(said) == 1 else f"{', '.join(said[:-1])} {and_word} {said[-1]}"
+
+
+def adopt(strings, worst, cable, ampacities, design):
+    """The strings with their adopted section: one for all (the worst string decides) or each its own (CHG-252)."""
+    if cable.sizing == "per_string":
+        return tuple(replace(s, section_mm2=choose_section(s.drops, cable, ampacities, design)) for s in strings)
+    section = choose_section(worst, cable, ampacities, design)
+    return tuple(replace(s, section_mm2=section) for s in strings)
+
+
+def arranged(site, inverter_x):
+    """The plan with the longer strings of every inverter at the end of its modules farther from the inverters, where
+    their higher voltage keeps the drop of the longer circuit down (CHG-252)."""
+    found, first = [], 1
+    for lengths in site.string_plan:
+        last = first + sum(lengths) - 1
+        near_start = (lambda e: e[0] < e[1])(string_ends(site, inverter_x, first, last))
+        found.append(tuple(sorted(lengths, reverse=not near_start)))
+        first = last + 1
+    return tuple(found)
+
+
 def run(parameters, site):
     cable, module, inverter = parameters.cable, site.module, site.inverter
     inverter_x = parameters.position.ratio_of_length * site.structure_length_m
     bounds = limits(module, inverter)
+    site = replace(site, string_plan=arranged(site, inverter_x))
     strings = build_strings(site, cable, inverter_x, extra_length(site, cable, parameters.position.height_m))
     paired = channels(strings, module)
     worst = {s: max(item.drops[s] for item in strings) for s in cable.sections_mm2}
     rear = 1 + getattr(cable, "bifacial_gain_pct", 0.0) / 100  # bifacial modules carry more current than their STC Isc
     design = module.isc_a * rear * site.current_factor
     found = {s: capacity(cable, site.cable_tables, s) for s in cable.sections_mm2}
-    section = choose_section(worst, cable, {s: c[2] for s, c in found.items()}, design)
-    base, factor, ampacity = found[section]
+    strings = adopt(strings, worst, cable, {s: c[2] for s, c in found.items()}, design)
+    used = tuple(sorted({s.section_mm2 for s in strings}))
+    section, governing = used[-1], used[0]  # the largest is published; the smallest decides the ampacity check
+    base, factor, ampacity = found[governing]
     power = sum(s.kwp for s in strings)
-    loss = sum(s.drops[section] * s.kwp for s in strings) / power
+    loss = sum(s.drops[s.section_mm2] * s.kwp for s in strings) / power
+    drop = max(s.drops[s.section_mm2] for s in strings)
+    boxes = None if cable.bypass is None else bypass_study(cable, strings, module, design, bounds)
+    cable_loss, loss = loss, loss + (boxes.loss_pct if boxes else 0.0)
     reverse = (inverter.strings_per_mppt - 1) * module.isc_a * rear
     return Study(
         bounds, strings, paired, section, worst, design, ampacity, loss, inverter_x, reverse,
         all(bounds.min_full_load <= s.modules <= bounds.maximum for s in strings),
         all(c.imp_a <= inverter.mppt_current_a and c.isc_a <= inverter.mppt_isc_a for c in paired),
-        worst[section] <= cable.max_drop_pct, ampacity >= design, reverse > module.series_fuse_a, base, factor)
+        drop <= cable.max_drop_pct, ampacity >= design, reverse > module.series_fuse_a, base, factor, drop, used,
+        bypass=boxes, cable_loss_pct=cable_loss, plan=site.string_plan)

@@ -533,6 +533,12 @@
         "null"
        ]
       },
+      "drop_temperature_c": {
+       "type": "number"
+      },
+      "bypass": {
+       "type": "object"
+      },
       "bonding_section_mm2": {
        "type": "number"
       },
@@ -565,6 +571,12 @@
        "items": {
         "type": "number"
        }
+      },
+      "sizing": {
+       "type": "string"
+      },
+      "wiring": {
+       "type": "string"
       },
       "temperature_factor": {
        "type": [
@@ -1441,6 +1453,12 @@
           "count": {
            "type": "integer"
           },
+          "dc_section_mm2": {
+           "type": "number"
+          },
+          "per_inverter": {
+           "type": "integer"
+          },
           "diameter_mm": {
            "type": "number"
           }
@@ -1472,6 +1490,18 @@
       },
       "additionalProperties": false
      }
+    },
+    "board": {
+     "type": "object",
+     "properties": {
+      "external": {
+       "type": "boolean"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
     },
     "communications": {
      "type": "object",

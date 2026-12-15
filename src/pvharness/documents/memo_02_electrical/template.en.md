@@ -305,7 +305,7 @@ Figure 9. Voltage drop of the @@AC_SECTION@@ mm² feeder with @@AC_I_MAX@@ A acc
 
 @@AC_FEEDER_COMMENT@@
 
-## Protections in the generation switchboard
+## Protection of the AC circuits
 
 @@AC_BOARD_CONNECTION@@
 
@@ -354,7 +354,7 @@ The protection against indirect contact depends on the earthing arrangement (@@P
 - Module frames and rails bonded to each other and to the earth grid with a copper conductor of at least @@DC_BONDING_SECTION@@ mm², with jumpers across expansion joints.
 @@CLAUSE_AC_EARTH_GRID@@
 @@CLAUSE_AC_EARTH_BONDING@@
-- Type II surge arresters in the generation switchboard.
+- Type II surge arresters in @@AC_GENERATION_BOARD@@.
 
 ### Residual current protection
 
@@ -396,7 +396,7 @@ Figure 11. Use of each verified limit: calculated value against its limit; open 
 
 1. **String routing.** The positive and negative conductors of each string are laid together, so that both terminals are next to each other and the inductive loop area is reduced.
 2. **Inverter location.** @@DC_INVERTER_LOCATION@@, at +@@DC_INVERTER_HEIGHT@@ m above floor level, keeping the ventilation clearances and the installation conditions of its manual.
-3. **Signs.** Indelible signs are placed on the DC switchboard, the generation switchboard and the connection switchboard, warning of the presence of two supply sources and of the need to isolate both before working.
+3. **Signs.** Indelible signs are placed on the DC switchboard, @@AC_GENERATION_BOARD@@ and the connection switchboard, warning of the presence of two supply sources and of the need to isolate both before working.
 4. **Tests before commissioning.** Check of polarity and $V_{oc}$ of each string, measurement of short-circuit current, measurement of insulation resistance (≥ 1 MΩ at @@DC_VDC_MAX@@ V), check of the continuity of the equipotential bonding and of the protective conductors, measurement of the earth electrode resistance and trip test of the residual current devices.
 
 # Results

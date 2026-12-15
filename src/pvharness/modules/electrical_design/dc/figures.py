@@ -1,4 +1,5 @@
 """Figures of the DC design."""
+from pvharness.modules.electrical_design.dc import domain
 from pvharness.shared import diagrams
 
 STRING_COLORS = ("blue", "edge", "teal", "ok")
@@ -62,8 +63,9 @@ def _window(text, context, study, directory):
 
 def _drops(parameters, study, directory):
     plt, colors = diagrams.pyplot(), diagrams.PALETTE
-    text, limit, section = parameters.text["figure"], parameters.cable.max_drop_pct, study.section_mm2
-    values = [s.drops[section] for s in study.strings]
+    text, limit = parameters.text["figure"], parameters.cable.max_drop_pct
+    section = domain.joined(study.sections, parameters.text["and_word"])
+    values = [s.drops[s.section_mm2] for s in study.strings]
     figure, axis = plt.subplots(figsize=(9, 3.8))
     axis.bar([s.id for s in study.strings], values, color=[colors["ok" if v <= limit else "bad"] for v in values])
     axis.axhline(limit, color=colors["bad"], ls="--")
@@ -72,7 +74,7 @@ def _drops(parameters, study, directory):
     for index, value in enumerate(values):
         axis.text(index, value + 0.02, f"{value:.2f}", ha="center", fontsize=8)
     axis.set_ylabel(text["drop"])
-    axis.set_title(text["drop_title"].format(section=f"{section:g}"), color=colors["dark"], weight="bold")
+    axis.set_title(text["drop_title"].format(section=section), color=colors["dark"], weight="bold")
     return diagrams.save(figure, directory, "string_voltage_drop")
 
 

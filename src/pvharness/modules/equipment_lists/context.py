@@ -20,5 +20,6 @@ def build(r):
         breaker=feeder["breaker_a"], main_breaker=feeder["main_breaker_a"], rcd=feeder["rcd_ma"],
         ct_ratio=r.get("ac.ct_ratio"), structure_length=r["structure.geometry"]["length_m"],
         dc_cable_m=round(sum(s["circuit_length_m"] for s in strings), 1),
-        ac_cable_m=r["inverter.units"] * feeder["length_m"])
+        ac_cable_m=r["inverter.units"] * feeder["length_m"],
+        **{f"bypass_{k}": v for k, v in (r.get("dc.bypass") or {}).items()})
     return Design(facts, tuple(strings), feeder["length_m"])
