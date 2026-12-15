@@ -150,3 +150,10 @@ temperature with the NMOT model and a day rise, cold Voc with an irradiance marg
 In >= 1.25 Ib and Ib <= In <= Iz, drop formula, tray fill below 40 %, loss cascade, P50/P75/P90 with the combined
 uncertainty, linear degradation and the grid emission factor. Closed: CHG-236 and CHG-241. Open: CHG-244 to CHG-247.
 
+## FND-029: the reference project against the golden delivery (2026-12-15)
+With the 13 inputs of the owner the harness runs the reference project up to the production (economics left out: no
+money inputs). The methods agree with the golden: specific yield 1473 kWh/kWp against 1452 (105.26 MWh / 72.5 kWp),
+P90/P50 0.923 in both, PR 85.1 % against 83.3 %. The gap is the design data of the project, older than the golden
+design: 60 modules and 37.5 kWp against 72.5 kWp, one 30 kW inverter against two of 60 kW, a 25 mm2 feeder against
+4 x 35 mm2, and a meter the golden does not have (CHG-250). Clauses of the AEA cited in the owner's answer were
+checked against the text: the voltage-drop limits are in 771.13 b) and the overload coordination in 771.19.2.1.

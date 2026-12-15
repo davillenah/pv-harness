@@ -20,8 +20,14 @@ class Presenter:
         self.plan = "; ".join(self._say("inverter_plan", index=i + 1, lengths=" + ".join(str(n) for n in group))
                               for i, group in enumerate(plan))
 
+    def _word(self, key):
+        """The project wording, or the module's own when the project predates the key."""
+        if key in self.text:
+            return self.text[key]
+        return read_json(Path(__file__).parent / f"words.{language.current()}.json")[key]
+
     def _say(self, key, **values):
-        return self.text[key].format(**values)
+        return self._word(key).format(**values)
 
     def _ampacity_sentence(self):
         """The ampacity of the adopted section: from the stored table, or the declared pair of the inputs."""
@@ -34,7 +40,7 @@ class Presenter:
             return sun + self._say("ampacity", minimum=compact(cable.minimum_section_mm2),
                              ampacity=number(cable.ampacity_30c_a, 0), source=cable.ampacity_source, **values)
         return sun + self._say("ampacity_derived", section=compact(study.section_mm2), base=number(study.ampacity_base_a, 0),
-                         method=self.text[f"installation_{cable.installation}"], temp=compact(cable.conductor_temperature_c),
+                         method=self._word(f"installation_{cable.installation}"), temp=compact(cable.conductor_temperature_c),
                          **values)
 
     def _sun_note(self):
