@@ -684,6 +684,9 @@
           "required": [
             "source"
           ]
+        },
+        "cable_losses": {
+          "type": "string"
         }
       },
       "additionalProperties": false,

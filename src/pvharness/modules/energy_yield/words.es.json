@@ -123,5 +123,6 @@
   "low_light": {
     "text": "La pérdida por irradiancia baja se obtiene de la eficiencia relativa del módulo declarada ({points}; {source}). Se ajusta el término de irradiancia del modelo de PVGIS, $\\eta_{{rel}}(S) = 1 + k_1 \\ln S + k_2 (\\ln S)^2$ con $S = G/1000$ (Huld et al., 2011; Driesse y Stein, SAND2020-3877, ec. 14, sin el término de temperatura, que se trata en la pérdida térmica): $k_1$ = {k1}, $k_2$ = {k2} (con un solo punto se ajusta solo $k_1$). La pérdida anual es $1 - \\sum G\\,\\eta_{{rel}}(G) / \\sum G$ sobre la irradiancia horaria del plano en el día medio de cada mes, ponderada por los días del mes: {loss} %. Se descuenta en la cascada.",
     "point": "{eta} % a {g} W/m²"
-  }
+  },
+  "cable_hourly": "Las pérdidas en los conductores de continua y de alterna, calculadas en FV-MC-02 a potencia nominal, se ponderan hora a hora: como varían con el cuadrado de la corriente, la pérdida anual es la nominal multiplicada por $\\sum P^2 / (P_n \\sum P)$ sobre las horas del día medio de cada mes, con la potencia de alterna limitada a la del inversor."
 }

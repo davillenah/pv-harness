@@ -142,12 +142,39 @@ def fixed_losses(parameters, system):
               ("low_light", None if getattr(parameters, "low_light", None) is None else
                low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
               *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "letid", "quality")),
-              ("dc", system.dc_loss_pct))
+              ("dc", _cable(parameters, system, system.dc_loss_pct, "dc")))
     before = tuple((name, value) for name, value in before if value is not None)
-    after = (("inverter", _inverter_loss(parameters, system, before)), ("ac", system.ac_loss_pct),
+    after = (("inverter", _inverter_loss(parameters, system, before)), ("ac", _cable(parameters, system, system.ac_loss_pct, "ac")),
              *((key, getattr(losses, f"{key}_pct", None)) for key in ("unavailability", "auxiliary")),
              ("other", losses.other_pct))
     return before + tuple((name, value) for name, value in after if value is not None)
+
+
+def cable_load_factor(months, profiles, kwp, rated_kw, limit_kw=None):
+    """Σ P² / (P_rated · Σ P) over every hour of the mean day of every month, with P = P_STC · G/1000.
+
+    A cable loss given at rated power falls with the square of the current: over the year it is the rated loss
+    times this factor. On the AC side the power is clipped at the inverter rating, ``limit_kw``.
+    """
+    squares = total = 0.0
+    for month, profile in zip(months, profiles):
+        power = kwp * day_profile(month, profile) / 1000
+        power = power[power > 0]
+        if limit_kw is not None:
+            power = np.minimum(power, limit_kw)
+        squares += month["days"] * float((power ** 2).sum())
+        total += month["days"] * float(power.sum())
+    return squares / (rated_kw * total) if total else 0.0
+
+
+def _cable(parameters, system, rated_pct, side):
+    """The cable loss of one side: at rated power, or weighted hour by hour when the project asks for it."""
+    if rated_pct is None or getattr(parameters, "cable_losses", "rated") != "hourly":
+        return rated_pct
+    profiles = getattr(system, "profiles", None) or (None,) * len(system.months)
+    if side == "dc":
+        return rated_pct * cable_load_factor(system.months, profiles, system.kwp, system.kwp)
+    return rated_pct * cable_load_factor(system.months, profiles, system.kwp, system.ac_kw, system.ac_kw)
 
 
 def _inverter_loss(parameters, system, before):

@@ -5,6 +5,9 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.parameters import ParameterReader
 
 
+CABLE_MODELS = ("rated", "hourly")
+
+
 @dataclass(frozen=True)
 class Losses:
     soiling_pct: float
@@ -111,6 +114,7 @@ class Parameters:
     module_faces_source: str = ""
     inverter_curve: object = None  # InverterCurve; None: one catalogue efficiency at every load
     bifacial: object = None  # Bifacial; only with module_faces bifacial
+    cable_losses: str = "rated"  # "hourly": the cable loss follows the square of the power hour by hour (CHG-262)
 
 
 def _demand(use):
@@ -258,4 +262,12 @@ def parse(raw):
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use), *_load_curves(use)),
         root.text("irradiance_database"), root.section("output_text").data,
         uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root),
-        _inverter_curve(root), _bifacial(root, _faces(root)[0]))
+        _inverter_curve(root), _bifacial(root, _faces(root)[0]), _cable_losses(root))
+
+
+def _cable_losses(root):
+    """How the cable loss of the electrical design, given at rated power, enters the yearly chain."""
+    model = str(root.raw("cable_losses", "rated"))
+    if model not in CABLE_MODELS:
+        raise ParameterError(f"energy-yield.production.cable_losses: one of {', '.join(CABLE_MODELS)}")
+    return model

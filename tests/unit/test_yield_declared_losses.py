@@ -20,6 +20,7 @@ def parsed(**losses):
         raw["losses"].pop(key, None)
     raw["losses"].update(losses)
     raw.pop("inverter_curve", None)  # its own test below
+    raw.pop("cable_losses", None)  # its own test: test_hourly_cable_losses
     return parameters.parse(raw)
 
 

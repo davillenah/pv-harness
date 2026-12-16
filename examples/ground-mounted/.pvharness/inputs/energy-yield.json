@@ -339,6 +339,7 @@
       "rear_shading_pct": 5,
       "rear_mismatch_pct": 2,
       "source": "hoja de datos inventada del ejemplo; sombra y desajuste posteriores adoptados en el ejemplo"
-    }
+    },
+    "cable_losses": "hourly"
   }
 }

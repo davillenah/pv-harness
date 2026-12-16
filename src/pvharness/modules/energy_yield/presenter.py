@@ -147,6 +147,8 @@ def markers(results):
     if "low_light" not in topics:
         opened["OPEN_LOW_LIGHT"] = _low_light(said, results)
     opened["OPEN_DC_ENERGY"] = _dc_energy(said, results)
+    if getattr(results.of("production").parameters, "cable_losses", "rated") == "hourly":
+        opened["OPEN_DC_ENERGY"] = said["cable_hourly"] + " " + opened["OPEN_DC_ENERGY"]
     losses = results.of("production").parameters.losses
     if "lid_quality" not in topics:
         opened["OPEN_LID_QUALITY"] = said["closed"]["lid_quality"].format(

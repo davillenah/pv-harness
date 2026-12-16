@@ -123,5 +123,6 @@
   "low_light": {
     "text": "The low irradiance loss is obtained from the declared relative efficiency of the module ({points}; {source}). The irradiance term of the PVGIS model is fitted, $\\eta_{{rel}}(S) = 1 + k_1 \\ln S + k_2 (\\ln S)^2$ with $S = G/1000$ (Huld et al., 2011; Driesse and Stein, SAND2020-3877, eq. 14, without the temperature term, which the thermal loss covers): $k_1$ = {k1}, $k_2$ = {k2} (with a single point only $k_1$ is fitted). The annual loss is $1 - \\sum G\\,\\eta_{{rel}}(G) / \\sum G$ over the hourly irradiance of the plane on the mean day of every month, weighted by the days of the month: {loss} %. It is deducted in the cascade.",
     "point": "{eta} % at {g} W/m²"
-  }
+  },
+  "cable_hourly": "The losses in the DC and AC conductors, calculated in PV-CR-02 at rated power, are weighted hour by hour: as they vary with the square of the current, the yearly loss is the rated one times $\\sum P^2 / (P_n \\sum P)$ over the hours of the mean day of every month, with the AC power limited to the inverter rating."
 }
