@@ -1,0 +1,30 @@
+{
+ "receptors": [
+  {
+   "name": "Vivienda norte",
+   "kind": "Vivienda",
+   "bearing_deg": 0,
+   "elevation_deg": 1,
+   "source": "relevamiento inventado del ejemplo"
+  },
+  {
+   "name": "Ruta oeste",
+   "kind": "Ruta",
+   "bearing_deg": 270,
+   "elevation_deg": 0.5,
+   "source": "relevamiento inventado del ejemplo"
+  },
+  {
+   "name": "Torre sur",
+   "kind": "Torre de control",
+   "bearing_deg": 180,
+   "elevation_deg": 3,
+   "source": "relevamiento inventado del ejemplo"
+  }
+ ],
+ "beam": {
+  "tolerance_deg": 5,
+  "source": "criterio inventado del ejemplo"
+ },
+ "step_minutes": 5
+}

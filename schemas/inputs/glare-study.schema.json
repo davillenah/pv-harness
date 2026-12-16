@@ -1,0 +1,62 @@
+{
+ "title": "Inputs of glare-study",
+ "type": "object",
+ "properties": {
+  "beam": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "tolerance_deg": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "source",
+    "tolerance_deg"
+   ],
+   "additionalProperties": false
+  },
+  "receptors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "bearing_deg": {
+      "type": "number"
+     },
+     "elevation_deg": {
+      "type": "number"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "bearing_deg",
+     "elevation_deg",
+     "kind",
+     "name",
+     "source"
+    ]
+   }
+  },
+  "step_minutes": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "beam",
+  "receptors",
+  "step_minutes"
+ ],
+ "additionalProperties": false
+}

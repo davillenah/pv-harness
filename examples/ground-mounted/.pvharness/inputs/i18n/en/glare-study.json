@@ -1,0 +1,22 @@
+{
+ "receptors": [
+  {
+   "name": "North dwelling",
+   "kind": "Dwelling",
+   "source": "invented survey of the example"
+  },
+  {
+   "name": "West road",
+   "kind": "Road",
+   "source": "invented survey of the example"
+  },
+  {
+   "name": "South tower",
+   "kind": "Control tower",
+   "source": "invented survey of the example"
+  }
+ ],
+ "beam": {
+  "source": "invented criterion of the example"
+ }
+}

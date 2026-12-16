@@ -1,0 +1,31 @@
+{
+  "id": "glare-study",
+  "version": "1.0.0",
+  "title": "Glint and glare study (FV-MC-18)",
+  "question": "When, and for how long in a year, does the sunlight reflected by the modules reach each receptor around the site?",
+  "entry_point": "pvharness.modules.glare_study.module:GlareStudyModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "05_Sombras_y_Perdidas",
+      "FV-MC-18_Estudio_de_Reflejos"
+    ],
+    "en": [
+      "05_Shading",
+      "PV-CR-18_Glint_and_Glare_Study"
+    ]
+  },
+  "requires": [
+    "site.latitude",
+    "array.tilt",
+    "array.azimuth"
+  ],
+  "publishes": [
+    "glare.minutes"
+  ]
+}

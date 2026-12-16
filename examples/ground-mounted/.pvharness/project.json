@@ -32,7 +32,8 @@
     "handover-register",
     "inspection-test-plan",
     "decommissioning-plan",
-    "carbon-footprint"
+    "carbon-footprint",
+    "glare-study"
   ],
   "publish": {},
   "synthetic_data": true

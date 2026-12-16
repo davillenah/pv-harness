@@ -1,0 +1,34 @@
+{
+ "receptor_headers": [
+  "Receptor",
+  "Tipo",
+  "Rumbo desde el generador [°]",
+  "Elevación aparente [°]",
+  "Fuente"
+ ],
+ "result_headers": [
+  "Receptor",
+  "Minutos por año",
+  "Días por año",
+  "Duración diaria máxima [min]",
+  "Meses",
+  "Horario solar"
+ ],
+ "months": [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic"
+ ],
+ "none": "–",
+ "no_glare": "Ningún receptor recibe el reflejo del generador en el año.",
+ "glare": "Reciben el reflejo del generador: {names}. La aceptación de esa exposición la define la autoridad o el operador de cada receptor."
+}

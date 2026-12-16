@@ -291,3 +291,7 @@ declared 24 h load the module stops and says so.
 ### site-loads-foundations: `geotechnical` (optional)
 
 The geotechnical survey received from the specialist: `report` (its reference), `soil` (description), `source`, and optionally `groundwater_depth_m`, `allowable_bearing_kpa` and `aggressiveness`. It is stated as received, never derived; without it the survey is an open matter. Pull-out tests are the `foundation.zones` and hydrology the `water` section.
+
+## glare-study (FV-MC-18)
+
+`receptors`: a list; each with `name`, `kind`, `bearing_deg` (direction from the array to the receptor, clockwise from north), `elevation_deg` (apparent angle above the horizontal seen from the array) and `source`. `beam`: `tolerance_deg` (half-angle of the reflected beam that counts as reaching a receptor: sun size and surface spread) with its `source`. `step_minutes` (optional, 5 by default). Fixed arrays only; times in solar time.

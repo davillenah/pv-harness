@@ -1,0 +1,34 @@
+{
+ "receptor_headers": [
+  "Receptor",
+  "Kind",
+  "Bearing from the array [°]",
+  "Apparent elevation [°]",
+  "Source"
+ ],
+ "result_headers": [
+  "Receptor",
+  "Minutes a year",
+  "Days a year",
+  "Longest daily duration [min]",
+  "Months",
+  "Solar time"
+ ],
+ "months": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+ ],
+ "none": "–",
+ "no_glare": "No receptor gets the reflection of the array in the year.",
+ "glare": "These receptors get the reflection of the array: {names}. Whether that exposure is acceptable is set by the authority or the operator of each receptor."
+}
