@@ -43,7 +43,10 @@
         "inverter": "Inverter",
         "ac": "AC cables",
         "other": "Other",
-        "clipping": "Inverter clipping"
+        "clipping": "Inverter clipping",
+        "snow": "Snow",
+        "spectral": "Spectral effect",
+        "letid": "Light and elevated temperature induced degradation (LeTID)"
       },
       "loss_headers": [
         "Loss",
@@ -131,7 +134,10 @@
           "inverter": "Inverter",
           "ac": "AC cable",
           "other": "Other",
-          "clipping": "Clipping"
+          "clipping": "Clipping",
+          "snow": "Snow",
+          "spectral": "Spectral",
+          "letid": "LeTID"
         },
         "energy": "Energy [MWh]",
         "monthly_title": "Expected monthly production (P50)",

@@ -105,6 +105,18 @@
             },
             "operation_source": {
               "type": "string"
+            },
+            "letid_pct": {
+              "type": "number"
+            },
+            "snow_pct": {
+              "type": "number"
+            },
+            "spectral_pct": {
+              "type": "number"
+            },
+            "site_source": {
+              "type": "string"
             }
           },
           "additionalProperties": false,
@@ -254,6 +266,15 @@
                     },
                     "bifacial": {
                       "type": "string"
+                    },
+                    "snow": {
+                      "type": "string"
+                    },
+                    "spectral": {
+                      "type": "string"
+                    },
+                    "letid": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -376,6 +397,15 @@
                   "type": "string"
                 },
                 "bifacial": {
+                  "type": "string"
+                },
+                "snow": {
+                  "type": "string"
+                },
+                "spectral": {
+                  "type": "string"
+                },
+                "letid": {
                   "type": "string"
                 }
               },

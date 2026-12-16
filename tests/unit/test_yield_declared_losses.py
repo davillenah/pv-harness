@@ -10,7 +10,8 @@ from pvharness.modules.energy_yield import presenter
 from pvharness.modules.energy_yield.production import domain, parameters
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "ground-mounted" / ".pvharness" / "inputs" / "energy-yield.json"
-OPTIONAL = ("lid_pct", "quality_pct", "unavailability_pct", "auxiliary_pct", "module_source", "operation_source")
+OPTIONAL = ("lid_pct", "quality_pct", "unavailability_pct", "auxiliary_pct", "module_source", "operation_source",
+            "letid_pct", "snow_pct", "spectral_pct", "site_source")
 
 
 def parsed(**losses):
@@ -54,6 +55,30 @@ class DeclaredLossesTest(unittest.TestCase):
         for bad in ({"lid_pct": 1.0}, {"lid_pct": 1.0, "quality_pct": 0.0}, {"unavailability_pct": 1.0, "auxiliary_pct": 0.1}):
             with self.subTest(bad=bad), self.assertRaises(ParameterError):
                 parsed(**bad)
+
+    def test_snow_spectral_and_letid_enter_the_dc_side_of_the_chain(self):
+        p = parsed(**MODULE, letid_pct=0.5, snow_pct=2.0, spectral_pct=-0.5, site_source="snow study")
+        found = dict(domain.fixed_losses(p, SYSTEM))
+        self.assertEqual((found["letid"], found["snow"], found["spectral"]), (0.5, 2.0, -0.5))
+        self.assertTrue({"letid", "snow", "spectral"} <= set(domain.DC_SIDE))
+        said = presenter.read_json(Path(presenter.__file__).parent / "words.en.json")
+        text = presenter._site_and_letid(said, p.losses)
+        self.assertRegex(text, r"LeTID, 0[.,]50 %")
+        self.assertRegex(text, r"snow loss of 2[.,]00 %")
+        self.assertIn("snow study", text)
+
+    def test_snow_spectral_and_letid_need_their_source(self):
+        for bad in ({"letid_pct": 0.5}, {"snow_pct": 1.0}, {"spectral_pct": 0.5}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ParameterError, "source"):
+                parsed(**bad)
+
+    def test_snow_and_letid_are_never_a_gain(self):
+        for bad in ({"snow_pct": -1.0, "site_source": "x"}, {"letid_pct": -0.5, "module_source": "x"}):
+            with self.subTest(bad=bad), self.assertRaises(ParameterError):
+                parsed(**bad)
+
+    def test_nothing_is_said_when_they_are_not_declared(self):
+        self.assertEqual(presenter._site_and_letid({}, parsed().losses), "")
 
 
 if __name__ == "__main__":

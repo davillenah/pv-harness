@@ -103,7 +103,10 @@
         "inverter": "Inversor",
         "ac": "Conductores de alterna",
         "other": "Otras",
-        "clipping": "Recorte del inversor"
+        "clipping": "Recorte del inversor",
+        "snow": "Nieve",
+        "spectral": "Efecto espectral",
+        "letid": "Degradación por luz y temperatura (LeTID)"
       },
       "loss_headers": [
         "Pérdida",
@@ -191,7 +194,10 @@
           "inverter": "Inversor",
           "ac": "Cable CA",
           "other": "Otras",
-          "clipping": "Recorte"
+          "clipping": "Recorte",
+          "snow": "Nieve",
+          "spectral": "Espectral",
+          "letid": "LeTID"
         },
         "energy": "Energía [MWh]",
         "monthly_title": "Producción mensual esperada (P50)",

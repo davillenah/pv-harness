@@ -16,6 +16,10 @@ class Losses:
     auxiliary_pct: object = None  # own consumption of inverters and monitoring
     module_source: str = ""
     operation_source: str = ""
+    letid_pct: object = None  # light and elevated temperature induced degradation, from the module datasheet
+    snow_pct: object = None  # yearly snow loss of the site, from a snow study or a model, with its source
+    spectral_pct: object = None  # spectral mismatch of the site and technology, with its source
+    site_source: str = ""
 
     @property
     def module_declared(self):
@@ -215,9 +219,18 @@ def _losses(losses):
             raise ParameterError(f"energy-yield.production.losses: {pair[0]} and {pair[1]} are declared together")
         if all(given) and not losses.raw(source, ""):
             raise ParameterError(f"energy-yield.production.losses.{source}: required with {pair[0]}")
+    extra = {key: None if losses.raw(key, None) is None else losses.number(key, -5, 30)
+             for key in ("letid_pct", "snow_pct", "spectral_pct")}
+    if extra["letid_pct"] is not None and not losses.raw("module_source", ""):
+        raise ParameterError("energy-yield.production.losses.module_source: required with letid_pct")
+    if (extra["snow_pct"] is not None or extra["spectral_pct"] is not None) and not losses.raw("site_source", ""):
+        raise ParameterError("energy-yield.production.losses.site_source: required with snow_pct or spectral_pct")
+    if extra["letid_pct"] is not None and extra["letid_pct"] < 0 or extra["snow_pct"] is not None and extra["snow_pct"] < 0:
+        raise ParameterError("energy-yield.production.losses: letid_pct and snow_pct are losses, never negative")
     return Losses(losses.number("soiling_pct", 0, 50), losses.number("mismatch_pct", 0, 50),
                   losses.number("other_pct", 0, 50), **optional, module_source=losses.raw("module_source", ""),
-                  operation_source=losses.raw("operation_source", ""))
+                  operation_source=losses.raw("operation_source", ""), **extra,
+                  site_source=losses.raw("site_source", ""))
 
 
 def parse(raw):

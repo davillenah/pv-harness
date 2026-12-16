@@ -17,7 +17,10 @@
       "module_source": "hoja de datos inventada del ejemplo",
       "unavailability_pct": 1.0,
       "auxiliary_pct": 0.2,
-      "operation_source": "valores inventados del ejemplo"
+      "operation_source": "valores inventados del ejemplo",
+      "letid_pct": 0.5,
+      "spectral_pct": 0.4,
+      "site_source": "valores inventados del ejemplo"
     },
     "thermal": {
       "day_temperature_rise_k": 3
@@ -160,7 +163,10 @@
         "unavailability": "Indisponibilidad (cortes y mantenimiento)",
         "auxiliary": "Consumo auxiliar",
         "low_light": "Irradiancia baja",
-        "bifacial": "Ganancia bifacial (cara posterior)"
+        "bifacial": "Ganancia bifacial (cara posterior)",
+        "snow": "Nieve",
+        "spectral": "Efecto espectral",
+        "letid": "Degradación por luz y temperatura (LeTID)"
       },
       "loss_headers": [
         "Pérdida",
@@ -255,7 +261,10 @@
           "unavailability": "Indisponib.",
           "auxiliary": "Auxiliar",
           "low_light": "Baja irrad.",
-          "bifacial": "Bifacial"
+          "bifacial": "Bifacial",
+          "snow": "Nieve",
+          "spectral": "Espectral",
+          "letid": "LeTID"
         },
         "energy": "Energía [MWh]",
         "monthly_title": "Producción mensual esperada (P50)",

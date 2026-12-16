@@ -151,6 +151,9 @@ def markers(results):
     if "lid_quality" not in topics:
         opened["OPEN_LID_QUALITY"] = said["closed"]["lid_quality"].format(
             lid=number(losses.lid_pct), quality=number(losses.quality_pct), source=losses.module_source)
+    extra = _site_and_letid(said, losses)
+    if extra:
+        opened["OPEN_LID_QUALITY"] = f"{opened['OPEN_LID_QUALITY']} {extra}"
     if "availability" not in topics:
         opened["OPEN_AVAILABILITY"] = said["closed"]["availability"].format(
             unavailability=number(losses.unavailability_pct), auxiliary=number(losses.auxiliary_pct),
@@ -167,3 +170,16 @@ def markers(results):
             "MEMO_OPEN_SUMMARY": said["open_summary"].format(
                 count=len(topics), names=", ".join(said["open_names"][t] for t in topics)) if topics
             else said["open_summary_none"], **opened}
+
+
+def _site_and_letid(said, losses):
+    """The LeTID, snow and spectral losses, each said only when declared (CHG-263)."""
+    parts = []
+    if getattr(losses, "letid_pct", None) is not None:
+        parts.append(said["closed"]["letid"].format(letid=number(losses.letid_pct), source=losses.module_source))
+    site = [(key, getattr(losses, f"{key}_pct", None)) for key in ("snow", "spectral")]
+    for key, value in site:
+        if value is not None:
+            parts.append(said["closed"][key].format(value=number(value), source=losses.site_source))
+    return " ".join(parts)
+

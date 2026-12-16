@@ -320,3 +320,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - New module `storage-dispatch` (FV-MC-15, PV-CR-15). Ground-mounted example (100 kWh, 50 kW, 90 %): balance closes (158 254 kWh = 104 276 direct + 35 119 charged + 18 859 exported), losses 10 % of the charge, 316 cycles; self-consumption 65.9 % to 88.1 %. Outputs use the `dispatch.` family, since `storage.` belongs to the off-grid storage module.
 - 1247 tests OK.
+
+## 2026-12-16: snow, spectral and LeTID losses (CHG-263)
+
+- Declared with their source, they enter the DC side of the FV-MC-03 cascade and are said in the memo only when
+  declared. The ground-mounted example declares LeTID 0.5 % and spectral 0.4 %.

@@ -53,7 +53,10 @@
         "unavailability": "Unavailability (outages and maintenance)",
         "auxiliary": "Auxiliary consumption",
         "low_light": "Low irradiance",
-        "bifacial": "Bifacial gain (rear face)"
+        "bifacial": "Bifacial gain (rear face)",
+        "snow": "Snow",
+        "spectral": "Spectral effect",
+        "letid": "Light and elevated temperature induced degradation (LeTID)"
       },
       "loss_headers": [
         "Loss",
@@ -148,7 +151,10 @@
           "unavailability": "Unavailab.",
           "auxiliary": "Auxiliary",
           "low_light": "Low irrad.",
-          "bifacial": "Bifacial"
+          "bifacial": "Bifacial",
+          "snow": "Snow",
+          "spectral": "Spectral",
+          "letid": "LeTID"
         },
         "energy": "Energy [MWh]",
         "monthly_title": "Expected monthly production (P50)",
@@ -174,7 +180,8 @@
     },
     "losses": {
       "module_source": "invented datasheet of the example",
-      "operation_source": "invented values of the example"
+      "operation_source": "invented values of the example",
+      "site_source": "invented values of the example"
     },
     "low_light": {
       "source": "invented datasheet of the example"

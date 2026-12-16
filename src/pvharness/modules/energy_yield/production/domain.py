@@ -136,11 +136,12 @@ def fixed_losses(parameters, system):
     rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
     gain = getattr(system, "bifacial_gain_pct", None)
     rear = () if gain is None else (("bifacial", -gain),)  # a gain: a negative loss of the cascade
-    before = (*rear, *rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+    before = (*rear, *rows, ("soiling", losses.soiling_pct), ("snow", getattr(losses, "snow_pct", None)),
+              ("spectral", getattr(losses, "spectral_pct", None)), ("mismatch", losses.mismatch_pct),
               ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
               ("low_light", None if getattr(parameters, "low_light", None) is None else
                low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
-              *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "quality")),
+              *((key, getattr(losses, f"{key}_pct", None)) for key in ("lid", "letid", "quality")),
               ("dc", system.dc_loss_pct))
     before = tuple((name, value) for name, value in before if value is not None)
     after = (("inverter", _inverter_loss(parameters, system, before)), ("ac", system.ac_loss_pct),
@@ -164,7 +165,8 @@ def _inverter_loss(parameters, system, before):
 # Losses that act before the inverter input, listed first in the chain: E_dc is the energy at the output of the DC
 # field, the value of the cascade after the DC cables.
 # The inverter, the AC cables, unavailability, auxiliary consumption and the other losses of the project act after it.
-DC_SIDE = ("bifacial", "rows", "soiling", "mismatch", "obstacles", "incidence", "low_light", "dc", "lid", "quality")
+DC_SIDE = ("bifacial", "rows", "soiling", "snow", "spectral", "mismatch", "obstacles", "incidence", "low_light", "dc",
+           "lid", "letid", "quality")
 
 
 def low_light_coefficients(points):
