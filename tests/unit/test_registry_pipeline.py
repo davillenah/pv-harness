@@ -36,7 +36,7 @@ class ExecutionOrderTest(unittest.TestCase):
 
 class RegistryTest(unittest.TestCase):
     def test_discovers_builtin_modules(self):
-        self.assertEqual(Registry.discover().ids(), sorted((*MODULES, "battery-circuit", "commissioning", "energy-storage", "ground-wind", "site-loads-foundations", "structural-handover", "surface-planes", "tracker-geometry", "operation-maintenance", "grid-connection", "capacity-test", "storage-dispatch")))  # not on-grid only
+        self.assertEqual(Registry.discover().ids(), sorted((*MODULES, "battery-circuit", "commissioning", "energy-storage", "ground-wind", "site-loads-foundations", "structural-handover", "surface-planes", "tracker-geometry", "operation-maintenance", "grid-connection", "capacity-test", "storage-dispatch", "lender-model")))  # not on-grid only
 
     def test_every_builtin_module_can_be_created(self):
         registry = Registry.discover()

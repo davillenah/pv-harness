@@ -325,3 +325,6 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - Declared with their source, they enter the DC side of the FV-MC-03 cascade and are said in the memo only when
   declared. The ground-mounted example declares LeTID 0.5 % and spectral 0.4 %.
+- Lender model FV-MC-16 (CHG-264): the debt service follows the cash flow of each year so that it meets the P50 and P90
+  coverage targets; the gearing caps the debt. `economic-evaluation` now publishes `economics.money`. The ground-mounted
+  example declares fictitious money and debt terms; its economic memo is evaluated too.

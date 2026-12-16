@@ -1,9 +1,9 @@
 {
   "money": {
-    "capex": null,
-    "opex_annual": null,
-    "tariff": null,
-    "discount_rate": null,
+    "capex": 75000,
+    "opex_annual": 1200,
+    "tariff": 0.08,
+    "discount_rate": 0.08,
     "tariff_escalation": 0.0
   },
   "output_text": {

@@ -266,3 +266,7 @@ efficiency, and is capped at the AC rating. A bifacial rear gain is not included
 mean day of each month (`production.mean_day`, published by the energy yield with the declared 24 h load), charging
 from the PV surplus and discharging into the deficit, until the state of charge at midnight settles. Without a
 declared 24 h load the module stops and says so.
+
+## lender-model (FV-MC-16)
+
+`debt`: `interest_rate` (yearly fraction), `tenor_years`, `target_dscr_p50` and `target_dscr_p90` (minimum coverage of the debt service, the P90 target not above the P50 one), `max_gearing` (largest share of the investment financed) and `source`. The investment, operating cost and tariff come from `economic-evaluation` (`economics.money`); while any is missing the model stays to be defined and blocks the issue of its memo.

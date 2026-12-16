@@ -1,0 +1,42 @@
+{
+ "title": "Inputs of lender-model",
+ "type": "object",
+ "properties": {
+  "debt": {
+   "type": "object",
+   "properties": {
+    "interest_rate": {
+     "type": "number"
+    },
+    "max_gearing": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "target_dscr_p50": {
+     "type": "number"
+    },
+    "target_dscr_p90": {
+     "type": "number"
+    },
+    "tenor_years": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "interest_rate",
+    "max_gearing",
+    "source",
+    "target_dscr_p50",
+    "target_dscr_p90",
+    "tenor_years"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "debt"
+ ],
+ "additionalProperties": false
+}

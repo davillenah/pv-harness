@@ -239,11 +239,16 @@ class GroundDesignBasisTest(unittest.TestCase):
             self.assertNotIn(old, texts["design-basis"])
 
 
+def unknown(data):
+    """The money of the example made unknown, as in a project that has not loaded it yet."""
+    data["money"].update(capex=None, opex_annual=None, tariff=None, discount_rate=None)
+
+
 class EconomicMattersTest(unittest.TestCase):
     def test_undefined_indicators_raise_an_open_matter_naming_what_is_missing(self):
         for code, words in (("en", ("investment cost", "tariff", "discount rate", "left undefined")),
                             ("es", ("costo de inversión", "tarifa", "tasa de descuento", "A definir"))):
-            _, blockers, _ = reports("ground-mounted", code)
+            _, blockers, _ = reports("ground-mounted", code, {"inputs/economic-evaluation.json": unknown})
             text = " ".join(blockers["economic-evaluation"])
             for word in words:
                 self.assertIn(word, text)
@@ -256,7 +261,7 @@ class EconomicMattersTest(unittest.TestCase):
 
     def test_a_single_missing_item_is_the_only_one_named(self):
         def partial(data):
-            data["money"].update(capex=100000, opex_annual=1000, tariff=0.1)
+            data["money"].update(capex=100000, opex_annual=1000, tariff=0.1, discount_rate=None)
         _, blockers, _ = reports("ground-mounted", "en", {"inputs/economic-evaluation.json": partial})
         text = " ".join(blockers["economic-evaluation"])
         self.assertIn("discount rate", text)

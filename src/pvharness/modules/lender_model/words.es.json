@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "Año",
+  "Energía P50 [kWh]",
+  "CFADS P50",
+  "CFADS P90",
+  "Servicio de deuda",
+  "DSCR P50",
+  "DSCR P90"
+ ],
+ "undefined": "A definir",
+ "no_table": "El servicio de deuda año a año queda a definir hasta cargar los datos económicos.",
+ "by_gearing": "limitada por el apalancamiento máximo, por lo que la cobertura supera sus objetivos",
+ "by_coverage": "limitada por los objetivos de cobertura",
+ "conclusion": "La planta admite una deuda de {debt}, {gearing} % de la inversión, {limit}. La cobertura mínima del servicio de deuda es {p90} en el caso P90 y {p50} en el caso P50; el resto de la inversión, {equity}, lo aporta el capital propio. Los términos de la deuda los fija la entidad financiera, que verifica el modelo antes de comprometerla.",
+ "pending": "El modelo de financiamiento queda a definir porque faltan: {missing}.",
+ "pending_conclusion": "La deuda y su cobertura quedan a definir hasta cargar el costo de inversión, el costo de operación y la tarifa en la evaluación económica (FV-MC-10).",
+ "names": {
+  "capex": "costo de inversión",
+  "opex_annual": "costo anual de operación y mantenimiento",
+  "tariff": "tarifa"
+ }
+}

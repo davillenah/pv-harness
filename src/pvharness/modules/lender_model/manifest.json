@@ -1,0 +1,32 @@
+{
+  "id": "lender-model",
+  "version": "1.0.0",
+  "title": "Lender model, debt sized on P90 (FV-MC-16)",
+  "question": "How much debt can the plant carry, and with what coverage of its debt service?",
+  "entry_point": "pvharness.modules.lender_model.module:LenderModelModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "16_Modelo_de_Financiamiento",
+      "FV-MC-16_Modelo_de_Financiamiento"
+    ],
+    "en": [
+      "16_Lender_Model",
+      "PV-CR-16_Lender_Model"
+    ]
+  },
+  "requires": [
+    "production.annual",
+    "production.p90",
+    "production.degradation",
+    "economics.money"
+  ],
+  "publishes": [
+    "lender.debt",
+    "lender.min_dscr"
+  ]
+}

@@ -29,6 +29,7 @@
   ],
   "publishes": [
     "economics.evaluated",
-    "economics.indicators"
+    "economics.indicators",
+    "economics.money"
   ]
 }

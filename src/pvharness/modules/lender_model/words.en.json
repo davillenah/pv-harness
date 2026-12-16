@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "Year",
+  "P50 energy [kWh]",
+  "CFADS P50",
+  "CFADS P90",
+  "Debt service",
+  "DSCR P50",
+  "DSCR P90"
+ ],
+ "undefined": "To be defined",
+ "no_table": "The yearly debt service is to be defined until the economic data are loaded.",
+ "by_gearing": "limited by the largest gearing, so the coverage exceeds its targets",
+ "by_coverage": "limited by the coverage targets",
+ "conclusion": "The plant can carry a debt of {debt}, {gearing} % of the investment, {limit}. The minimum debt service coverage is {p90} in the P90 case and {p50} in the P50 case; the rest of the investment, {equity}, is equity. The lender sets the terms of the debt and checks the model before committing it.",
+ "pending": "The lender model is to be defined because these are missing: {missing}.",
+ "pending_conclusion": "The debt and its coverage are to be defined until the investment cost, the operating cost and the tariff are loaded in the economic evaluation (PV-CR-10).",
+ "names": {
+  "capex": "investment cost",
+  "opex_annual": "annual operation and maintenance cost",
+  "tariff": "tariff"
+ }
+}

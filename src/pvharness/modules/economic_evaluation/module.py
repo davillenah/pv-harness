@@ -43,8 +43,11 @@ class EconomicEvaluationModule(Module):
         if indicators is not None:
             data = dict(npv=indicators.npv, irr=indicators.irr, payback_years=indicators.payback_years,
                         lcoe=indicators.lcoe)
+        money = dict(capex=p.capex, opex_annual=p.opex_annual, tariff=p.tariff, discount_rate=p.discount_rate,
+                     tariff_escalation=p.tariff_escalation)
         return [Output("economics.evaluated", indicators is not None, "-"),
-                Output("economics.indicators", data, "-")]
+                Output("economics.indicators", data, "-"),
+                Output("economics.money", money, "-")]
 
     def markers(self, p, results):
         return Presenter(p, results.plant, results.study).markers()
