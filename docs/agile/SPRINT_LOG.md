@@ -295,3 +295,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 - New module `commissioning` (FV-PM-01, PV-COM-01): test sequence of IEC 62446-1 category 1, expected Voc and Isc per string with tolerance bands and blank measurement columns, insulation test voltage and minimum resistance selected by the system voltage (`dc.voc_cold_max` or a factor of the STC string Voc). Reference conditions, tolerances and the test table are inputs with their source.
 - Ground-mounted example runs it in both languages; checked by hand: S1 670.2 V and 11.14 A at 800 W/m2 and 45 C; 773.6 V selects the 1000 V row.
 - 1225 tests OK.
+
+## 2026-12-15: operation and maintenance manual (CHG-255)
+
+- New module `operation-maintenance` (FV-OM-01, PV-OM-01): operation sequence, preventive maintenance plan with yearly hours, spare parts from the design counts. Checked by hand on the ground-mounted example: 39.5 h a year; 3 modules (2.04 rounded up) and 4 connector pairs (minimum).
+- 1229 tests OK.

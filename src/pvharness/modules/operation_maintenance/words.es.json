@@ -1,0 +1,7 @@
+{
+  "undefined": "a definir",
+  "scope": {"modules": "módulos", "strings": "strings", "inverters": "inversores", "system": "sistema"},
+  "task_headers": ["Grupo", "Tarea", "Alcance", "Intervalo [meses]", "Veces por año", "Horas por año", "Fuente"],
+  "spare_headers": ["Repuesto", "Base", "Cantidad", "Fuente"],
+  "no_spares": "El proyecto no declara repuestos en stock."
+}

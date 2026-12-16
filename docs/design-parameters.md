@@ -227,3 +227,9 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 | `tolerance` | Accepted deviation of the measured Voc and Isc, in percent, and their `source`. |
 | `insulation.basis` | `voc_cold_max` (the highest string Voc at the lowest cell temperature, from FV-MC-02) or `voc_stc` with `factor` times the string Voc at STC: the system voltage that selects the test row. |
 | `insulation.rows` | Test table in rising order: `up_to_v`, `test_voltage_v`, `min_mohm`; and its `source`. No row covering the system voltage blocks the issue. |
+
+## Operation and maintenance manual (`operation-maintenance`, FV-OM-01, CHG-255)
+| Parameter | Meaning |
+|---|---|
+| `tasks[]` | `group`, `task`, `applies_to` (modules, strings, inverters or system), `every_months`, `hours_per_unit` and `source`: the yearly hours are units × 12 / interval × hours. |
+| `spares[]` | `item`, `applies_to`, `percent` of the units, `minimum` and `source`: the quantity is rounded up and never below the minimum. |

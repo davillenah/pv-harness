@@ -1,0 +1,7 @@
+{
+  "undefined": "to be defined",
+  "scope": {"modules": "modules", "strings": "strings", "inverters": "inverters", "system": "system"},
+  "task_headers": ["Group", "Task", "Scope", "Interval [months]", "Times a year", "Hours a year", "Source"],
+  "spare_headers": ["Spare part", "Basis", "Quantity", "Source"],
+  "no_spares": "The project declares no spare parts in stock."
+}

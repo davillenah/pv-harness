@@ -1,0 +1,77 @@
+{
+ "title": "Inputs of operation-maintenance",
+ "type": "object",
+ "properties": {
+  "spares": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "applies_to": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "minimum": {
+      "type": "number"
+     },
+     "percent": {
+      "type": "number"
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "applies_to",
+     "item",
+     "minimum",
+     "percent",
+     "source"
+    ]
+   }
+  },
+  "tasks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "applies_to": {
+      "type": "string"
+     },
+     "every_months": {
+      "type": "number"
+     },
+     "group": {
+      "type": "string"
+     },
+     "hours_per_unit": {
+      "type": "number"
+     },
+     "source": {
+      "type": "string"
+     },
+     "task": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "applies_to",
+     "every_months",
+     "group",
+     "hours_per_unit",
+     "source",
+     "task"
+    ]
+   }
+  }
+ },
+ "required": [
+  "spares",
+  "tasks"
+ ],
+ "additionalProperties": false
+}

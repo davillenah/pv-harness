@@ -1,0 +1,68 @@
+{
+  "tasks": [
+    {
+      "group": "Modules",
+      "task": "Visual inspection of modules and clamps",
+      "applies_to": "modules",
+      "every_months": 6,
+      "hours_per_unit": 0.01,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "group": "Modules",
+      "task": "Module cleaning",
+      "applies_to": "modules",
+      "every_months": 6,
+      "hours_per_unit": 0.05,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "group": "DC",
+      "task": "Voc and Isc measurement of each string, compared with PV-COM-01",
+      "applies_to": "strings",
+      "every_months": 12,
+      "hours_per_unit": 0.25,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "group": "Inverters",
+      "task": "Inspection, filter cleaning and alarm log review",
+      "applies_to": "inverters",
+      "every_months": 6,
+      "hours_per_unit": 1,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "group": "System",
+      "task": "Thermography of boards and connections",
+      "applies_to": "system",
+      "every_months": 12,
+      "hours_per_unit": 4,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "group": "System",
+      "task": "Check of tightening, insulation and earthing",
+      "applies_to": "system",
+      "every_months": 12,
+      "hours_per_unit": 4,
+      "source": "Criterion adopted in this fictitious example"
+    }
+  ],
+  "spares": [
+    {
+      "item": "PV module of the same model",
+      "applies_to": "modules",
+      "percent": 1,
+      "minimum": 2,
+      "source": "Criterion adopted in this fictitious example"
+    },
+    {
+      "item": "Pair of string connectors",
+      "applies_to": "strings",
+      "percent": 25,
+      "minimum": 4,
+      "source": "Criterion adopted in this fictitious example"
+    }
+  ]
+}

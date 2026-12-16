@@ -1,0 +1,36 @@
+{
+  "id": "operation-maintenance",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Operation and maintenance manual (FV-OM-01)",
+  "question": "How is the system operated, what maintenance does it need and how much work and spares a year?",
+  "entry_point": "pvharness.modules.operation_maintenance.module:OperationMaintenanceModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "18_Operacion_y_Mantenimiento",
+      "FV-OM-01_Manual_de_Operacion_y_Mantenimiento"
+    ],
+    "en": [
+      "18_Operation_and_Maintenance",
+      "PV-OM-01_Operation_and_Maintenance_Manual"
+    ]
+  },
+  "requires": [
+    "layout.module_count",
+    "layout.dc_power",
+    "pv_module.datasheet",
+    "inverter.unit",
+    "inverter.units",
+    "dc.strings"
+  ],
+  "publishes": [
+    "maintenance.plan",
+    "maintenance.annual_hours",
+    "maintenance.spares"
+  ]
+}

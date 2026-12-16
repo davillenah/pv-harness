@@ -23,7 +23,8 @@
     "economic-evaluation",
     "equipment-lists",
     "technical-specification",
-    "commissioning"
+    "commissioning",
+    "operation-maintenance"
   ],
   "publish": {},
   "synthetic_data": true
