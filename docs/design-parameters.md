@@ -275,3 +275,11 @@ declared 24 h load the module stops and says so.
 ## handover-register (FV-PM-03)
 
 `certificates`: `modules` and `inverters` (lists of the certificates each must prove, for instance the IEC 61215 and IEC 61730 series for modules and IEC 62109 for inverters) and `source`. `warranty` (optional): `inverter_years` with its `source`; without it the inverter warranty stays to be defined. Module warranties come from the module datasheet. The register lists one row per module, in the order of the strings, and one per inverter, with empty columns for the serial number.
+
+## inspection-test-plan (FV-PM-04)
+
+`activities`: a list; each with `stage`, `activity`, `criterion`, `reference`, `point` (`H` hold, `W` witness, `R` review of records), `applies_to` (`modules`, `strings`, `inverters` or `system`), `record` and `source`. Each activity is repeated over its scope; the hold points are counted per unit.
+
+## decommissioning-plan (FV-OM-02)
+
+`streams`: one for each of `modules`, `inverters` and `cables`, with `destination`, `recovery_pct` and `source`. `cable_kg_per_m` (optional): mass per metre of run for each section as written in the cable list, with `cable_source`; a section without it leaves the cable mass to be defined. Module and inverter weights come from their datasheets.

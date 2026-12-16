@@ -1,0 +1,23 @@
+{
+ "streams": [
+  {
+   "stream": "modules",
+   "destination": "Authorised manager of waste electrical and electronic equipment",
+   "recovery_pct": 85,
+   "source": "invented values of the example"
+  },
+  {
+   "stream": "inverters",
+   "destination": "Authorised manager of waste electrical and electronic equipment",
+   "recovery_pct": 80,
+   "source": "invented values of the example"
+  },
+  {
+   "stream": "cables",
+   "destination": "Metal recycler",
+   "recovery_pct": 95,
+   "source": "invented values of the example"
+  }
+ ],
+ "cable_source": "invented masses of the example"
+}

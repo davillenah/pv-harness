@@ -1,0 +1,62 @@
+{
+ "title": "Inputs of decommissioning-plan",
+ "type": "object",
+ "properties": {
+  "cable_kg_per_m": {
+   "type": "object",
+   "properties": {
+    "16 mm²": {
+     "type": "number"
+    },
+    "35 mm²": {
+     "type": "number"
+    },
+    "6 mm²": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "16 mm²",
+    "35 mm²",
+    "6 mm²"
+   ],
+   "additionalProperties": false
+  },
+  "cable_source": {
+   "type": "string"
+  },
+  "streams": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "destination": {
+      "type": "string"
+     },
+     "recovery_pct": {
+      "type": "number"
+     },
+     "source": {
+      "type": "string"
+     },
+     "stream": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "destination",
+     "recovery_pct",
+     "source",
+     "stream"
+    ]
+   }
+  }
+ },
+ "required": [
+  "cable_kg_per_m",
+  "cable_source",
+  "streams"
+ ],
+ "additionalProperties": false
+}

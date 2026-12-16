@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "No.",
+  "Stage",
+  "Activity",
+  "Acceptance criterion",
+  "Reference",
+  "Point",
+  "Scope",
+  "Record"
+ ],
+ "points": {
+  "H": "Hold (H)",
+  "W": "Witness (W)",
+  "R": "Review of records (R)"
+ },
+ "scope": {
+  "modules": "{n} modules",
+  "strings": "{n} strings",
+  "inverters": "{n} inverters",
+  "system": "Installation"
+ }
+}

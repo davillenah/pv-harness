@@ -1,0 +1,53 @@
+{
+ "title": "Inputs of inspection-test-plan",
+ "type": "object",
+ "properties": {
+  "activities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "activity": {
+      "type": "string"
+     },
+     "applies_to": {
+      "type": "string"
+     },
+     "criterion": {
+      "type": "string"
+     },
+     "point": {
+      "type": "string"
+     },
+     "record": {
+      "type": "string"
+     },
+     "reference": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "stage": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "activity",
+     "applies_to",
+     "criterion",
+     "point",
+     "record",
+     "reference",
+     "source",
+     "stage"
+    ]
+   }
+  }
+ },
+ "required": [
+  "activities"
+ ],
+ "additionalProperties": false
+}

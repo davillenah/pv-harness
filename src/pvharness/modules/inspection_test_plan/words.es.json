@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "N.º",
+  "Etapa",
+  "Actividad",
+  "Criterio de aceptación",
+  "Referencia",
+  "Punto",
+  "Alcance",
+  "Registro"
+ ],
+ "points": {
+  "H": "Espera (H)",
+  "W": "Presencia (W)",
+  "R": "Revisión de registros (R)"
+ },
+ "scope": {
+  "modules": "{n} módulos",
+  "strings": "{n} strings",
+  "inverters": "{n} inversores",
+  "system": "Instalación"
+ }
+}

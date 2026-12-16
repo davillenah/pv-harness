@@ -1,0 +1,35 @@
+{
+  "id": "decommissioning-plan",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Decommissioning plan (FV-OM-02)",
+  "question": "What is removed at the end of the service life, how much does it weigh and where does each material go?",
+  "entry_point": "pvharness.modules.decommissioning_plan.module:DecommissioningPlanModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "18_Operacion_y_Mantenimiento",
+      "FV-OM-02_Plan_de_Desmantelamiento"
+    ],
+    "en": [
+      "18_Operation_and_Maintenance",
+      "PV-OM-02_Decommissioning_Plan"
+    ]
+  },
+  "requires": [
+    "layout.module_count",
+    "pv_module.datasheet",
+    "inverter.unit",
+    "inverter.units",
+    "bom.cables"
+  ],
+  "publishes": [
+    "decommissioning.mass_kg",
+    "decommissioning.recovered_kg"
+  ]
+}

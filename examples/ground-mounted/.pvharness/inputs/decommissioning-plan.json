@@ -1,0 +1,28 @@
+{
+ "streams": [
+  {
+   "stream": "modules",
+   "destination": "Gestor habilitado de residuos de aparatos eléctricos y electrónicos",
+   "recovery_pct": 85,
+   "source": "valores inventados del ejemplo"
+  },
+  {
+   "stream": "inverters",
+   "destination": "Gestor habilitado de residuos de aparatos eléctricos y electrónicos",
+   "recovery_pct": 80,
+   "source": "valores inventados del ejemplo"
+  },
+  {
+   "stream": "cables",
+   "destination": "Recuperador de metales",
+   "recovery_pct": 95,
+   "source": "valores inventados del ejemplo"
+  }
+ ],
+ "cable_kg_per_m": {
+  "6 mm²": 0.075,
+  "16 mm²": 0.18,
+  "35 mm²": 0.36
+ },
+ "cable_source": "masas inventadas del ejemplo"
+}

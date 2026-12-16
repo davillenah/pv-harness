@@ -1,0 +1,64 @@
+{
+ "activities": [
+  {
+   "stage": "Reception",
+   "activity": "Reception of modules: condition, packing and documents",
+   "criterion": "No damage; certificates and warranties complete (PV-COM-03)",
+   "reference": "PV-COM-03",
+   "point": "R",
+   "applies_to": "modules",
+   "record": "Serial number sheet",
+   "source": "Criterion adopted in this fictitious example"
+  },
+  {
+   "stage": "Structure",
+   "activity": "Piling and levelling of the structures",
+   "criterion": "Tolerances of the structural report",
+   "reference": "Structural report",
+   "point": "W",
+   "applies_to": "system",
+   "record": "Erection record",
+   "source": "Criterion adopted in this fictitious example"
+  },
+  {
+   "stage": "DC",
+   "activity": "String connection and polarity",
+   "criterion": "Correct polarity on every string before closing the switch-disconnectors",
+   "reference": "PV-CR-02",
+   "point": "H",
+   "applies_to": "strings",
+   "record": "String record",
+   "source": "Criterion adopted in this fictitious example"
+  },
+  {
+   "stage": "DC",
+   "activity": "Insulation test of every string",
+   "criterion": "As in the table of PV-COM-01",
+   "reference": "PV-COM-01",
+   "point": "W",
+   "applies_to": "strings",
+   "record": "Test record",
+   "source": "Criterion adopted in this fictitious example"
+  },
+  {
+   "stage": "Inverters",
+   "activity": "Erection, connection and protection settings",
+   "criterion": "Settings as in PV-CR-02 and the utility",
+   "reference": "PV-CR-02",
+   "point": "H",
+   "applies_to": "inverters",
+   "record": "Inverter record",
+   "source": "Criterion adopted in this fictitious example"
+  },
+  {
+   "stage": "Earthing",
+   "activity": "Measurement of the earthing resistance",
+   "criterion": "Not above the value of the project",
+   "reference": "PV-CR-02",
+   "point": "W",
+   "applies_to": "system",
+   "record": "Measurement record",
+   "source": "Criterion adopted in this fictitious example"
+  }
+ ]
+}

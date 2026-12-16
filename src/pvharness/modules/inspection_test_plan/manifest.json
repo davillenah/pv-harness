@@ -1,0 +1,33 @@
+{
+  "id": "inspection-test-plan",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Inspection and test plan of the construction (FV-PM-04)",
+  "question": "What is inspected and tested during construction, against which criterion, how often and who must witness it?",
+  "entry_point": "pvharness.modules.inspection_test_plan.module:InspectionTestPlanModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "17_Puesta_en_Marcha",
+      "FV-PM-04_Plan_de_Inspeccion_y_Ensayos"
+    ],
+    "en": [
+      "17_Commissioning",
+      "PV-COM-04_Inspection_and_Test_Plan"
+    ]
+  },
+  "requires": [
+    "layout.module_count",
+    "inverter.units",
+    "dc.strings"
+  ],
+  "publishes": [
+    "itp.activities",
+    "itp.hold_points"
+  ]
+}

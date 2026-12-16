@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "Corriente",
+  "Cantidad",
+  "Masa [kg]",
+  "Destino",
+  "Recuperación [%]",
+  "Masa recuperada [kg]",
+  "Fuente"
+ ],
+ "kinds": {
+  "modules": "Módulos fotovoltaicos",
+  "inverters": "Inversores",
+  "cables": "Cables"
+ },
+ "total": "Total",
+ "undefined": "A definir",
+ "complete": "Todas las masas provienen de las hojas de datos y de los datos declarados.",
+ "incomplete": "La masa total no incluye lo que queda a definir: secciones de cable sin masa por metro declarada ({sections}) o equipos sin peso en su hoja de datos.",
+ "cables_source": "La masa de los cables se calcula con la longitud de cada tendido del listado de materiales y la masa por metro declarada ({source}).",
+ "cables_open": "La masa de los cables queda a definir hasta declarar la masa por metro de cada sección.",
+ "unknown_cables": "secciones de cable sin masa por metro declarada: {sections}."
+}

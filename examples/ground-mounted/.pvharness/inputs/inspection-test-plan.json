@@ -1,0 +1,64 @@
+{
+ "activities": [
+  {
+   "stage": "Recepción",
+   "activity": "Recepción de módulos: estado, embalaje y documentación",
+   "criterion": "Sin daños; certificados y garantías completos (FV-PM-03)",
+   "reference": "FV-PM-03",
+   "point": "R",
+   "applies_to": "modules",
+   "record": "Planilla de números de serie",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  },
+  {
+   "stage": "Estructura",
+   "activity": "Hincado y nivelación de las estructuras",
+   "criterion": "Tolerancias de la memoria estructural",
+   "reference": "Memoria estructural",
+   "point": "W",
+   "applies_to": "system",
+   "record": "Protocolo de montaje",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  },
+  {
+   "stage": "Continua",
+   "activity": "Conexionado de strings y polaridad",
+   "criterion": "Polaridad correcta en cada string antes de cerrar seccionadores",
+   "reference": "FV-MC-02",
+   "point": "H",
+   "applies_to": "strings",
+   "record": "Protocolo de string",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  },
+  {
+   "stage": "Continua",
+   "activity": "Ensayo de aislación de cada string",
+   "criterion": "Según tabla de FV-PM-01",
+   "reference": "FV-PM-01",
+   "point": "W",
+   "applies_to": "strings",
+   "record": "Protocolo de ensayo",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  },
+  {
+   "stage": "Inversores",
+   "activity": "Montaje, conexionado y ajustes de protecciones",
+   "criterion": "Ajustes según FV-MC-02 y la distribuidora",
+   "reference": "FV-MC-02",
+   "point": "H",
+   "applies_to": "inverters",
+   "record": "Protocolo de inversor",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  },
+  {
+   "stage": "Puesta a tierra",
+   "activity": "Medición de la resistencia de puesta a tierra",
+   "criterion": "Menor o igual al valor del proyecto",
+   "reference": "FV-MC-02",
+   "point": "W",
+   "applies_to": "system",
+   "record": "Protocolo de medición",
+   "source": "Criterio adoptado en este ejemplo ficticio"
+  }
+ ]
+}

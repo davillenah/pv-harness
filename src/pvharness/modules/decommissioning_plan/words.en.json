@@ -1,0 +1,23 @@
+{
+ "headers": [
+  "Stream",
+  "Quantity",
+  "Mass [kg]",
+  "Destination",
+  "Recovery [%]",
+  "Mass recovered [kg]",
+  "Source"
+ ],
+ "kinds": {
+  "modules": "PV modules",
+  "inverters": "Inverters",
+  "cables": "Cables"
+ },
+ "total": "Total",
+ "undefined": "To be defined",
+ "complete": "Every mass comes from the datasheets and the declared data.",
+ "incomplete": "The total mass leaves out what is still to be defined: cable sections without a declared mass per metre ({sections}) or equipment without a weight in its datasheet.",
+ "cables_source": "The mass of the cables is calculated with the length of each run of the bill of materials and the declared mass per metre ({source}).",
+ "cables_open": "The mass of the cables is to be defined until the mass per metre of each section is declared.",
+ "unknown_cables": "cable sections without a declared mass per metre: {sections}."
+}

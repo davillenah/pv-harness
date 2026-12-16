@@ -29,7 +29,9 @@
     "commissioning",
     "operation-maintenance",
     "capacity-test",
-    "handover-register"
+    "handover-register",
+    "inspection-test-plan",
+    "decommissioning-plan"
   ],
   "publish": {},
   "synthetic_data": true

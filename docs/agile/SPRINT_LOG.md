@@ -332,3 +332,5 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
   from 0.49 % to 0.29 % and the AC one from 0.55 % to 0.38 %. Without the option nothing changes.
 - Equipment, certificate and warranty register FV-PM-03 (CHG-265): one row per module in the order of its string and
   one per inverter, with the serial number left to fill at reception.
+- Inspection and test plan FV-PM-04 and decommissioning plan FV-OM-02 (CHG-266). In the ground-mounted example 14 hold
+  points; 4,714 kg removed, 85 % recovered.
