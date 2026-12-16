@@ -33,6 +33,7 @@ class System:
     export_limit_kw: object = None  # declared export limit, when the project exports and declares one
     curtailed_pct: object = None  # share of the inverter output an export limit cuts, from the mean-day profiles
     profiles: object = None  # per month, hourly irradiance of the mean day on the plane in W/m2; None: sinusoidal day
+    bifacial_gain_pct: object = None  # energy of the rear face in % of the front, for bifacial modules
 
 
 @dataclass(frozen=True)
@@ -133,7 +134,9 @@ def thermal_loss(month, system, thermal, profile=None):
 def fixed_losses(parameters, system):
     losses = parameters.losses
     rows = () if system.rows_loss_pct is None else (("rows", system.rows_loss_pct),)
-    before = (*rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
+    gain = getattr(system, "bifacial_gain_pct", None)
+    rear = () if gain is None else (("bifacial", -gain),)  # a gain: a negative loss of the cascade
+    before = (*rear, *rows, ("soiling", losses.soiling_pct), ("mismatch", losses.mismatch_pct),
               ("obstacles", system.obstacle_loss_pct), ("incidence", system.incidence_loss_pct),
               ("low_light", None if getattr(parameters, "low_light", None) is None else
                low_light_loss(parameters.low_light, system.months, getattr(system, "profiles", None))),
@@ -161,7 +164,7 @@ def _inverter_loss(parameters, system, before):
 # Losses that act before the inverter input, listed first in the chain: E_dc is the energy at the output of the DC
 # field, the value of the cascade after the DC cables.
 # The inverter, the AC cables, unavailability, auxiliary consumption and the other losses of the project act after it.
-DC_SIDE = ("rows", "soiling", "mismatch", "obstacles", "incidence", "low_light", "dc", "lid", "quality")
+DC_SIDE = ("bifacial", "rows", "soiling", "mismatch", "obstacles", "incidence", "low_light", "dc", "lid", "quality")
 
 
 def low_light_coefficients(points):

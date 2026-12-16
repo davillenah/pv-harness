@@ -305,3 +305,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - New module `grid-connection` (FV-MC-05, PV-CR-05). Ground-mounted example checked by hand: Sk 3.118 MVA, R = X = 0.0363 ohm, rise 0.91 % at the 40 kW export limit, SCR 39. Outputs use the `connection.` family, since `grid.` belongs to the design basis.
 - 1234 tests OK.
+
+## 2026-12-15: bifacial gain (CHG-256)
+
+- First estimate of the rear-face gain in the production (FV-MC-03), with the user's agreement to change production results. Checked by hand on the ground-mounted example: coverage 0.58, gain 6.22 % (about 6.3 % by hand). No golden file changed: they come from the private reference project, which is monofacial and not present here.
+- 1239 tests OK.

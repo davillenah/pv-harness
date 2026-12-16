@@ -98,7 +98,8 @@
   "closed": {
     "lid_quality": "The light-induced degradation ({lid} %) and the loss from the power tolerance of the module ({quality} %), taken from its datasheet ({source}), are deducted in the cascade.",
     "availability": "The operational unavailability from grid outages and maintenance ({unavailability} %) and the own consumption of the inverters and the monitoring ({auxiliary} %), declared by the project ({source}), are deducted in the cascade.",
-    "bifacial": "The module is monofacial ({source}): its back face is opaque and there is no bifacial gain to consider."
+    "bifacial": "The module is monofacial ({source}): its back face is opaque and there is no bifacial gain to consider.",
+    "bifacial_gain": "The module is bifacial: the production includes a rear-face gain of {gain} %, with a bifaciality of {bifaciality} %, {shading} % of structure shading on the rear face and {mismatch} % of mismatch ({source}). The rear irradiation is a first estimate with view factors: the ground reflects the global irradiation with the albedo, the part shaded by the rows is removed with the ground coverage ratio and the sky gives its diffuse component. A detailed model must confirm it before the production is committed."
   },
   "wind": {
     "text": "The monthly mean wind speed at the site ({source}) is reported as climate data; the thermal model of the equipment and production reports does not use it as a variable.",

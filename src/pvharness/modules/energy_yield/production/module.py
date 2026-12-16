@@ -1,5 +1,5 @@
 """Plugin facade of the final sizing and energy production."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pvharness.contracts.envelope import Output
 from pvharness.core import language
@@ -7,7 +7,7 @@ from pvharness.core.errors import ParameterError
 from pvharness.core.module import Module
 from pvharness.modules.energy_yield.production import domain, figures, parameters, record, wording
 from pvharness.modules.energy_yield.production.presenter import Presenter
-from pvharness.shared import hourly
+from pvharness.shared import bifacial, hourly
 
 MESSAGES = {
     "es": "La variabilidad interanual de la irradiancia no tiene fuente declarada: el P90 no debe usarse sin justificarla.",
@@ -57,6 +57,19 @@ def _profiles(r, months):
     return tuple(found)
 
 
+def bifacial_gain(p, r, months):
+    """Rear-face gain in % of the front energy, or None when the module is not declared bifacial with its data."""
+    if p.bifacial is None:
+        return None
+    weights = [m["days"] for m in months]
+    ghi, diffuse, front = (sum(m[key] * d for m, d in zip(months, weights)) for key in ("H", "Hd", "HT"))
+    coverage = bifacial.ground_coverage(r.get("layout.rows"), r.get("layout.row_pitch"),
+                                        r.get("layout.projected_width") or 0, r["array.tilt"])
+    rear = bifacial.rear_irradiation(ghi, diffuse, r["array.albedo"], r["array.tilt"], coverage)
+    b = p.bifacial
+    return bifacial.gain_pct(rear, front, b.bifaciality_pct, b.rear_shading_pct, b.rear_mismatch_pct)
+
+
 def gather(r):
     # a loss that no study evaluated gets no row: the report says so and stays open
     unknown = r.get("shading.obstacle_basis") == "not-evaluated" or "shading.obstacle_loss" not in r
@@ -90,6 +103,9 @@ class SizingProductionModule(Module):
 
     def compute(self, p, requirements):
         context = gather(requirements)
+        gain = bifacial_gain(p, requirements, context.system.months)
+        if gain is not None:
+            context = Context(replace(context.system, bifacial_gain_pct=gain), context.requirements)
         if context.system.rows_loss_pct is not None and "rows" not in p.text["loss_labels"]:
             raise ParameterError("energy-yield.production.output_text.loss_labels.rows: required when rows shade each other")
         for where, labels in (("loss_labels", p.text["loss_labels"]), ("figure.short", p.text["figure"]["short"])):

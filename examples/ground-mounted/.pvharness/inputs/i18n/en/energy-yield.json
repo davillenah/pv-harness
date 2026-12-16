@@ -52,7 +52,8 @@
         "quality": "Module power tolerance",
         "unavailability": "Unavailability (outages and maintenance)",
         "auxiliary": "Auxiliary consumption",
-        "low_light": "Low irradiance"
+        "low_light": "Low irradiance",
+        "bifacial": "Bifacial gain (rear face)"
       },
       "loss_headers": [
         "Loss",
@@ -146,7 +147,8 @@
           "quality": "Tolerance",
           "unavailability": "Unavailab.",
           "auxiliary": "Auxiliary",
-          "low_light": "Low irrad."
+          "low_light": "Low irrad.",
+          "bifacial": "Bifacial"
         },
         "energy": "Energy [MWh]",
         "monthly_title": "Expected monthly production (P50)",
@@ -183,6 +185,9 @@
     "module_faces_source": "invented datasheet of the example",
     "use": {
       "demand_source": "invented consumptions of the example"
+    },
+    "bifacial": {
+      "source": "invented datasheet of the example; rear shading and mismatch adopted in the example"
     }
   }
 }

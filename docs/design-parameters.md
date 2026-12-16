@@ -242,3 +242,10 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 | `limits` | `voltage_rise_pct`, optional `min_short_circuit_ratio`, and their `source`. |
 
 The export power is the inverter rated power, or the export limit of `grid.profile` when it is lower.
+
+## Bifacial gain (`energy-yield.production.bifacial`, CHG-256)
+With `module_faces` `bifacial`, the section `bifacial` gives `bifaciality_pct` (module datasheet), `rear_shading_pct`
+and `rear_mismatch_pct`, and their `source`. The rear irradiation is a first estimate with view factors
+(`shared/bifacial.py`): albedo times the global irradiation seen with (1 + cos b) / 2 and reduced by the ground
+coverage ratio of the rows, plus the sky diffuse with (1 - cos b) / 2. The gain enters the loss cascade on the DC
+side as a negative loss with the label `bifacial`. Without the section the gain stays an open matter.

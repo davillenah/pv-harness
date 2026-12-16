@@ -30,7 +30,10 @@
     "planes.monthly_ratio",
     "shading.incidence_loss",
     "site.longitude",
-    "solar.summary"
+    "solar.summary",
+    "layout.rows",
+    "layout.row_pitch",
+    "layout.projected_width"
   ],
   "may_omit": [
     "energy.curtailed",

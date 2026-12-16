@@ -24,8 +24,19 @@ def open_topics(results):
     closed = {"co2": p.emissions is not None, "lid_quality": p.losses.module_declared,
               "availability": p.losses.operation_declared,
               "wind": bool(months) and all(m.get("wind") is not None for m in months),
-              "low_light": p.low_light is not None, "bifacial": p.module_faces == "monofacial"}
+              "low_light": p.low_light is not None, "bifacial": p.module_faces == "monofacial" or getattr(p, "bifacial", None) is not None}
     return tuple(t for t in OPEN if not closed.get(t, False))
+
+
+def _bifacial(said, results):
+    production = results.of("production")
+    p = production.parameters
+    if p.bifacial is None:
+        return said["closed"]["bifacial"].format(source=p.module_faces_source)
+    b = p.bifacial
+    return said["closed"]["bifacial_gain"].format(
+        gain=number(production.results.context.system.bifacial_gain_pct), bifaciality=number(b.bifaciality_pct, 0),
+        shading=number(b.rear_shading_pct, 1), mismatch=number(b.rear_mismatch_pct, 1), source=b.source)
 
 
 def open_matters(results):
@@ -132,7 +143,7 @@ def markers(results):
     if "wind" not in topics:
         opened["OPEN_WIND"] = _wind(said, results)
     if "bifacial" not in topics:
-        opened["OPEN_BIFACIAL"] = said["closed"]["bifacial"].format(source=results.of("production").parameters.module_faces_source)
+        opened["OPEN_BIFACIAL"] = _bifacial(said, results)
     if "low_light" not in topics:
         opened["OPEN_LOW_LIGHT"] = _low_light(said, results)
     opened["OPEN_DC_ENERGY"] = _dc_energy(said, results)

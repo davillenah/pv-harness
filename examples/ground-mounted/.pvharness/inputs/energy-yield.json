@@ -159,7 +159,8 @@
         "quality": "Tolerancia de potencia del módulo",
         "unavailability": "Indisponibilidad (cortes y mantenimiento)",
         "auxiliary": "Consumo auxiliar",
-        "low_light": "Irradiancia baja"
+        "low_light": "Irradiancia baja",
+        "bifacial": "Ganancia bifacial (cara posterior)"
       },
       "loss_headers": [
         "Pérdida",
@@ -253,7 +254,8 @@
           "quality": "Tolerancia",
           "unavailability": "Indisponib.",
           "auxiliary": "Auxiliar",
-          "low_light": "Baja irrad."
+          "low_light": "Baja irrad.",
+          "bifacial": "Bifacial"
         },
         "energy": "Energía [MWh]",
         "monthly_title": "Producción mensual esperada (P50)",
@@ -321,7 +323,13 @@
       ],
       "source": "hoja de datos inventada del ejemplo"
     },
-    "module_faces": "monofacial",
-    "module_faces_source": "hoja de datos inventada del ejemplo"
+    "module_faces": "bifacial",
+    "module_faces_source": "hoja de datos inventada del ejemplo",
+    "bifacial": {
+      "bifaciality_pct": 70,
+      "rear_shading_pct": 5,
+      "rear_mismatch_pct": 2,
+      "source": "hoja de datos inventada del ejemplo; sombra y desajuste posteriores adoptados en el ejemplo"
+    }
   }
 }

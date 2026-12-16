@@ -27,6 +27,15 @@ class Losses:
 
 
 @dataclass(frozen=True)
+class Bifacial:
+    """Rear face of a bifacial module: its bifaciality and the declared rear losses."""
+    bifaciality_pct: float
+    rear_shading_pct: float
+    rear_mismatch_pct: float
+    source: str
+
+
+@dataclass(frozen=True)
 class Thermal:
     day_temperature_rise_k: float
     operating_irradiance_factor: float
@@ -97,6 +106,7 @@ class Parameters:
     module_faces: str = ""  # "monofacial" closes the bifacial gain; "bifacial" or empty keeps it open
     module_faces_source: str = ""
     inverter_curve: object = None  # InverterCurve; None: one catalogue efficiency at every load
+    bifacial: object = None  # Bifacial; only with module_faces bifacial
 
 
 def _demand(use):
@@ -132,6 +142,19 @@ def _faces(root):
     if faces and not source.strip():
         raise ParameterError("energy-yield.production.module_faces: give its module_faces_source")
     return faces, source
+
+
+def _bifacial(root, faces):
+    present = root.raw("bifacial", None) is not None
+    if faces != "bifacial":
+        if present:
+            raise ParameterError("energy-yield.production.bifacial: only for module_faces bifacial")
+        return None
+    if not present:
+        return None  # the gain stays open until the rear face is declared
+    reader = root.section("bifacial")
+    return Bifacial(reader.number("bifaciality_pct", 1, 100), reader.number("rear_shading_pct", 0, 50),
+                    reader.number("rear_mismatch_pct", 0, 20), _source(reader, "bifacial"))
 
 
 def _source(reader, section):
@@ -222,4 +245,4 @@ def parse(raw):
         Use(use.series("windows_h"), use.series("usage_hours"), use.series("pr_offsets"), _demand(use), *_load_curves(use)),
         root.text("irradiance_database"), root.section("output_text").data,
         uncertainty.text("variability_source", ""), _emissions(root), _low_light(root), *_faces(root),
-        _inverter_curve(root))
+        _inverter_curve(root), _bifacial(root, _faces(root)[0]))

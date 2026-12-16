@@ -251,6 +251,9 @@
                     },
                     "low_light": {
                       "type": "string"
+                    },
+                    "bifacial": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -370,6 +373,9 @@
                   "type": "string"
                 },
                 "low_light": {
+                  "type": "string"
+                },
+                "bifacial": {
                   "type": "string"
                 }
               },
@@ -627,6 +633,27 @@
             }
           },
           "additionalProperties": false
+        },
+        "bifacial": {
+          "type": "object",
+          "properties": {
+            "bifaciality_pct": {
+              "type": "number"
+            },
+            "rear_shading_pct": {
+              "type": "number"
+            },
+            "rear_mismatch_pct": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source"
+          ]
         }
       },
       "additionalProperties": false,
