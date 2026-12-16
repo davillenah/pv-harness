@@ -46,7 +46,10 @@
   },
   "stow_direction": {
    "type": "string",
-   "enum": ["east", "west"]
+   "enum": [
+    "east",
+    "west"
+   ]
   },
   "tracker_gap_m": {
    "type": "number"
@@ -74,6 +77,54 @@
   },
   "operating_wind_limit_m_s": {
    "type": "number"
+  },
+  "terrain": {
+   "type": "object",
+   "properties": {
+    "blocks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "trackers": {
+        "type": "integer"
+       },
+       "axis_slope_pct": {
+        "type": "number"
+       },
+       "cross_slope_deg": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "axis_slope_pct",
+       "cross_slope_deg",
+       "name",
+       "trackers"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "max_axis_slope_pct": {
+     "type": "number"
+    },
+    "max_cross_slope_deg": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "blocks",
+    "max_axis_slope_pct",
+    "max_cross_slope_deg",
+    "source"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

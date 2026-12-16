@@ -49,5 +49,6 @@
     "below": "The design speed does not exceed the declared stow rating; this compares data and is not a structural check.",
     "above": "The design speed exceeds the declared stow rating: the tracker manufacturer must resolve it."
   },
-  "dash": "–"
+  "dash": "–",
+  "terrain": {"title": "Blocks that follow the ground", "intro": "Each block of trackers follows the slope of its ground: the axis takes the slope along it and the backtracking is calculated with the cross slope of each block, on the winter solstice. The manufacturer admits up to {axis} % along the axis and {cross}° across it ({source}).", "headers": ["Block", "Trackers", "Axis slope [%]", "Axis tilt [°]", "Cross slope [°]", "Within the admissible", "Hours with backtracking", "Largest shade [%]"], "pass": "Every block stays within the slopes the tracker admits.", "fail": "These blocks exceed the slopes the tracker admits: {names}. They need levelling of the ground or a tracker that admits them."}
 }

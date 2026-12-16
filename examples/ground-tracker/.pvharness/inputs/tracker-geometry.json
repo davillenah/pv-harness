@@ -32,5 +32,6 @@
   "cross_axis_slope_deg": 0,
   "design_wind_speed_m_s": 30,
   "stow_rated_wind_speed_m_s": 35,
-  "operating_wind_limit_m_s": 18
+  "operating_wind_limit_m_s": 18,
+  "terrain": {"blocks": [{"name": "Bloque A", "trackers": 4, "axis_slope_pct": 3, "cross_slope_deg": 2}, {"name": "Bloque B", "trackers": 3, "axis_slope_pct": -6, "cross_slope_deg": -4}, {"name": "Bloque C", "trackers": 2, "axis_slope_pct": 12, "cross_slope_deg": 1}], "max_axis_slope_pct": 10, "max_cross_slope_deg": 5, "source": "hoja de datos inventada del seguidor del ejemplo"}
 }

@@ -49,5 +49,6 @@
     "below": "La velocidad de diseño no supera la nominal de protección declarada; es una comparación de datos, no una verificación estructural.",
     "above": "La velocidad de diseño supera la nominal de protección declarada: el fabricante del seguidor debe resolverlo."
   },
-  "dash": "–"
+  "dash": "–",
+  "terrain": {"title": "Bloques que siguen el terreno", "intro": "Cada bloque de seguidores sigue la pendiente de su terreno: el eje toma la pendiente a lo largo y el retroceso se calcula con la pendiente transversal de cada bloque, en el solsticio de invierno. El fabricante admite hasta {axis} % a lo largo del eje y {cross}° transversal ({source}).", "headers": ["Bloque", "Seguidores", "Pendiente del eje [%]", "Inclinación del eje [°]", "Pendiente transversal [°]", "Dentro de lo admitido", "Horas con retroceso", "Sombra máxima [%]"], "pass": "Todos los bloques quedan dentro de las pendientes que admite el seguidor.", "fail": "Superan las pendientes que admite el seguidor: {names}. Esos bloques requieren nivelación del terreno o un seguidor que las admita."}
 }

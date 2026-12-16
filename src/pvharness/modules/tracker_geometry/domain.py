@@ -114,6 +114,35 @@ def day_rotations(latitude_deg, declination_deg, tracking, hours):
     return [item for item in found if item is not None]
 
 
+@dataclass(frozen=True)
+class BlockResult:
+    name: str
+    trackers: int
+    axis_slope_pct: float
+    axis_tilt_deg: float
+    cross_slope_deg: float
+    axis_ok: bool
+    cross_ok: bool
+    backtracked_hours: int  # hours of the winter design day with backtracking
+    max_shaded_pct: float  # largest share of a row in shade on the winter design day
+
+
+def terrain_blocks(terrain, tracking, latitude_deg, hours):
+    """Each block follows its ground: the axis takes the slope along it and the backtracking the slope across it."""
+    winter = day_declination("winter", latitude_deg)
+    found = []
+    for b in terrain.blocks:
+        tilt = math.degrees(math.atan(abs(b.axis_slope_pct) / 100))
+        own = Tracking(tracking.axis_azimuth_deg if b.axis_slope_pct >= 0 else (tracking.axis_azimuth_deg + 180) % 360,
+                       tracking.max_rotation_deg, tracking.backtracking, tracking.gcr, tilt, b.cross_slope_deg)
+        day = day_rotations(latitude_deg, winter, own, hours)
+        found.append(BlockResult(b.name, b.trackers, b.axis_slope_pct, tilt, b.cross_slope_deg,
+                                 abs(b.axis_slope_pct) <= terrain.max_axis_slope_pct + 1e-9,
+                                 abs(b.cross_slope_deg) <= terrain.max_cross_slope_deg + 1e-9,
+                                 sum(1 for r in day if r.backtracked), max((r.shaded_pct for r in day), default=0.0)))
+    return tuple(found)
+
+
 def day_declination(day, latitude_deg):
     southern = latitude_deg < 0
     return {"equinox": 0.0,

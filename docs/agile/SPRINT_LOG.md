@@ -339,3 +339,5 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 - Geotechnical survey received as a data block of the loads and foundations study (CHG-271).
 - Glint and glare study FV-MC-18 (CHG-267): in the ground-mounted example only the west road gets the reflection,
   690 minutes a year at sunrise around the equinoxes.
+- Trackers that follow the ground (CHG-270): blocks with their own slopes, checked against the admissible ones, in
+  the ground-tracker example.

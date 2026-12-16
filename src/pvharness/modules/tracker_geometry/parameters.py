@@ -35,6 +35,38 @@ class Parameters:
     hours: tuple
     text: dict
     stow_direction: object = None  # "east" or "west": declared by the project, with the stow angle it belongs to
+    terrain: object = None  # Terrain: blocks of trackers that follow the ground, or None on flat ground
+
+
+@dataclass(frozen=True)
+class Block:
+    name: str
+    trackers: int
+    axis_slope_pct: float  # slope of the ground along the axis, positive uphill towards the axis azimuth
+    cross_slope_deg: float  # slope of the ground across the axis
+
+
+@dataclass(frozen=True)
+class Terrain:
+    blocks: tuple
+    max_axis_slope_pct: float  # what the tracker admits, declared by its manufacturer
+    max_cross_slope_deg: float
+    source: str
+
+
+def _terrain(root):
+    if root.raw("terrain", None) is None:
+        return None
+    reader = root.section("terrain")
+    blocks = tuple(Block(b.text("name"), b.integer("trackers", 1), b.number("axis_slope_pct", -50, 50),
+                         b.number("cross_slope_deg", -20, 20)) for b in reader.items("blocks"))
+    if not blocks or len({b.name for b in blocks}) != len(blocks):
+        raise ParameterError("tracker-geometry.terrain.blocks: at least one block, each with its own name")
+    source = str(reader.raw("source", "")).strip()
+    if not source:
+        raise ParameterError("tracker-geometry.terrain.source: say where the admissible slopes come from")
+    return Terrain(blocks, reader.number("max_axis_slope_pct", 0, 50), reader.number("max_cross_slope_deg", 0, 20),
+                   source)
 
 
 def _hours(reader):
@@ -88,4 +120,4 @@ def parse(raw):
         root.number("axis_tilt_deg", 0, 30, default=0.0), root.number("cross_axis_slope_deg", -20, 20, default=0.0),
         _optional(root, "design_wind_speed_m_s"), _optional(root, "stow_rated_wind_speed_m_s"),
         _optional(root, "operating_wind_limit_m_s"), _hours(root), root.raw("output_text", {}),
-        _stow_direction(root, stow, root.number("axis_azimuth_deg", 0, 360) % 360))
+        _stow_direction(root, stow, root.number("axis_azimuth_deg", 0, 360) % 360), _terrain(root))

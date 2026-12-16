@@ -295,3 +295,7 @@ The geotechnical survey received from the specialist: `report` (its reference), 
 ## glare-study (FV-MC-18)
 
 `receptors`: a list; each with `name`, `kind`, `bearing_deg` (direction from the array to the receptor, clockwise from north), `elevation_deg` (apparent angle above the horizontal seen from the array) and `source`. `beam`: `tolerance_deg` (half-angle of the reflected beam that counts as reaching a receptor: sun size and surface spread) with its `source`. `step_minutes` (optional, 5 by default). Fixed arrays only; times in solar time.
+
+### tracker-geometry: `terrain` (optional)
+
+Blocks of trackers that follow the ground: `blocks` (each with `name`, `trackers`, `axis_slope_pct` along the axis, positive uphill towards the axis azimuth, and `cross_slope_deg`), with `max_axis_slope_pct`, `max_cross_slope_deg` and the `source` of those admissible slopes (the tracker manufacturer). Each block is checked against them and its backtracking is calculated with its own axis tilt and cross slope on the winter solstice.

@@ -24,6 +24,7 @@ class Results:
     base_daily: tuple = ()  # kWh/m2 per day on the reference plane, month by month
     tracker_daily: tuple = ()  # the same on the tracker
     days_per_month: tuple = ()
+    blocks: object = None  # results of the terrain blocks, or None on flat ground
 
 
 def angle(value, digits=1):
@@ -60,8 +61,9 @@ class TrackerGeometryModule(Module):
                                      p.backtracking, p.cross_axis_slope_deg)
         base = tuple(hourly.daily_irradiation(month, plane) for month in months)
         moving = tuple(hourly.daily_irradiation(month, plane, orient) for month in months)
+        blocks = None if p.terrain is None else domain.terrain_blocks(p.terrain, tracking, latitude, p.hours)
         return Results(latitude, size, orientation, placed, tracking, days, base, moving,
-                       tuple(month["days"] for month in months))
+                       tuple(month["days"] for month in months), blocks)
 
     def outputs(self, p, results):
         f = results.field
@@ -80,6 +82,22 @@ class TrackerGeometryModule(Module):
                                             row_bearing_deg=p.axis_azimuth_deg, user_defined=False), "-"),
                 Output("planes.loss", (1 - self._yearly(results.tracker_daily, results) / self._yearly(results.base_daily, results)) * 100, "%"),
                 Output("planes.monthly_ratio", [m / b for m, b in zip(results.tracker_daily, results.base_daily)], "-")]
+
+    @staticmethod
+    def _terrain(p, w, results):
+        """Blocks that follow the ground, after the rotation table: their slopes against the admissible ones."""
+        if results.blocks is None:
+            return ""
+        t = w["terrain"]
+        rows = [table_row(b.name, str(b.trackers), number(b.axis_slope_pct, 1), number(b.axis_tilt_deg, 1),
+                          number(b.cross_slope_deg, 1), w["yes"] if b.axis_ok and b.cross_ok else w["no"],
+                          str(b.backtracked_hours), number(b.max_shaded_pct, 1)) for b in results.blocks]
+        failing = [b.name for b in results.blocks if not (b.axis_ok and b.cross_ok)]
+        verdict = t["fail"].format(names=", ".join(failing)) if failing else t["pass"]
+        intro = t["intro"].format(axis=number(p.terrain.max_axis_slope_pct, 1),
+                                  cross=number(p.terrain.max_cross_slope_deg, 1), source=p.terrain.source)
+        return "\n\n" + "\n".join([f"## {t['title']}", "", intro, "", "| " + " | ".join(t["headers"]) + " |",
+                                    "|---|---:|---:|---:|---:|---|---:|---:|", *rows, "", verdict])
 
     @staticmethod
     def _yearly(daily, results):
@@ -104,7 +122,7 @@ class TrackerGeometryModule(Module):
             "MODULES_PER_ROW": str(f.modules_per_row), "MODULES_PER_TRACKER": str(f.modules_per_tracker),
             "TRACKERS_PER_LINE": str(f.trackers_per_line), "LINES": str(f.lines), "MODULE_COUNT": str(f.count),
             "DC_POWER": number(f.kwp), "MODULE_POWER": number(results.size.power_w, 0),
-            "ROWS_ROTATION": "\n".join(rows), "ROWS_IRRADIATION": self._irradiation_rows(w, results),
+            "ROWS_ROTATION": "\n".join(rows) + self._terrain(p, w, results), "ROWS_IRRADIATION": self._irradiation_rows(w, results),
             "AXIS_TILT": compact(p.axis_tilt_deg), "CROSS_SLOPE": compact(p.cross_axis_slope_deg),
             "GAIN_PCT": number((self._yearly(results.tracker_daily, results) / self._yearly(results.base_daily, results) - 1) * 100, 1),
             "WIND_CLAUSE": self._wind(p, w),
