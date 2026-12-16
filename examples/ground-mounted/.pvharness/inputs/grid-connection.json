@@ -1,0 +1,15 @@
+{
+  "network": {
+    "short_circuit_ka": 4.5,
+    "x_over_r": 1.0,
+    "source": "Valor inventado del ejemplo"
+  },
+  "operation": {
+    "power_factor": 1.0,
+    "reactive_mode": "absorbing"
+  },
+  "limits": {
+    "voltage_rise_pct": 3.0,
+    "source": "Criterio adoptado en este ejemplo ficticio"
+  }
+}

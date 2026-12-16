@@ -1,0 +1,31 @@
+{
+  "id": "grid-connection",
+  "version": "1.0.0",
+  "title": "Grid connection study (FV-MC-05)",
+  "question": "Is the network at the point of connection strong enough, and how much does the export raise its voltage?",
+  "entry_point": "pvharness.modules.grid_connection.module:GridConnectionModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "11_Conexion_a_la_Red",
+      "FV-MC-05_Estudio_de_Conexion_a_la_Red"
+    ],
+    "en": [
+      "11_Grid_Connection",
+      "PV-CR-05_Grid_Connection_Study"
+    ]
+  },
+  "requires": [
+    "grid.profile",
+    "inverter.ac_power"
+  ],
+  "publishes": [
+    "connection.short_circuit_mva",
+    "connection.short_circuit_ratio",
+    "connection.voltage_rise_pct"
+  ]
+}

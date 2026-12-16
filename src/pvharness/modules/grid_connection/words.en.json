@@ -1,0 +1,11 @@
+{
+  "export_limited": "the authorised export power",
+  "export_full": "the rated power of the inverters, with no export limit",
+  "mode": {"absorbing": "absorbing reactive power (inductive)", "injecting": "injecting reactive power (capacitive)"},
+  "no_minimum": "not set",
+  "rise_ok": "The voltage rise of {rise} % does not exceed the limit of {limit} %.",
+  "rise_fails": "The voltage rise of {rise} % exceeds the limit of {limit} %: the export must be reduced, the power factor changed or the connection reinforced.",
+  "ratio_ok": "The short-circuit ratio of {ratio} reaches the minimum of {limit}.",
+  "ratio_fails": "The short-circuit ratio of {ratio} does not reach the minimum of {limit}: the network is weak for this power and the utility must be consulted.",
+  "ratio_free": "The short-circuit ratio is {ratio}; the project sets no minimum."
+}

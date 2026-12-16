@@ -300,3 +300,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - New module `operation-maintenance` (FV-OM-01, PV-OM-01): operation sequence, preventive maintenance plan with yearly hours, spare parts from the design counts. Checked by hand on the ground-mounted example: 39.5 h a year; 3 modules (2.04 rounded up) and 4 connector pairs (minimum).
 - 1229 tests OK.
+
+## 2026-12-15: grid connection study (CHG-253)
+
+- New module `grid-connection` (FV-MC-05, PV-CR-05). Ground-mounted example checked by hand: Sk 3.118 MVA, R = X = 0.0363 ohm, rise 0.91 % at the 40 kW export limit, SCR 39. Outputs use the `connection.` family, since `grid.` belongs to the design basis.
+- 1234 tests OK.

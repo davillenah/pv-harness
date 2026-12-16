@@ -1,0 +1,67 @@
+{
+ "title": "Inputs of grid-connection",
+ "type": "object",
+ "properties": {
+  "limits": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "voltage_rise_pct": {
+     "type": "number"
+    },
+    "min_short_circuit_ratio": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "source",
+    "voltage_rise_pct"
+   ],
+   "additionalProperties": false
+  },
+  "network": {
+   "type": "object",
+   "properties": {
+    "short_circuit_ka": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "x_over_r": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "short_circuit_ka",
+    "source",
+    "x_over_r"
+   ],
+   "additionalProperties": false
+  },
+  "operation": {
+   "type": "object",
+   "properties": {
+    "power_factor": {
+     "type": "number"
+    },
+    "reactive_mode": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "power_factor",
+    "reactive_mode"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "limits",
+  "network",
+  "operation"
+ ],
+ "additionalProperties": false
+}

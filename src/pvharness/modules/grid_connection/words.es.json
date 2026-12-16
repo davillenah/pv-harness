@@ -1,0 +1,11 @@
+{
+  "export_limited": "la potencia de exportación autorizada",
+  "export_full": "la potencia nominal de los inversores, sin límite de exportación",
+  "mode": {"absorbing": "absorbiendo potencia reactiva (inductivo)", "injecting": "inyectando potencia reactiva (capacitivo)"},
+  "no_minimum": "no se fija",
+  "rise_ok": "El aumento de tensión de {rise} % no supera el límite de {limit} %.",
+  "rise_fails": "El aumento de tensión de {rise} % supera el límite de {limit} %: hace falta reducir la exportación, operar con otro factor de potencia o reforzar la conexión.",
+  "ratio_ok": "La relación de cortocircuito de {ratio} alcanza el mínimo de {limit}.",
+  "ratio_fails": "La relación de cortocircuito de {ratio} no alcanza el mínimo de {limit}: la red es débil para esta potencia y debe consultarse a la distribuidora.",
+  "ratio_free": "La relación de cortocircuito resulta {ratio}; el proyecto no fija un mínimo."
+}

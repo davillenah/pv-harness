@@ -233,3 +233,12 @@ Publishes the field size (`layout.module_count`, `layout.dc_power`), the ratio o
 |---|---|
 | `tasks[]` | `group`, `task`, `applies_to` (modules, strings, inverters or system), `every_months`, `hours_per_unit` and `source`: the yearly hours are units × 12 / interval × hours. |
 | `spares[]` | `item`, `applies_to`, `percent` of the units, `minimum` and `source`: the quantity is rounded up and never below the minimum. |
+
+## Grid connection study (`grid-connection`, FV-MC-05, CHG-253)
+| Parameter | Meaning |
+|---|---|
+| `network` | `short_circuit_ka` and `x_over_r` of the network at the point of connection, given by the utility, and their `source`. |
+| `operation` | `power_factor` and `reactive_mode` (absorbing or injecting) of the inverters. |
+| `limits` | `voltage_rise_pct`, optional `min_short_circuit_ratio`, and their `source`. |
+
+The export power is the inverter rated power, or the export limit of `grid.profile` when it is lower.
