@@ -341,3 +341,4 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
   690 minutes a year at sunrise around the equinoxes.
 - Trackers that follow the ground (CHG-270): blocks with their own slopes, checked against the admissible ones, in
   the ground-tracker example.
+- Complete PV input form with N/A answers (CHG-272).

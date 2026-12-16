@@ -119,6 +119,8 @@ def _add_questionnaire(commands):
     applying = steps.add_parser("apply", help="copy the saved answers into the inputs")
     applying.add_argument("--answers", help="file with the answers to save first (given by whoever collected them)")
     steps.add_parser("status", help="count the questions still open")
+    steps.add_parser("inputs", help="ask every data value of the inputs in the form; known values come filled in, "
+                                    "studies this installation leaves out come as N/A")
 
 
 def _add_project_files(commands):
@@ -354,6 +356,14 @@ def _questionnaire(arguments):
         print("recorded: " + ", ".join(questionnaire.add(folder, read_json(arguments.file))))
     elif arguments.action == "apply":
         print(f"applied {len(questionnaire.apply(folder, read_json(arguments.answers) if arguments.answers else None))} answers; run the project again")
+    elif arguments.action == "inputs":
+        registry = Registry.discover(*project.plugin_directories)
+        schemas = {m: read_json(INPUT_SCHEMAS / f"{m}.schema.json") if (INPUT_SCHEMAS / f"{m}.schema.json").is_file() else None
+                   for m in project.modules}
+        others = [m for m in registry.ids() if m not in project.modules
+                  and (not registry.get(m).systems or project.system_type in registry.get(m).systems)]
+        total, known, blank = questionnaire.input_form(folder, project.modules, schemas, others)
+        print(f"{total} questions: {known} known, {blank} blank, {len(others)} studies not applicable (N/A)")
     else:
         counts = questionnaire.counts(folder)
         print(f"open {counts[questionnaire.OPEN]}, applied {counts[questionnaire.APPLIED_STATUS]}")

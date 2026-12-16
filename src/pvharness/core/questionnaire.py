@@ -5,6 +5,8 @@ The engine records them in ``<project>/.pvharness/questionnaire/questions.json``
 into the inputs of the project, checking each one. The data is internal and hidden. This harness draws no form: the
 only form of a project is the multidisciplinary one, built by the coordinator from these questions.
 """
+import hashlib
+import json
 import re
 from datetime import date
 
@@ -18,6 +20,9 @@ TYPES = ("number", "text", "choice", "list", "note")
 OPEN, APPLIED_STATUS = "open", "applied"
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
 KEEP_OUT = "*\n"  # the folder ignores itself, wherever the project lives
+NOT_APPLICABLE = "N/A"  # an answer that says the value does not apply to this installation: it is recorded, never applied
+FORM_EXPERT = "input-form"
+WORDING = ("output_text", "clause_options")  # wording, not data: never asked in the input form
 
 
 def _text(value, language):
@@ -55,7 +60,7 @@ def _clean(raw):
     if raw["type"] != "note" and not raw.get("path"):
         raise QuestionnaireError(f"{raw['id']}: an answer that is not a note needs the path of the input it fills")
     clean = {key: raw[key] for key in ("id", "label", "type", "expert", "path", "unit", "help", "why", "proposed",
-                                       "source", "min", "max") if key in raw}
+                                       "source", "min", "max", "format", "group") if key in raw}
     clean["options"] = _check_options(raw)
     clean["status"] = OPEN
     return clean
@@ -123,6 +128,15 @@ def _saved_answers(project_directory):
 def _value(question, answer):
     """The answer checked against its question, or an error that names it."""
     name, kind = question["id"], question["type"]
+    if question.get("format") == "bool":
+        if answer not in ("true", "false"):
+            raise QuestionnaireError(f"{name}: choose true or false")
+        return answer == "true"
+    if question.get("format") == "json":
+        try:
+            return json.loads(answer) if isinstance(answer, str) else answer
+        except ValueError as error:
+            raise QuestionnaireError(f"{name}: write a JSON value") from error
     low, high = question.get("min"), question.get("max")
     if kind in ("text", "note"):
         if not isinstance(answer, str) or not answer.strip():
@@ -145,6 +159,10 @@ def _unanswered(answer):
     return answer is None or answer == "" or answer == []
 
 
+def _not_applicable(answer):
+    return isinstance(answer, str) and answer.strip().upper() == NOT_APPLICABLE
+
+
 def _assign(data, path, value):
     keys = path.split(".")[1:]
     container = _walk(data, keys[:-1], path)
@@ -165,8 +183,11 @@ def apply(project_directory, given_answers=None):
     unknown = sorted(set(answers) - set(questions))
     if unknown:
         raise QuestionnaireError("answers without a question: " + ", ".join(unknown))
-    given = {i: _value(questions[i], a) for i, a in answers.items() if not _unanswered(a)}
+    given = {i: _value(questions[i], a) for i, a in answers.items() if not _unanswered(a) and not _not_applicable(a)}
     files, notes = {}, {}
+    not_applicable = sorted(i for i, a in answers.items() if _not_applicable(a))
+    if not_applicable:
+        notes["not-applicable"] = not_applicable
     for identifier, value in given.items():
         path = questions[identifier].get("path")
         if not path:
@@ -198,3 +219,91 @@ def counts(project_directory):
     for question in _load_questions(project_directory):
         found[question["status"]] += 1
     return found
+
+
+# ---------------------------------------------------------------- the complete input form
+def _slug(text):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")
+
+
+def form_id(path):
+    """A stable id for the question of an input path, short enough for the form."""
+    digest = hashlib.sha1(path.encode("utf-8")).hexdigest()[:8]
+    return f"in-{digest}-{_slug(path)[-50:]}".rstrip("-")[:64].rstrip("-")
+
+
+def _kind(schema):
+    """The type of the question and the format its answer is read back with."""
+    kind = (schema or {}).get("type")
+    if (schema or {}).get("enum") and len(schema["enum"]) >= 2:
+        return "choice", None
+    if kind in ("number", "integer"):
+        return "number", None
+    if kind == "boolean":
+        return "choice", "bool"
+    if kind == "array":
+        items = schema.get("items", {}).get("type")
+        return ("list", None) if items in ("number", "integer") else ("text", "json")
+    if kind == "string":
+        return "text", None
+    return "text", "json"
+
+
+def _leaves(value, schema, keys):
+    """Every data value of an input file: (keys, value, schema). Wording sections are left out."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in WORDING:
+                continue
+            yield from _leaves(item, ((schema or {}).get("properties") or {}).get(key), keys + [key])
+    elif isinstance(value, list) and value and isinstance(value[0], dict):
+        for index, item in enumerate(value):
+            yield from _leaves(item, (schema or {}).get("items"), keys + [str(index)])
+    else:
+        yield keys, value, schema
+
+
+def _shown(value, fmt):
+    if value in (None, "") or value == []:
+        return None
+    if fmt == "bool":
+        return "true" if value else "false"
+    if fmt == "json":
+        return json.dumps(value, ensure_ascii=False)
+    return value
+
+
+def input_form(project_directory, module_ids, schemas, other_modules=()):
+    """Record one question for every data value of the inputs of the project, with the values already known saved as
+    answers, and one note per module of the harness that this installation leaves out, answered N/A. Returns
+    (questions, answered, not applicable). ``schemas`` maps a module id to its input schema (or None)."""
+    questions, answers = [], {}
+    for module_id in module_ids:
+        file = Project.inputs_file(project_directory, module_id)
+        if not file.is_file():
+            continue
+        for keys, value, schema in _leaves(read_json(file), schemas.get(module_id), []):
+            path = ".".join([module_id] + keys)
+            kind, fmt = _kind(schema)
+            label = " \u203a ".join([module_id] + [str(int(k) + 1) if k.isdigit() else k for k in keys])
+            question = {"id": form_id(path), "label": label, "type": kind, "expert": FORM_EXPERT, "path": path, "group": module_id}
+            if fmt:
+                question["format"] = fmt
+            if fmt == "bool":
+                question["options"] = ["true", "false"]
+            elif kind == "choice":
+                question["options"] = [str(o) for o in schema["enum"]]
+            questions.append(question)
+            shown = _shown(value, fmt)
+            if shown is not None:
+                answers[question["id"]] = shown
+    for module_id in other_modules:
+        identifier = f"module-{_slug(module_id)}"[:64]
+        questions.append({"id": identifier, "label": f"{module_id}: study not run for this installation", "type": "note",
+                          "expert": FORM_EXPERT, "group": module_id})
+        answers[identifier] = NOT_APPLICABLE
+    add(project_directory, questions)
+    saved = _saved_answers(project_directory)
+    Project.write_questionnaire(project_directory, ANSWERS, {**saved, **answers})
+    blank = sum(1 for q in questions if q["id"] not in answers)
+    return len(questions), len(answers) - len(other_modules), blank
