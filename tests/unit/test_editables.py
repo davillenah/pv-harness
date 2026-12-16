@@ -69,6 +69,7 @@ class TextTest(unittest.TestCase):
         self.assertEqual(rebase("![a](./assets/x.png) [l](https://x) [c](#s)", "No_Editar"),
                          "![a](No_Editar/assets/x.png) [l](https://x) [c](#s)")
         self.assertEqual(rebase("![a](./assets/x.png)", "."), "![a](./assets/x.png)")
+        self.assertEqual(rebase("![a](./No_Editar/assets/x.png)", "No_Editar"), "![a](No_Editar/assets/x.png)")
 
     def test_the_template_tells_whether_headings_are_numbered(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -342,3 +342,4 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 - Trackers that follow the ground (CHG-270): blocks with their own slopes, checked against the admissible ones, in
   the ground-tracker example.
 - Complete PV input form with N/A answers (CHG-272).
+- Reproduction of a real job through the coordinator: link rebase fixed at issue (CHG-273); file name of the lists left open (CHG-274).

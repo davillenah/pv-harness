@@ -172,7 +172,11 @@ def rebase(text, parent):
     folder, where pandoc looks for them."""
     if parent in ("", "."):
         return text
-    return RELATIVE_LINK.sub(lambda m: m.group(1) + parent + "/", text)
+    def relative(match):
+        # a link already written from the document folder (``./No_Editar/assets/...``) is left as it is
+        rest = text[match.end():]
+        return match.group(1) if rest.startswith(parent + "/") else match.group(1) + parent + "/"
+    return RELATIVE_LINK.sub(relative, text)
 
 
 MAX_PATH = 259  # Windows without long paths: 260 characters, the last one the terminating null
