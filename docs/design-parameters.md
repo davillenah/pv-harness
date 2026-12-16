@@ -271,3 +271,7 @@ declared 24 h load the module stops and says so.
 ## lender-model (FV-MC-16)
 
 `debt`: `interest_rate` (yearly fraction), `tenor_years`, `target_dscr_p50` and `target_dscr_p90` (minimum coverage of the debt service, the P90 target not above the P50 one), `max_gearing` (largest share of the investment financed) and `source`. The investment, operating cost and tariff come from `economic-evaluation` (`economics.money`); while any is missing the model stays to be defined and blocks the issue of its memo.
+
+## handover-register (FV-PM-03)
+
+`certificates`: `modules` and `inverters` (lists of the certificates each must prove, for instance the IEC 61215 and IEC 61730 series for modules and IEC 62109 for inverters) and `source`. `warranty` (optional): `inverter_years` with its `source`; without it the inverter warranty stays to be defined. Module warranties come from the module datasheet. The register lists one row per module, in the order of the strings, and one per inverter, with empty columns for the serial number.

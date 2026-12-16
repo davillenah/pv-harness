@@ -1,0 +1,32 @@
+{
+ "kinds": {
+  "modules": "Módulos fotovoltaicos",
+  "inverters": "Inversores"
+ },
+ "undefined": "A definir",
+ "years": "{years} años",
+ "equipment_headers": [
+  "Equipo",
+  "Marca y modelo",
+  "Cantidad",
+  "Certificados exigidos",
+  "Garantía de producto",
+  "Garantía de potencia"
+ ],
+ "module_headers": [
+  "String",
+  "Inversor",
+  "Módulo",
+  "Número de serie",
+  "Observaciones"
+ ],
+ "inverter_headers": [
+  "Inversor",
+  "Número de serie",
+  "Versión de firmware",
+  "Observaciones"
+ ],
+ "warranty_declared": "La garantía de producto de los inversores es de {years} años ({source}).",
+ "warranty_open": "La garantía de producto de los inversores queda a definir hasta declararla con su fuente.",
+ "open_warranty": "la garantía de producto de {kind} queda a definir."
+}

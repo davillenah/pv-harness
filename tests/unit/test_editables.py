@@ -186,7 +186,7 @@ class WriteTest(unittest.TestCase):
         folders = [p.parent for p in package.glob("documents/*/document.json")]
         folders += [p.parent for p in package.glob("modules/*/manifest.json")
                     if json.loads(p.read_text(encoding="utf-8")).get("kind") in ("specification", "lists")]
-        self.assertEqual(len(folders), 9)
+        self.assertEqual(len(folders), 10)
         for folder in folders:
             with self.subTest(folder=folder.name):
                 es, en = (editables.cover_defaults(folder, language) for language in ("es", "en"))

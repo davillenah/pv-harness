@@ -1,0 +1,53 @@
+{
+ "title": "Inputs of handover-register",
+ "type": "object",
+ "properties": {
+  "certificates": {
+   "type": "object",
+   "properties": {
+    "inverters": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "inverters",
+    "modules",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "warranty": {
+   "type": "object",
+   "properties": {
+    "inverter_years": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "inverter_years",
+    "source"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "certificates",
+  "warranty"
+ ],
+ "additionalProperties": false
+}

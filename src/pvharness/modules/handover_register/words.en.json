@@ -1,0 +1,32 @@
+{
+ "kinds": {
+  "modules": "PV modules",
+  "inverters": "Inverters"
+ },
+ "undefined": "To be defined",
+ "years": "{years} years",
+ "equipment_headers": [
+  "Equipment",
+  "Brand and model",
+  "Quantity",
+  "Certificates required",
+  "Product warranty",
+  "Power warranty"
+ ],
+ "module_headers": [
+  "String",
+  "Inverter",
+  "Module",
+  "Serial number",
+  "Remarks"
+ ],
+ "inverter_headers": [
+  "Inverter",
+  "Serial number",
+  "Firmware version",
+  "Remarks"
+ ],
+ "warranty_declared": "The product warranty of the inverters is {years} years ({source}).",
+ "warranty_open": "The product warranty of the inverters is to be defined until it is declared with its source.",
+ "open_warranty": "the product warranty of the {kind} is to be defined."
+}

@@ -1,0 +1,18 @@
+{
+ "certificates": {
+  "modules": [
+   "IEC 61215-1/-2",
+   "IEC 61730-1/-2"
+  ],
+  "inverters": [
+   "IEC 62109-1",
+   "IEC 62109-2",
+   "IEC 62116"
+  ],
+  "source": "criterio inventado del ejemplo"
+ },
+ "warranty": {
+  "inverter_years": 5,
+  "source": "hoja de datos inventada del ejemplo"
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "handover-register",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Equipment, certificate and warranty register (FV-PM-03)",
+  "question": "Which certificates and warranties must each main equipment bring, and where is each serial number recorded?",
+  "entry_point": "pvharness.modules.handover_register.module:HandoverRegisterModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "17_Puesta_en_Marcha",
+      "FV-PM-03_Registro_de_Equipos_Certificados_y_Garantias"
+    ],
+    "en": [
+      "17_Commissioning",
+      "PV-COM-03_Equipment_Certificate_and_Warranty_Register"
+    ]
+  },
+  "requires": [
+    "pv_module.datasheet",
+    "inverter.unit",
+    "inverter.units",
+    "dc.strings"
+  ],
+  "publishes": [
+    "equipment_register.entries"
+  ]
+}

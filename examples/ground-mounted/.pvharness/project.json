@@ -28,7 +28,8 @@
     "technical-specification",
     "commissioning",
     "operation-maintenance",
-    "capacity-test"
+    "capacity-test",
+    "handover-register"
   ],
   "publish": {},
   "synthetic_data": true
