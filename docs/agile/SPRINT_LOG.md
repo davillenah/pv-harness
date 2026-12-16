@@ -315,3 +315,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - New module `capacity-test` (FV-PM-02, PV-COM-02). Ground-mounted example checked by hand: cell 48.0 C, DC 66.7 kW, AC 64.3 kW, acceptance 62.4 kW at 800 W/m2 and 25 C.
 - 1243 tests OK.
+
+## 2026-12-15: grid-connected storage (CHG-260)
+
+- New module `storage-dispatch` (FV-MC-15, PV-CR-15). Ground-mounted example (100 kWh, 50 kW, 90 %): balance closes (158 254 kWh = 104 276 direct + 35 119 charged + 18 859 exported), losses 10 % of the charge, 316 cycles; self-consumption 65.9 % to 88.1 %. Outputs use the `dispatch.` family, since `storage.` belongs to the off-grid storage module.
+- 1247 tests OK.

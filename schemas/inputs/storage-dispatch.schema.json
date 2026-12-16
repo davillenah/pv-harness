@@ -1,0 +1,34 @@
+{
+ "title": "Inputs of storage-dispatch",
+ "type": "object",
+ "properties": {
+  "battery": {
+   "type": "object",
+   "properties": {
+    "power_kw": {
+     "type": "number"
+    },
+    "round_trip_pct": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "usable_kwh": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "power_kw",
+    "round_trip_pct",
+    "source",
+    "usable_kwh"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "battery"
+ ],
+ "additionalProperties": false
+}

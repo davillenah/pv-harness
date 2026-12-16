@@ -1,0 +1,8 @@
+{
+  "battery": {
+    "usable_kwh": 100,
+    "power_kw": 50,
+    "round_trip_pct": 90,
+    "source": "hoja de datos inventada del ejemplo"
+  }
+}

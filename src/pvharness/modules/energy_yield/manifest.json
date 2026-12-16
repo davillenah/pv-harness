@@ -80,7 +80,8 @@
     "production.degradation",
     "production.losses",
     "production.self_use",
-    "energy.curtailed"
+    "energy.curtailed",
+    "production.mean_day"
   ],
   "deferred": [
     "shading.incidence_loss",

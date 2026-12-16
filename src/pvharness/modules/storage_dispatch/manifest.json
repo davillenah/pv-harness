@@ -1,0 +1,29 @@
+{
+  "id": "storage-dispatch",
+  "version": "1.0.0",
+  "title": "Grid-connected storage for self-consumption (FV-MC-15)",
+  "question": "How much more of the PV energy does a battery let the site use, and how hard does the battery work?",
+  "entry_point": "pvharness.modules.storage_dispatch.module:StorageDispatchModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "15_Almacenamiento_y_Autonomia",
+      "FV-MC-15_Almacenamiento_Conectado_a_la_Red"
+    ],
+    "en": [
+      "15_Storage_and_Autonomy",
+      "PV-CR-15_Grid_Connected_Storage"
+    ]
+  },
+  "requires": [
+    "production.mean_day"
+  ],
+  "publishes": [
+    "dispatch.self_consumption",
+    "dispatch.cycles_per_year"
+  ]
+}

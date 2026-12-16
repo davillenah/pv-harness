@@ -97,6 +97,14 @@ def unstudied(r):
     return [words[key] for key, applies in cases if applies]
 
 
+def mean_day(p, results):
+    """Mean PV power of every hour of the mean day of each month, with the declared 24 h load when there is one."""
+    months, study = results.context.system.months, results.study
+    pv = [[day * share for share in domain.hourly_share(m["N"])] for m, day in zip(months, study.energy_day)]
+    load = list(p.use.daily_profile_kw) or None
+    return dict(days=[m["days"] for m in months], pv_kw=pv, load_kw=load)
+
+
 class SizingProductionModule(Module):
     def parse(self, raw):
         return parameters.parse(raw)
@@ -137,6 +145,7 @@ class SizingProductionModule(Module):
                 kwh=study.curtailment.curtailed_kwh, pct=study.curtailment.curtailed_pct,
                 limit_kw=study.curtailment.limit_kw, with_limit_kwh=study.curtailment.with_kwh,
                 without_limit_kwh=study.curtailment.without_kwh), "kWh/year"))
+        found.append(Output("production.mean_day", mean_day(p, results), "kW"))
         if "load.profile" in results.context.requirements:  # self-use is the share of the production a load takes
             found.append(Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-"))
         return found

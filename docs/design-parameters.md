@@ -259,3 +259,9 @@ side as a negative loss with the label `bifacial`. Without the section the gain 
 
 The expected AC power uses the NMOT model of the design basis, the DC and AC losses of FV-MC-02 and the inverter
 efficiency, and is capped at the AC rating. A bifacial rear gain is not included in the expected value.
+
+## Grid-connected storage (`storage-dispatch`, FV-MC-15, CHG-260)
+`battery` gives `usable_kwh`, `power_kw`, `round_trip_pct` and their `source`. The dispatch runs hour by hour on the
+mean day of each month (`production.mean_day`, published by the energy yield with the declared 24 h load), charging
+from the PV surplus and discharging into the deficit, until the state of charge at midnight settles. Without a
+declared 24 h load the module stops and says so.
