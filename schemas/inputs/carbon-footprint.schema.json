@@ -1,0 +1,37 @@
+{
+ "title": "Inputs of carbon-footprint",
+ "type": "object",
+ "properties": {
+  "parts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "kg_co2e": {
+      "type": "number"
+     },
+     "per": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "item",
+     "kg_co2e",
+     "per",
+     "source"
+    ]
+   }
+  }
+ },
+ "required": [
+  "parts"
+ ],
+ "additionalProperties": false
+}

@@ -334,3 +334,5 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
   one per inverter, with the serial number left to fill at reception.
 - Inspection and test plan FV-PM-04 and decommissioning plan FV-OM-02 (CHG-266). In the ground-mounted example 14 hold
   points; 4,714 kg removed, 85 % recovered.
+- Carbon footprint FV-MC-17 (CHG-268): in the ground-mounted example 60.3 t CO2e embodied, 16.1 g/kWh, payback in
+  1.0 years. The yield now publishes `emissions.grid_factor`.

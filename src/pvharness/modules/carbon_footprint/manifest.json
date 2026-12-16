@@ -1,0 +1,38 @@
+{
+  "id": "carbon-footprint",
+  "version": "1.0.0",
+  "title": "Carbon footprint and carbon payback (FV-MC-17)",
+  "question": "How much CO2e does the installation embody, how much does its energy avoid, and when does it pay its carbon back?",
+  "entry_point": "pvharness.modules.carbon_footprint.module:CarbonFootprintModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "off-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "10_Evaluacion_Economica",
+      "FV-MC-17_Huella_de_Carbono"
+    ],
+    "en": [
+      "10_Economic_Evaluation",
+      "PV-CR-17_Carbon_Footprint"
+    ]
+  },
+  "requires": [
+    "layout.dc_power",
+    "layout.module_count",
+    "inverter.units",
+    "production.annual",
+    "production.accumulated",
+    "production.degradation"
+  ],
+  "optional": [
+    "emissions.grid_factor"
+  ],
+  "publishes": [
+    "carbon.embodied_t",
+    "carbon.payback_years"
+  ]
+}

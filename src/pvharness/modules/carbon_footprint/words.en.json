@@ -1,0 +1,21 @@
+{
+ "headers": [
+  "Component",
+  "Quantity",
+  "Factor [kg CO2e per unit]",
+  "Emissions [t CO2e]",
+  "Source"
+ ],
+ "bases": {
+  "kwp": "kWp",
+  "modules": "modules",
+  "inverters": "inverters",
+  "system": "installation"
+ },
+ "total": "Total",
+ "balance": "With the grid emission factor of {factor} kg CO2e/kWh ({source}, {year}), the energy of the first year avoids {first} t CO2e and that of the whole service life, {lifetime} t CO2e. {payback}",
+ "balance_open": "The balance against the grid is to be defined until its emission factor is declared in the energy yield PV-CR-03.",
+ "payback": "The installation pays back its embodied emissions in {years} years.",
+ "no_payback": "The installation does not pay back its embodied emissions within the service life considered.",
+ "no_grid": "no grid emission factor: the carbon payback time is to be defined."
+}

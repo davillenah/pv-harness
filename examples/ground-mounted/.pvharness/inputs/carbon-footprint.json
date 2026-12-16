@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {
+   "item": "Módulos fotovoltaicos",
+   "per": "kwp",
+   "kg_co2e": 500,
+   "source": "factor inventado del ejemplo"
+  },
+  {
+   "item": "Inversores",
+   "per": "inverters",
+   "kg_co2e": 300,
+   "source": "factor inventado del ejemplo"
+  },
+  {
+   "item": "Estructura, cables y montaje",
+   "per": "kwp",
+   "kg_co2e": 150,
+   "source": "factor inventado del ejemplo"
+  }
+ ]
+}

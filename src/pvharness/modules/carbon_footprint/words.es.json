@@ -1,0 +1,21 @@
+{
+ "headers": [
+  "Componente",
+  "Cantidad",
+  "Factor [kg CO2e por unidad]",
+  "Emisiones [t CO2e]",
+  "Fuente"
+ ],
+ "bases": {
+  "kwp": "kWp",
+  "modules": "módulos",
+  "inverters": "inversores",
+  "system": "instalación"
+ },
+ "total": "Total",
+ "balance": "Con el factor de emisión de la red de {factor} kg CO2e/kWh ({source}, {year}), la energía del primer año evita {first} t CO2e y la de toda la vida útil, {lifetime} t CO2e. {payback}",
+ "balance_open": "El balance con la red queda a definir hasta declarar su factor de emisión en la producción energética FV-MC-03.",
+ "payback": "La instalación compensa sus emisiones incorporadas en {years} años.",
+ "no_payback": "La instalación no compensa sus emisiones incorporadas dentro de la vida útil considerada.",
+ "no_grid": "sin factor de emisión de la red: el período de recuperación de carbono queda a definir."
+}

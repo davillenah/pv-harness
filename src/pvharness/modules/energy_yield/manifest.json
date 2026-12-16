@@ -36,6 +36,7 @@
     "layout.projected_width"
   ],
   "may_omit": [
+    "emissions.grid_factor",
     "energy.curtailed",
     "production.self_use",
     "rows.basis",
@@ -81,7 +82,8 @@
     "production.losses",
     "production.self_use",
     "energy.curtailed",
-    "production.mean_day"
+    "production.mean_day",
+    "emissions.grid_factor"
   ],
   "deferred": [
     "shading.incidence_loss",

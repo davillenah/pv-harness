@@ -146,6 +146,9 @@ class SizingProductionModule(Module):
                 limit_kw=study.curtailment.limit_kw, with_limit_kwh=study.curtailment.with_kwh,
                 without_limit_kwh=study.curtailment.without_kwh), "kWh/year"))
         found.append(Output("production.mean_day", mean_day(p, results), "kW"))
+        if p.emissions is not None:  # the grid factor the energy displaces, for the carbon footprint
+            found.append(Output("emissions.grid_factor", dict(kg_kwh=p.emissions.factor_kg_kwh, source=p.emissions.source,
+                                                             year=p.emissions.year), "kg/kWh"))
         if "load.profile" in results.context.requirements:  # self-use is the share of the production a load takes
             found.append(Output("production.self_use", {f"{w:g}": v for w, v in study.self_use.items()}, "-"))
         return found

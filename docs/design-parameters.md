@@ -283,3 +283,7 @@ declared 24 h load the module stops and says so.
 ## decommissioning-plan (FV-OM-02)
 
 `streams`: one for each of `modules`, `inverters` and `cables`, with `destination`, `recovery_pct` and `source`. `cable_kg_per_m` (optional): mass per metre of run for each section as written in the cable list, with `cable_source`; a section without it leaves the cable mass to be defined. Module and inverter weights come from their datasheets.
+
+## carbon-footprint (FV-MC-17)
+
+`parts`: a list; each with `item`, `per` (`kwp`, `modules`, `inverters` or `system`), `kg_co2e` (embodied emissions per unit) and `source`. The lifetime energy and degradation come from the energy yield; the grid factor is `energy-yield.emissions`, published as `emissions.grid_factor`. Without it the carbon payback stays to be defined.

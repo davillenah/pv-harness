@@ -31,7 +31,8 @@
     "capacity-test",
     "handover-register",
     "inspection-test-plan",
-    "decommissioning-plan"
+    "decommissioning-plan",
+    "carbon-footprint"
   ],
   "publish": {},
   "synthetic_data": true
