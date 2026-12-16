@@ -287,3 +287,7 @@ declared 24 h load the module stops and says so.
 ## carbon-footprint (FV-MC-17)
 
 `parts`: a list; each with `item`, `per` (`kwp`, `modules`, `inverters` or `system`), `kg_co2e` (embodied emissions per unit) and `source`. The lifetime energy and degradation come from the energy yield; the grid factor is `energy-yield.emissions`, published as `emissions.grid_factor`. Without it the carbon payback stays to be defined.
+
+### site-loads-foundations: `geotechnical` (optional)
+
+The geotechnical survey received from the specialist: `report` (its reference), `soil` (description), `source`, and optionally `groundwater_depth_m`, `allowable_bearing_kpa` and `aggressiveness`. It is stated as received, never derived; without it the survey is an open matter. Pull-out tests are the `foundation.zones` and hydrology the `water` section.

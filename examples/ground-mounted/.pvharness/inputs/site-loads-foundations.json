@@ -33,5 +33,6 @@
     "response_name": "Factor de efecto de ráfaga",
     "response_value": 0.85,
     "response_source": "Valor ficticio del proyecto de ejemplo"
-  }
+  },
+  "geotechnical": {"report": "GT-01 (ficticio)", "soil": "limo arcilloso de consistencia media", "groundwater_depth_m": 3.5, "allowable_bearing_kpa": 150, "aggressiveness": "moderada para el acero galvanizado", "source": "estudio geotécnico inventado del ejemplo"}
 }

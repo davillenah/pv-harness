@@ -336,3 +336,4 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
   points; 4,714 kg removed, 85 % recovered.
 - Carbon footprint FV-MC-17 (CHG-268): in the ground-mounted example 60.3 t CO2e embodied, 16.1 g/kWh, payback in
   1.0 years. The yield now publishes `emissions.grid_factor`.
+- Geotechnical survey received as a data block of the loads and foundations study (CHG-271).

@@ -172,6 +172,35 @@
     "live_height_m"
    ],
    "additionalProperties": false
+  },
+  "geotechnical": {
+   "type": "object",
+   "properties": {
+    "aggressiveness": {
+     "type": "string"
+    },
+    "allowable_bearing_kpa": {
+     "type": "number"
+    },
+    "groundwater_depth_m": {
+     "type": "number"
+    },
+    "report": {
+     "type": "string"
+    },
+    "soil": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "report",
+    "soil",
+    "source"
+   ],
+   "additionalProperties": false
   }
  },
  "additionalProperties": false,

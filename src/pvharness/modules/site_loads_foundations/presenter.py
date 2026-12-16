@@ -104,11 +104,24 @@ def _materials_table(parameters, w):
     return "\n".join(rows)
 
 
+def _geotechnical(g, w):
+    """The data of the geotechnical report, stated as received."""
+    t = w["geotechnical"]
+    if g is None:
+        return t["missing"]
+    parts = [t["report"].format(report=g.report, soil=g.soil)]
+    parts += [t["groundwater"].format(depth=compact(g.groundwater_depth_m))] if g.groundwater_depth_m is not None else []
+    parts += [t["bearing"].format(bearing=compact(g.allowable_bearing_kpa))] if g.allowable_bearing_kpa is not None else []
+    parts += [t["aggressiveness"].format(text=g.aggressiveness)] if g.aggressiveness else []
+    return " ".join(parts + [t["received"]])
+
+
 def _sources(p, w):
     s = w["sources"]
     given = [(p.snow, "snow", lambda x: x.source), (p.corrosion, "corrosion", lambda x: x.source),
              (p.foundation, "actions", lambda x: x.actions_source), (p.foundation, "factor", lambda x: x.factor_source),
-             (p.water, "flood", lambda x: x.flood_source), (p.dynamic, "threshold", lambda x: x.threshold_source)]
+             (p.water, "flood", lambda x: x.flood_source), (p.dynamic, "threshold", lambda x: x.threshold_source),
+             (p.geotechnical, "geotechnical", lambda x: x.source)]
     lines = [s[key].format(source=get(item)) for item, key, get in given if item and get(item)]
     return "\n".join(f"- {line}" for line in [s["module"], *lines])
 
@@ -139,7 +152,8 @@ def _water_dynamic_values(p, study):
 def markers(parameters, study, module_name, safety_factor):
     w = words()
     statements = {f"{key.upper()}_STATEMENT": make(checks_of(study)[key], w) for key, make in STATEMENTS.items()}
-    open_list = open_matters(study)
+    open_list = open_matters(study) + ([] if parameters.geotechnical else [w["geotechnical"]["open"]])
+    statements["FOUNDATION_STATEMENT"] += "\n\n" + _geotechnical(parameters.geotechnical, w)
     return {
         "MODULE": module_name, "SAFETY_FACTOR": compact(safety_factor),
         **_snow_values(parameters, study), **_foundation_values(parameters, study),

@@ -20,5 +20,6 @@
     "threshold_source": "Record R-028 of knowledge/experts/cirsoc-102-25.json (CIRSOC 102-25, pp. 26 and 28)",
     "response_name": "Gust effect factor",
     "response_source": "Fictitious value of the example project"
-  }
+  },
+  "geotechnical": {"report": "GT-01 (fictitious)", "soil": "clayey silt of medium consistency", "aggressiveness": "moderate for galvanised steel", "source": "invented geotechnical survey of the example"}
 }

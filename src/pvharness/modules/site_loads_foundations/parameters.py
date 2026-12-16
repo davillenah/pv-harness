@@ -71,12 +71,24 @@ class Dynamic:
 
 
 @dataclass(frozen=True)
+class Geotechnical:
+    """What the geotechnical specialist reports, received as it is: the harness does not derive soil data."""
+    report: str
+    soil: str
+    source: str
+    groundwater_depth_m: object = None
+    allowable_bearing_kpa: object = None
+    aggressiveness: object = None
+
+
+@dataclass(frozen=True)
 class Parameters:
     snow: object = None
     corrosion: object = None
     foundation: object = None
     water: object = None
     dynamic: object = None
+    geotechnical: object = None
 
 
 def text(reader, key, where):
@@ -145,8 +157,16 @@ def _dynamic(root):
                    text(reader, "response_name", "dynamic") if value is not None else None, value, response_source)
 
 
+def _geotechnical(root):
+    reader = root.section("geotechnical")
+    return Geotechnical(text(reader, "report", "geotechnical"), text(reader, "soil", "geotechnical"),
+                        text(reader, "source", "geotechnical"), optional_number(reader, "groundwater_depth_m", 0),
+                        optional_number(reader, "allowable_bearing_kpa", 0),
+                        text(reader, "aggressiveness", "geotechnical") if present(reader, "aggressiveness") else None)
+
+
 SECTIONS = (("snow", _snow), ("corrosion", _corrosion), ("foundation", _foundation), ("water", _water),
-            ("dynamic", _dynamic))
+            ("dynamic", _dynamic), ("geotechnical", _geotechnical))
 
 
 def parse(raw):

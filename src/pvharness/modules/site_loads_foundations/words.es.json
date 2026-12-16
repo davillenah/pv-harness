@@ -54,6 +54,7 @@
   "dash": "–",
   "none": "Ninguna.",
   "sources": {
+    "geotechnical": "Estudio geotécnico: {source}.",
     "snow": "Carga de nieve de diseño: {source}.",
     "corrosion": "Categoría de corrosión: {source}.",
     "actions": "Acciones de diseño de las fundaciones: {source}.",
@@ -63,5 +64,6 @@
     "module": "Hoja de datos del módulo adoptado (carga de ensayo frontal)."
   },
   "conclusion_open": "Algunas verificaciones quedan abiertas y cada una nombra lo que falta en la lista de asuntos abiertos. Un profesional matriculado debe aportar los datos faltantes y verificar la estructura.",
-  "conclusion_closed": "Se hizo cada verificación que permiten los datos declarados. Un profesional matriculado debe verificar la estructura y las fundaciones."
+  "conclusion_closed": "Se hizo cada verificación que permiten los datos declarados. Un profesional matriculado debe verificar la estructura y las fundaciones.",
+  "geotechnical": {"report": "El estudio geotécnico {report} describe el suelo como {soil}.", "groundwater": "La napa freática se encuentra a {depth} m de profundidad.", "bearing": "La tensión admisible del suelo es {bearing} kPa.", "aggressiveness": "Agresividad del suelo: {text}.", "received": "Estos datos se reciben del especialista tal como se declaran; el diseño de las fundaciones y la longitud de los apoyos se verifican con ellos en la memoria estructural.", "missing": "No se declara el estudio geotécnico del sitio.", "open": "Falta el estudio geotécnico del sitio: suelo, napa freática, tensión admisible y agresividad, con su fuente."}
 }

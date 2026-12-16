@@ -54,6 +54,7 @@
   "dash": "–",
   "none": "None.",
   "sources": {
+    "geotechnical": "Geotechnical survey: {source}.",
     "snow": "Design snow load: {source}.",
     "corrosion": "Corrosion category: {source}.",
     "actions": "Design actions of the foundations: {source}.",
@@ -63,5 +64,6 @@
     "module": "Data sheet of the adopted module (front test load)."
   },
   "conclusion_open": "Some checks stay open, and each of them names what is missing in the list of open matters. A licensed professional must supply the missing data and verify the structure.",
-  "conclusion_closed": "Every check that the declared data allow was made. A licensed professional must verify the structure and the foundations."
+  "conclusion_closed": "Every check that the declared data allow was made. A licensed professional must verify the structure and the foundations.",
+  "geotechnical": {"report": "The geotechnical survey {report} describes the soil as {soil}.", "groundwater": "The water table is {depth} m deep.", "bearing": "The allowable bearing pressure of the soil is {bearing} kPa.", "aggressiveness": "Aggressiveness of the soil: {text}.", "received": "These data are received from the specialist as declared; the design of the foundations and the length of the supports are checked against them in the structural report.", "missing": "The geotechnical survey of the site is not declared.", "open": "The geotechnical survey of the site is missing: soil, water table, allowable bearing pressure and aggressiveness, with their source."}
 }
