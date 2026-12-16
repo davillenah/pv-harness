@@ -25,7 +25,8 @@
     "equipment-lists",
     "technical-specification",
     "commissioning",
-    "operation-maintenance"
+    "operation-maintenance",
+    "capacity-test"
   ],
   "publish": {},
   "synthetic_data": true

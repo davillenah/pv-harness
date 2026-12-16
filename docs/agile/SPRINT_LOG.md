@@ -310,3 +310,8 @@ in words and the "Donde:" list after every formula. CHG-245 closed with the civi
 
 - First estimate of the rear-face gain in the production (FV-MC-03), with the user's agreement to change production results. Checked by hand on the ground-mounted example: coverage 0.58, gain 6.22 % (about 6.3 % by hand). No golden file changed: they come from the private reference project, which is monofacial and not present here.
 - 1239 tests OK.
+
+## 2026-12-15: capacity test and monitoring (CHG-257)
+
+- New module `capacity-test` (FV-PM-02, PV-COM-02). Ground-mounted example checked by hand: cell 48.0 C, DC 66.7 kW, AC 64.3 kW, acceptance 62.4 kW at 800 W/m2 and 25 C.
+- 1243 tests OK.

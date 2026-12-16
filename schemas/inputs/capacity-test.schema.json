@@ -1,0 +1,104 @@
+{
+ "title": "Inputs of capacity-test",
+ "type": "object",
+ "properties": {
+  "acceptance": {
+   "type": "object",
+   "properties": {
+    "days": {
+     "type": "number"
+    },
+    "min_irradiance_wm2": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "test_derate_pct": {
+     "type": "number"
+    },
+    "tolerance_pct": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "days",
+    "min_irradiance_wm2",
+    "source",
+    "test_derate_pct",
+    "tolerance_pct"
+   ],
+   "additionalProperties": false
+  },
+  "monitoring": {
+   "type": "object",
+   "properties": {
+    "accuracy_class": {
+     "type": "string"
+    },
+    "sensors": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "minimum": {
+        "type": "number"
+       },
+       "per_mwp": {
+        "type": "number"
+       },
+       "quantity": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "minimum",
+       "per_mwp",
+       "quantity",
+       "source"
+      ]
+     }
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "accuracy_class",
+    "sensors",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "reporting": {
+   "type": "object",
+   "properties": {
+    "ambient_c": {
+     "type": "number"
+    },
+    "irradiance_wm2": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ambient_c",
+    "irradiance_wm2",
+    "source"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "acceptance",
+  "monitoring",
+  "reporting"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+{
+  "sensor_headers": ["Magnitud medida", "Cantidad", "Fuente"],
+  "limited": "La potencia esperada alcanza la potencia nominal de alterna de los inversores y queda limitada a ella: en esas condiciones la prueba mide el límite del inversor y no el generador.",
+  "not_limited": "La potencia esperada queda por debajo de la potencia nominal de alterna de los inversores, de modo que la prueba mide el generador."
+}

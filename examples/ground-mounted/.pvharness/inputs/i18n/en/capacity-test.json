@@ -1,0 +1,50 @@
+{
+  "reporting": {
+    "irradiance_wm2": 800,
+    "ambient_c": 25,
+    "source": "Criterion adopted in this fictitious example"
+  },
+  "acceptance": {
+    "tolerance_pct": 3,
+    "test_derate_pct": 2,
+    "min_irradiance_wm2": 400,
+    "days": 5,
+    "source": "Criterion adopted in this fictitious example"
+  },
+  "monitoring": {
+    "accuracy_class": "B",
+    "source": "Criterion adopted in this fictitious example",
+    "sensors": [
+      {
+        "quantity": "Plane-of-array irradiance",
+        "per_mwp": 0.5,
+        "minimum": 2,
+        "source": "Criterion adopted in this fictitious example"
+      },
+      {
+        "quantity": "Ambient temperature",
+        "per_mwp": 0.5,
+        "minimum": 1,
+        "source": "Criterion adopted in this fictitious example"
+      },
+      {
+        "quantity": "Module back-surface temperature",
+        "per_mwp": 1,
+        "minimum": 2,
+        "source": "Criterion adopted in this fictitious example"
+      },
+      {
+        "quantity": "Wind speed",
+        "per_mwp": 0.5,
+        "minimum": 1,
+        "source": "Criterion adopted in this fictitious example"
+      },
+      {
+        "quantity": "AC power and energy",
+        "per_mwp": 0,
+        "minimum": 1,
+        "source": "Criterion adopted in this fictitious example"
+      }
+    ]
+  }
+}

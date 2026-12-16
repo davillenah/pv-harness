@@ -1,0 +1,36 @@
+{
+  "id": "capacity-test",
+  "kind": "lists",
+  "version": "1.0.0",
+  "title": "Capacity test and monitoring (FV-PM-02)",
+  "question": "What AC power must the plant deliver at the reporting conditions, and what does its monitoring measure?",
+  "entry_point": "pvharness.modules.capacity_test.module:CapacityTestModule",
+  "template": "template.es.md",
+  "systems": [
+    "on-grid",
+    "hybrid"
+  ],
+  "delivery": {
+    "es": [
+      "17_Puesta_en_Marcha",
+      "FV-PM-02_Prueba_de_Capacidad_y_Monitoreo"
+    ],
+    "en": [
+      "17_Commissioning",
+      "PV-COM-02_Capacity_Test_and_Monitoring"
+    ]
+  },
+  "requires": [
+    "inverter.dc_power",
+    "inverter.ac_power",
+    "inverter.efficiency",
+    "pv_module.datasheet",
+    "design.conditions",
+    "dc.loss_pct",
+    "ac.loss_pct"
+  ],
+  "publishes": [
+    "capacity.expected_kw",
+    "monitoring.sensors"
+  ]
+}

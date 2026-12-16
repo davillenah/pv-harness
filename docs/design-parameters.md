@@ -249,3 +249,13 @@ and `rear_mismatch_pct`, and their `source`. The rear irradiation is a first est
 (`shared/bifacial.py`): albedo times the global irradiation seen with (1 + cos b) / 2 and reduced by the ground
 coverage ratio of the rows, plus the sky diffuse with (1 - cos b) / 2. The gain enters the loss cascade on the DC
 side as a negative loss with the label `bifacial`. Without the section the gain stays an open matter.
+
+## Capacity test and monitoring (`capacity-test`, FV-PM-02, CHG-257)
+| Parameter | Meaning |
+|---|---|
+| `reporting` | Irradiance and ambient temperature of the reporting conditions, and their `source`. |
+| `acceptance` | `tolerance_pct`, `test_derate_pct` (soiling or other derate accepted during the test), `min_irradiance_wm2` and `days` of valid data, and their `source`. |
+| `monitoring` | `accuracy_class` and its `source`; `sensors[]` with `quantity`, `per_mwp`, `minimum` and `source`: the count is the larger of the minimum and the rounded-up product with the array MWp. |
+
+The expected AC power uses the NMOT model of the design basis, the DC and AC losses of FV-MC-02 and the inverter
+efficiency, and is capped at the AC rating. A bifacial rear gain is not included in the expected value.

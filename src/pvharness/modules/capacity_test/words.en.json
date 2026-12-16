@@ -1,0 +1,5 @@
+{
+  "sensor_headers": ["Measured quantity", "Count", "Source"],
+  "limited": "The expected power reaches the AC rating of the inverters and is limited to it: at those conditions the test measures the inverter limit, not the array.",
+  "not_limited": "The expected power stays below the AC rating of the inverters, so the test measures the array."
+}
