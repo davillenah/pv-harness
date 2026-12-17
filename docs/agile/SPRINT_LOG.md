@@ -1,5 +1,7 @@
 # Sprint log
 
+Entries up to 2026-12-17. Every later entry is its own file in `sprint-log/`; `python tools/sprint_log.py` prints the whole log.
+
 ## 2026-12-05
 - Governance, agile documents and privacy check (US-001).
 - Rules, skills, hook, verifier agent, stories and requirements (US-002).
